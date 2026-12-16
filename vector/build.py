@@ -1,0 +1,23 @@
+from pathlib import Path
+from base64 import b64encode
+import subprocess,zipfile
+folder=Path(__file__).resolve().parent
+def read(f):
+    return (folder/f).read_text()
+def data(b,kind):
+    return 'data:'+kind+';base64,'+b64encode(b).decode()
+def webp(name):
+    return data(subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/(name+'.png')),'-c:v','libwebp','-quality','94','-f','webp','-']),'image/webp')
+html=read('page.html').replace('/*STYLES*/',read('design.css'))
+scripts=['three.min','audio','viewmodel','drones','world','engine','hud','controls']
+html=html.replace('<!--CODE-->','\n'.join('<script>\n'+read(n+'.js')+'\n</script>' for n in scripts))
+html=html.replace('FONT_URI',data((folder/'russo.ttf').read_bytes(),'font/ttf'))
+for f in ['cover','sky']:
+    html=html.replace(f.upper()+'_URI',webp(f))
+for f in ['THREE-LICENSE.txt','russo-license.txt']:
+    html+='\n<!--\n'+read(f)+'\n-->'
+output=folder/'Skybreak.html'
+output.write_text(html)
+with zipfile.ZipFile(folder/'Skybreak.zip','w',zipfile.ZIP_DEFLATED) as z:
+    z.write(output,output.name)
+print(output,output.stat().st_size)

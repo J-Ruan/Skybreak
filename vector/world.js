@@ -1,8 +1,8 @@
 // Cloudport 07. Static scenery is baked together by material.
 const T=THREE,V=T.Vector3,{PI,sin,cos,abs,sqrt,exp,atan2,hypot,min,max,floor,ceil,round,random}=Math;
 const tau=PI*2,clamp=(x,l=0,h=1)=>min(h,max(l,x)),mix=(a,b,x)=>a+(b-a)*x;
-const ice=0xe6effc,grey=0x94aabe,steel=0x476580,slate=0x223550,dusk=0x111e31,
-      fire=0xff5613,teal=0x17edfa,yellow=0xffbc0a;
+const ice=0xbcc4c6,grey=0x89959c,steel=0x495862,slate=0x262d35,dusk=0x171d22,
+      fire=0xdc561d,teal=0x17edfa,yellow=0xffbc0a;
 function canvasMap(w,h,fn){
   const c=document.createElement('canvas');c.width=w;c.height=h;
   fn(c.getContext('2d'),w,h);
@@ -16,9 +16,38 @@ function city(scene){
   const pick=a=>a[floor(rand()*a.length)];
   const cube=new T.BoxGeometry(),sphere=new T.IcosahedronGeometry(1,0);
   const unit=new V(0,1,0),q=new T.Quaternion(),col=new T.Color(),v=new V(),m=new T.Matrix4(),n=new T.Matrix3();
-  const white=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+  const lit=lighting(scene),white=lit.metal;
+  const gradient=new V();
   const glow=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
-  let pos=[],norm=[],colors=[],index=[];
+  const shadeMask=document.createElement('canvas');
+  shadeMask.width=shadeMask.height=1536;
+  const shadow=shadeMask.getContext('2d');
+  shadow.translate(768,768);shadow.scale(1536/54,1536/54);
+  // Flatten each steel member along the sun direction. A single mask keeps
+  // overlapping silhouettes opaque instead of stacking translucent shadows.
+  function projectShadow(start){
+    const points=[];
+    for(let n=start*3;n<pos.length;n+=3){
+      const y=pos[n+1],x=pos[n]+1.318*y,z=pos[n+2]+1.841*y;
+      points.push([x,z])
+    }
+    points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    function trace(){
+      const out=[];
+      for(let c of points){
+        while(out.length>=2){
+          const a=out[out.length-2],b=out[out.length-1];
+          if((b[0]-a[0])*(c[1]-b[1])>(b[1]-a[1])*(c[0]-b[0]))break;
+          out.pop()
+        }
+        out.push(c)
+      }
+      out.pop();for(let [x,z] of out)shadow.lineTo(x,z)
+    }
+    shadow.beginPath();trace();points.reverse();trace();shadow.closePath();shadow.fill()
+  }
+  let casting=false;
+  let pos=[],norm=[],colors=[],index=[],uvs=[];
   function part(geom,x,y,z,w,h,d,c,r){
     const start=pos.length/3;
     m.makeScale(w,h,d);
@@ -29,8 +58,13 @@ function city(scene){
       v.fromBufferAttribute(p,i).applyMatrix4(m);pos.push(v.x,v.y,v.z);
       const brightness=p.getY(i)<-.45?.86:1;
       colors.push(col.r*brightness,col.g*brightness,col.b*brightness);
-      v.fromBufferAttribute(no,i).applyNormalMatrix(n);norm.push(v.x,v.y,v.z)
+      gradient.fromBufferAttribute(no,i).applyNormalMatrix(n);
+      const l=abs(gradient.x),u=abs(gradient.y),f=abs(gradient.z);
+      const freq=(abs(x)>38||abs(z)>38)?.044:.165;
+      uvs.push((l>max(f,u)?v.z:v.x)*freq+.11,(u>max(l,f)?v.z:v.y)*freq+.026);
+      norm.push(gradient.x,gradient.y,gradient.z)
     }
+    if(casting&&y>.07)projectShadow(start);
     const idx=geom.index;
     if(idx)for(let i=0;i<idx.count;i++)index.push(idx.array[i]+start);
     else for(let i=0;i<p.count;i++)index.push(i+start)
@@ -39,8 +73,8 @@ function city(scene){
     if(!pos.length)return;
     const g=new T.BufferGeometry();
     for(const [key,a] of [['position',pos],['normal',norm],['color',colors]])g.setAttribute(key,new T.Float32BufferAttribute(a,3));
-    g.setIndex(index);const mesh=new T.Mesh(g,material);parent.add(mesh);
-    pos=[];norm=[];colors=[];index=[];return mesh
+    g.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));g.setIndex(index);const mesh=new T.Mesh(g,material);parent.add(mesh);
+    uvs=[];pos=[];norm=[];colors=[];index=[];return mesh
   }
   const box=(x,y,z,w,h,d,c,r)=>part(cube,x,y,z,w,h,d,c,r);
   const beam=(a,b,w,c,d=w)=>{
@@ -59,86 +93,83 @@ function city(scene){
   function label(x,y,z,w,h,str,bg,fg,rot=0){
     const k=str+bg+fg;
     if(!signs[k])signs[k]=new T.MeshBasicMaterial({map:canvasMap(512,192,(a,W,H)=>{
-      a.fillStyle=bg;a.fillRect(0,0,W,H);a.fillStyle=fg;a.textAlign='center';a.font='italic 154px Russo';a.fillText(str,W/2,150,463);
+      a.fillStyle=bg;a.fillRect(0,0,W,H);a.fillStyle=fg;a.textAlign='center';a.font='italic 154px Russo';a.fillText(str,W/2,150,450);
+      a.fillStyle='#27232347';
+      for(let i=0;i<12000;i++)a.fillRect(rand()*W,rand()*H,rand()*3,rand()*2);
+      a.fillStyle='#272323aa';
+      for(let x of [9,502])for(let y of [10,182])a.fillRect(x,y,5,5);
     })});
     const g=new T.Mesh(new T.PlaneGeometry(w,h),signs[k]);g.position.set(x,y,z);g.rotation.y=rot;scene.add(g)
   }
-  const hemi=new T.HemisphereLight(0xd7ebff,0xe4cccd,1.96);
-  const sun=new T.DirectionalLight(0xfff6df,2.24);sun.position.set(-7,11,-5);scene.add(hemi,sun);
-  scene.fog=new T.FogExp2(0xbfe3ff,.0077);
-  const t=new T.Texture(document.querySelector('#backdrop'));
-  t.wrapS=t.wrapT=T.MirroredRepeatWrapping;t.needsUpdate=true;
-  const sky=new T.Mesh(new T.SphereGeometry(380,40,20),new T.ShaderMaterial({
-    uniforms:{clouds:{value:t}},depthWrite:false,side:T.BackSide,
-    vertexShader:'varying vec3 point;void main(){point=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec3 point; uniform sampler2D clouds;
-    void main(){
-      vec3 d=normalize(point);
-      vec2 uv=vec2(.31+atan(d.x,-d.z)/3.14159,.489+.56*asin(d.y));
-      vec3 sky=texture2D(clouds,uv).rgb;
-      sky=mix(sky,vec3(.037,.21,.68),smoothstep(.56,.99,d.y));
-      gl_FragColor=vec4(sky,1.);
-    }`
-  }));sky.renderOrder=-10;scene.add(sky);
-  // Distant cloud islands with residential spires, landscaping and sky bridges.
-  function island(x,z,y,r){
-    pipe(x,y-21,z,r*.16,39,steel,1.22);
-    pipe(x,y-5,z,r*.27,6,slate,3.24);
-    pipe(x,y-2.1,z,r,2,grey,1.06,24);
-    pipe(x,y-.7,z,r*1.07,1.25,ice,1,24);
-    pipe(x,y,z,r,.45,0x61997d,1,24);
-    for(let i=0;i<24;i++){
-      const a=i/24*tau;
-      const xx=x+r*.9*cos(a),zz=z+r*.9*sin(a);
-      part(sphere,xx,y+.72,zz,1.85,1.5,1.75,pick([0x237d72,0x539a41,0x67b154]))
+  // Banks of narrow windows are batched in a single emissive mesh.
+  const lamps=[];
+  function lamp(x,y,z,w,h,d,c){lamps.push([x,y,z,w,h,d,c])}
+  function tower(x,z,top,w){
+    const height=top+56;
+    box(x,top-height/2,z,w,height,w*.87,0x48535b);
+    box(x,top+.38,z,w*.93,.96,w*.78,0x273039);
+    box(x,top+1,z,w*.68,2,w*.58,0x414b52);
+    for(let side of [-1,1]){
+      for(let i of [-1,1]){
+        box(x+side*w*.45,top-height*.5,z+i*w*.42,w*.125,height+rand()*2,.83,0x414d51)
+      }
+      box(x+side*w*.27,top-height*.52,z,w*.055,height,w*.9,0x7f8181);
+      box(x+side*w*.5,top-height*.58,z,.42,height,w*.23,0x25303c);
+      lamp(x+side*w*.395,top*.43,z+w*.442,.05,top*.7,.04,0xffbf73)
     }
+    for(let j=0;j<height*.65;j+=4){
+      box(x,top-j-.63,z,w*1.03,.36,w*.98,slate);
+      for(let i=0;i<4;i++){
+        if(rand()<.48)continue;
+        const x1=x+(i-1.5)*w*.21;
+        const color=pick([0xd4e9f2,0x809faa,0xdeb87a,0xffd19f]);
+        lamp(x1,top-j-2,z+w*.437,w*.15,.19,.05,color);
+        if(rand()<.5)lamp(x1,top-j-2.5,z+w*.437,w*.15,.13,.05,color)
+      }
+    }
+    for(let j=0;j<5;j++){
+      const xx=x+w*(rand()-.5)*.6;
+      const h=rand()*6+2;
+      box(xx,top+2,z,.45,h*.46,.48,steel);
+      box(xx,top+h*.53,z,.116,h,.12,dusk);
+      lamp(xx,top+h+1,z,.14,.27,.15,0xff4420)
+    }
+  }
+  for(let i of [-1,1]){
+    tower(46*i,-45,i===1?24:14,10);
+    tower(52*i,-46,9,9);
+    tower(45*i,-38,6,6);
+    tower(58*i,32,i===1?19:23,13);
     for(let j=0;j<7;j++){
-      const xx=x+(j?cos(j*1.047)*r*.57:0),zz=z+(j?sin(j*1.047)*r*.57:0);
-      const w=j?r*(.14+rand()*.14):r*.34,h=(j?rand()*r*1.7+.33*r:2.3*r+rand()*r)*.93;
-      const c=pick([0x4786ae,0x175a8f,0x97bfd6,0x3b709f]);
-      box(xx,y+h/2,zz,w,h,w,c);
-      for(let l of [-1,1]){
-        box(xx+l*w*.536,y+h*.52,zz,.16,h*.89,w*.52,c);
-        box(xx+l*w*.576,y+h*.6,zz,.045,.072*h,w*.45,ice)
-      }
-      for(let side of [-1,1]){
-        box(xx+side*w*.48,y+h*.49,zz,w*.19,h*.98,w*1.06,ice);
-        box(xx,y+h*.5,zz+side*w*.486,w*.5,h,w*.08,ice)
-      }
-      for(let k=0;k<h-2;k+=3.3)box(xx,y+k,zz,w*1.19,.25,w*1.14,grey);
-      if(j%3===0)box(xx,y+h*.88,zz,w*1.22,.65,w*1.18,fire);
-      box(xx,y+h,zz,w*.92,.8,w,ice);box(xx,y+h+1,zz,w*.64,2,w*.56,grey);
-      if(h>r*1.55){
-        box(xx,y+h+3,zz,w*.2,5,w*.22,ice);box(xx,y+h+7,zz,.23,6,.24,steel);
-        box(xx,y+h+10,zz,.43,.9,.48,fire)
-      }
+      tower(i*(17+j*10),96+rand()*16,3+rand()*38,8+rand()*6)
     }
+    for(let j=0;j<5;j++){
+      tower(i*(91+rand()*20),-48+rand()*112,5+rand()*28,13)
+    }
+    beam([i*46,-2,-44],[i*99,10,-28],2,0x3a484c,4.1)
   }
-  for(let i=0;i<13;i++){
-    let a=i*tau/13+.205,r=87+rand()*56;
-    island(sin(a)*r,-cos(a)*r,-10-rand()*19,11+rand()*12)
-  }
-  for(let k of [-1,1]){
-    island(k*53,3,-17,13);
-    island(k*47,-54,-12,k<0?17:11);
-    beam([k*47,-10,-54],[k*87,8,-122],2.8,ice);
-    beam([k*47,-8.9,-54],[k*87,9.1,-122],.82,steel)
-  }
-  bake();
-  // Giant rotating turbine crowns the skyline beyond the northern gate.
-  const rotor=new T.Group();rotor.position.set(3,13,-70);scene.add(rotor);
-  for(let j=0;j<40;j++){
-    const a=j*tau/40;
-    box(12*sin(a),12*cos(a),0,1.91,1.32,2,j%10<2?fire:ice,turn(-a));
-    box(11.19*sin(a),11.19*cos(a),.9,1.69,.6,1.56,slate,turn(-a));
-    box(10.97*sin(a),10.97*cos(a),1.75,1.57,.16,.19,teal,turn(-a));
-    if(j%5===0)box(12*sin(a),12*cos(a),.35,.55,2.75,2.38,steel,turn(-a))
+  bake(scene,lit.facade);
+  const rotor=new T.Group();rotor.position.set(7,12,-85);scene.add(rotor);
+  for(let i=0;i<80;i++){
+    const a=i*tau/80;
+    box(16*sin(a),16*cos(a),0,1.27,1.72,2.61,i%20<3?fire:steel,turn(-a));
+    box(15.12*sin(a),15.12*cos(a),1,1.08,.66,2.21,0x242b32,turn(-a));
+    box(16*sin(a),16*cos(a),1.74,.83,.26,.34,grey,turn(-a));
+    if(i%5===0)box(16*sin(a),16*cos(a),1,.51,2.88,2.7,steel,turn(-a))
   }
   bake(rotor);
-  for(let side of [-1,1]){
-    beam([3+side*3,-23,-70],[3+side*10.2,6,-70],2.38,ice,3.7);
-    beam([3+side*6,-22,-70],[3+side*9,3,-70],.75,fire)
+  for(let i=0;i<80;i++){
+    const a=i*tau/80;
+    box(14.9*sin(a),14.9*cos(a),2.14,1.14,.11,.09,i%20<3?0xff6420:0xa0e7f5,turn(-a))
   }
+  bake(rotor,glow);
+  for(let side of [-1,1]){
+    beam([7+side*5,-28,-85],[7+side*14,3,-85],2.38,grey,4.7);
+    beam([7+side*6,-22,-85],[7+side*12,2,-85],.75,fire);
+    tower(7+side*18,-85,5,8)
+  }
+  bake(scene,lit.facade);
+  casting=true;
   // Outer deck, rails, pylons and service gantries.
   for(let k of [-1,1]){
     for(let j=0;j<2;j++){
@@ -165,7 +196,7 @@ function city(scene){
         box(x+off*1.72,2,z,1.1,4.2,3.72,ice);
         box(x+off*1.72,3.1,z,1.12,.35,3.78,grey)
       }
-      label(x,5,z-far*1.825,3.1,1.36,far===1?'S-2':'N-1','#ff5813','#fff',far===1?PI:0)
+      label(x,5,z-far*1.825,2.77,1.12,far===1?'S-2':'N-1','#b44012','#ffe3b6',far===1?PI:0)
     }
     let x=k*28;
     box(x,2.65,0,3,5.3,13,slate);box(x,5.63,0,4,.65,15,ice);box(x,6,0,4.3,.15,15,fire);
@@ -189,31 +220,124 @@ function city(scene){
     box(0,6.19,z,13,.25,1.66,slate);box(0,6.02,z,9,.1,.4,teal);
     label(0,6.55,z-Math.sign(z)*1.09,4.3,.62,'PORT    /    07','#233851','#fff',z<0?0:PI)
   }
+  // Maintenance girders, catenary lines, wind lights and drainage grates.
+  for(let k of [-1,1]){
+    const z=23*k;
+    for(let j of [-1,1]){
+      const x=j*9.8;
+      for(let dx of [-.48,.48]){
+        box(x+dx,3.88,z,.146,2.93,2.27,slate);
+        lamp(x+dx,3.91,z-k*1.16,.041,1.51,.033,0xffd797)
+      }
+      box(x,2.42,z,1.79,.2,2.45,steel);
+      box(x,5.7,z,.69,.37,1.12,dusk);
+      pipe(x,6.54,z,.058,1.58,steel);
+      lamp(x,7.39,z,.115,.14,.115,0xff4a19);
+      for(let m=0;m<9;m++){
+        const start=q=>[x+j*1.48*q,5.18-.54*sin(q*.352),z];
+        beam(start(m),start(m+1),.037,dusk)
+      }
+      for(let dx of [-1,1]){
+        const xx=j*23+dx*1.97;
+        for(let yy=0;yy<4;yy++){
+          box(xx,yy+.45,k*22.15,.63,.125,.092,steel)
+        }
+        box(xx,5,k*22.14,.125,2.32,.098,dusk);
+        lamp(xx,6.24,k*22.14,.23,.11,.11,0xffd287)
+      }
+      for(let t=0;t<7;t++){
+        box(k*26.03,1.08+t*.34,j*5,.11,.128,1.55,dusk)
+      }
+      for(let m=0;m<3;m++){
+        pipe(k*(26.26+m*.1),3,j*6.53,.13,5.7,steel)
+      }
+    }
+    for(let j=-7;j<7;j++){
+      beam([j,6.91,z-k*1.15],[j+.51,7.68,z-k*1.15],.093,steel);
+      beam([j+.51,7.68,z-k*1.15],[j+1,6.91,z-k*1.15],.093,steel);
+      box(j+.5,6.2,z-k*1.06,.08,.48,.17,dusk);
+      if(j%3!==0)lamp(j+.5,6.145,z-k*1.12,.65,.059,.067,0xffdda7)
+    }
+    box(0,7.7,z-1.15*k,14.25,.21,.23,slate);
+    box(0,6.91,z-1.15*k,14.6,.14,.24,steel);
+    for(let j of [-1,1]){
+      if(j===1)for(let i=-4;i<5;i++){
+        const x=k*5.45,zz=i*5;
+        if(i===0)continue;
+        const paint=i%2===0?0xffac4c:0x96e7ff;
+        box(x,.017,zz,.24,.038,.44,slate);
+        lamp(x,.044,zz,.096,.027,.31,paint)
+      }
+      box(k*25.8,.062,j*13,.45,.13,23,dusk)
+    }
+  }
   bake();
   // Cargo shells and power modules. Shared dimensions drive the collisions.
+  // Pressed corners include both the edge bevel and the tighter top lip.
+  const castings=new Map();
+  function cast(x,y,z,w,h,d,c,b=.095){
+    const r=min(b,w*.2,h*.27,d*.2),t=r*.36;
+    const key=[w,h,d,r].join(',');
+    if(!castings.has(key)){
+      const positions=[],indices=[];
+      for(const [y0,inset] of [[-h/2,t],[t-h/2,0],[h/2-t,0],[h/2,t]]){
+        const a=w/2-inset,b=d/2-inset;
+        for(const [u,v] of [[-a+r,-b],[a-r,-b],[a,-b+r],[a,b-r],[a-r,b],[-a+r,b],[-a,b-r],[-a,-b+r]])
+          positions.push(u,y0,v)
+      }
+      for(let i=0;i<24;i++){
+        const j=i%8===7?i-7:i+1;
+        indices.push(i,i+8,j,j,i+8,j+8)
+      }
+      for(let i=1;i<7;i++)indices.push(0,i,i+1,24,25+i,24+i);
+      const raw=new T.BufferGeometry();
+      raw.setAttribute('position',new T.Float32BufferAttribute(positions,3));raw.setIndex(indices);
+      const flat=raw.toNonIndexed();flat.computeVertexNormals();castings.set(key,flat)
+    }
+    part(castings.get(key),x,y,z,1,1,1,c)
+  }
   function crate(x,z,w,d,h,c){
     walls.push({x,z,w:w*.5,d:d*.5,h});
-    box(x,h/2,z,w-.08,h,d-.08,slate);
-    box(x,h*.52,z,w,h*.74,d,c);
-    box(x,h-.07,z,w+.025,.14,d+.025,ice);
-    box(x,.115,z,w+.025,.23,d+.025,steel);
+    cast(x,h/2,z,w-.1,h-.04,d-.1,dusk,.17);
+    cast(x,h*.52,z,w-.04,h*.754,d-.04,c,.18);
+    cast(x,h-.092,z,w+.02,.184,d+.02,0x657079);
+    cast(x,.118,z,w+.04,.22,d+.04,steel);
+    cast(x,h+.006,z,w*.82,.023,d*.78,slate);
+    box(x,h+.022,z,w*.71,.022,d*.66,c);
     for(let k of [-1,1]){
       for(let j of [-1,1]){
-        box(x+k*(w/2-.21),h/2,z+j*(d/2-.18),.52,h+.04,.46,slate);
-        box(x+k*(w/2-.21),h*.72,z+j*(d/2-.18),.54,.22,.48,ice)
+        const xx=x+k*(w/2-.205),zz=z+j*(d/2-.186);
+        cast(xx,h/2,zz,.49,h+.06,.47,0x353e42,.09);
+        cast(xx,h*.8,zz,.51,.13,.485,0x838682,.052);
+        for(const yy of [.18,h-.142]){
+          box(xx,yy,zz+j*.239,.22,.14,.018,dusk);
+          box(xx,yy,zz+j*.251,.12,.07,.017,steel)
+        }
       }
       const a=z+k*(d*.5+.016),b=x+k*(w*.5+.016);
       for(let j of [-1,1]){
-        box(x+j*w*.265,h*.48,a,.135,h*.72,.055,steel);
-        box(b,h*.49,z+j*d*.263,.055,h*.72,.135,steel);
+        let xx=x+j*w*.263,zz=z+j*d*.256;
+        box(xx,h*.51,a,.16,h*.81,.127,0x252b2c);
+        box(xx,h*.51,a+k*.07,.077,h*.72,.036,grey);
+        box(b,h*.49,zz,.115,h*.76,.16,steel);
+        box(x,h+.045,z+j*d*.256,w*.72,.042,.078,dusk);
+        box(xx,h+.04,z,.19,.085,d*.95,0x384550);
+        for(let yy of [h*.29,h*.74]){
+          box(xx,yy,a+.085*k,.21,.139,.061,slate);
+          box(xx,yy,a+.116*k,.155,.052,.033,0xb9b4a6)
+        }
+        box(x+j*w*.385,h*.46,a-.025*k,.185,h*.39,.063,0x2a343b);
+        for(let i=-1;i<=1;i++)box(x+j*w*.385,h*.46+i*h*.087,a+.012*k,.134,.042,.031,grey)
       }
-      box(x,h*.67,a,w*.3,.19,.054,slate);
-      box(b,h*.68,z,.054,.16,d*.32,slate);
-      box(x-.17,h*.67,a+k*.035,w*.12,.072,.042,0x68e6fa);
+      box(x,h*.67,a,w*.38,.27,.085,0x262f37);
+      box(b,h*.68,z,.044,.16,d*.32,slate);
+      lamp(x-.075*w,h*.67,a+k*.05,w*.155,.038,.042,0x84f1ff);
+      for(let i=0;i<4;i++)box(x+w*.124-.067*i,h*.67,a+k*.05,.038,.089,.022,grey);
       for(let i=-1;i<=1;i++){
-        box(x+.27*i,h*.34,a,.12,.27,.04,ice,turn(-.53));
-        box(b,h*.36,z+.27*i,.04,.12,.22,ice)
+        box(x+.156*i,h*.37,a,.074,.18,.042,ice,turn(-.53));
+        box(b,h*.36,z+.145*i,.04,.09,.13,ice)
       }
+      box(x,h*.18,a,w*.438,.035,.05,slate)
     }
   }
   for(let k of [-1,1]){
@@ -227,6 +351,8 @@ function city(scene){
   crate(-3.2,-15,4.2,2.11,1.34,fire);
   crate(3,18.8,4.3,1.92,1.41,steel);
   bake();
+  casting=false;
+  for(const l of lamps)box(...l);bake(scene,glow);
   // AO and shadows are painted together on the deck texture, including in low quality.
   const deck=canvasMap(2048,2048,(a,W,H)=>{
     const scale=W/54;
@@ -238,11 +364,11 @@ function city(scene){
     function letters(text,x,z,h,col){
       a.font='italic '+h+'px Russo';a.textAlign='center';a.fillStyle=col;a.fillText(text,x,z)
     }
-    rect(-27,-27,54,54,'#637789');
+    rect(-27,-27,54,54,'#222b30');
     for(let i=-9;i<9;i++)for(let j=-9;j<9;j++){
       const x=i*3,z=j*3;
-      rect(x+.016,z+.016,2.968,2.968,abs(i+.5)>7||abs(j+.5)>7?'#8497a9':pick(['#becbd3','#becbd3','#c4ced6','#bcc6cf','#c6d1dc']));
-      rect(x+.03,z+.03,2.94,.034,'#fff9');
+      rect(x+.016,z+.016,2.968,2.968,abs(i+.5)>7||abs(j+.5)>7?'#8497a9':pick(['#87969b','#869398','#829396','#828b91','#8a9699']));
+      rect(x+.03,z+.03,2.94,.034,'#ffffff50');
       for(let k of [.18,2.82])for(let u of [.18,2.82])rect(x+k-.031,z+u-.031,.062,.062,'#697886')
     }
     for(let i=0;i<4;i++){
@@ -264,7 +390,7 @@ function city(scene){
       }
       rect(-15.02,6,.14,10,'#f8fbff');
     }
-    ring(6.6,.16,'#fff');ring(6.04,.64,'#ff6716');ring(5.51,.1,'#ff6716');ring(4.45,.06,'white');
+    ring(6.6,.16,'#fff');ring(6.04,.64,'#e88836');ring(5.51,.1,'#e88836');ring(4.45,.06,'white');
     for(let i=0;i<72;i++){
       a.rotate(tau/72);
       rect(-.06,6.72,.12,i%6?.21:.49,'#fff')
@@ -274,33 +400,21 @@ function city(scene){
     for(let i=0;i<32000;i++)rect(rand()*54-27,rand()*54-27,rand()*.065,.022,i%2?'#273b4c20':'#ffffff30');
     for(const {x,z,w,d,h} of walls){
       const l=x-w,r=x+w,t=z-d,b=z+d;
-      a.shadowColor='#0d254abd';a.shadowBlur=16;rect(l,t,2*w,2*d,'#334861');
+      a.shadowColor='#0d254abd';a.shadowBlur=28;rect(l,t,2*w,2*d,'#334861');
       a.shadowBlur=0;
-      const dx=.64*h,dz=.45*h;
-      a.fillStyle='#17356b58';a.beginPath();
-      for(let p of [[l,t],[r,t],[r+dx,t+dz],[r+dx,b+dz],[l+dx,b+dz],[l,b]])a.lineTo(...p);
-      a.fill()
     }
+    a.save();
+    a.setTransform(1,0,0,1,0,0);
+    a.globalAlpha=.39;a.filter='blur(2.6px)';
+    a.drawImage(shadeMask,0,0,W,H);a.restore()
   });
-  const plane=new T.Mesh(new T.PlaneGeometry(54,54),new T.MeshBasicMaterial({map:deck}));
-  plane.rotation.x=-PI/2;scene.add(plane);
-  const fleet=[];
-  for(let i=0;i<5;i++){
-    const m=new T.Group();scene.add(m);
-    box(0,0,0,4,.93,1.28,ice);box(.34,.65,0,1.75,.43,1.25,steel);
-    for(let k of [-1,1]){
-      beam([0,0,0],[-1.6,.3,k*2.58],.27,grey,.65);
-      box(-1.55,.4,k*2,2,.41,.46,fire);
-      box(-4.9,.45,k*2,4.68,.062,.076,ice)
-    }
-    bake(m);fleet.push(m)
-  }
-  return (time,eye)=>{
-    sky.position.copy(eye);rotor.rotation.z=-time*.094;
-    for(let i=0;i<fleet.length;i++){
-      const a=time*.067+i*2.53;
-      fleet[i].position.set(sin(a)*73,19+sin(i*9)*10+sin(time*.6+i),cos(a)*73);
-      fleet[i].rotation.y=a
-    }
-  }
+
+  lit.addDeck(deck);
+  const traffic=makeAirTraffic(scene);
+  const update=(time,eye)=>{
+    lit.sky.position.copy(eye);rotor.rotation.z=-time*.052;
+    traffic(time);lit.uniforms.clock.value=time
+  };
+  update.reflection=lit.reflection;
+  return update
 }

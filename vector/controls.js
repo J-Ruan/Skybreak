@@ -44,11 +44,11 @@ function openScreen(id){
   if(id==='settings'){
     const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
     words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效');
-    words+='<label class="row">画面精度<select data-opt="quality">'+['auto','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','细腻','流畅'][i]+'</option>').join('')+'</select></label>';
+    words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
     for(let [k,v] of [['mute','全部静音'],['shake','镜头晃动'],['assist','触屏与键盘辅助瞄准']]){
       words+='<label class="row">'+v+'<input type="checkbox" data-opt="'+k+'" '+(pref[k]?'checked':'')+'></label>'
     }
-    words+=btn('back','完成',true)
+    words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('back','完成',true)
   }
   if(id==='guide'){
     words+='<p>守住云港，击破五波无人机。命中发光核心可造成额外伤害。躲开红色能量弹，护盾会在脱离攻击后恢复。青色十字能修复生命。</p>';
@@ -98,7 +98,7 @@ async function start(){
   lock();
   try{
     if(!live){
-      await Promise.all([$('#backdrop').decode(),document.fonts.ready,new Promise(requestAnimationFrame)]);
+      await Promise.all([$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),document.fonts.ready,new Promise(requestAnimationFrame)]);
       build();live=true
     }
     resetGame();render(.016);proceed()
@@ -137,7 +137,10 @@ content.oninput=e=>{
   const n=e.target,k=n.dataset.opt;if(!k)return;
   pref[k]=n.type==='checkbox'?n.checked:n.type==='range'?+n.value:n.value;
   if(k==='music'||k==='fx'){pref.mute=false;$('[data-opt=mute]').checked=false}
-  if(k==='quality'){density=1;resize()}
+  if(k==='quality'){
+    density=1;resize();
+    if(state==='paused'&&live)render(0)
+  }
   sync();save()
 };
 const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyF:'fire'};
@@ -246,7 +249,7 @@ function loop(now){
       samples++;cost+=min(elapsed,.25);
       if(samples>42){
         const avg=cost/samples;
-        const newDensity=clamp(density+(avg>.033?-.13:avg<.019?.06:0),low?.75:.64,1);
+        const newDensity=clamp(density+(avg>.033?-.085:avg<.019?.04:0),low?.89:.82,1);
         if(newDensity!==density){density=newDensity;resize()}
         samples=cost=0
       }

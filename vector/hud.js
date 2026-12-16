@@ -2,7 +2,7 @@
 function drawHUD(){
   const a=ctx,mob=touch(),vertical=W<H,small=H<540;
   const sc=clamp(min(W/1370,H/789),vertical?.75:.63,1.75),w=W/sc,h=H/sc,c=w/2,b=h/2;
-  const aqua='#57f7ff',orange='#ff551a',white='#fff',red='#ff244d',dark='#081c33e8',thin='#b3cdf0';
+  const aqua='#57f7ff',orange='#ff551a',white='#fff',red='#ff244d',dark='#071b24da',thin='#b3cdf0';
   function text(txt,x,y,size,col=white,align='center',zh=false,shade=false){
     a.textAlign=align;a.textBaseline='middle';a.font=zh?'900 '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif':size+'px Russo, sans-serif';
     if(shade){a.strokeStyle='#071831cb';a.lineWidth=3;a.lineJoin='round';a.strokeText(txt,x,y)}
@@ -23,6 +23,22 @@ function drawHUD(){
     return [c*(1+q.x),b*(1-q.y),q.z>1||q.z< -1]
   }
   a.clearRect(0,0,W,H);a.save();a.scale(sc,sc);
+  // Narrow lens ghosts stay attached to the world-space sun direction.
+  if(!low||pref.quality==='high'||pref.quality==='ultra'){
+    const sun=new V(-.58,.44,-.81).normalize();
+    const [x,y,back]=project(p.eye.clone().addScaledVector(sun,275));
+    if(!back&&x>0&&y>0&&x<w&&y<h&&freeRay(p.eye,sun,44)>43){
+      const strength=clamp(min(x,w-x,y,h-y)/130);
+      a.save();a.globalCompositeOperation='lighter';
+      for(let [offset,r,col,alpha] of [[0,123,'#ffb375',.12],[1.43,27,'#a6e5ef',.042],[1.67,49,'#6eddfa',.035],[1.82,14,'#ffd783',.045]]){
+        const u=mix(x,c,offset),v=mix(y,b,offset);
+        const glow=a.createRadialGradient(u,v,0,u,v,r);
+        glow.addColorStop(0,col);glow.addColorStop(.65,col+'7a');glow.addColorStop(1,col+'00');
+        a.globalAlpha=alpha*strength;a.fillStyle=glow;a.fillRect(u-r,v-r,r*2,r*2)
+      }
+      a.restore()
+    }
+  }
   if(p.pain||p.heal||p.pulse||p.dash){
     a.save();a.translate(c,b);a.scale(c,b);
     const g=a.createRadialGradient(0,0,.53,0,0,1.31);
@@ -56,7 +72,7 @@ function drawHUD(){
   // Compass mini-radar, locked to heading
   const rad=vertical?45:small?52:65;
   const cx=rad+26,cy=rad+24;
-  a.save();a.translate(cx,cy);a.beginPath();a.arc(0,0,rad,0,tau);a.fillStyle='#061e39bc';a.fill();a.clip();
+  a.save();a.translate(cx,cy);a.beginPath();a.arc(0,0,rad,0,tau);a.fillStyle='#061820b0';a.fill();a.clip();
   ring(0,0,rad*.54,'#c4edff39',1);ring(0,0,rad-1,'#f4fbffa0',2);
   a.beginPath();a.moveTo(0,0);a.arc(0,0,rad,-2.29,-.85);a.fillStyle='#afeeff22';a.fill();
   a.rotate(-p.yaw);const meters=rad/32;
@@ -89,7 +105,7 @@ function drawHUD(){
   const xp=w-((W*.02+(small?41:W*.03+14))/sc);
   if(vertical)text(fmt(s.score),w-24,94,19,white,'right',false,true);
   else{
-    skew(xp-159,head,159,44,dark);text('得分',xp-139,head+22,14,thin,'left',true);
+    skew(xp-169,head,169,44,dark);text('得分',xp-152,head+22,14,thin,'left',true);
     text(fmt(s.score),xp-18,head+23,23,white,'right')
   }
   if(s.comboT&&s.combo>1)text('×'+s.combo+' 连破',vertical?w-25:xp-16,vertical?129:head+69,20,'#ffdf89','right',true,true);
@@ -155,10 +171,11 @@ function drawHUD(){
     text(clear?'空 域 肃 清':s.wave===5?'最终波 · 主宰降临':'第 '+s.wave+' 波   /   击破 '+s.queue.length+' 架',c,y,19,white,'center',true);
     a.globalAlpha=1
   }
-  if(s.time<6&&s.wave===1&&!mob){
+  if(s.time<5&&s.wave===1&&!mob&&p.aim<.2){
     const help=document.pointerLockElement===cv?'WASD 移动   ·   左键开火   ·   右键聚焦   ·   Q 切换   ·   Esc 暂停':'拖动环视   ·   点击开火   ·   方向键瞄准   ·   F 连发   ·   P 暂停';
     if(!vertical){
-      skew(c-231,y-117,462,35,'#081c33b3');
+      a.globalAlpha=clamp(5-s.time);
+      skew(c-231,y-117,462,35,'#07151ab3');
       text(help,c,y-100,14,white,'center',true)
     }
   }

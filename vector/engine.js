@@ -23,7 +23,7 @@ const skills=[
 ];
 const p={},s={},input={},enemies=[],shots=[],effects=[],numbers=[],packs=[];
 const cv=$('#world'),hud=$('#hud'),ctx=hud.getContext('2d');
-let state='menu',W,H,scale=1,low=false,display,scene,camera,environment,rig,glyph;
+let state='menu',W,H,scale=1,low=false,display,scene,camera,environment,rig,glyph,vfx;
 let lastFrame=0,density=1;
 const forward=()=>new V(sin(p.yaw)*cos(p.pitch),sin(p.pitch),-cos(p.yaw)*cos(p.pitch));
 const sideVec=()=>new V(cos(p.yaw),0,sin(p.yaw));
@@ -36,15 +36,26 @@ function resize(){
   ctx.setTransform(scale,0,0,scale,0,0);
   if(!display)return;
   const auto=pref.quality==='auto';
-  const budget=pref.quality==='low'?450000:auto?(low?670000:1710000):3000000;
-  display.setPixelRatio(min(devicePixelRatio,2,sqrt(budget/W/H))*(auto?density:1));
+  const budget=pref.quality==='low'?560000:auto?(low?990000:2800000):pref.quality==='ultra'?8360000:4200000;
+  let pixelTarget=devicePixelRatio;
+  if(pref.quality==='ultra')pixelTarget=max(pixelTarget,1.5);
+  if(pref.quality==='high'&&!display.getContext().getContextAttributes().antialias)pixelTarget=max(pixelTarget,1.16);
+  const fast=pref.quality==='low'||(auto&&low);
+  rig.setLite(fast);
+  rig.scene.environment=fast?null:scene.environment;
+  display.setPixelRatio(min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1));
   display.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()
 }
 function build(){
-  const gl=cv.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'})||cv.getContext('webgl');
+  // The MSAA flag is immutable once the drawing surface is allocated.
+  // Probe on a separate, short-lived WebGL context before choosing it.
+  const probe=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'});
+  const debug=probe?.getExtension('WEBGL_debug_renderer_info');
+  low=!!debug&&/swiftshader|software|llvmpipe/i.test(probe.getParameter(debug.UNMASKED_RENDERER_WEBGL));
+  probe?.getExtension('WEBGL_lose_context')?.loseContext();
+  const aa=!low||pref.quality==='high'||pref.quality==='ultra';
+  const gl=cv.getContext('webgl2',{alpha:false,antialias:aa,powerPreference:'high-performance'})||cv.getContext('webgl');
   if(!gl)throw Error('WebGL');
-  const debug=gl.getExtension('WEBGL_debug_renderer_info');
-  low=debug&&/swiftshader|software|llvmpipe/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
   display=new T.WebGLRenderer({canvas:cv,context:gl});display.autoClear=false;
   scene=new T.Scene();camera=new T.PerspectiveCamera(68,1,.055,480);camera.rotation.order='YXZ';
   environment=city(scene);rig=createRig();
@@ -53,19 +64,13 @@ function build(){
     f.addColorStop(0,'#ffffff');f.addColorStop(.34,'#ffffff8c');f.addColorStop(1,'#ffffff00');
     a.fillStyle=f;a.fillRect(0,0,64,64)
   });
-  const gem=new T.BoxGeometry(.88,.88,.22),base=new T.MeshBasicMaterial({color:0x00b69a});
+  vfx=makeVFX();
+  const cell=vfx.cell(),mount=vfx.mount();
   for(let [x,z] of [[-14,-2],[14,2],[0,-20],[0,22.7]]){
-    const root=new T.Group(),crystal=new T.Mesh(gem,base);
-    root.add(crystal);
-    crystal.rotation.z=PI/4;
-    const rim=new T.Mesh(new T.BoxGeometry(.99,.99,.15),new T.MeshBasicMaterial({color:0x1f4053}));
-    rim.rotation.z=PI/4;root.add(rim);
-    const light=new T.MeshBasicMaterial({color:0xf2ffff});
-    for(let k of [0,1]){
-      const bar=new T.Mesh(new T.BoxGeometry(.68,.2,.25),light);
-      bar.rotation.z=k*PI/2;root.add(bar)
-    }
-    root.position.set(x,1,z);scene.add(root);packs.push({root,pos:root.position,cooldown:0})
+    const root=cell.clone(),base=mount.clone();
+    base.position.set(x,.024,z);
+    root.position.set(x,1,z);
+    scene.add(root,base);packs.push({root,base,pos:root.position,cooldown:0})
   }
   shell=new T.Group();
   const cage=new T.IcosahedronGeometry(4.18,1);
@@ -470,24 +475,27 @@ function tick(dt){
   else if(s.clear>1.38)finishWave()
 }
 // Reuse effect geometry and short-lived meshes across all waves.
-const pool={},shapes={line:new T.BoxGeometry(),bolt:new T.IcosahedronGeometry(.22,1),
-   shard:new T.OctahedronGeometry(1),sphere:new T.IcosahedronGeometry(1,1)};
+const pool={},shapes={line:new T.BoxGeometry(),bolt:new T.SphereGeometry(.067,14,10),
+   shard:new T.OctahedronGeometry(1)};
 function take(name,color){
   pool[name] ||= [];
   let mesh=pool[name].pop();
   if(!mesh){
-    mesh=new T.Mesh(shapes[name],new T.MeshBasicMaterial({transparent:true,depthWrite:false}));
+    mesh=name==='flash'?vfx.sprite('burst',0xffffff):name==='puff'?vfx.sprite('steam',0x485363):
+      new T.Mesh(shapes[name],new T.MeshBasicMaterial({transparent:true,depthWrite:false}));
     mesh.name=name;
     if(name==='bolt'){
-      let glow=new T.Sprite(new T.SpriteMaterial({map:glyph,color:0xff0044,transparent:true,depthWrite:false}));
-      glow.scale.setScalar(1.85);mesh.add(glow);
-      const core=new T.Mesh(new T.SphereGeometry(.11,6,6),new T.MeshBasicMaterial({color:0xfff1ca}));
-      core.position.z=.164;mesh.add(core);
-      const tail=new T.Mesh(shapes.line,new T.MeshBasicMaterial({color:0xff244d}));
-      tail.position.z=-.47;tail.scale.set(.09,.09,.86);mesh.add(tail)
+      const glow=vfx.sprite('plasma',0xffffff);
+      glow.scale.setScalar(1.86);mesh.add(glow);
+      const streak=vfx.sprite('plasma',0xff8974,.72);streak.scale.set(3.8,.09,1);
+      mesh.add(streak);
+      const tail=new T.Mesh(new T.CylinderGeometry(.074,.002,1.26,8),new T.MeshBasicMaterial({
+        color:0xff3b2b,transparent:true,opacity:.65,blending:T.AdditiveBlending,depthWrite:false
+      }));
+      tail.rotation.x=PI/2;tail.position.z=-.63;mesh.add(tail)
     }
   }
-  mesh.material.color.set(color);mesh.material.opacity=1;scene.add(mesh);return mesh
+  mesh.material.color.set(name==='bolt'?0xffffdf:color);mesh.material.opacity=1;scene.add(mesh);return mesh
 }
 function recycle(mesh){pool[mesh.name].push(mesh);scene.remove(mesh)}
 function trail(from,to,c,w,life){
@@ -496,7 +504,12 @@ function trail(from,to,c,w,life){
   effects.push({mesh,life,total:life})
 }
 function nova(at,c,size,life){
-  const mesh=take('sphere',c);mesh.position.copy(at);mesh.scale.setScalar(.02);mesh.material.opacity=.4;
+  const mesh=take('flash',0xffffff);mesh.position.copy(at);mesh.scale.setScalar(.02);
+  mesh.material.rotation=random()*tau;
+  const puff=take('puff',0x49505a);puff.material.rotation=random()*tau;
+  puff.position.copy(at);puff.scale.setScalar(.01);
+  effects.push({mesh:puff,size:size*1.15,life:.96,total:.96});
+  size*=3.8;
   effects.push({mesh,size,life,total:life})
 }
 function splinters(at,c,count,force){
@@ -505,8 +518,8 @@ function splinters(at,c,count,force){
     mesh.position.copy(at);
     const vel=new V().randomDirection().multiplyScalar((.42+random())*force);
     mesh.lookAt(at.clone().add(vel));
-    const r=.015+random()*.044,life=.15+random()*.26;
-    mesh.scale.set(r,r,r*(2+random()*5));effects.push({mesh,life,total:life,vel})
+    const r=.009+random()*.025,life=.18+random()*.32;
+    mesh.scale.set(r,r,r*(4+random()*8));effects.push({mesh,life,total:life,vel})
   }
 }
 function pointText(pos,text,color){
@@ -520,7 +533,10 @@ function updateEffects(dt){
     const k=f.life/f.total;
     mesh.material.opacity=k;
     if(f.vel){f.vel.y-=dt*13;mesh.position.addScaledVector(f.vel,dt)}
-    if(f.size){mesh.scale.setScalar(f.size*(1-k*k));mesh.material.opacity=k*.49}
+    if(f.size){
+      if(mesh.name==='puff'){mesh.position.y+=dt*2.7;mesh.material.opacity=k*.84;mesh.scale.setScalar(f.size*(.38+1.21*(1-k)))}
+      else{mesh.scale.setScalar(f.size*(1.12-k*k));mesh.material.opacity=min(1,k*1.74)}
+    }
   }
   for(let i=numbers.length-1;i>=0;i--){
     let a=numbers[i];a.life-=dt;
@@ -535,9 +551,9 @@ function render(dt){
   camera.position.copy(p.eye);
   camera.rotation.set(p.pitch,-p.yaw,v*(-p.side*.014+sin(s.time*48)*p.pain*.035),'YXZ');
   camera.updateMatrixWorld();
-  environment(s.time,p.eye);
+  environment(s.time,p.eye);vfx.atmosphere(s.time);
   for(let q of packs){
-    q.root.visible=!q.cooldown;q.pos.y=1.04+sin(s.time*3+q.pos.z)*.16;q.root.lookAt(p.eye)
+    q.root.visible=q.base.visible=!q.cooldown;q.pos.y=1.04+sin(s.time*3+q.pos.z)*.16;q.root.lookAt(p.eye)
   }
   shell.visible=surge.visible=false;
   for(const line of links)line.visible=false;
@@ -561,6 +577,7 @@ function render(dt){
   for(let a of shots){a.mesh.position.copy(a.pos);a.mesh.lookAt(a.pos.clone().add(a.vel))}
   rig.update({dt,time:s.time,aspect:W/H,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
     mode:p.mode,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
+  environment.reflection(camera);
   display.clear();display.render(scene,camera);display.clearDepth();display.render(rig.scene,rig.camera);
   drawHUD()
 }

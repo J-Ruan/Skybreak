@@ -1,6 +1,21 @@
 # SKYBREAK · 破空行动
 
+**[🎮 下载写实重制版 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak.zip)** · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak.html) · [下载新旧画质对比页](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak-Compare.html)
+
 在云港 07 号甲板守住五波无人机。击中红色核心有额外伤害，在 3.5 秒内连续击破可以累积倍率。最后一波有护卫机、屏障和贴地冲击波。
+
+## 写实画质版
+
+云港 07 号甲板现为雨后黄昏场景。近景装置、手套和无人机采用新的三维模型，甲板使用分层表面纹理和按日照方向计算的阴影。可在「游戏设置」切换画面精度。
+
+| 档位 | 渲染效果 |
+| --- | --- |
+| 自动 | 根据设备与帧耗时调整分辨率。支持硬件加速的桌面设备在帧率允许时启用实时倒影。 |
+| 超清 | 使用超采样和较高分辨率的实时倒影，适合高性能设备，最大渲染约 836 万像素。 |
+| 高清 | 金属环境反射和实时甲板倒影，最大渲染约 420 万像素。 |
+| 流畅 | 简化近景光照，使用天空反射，降低渲染分辨率，优先保证操作响应。 |
+
+建议开启浏览器硬件加速。只有软件渲染时，高清和超清会明显降低帧率。
 
 ## 打开
 
@@ -37,7 +52,8 @@
 
 - page.html、design.css、controls.js 管理主界面、设置、键鼠触控和暂停。
 - engine.js、hud.js 实现关卡、运动、碰撞、计分和战斗提示。
-- world.js、drones.js、viewmodel.js 生成三维场景、机械敌机和第一人称模型。
+- world.js、traffic.js、drones.js、viewmodel.js 生成三维场景、运输艇、机械敌机和第一人称模型。
+- surfaces.js、effects.js 负责着色、反射、粒子与补给站。
 - audio.js 使用 Web Audio 实时合成配乐和效果音。
-- cover.png、sky.png 是使用图像生成工具创作的封面与天空纹理。
+- cover.png、sky.png、hull.png、grit.png 是使用图像生成工具创作的封面、天空、金属板和地面纹理。
 - Three.js 和 Russo One 字体的许可分别见 THREE-LICENSE.txt 与 russo-license.txt，均随单文件版保留。

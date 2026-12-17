@@ -11,6 +11,7 @@
 - `derive` 从原型、配件、强化次数重算，先做弹匣容量，再加波间强化。refreshGear 同步当前枪、体重档位和护甲读数。syncArms 为旧数组入口提供按手持实例优先的访问器，同型号枪必须用槽位和 uid 操作。ballistics 的飞行弹保存发射瞬间的原型与伤害，20% 退匣、62% 入匣、87% 上膛。无处退余弹时取消动作并保留原数。
 - `fittings.js` 与 viewmodel 共用材质和枪模，按原型缓存实体配件，替代瞄具隐藏原厂镜，弹匣附件跟随原挂点。locker 克隆同一模型。屏幕准星和缩放读 wield，枪体类别独立。N 切换侧挂，激光减小腰射散布，手电在墙面和地坪 shader 上形成光斑。消音器同时修改 AI 听距、枪口碰撞、音量、音调、回声和火光。
 - `pouch.js` 的 transact 对装备、背包、附近容器复制位置数组并试算重量，校验后一次提交。拆分新建 uid，合并保留接收方 uid。脱装、退弹、整理和自动安装分别走 changePart、unload、tidy、applyBag。整理只处理 18 个包格，不移动武器槽。背包状态为 paused / pouch，关闭或失焦会释放输入。搜索和医疗按模拟时钟计。
+- `icons.js` 按物品模板键在 `items.webp` 中定位 224×112 的缩略图。普通构建直接内嵌这张透明图集。改动模型或增减物品时，同步检查 `tileKeys` 和 `icon_studio.js`，在 vector 下依次执行 `python bake_icons.py`、`python build.py`、`python test_icons.py --capture`。图集目前为 8×8，超过 64 项须同步修改生成、定位、样式和测试。制图脚本使用离线 Chromium 和原有枪模，未打包进游戏。
 - `loot.js` 从独立的 32 位 G.seed、站点 id 或击杀序号生成内容。resetLoot 可传复现种子，正式局使用浏览器随机源。每局预生成 15 个区域箱、15 处地面物、3 个装备柜和当前起点补给。另登记原有弹药箱和生命包。Z、D、L、Start 和 drop 分别表示区域箱、地面物、柜、开局箱和新增掉落。6 米空间格索引，38 米内实例化、39 米外回池。实体柜和箱在街机停用，散落包不阻挡行走。
 - 地下柜从候选点向西移 2 米至 (-52,-4,-51)，保留直通暗门的通道。医院、指挥中心和停车场区域箱避开横道。敌人掉落以死亡位置、步兵脚底或空中单位下方的可走面为依据，经导航和动态机关排除检查。地面物可合并到邻近同一袋内，物品仍分开记账。主动丢弃若无可达落点保持原状。
 - `field.accessible` 同时检查距离、高差和首个射线命中。目标自身外壳允许命中。fronts.captureState 为进度和引导提供同一判断。updateIntel 的玩家扫敌只会令无记忆敌人重新巡逻。真实枪声、搜索声、视野和可用侦察仍会触发 AI。战术风暴清除全场敌弹，伤害受 26 米和实体遮挡限制。
@@ -54,6 +55,7 @@ python test_port.py
 python test_fronts.py
 python test_touch.py
 python test_gear.py
+python test_icons.py
 python test_loot.py
 python test_runs.py
 python benchmark.py /tmp/skybreak35.html Skybreak.html

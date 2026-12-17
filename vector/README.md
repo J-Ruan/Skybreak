@@ -1,10 +1,14 @@
 # SKYBREAK · 破空行动测试4 · 黑潮港装备行动
 
-**[下载测试4 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-4-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-4-review/vector/Skybreak.html)　[实机短片](phase4/equipment.mp4)　[实测记录](phase4/TESTS.md)　[开发交接](HANDOFF.md)
+**[下载测试4 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-4-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-4-review/vector/Skybreak.html)　[图标更新前的实机短片](phase4/equipment.mp4)　[实测记录](phase4/TESTS.md)　[开发交接](HANDOFF.md)
 
 这是承接 3.5 的第四阶段验收包。解压后用开启硬件加速的现代浏览器打开 `Skybreak.html`，无需安装、服务器或网络。单文件包含贴图、字体、合成音效、Three.js 和许可。推荐桌面横屏，手机可使用独立触控键。
 
-![战术背包与出发补给](phase4/inventory.jpg)
+**战术背包**　按 **B** 或 **Tab** 打开。62 种物品各有一张图标。青框表示手持武器，橙框表示当前选中物品。格子下沿显示名称、堆叠数量、余弹或耐久，点选后可查看详细效果和操作。枪械图标显示基础型号，右上角标注改装件数，手持枪的具体配件见左栏。
+
+![背包满载时的图标与物品详情](phase4/pack.jpg)
+
+上图使用测试物品填满 18 格。[查看实际出发补给与初始背包](phase4/inventory.jpg)
 
 ## 两分钟试一遍
 

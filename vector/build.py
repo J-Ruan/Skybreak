@@ -9,8 +9,9 @@ def data(b,kind):
 def webp(name):
     return data(subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/(name+'.png')),'-c:v','libwebp','-quality','93' if name in ('cover','sky') else '86','-f','webp','-']),'image/webp')
 html=read('page.html').replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css')+'\n'+read('equipment.css'))
-scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','pouch','controls']
+scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','controls']
 html=html.replace('<!--CODE-->','\n'.join('<script>\n'+read(n+'.js')+'\n</script>' for n in scripts))
+html=html.replace('ITEMS_URI',data((folder/'items.webp').read_bytes(),'image/webp'))
 html=html.replace('FONT_URI',data((folder/'russo.ttf').read_bytes(),'font/ttf'))
 for f in ['cover','sky','grit','hull']:
     html=html.replace(f.upper()+'_URI',webp(f))

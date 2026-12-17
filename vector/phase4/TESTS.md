@@ -1,8 +1,23 @@
 # 破空行动测试4 · 验收实测
 
-[下载 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-4-review/vector/Skybreak.zip) · [16 秒实机短片](equipment.mp4) · [操作路径](../README.md) · [复现命令与兼容表](../HANDOFF.md) · [原始检查输出](checks.txt) · [逐波记录](campaigns.jsonl) · [性能原始数据](performance.txt)
+[下载 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-4-review/vector/Skybreak.zip) · [图标更新前的 16 秒实机短片](equipment.mp4) · [操作路径](../README.md) · [复现命令与兼容表](../HANDOFF.md) · [原始检查输出](checks.txt) · [逐波记录](campaigns.jsonl) · [性能原始数据](performance.txt)
 
-## 离线包与基线
+## 背包图标更新
+
+| 当前文件 | 字节 | SHA-256 |
+|---|---:|---|
+| Skybreak.html | 3,945,604 | `6a35c7e327fda992cfc949438454b978cc425126435ead91064799c32a8169b5` |
+| Skybreak.zip | 2,347,693 | `54de5fd152dec1d43706287859570e7a69ab333a63ecdef9b99371eea30dc87b` |
+
+- [初始背包](inventory.jpg) 由搜索码头的出发补给触发。[满包截图](pack.jpg) 使用测试脚本填满 18 格并给护甲板设置部分损耗。两张截图均来自新版离线 HTML。
+- `test_icons.py` 在断网的 Chromium 内解码图集，逐一比对 62 个物品键、显示名称和图片位置，检查图块有内容且互不重复。点选拾取、鼠标拖动、拆卸和装回 4 倍镜后，对应格位的图标均同步更新。
+- 满包测试覆盖 1920×1080、1600×900、1366×768、1280×720、1024×768、844×390、390×844 和 360×720。检查物品名称与数量未被截断，前五种尺寸还验证了背包主区域无纵向滚动。横竖屏点按使用触控模拟，未测试实体手机。
+- 新版重跑 test_game、test_port、test_fronts、test_touch、test_gear、test_loot 和 test_icons，共 395 条 PASS。另跑 [test_runs](icon-runs.jsonl)，七处起点均完成标准战术推进五波。ZIP 只含单文件 HTML，已与独立文件逐字节核对。
+- [图标检查与性能记录](icon-checks.txt) 包含 960×540 高清档 SwiftShader 测量。在指挥中心 L2 连续开关背包 20 次，打开并强制页面布局的耗时中位数为 4.85 毫秒。开关前后 Three.js 均报告 222 个几何体和 46 张纹理。该计数不包含浏览器解码的 CSS 图集，耗时也不含合成与屏幕显示。
+
+## 图标更新前的离线包与基线
+
+以下保留 `72d7814` 的阶段验收记录与短片，背包截图已更新。
 
 使用方向明确的 `refs/heads/skybreak-test-3-5` 和 `refs/tags/skybreak-test-3-5` 复核起点，两者均为 `1337a3b7b014ea47fbc5f750bc02579cd9450e07`。3.5 压缩包 SHA-256 与任务书一致。先用独立保留的 3.5 HTML 运行原测试，基础 31 项、港区 92 项、推进 90 项、触屏 2 种尺寸及战术和街机两路线五波脚本通过。随后以任务书第 03 节为审查依据复现并修复。
 

@@ -90,7 +90,7 @@ function openScreen(id){
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
     if(s.tactical){
       const r=G.counts;
-      words+=rows([['搜索 / 拾取 / 丢弃',r.search+' / '+r.pick+' / '+r.drop],['治疗 / 维修',r.heal+' / '+r.repair],['护甲吸收',r.absorbed],['携带估值',burden('value')]])
+      words+=rows([['搜箱数 / 拾取次数 / 丢弃次数',r.search+' / '+r.pick+' / '+r.drop],['治疗 / 维修',r.heal+' / '+r.repair],['护甲吸收',r.absorbed],['携带估值',burden('value')]])
     }
     words+=btn('restart','再来一次',true)+btn('menu','返回主菜单')
   }

@@ -110,7 +110,7 @@ function itemCost(o,measure='kg'){
   const d=def(o);
   let sum=d[measure]*o.n;
   if(d.max&&measure==='value')sum=round(sum*(.18+.82*o.hp/d.max));
-  if(o.mods)sum+=catalog[caliber(d.gun)][measure]*o.rounds+Object.values(o.mods).reduce((v,m)=>v+itemCost(m,measure),0);
+  if(o.mods)sum+=catalog[caliber(d.gun)][measure]*(o.rounds-(o.aidAmmo||0))+Object.values(o.mods).reduce((v,m)=>v+itemCost(m,measure),0);
   return sum
 }
 function burden(measure='kg',bag=G.bag,slots=G.slots){
@@ -188,7 +188,7 @@ function syncArms(){
 function initGear(){
   Object.assign(G,{serial:0,bag:Array(18).fill(null),slots:{main:null,second:null,side:null,head:null,body:null,plate:null},
     active:'main',arcade:guns.map((g,i)=>derive(i,bench.read(i))),drag:1,tier:0,kg:0,med:null,hit:null,boost:0,
-    counts:{search:0,heal:0,absorbed:0,drop:0,pick:0,cache:0,station:0,repair:0,backup:0},choices:0,emergency:0,dry:false,packedAmmo:false});
+    counts:{search:0,heal:0,absorbed:0,drop:0,pick:0,cache:0,station:0,repair:0,backup:0,inUnits:0,outUnits:0},choices:0,emergency:0,rescueCD:0,dry:false,packedAmmo:false});
   if(s.tactical){
     const id=p.mode;
     G.slots.main=makeItem('w'+id,1,bench.read(id));G.slots.side=makeItem('w14');
@@ -236,11 +236,11 @@ function regionHit(at){
   const dx=at.x-mix(p.pos.x,p.eye.x,h),dz=at.z-mix(p.pos.z,p.eye.z,h);
   return abs(dx*cos(p.yaw)+dz*sin(p.yaw))>.246?'手臂':h<.53?'腹部':'胸部'
 }
-function protectedDamage(amount,zone){
+function armorDamage(slots,amount,zone){
   const raw=round(amount*({'头部':2,'胸部':1,'腹部':.9,'手臂':.65,'腿部':.7}[zone]||1));
   let damage=raw,broken=false;
   const protect=(slot,portion)=>{
-    const item=G.slots[slot];
+    const item=slots[slot];
     if(!item?.hp)return;
     const soak=min(item.hp,round(damage*min(.92,def(item).rate*portion)));
     item.hp-=soak;damage-=soak;broken||=!item.hp
@@ -250,6 +250,10 @@ function protectedDamage(amount,zone){
     const scale=zone==='胸部'?1:zone==='爆炸'?.48:.78;
     protect('plate',scale);protect('body',scale)
   }
+  return {raw,damage,absorbed:raw-damage,broken}
+}
+function protectedDamage(amount,zone){
+  const {raw,damage,broken}=armorDamage(G.slots,amount,zone);
   if(broken)Sound.cue('crack');
   G.hit={zone,broken,absorbed:raw-damage,until:s.time+1.6};
   G.counts.absorbed+=raw-damage;refreshGear();cancelUse('受击中断');

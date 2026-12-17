@@ -88,7 +88,9 @@ function tickMagazine(dt){
   // Return the removed magazine to the pouch, then seat the fresh magazine.
   // A switch before bolt closure must not turn an empty chamber into a ready shot.
   if(prev<.2&&p.reload>=.2){
-    const n=p.ammo[i];p.ammo[i]=0;
+    const w=s.tactical&&activeGun();
+    // Emergency rounds never mix with standard rounds. Ejecting them expires the loan.
+    const n=p.ammo[i]-(w?.aidAmmo||0);if(w)w.aidAmmo=0;p.ammo[i]=0;
     if(s.tactical&&n&&!stow(makeItem(caliber(i),n))){
       p.ammo[i]=n;p.reload=0;notice('无法收回余弹 · 请先腾出背包格位');return
     }
@@ -153,6 +155,7 @@ function spreadFor(g=wield()){
 function shoot(carry=0){
   const mode=p.mode,gun=wield(),spec=weaponSpec[mode];
   if(!p.ammo[mode]||p.chamber[mode])return;
+  if(s.tactical&&activeGun().aidAmmo)activeGun().aidAmmo--;
   p.ammo[mode]--;p.kick=1;s.bullets++;
   const fast=mode===13&&p.rapid;
   p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);

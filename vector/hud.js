@@ -232,7 +232,7 @@ function drawHUD(){
     ring(c,b,24,aqua,3,1-G.med.left/G.med.total);
     text(G.med.name+'   '+G.med.left.toFixed(1)+' s   ·   '+(mob?'再点取消':'K 取消'),c,b+48,16,aqua,'center',true,true)
   }else if(!p.reload&&!p.swap){
-    const hint=s.tactical&&G.packedAmmo?'背包有可用枪械 · 换入主槽或取出弹药':s.tactical&&G.dry?'弹尽 · 长按换弹 3 秒回收手枪弹':
+    const hint=s.tactical&&G.packedAmmo?'背包有可用枪械 · 换入主槽或取出弹药':s.tactical&&G.dry?(G.rescueCD?'应急冷却 '+ceil(G.rescueCD)+' 秒':'弹尽 · 长按换弹 3 秒获得 K9 临时弹'):
       p.supply&&(p.aim<.6||p.interact)?(mob?'长按 ':'按住 F   ')+(s.tactical?(p.supply.type?p.supply.open?'拾取 · ':'搜索 · ':p.supply.root?'拾取 · ':'补给 · ')+p.supply.name:'补充备弹'):p.wall>.8?'枪口受阻':p.canVault?(mob?'跳跃翻越':'空格  翻越'):
       !p.ammo[p.mode]&&!availableAmmo()?'备弹耗尽 · 切枪或补给':
       p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)?(mob?'弹量不足':'弹量不足 · R 换弹'):

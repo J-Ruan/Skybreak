@@ -37,6 +37,7 @@ function transact(from,to,commit=false){
       world.get(ref.bin)[ref.k]=obj
     }
   }
+  let moved=src.n,returned=dst?.n||0;
   write(a,null);
   if(to==='take'){
     if(!applyBag(bag,src))return fail('背包已满 · 可直接交换')
@@ -45,7 +46,7 @@ function transact(from,to,commit=false){
   }else if(!b)return fail('目标不存在或不可达');
   else if(dst&&src.key===dst.key&&def(src).stack>1&&dst.n<def(dst).stack){
     const n=min(def(dst).stack-dst.n,src.n);
-    write(b,{...dst,n:dst.n+n});
+    moved=n;returned=0;write(b,{...dst,n:dst.n+n});
     if(n<src.n)write(a,{...src,n:src.n-n})
   }else{write(a,dst);write(b,src)}
   for(const [k,item] of Object.entries(slots))if(!legalSlot(k,item))return fail('该槽位无法安装');
@@ -59,8 +60,12 @@ function transact(from,to,commit=false){
     const changed=from==='e'+G.active||to==='e'+G.active;
     if(!slots[G.active])G.active=hands.find(k=>slots[k]);
     if(changed){p.empty=!!activeGun().chamber;p.aim=p.heat=p.kick=p.chain=0}
-    if(a.bin&&!b?.bin||!a.bin&&b?.bin&&dst)G.counts.pick++;
-    if(to==='drop'||(!a.bin&&b?.bin)||a.bin&&dst&&!b?.bin)G.counts.drop++;
+    // Count actual crossings, not both nonempty endpoints of a partial merge.
+    if(!!a.bin!==!!(b?.bin||to==='drop')){
+      const give=a.bin?returned:moved,get=a.bin?moved:returned;
+      if(get){G.counts.pick++;G.counts.inUnits+=get}
+      if(give){G.counts.drop++;G.counts.outUnits+=give}
+    }
     refreshGear();
     if(a.bin&&to==='take'&&bench.data.auto&&src.key in parts&&!activeGun().mods[def(src).slot])
       changePart(def(src).slot,src);
@@ -81,6 +86,7 @@ function tidy(){
   G.bag=bag;refreshGear();return ''
 }
 function unload(o){
+  if(o?.aidAmmo)return 'K9 临时弹不可退回 · 换装普通弹时清除';
   if(!canEdit()||!o?.mods||!o.rounds||!G.bag.includes(o)&&!Object.values(G.slots).includes(o))return '无法退弹';
   const bag=G.bag.slice();
   if(!applyBag(bag,makeItem(caliber(def(o).gun),o.rounds)))return '请为子弹腾出空间';
@@ -90,8 +96,10 @@ const suits=o=>def(o).kind==='ammo'?hands.some(k=>G.slots[k]&&caliber(def(G.slot
   o.key in parts?compatible(p.mode,o.key):true;
 function desc(o){
   const d=def(o);
+  if(o.aidAmmo)return 'K9 临时弹 ×'+o.aidAmmo+' · 不计价 · 换弹清除';
   if(o.mods)return catalog[caliber(d.gun)].name+' · '+o.rounds+' / '+derive(d.gun,configOf(o),totalBoost()).mag+(o.chamber?' · 待上膛':'')+' · '+Object.keys(o.mods).length+' 件改装';
-  if(d.max)return '耐久 '+o.hp+' / '+d.max+' · 减伤 '+round(d.rate*100)+'%'+(o.key==='plate'?' · 仅替换':'');
+  if(d.max)return (d.kind==='head'?'头部':d.kind==='plate'?'胸腹板 · 仅替换':'胸腹')+
+    ' · 标称 '+round(d.rate*100)+'% · '+(o.hp?'剩余可吸收 '+o.hp+' / '+d.max:'已破损 · 当前吸收 0');
   if(d.kind==='mod')return (suits(o)?'适配手持枪':'不适配手持枪')+' · '+d.tip;
   if(d.kind==='ammo')return suits(o)?'适配携带武器 · 共享备弹'+(o.key===caliber(p.mode)&&p.reserve[p.mode]<p.mag[p.mode]?' · 备弹不足一匣':''):'未携带适配武器';
   if(d.kind==='med')return d.seconds+' 秒 · '+(d.key==='repair'?'维修防具':d.key==='drink'?'体力 +40 · 25 秒减耗':'恢复 '+d.amount+' · 上限 '+d.limit);
@@ -108,7 +116,7 @@ function renderCell(key,o,title=''){
     return '<button class="cell empty"'+attr+' aria-label="'+(title||'背包格 '+(+slot+1))+'，空">'+empty+'</button>'
   }
   const d=def(o),rarity=grades[d.grade],incompatible=!suits(o);
-  const amount=o.mods?o.rounds+' 发':d.max?o.hp+'/'+d.max:d.stack>1?'×'+o.n:'';
+  const amount=o.mods?(o.aidAmmo?'临 ':'')+o.rounds+' 发':d.max?o.hp+'/'+d.max:d.stack>1?'×'+o.n:'';
   const label=[title,live?'手持':'',d.name,rarity,amount,incompatible?'不适配':''].filter(Boolean).join('，');
   const flags=incompatible?'<em class="mismatch">不适配</em>':
     d.power>1?'<em>'+d.power+'×</em>':o.mods&&Object.keys(o.mods).length?'<em>改 '+Object.keys(o.mods).length+'</em>':'';

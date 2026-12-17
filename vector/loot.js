@@ -247,9 +247,10 @@ function lootTick(dt){
   const dry=[...hands.map(k=>G.slots[k]),...G.bag].every(w=>!w?.mods||(!w.rounds&&!reserveOf(caliber(def(w).gun))));
   G.dry=dry;
   G.packedAmmo=!dry&&hands.every(k=>!G.slots[k]||!G.slots[k].rounds&&!reserveOf(caliber(def(G.slots[k]).gun)));
-  G.emergency=dry&&input.recover&&canEdit()?G.emergency+dt:0;
+  G.rescueCD=max(0,G.rescueCD-dt);
+  G.emergency=dry&&!G.rescueCD&&input.recover&&canEdit()?G.emergency+dt:0;
   if(G.emergency>=3){
-    G.slots.side.rounds=8;G.slots.side.chamber=false;G.emergency=0;G.counts.backup++;
-    movementNoise(36);refreshGear();notice('应急回收 · 手枪 +8');selectSlot('side')
+    G.rescueCD=16;G.slots.side.aidAmmo=G.slots.side.rounds=8;G.slots.side.chamber=false;G.emergency=0;G.counts.backup++;
+    movementNoise(36);refreshGear();notice('K9 临时弹 +8 · 不可退弹 · 冷却 16 秒');selectSlot('side')
   }
 }

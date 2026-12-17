@@ -1,0 +1,603 @@
+测试 4 基线 · ab33eca · test_audit.py --before
+[162, 186, '耐久 0 / 52 · 减伤 33%', 0, 1, 1, 10, None]
+
+测试 5 最终构建 · f0f9f83b42ea
+
+test_game.py
+PASS default loadout
+PASS sprint
+PASS slide
+PASS prone
+PASS lean
+PASS shoulder and inspect
+PASS melee cancels inspect
+PASS mantle starts
+PASS mantle onto concrete
+PASS resupply
+PASS trigger 1
+PASS trigger 2
+PASS trigger 0
+PASS magazine removed
+PASS mid-reload swap
+PASS insert before bolt
+PASS bolt persists across swaps
+PASS bolt released
+PASS scope hold
+PASS MG3
+PASS pause
+PASS resume
+PASS shield stops front
+PASS head exposed
+PASS wood penetration
+PASS concrete stops shot
+PASS smoke blocks sight
+PASS grenade detonates
+PASS carrier deploys
+PASS 14 weapons
+PASS arcade
+PASS arcade shortcut 1
+PASS arcade shortcut 2
+PASS arcade shortcut 3
+PASS arcade shortcut 4
+PASS arcade shortcut 5
+PASS arcade shortcut 6
+PASS arcade shortcut 7
+PASS arcade shortcut 8
+PASS arcade shortcut 9
+PASS arcade shortcut 0
+PASS arcade shortcut -
+PASS arcade shortcut =
+PASS arcade shortcut [
+PASS arcade shortcut ]
+Offline bundle verified
+
+test_gear.py
+PASS workshop before deployment, plans, shortcuts, mouse drag and read-only armory
+PASS P90 ['x2', 67, 3.052, 8.32]
+PASS AUG ['x2', 30, 1.716, 10.24]
+PASS AKM ['x2', 30, 1.95, 10.24]
+PASS SCAR-L ['x2', 30, 1.638, 10.24]
+PASS M249 ['x2', 75, 3.588, 41.440000000000005]
+PASS ARX ['x2', 30, 1.794, 10.24]
+PASS ACE32 ['x2', 30, 1.833, 10.24]
+PASS AA12 ['x2', 20, 2.418, 35.84]
+PASS Uzi ['x2', 25, 1.357, 8.32]
+PASS AMR ['x2', 5, 2.808, 41.440000000000005]
+PASS M24 ['x8', 5, 2.223, 11.84]
+PASS M338 ['x2', 75, 3.744, 41.440000000000005]
+PASS PKM ['x2', 100, 4.056, 41.440000000000005]
+PASS MG3 ['x2', 75, 3.432, 41.440000000000005]
+PASS K9 ['dot', 12, 1.209, 6.72]
+PASS WebAudio voices [40, 65, 88, 110, 137, 159, 184, 207, 233, 256, 283, 307, 331, 355, 378]
+PASS compatibility
+PASS SCAR-L conservation [[30, 40, 30], [30, 40, 40], [40, 30, 40], [30, 40, 30], [30, 40, 30]]
+PASS shot snapshot and recovered weapon
+PASS same model, two identities
+PASS laser hip spread
+PASS rail switch
+PASS cosmetic only
+PASS suppressed 10.24
+PASS sound memory 32
+PASS auto fit once
+PASS disable auto fit
+PASS vault lock
+PASS load thresholds [10.232, [8.460068422493675, 92.87236364563967], 38.732, 6.091249264195445, 86.2507014769281]
+PASS unarmored multipliers
+PASS armor levels head 3
+PASS armor levels body 5
+PASS plate and explosion [17, 14]
+PASS plate replacement
+PASS fall ignores armor
+PASS posture stand [0, 1.9, 0.9999863258039343]
+PASS posture crouch [-4, 1.240099483829563, 0.9999863258039343]
+PASS posture prone [8, 0.6301914310053713, 0.9999863258039343]
+PASS no waste at full HP
+PASS treatment clock paused
+PASS cancel treatment
+PASS hit interrupts
+PASS heal once
+PASS use wrap
+PASS use case
+PASS use drink
+PASS use repair
+PASS full bag rollback
+PASS full swap
+PASS full shrink rollback
+PASS seeded ledger [4085, 391, 459]
+PASS denied storage fallback
+
+test_icons.py
+PASS distinct, populated, offline inventory tiles 62
+PASS icons follow pickup, dragging, detaching and refitting
+PASS full inventory 1600 900
+PASS full inventory 1366 768
+PASS full inventory 1280 720
+PASS full inventory 1024 768
+PASS full inventory 1920 1080
+PASS full inventory 844 390
+PASS full inventory 390 844
+PASS full inventory 360 720
+
+test_touch.py
+PASS touch 844 390
+PASS touch 390 844
+
+test_port.py
+PASS connected 住宅区 145
+PASS connected 雷达站 142
+PASS connected 山地哨所 139
+PASS connected 废弃医院 111
+PASS connected 指挥中心 109
+PASS connected 军事基地 110
+PASS connected 商业街 77
+PASS connected 中央广场 75
+PASS connected 工业厂房 86
+PASS connected 地下停车场 52
+PASS connected 地下隧道 43
+PASS connected 发电站 51
+PASS connected 集装箱区 41
+PASS connected 港口码头 1
+PASS connected 停机坪 41
+PASS continuous 集装箱区 8.29
+PASS continuous 地下停车场 18.4
+PASS continuous 商业街 24.58
+PASS continuous 废弃医院 31.51
+PASS continuous 住宅区 37.89
+PASS continuous 雷达站 45.64
+PASS continuous 指挥中心 52.04
+PASS continuous 中央广场 58.8
+PASS continuous 地下隧道 64.79
+PASS continuous 发电站 73.04
+PASS continuous 停机坪 80.78
+PASS continuous 工业厂房 98.51
+PASS continuous 军事基地 104.25
+PASS continuous 山地哨所 110.57
+PASS continuous 港口码头 140.84
+PASS walk 0,-4,-42 [0, -4, -41.87887971058358]
+PASS walk 0,0,-59 [0, 0, -58.845101548676624]
+PASS walk -40,-4,-43.5 [-40, -4, -43.380447410477636]
+PASS walk -50,-4,-43.5 [-49.87190344944057, -4, -43.49846857256718]
+PASS walk -50,-4,-46 [-49.992860462746485, -4, -45.86057566156939]
+PASS walk -50,0,-65 [-49.99994260812352, 0, -64.84614584411872]
+PASS walk -40,0,-65 [-40.12850198074442, 0, -64.9980229322756]
+PASS walk -31,4,-111 [-31, 4, -110.85953004520887]
+PASS walk -49,4,-111 [-48.84590777405776, 4, -110.99879748177712]
+PASS walk -49,8,-97 [-49, 8, -97.14003540512654]
+PASS walk -49,4,-111 [-49, 4, -110.8442308606912]
+PASS walk -31,4,-111 [-31.154217034190317, 4, -110.9986654302954]
+PASS walk -31,0,-97 [-31.001542056664633, 0, -97.139976335533]
+PASS open window / solid sill
+PASS roof stops fire
+PASS jump under floor
+PASS walk 9,4,-111 [9, 4, -110.85953004520887]
+PASS walk -9,4,-111 [-8.84590777405789, 4, -110.99879748177712]
+PASS walk -9,8,-97 [-9, 8, -97.14003540512654]
+PASS walk -9,4,-111 [-9, 4, -110.8442308606912]
+PASS walk 9,4,-111 [8.845782965809615, 4, -110.9986654302954]
+PASS walk 9,0,-97 [8.998457943335367, 0, -97.139976335533]
+PASS open window / solid sill
+PASS roof stops fire
+PASS jump under floor
+PASS walk 32,4,-135 [32, 4, -134.87574431079528]
+PASS walk 48,4,-135 [47.878400901016754, 4, -134.9990556637594]
+PASS walk 48,0,-122 [47.99884121982829, 0, -122.12387466749442]
+PASS grenade on shutter
+PASS shutter 0 [False, False, False, 39]
+PASS shutter 0.5 [False, False, False, 39]
+PASS shutter 0.65 [True, True, False, 39]
+PASS shutter 1 [True, True, True, 11]
+PASS walk 31,0,-70 [30.850124776316683, 0, -70]
+PASS plate stance
+PASS plate impacts
+PASS plate lowered
+PASS repeat 0
+PASS repeat 1
+PASS repeat 2
+PASS repeat 3
+PASS repeat 4
+PASS repeat 5
+PASS pause
+PASS walk 28,0,-70 [27.84853926958398, 0, -70]
+PASS body interlock
+PASS walk 26,0,-70 [26.154609213986042, 0, -70]
+PASS infantry interlock
+PASS wave persistence
+PASS restart
+PASS closed detour 35
+PASS replanned 12
+PASS living unit entered
+PASS AI route r [-40.92279276577274, 9.22, -98.07720978424481]
+PASS AI route v [20, 1.03, -108.69717999999989]
+PASS AI route r [0, 1.22, -56.69792000000141]
+PASS two-way combat beyond 29
+PASS surge floor isolation
+PASS surge exposed
+PASS air-to-roof impact
+PASS double jump ceiling 3.4800000000000004
+PASS prone lean ADS wall clearance
+CAMPAIGN True {'time': 8.65, 'ammo': 59, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 1, 'kills': 6, 'hits': 12, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 20.72, 'ammo': 41, 'reserve': 113, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 2, 'kills': 14, 'hits': 26, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 35.31, 'ammo': 15, 'reserve': 151, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 3, 'kills': 24, 'hits': 49, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 52, 'ammo': 61, 'reserve': 102, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 4, 'kills': 36, 'hits': 80, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 56.47, 'ammo': 27, 'reserve': 140, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'victory', 'wave': 5, 'kills': 42, 'hits': 114, 'guards': True, 'ring': True, 'remaining': 0}
+CAMPAIGN False {'time': 10.11, 'ammo': 38, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 1, 'kills': 6, 'hits': 13, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 22.17, 'ammo': 72, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 2, 'kills': 14, 'hits': 24, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 37.71, 'ammo': 56, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 3, 'kills': 24, 'hits': 43, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 58.32, 'ammo': 36, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 4, 'kills': 36, 'hits': 69, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 64.22, 'ammo': 58, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'victory', 'wave': 5, 'kills': 42, 'hits': 92, 'guards': True, 'ring': False, 'remaining': 0}
+
+test_fronts.py
+PASS initial objective 0
+PASS initial objective 1
+PASS initial objective 2
+PASS initial objective 3
+PASS initial objective 4
+PASS initial objective 5
+PASS initial objective 6
+PASS bridge -20,4,-88 [-20, 4, -87.87574431079553]
+PASS bridge -20,8,-104 [-20, 8, -103.8581804144753]
+PASS bridge -30,8,-104 [-29.871616231962577, 8, -103.99817926672289]
+PASS bridge -15,8,-104 [-15.13185695590468, 8, -103.99998385674135]
+PASS bridge -15,8,-111 [-15.002481938030995, 8, -110.86823898546494]
+PASS bridge -9,8,-111 [-9.118211587152294, 8, -110.99740512694353]
+PASS bridge -9,8,-112.8 [-9.010732117725105, 8, -112.63634717328182]
+PASS bridge -5,8,-112.8 [-5.147598048768052, 8, -112.79397744920628]
+PASS bridge 8,4,-85 [8, 4, -84.84018037983411]
+PASS bridge 48,4,-85 [47.85186661711885, 4, -84.99940813447536]
+PASS bridge 48,0,-98 [47.99856791950418, 0, -97.87431668890241]
+PASS bridge 39,0,-98 [39.16238477011569, 0, -97.9977319662681]
+PASS rooftop AI path 31
+PASS freight AI path
+PASS reachable power
+PASS reachable scan
+PASS reachable med
+PASS reachable supply
+PASS reachable jam
+PASS reachable crane
+PASS reachable tunnel
+PASS reachable flak
+PASS target -4,0,-1 [-4, 0, -1]
+PASS target -40,0,-1 [-40, 0, -1]
+PASS target -39,-4,-42 [-39, -4, -42]
+PASS target -39,0,-72 [-39, 0, -72]
+PASS target 1,0,-69 [1, 0, -69]
+PASS target 40,0,-69 [40, 0, -69]
+PASS target 37,0,-43 [37, 0, -43]
+PASS target -40,0,-100 [-40, 0, -100]
+PASS target 0,0,-101 [0, 0, -101]
+PASS target 40,0,-105 [40, 0, -105]
+PASS target 12,0,-133 [12, 0, -133]
+PASS target 25,0,-137 [25, 0, -138]
+PASS isolated cell excluded -43,-4,-37 [-43, -4, -39]
+PASS isolated cell excluded -36,-4,-47 [-37, -4, -45]
+PASS isolated cell excluded -47,0,-108 [-47, 0, -106]
+PASS isolated cell excluded 44,9,-77 [44, 4, -85]
+PASS operate med [-37, 0, -103]
+PASS medical repair
+PASS cooldown
+PASS operate supply [37, 0, -110]
+PASS all magazines and reserves
+PASS operate tunnel [-6, -4, -43]
+PASS two physical shutters
+PASS gunshot ping
+PASS lost contact sweep
+PASS stale contact expires
+PASS last target lock
+PASS operate scan [5, 0, -140]
+PASS radar coverage
+PASS operate jam [3, 0, -107]
+PASS reinforcement jam
+PASS operate power [35, 0, -40]
+PASS grid power down
+PASS remote relay shutdown
+PASS operate flak [47, 0, 5]
+PASS flak damage
+PASS event 空侦
+PASS event 断电
+PASS event 增援
+PASS event 伏击
+PASS grid recovery
+PASS operate crane [36, 0, -68]
+PASS cargo blocks initial lane
+PASS cargo interlock 0.37240000000000073
+PASS cargo clearance
+PASS operate crane [36, 0, -68]
+PASS reverse loaded crane
+PASS relay hit by projectiles 8
+PASS dwell required
+PASS capture recedes outside
+PASS capture from inside
+PASS floor-aware directions
+PASS intercept outside -40,0,-104
+PASS aircraft closes on street -40,0,-104
+PASS walk to air firing lane -40,0,-104 [-40, 0, -89.26024061347393]
+PASS intercept outside 40,0,-69
+PASS aircraft closes on street 40,0,-69
+PASS walk to air firing lane 40,0,-69 [40, 0, -54.26024061347398]
+PASS intercept outside -39,-4,-42
+PASS aircraft closes on street -39,-4,-42
+PASS walk to air firing lane -39,-4,-42 [-40.06196404949118, 0, -24.250526366010188]
+ADVANCE True {'time': 16.82, 'ammo': 52, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 1, 'panel': 'upgrade', 'guards': False, 'age': 1682, 'first': 11, 'captures': 1, 'site': {'x': -40, 'y': 0, 'z': -1}, 'event': '', 'hits': 12, 'wall': 0, 'hp': 100, 'kills': 6, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -39.93803835437229, 'y': 0, 'z': -0.7854819652955324}, 'route': [], 'targets': []}
+ADVANCE True {'time': 41.49, 'ammo': 16, 'reserve': 113, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 2, 'panel': 'upgrade', 'guards': False, 'age': 2467, 'first': 252, 'captures': 2, 'site': {'x': -39, 'y': 0, 'z': -72}, 'event': '空侦', 'hits': 28, 'wall': 0, 'hp': 100, 'kills': 15, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -38.93778002676636, 'y': 0, 'z': -71.81628401276001}, 'route': [], 'targets': []}
+ADVANCE True {'time': 73.41, 'ammo': 29, 'reserve': 76, 'counts': {'search': 0, 'heal': 0, 'absorbed': 2, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 3, 'panel': 'upgrade', 'guards': False, 'age': 3192, 'first': 11, 'captures': 3, 'site': {'x': 37, 'y': 0, 'z': -43}, 'event': '增援', 'hits': 50, 'wall': 0, 'hp': 96, 'kills': 26, 'relayHP': 0, 'shotsAtRelay': 4, 'remaining': 0, 'at': {'x': 33.11674789821442, 'y': 0, 'z': -49.9718418145191}, 'route': [], 'targets': []}
+ADVANCE True {'time': 107.8, 'ammo': 20, 'reserve': 39, 'counts': {'search': 0, 'heal': 0, 'absorbed': 13, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 4, 'panel': 'upgrade', 'guards': False, 'age': 3439, 'first': 284, 'captures': 4, 'site': {'x': 40, 'y': 0, 'z': -105}, 'event': '伏击', 'hits': 78, 'wall': 0, 'hp': 74, 'kills': 42, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': 21.100191150387836, 'y': 0, 'z': -96.11221757443109}, 'route': [], 'targets': []}
+ADVANCE True {'time': 120.22, 'ammo': 39, 'reserve': 2, 'counts': {'search': 0, 'heal': 0, 'absorbed': 13, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 5, 'panel': 'victory', 'guards': True, 'age': 1242, 'first': 152, 'captures': 4, 'site': {'x': 12, 'y': 0, 'z': -133}, 'event': '', 'hits': 111, 'wall': 0, 'hp': 86, 'kills': 48, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': 21.932378453232182, 'y': 0, 'z': -96.69175633473557}, 'route': [], 'targets': []}
+ADVANCE False {'time': 11.43, 'ammo': 57, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 1, 'panel': 'upgrade', 'guards': False, 'age': 1143, 'first': 11, 'captures': 1, 'site': {'x': -40, 'y': 0, 'z': -1}, 'event': '', 'hits': 13, 'wall': 0, 'hp': 100, 'kills': 6, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -38.31610667049969, 'y': 0, 'z': -3.7011970792063513}, 'route': [], 'targets': []}
+ADVANCE False {'time': 28.65, 'ammo': 40, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 2, 'panel': 'upgrade', 'guards': False, 'age': 1722, 'first': 98, 'captures': 2, 'site': {'x': -39, 'y': 0, 'z': -72}, 'event': '空侦', 'hits': 29, 'wall': 0, 'hp': 100, 'kills': 15, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -40.70968708461344, 'y': 0, 'z': -77.71176922019679}, 'route': [], 'targets': []}
+ADVANCE False {'time': 50.22, 'ammo': 9, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 3, 'panel': 'upgrade', 'guards': False, 'age': 2157, 'first': 11, 'captures': 3, 'site': {'x': 37, 'y': 0, 'z': -43}, 'event': '伏击', 'hits': 58, 'wall': 0, 'hp': 100, 'kills': 26, 'relayHP': 0, 'shotsAtRelay': 6, 'remaining': 0, 'at': {'x': 37.05820379776347, 'y': 0, 'z': -43.080524403368955}, 'route': [], 'targets': []}
+ADVANCE False {'time': 69.02, 'ammo': 18, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 4, 'panel': 'upgrade', 'guards': False, 'age': 1880, 'first': 303, 'captures': 4, 'site': {'x': 40, 'y': 0, 'z': -105}, 'event': '伏击', 'hits': 86, 'wall': 0, 'hp': 100, 'kills': 42, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': 44.24432060109738, 'y': 0, 'z': -112.08065795178771}, 'route': [], 'targets': []}
+ADVANCE False {'time': 76.54, 'ammo': 34, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 5, 'panel': 'victory', 'guards': True, 'age': 752, 'first': 180, 'captures': 4, 'site': {'x': 12, 'y': 0, 'z': -133}, 'event': '', 'hits': 117, 'wall': 0, 'hp': 100, 'kills': 48, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': 31.557033495750428, 'y': 0, 'z': -118.51374572183322}, 'route': [], 'targets': []}
+
+test_loot.py
+PASS hospital, stealth and storm {'wallAmmo': 0, '-36': {'label': '绕至信标一侧', 'progress': 0}, '-39': {'label': '坚守', 'progress': 1}, 'memory': None, 'remoteKill': False}
+PASS supply at deployment 0 [[0, 0, 14], '出发补给', [1, 0.39, 13]]
+PASS supply at deployment 1 [[25.8, 0, -70], '出发补给', [25, 0.39, -69]]
+PASS supply at deployment 2 [[-40, 0, -90], '出发补给', [-39, 0.39, -91]]
+PASS supply at deployment 3 [[0, 8, -99], '出发补给', [1, 8.39, -100]]
+PASS supply at deployment 4 [[0, -4, -42], '出发补给', [-1, -3.61, -43]]
+PASS supply at deployment 5 [[0, 0, -58], '出发补给', [1, 0.39, -59]]
+PASS supply at deployment 6 [[40, 4, -138], '出发补给', [41, 4.39, -139]]
+PASS independent seed
+PASS 15 sectors
+PASS L9 装备柜 [[-52, -2.96, -51], [-52, -4, -53]]
+PASS owns shell L9
+PASS L4 装备柜 [[6, 5.04, -112], [4, 4, -113]]
+PASS owns shell L4
+PASS L3 装备柜 [[-45, 5.04, -99], [-46, 4, -101]]
+PASS owns shell L3
+PASS Z0 补给箱 [[-44, 0.39, -140], [-46, 0, -140]]
+PASS owns shell Z0
+PASS D0 散落物 [[-49, 0.15, -136], [-51, 0, -137]]
+PASS Z1 保险箱 [[8, 0.39, -138], [6, 0, -138]]
+PASS owns shell Z1
+PASS D1 散落物 [[3, 0.15, -134], [1, 0, -135]]
+PASS Z2 补给箱 [[42, 4.39, -138], [40, 4, -139]]
+PASS owns shell Z2
+PASS D2 散落物 [[37, 4.15, -134], [35, 4, -135]]
+PASS Z3 补给箱 [[-46, 0.39, -106], [-47, 0, -106]]
+PASS owns shell Z3
+PASS D3 散落物 [[-47, 0.15, -106], [-49, 0, -106]]
+PASS Z4 保险箱 [[6, 4.39, -106], [4, 4, -107]]
+PASS owns shell Z4
+PASS D4 散落物 [[1, 4.15, -107], [-1, 4, -108]]
+PASS Z5 补给箱 [[42, 0.39, -112], [40, 0, -113]]
+PASS owns shell Z5
+PASS D5 散落物 [[37, 0.15, -108], [37, 0, -107]]
+PASS Z6 补给箱 [[-42, 0.39, -72], [-44, 0, -72]]
+PASS owns shell Z6
+PASS D6 散落物 [[-47, 0.15, -66], [-49, 0, -66]]
+PASS Z7 补给箱 [[-7, 0.39, -72], [-9, 0, -73]]
+PASS owns shell Z7
+PASS D7 散落物 [[-12, 0.15, -68], [-14, 0, -69]]
+PASS Z8 补给箱 [[42, 0.39, -78], [40, 0, -79]]
+PASS owns shell Z8
+PASS D8 散落物 [[38, 0.15, -74], [38, 0, -75]]
+PASS Z9 保险箱 [[-47, -3.61, -46], [-49, -4, -47]]
+PASS owns shell Z9
+PASS D9 散落物 [[-47, -3.85, -40], [-49, -4, -41]]
+PASS Z10 补给箱 [[9, -3.61, -44], [7, -4, -45]]
+PASS owns shell Z10
+PASS D10 散落物 [[4, -3.85, -40], [2, -4, -41]]
+PASS Z11 补给箱 [[45, 0.39, -44], [43, 0, -45]]
+PASS owns shell Z11
+PASS D11 散落物 [[42, 0.15, -40], [40, 0, -41]]
+PASS Z12 补给箱 [[-39, 0.39, -10], [-41, 0, -11]]
+PASS owns shell Z12
+PASS D12 散落物 [[-45, 0.15, -5], [-47, 0, -5]]
+PASS Z13 补给箱 [[2, 0.39, -22], [0, 0, -23]]
+PASS owns shell Z13
+PASS D13 散落物 [[-3, 0.15, -18], [-5, 0, -19]]
+PASS Z14 补给箱 [[51, 0.39, -10], [49, 0, -11]]
+PASS owns shell Z14
+PASS D14 散落物 [[46, 0.15, -6], [44, 0, -7]]
+PASS cache exposed side [None, 60]
+PASS no cache refill
+PASS 4.9
+PASS 5.1
+PASS floor -4
+PASS floor 4
+PASS floor 8
+PASS closed door
+PASS progress at open door
+PASS closing cancels
+PASS walking away cancels
+PASS finished through opening
+PASS recheck before taking
+PASS storm occlusion
+PASS storm exposed
+PASS cargo obstruction
+PASS cargo moved
+PASS recon jam true
+PASS recon jam false
+PASS first search
+PASS only take once
+PASS return and reopen
+PASS wave persistence
+PASS restart
+PASS medical pickup
+PASS station no shield
+PASS medical limit
+PASS armory quota 144
+PASS single accessible drop 0,13,-110 [0, 8.15, -110]
+PASS single accessible drop -45,6,-109 [-45, 4.15, -109]
+PASS single accessible drop 43,18,-72 [47, 0.15, -72]
+PASS single accessible drop 28,1,-70 [27, 0.15, -70]
+PASS single accessible drop -50,-4,-51 [-50, -3.85, -51]
+PASS single accessible drop 90,8,-200 [53, 4.15, -151]
+PASS single accessible drop 0,-3,-46 [0, -3.1, -47]
+PASS unsafe drop retained
+PASS emergency hold
+PASS no emergency duplication
+PASS death and accounting
+PASS arcade global storm
+PASS arcade regeneration
+PASS arcade wave reset
+
+test_runs.py
+{"drop": 0, "seed": 4700, "lootSeed": 13700, "time": 8.96, "ammo": 47, "reserve": 140, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 1, "panel": "upgrade", "guards": false, "age": 791, "first": 0, "captures": 1, "site": {"x": -4, "y": 0, "z": -1}, "event": "", "hits": 17, "wall": 0, "hp": 100, "kills": 6, "relayHP": null, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -4.000950924377264, "y": 0, "z": -0.6383999754101506}, "route": [], "targets": []}
+{"drop": 0, "seed": 4700, "lootSeed": 13700, "time": 29.54, "ammo": 8, "reserve": 178, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 2, "panel": "upgrade", "guards": false, "age": 2058, "first": 11, "captures": 2, "site": {"x": -39, "y": -4, "z": -42}, "event": "断电", "hits": 36, "wall": 0, "hp": 100, "kills": 14, "relayHP": null, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -38.999999954153836, "y": -4, "z": -41.80298406949226}, "route": [], "targets": []}
+{"drop": 0, "seed": 4700, "lootSeed": 13700, "time": 68.09, "ammo": 33, "reserve": 141, "counts": {"search": 1, "heal": 2, "absorbed": 38, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 3, "panel": "upgrade", "guards": false, "age": 3855, "first": 11, "captures": 3, "site": {"x": 40, "y": 0, "z": -69}, "event": "空侦", "hits": 68, "wall": 2.1317026431748973e-290, "hp": 100, "kills": 25, "relayHP": 0, "shotsAtRelay": 6, "remaining": 0, "at": {"x": 38.36640312890207, "y": 0, "z": -51.63827848822485}, "route": [], "targets": []}
+{"drop": 0, "seed": 4700, "lootSeed": 13700, "time": 99.65, "ammo": 17, "reserve": 104, "counts": {"search": 1, "heal": 4, "absorbed": 44, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 4, "panel": "upgrade", "guards": false, "age": 3156, "first": 307, "captures": 4, "site": {"x": 0, "y": 0, "z": -101}, "event": "伏击", "hits": 113, "wall": 0, "hp": 87, "kills": 41, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -0.05843022170976854, "y": 0, "z": -100.77835450391277}, "route": [], "targets": []}
+{"drop": 0, "seed": 4700, "lootSeed": 13700, "time": 121.68, "ammo": 33, "reserve": 67, "counts": {"search": 1, "heal": 4, "absorbed": 51, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 5, "panel": "victory", "guards": true, "age": 2203, "first": 152, "captures": 4, "site": {"x": 12, "y": 0, "z": -133}, "event": "", "hits": 162, "wall": 0, "hp": 70, "kills": 47, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 18.24538227618167, "y": 0, "z": -92.99999998452668}, "route": [], "targets": []}
+{"drop": 1, "seed": 4701, "lootSeed": 13701, "time": 15.05, "ammo": 49, "reserve": 140, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 1, "panel": "upgrade", "guards": false, "age": 1400, "first": 0, "captures": 1, "site": {"x": 40, "y": 0, "z": -69}, "event": "", "hits": 15, "wall": 0, "hp": 100, "kills": 6, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 40.05014729456229, "y": 0, "z": -68.79336053989405}, "route": [], "targets": []}
+{"drop": 1, "seed": 4701, "lootSeed": 13701, "time": 44.89, "ammo": 14, "reserve": 178, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 2, "panel": "upgrade", "guards": false, "age": 2984, "first": 89, "captures": 2, "site": {"x": -39, "y": 0, "z": -72}, "event": "增援", "hits": 31, "wall": 0, "hp": 100, "kills": 15, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -38.94739632132716, "y": 0, "z": -71.79437884476576}, "route": [], "targets": []}
+{"drop": 1, "seed": 4701, "lootSeed": 13701, "time": 86.28, "ammo": 66, "reserve": 66, "counts": {"search": 1, "heal": 2, "absorbed": 15, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 3, "panel": "upgrade", "guards": false, "age": 4139, "first": 11, "captures": 3, "site": {"x": 37, "y": 0, "z": -43}, "event": "增援", "hits": 61, "wall": 0, "hp": 95, "kills": 26, "relayHP": 0, "shotsAtRelay": 5, "remaining": 0, "at": {"x": 33.1114687739669, "y": 0, "z": -49.99105573045842}, "route": [], "targets": []}
+{"drop": 1, "seed": 4701, "lootSeed": 13701, "time": 112.39, "ammo": 72, "reserve": 29, "counts": {"search": 1, "heal": 2, "absorbed": 21, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 4, "panel": "upgrade", "guards": false, "age": 2611, "first": 286, "captures": 4, "site": {"x": 40, "y": 0, "z": -105}, "event": "增援", "hits": 94, "wall": 0, "hp": 84, "kills": 41, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 40.145602234240656, "y": 0, "z": -104.91995785095392}, "route": [], "targets": []}
+{"drop": 1, "seed": 4701, "lootSeed": 13701, "time": 120.38, "ammo": 15, "reserve": 67, "counts": {"search": 1, "heal": 2, "absorbed": 21, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 5, "panel": "victory", "guards": true, "age": 799, "first": 152, "captures": 4, "site": {"x": 25, "y": 0, "z": -137}, "event": "", "hits": 131, "wall": 0, "hp": 84, "kills": 47, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 40.11763873100378, "y": 0, "z": -105.12738435493627}, "route": [], "targets": []}
+{"drop": 2, "seed": 4702, "lootSeed": 13702, "time": 9.42, "ammo": 45, "reserve": 140, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 1, "panel": "upgrade", "guards": false, "age": 837, "first": 0, "captures": 1, "site": {"x": -40, "y": 0, "z": -100}, "event": "", "hits": 15, "wall": 0, "hp": 100, "kills": 6, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -40, "y": 0, "z": -93.57185985396539}, "route": [], "targets": []}
+{"drop": 2, "seed": 4702, "lootSeed": 13702, "time": 27.94, "ammo": 75, "reserve": 103, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 2, "panel": "upgrade", "guards": false, "age": 1852, "first": 11, "captures": 2, "site": {"x": -39, "y": -4, "z": -42}, "event": "伏击", "hits": 36, "wall": 0, "hp": 100, "kills": 15, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -38.94503601668969, "y": -4, "z": -42.23386491152718}, "route": [], "targets": []}
+{"drop": 2, "seed": 4702, "lootSeed": 13702, "time": 43.47, "ammo": 6, "reserve": 141, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 3, "panel": "upgrade", "guards": false, "age": 1553, "first": 293, "captures": 3, "site": {"x": 1, "y": 0, "z": -69}, "event": "增援", "hits": 65, "wall": 0, "hp": 100, "kills": 26, "relayHP": 0, "shotsAtRelay": 5, "remaining": 0, "at": {"x": -23.344640075146163, "y": 0, "z": -66.00219609840455}, "route": [], "targets": []}
+{"drop": 2, "seed": 4702, "lootSeed": 13702, "time": 67.51, "ammo": 8, "reserve": 104, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 4, "panel": "upgrade", "guards": false, "age": 2404, "first": 11, "captures": 4, "site": {"x": 0, "y": 0, "z": -101}, "event": "伏击", "hits": 103, "wall": 0, "hp": 100, "kills": 41, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -0.9637299471709685, "y": 0, "z": -90.10575922341782}, "route": [], "targets": []}
+{"drop": 2, "seed": 4702, "lootSeed": 13702, "time": 88.8, "ammo": 33, "reserve": 67, "counts": {"search": 1, "heal": 0, "absorbed": 14, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 5, "panel": "victory", "guards": true, "age": 2129, "first": 152, "captures": 4, "site": {"x": 12, "y": 0, "z": -133}, "event": "", "hits": 145, "wall": 0, "hp": 82, "kills": 47, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 13.000349728614403, "y": 0, "z": -93.94923441117521}, "route": [], "targets": []}
+{"drop": 3, "seed": 4703, "lootSeed": 13703, "time": 25.72, "ammo": 48, "reserve": 140, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 1, "panel": "upgrade", "guards": false, "age": 2467, "first": 0, "captures": 1, "site": {"x": 1, "y": 8, "z": -109}, "event": "", "hits": 15, "wall": 0, "hp": 100, "kills": 6, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 5.996174167518079, "y": 0, "z": -101.54097415020428}, "route": [], "targets": []}
+{"drop": 3, "seed": 4703, "lootSeed": 13703, "time": 47.79, "ammo": 0, "reserve": 178, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 2, "panel": "upgrade", "guards": false, "age": 2207, "first": 11, "captures": 2, "site": {"x": -39, "y": 0, "z": -72}, "event": "伏击", "hits": 34, "wall": 0, "hp": 100, "kills": 15, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -39.043930655611156, "y": 0, "z": -75.83748844537638}, "route": [], "targets": []}
+{"drop": 3, "seed": 4703, "lootSeed": 13703, "time": 83.75, "ammo": 0, "reserve": 141, "counts": {"search": 1, "heal": 0, "absorbed": 4, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 3, "panel": "upgrade", "guards": false, "age": 3596, "first": 11, "captures": 3, "site": {"x": 40, "y": 0, "z": -69}, "event": "伏击", "hits": 64, "wall": 0, "hp": 100, "kills": 26, "relayHP": 0, "shotsAtRelay": 5, "remaining": 0, "at": {"x": 18.9633316283023, "y": 0, "z": -42.13330242896589}, "route": [], "targets": []}
+{"drop": 3, "seed": 4703, "lootSeed": 13703, "time": 113.29, "ammo": 17, "reserve": 104, "counts": {"search": 1, "heal": 1, "absorbed": 17, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 4, "panel": "upgrade", "guards": false, "age": 2954, "first": 11, "captures": 4, "site": {"x": 0, "y": 0, "z": -101}, "event": "断电", "hits": 97, "wall": 0, "hp": 100, "kills": 41, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 1.2753966219752364, "y": 0, "z": -91.6891332820551}, "route": [], "targets": []}
+{"drop": 3, "seed": 4703, "lootSeed": 13703, "time": 141.42, "ammo": 41, "reserve": 67, "counts": {"search": 1, "heal": 3, "absorbed": 47, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 5, "panel": "victory", "guards": true, "age": 2813, "first": 152, "captures": 4, "site": {"x": 12, "y": 0, "z": -133}, "event": "", "hits": 134, "wall": 0, "hp": 49, "kills": 47, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 20.672288432922834, "y": 0, "z": -100.70313257454592}, "route": [], "targets": []}
+{"drop": 4, "seed": 4704, "lootSeed": 13704, "time": 14.69, "ammo": 51, "reserve": 140, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 1, "panel": "upgrade", "guards": false, "age": 1364, "first": 137, "captures": 1, "site": {"x": 11, "y": -4, "z": -42}, "event": "", "hits": 15, "wall": 0, "hp": 100, "kills": 6, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 1.000011483367827, "y": -2.5, "z": -49.22397446032777}, "route": [], "targets": []}
+{"drop": 4, "seed": 4704, "lootSeed": 13704, "time": 34.91, "ammo": 10, "reserve": 178, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 2, "panel": "upgrade", "guards": false, "age": 2022, "first": 127, "captures": 2, "site": {"x": -39, "y": 0, "z": -72}, "event": "断电", "hits": 32, "wall": 0, "hp": 100, "kills": 14, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -38.94747818727841, "y": 0, "z": -71.79412885728014}, "route": [], "targets": []}
+{"drop": 4, "seed": 4704, "lootSeed": 13704, "time": 70.7, "ammo": 15, "reserve": 141, "counts": {"search": 1, "heal": 2, "absorbed": 40, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 3, "panel": "upgrade", "guards": false, "age": 3579, "first": 11, "captures": 3, "site": {"x": 37, "y": 0, "z": -43}, "event": "断电", "hits": 66, "wall": 0, "hp": 100, "kills": 24, "relayHP": 0, "shotsAtRelay": 6, "remaining": 0, "at": {"x": 33.03542254163227, "y": 0, "z": -49.96465353781677}, "route": [], "targets": []}
+{"drop": 4, "seed": 4704, "lootSeed": 13704, "time": 109.4, "ammo": 10, "reserve": 104, "counts": {"search": 1, "heal": 2, "absorbed": 51, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 4, "panel": "upgrade", "guards": false, "age": 3870, "first": 11, "captures": 4, "site": {"x": -40, "y": 0, "z": -100}, "event": "空侦", "hits": 107, "wall": 0, "hp": 100, "kills": 40, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -41.00124657353126, "y": 0, "z": -87.13807205483778}, "route": [], "targets": []}
+{"drop": 4, "seed": 4704, "lootSeed": 13704, "time": 137.77, "ammo": 26, "reserve": 67, "counts": {"search": 1, "heal": 4, "absorbed": 89, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 5, "panel": "victory", "guards": true, "age": 2837, "first": 372, "captures": 4, "site": {"x": 25, "y": 0, "z": -137}, "event": "", "hits": 154, "wall": 0, "hp": 77, "kills": 46, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -4.5949787864969345, "y": 0, "z": -118.00007632392918}, "route": [], "targets": []}
+{"drop": 5, "seed": 4705, "lootSeed": 13705, "time": 9.85, "ammo": 28, "reserve": 140, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 1, "panel": "upgrade", "guards": false, "age": 880, "first": 0, "captures": 1, "site": {"x": 1, "y": 0, "z": -69}, "event": "", "hits": 15, "wall": 0, "hp": 100, "kills": 6, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 0.04319585040256689, "y": 0, "z": -67.80470800646569}, "route": [], "targets": []}
+{"drop": 5, "seed": 4705, "lootSeed": 13705, "time": 32.5, "ammo": 67, "reserve": 103, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 2, "panel": "upgrade", "guards": false, "age": 2265, "first": 118, "captures": 2, "site": {"x": -39, "y": -4, "z": -42}, "event": "增援", "hits": 28, "wall": 0, "hp": 100, "kills": 15, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -39.00040014694208, "y": -4, "z": -39.33224377740194}, "route": [], "targets": []}
+{"drop": 5, "seed": 4705, "lootSeed": 13705, "time": 49.83, "ammo": 7, "reserve": 141, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 3, "panel": "upgrade", "guards": false, "age": 1733, "first": 11, "captures": 3, "site": {"x": 1, "y": 0, "z": -69}, "event": "伏击", "hits": 55, "wall": 0, "hp": 100, "kills": 26, "relayHP": 0, "shotsAtRelay": 4, "remaining": 0, "at": {"x": -16.774757054596527, "y": 0, "z": -59.04393191781083}, "route": [], "targets": []}
+{"drop": 5, "seed": 4705, "lootSeed": 13705, "time": 83.26, "ammo": 72, "reserve": 29, "counts": {"search": 1, "heal": 1, "absorbed": 15, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 4, "panel": "upgrade", "guards": false, "age": 3343, "first": 11, "captures": 4, "site": {"x": 0, "y": 0, "z": -101}, "event": "伏击", "hits": 87, "wall": 0, "hp": 95, "kills": 42, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -0.9829675184398083, "y": 0, "z": -89.0086460392596}, "route": [], "targets": []}
+{"drop": 5, "seed": 4705, "lootSeed": 13705, "time": 138.31, "ammo": 26, "reserve": 67, "counts": {"search": 1, "heal": 1, "absorbed": 41, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 5, "panel": "victory", "guards": true, "age": 5505, "first": 152, "captures": 4, "site": {"x": 12, "y": 0, "z": -133}, "event": "", "hits": 125, "wall": 0, "hp": 35, "kills": 48, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 19.97004056349951, "y": 0, "z": -113.43773296116869}, "route": [], "targets": []}
+{"drop": 6, "seed": 4706, "lootSeed": 13706, "time": 22.36, "ammo": 29, "reserve": 140, "counts": {"search": 1, "heal": 0, "absorbed": 0, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 1, "panel": "upgrade", "guards": false, "age": 2131, "first": 0, "captures": 1, "site": {"x": 40, "y": 4, "z": -146}, "event": "", "hits": 15, "wall": 0, "hp": 100, "kills": 6, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 21.11347040488226, "y": 0, "z": -139.56156610508657}, "route": [], "targets": []}
+{"drop": 6, "seed": 4706, "lootSeed": 13706, "time": 63.12, "ammo": 61, "reserve": 103, "counts": {"search": 1, "heal": 1, "absorbed": 24, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 2, "panel": "upgrade", "guards": false, "age": 4076, "first": 11, "captures": 2, "site": {"x": -39, "y": -4, "z": -42}, "event": "伏击", "hits": 34, "wall": 0, "hp": 97, "kills": 15, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": -38.99999995062416, "y": -4, "z": -42.19021629413364}, "route": [], "targets": []}
+{"drop": 6, "seed": 4706, "lootSeed": 13706, "time": 96.24, "ammo": 68, "reserve": 66, "counts": {"search": 1, "heal": 1, "absorbed": 24, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 3, "panel": "upgrade", "guards": false, "age": 3312, "first": 11, "captures": 3, "site": {"x": 37, "y": 0, "z": -43}, "event": "空侦", "hits": 57, "wall": 6.675856563848333e-234, "hp": 100, "kills": 26, "relayHP": 0, "shotsAtRelay": 5, "remaining": 0, "at": {"x": 38.13876379265316, "y": 0, "z": -54.96562735522704}, "route": [], "targets": []}
+{"drop": 6, "seed": 4706, "lootSeed": 13706, "time": 132.82, "ammo": 68, "reserve": 29, "counts": {"search": 1, "heal": 2, "absorbed": 40, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 4, "panel": "upgrade", "guards": false, "age": 3658, "first": 424, "captures": 4, "site": {"x": 40, "y": 0, "z": -105}, "event": "增援", "hits": 95, "wall": 0, "hp": 99, "kills": 41, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 9.980344698901964, "y": 0, "z": -92.9998879632843}, "route": [], "targets": []}
+{"drop": 6, "seed": 4706, "lootSeed": 13706, "time": 173.91, "ammo": 3, "reserve": 67, "counts": {"search": 1, "heal": 2, "absorbed": 48, "drop": 1, "pick": 4, "cache": 0, "station": 0, "repair": 0, "backup": 0, "inUnits": 68, "outUnits": 1}, "wave": 5, "panel": "victory", "guards": true, "age": 4109, "first": 152, "captures": 4, "site": {"x": 12, "y": 0, "z": -133}, "event": "", "hits": 140, "wall": 0, "hp": 100, "kills": 47, "relayHP": 0, "shotsAtRelay": 0, "remaining": 0, "at": {"x": 18.117811253384517, "y": 0, "z": -104.12010737020516}, "route": [], "targets": []}
+
+test_audit.py
+[162, 162, '胸腹 · 标称 33% · 已破损 · 当前吸收 0', 0, 0, 1, 10, 138]
+PASS rescue, real rounds, rollback, all armor slots and boundary accounting
+
+test_assets.py
+balance 撤离成功 [4795, 6155, ['chip', 'metal', 'file']]
+balance 阵亡 [2840, 4200, ['file']]
+balance 超时 [2840, 4200, ['file']]
+balance 放弃 [-1360, 0, []]
+balance free [0, 1360, ['chip']]
+PASS trial and arena preserve the complete record
+PASS mixed ammunition, detachable parts, identity and durability
+PASS ownership audit [490, 510]
+PASS two tabs, quota rollback, interrupted flight, invalid and unavailable storage
+
+test_extraction.py
+0 normal 2 53.67 81 撤离成功 94 1
+1 normal 0 36.36 100 撤离成功 28 5
+2 normal 0 34.21 100 撤离成功 30 7
+3 normal 0 49.23 86 撤离成功 54 3
+4 normal 0 28.15 100 撤离成功 10 8
+5 normal 0 34.63 93 撤离成功 44 5
+6 normal 0 52.55 93 撤离成功 43 2
+28 normal 2 52.47 93 撤离成功 71 2
+29 normal 2 31.38 86 撤离成功 39 3
+30 normal 1 39.13 100 撤离成功 39 5
+31 normal 1 45.83 93 撤离成功 55 2
+32 normal 2 38.12 86 撤离成功 88 1
+33 normal 2 34.13 93 撤离成功 57 1
+34 normal 1 40.11 100 撤离成功 20 7
+56 normal 2 47.46 77 撤离成功 60 0
+57 normal 0 36.57 100 撤离成功 29 5
+58 normal 0 32.7 100 撤离成功 27 6
+59 normal 2 36.41 60 撤离成功 40 4
+60 normal 0 28.68 100 撤离成功 16 8
+61 normal 0 31.91 100 撤离成功 32 5
+62 normal 0 52.66 100 撤离成功 45 2
+walked exits {0, 1, 2}
+0 alt None 9.74 100  0 8
+0 alt 1 18.39 93 撤离成功 6 8
+conditional {'old': 0, 'found': 0, 'bonus': 0, 'loan': 6382, 'spent': 0, 'lost': 0, 'exit': 'B 停机坪', 'elapsed': 18.390000000000075, 'zone': '停机坪', 'id': 'ebf17e653f85a26716034fae742fc7ae', 'reason': '撤离成功', 'before': 0, 'stake': 0, 'after': 0, 'net': 0, 'safe': 0, 'carried': 0}
+2 goal None 7.01 100 pouch 26 6
+opened ['Z3', ['aid', 'wrap', 'aid', 'case', 'aid', 'metal', 'rifle']]
+2 normal 0 46.2 76 撤离成功 54 3
+mission {'old': 0, 'found': 820, 'bonus': 595, 'loan': 6050, 'spent': 0, 'lost': 0, 'exit': 'A 货运通道', 'elapsed': 46.19999999999938, 'zone': '集装箱区', 'id': '3bd1a0aac1acb0722ba8f77dd81426ce', 'reason': '撤离成功', 'before': 0, 'stake': 0, 'after': 1415, 'net': 1415, 'safe': 0, 'carried': 1415}
+3 gold None 12.27 100 pouch 13 6
+opened ['L4', ['x3', 'holo', 'drink', 'x8', 'x6', 'file', 'w3']]
+3 normal 0 59.63 86 撤离成功 50 2
+prize {'old': 0, 'found': 8020, 'bonus': 0, 'loan': 7832, 'spent': 0, 'lost': 0, 'exit': 'A 货运通道', 'elapsed': 59.629999999996706, 'zone': '集装箱区', 'id': '880466ae54b029a8ae41fb383f619174', 'reason': '撤离成功', 'before': 1415, 'stake': 0, 'after': 9435, 'net': 8020, 'safe': 0, 'carried': 8020}
+4 near None 2.58 100 pouch 0 8
+opened ['Z10', ['h2', 'shell', 'drink', 'aid', 'metal', 'rifle']]
+4 normal 0 23.79 100  6 7
+4 normal 0 33.45 100 撤离成功 6 8
+carrier {'old': 3790, 'found': 595, 'bonus': 0, 'loan': 6434, 'spent': 30, 'lost': 0, 'exit': 'A 货运通道', 'elapsed': 33.450000000001914, 'zone': '集装箱区', 'id': 'f948524aaff9c3ca1b229cb6dd361034', 'reason': '撤离成功', 'before': 9435, 'stake': 3820, 'after': 10000, 'net': 565, 'safe': 595, 'carried': 4385}
+PASS complete runs 25
+PASS locked, floor, shutter, fatal, timeout, last tick, abandon
+
+test_contracts.py
+3 0 pouch 100 3 11.28
+3 0 撤离成功 100 9 54.92 [5560, 1360]
+6 2 pouch 100 2 10.08
+6 2 撤离成功 86 7 57.08 [5560, 4200]
+
+test_balance.py
+贴近绕行 撤离成功 74 35.67 {'AA12': 12} 11 0 0
+远距观察 撤离成功 39 77.19 {'M24': 18} 12 0 0
+近距切副枪 撤离成功 86 33.18 {'M24': 4, 'K9': 22} 11 0 0
+自动武器 撤离成功 93 33.25 {'Uzi': 60} 15 0 0
+就近补药 撤离成功 95 50.98 {'SCAR-L': 36} 19 1 0
+
+test_team.py
+PASS idle [37, 40] [0, 1, 0, 82.28000000000519]
+PASS active [40, 39] [2, 1, 1, 85.87000000000702]
+PASS timed win, overtime draw, wipe, protected, assist, delayed, friendly
+PASS scoreboard live, paused clock, friendly ray
+Observer 0 [9.489999999999842, '霜雷', '铁骑']
+Observer 1 [9.499999999999842, '铁骑', '霜雷']
+
+test_range.py
+weapon [True, 'P90', 2.19]
+weapon [True, 'AUG', 1.72]
+weapon [True, 'AKM', 1.95]
+weapon [True, 'SCAR-L', 1.64]
+weapon [True, 'M249', 3.59]
+weapon [True, 'ARX', 1.8]
+weapon [True, 'ACE32', 1.84]
+weapon [True, 'AA12', 2.42]
+weapon [True, 'Uzi', 1.36]
+weapon [True, 'AMR', 2.81]
+weapon [True, 'M24', 2.23]
+weapon [True, 'M338', 3.75]
+weapon [True, 'PKM', 4.06]
+weapon [True, 'MG3', 3.43]
+weapon [True, 'K9', 1.21]
+SCAR-L {'name': 'SCAR-L · 原厂', 'mag': 30, 'distance': 25, 'shots': 13, 'hits': 6, 'rate': '46%', 'pellets': 6, 'avg': '33.3', 'ttk': '200 ms', 'reload': '1.64 s', 'marks': [[0.009089148080882068, 0.014662543418814122], [-0.0033938221560112403, 0.06347984229766257], [0.009244880259976235, 0.08601707925352753], [-0.0602874834976296, 0.27334793311961203], [-0.05788698670843975, 0.29528663658299203], [-0.035259751667082326, 0.31128518136153605]], 'zones': '胸部 6'}
+SCAR-L {'name': 'SCAR-L · 4 倍镜 / 补偿器 / 快速扩容', 'mag': 40, 'distance': 25, 'shots': 13, 'hits': 6, 'rate': '46%', 'pellets': 6, 'avg': '33.3', 'ttk': '200 ms', 'reload': '1.43 s', 'marks': [[0.0069867356628593984, -0.05804746137583727], [0.025305312336536274, -0.04102761019428658], [0.06418652309161466, -0.03921196017012396], [0.10561870999383274, 0.26884791318975054], [0.09854476365689815, 0.31979727214782816], [0.10124838178622247, 0.34129137217284344]], 'zones': '胸部 6'}
+PASS 15 weapons, pellets, penetration, zones, moving, armor, trials isolated
+
+test_hold.py
+HOLD False 1 upgrade 100 6 9.51
+HOLD False 2 upgrade 100 14 21.77
+HOLD False 3 upgrade 100 24 36.79
+HOLD False 4 upgrade 100 36 54.56
+HOLD False 5 victory 100 42 59.55
+HOLD True 1 upgrade 100 6 9.89
+HOLD True 2 upgrade 100 14 22.05
+HOLD True 3 upgrade 100 24 36.76
+HOLD True 4 upgrade 100 39 53.74
+HOLD True 5 victory 93 45 62.94
+
+test_modes.py
+PASS cycle 1 [['classic', 215, 3, 60], ['raid', 225, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 2 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 3 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 4 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 5 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 6 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 7 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 8 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 9 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS cycle 10 [['classic', 216, 3, 60], ['raid', 226, 8, 60], ['team', 228, 9, 0], ['range', 25, 1, 0], ['raid', 226, 8, 60], ['classic', 216, 3, 60]]
+PASS draft restored
+PASS mobile 844 390
+PASS mobile 390 844
+
+test_seeds.py
+PASS stable seed 3 ['L4', [0, 2], ['x3', 'holo', 'drink', 'x8', 'x6', 'file', 'w3']]
+PASS stable seed 11 ['L9', [0, 1], ['lamp', 'plate', 'repair', 'quick', 'v5', 'file', 'w3']]
+PASS stable seed 16 ['L3', [0, 2], ['aid', 'wrap', 'aid', 'x6', 'file', 'w3']]
+PASS stable seed 27 ['Z1', [0, 2], ['x6', 'x4', 'drink', 'brake', 'file', 'w3']]
+PASS low detail

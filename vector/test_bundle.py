@@ -16,7 +16,7 @@ def bundle():
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda e:errors.append(e.text[:300]) if e.type=='error' else None)
         page.evaluate("""()=>{
-          let seed=4091;
+          let seed=4091;window.setTestSeed=n=>seed=n;
           Math.random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
           const memory=new Map([['skybreak.workshop','{!'],['skybreak.v1',
             JSON.stringify({primary:3,tacticalBest:[15,32,48],bests:[90,25,10]})]]);

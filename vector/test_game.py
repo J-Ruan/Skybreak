@@ -18,6 +18,7 @@ with sync_playwright() as pw:
     page.on('console', lambda event: errors.append(event.text[:500]) if event.type == 'error' else None)
     page.set_content(html.decode())
     page.evaluate('document.fonts.ready')
+    page.click('[data-do=mode-classic]')
     page.click('[data-do=arcade]')
     assert page.evaluate('pref.tactical===false')
     page.click('[data-do=tactical]')

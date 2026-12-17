@@ -1,0 +1,59 @@
+#modes{position:absolute;right:5%;top:49%;transform:translateY(-50%);width:min(36vw,490px);display:grid;gap:clamp(4px,1vh,12px);text-shadow:0 2px 5px #000}
+#modes>strong{color:#e8faff;letter-spacing:.24em;font-size:13px}
+#modes button{height:clamp(53px,10.7vh,110px);text-align:left;justify-content:flex-start;overflow:hidden;background:linear-gradient(120deg,#112838fa,#04131ef0);border:1px solid #a0cee956;border-left:4px solid #7f9ba8;border-radius:4px;gap:4%;box-shadow:0 9px 28px #020d1940}
+#modes i{height:100%;width:23%;background-size:cover;background-position:center;mask-image:linear-gradient(90deg,#000 60%,transparent)}
+#modes button:nth-of-type(1) i{background-image:url(MODE0_URI)}
+#modes button:nth-of-type(2) i{background-image:url(MODE1_URI)}
+#modes button:nth-of-type(3) i{background-image:url(MODE2_URI)}
+#modes button:nth-of-type(4) i{background-image:url(MODE3_URI)}
+#modes button[aria-pressed=true]{border-color:#ff844d;background:linear-gradient(100deg,#282a32,#5a2c1bee)}
+#modes b{font-size:clamp(16px,1.5vw,25px);letter-spacing:.09em}
+#modes small{display:block;margin-top:.28em;color:#cde0ed;font-size:clamp(11px,.94vw,15px);font-weight:500}
+#modes button:hover{border-color:#fff}
+#modal:is([data-screen=outfit],[data-screen=teamSetup],[data-screen=debrief],[data-screen=lab]){width:min(960px,97vw);max-height:96dvh}
+#modal h4{color:#6ee6ef;margin:.75em 0}
+#modal small{color:#a3c2d3;font-size:.86em}
+#modal input#seed{background:#0a1d26;color:white;border:1px solid #456277;border-radius:4px;padding:8px;width:130px}
+#modal .warn{color:#ff9466}
+.briefing{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.briefing>section{min-width:0}
+.tabs,.routeList{display:flex;gap:5px;flex-wrap:wrap}
+.tabs .btn,.routeList .btn{min-height:34px;margin-top:2px;font-size:13px;flex:1 0 auto;width:auto;padding:5px 9px;letter-spacing:0}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:10px}
+.items button{border:1px solid #436272;background:#152f41;border-radius:3px;flex-direction:column;padding:4px;font-size:13px;gap:3px}
+.items .chosen,.items button:hover{border-color:#fa8d4b;background:#64341e}
+.items .itemPicture{width:92px}
+.balance{color:#57e6ce;font:36px Russo,sans-serif}
+#scores{position:absolute;top:16%;width:min(810px,94vw);left:50%;transform:translateX(-50%);background:#061520f2;color:#e4f5ff;padding:15px;pointer-events:none;z-index:5}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scores table{font-size:clamp(11px,1vw,15px);width:100%;text-align:right;border-collapse:collapse}
+.scores th,.scores td{padding:5px 2px;border-bottom:1px solid #64819865}
+.scores tr:first-child{color:#62eaff}
+.scores table+table tr:first-child{color:#ff9873}
+.scores :is(td,th):first-child{text-align:left}
+.scores .me{background:#00727966}
+.sample{display:flex;gap:10px;align-items:center;margin:8px 0;background:#061722;padding:8px}
+.sample svg{width:104px;height:104px;flex:none}
+@media(orientation:portrait){
+ #modes{width:min(90vw,445px);top:21%;right:50%;transform:translateX(50%);grid-template-columns:1fr 1fr}
+ #modes>strong{display:none}
+ #modes button{height:clamp(64px,10dvh,92px);position:relative;padding:6px 8px}
+ #modes button i{position:absolute;inset:0;width:100%;opacity:.28;mask-image:linear-gradient(-90deg,black,transparent)}
+ #modes span{position:relative}
+ #front main{display:contents}
+ #front h1{position:absolute;top:7%;width:min(60vw,35dvh);left:50%;transform:translateX(-50%)}
+ #front .launch{position:absolute;bottom:20%;left:50%;transform:translateX(-50%) skew(-9deg);width:min(78vw,40vh)}
+ #front .launch button{height:clamp(30px,5.8dvh,56px)}
+ #front .launch .rules button{height:clamp(26px,4.4dvh,42px)}
+ .briefing,.scores{grid-template-columns:100%;gap:9px}
+ .briefing{font-size:14px}
+ #scores{top:9%}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #modes{right:3%;width:42vw}
+ #modes>strong{display:none}
+ #modes i{width:17%}
+ #modes small{font-size:10px}
+ #modes button{height:14dvh}
+ #scores{top:12%}
+}

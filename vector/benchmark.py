@@ -75,5 +75,32 @@ with sync_playwright() as pw:
                 after = js(measure)
                 print('20 reopens, layout median ms',median(timings),'before',before,'after',after)
                 assert after[3:]==before[3:]
+        if js("typeof teamContext==='function'"):
+            js("()=>{resetGame('team');proceed();for(let i=0;i<480;i++)tick(.01)}")
+            js(measure)
+            dense=[js(measure) for _ in range(5)]
+            print('team',js('[s.time,s.team.score,enemies.length,flights.length]'),dense,'median',median(a[0] for a in dense))
+            js("resetGame('range');proceed()")
+            js(measure)
+            before=js(measure)
+            timings=js("""()=>Array.from({length:20},()=>{
+              const t=performance.now();resetLab();return performance.now()-t
+            })""")
+            after=js(measure)
+            print('20 range resets, CPU median ms',median(timings),'before',before,'after',after)
+            assert before[3:]==after[3:]
+            js('manifest.acquire()')
+            for j in range(3):
+                js("""()=>{
+                  for(let i=0;i<4;i++)for(const key of ['classic','raid','team','range','raid','classic']){
+                    resetGame(key,key==='raid'?{seed:3,...manifest.begin([])}:{});proceed();tick(.01);
+                    if(s.raid){drawPads();settleRaid('放弃')}
+                  }
+                }""")
+                js(measure)
+                frames=[js(measure) for _ in range(4)]
+                print((j+1)*4,'mode cycles',frames,'median',median(a[0] for a in frames))
+                if j>0:assert frames[-1][3:]==last
+                last=frames[-1][3:]
         page.close()
     browser.close()

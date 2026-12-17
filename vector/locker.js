@@ -254,6 +254,10 @@ const locker=(()=>{
   stats.onclick=e=>{
     const b=e.target.closest('button');if(!b||!editing)return;
     const d=b.dataset;
+    if(d.trial!==undefined){
+      const copy={id:gunId,cfg:{...draft},socket};leave();
+      start('range',{...copy,draft:copy});return
+    }
     if(d.cancel!==undefined)return tab(false);
     if(d.socket){socket=d.socket;items.innerHTML=fittingCards(gunId,draft,socket);items.scrollTop=0;
       for(const el of stats.querySelectorAll('[data-socket]'))el.classList.toggle('lit',el===b);
@@ -298,5 +302,9 @@ const locker=(()=>{
     drag={x:e.clientX,y:e.clientY};request()
   };
   viewport.onlostpointercapture=()=>drag=null;
-  return {open,key,request}
+  async function resume(copy){
+    await open();if(!host.open)return;
+    gunId=copy.id;socket=copy.socket;$('#forge').click();draft={...copy.cfg};refresh()
+  }
+  return {open,key,request,resume}
 })();

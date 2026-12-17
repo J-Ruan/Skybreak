@@ -694,9 +694,20 @@
       if(k>0)wrist.rotation.z-=pull*.32
     }
     let last=-1,prev=0,energy=0,gait=0,gaitPhase=0,ammo;
+    const cloth=mat.uniforms.roleTint.value,original=cloth.clone();
+    let side=-1;
     root.userData.role=role;
     Object.defineProperties(root.userData,{head:{value:head},chest:{value:chest},muzzle:{value:muzzle}});
     root.userData.update=(t,charge=0,hit=0,hp=1,stride=0,state={})=>{
+      // The same soldier can later return from the pool in a different mode.
+      const next=state.player?.side??-1;
+      if(next!==side){
+        side=next;
+        if(side<0)cloth.copy(original);
+        else if(side)cloth.setRGB(1.72,.51,.34);
+        else cloth.setRGB(.34,1.27,1.68);
+        lens.material.color.set(side===0?0x36ebff:0xff2b06)
+      }
       const recycle=t<last||stride<gaitPhase;
       if(recycle){energy=0;prev=0;gait=0}
       const dt=min(.12,max(.001,t-last)),shot=!recycle&&(state.ammo!==undefined?state.ammo<ammo:charge<prev&&prev>.75);

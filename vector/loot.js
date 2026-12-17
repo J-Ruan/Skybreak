@@ -27,7 +27,7 @@ function localLoot(radius=1){
   return out
 }
 function crateModel(type){
-  const g=new T.Group(),lid=new T.Group(),safe=type==='safe',tall=type==='locker',sat=type==='bag',h=tall?1.77:sat?.22:.58;
+  const g=new T.Group(),lid=new T.Group(),safe=type==='safe'||type==='vault',tall=type==='locker'||type==='vault',sat=type==='bag',h=tall?1.77:sat?.22:.58;
   const w=tall?.84:sat?.56:.94,d=tall?.57:sat?.42:.69;
   const color=safe?0xc49347:tall?0x34637a:sat?0x44504a:0x17606b;
   const unit=new T.BoxGeometry(),steel=0x263344;
@@ -146,16 +146,18 @@ function resetLoot(seed=crypto.getRandomValues(new Uint32Array(1))[0]){
   sites.length=0;lootMap.clear();G.seed=seed>>>0;G.focus=null;G.hold=null;
   for(const t of stations)t.uses=['med','supply'].includes(t.id)?2:null;
   for(const q of caches)q.timer=0;
-  for(const {shell} of fixtures)shell.off=!s.tactical;
-  if(!crates.length)installCrates();
-  for(const b of crates)b.off=!s.tactical||b.starter!==-1&&b.starter!==drop;
+  const disabled=!s.tactical||s.team||s.lab;
+  for(const {shell} of fixtures)shell.off=!!disabled;
+  if(!crates.length&&!s.lab)installCrates();
+  for(const b of crates)b.off=!!disabled||b.starter!==-1&&b.starter!==drop;
   navVersion++;
-  if(!s.tactical)return;
+  if(disabled)return;
   function site(id,type,point,zone,shell=null,starter=false){
     const pos=point.clone();pos.y+=type==='locker'?1.04:type==='bag'?.15:.39;
     const b={id,type,pos,floor:point.y,zone,shell,starter,open:type==='bag',
       name:starter?'出发补给':({locker:'装备柜',box:'补给箱',safe:'保险箱',bag:'散落物'})[type]};
-    b.items=b.open?[makeItem(stores[zone][0])]:rollSite(b);indexLoot(b)
+    b.items=b.open?[makeItem(stores[zone][0])]:rollSite(b);
+    if(s.raid)stockRaid(b);indexLoot(b)
   }
   for(const {zone,shell} of fixtures)site('L'+zone,'locker',new V(shell.x,shell.y,shell.z),zone,shell);
   sectors.forEach((a,i)=>{
@@ -199,7 +201,12 @@ function enemyLoot(e){
   const roll=lootRoll('kill'+s.kills),flesh=e.type===4;
   const items=[makeItem(flesh?['aid','wrap','plate','h2','brake','v3'][roll(6)]:['metal','chip','repair','laser'][roll(4)])];
   if(flesh&&roll(3)===0)items.push(makeItem('w'+({heavy:4,sniper:10,medic:8}[e.role]??2)));
-  const [k,count]=reservePack();items.push(makeItem(k,ceil(count*.46)));
+  if(s.raid){
+    const key=e.role==='sniper'?'precision':e.role==='heavy'?'belt':e.role==='medic'?'light':'rifle';
+    items.push(makeItem(key,key==='precision'?6:24));
+    if(!roll(4))items.push(makeItem(caliber(p.mode),6));
+    if(e.elite){const tag=taskItem('chip');items.push(tag);s.raid.goal={pos:n,name:'取回精英凭证'};s.raid.eliteDown=true}
+  }else{const [k,count]=reservePack();items.push(makeItem(k,ceil(count*.46)))}
   leaveItems(items,n,flesh?'步兵装备':'机械残骸')
 }
 function usable(b){
@@ -210,13 +217,16 @@ function chooseLoot(){
   const ray=forward();
   for(const b of localLoot()){
     if(!usable(b))continue;
-    const v=b.pos.clone().sub(p.eye),score=v.length()-1.25*v.normalize().dot(ray)-(b.starter&&!b.open?.72:0)+
+    const v=b.pos.clone().sub(p.eye),d=v.length(),alignment=v.normalize().dot(ray);
+    const focus=s.raid&&alignment>.965?3+(b.open?0:.4):0;
+    const score=d-1.25*alignment-focus-(b.starter&&!b.open?.72:0)+
       (!b.type&&!b.root&&p.reserve[p.mode]>=weaponSpec[p.mode].reserve?3:0);
     if(score<best){best=score;out=b}
   }
   return out
 }
 function lootTick(dt){
+  if(s.raid&&reception(dt))return;
   const b=p.supply=chooseLoot();
   if(!b||!input.use||!canEdit()||input.fire||p.shot||p.hp<=0){
     p.interact=0;G.hold=null
@@ -224,7 +234,7 @@ function lootTick(dt){
     if(G.hold!==b){
       G.hold=b;p.interact=0;movementNoise(b.open?5:13)
     }
-    p.interact+=dt/(b.open?.22:b.type==='safe'?2:b.type?1.04:.46);
+    p.interact+=dt/(b.open?.22:b.type==='safe'||b.type==='vault'?2:b.type?1.04:.46);
     if(p.interact>=1&&usable(b)){
       p.interact=0;G.hold=null;input.use=false;
       if(b.type){

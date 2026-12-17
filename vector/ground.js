@@ -54,7 +54,7 @@ const groundAI=(()=>{
     b.source=source;e.alert=max(e.alert,source==='sound'?.57:.82)
   }
   function noise(point,radius){
-    if(radius<=0)return;
+    if(radius<=0||s.team||s.lab)return;
     for(const e of enemies){
       if(e.type<4||e.type>6||e.ai?.visible||range(e.pos,point)>radius)continue;
       const d=range(e.pos,point);
@@ -320,6 +320,6 @@ const groundAI=(()=>{
       b.mode==='investigate'?(b.source==='sound'?'侦听':b.source==='radio'?'支援':'搜索'):
       e.crouch>.5?'隐蔽':'警戒'
   }
-  return {update,noise,loadouts,graph,alert,invalidate:()=>builds.clear()}
+  return {init,traverse,update,noise,loadouts,graph,alert,invalidate:()=>builds.clear()}
 })();
 const groundNoise=groundAI.noise,groundThink=groundAI.update;

@@ -3,7 +3,8 @@ const icon=id=>'<svg><use href="#'+id+'"/></svg>';
 let panel='',returnTo='',locked=false,live=false;
 if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 function sync(){
-  $('#deploy').textContent='黑潮港 4　'+sectors[deployments[drop][0]].name+'　⌄';
+  $('#deploy').textContent='经典部署　'+sectors[deployments[drop][0]].name+'　⌄';
+  syncMode();
   $('#currentGun').textContent=guns[primaryGun()].name;
   Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music);
   const audio=$('[data-do=sound]');
@@ -12,10 +13,11 @@ function sync(){
   $$('#level i').forEach((el,i)=>el.classList.toggle('dim',i>pref.difficulty));
   $('#best').textContent=fmt(bestList()[pref.difficulty]);
   for(const b of $$('.rules button'))b.setAttribute('aria-pressed',(b.dataset.do==='tactical')===pref.tactical);
-  $('#start').title=pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
+  $('#start').title=menuMode!=='classic'?modeList[menuMode][1]:pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
   $('[data-do=full]').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
 }
 function resetInput(){
+  $('#scores').hidden=true;
   for(let k of Object.keys(input))delete input[k];
   p.shot=p.zoom=false;p.burst=p.finger=0;$('#extra').hidden=true;pad.firstElementChild.style.transform='';
   $$('.pressed').forEach(n=>n.classList.remove('pressed'))
@@ -57,17 +59,19 @@ function openScreen(id){
   }
   if(id==='chart')words+=commandMap(state==='menu');
   if(id==='guide'){
-    words+='<p><b>黑潮港 · 装备与物资</b>　主菜单点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
+    words+=modeGuide;
+    words+='<p><b>黑潮港 · 装备与物资</b>　主菜单选择「经典五波」后点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
     words+='<p><b>推进</b>　跟随青色箭头和地面光点，进入信标圈坚守 1.65 秒。第三波射击红色中继或断电。第五波前往北部。M 点选区域与设施，按 L 或触屏使用。橙色空圈是残留情报，扩散圈是枪声。敌军不足四人时会定期扫描。主菜单战区图可切换原地驻守。</p>';
     words+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。最后一波先打掉为首领供能的紫线护卫。</p>';
     words+='<p><b>出发前</b>　军械库选枪 → 改装工坊 → 选插槽。原厂可撤下配件，保存蓝图后仍需确认带入。方案只在下一局生效。旧战术记录 '+fmt(pref.tacticalBest[pref.difficulty])+' 分。</p>';
-    words+='<p><b>战术</b>　长按 F 搜索身边的出发补给。Tab 或 B 管理装备，点物品再点目标，或直接拖放。取回配件后选择安装，点已装插槽可拆下。1 / 2 主武器，3 手枪，滚轮仅切换携带枪械。同弹种枪械共享备弹，手枪使用轻型弹，枪内余弹随枪转移。雷达空心小方块标记附近物资，金色为保险箱。黄色箱一次补至当前弹种配额，军需和医疗站各两次。全枪耗尽时长按换弹 3 秒，有声回收 8 发手枪弹。</p>';
+    words+='<p><b>战术</b>　长按 F 搜索身边的出发补给。Tab 或 B 管理装备，点物品再点目标，或直接拖放。取回配件后选择安装，点已装插槽可拆下。1 / 2 主武器，3 手枪，滚轮仅切换携带枪械。同弹种枪械共享备弹，手枪使用轻型弹，枪内余弹随枪转移。雷达空心小方块标记附近物资，金色为保险箱。黄色箱一次补至当前弹种配额，军需和医疗站各两次。全枪耗尽时长按换弹 3 秒，救援发放 8 发 K9 临时弹。冷却 16 秒，无法退弹或带出，换弹时清除。</p>';
     words+='<p>实体甲不自愈，板可替换，维修包优先修耐久比例最低的头盔或衣。K 快速用药或取消，开火、受击或冲刺会中断。青色十字提供急救包。波间物资自选，装备和消耗延续。16 / 24 / 32 kg 逐档降低移速与举镜速度，增加耗体，最高 40 kg。风暴清弹并攻击 26 米内无遮挡敌人。木板可穿透，混凝土挡弹，烟雾阻挡视野。</p>';
     words+='<p><b>街机</b>　B 自由切换 14 把枪，无限备弹，过波恢复，脱战回盾，青色十字回血。二段跳，Shift 冲刺，风暴全图打击。</p>';
     words+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['战术 / 背包 · 治疗','Tab 或 B · K'],['侧挂开关','N'],['街机 / 快捷切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
     words+='<p>战术模式下狙击枪需要逐发点击。无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，拖动开火键跟枪，点闪电圆环释放风暴，点 ··· 展开战术操作。</p>'+btn('back','知道了',true)
   }
-  if(id==='pause'){
+  if(id==='pause'&&s.mode!=='classic')words+=pauseMode();
+  else if(id==='pause'){
     words+='<p>'+(s.tactical?'战术':'街机')+' · '+dims[s.level]+'　/　第 '+s.wave+' 波　/　已击破 '+s.kills+' 个</p>'+btn('continue','继续行动',true)+btn('chart','战区图 · M')+btn('armory','军械库')+btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart','重新开始')+btn('menu','返回主菜单')
   }
   if(id==='upgrade'){
@@ -103,6 +107,7 @@ function openScreen(id){
 }
 function closeModal(){modal.close();panel=''}
 function home(){
+  if(live)leaveField();manifest.free();
   closeModal();state='menu';unlock();resetInput();
   overlay.hidden=true;front.hidden=false;sync()
 }
@@ -111,6 +116,9 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
+  if(['outfit','teamSetup','blocked'].includes(panel)){home();return}
+  if(['lab','respawn','roster'].includes(panel)){proceed();return}
+  if(panel==='abandon'){openScreen('pause');return}
   if(panel==='chart'&&returnTo==='pause'){proceed();return}
   if(panel==='pause'){proceed();return}
   if(panel==='settings'||panel==='guide'||panel==='chart'){
@@ -125,16 +133,16 @@ async function prepare(){
     .then(()=>{build();live=true}).finally(()=>{preparing=null});
   return preparing
 }
-async function start(){
+async function start(mode='classic',opts={}){
   if(state==='loading')return;
   closeModal();state='loading';$('#start b').textContent='正在载入';
   lock();
   try{
     await prepare();
-    resetGame();render(.016);proceed()
+    resetGame(mode,opts);render(.016);proceed()
   }catch(err){
     console.error(err);state='menu';unlock();openScreen('error')
-  }finally{$('#start b').textContent='开始行动'}
+  }finally{syncMode()}
 }
 function fullscreen(){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -144,16 +152,18 @@ function fullscreen(){
 }
 function act(key){
   Sound.unlock();
+  if(modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }
   if(panel==='chart'&&state==='paused'&&(key.startsWith('nav')||key.startsWith('pin')||key==='autoRoute')){
+    if(s.raid)s.raid.navigate=key==='autoRoute'?'normal':'manual';
     if(key.startsWith('pin'))town.target=stationById(key.slice(3));
     else if(key.startsWith('nav')){
       const zone=sectors[Number(key.slice(3))];
       town.target={pos:new V(...zone.entry),name:zone.name}
     }else town.target=null;
-    planGuide();proceed();return
+    if(s.raid)raidGuide();else planGuide();proceed();return
   }
   if(key==='chart')openScreen('chart');
   if(key.startsWith('drop')&&state==='menu'){drop=Number(key.slice(4));home()}
@@ -202,6 +212,7 @@ window.onkeydown=e=>{
   }
   if($('#rack').open){locker.key(e);return}
   if(modal.open){
+    if(!e.repeat&&panel==='lab'&&['Tab','KeyB'].includes(code)){e.preventDefault();proceed();return}
     if(!e.repeat&&code==='KeyM'&&panel==='chart')back();
     if(!e.repeat&&code==='KeyP'&&panel==='pause')proceed();
     if(!e.repeat&&panel==='upgrade'&&/^Digit[123]$/.test(code))act('boost'+(Number(code.at(-1))-1));
@@ -211,6 +222,10 @@ window.onkeydown=e=>{
   if(state!=='play')return;
   e.preventDefault();
   if(e.repeat)return;
+  if((s.team||s.lab)&&['KeyB','Tab','KeyM','KeyK','KeyL','KeyX'].includes(code)){
+    if(['KeyB','Tab','KeyM'].includes(code))modePanel(code);return
+  }
+  if(s.team?.me.dead&&!['KeyP','Escape'].includes(code))return;
   if(keys[code])input[keys[code]]=true;
   if(code==='KeyJ')p.shot=true;
   if(code==='Space')jump();
@@ -234,7 +249,7 @@ window.onkeydown=e=>{
   if(hotkeys.includes(code))s.tactical?selectSlot(hands[hotkeys.indexOf(code)]):swap(hotkeys.indexOf(code));
   if(code==='KeyP'||code==='Escape')pause()
 };
-window.onkeyup=e=>{if(keys[e.code])input[keys[e.code]]=false};
+window.onkeyup=e=>{if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
 window.onblur=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()};
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onwheel=e=>{if(state==='play')cycleSlot(e.deltaY<0?-1:1)};
@@ -264,6 +279,7 @@ function pointer(el,down,move,up){
   }
 }
 function stormButton(e){
+  if(s.lab||s.team)return false;
   const v=W<H,sc=clamp(min(W/1370,H/789),v?.75:.63,1.75);
   return hypot(e.clientX-W/2,e.clientY-H+(v?119:69)*sc)<36*sc
 }
@@ -307,7 +323,7 @@ $$('[data-touch]').forEach(button=>{
     if(key==='aim')p.zoom=!p.zoom;
     if(key==='swap')cycleSlot();if(key==='jump')jump();
     if(key==='reload'){input.recover=true;reload()}
-    if(key==='medicine'&&s.tactical)quickMed();
+    if(key==='medicine'&&s.tactical&&!s.team&&!s.lab)quickMed();
     if(key==='rail')toggleRail();
     if(key==='dash'){input.sprint=true;dash()}
     if(['use','leanL','leanR','silent'].includes(key))input[key]=true;

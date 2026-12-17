@@ -34,7 +34,7 @@ function sectorAt(o){
 const lifts=[],stairs=[],rooms=[],bins=new Map();
 let navVersion=0;
 const cellId=(x,z)=>floor(x/8)+64*floor(z/8);
-const nearby=o=>bins.get(cellId(o.x,o.z))||[];
+const nearby=o=>s.lab&&scene===labWorld?.scene?labWorld.boxes:bins.get(cellId(o.x,o.z))||[];
 function indexPort(){
   // Pad bins for sweeps, stance tests and steering. A moving leaf never changes XZ.
   for(const b of walls)indexBox(b)
@@ -72,6 +72,7 @@ function resetPort(){
   for(const b of lifts)placeLift(b,b.goal=0)
 }
 function nearestLift(){
+  if(s.lab)return;
   let best=Infinity,out;
   for(const b of lifts){
     if(abs(p.pos.y-b.y)>1.6)continue;

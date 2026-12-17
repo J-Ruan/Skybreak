@@ -103,6 +103,7 @@ function signalTarget(e){
   b.plan=0
 }
 function frontPatrol(e,b){
+  if(e.post)return patrolPost(e,b);
   const f=s.front,c=f.center;
   if(e.code==='s'&&e.base>=4&&remaining()>3)return new V(e.pos.x,e.base,e.pos.z);
   if(e.code==='t'&&e.age<12)return new V(c.x< -16?-20:c.x>16?40:20,0,c.z+1);
@@ -142,6 +143,7 @@ function frontEvent(){
   }
 }
 function nearestStation(){
+  if(s.team||s.lab)return;
   let best=2.7,out;
   for(const t of stations){
     const d=range(t.pos,p.pos);
@@ -174,6 +176,9 @@ function activateStation(){
     }
     --t.uses;t.cool=15;movementNoise(14);town.target=null;town.guideAt=0;
     radio((t.id==='med'?'医疗完成':'定量补给')+' · 余 '+t.uses+' 次');return
+  }
+  if(s.raid&&t.id==='scan'){
+    s.raid.scan=9;t.cool=45;movementNoise(48);radio('局部扫描 42 m · 九秒');return
   }
   switch(t.id){
     case 'med':p.hp=100;p.shield=p.limit;t.cool=32;Sound.cue('heal');break;
@@ -288,6 +293,7 @@ function updateIntel(dt){
   if(!town.guideAt||town.revision!==navVersion)planGuide()
 }
 function guideDestination(){
+  if(s.raid&&!town.target)return;
   if(town.target)return {pos:town.target.pos,label:town.target.name,kind:'pin'};
   if(s.advance&&!s.front.done)return {pos:s.front.center,label:s.front.name,kind:'site'};
   let cost=Infinity,chosen;

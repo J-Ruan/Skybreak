@@ -20,6 +20,7 @@ with sync_playwright() as pw:
     }""")
     t.set_content((root / 'Skybreak.html').read_text())
     js = t.evaluate
+    t.click('[data-do=mode-classic]')
     t.click('#deploy')
     t.click('[data-do=hold]')
     assert js('!pref.advance')

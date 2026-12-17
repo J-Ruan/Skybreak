@@ -103,7 +103,7 @@ function makeItem(key,n=1,config={}){
     o.mods={};o.rounds=guns[d.gun].mag;o.chamber=false;o.style=(d.gun===14||guns[d.gun].scope)?1:0;o.light=true;o.rapid=false;
     for(const [slot,k] of Object.entries(bench.clean(d.gun,config)))o.mods[slot]=makeItem(k)
   }
-  return o
+  return s.raid?markItem(o,G.origin):o
 }
 function itemCost(o,measure='kg'){
   if(!o)return 0;
@@ -114,7 +114,7 @@ function itemCost(o,measure='kg'){
   return sum
 }
 function burden(measure='kg',bag=G.bag,slots=G.slots){
-  return [...bag,...Object.values(slots)].reduce((v,o)=>v+itemCost(o,measure),0)
+  return [...bag,...Object.values(slots),...(G.safe||[])].reduce((v,o)=>v+itemCost(o,measure),0)
 }
 const activeGun=()=>G.slots[G.active];
 const reserveOf=(key,bag=G.bag)=>bag.reduce((n,o)=>n+(o?.key===key?o.n:0),0);
@@ -134,7 +134,7 @@ function applyBag(bag,incoming){
   let n=incoming.n;
   for(let i=0;i<bag.length&&n;i++){
     const o=bag[i];
-    if(!o||o.key!==incoming.key||o.n===def(o).stack)continue;
+    if(!o||!combineItems(o,incoming)||o.n===def(o).stack)continue;
     const amount=min(n,def(o).stack-o.n);
     bag[i]={...o,n:o.n+amount};n-=amount
   }
@@ -147,11 +147,12 @@ function stow(o){
   if(!applyBag(copy,o)||burden('kg',copy)>40.00001)return false;
   G.bag=copy;refreshGear();return true
 }
-function subtract(key,amount){
+function subtract(key,amount,gun){
+  if(gun&&s.raid)gun.lots=[];
   if(reserveOf(key)<amount)return false;
   for(let i=G.bag.length-1;i>=0&&amount;i--){
     const o=G.bag[i];if(o?.key!==key)continue;
-    const take=min(amount,o.n);o.n-=take;amount-=take;
+    const take=min(amount,o.n);if(gun&&s.raid)gun.lots.push({owner:o.owner,n:take});o.n-=take;amount-=take;
     if(!o.n)G.bag[i]=null
   }
   return true
@@ -186,7 +187,7 @@ function syncArms(){
   }
 }
 function initGear(){
-  Object.assign(G,{serial:0,bag:Array(18).fill(null),slots:{main:null,second:null,side:null,head:null,body:null,plate:null},
+  Object.assign(G,{safe:[null,null],origin:'loan',serial:0,bag:Array(18).fill(null),slots:{main:null,second:null,side:null,head:null,body:null,plate:null},
     active:'main',arcade:guns.map((g,i)=>derive(i,bench.read(i))),drag:1,tier:0,kg:0,med:null,hit:null,boost:0,
     counts:{search:0,heal:0,absorbed:0,drop:0,pick:0,cache:0,station:0,repair:0,backup:0,inUnits:0,outUnits:0},choices:0,emergency:0,rescueCD:0,dry:false,packedAmmo:false});
   if(s.tactical){
@@ -198,7 +199,17 @@ function initGear(){
     G.bag[2]=makeItem('wrap',2);G.bag[3]=makeItem('aid');G.bag[4]=makeItem('drink');
     syncArms();refreshGear()
   }else p.mag=G.arcade.map(g=>g.mag);
-  resetLoot()
+  if(s.raid){
+    for(const item of s.raid.load){
+      const o=deployItem(item),kind=def(o).kind;
+      if(kind==='gun'&&!G.slots.second)G.slots.second=o;
+      else if(['head','body','plate'].includes(kind))G.slots[kind]=o;
+      else if(!applyBag(G.bag,o))throw Error('出发清单超出容量')
+    }
+    if(G.slots.second){const w=G.slots.main;G.slots.main=G.slots.second;G.slots.second=w}
+    refreshGear()
+  }
+  G.origin='find';resetLoot(s.raid?.seed)
 }
 function selectSlot(slot){
   if(!hands.includes(slot)||!G.slots[slot]||G.active===slot||p.swap||p.melee||p.vault||G.med)return;
@@ -219,7 +230,9 @@ function changePart(slot,item,remove=false){
   if(remove)delete mods[slot];else{mods[slot]=item;bag[bag.indexOf(item)]=null}
   if(old&&!applyBag(bag,old))return '缺少空格';
   const cap=derive(id,configOf({mods}),totalBoost()).mag,overflow=max(0,w.rounds-cap);
-  if(overflow&&!applyBag(bag,makeItem(caliber(id),overflow)))return '请先为退弹腾出空间';
+  const lots=overflow&&releaseRounds(w,overflow,bag);
+  if(overflow&&!lots)return '请先为退弹腾出空间';
+  if(overflow&&s.raid)w.lots=lots;
   w.mods=mods;w.rounds-=overflow;G.bag=bag;refreshGear();return ''
 }
 function toggleRail(){

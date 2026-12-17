@@ -227,6 +227,7 @@ function walk(dt){
   }
   if(p.vault)climb(dt);
   else contact(dt,x,y,gun.weight);
+  if(s.team){p.pos.x=clamp(p.pos.x,-38.9,38.9);p.pos.z=clamp(p.pos.z,-21.9,21.9)}
   p.canVault=!!vaultTarget();
   p.side=damp(p.side,x,10,dt);
   const height=p.slide?.81:p.stance==='prone'?.45:p.stance==='crouch'?1.06:1.72;

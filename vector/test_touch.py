@@ -27,6 +27,7 @@ with sync_playwright() as pw:
         t.tap('[data-mod=lamp]')
         t.tap('#equip')
         assert js("bench.read(0).sight==='dot'")
+        t.tap('[data-do=mode-classic]')
         t.tap('#deploy')
         t.tap('[data-do=drop1]')
         t.tap('#start')

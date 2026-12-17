@@ -105,9 +105,10 @@ function commandMap(menu){
      '<p>推进模式跟随青色导航，在圈内坚守。第三波射击红色中继，第五波到北部击败主宰。</p>'+btn('back','返回主菜单')
   }else{
     tools='<div class="stationList">'+stations.map(t=>'<button data-do="pin'+t.id+'"><b>'+
-      sectors[t.zone].id+'　'+stationLabel(t)+'</b><small>'+(s.tactical&&t.id==='med'?'治疗 65 点生命 · 限两次':s.tactical&&t.id==='supply'?'当前弹种与轻型弹 · 限两次':t.info)+'</small></button>').join('')+'</div>'+
+      sectors[t.zone].id+'　'+stationLabel(t)+'</b><small>'+(s.tactical&&t.id==='med'?'治疗 65 点生命 · 限两次':s.tactical&&t.id==='supply'?'当前弹种与轻型弹 · 限两次':(s.raid&&t.id==='scan'?'范围 42 米 · 9 秒 · 有声':t.info))+'</small></button>').join('')+'</div>'+
       btn('autoRoute','恢复任务导航',true)+btn('continue','继续行动')
   }
+  if(!menu&&s.raid)tools=raidMap()+tools;
   return '<div class="brief"><div><div class="chart">'+zones+'</div><p>'+
     (menu?'北 ↑　04、05 天台互通，08 东北梯通往 09 高架。10 西北暗门通向商业街。':
     '青色为所在区，橙边为交战区，数字为敌情。点区域或设施导航，抵达后'+(touch()?'点提示使用设施。':'按 L 使用设施。')+'')+

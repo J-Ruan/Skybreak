@@ -1,0 +1,216 @@
+// The two active pads, the priority cache and the deployment are drawn once.
+const contracts=[
+  ['港务密卷','指挥中心 L2 · 取记录撤离','chip','file','Z4'],
+  ['银线救援','废弃医院 L1 · 运回救援箱','metal','case','Z3'],
+  ['猎隼行动','军事基地 L1 · 击败指挥官并取凭证','file','chip',null]
+];
+const deckName=y=>y<-.5?'B1':y>7?'RF':y>3?'L2':'L1';
+const taskItem=k=>Object.assign(makeItem(k),{task:true});
+const hasTask=()=>carried().some(o=>o.task);
+const siteBy=id=>sites.find(b=>b.id===id);
+function stockRaid(b){
+  const r=s.raid;
+  if(b.starter){b.items.forEach(o=>markItem(o,'loan'));return}
+  const roll=lootRoll('cargo'+b.id);
+  b.items=b.items.filter(o=>o.key!=='file');
+  if(b.open){
+    const pool=['wrap','light','metal','drink','angle','lamp'];
+    b.items=[makeItem(pool[roll(pool.length)])]
+  }else{
+    if(b.id===r.priority){
+      if(b.type==='locker')b.type='vault';b.name='金库 · 加密航单';
+      b.items.push(makeItem('file'),makeItem('w3',1,{sight:'x4',muzzle:'brake',magazine:'combo'}))
+    }
+    if(b.id===contracts[r.contract][4]){
+      b.name='任务 · '+contracts[r.contract][0];b.items.push(taskItem(contracts[r.contract][3]))
+    }
+    if(b.id==='Z'+deployments[drop][0]){
+      b.items.push(makeItem('aid'),makeItem('metal'),makeItem(caliber(p.mode),12))
+    }
+  }
+}
+function raidContext(opts){
+  const seed=opts.seed>>>0;
+  drop=seed%7;
+  return {...opts,seed,left:600,contract:opts.contract||0,priority:['L4','L9','L3','Z1'][floor(seed/7)%4],
+    holding:null,progress:0,alert:0,navigate:'normal',reserve:3,next:0,scan:0,cue:0,ends:false}
+}
+function postGuard(at,code='r',elite=false){
+  spawn(code,at.clone().add(new V(0,1.2,0)));
+  const e=enemies.at(-1);
+  e.order=true;e.post=new V(e.pos.x,e.base,e.pos.z);e.phase=enemies.length*2.41;e.elite=elite;
+  e.facing=atan2(-at.x,-65-at.z);
+  if(elite){e.hp=e.max=165;s.raid.elite=e}
+  return e
+}
+function patrolPost(e,b){
+  if(b.orders&&e.age<b.ordersEnd&&range(e.pos,b.orders)>1)return b.orders;
+  const a=e.phase+2.4*(b.leg=(b.leg||0)+1);
+  const v=e.post.clone();if(b.leg%2&&range(e.pos,v)<10)v.add(new V(6*cos(a),0,6*sin(a)));
+  b.ordersEnd=e.age+8;return b.orders=v
+}
+function beginRaid(){
+  const r=s.raid,nav=groundAI.graph(.48),from=nav.nearest(p.pos,p.pos.y,6,true);
+  r.gold=siteBy(r.priority);r.local=siteBy('Z'+deployments[drop][0]);
+  const c=contracts[r.contract];r.goal=c[4]?siteBy(c[4]):{pos:new V(40,0,-104),name:'精英指挥官'};
+  const pads=reservedSites.exfil.map((xyz,i)=>{
+    const pos=new V(...xyz),path=nav.search(from,nav.nearest(pos,0,4,true));
+    return {pos,i,name:['A 货运通道','B 停机坪','C 雷达站'][i],route:path.reduce((a,v,i)=>a+(i?v.distanceTo(path[i-1]):0),0)}
+  });
+  const viable=pads.filter(a=>a.route>88);
+  const normal=viable.length?viable[floor(r.seed/28)%viable.length]:pads.slice().sort((a,b)=>b.route-a.route)[0];
+  const other=pads.filter(a=>a!==normal).sort((a,b)=>a.route-b.route);
+  const alt=other[floor(r.seed/56)%2];
+  alt.need=stationById(['power','flak','jam'][alt.i]);r.pads=[normal,alt];
+  for(const [i,q] of [r.gold.pos,r.goal.pos,new V(-32,0,-62),new V(12,0,-73),new V(37,0,-51),new V(-31,0,-16),new V(28,0,-120)].entries()){
+    const at=q.clone();at.y=round(q.y/4)*4;
+    if(i<2)at.x+=i?3:-3;
+    if(i<2&&range(at,p.pos)<9)at.z-=5;
+    if(i<2||range(at,p.pos)>13)postGuard(at,i===1&&r.contract===2?'c':i%3?'r':'a',i===1&&r.contract===2)
+  }
+  if(range(r.gold.pos,p.pos)>12)postGuard(r.gold.pos.clone().add(new V(3,-.4,1)),'h');
+  raidGuide();announce('行动开始，'+normal.name+'开放');Sound.cue('start')
+}
+function padReason(q){
+  if(!q||!s.raid.pads.includes(q))return '出口关闭';
+  if(q.need&&!town[q.need.id])return '需先'+q.need.name;
+  if(!p.hp)return '已阵亡';
+  if(abs(p.pos.y-q.pos.y)>.42)return '楼层不符';
+  if(range(p.pos,q.pos)>3)return '离开接应区';
+  if(!p.ground||p.vault||p.slide||p.stance==='prone')return '需落地站立或蹲伏';
+  if(!lineOfFire(p.eye,q.pos.clone().add(new V(0,1,0))))return '通道被遮挡';
+  return ''
+}
+function raidGuide(){
+  const r=s.raid,[a,b]=r.pads;
+  let q=({normal:a,alt:b.need&&!town[b.need.id]?b.need:b,goal:hasTask()?a:r.goal,gold:r.gold,near:r.local})[r.navigate];
+  if(r.navigate==='manual')q=town.target;
+  if(r.navigate==='goal'&&!hasTask()){
+    // Follow the actual dropped evidence, including a discard after pickup.
+    const bin=sites.find(b=>b.items?.some(o=>o.task));
+    if(bin)q={pos:bin.pos,floor:bin.floor,name:contracts[r.contract][0]}
+  }
+  if(q){
+    const pos=q.pos.clone();if(q.floor!=null)pos.y=q.floor;
+    town.target={pos,name:(q===r.local?'就近补给':q.name)+' '+deckName(pos.y)}
+  }
+  planGuide()
+}
+function raidTick(dt){
+  const r=s.raid;
+  facilityTick(dt);
+  r.scan=max(0,r.scan-dt);
+  r.beacon=(r.beacon||0)-dt;
+  if(r.beacon<=0&&!r.holding){
+    const q=r.pads.find(q=>range(p.pos,q.pos)<15&&abs(p.pos.y-q.pos.y)<2);
+    if(q){Sound.cue(q.need&&!town[q.need.id]?'empty':'ping',pan(q.pos));r.beacon=2.8-q.i*.55}
+  }
+  if(!town.guideAt||town.revision!==navVersion){
+    for(const e of enemies)if(radarContact(e))trackContact(e,true);
+    raidGuide()
+  }
+  if(!town.jam&&r.reserve&&s.time>r.next&&enemies.length<11&&
+      (r.gold.open||r.holding||enemies.some(e=>e.ai?.visible&&e.alert>.75))){
+    r.next=s.time+22;
+    const candidate=sectors.map(a=>new V(...a.entry)).filter(v=>range(v,p.pos)>19&&range(v,p.pos)<52&&
+      r.pads.every(q=>range(q.pos,v)>10)&&!lineOfFire(p.eye,v.clone().add(new V(0,1.3,0))));
+    if(candidate.length){
+      const at=candidate[lootRoll('entry'+r.reserve)(candidate.length)];
+      const e=postGuard(at);e.post=new V(...sectorAt(p.pos).entry);r.reserve--;
+      radio('截获增援 · '+sectorAt(at).name);Sound.cue('alert',pan(at))
+    }
+  }
+}
+function reception(dt){
+  const r=s.raid;
+  const q=r.holding||r.pads.find(a=>range(a.pos,p.pos)<=3&&abs(a.pos.y-p.pos.y)<1.8);
+  r.near=q;
+  if(!q)return false;
+  const why=padReason(q);
+  if(r.holding&&why){
+    r.holding=null;r.progress=0;input.use=false;notice('接应取消 · '+why,2);Sound.cue('empty');return true
+  }
+  if(!r.holding&&input.use){
+    input.use=false;
+    if(why){notice(why);return true}
+    r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒')
+  }
+  if(r.holding){
+    r.progress+=dt;r.cue-=dt;
+    if(r.cue<=0){r.cue=1;Sound.cue('ping',pan(q.pos))}
+  }
+  p.interact=0;G.hold=p.supply=null;return true
+}
+function raidEndStep(dt){
+  const r=s.raid,prev=r.left;r.left-=dt;
+  if(p.hp<=0)return settleRaid('阵亡');
+  if(r.left<=1e-7)return settleRaid('超时');
+  if(r.progress>=8-1e-7&&r.holding&&!padReason(r.holding))return settleRaid('撤离成功');
+  for(const n of [180,60,15])if(prev>n&&r.left<=n)announce('剩余'+(n===180?'三分钟':n+'秒'))
+}
+function settleRaid(reason){
+  const r=s.raid;
+  if(!r.receipt){
+    const success=reason==='撤离成功',whole=collectAssets(carried());
+    const kept=success?whole:collectAssets(G.safe);
+    const bonus=success&&hasTask()?makeItem(contracts[r.contract][2]):null;
+    const items=kept.items.slice();if(bonus)items.push(bonus);
+    r.receipt={items,reason,stats:{old:kept.old,found:kept.found,bonus:bonus?def(bonus).value:0,loan:whole.loans,
+      spent:max(0,manifest.data.flight.stake-whole.old),lost:whole.old+whole.found-kept.old-kept.found,
+      exit:success?r.holding.name:'未离场',elapsed:s.time,zone:sectorAt(p.pos).name}}
+  }
+  const {items,stats}=r.receipt;r.ends=true;
+  const last=manifest.settle(r.id,items,reason,stats);
+  if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
+  announce(reason);
+  finishPanel(reason,'<div class="balance">'+signed(last.net)+' <small>净变化</small></div>'+
+    rows([['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
+      ['原装消耗、折损或丢弃 / 结局遗失',last.spent+' / '+last.lost],['借用收回（不计入）',last.loan],
+      [last.zone+' · '+clockText(s.time),last.exit],['伤害 / 淘汰',s.damage+' / '+s.kills],['拾取 / 丢下（件，弹按发）',G.counts.inUnits+' / '+G.counts.outUnits]])+
+    '<p>'+manifest.status()+'</p>'+cardsOf(items)+btn('outfit','查看清单 · 再部署',true)+btn('menu','返回主菜单'))
+}
+const padModels=[];
+function drawPads(){
+  for(const q of s.raid.pads){
+    let g=padModels[q.i];
+    if(!g){
+      g=padModels[q.i]=new T.Group();scene.add(g);g.position.copy(q.pos);
+      const light=new T.MeshBasicMaterial({side:T.DoubleSide}),ring=new T.Mesh(new T.RingGeometry(2.88,3,64),light);
+      ring.rotation.x=-PI/2;ring.position.y=.05;g.add(ring);g.userData.light=light;
+      const steelMat=new T.MeshStandardMaterial({color:0x234458,metalness:.65});
+      for(let i=0;i<8;i++){
+        const a=i*PI/4;
+        for(const j of [0,1]){
+          const m=new T.Mesh(new T.CylinderGeometry(.08,.11,j?.33:.44,8),j?light:steelMat);
+          m.position.set(3*sin(a),j?.6:.22,3*cos(a));g.add(m)
+        }
+      }
+      const label=canvasMap(512,120,a=>{a.fillStyle='#03161e';a.fillRect(0,0,512,120);a.fillStyle='#e1ffff';a.font='bold 58px sans-serif';a.textAlign='center';a.fillText(q.name,256,82)});
+      const tag=new T.Sprite(new T.SpriteMaterial({map:label}));tag.position.set(0,2.75,0);g.add(tag);g.userData.tag=tag;
+      const beam=new T.Mesh(new T.CylinderGeometry(2.94,2.94,1,48,1,true),new T.MeshBasicMaterial({transparent:true,opacity:.09,side:T.DoubleSide,depthWrite:false}));
+      g.add(beam);g.userData.beam=beam
+    }
+    g.visible=true;
+    const d=p.eye.distanceTo(q.pos),size=min(4,d*.38)*(1-p.aim*.7);
+    g.userData.tag.scale.set(size,size*.235,1);
+    g.userData.tag.visible=d>1.6;
+    const active=s.raid.holding===q,open=!q.need||town[q.need.id],{light,beam}=g.userData;
+    light.color.set(!open?0xff8330:active&&sin(s.time*12)>0?0xffffff:0x17ffbd);
+    beam.material.color.copy(light.color);beam.scale.y=active?2.8:.58;beam.position.y=beam.scale.y/2
+  }
+}
+function modeHUD(ui){
+  if(s.team)return teamHUD(ui);
+  if(s.lab)return labHUD(ui);
+  const {c,b,head,vertical,w,box,text}=ui,r=s.raid,[a,d]=r.pads;
+  const up=vertical?head+12:head,size=vertical?112:150;
+  box(c-size,up,size*2,54,'#061722e6');
+  text('撤离   '+clockText(r.left)+'   '+a.name,c,up+15,17,r.left<60?'#ff8356':'#66ffdb','center',true);
+  text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
+  if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
+  if(r.near&&range(p.pos,r.near.pos)<=3){
+    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  保持圈内':padReason(r.near)||'F  /  接应撤离  ·  8 秒';
+    box(c-129,b-139,258,37,'#041823ee');text(line,c,b-120,16,'#76ffdc','center',true);
+    box(c-128,b-103,256*r.progress/8,4,'#53efbf')
+  }
+}

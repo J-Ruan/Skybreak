@@ -20,6 +20,7 @@ with bundle() as t:
     t.click('[data-mod=combo]')
     t.click('#equip')
     assert js("bench.read(3).sight==='x4'&&bench.read(3).magazine==='combo'")
+    t.click('[data-do=mode-classic]')
     t.click('#start')
     t.wait_for_function("state==='play'")
     assert js("p.mag[3]===40&&p.ammo[3]===30&&wield().power===4")

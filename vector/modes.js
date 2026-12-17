@@ -1,0 +1,147 @@
+const modeList={
+ raid:['黑潮撤离','10 分钟 · 搜刮撤离，阵亡仅保安全箱','选择出发装备'],
+ team:['团队竞技','离线人机 5 对 5 · 6 分钟，独立配置','选择竞技配置'],
+ range:['训练靶场','不限时 · 自由试装，不消耗实物','进入靶场'],
+ classic:['经典五波','推进或驻守 · 五波决胜，装备限当局','开始行动']
+};
+let menuMode='raid',harborScene,harborImpacts,savedDrop=0,selection=[],contract=0,seedText='',viewAsset=-1;
+const clockText=n=>floor(max(0,ceil(n))/60)+':'+String(max(0,ceil(n))%60).padStart(2,'0');
+const signed=n=>n>0?'+'+n:String(n);
+const modeGuide='<p><b>黑潮撤离</b>　M 查看本局路线，L 使用终端，长按 F 搜箱。背包中借 / 获 / 自有代表来源。选中单件收藏或配件存入两格安全箱。进入绿圈按 F 或点接应，站立或蹲伏坚持 8 秒，可开火。离圈或被隔断要重新启动。刷新视为放弃。</p><p><b>团队竞技</b>　先取 40 分。青色菱形标记友方，按住 Tab 看战报，阵亡按 B 切换下次配置。无友伤，保护开枪即消失。</p><p><b>训练靶场</b>　B 试装，Tab 看命中报告。可调距离、防具和遮挡，保存样本后换装对照。保存蓝图须手动点选。</p>';
+function syncMode(){
+  if(!$('#modes').children.length)$('#modes').innerHTML='<strong>行动选择　 /　 05</strong>'+Object.entries(modeList).map(([k,[title,desc]],i)=>
+    '<button data-do="mode-'+k+'"><i></i><span><b>'+title+'</b><small>'+desc+'</small></span></button>').join('');
+  for(const b of $$('#modes button'))b.setAttribute('aria-pressed',b.dataset.do==='mode-'+menuMode);
+  $('#start b').textContent=modeList[menuMode][2];
+  $('#deploy').hidden=$('.rules').hidden=$('.best').hidden=menuMode!=='classic'
+}
+function announce(line){
+  notice(line,2.15);Sound.cue('ping');
+  if(!pref.mute&&pref.fx&&window.speechSynthesis){
+    const synth=window.speechSynthesis,v=synth.getVoices().find(v=>v.localService&&/^zh/i.test(v.lang));
+    if(v){synth.cancel();const u=new SpeechSynthesisUtterance(line);u.voice=v;u.volume=pref.fx;synth.speak(u)}
+  }
+}
+function leaveField(){
+  if(!harborScene){harborScene=scene;harborImpacts=impacts}
+  clearObjects();impacts.clear();flights.length=0;resetInput();window.speechSynthesis?.cancel();
+  if(s.raid)drop=savedDrop;
+  if(s.mode==='team')$('#scores').innerHTML='';
+  scene=harborScene;impacts=harborImpacts;
+  for(const b of shown)releaseLoot(b);
+  sites.length=0;lootMap.clear();town.route=[];town.target=town.guide=null;
+  for(const g of padModels)if(g)g.visible=false;
+  if(arenaDecor)arenaDecor.visible=false;
+  if(relay)relay.visible=false;
+  s.raid=s.team=s.lab=null;s.mode='classic';G.med=G.focus=G.hold=null;
+  if(pouch.open)pouch.close()
+}
+function sheet(id,title,html){
+  if(state==='play'){state='paused';unlock();resetInput();returnTo='pause'}
+  panel=id;modal.dataset.screen=id;content.innerHTML='<h2>'+title+'</h2>'+html;
+  if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+function finishPanel(title,html){
+  state='result';unlock();resetInput();flights.length=0;
+  if(pouch.open)pouch.close();
+  sheet('debrief',title,html)
+}
+function pauseMode(){
+  return '<p>'+modeList[s.mode][0]+'　/　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+
+    (s.raid?btn('chart','战区图 · M'):s.lab?btn('report','靶场报告'):btn('roster','双方战绩'))+
+    btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart',s.raid?'放弃并重新部署':'重新开始')+
+    btn('menu',s.lab?.draft?'返回工坊':s.raid?'放弃并返回菜单':'返回菜单')
+}
+function cardsOf(items,selectable=false){
+  return '<div class="items">'+items.map((o,i)=>'<button '+(selectable?'data-do="look'+i+'"':'disabled')+' class="'+(selection.includes(o.pid)?'chosen':'')+'">'+
+    itemPicture(o.key)+'<b>'+def(o).name+'</b><small>'+(o.mods?o.rounds+' 发 · 改 '+Object.keys(o.mods).length+(o.chamber?' · 待上膛':''):def(o).max?'耐久 '+o.hp:'×'+o.n)+'</small></button>').join('')+'</div>'
+}
+async function outfit(){
+  if(!manifest.held&&!await manifest.acquire()){
+    sheet('blocked','其他标签正在使用清单','<p>请先结束另一页的撤离行动或退出出发装备页。</p>'+btn('menu','返回'));return
+  }
+  const f=manifest.data.flight;
+  if(f&&!manifest.settle(f.id,f.safe,'中断放弃')){
+    sheet('blocked','中断记录未写入','<p>请释放空间后重试。不会重复发放资产。</p>'+btn('menu','返回'));return
+  }
+  selection=[];viewAsset=-1;showStock()
+}
+function rememberSeed(){if($('#seed'))seedText=$('#seed').value.replace(/\D/g,'').slice(0,9)}
+function showStock(note=''){
+  const {stock,last}=manifest.data,item=stock[viewAsset];
+  const chosen=stock.filter(o=>selection.includes(o.pid)),w=chosen.find(o=>o.mods);
+  const info=contracts[contract];
+  sheet('outfit','黑潮撤离　/　出发清单','<div class="briefing"><section><h4>01　选择行动　·　可选</h4><div class="tabs">'+contracts.map(([name],i)=>btn('job'+i,name,i===contract)).join('')+'</div>'+
+    '<p>'+info[1]+'。成功额外获得'+catalog[info[2]].name+'（'+catalog[info[2]].value+'）。</p>'+
+    '<label>航次种子 <input id="seed" inputmode="numeric" maxlength="9" placeholder="留空随机" value="'+seedText+'"></label>'+
+    '<h4>02　免费借用　/　'+guns[primaryGun()].name+' + K9</h4><p>七处起点随机部署，10 分钟内从绿圈离开。普通口可直接走，金库有守卫。借用物及出发箱物品不计收益。</p>'+
+    '<p>安全箱两格，仅限单件非借用、非任务收藏或配件。阵亡、超时、刷新、放弃仅保留安全箱与未带入物。</p><small>'+manifest.status()+'</small>'+
+    '<p class="warn">'+note+'</p>'+btn('launchRaid',chosen.length?'确认带入 '+chosen.length+' 件 · 出发':'免费包出发',true)+btn('menu','返回主菜单')+'</section>'+
+    '<section><h4>带出清单　'+stock.length+' 件　/　估值 '+estimate(stock)+'</h4>'+
+    (last?'<p>上次'+last.reason+'　净变化 '+signed(last.net)+'</p>':'')+
+    '<p>点实物选择带入，再点放回。最多 1 枪、每部位 1 件防具和 13 叠物资，含借用包限重 40 kg。</p>'+
+    (w?'<p>手持 '+def(w).name+'　'+w.rounds+' 发　'+Object.values(w.mods).map(m=>def(m).name).join(' · ')+'</p>':'')+
+    (item?'<p>'+def(item).name+'　'+itemCost(item).toFixed(2)+' kg · 估值 '+itemCost(item,'value')+(item.mods?' · '+Object.values(item.mods).map(m=>def(m).name).join('/'):'')+'</p><div class="tabs">'+btn('discardAsset','永久丢弃')+(item.mods?btn('trial','试用副本'): '')+'</div>':'')+
+    (stock.length?cardsOf(stock,true):'<p>暂无带出物。第一次可以先到附近的补给箱，把合金组件放进安全箱。</p>')+'</section></div>')
+}
+function launchRaid(){
+  rememberSeed();
+  const load=manifest.data.stock.filter(o=>selection.includes(o.pid));
+  const worn=load.filter(o=>['gun','head','body','plate'].includes(def(o).kind));
+  if(new Set(worn.map(o=>def(o).kind)).size<worn.length||load.length-worn.length>13)return showStock('请检查重复装备或格位');
+  const i=primaryGun(),sample=(key,n=1,mods)=>({key,n,hp:catalog[key].max,rounds:guns[catalog[key].gun]?.mag,mods});
+  const kit=[sample('w'+i,1,Object.fromEntries(Object.entries(bench.read(i)).map(([k,m])=>[k,sample(m)]))),sample('w14',1,{}),
+    sample(caliber(i),weaponSpec[i].reserve),sample('wrap',2),sample('aid'),sample('drink')];
+  if(caliber(i)!=='light')kit.push(sample('light',24));
+  for(const k of ['h1','v1'])if(!worn.some(o=>def(o).kind===catalog[k].kind))kit.push(sample(k));
+  if([...kit,...load].reduce((a,o)=>a+itemCost(o),0)>40.00001)return showStock('超过 40 kg，请放回部分物资');
+  const run=manifest.begin(selection);if(!run)return showStock('写入失败，未部署，请检查本地存储');
+  start('raid',{...run,contract,seed:seedText===''?crypto.getRandomValues(new Uint32Array(1))[0]%1000000000:+seedText})
+}
+function raidMap(){
+  const r=s.raid,[a,b]=r.pads;
+  return '<div class="routeList">'+btn('go-normal',a.name+' · 常开',true)+btn('go-alt',b.name+' · '+(town[b.need.id]?'已解锁':b.need.name))+
+    btn('go-goal',contracts[r.contract][0]+' · '+(hasTask()?'带出兑现':sectorAt(r.goal.pos).name+' '+deckName(r.goal.pos.y)))+
+    btn('go-near','医药 / 弹 · '+deckName(r.local.floor))+btn('go-gold','航单 / 改装枪 · '+sectorAt(r.gold.pos).name+' '+deckName(r.gold.floor))+'</div>'
+}
+function modePanel(code){
+  if(s.lab)return labPanel(code==='KeyB');
+  if((code==='KeyB'||code==='touch')&&s.team.me.dead)return teamSetup(true);
+  $('#scores').hidden=code==='touch'?!$('#scores').hidden:false;scorePanel()
+}
+function modeAction(k){
+  if(k.startsWith('mode-')){menuMode=k.slice(5);sync();return true}
+  if(k==='start'&&menuMode!=='classic'){
+    if(menuMode==='raid')outfit();else if(menuMode==='range')start('range');else teamSetup();return true
+  }
+  if(k==='outfit'){outfit();return true}
+  if(panel==='outfit'){
+    rememberSeed();
+    if(k==='launchRaid'){launchRaid();return true}
+    if(k.startsWith('job')){contract=+k.slice(3);showStock();return true}
+    if(k.startsWith('look')){
+      viewAsset=+k.slice(4);const id=manifest.data.stock[viewAsset].pid;
+      selection=selection.includes(id)?selection.filter(a=>a!==id):[...selection,id];showStock();return true
+    }
+    const o=manifest.data.stock[viewAsset];
+    if(k==='trial'&&o){manifest.free();start('range',{id:def(o).gun,cfg:configOf(o),trial:true});return true}
+    if(k==='discardAsset'){sheet('discard','永久丢弃 '+def(o).name+'？',btn('erase','确认丢弃')+btn('cancelErase','取消',true));return true}
+  }
+  if(k==='erase'||k==='cancelErase'){
+    if(k==='erase'&&!manifest.discard(manifest.data.stock[viewAsset].pid)){showStock('写入失败');return true}
+    selection=selection.filter(id=>manifest.data.stock.some(o=>o.pid===id));viewAsset=-1;showStock();return true
+  }
+  if(s.raid){
+    if(k.startsWith('go-')){s.raid.navigate=k.slice(3);raidGuide();proceed();return true}
+    if(k==='retrySave'){settleRaid(s.raid.receipt.reason);return true}
+    if(!s.raid.ends&&(k==='restart'||k==='menu')){
+      sheet('abandon','确认放弃行动？','<p>箱外可带出物将丢失，当前估值 '+(raidValue()-estimate(G.safe))+'。安全箱保留 '+estimate(G.safe)+'。</p>'+btn('abandonRun','确认放弃')+btn('continue','继续行动',true));return true
+    }
+    if(k==='abandonRun'){settleRaid('放弃');return true}
+  }
+  if(k==='pack'&&(s.team||s.lab)){modePanel(s.lab?'KeyB':'touch');return true}
+  if(teamAction(k)||labAction(k))return true;
+  return false
+}
+window.addEventListener('pagehide',()=>{if(manifest.held)manifest.free()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&(s.raid||panel==='outfit'))home()});

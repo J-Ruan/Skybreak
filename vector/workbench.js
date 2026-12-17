@@ -11,7 +11,7 @@ function workshopHTML(id,cfg,slot,news){
     row('空重',mass,' kg',true)+row('倍率',v=>v.power,'×')+'</div>'+
     '<div class="mounts">'+Object.entries(sockets).map(([k,n])=>'<button data-socket="'+k+'" class="'+(slot===k?'lit':'')+'">'+n+'<small>'+(parts[cfg[k]]?.name||'原厂')+'</small></button>').join('')+'</div>'+
     '<div class="schemes">'+[1,2,3].map(i=>'<div><button data-plan="'+i+'">方案 '+i+'</button><button data-store="'+i+'">存入</button></div>').join('')+'</div>'+
-    '<div class="schemes"><button data-restore>还原原厂</button><button data-cancel>取消预览</button></div><output>'+news+'</output>'
+    '<div class="schemes"><button data-trial>进靶场</button><button data-restore>还原原厂</button><button data-cancel>取消预览</button></div><output>'+news+'</output>'
 }
 function fittingCards(id,cfg,slot){
   return [{key:'',name:'原厂',tip:'卸下改装件'},...Object.values(parts).filter(m=>m.slot===slot)].map(m=>{

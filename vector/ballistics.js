@@ -21,7 +21,7 @@ function resetAmmo(){
   p.chamber=guns.map(()=>false);p.burst=p.finger=p.returnYaw=p.melee=p.inspect=p.wall=p.chain=0;
   p.interact=0;p.empty=false
 }
-function availableAmmo(){return !s.tactical||p.reserve[p.mode]>0}
+function availableAmmo(){return s.lab||!s.tactical||p.reserve[p.mode]>0}
 function fireMode(){
   if(p.swap||p.reload)return;
   const opts=guns[p.mode].scope&&!s.tactical?[0,1]:weaponSpec[p.mode].selector;
@@ -38,9 +38,11 @@ function melee(){
   Sound.cue('melee');groundNoise(p.pos,5)
 }
 function bash(){
+  if(s.team)s.team.me.shield=0;
   let nearest=2.3,victim;
   for(const e of enemies){
     const d=e.pos.clone().sub(p.eye);
+    if(e.player?.side===0||e.hidden)continue;
     if(d.length()<nearest&&d.normalize().dot(forward())>.54&&clearLine(p.eye,e.pos)){
       nearest=range(e.pos,p.pos);victim=e
     }
@@ -90,18 +92,22 @@ function tickMagazine(dt){
   if(prev<.2&&p.reload>=.2){
     const w=s.tactical&&activeGun();
     // Emergency rounds never mix with standard rounds. Ejecting them expires the loan.
-    const n=p.ammo[i]-(w?.aidAmmo||0);if(w)w.aidAmmo=0;p.ammo[i]=0;
-    if(s.tactical&&n&&!stow(makeItem(caliber(i),n))){
+    const n=p.ammo[i]-(w?.aidAmmo||0);if(w)w.aidAmmo=0;
+    if(!n||!s.tactical||s.lab)p.ammo[i]=0;
+    if(!s.lab&&s.tactical&&n&&!ejectToBag(w,n)){
       p.ammo[i]=n;p.reload=0;notice('无法收回余弹 · 请先腾出背包格位');return
     }
   }
   if(prev<.62&&p.reload>=.62){
-    const n=s.tactical?min(p.reserve[i],p.mag[i]):p.mag[i];
-    if(s.tactical)subtract(caliber(i),n);
+    const n=s.tactical&&!s.lab?min(p.reserve[i],p.mag[i]):p.mag[i];
+    if(s.tactical&&!s.lab)subtract(caliber(i),n,activeGun());
     p.ammo[i]=n;p.chamber[i]=p.empty;if(s.tactical)refreshGear();Sound.cue('insert',0,i)
   }
   if(prev<.87&&p.reload>=.87&&p.empty){p.chamber[i]=false;Sound.cue('rack',0,i)}
-  if(p.reload>=1){p.reload=0;p.empty=false}
+  if(p.reload>=1){
+    if(s.lab?.loading!=null)s.lab.reload=+(s.time-s.lab.loading).toFixed(3);
+    p.reload=0;p.empty=false
+  }
 }
 function updateHandling(dt){
   const gun=wield(),profile=gun,dir=forward();
@@ -130,7 +136,7 @@ function updateHandling(dt){
 function trigger(dt,carry){
   const i=p.mode,style=p.fireModes[i];
   p.finger=p.shot?.21:max(0,p.finger-dt);p.shot=false;
-  if(p.swap||p.reload||p.melee||p.vault||p.inspect||p.sprint>.42||p.delay)return;
+  if(s.lab?.finished||p.swap||p.reload||p.melee||p.vault||p.inspect||p.sprint>.42||p.delay)return;
   if(!p.ammo[i]||p.chamber[i]){
     if(availableAmmo()||p.chamber[i]&&p.ammo[i])reload();
     else if(p.finger>0){p.finger=0;Sound.cue('empty');notice('备弹耗尽 · 寻找黄色弹药箱',1)}
@@ -156,16 +162,19 @@ function shoot(carry=0){
   const mode=p.mode,gun=wield(),spec=weaponSpec[mode];
   if(!p.ammo[mode]||p.chamber[mode])return;
   if(s.tactical&&activeGun().aidAmmo)activeGun().aidAmmo--;
+  if(s.raid&&activeGun().lots?.length&&!--activeGun().lots[0].n)activeGun().lots.shift();
   p.ammo[mode]--;p.kick=1;s.bullets++;
   const fast=mode===13&&p.rapid;
   p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);
   if(s.tactical)refreshGear();Sound.cue('gun'+mode);groundNoise(p.pos,gun.noise);
   const dir=forward(),start=p.eye,right=sideVec(),up=right.clone().cross(dir);
   const out=start.clone().addScaledVector(dir,.62).addScaledVector(right,p.shoulder*(.22-.2*p.aim)).addScaledVector(up,-.19+.13*p.aim);
-  const assist=pref.assist&&(touch()||input.l||input.r||input.d||input.u);
+  const assist=!s.lab?.noAssist&&pref.assist&&(touch()||input.l||input.r||input.d||input.u);
   const recoil=gun.kick*(1-.57*p.aim)*(fast?1.24:1)*(p.stance==='prone'?.4:p.stance==='crouch'?.7:1)*(1+p.move*.23);
   const cone=spreadFor(gun),rot=random()*tau;
   const shot={mode,gun,damage:p.damage,hit:false,tag:false};
+  if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time}
+  if(s.lab)labShot(shot,out);
   for(let j=0;j<gun.pellets;j++){
     const a=rot+j*2.4,r=cone*(gun.pellets===1?sqrt(random()):sqrt(j/9));
     const vel=dir.clone().addScaledVector(right,r*cos(a)).addScaledVector(up,r*sin(a)).normalize().multiplyScalar(spec.speed);
@@ -178,7 +187,7 @@ function shoot(carry=0){
   p.heat=min(1,p.heat+.19);p.chain++
 }
 // Swept segments prevent tunneling at slow frame rates and retain time of flight.
-function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4?nearby(origin):walls){
+function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||s.lab?nearby(origin):walls){
   let distance=length+.0001,wall=null,exit=0,normal=null;
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){
@@ -206,7 +215,8 @@ function traceBody(f,dir,limit){
     const h=max(0,d-sqrt(r*r-off));
     if(h<distance){distance=h;target=e;zone=area;mul=multiplier}
   }
-  for(const e of enemies){
+  for(const e of s.team?[...enemies,s.team.proxy]:enemies){
+    if(e.hidden||e.player&&(e.player.dead||e.player.id===f.shot.attack?.id||e.player.side===f.shot.attack?.side)||f.passed===e)continue;
     const {x,y,z}=e.pos;
     const help=f.assist?min(.48,(f.d+1)*.019):0;
     if(e.type===4){
@@ -253,6 +263,14 @@ function rounds(dt){
       const armor=e.type===5||e.type===3;
       const falloff=1-clamp((f.d-g.reach)/g.reach)*(g.pellets>1?.78:.43);
       const mult=armor&&mode===9?1.48:armor&&mode===11?1.22:1;
+      if(s.team||s.lab){
+        const raw=g.damage*falloff*mult*f.power;
+        if(s.team){teamHit(e,f.shot.attack,raw,bodyRegion(body,end));if(s.team.ends)return}
+        else if(labHit(f,body,end,raw)){
+          f.passed=e;f.pos.copy(end).addScaledVector(dir,.02);f.power*=.6;continue
+        }
+        flights.splice(j,1);continue
+      }
       if(e.guardHp>0&&!crit&&end.y>(e.base||0)+.43&&-dir.x*sin(e.facing)-dir.z*cos(e.facing)>.38){
         e.guardHp=max(0,e.guardHp-round(g.damage*f.power*falloff*mult));
         if(f.tracer)impacts.hit(end,dir.clone().negate(),'armor',1);
@@ -268,6 +286,7 @@ function rounds(dt){
       if(!f.shot.hit){s.hits++;f.shot.hit=true}
       if(!f.shot.tag&&crit){s.tags++;f.shot.tag=true;if(zone==='head')s.headshots++}
     }else if(cover){
+      if(s.lab)labWall(f,cover,end);
       if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82);
       if(cover.kind==='wood'&&!f.ignored&&cover.exit-d<.66){
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;

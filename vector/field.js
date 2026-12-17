@@ -114,6 +114,7 @@ function clearLine(from,to){
   return true
 }
 function reinforce(e,code){
+  if(s.raid)return;
   if(town.jam||s.wave===5||s.clear||enemies.length>=8)return;
   const back=e.facing+PI,jitter=(e.sent%2?1:-1)*.5;
   const start=e.pos.clone().add(new V(sin(back+jitter),0,cos(back+jitter)).multiplyScalar(e.code==='t'?2.55:3.75));

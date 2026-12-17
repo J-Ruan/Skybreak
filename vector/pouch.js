@@ -44,7 +44,7 @@ function transact(from,to,commit=false){
   }else if(to==='drop'){
     if(a.bin)return fail('已经在地面')
   }else if(!b)return fail('目标不存在或不可达');
-  else if(dst&&src.key===dst.key&&def(src).stack>1&&dst.n<def(dst).stack){
+  else if(dst&&combineItems(src,dst)&&def(src).stack>1&&dst.n<def(dst).stack){
     const n=min(def(dst).stack-dst.n,src.n);
     moved=n;returned=0;write(b,{...dst,n:dst.n+n});
     if(n<src.n)write(a,{...src,n:src.n-n})
@@ -76,7 +76,7 @@ function transact(from,to,commit=false){
 function splitCell(key){
   const r=cellRef(key),o=r?.item,free=G.bag.indexOf(null);
   if(!canEdit()||!o||r.list!==G.bag||o.n<2||free<0)return '无法拆分 · 需要空格与至少两件';
-  const n=floor(o.n/2);G.bag[free]=makeItem(o.key,n);o.n-=n;return ''
+  const n=floor(o.n/2);G.bag[free]=makeItem(o.key,n);if(s.raid)G.bag[free].owner=o.owner;o.n-=n;return ''
 }
 function tidy(){
   if(!canEdit())return '动作中，稍后再试';
@@ -88,9 +88,8 @@ function tidy(){
 function unload(o){
   if(o?.aidAmmo)return 'K9 临时弹不可退回 · 换装普通弹时清除';
   if(!canEdit()||!o?.mods||!o.rounds||!G.bag.includes(o)&&!Object.values(G.slots).includes(o))return '无法退弹';
-  const bag=G.bag.slice();
-  if(!applyBag(bag,makeItem(caliber(def(o).gun),o.rounds)))return '请为子弹腾出空间';
-  o.rounds=0;o.chamber=true;G.bag=bag;refreshGear();return ''
+  if(!ejectToBag(o,o.rounds))return '请为子弹腾出空间';
+  o.chamber=true;return ''
 }
 const suits=o=>def(o).kind==='ammo'?hands.some(k=>G.slots[k]&&caliber(def(G.slots[k]).gun)===o.key):
   o.key in parts?compatible(p.mode,o.key):true;
@@ -123,7 +122,7 @@ function renderCell(key,o,title=''){
   const wear=d.max?'<i class="durability" style="width:'+o.hp/d.max*100+'%"></i>':'';
   return '<button class="cell g'+d.grade+(picked?' picked':'')+(live?' live':'')+'"'+attr+
     ' aria-label="'+label+'" aria-pressed="'+picked+'" title="'+label+'">'+
-    itemPicture(o.key)+'<small>'+(title||rarityMarks[d.grade]+' <span>'+rarity+'</span>')+'</small>'+flags+
+    itemPicture(o.key)+'<small>'+(s.raid?(o.task?'任务':sourceName(o))+' '+(title||rarityMarks[d.grade]):title||rarityMarks[d.grade]+' <span>'+rarity+'</span>')+'</small>'+flags+
     '<span class="caption"><b>'+d.name+'</b><strong>'+amount+'</strong></span>'+wear+'</button>'
 }
 function socketButton(slot,label,key){
@@ -144,6 +143,7 @@ function paintPack(message=''){
     }
     if(!r.mount&&['head','body','plate'].includes(d.kind))buttons.push(actBtn('e'+d.kind,'穿戴 / 替换','bright'));
     if(!r.bin){
+      if(s.raid&&smallAsset(o))buttons.push(actBtn('secure','放入安全箱','bright'));
       if(d.kind==='med')buttons.push(actBtn('use','使用','bright'));
       if(d.kind==='mod')buttons.push(actBtn('fit','装到手持枪','bright'));
       if(o.n>1)buttons.push(actBtn('split','拆半'));
@@ -158,16 +158,16 @@ function paintPack(message=''){
     const v=transact(selectedCell,target);
     return v.error||((target[0]==='e'?'替换 ':target==='take'?'拾取 ':'丢弃 ')+(v.diff>0?'+':'')+v.diff.toFixed(2)+' kg → '+v.kg.toFixed(2)+' kg')
   };
-  pouch.innerHTML='<header><strong>战术背包</strong><span>'+sectorAt(p.pos).name+'　/　'+(p.pos.y<0?'B1':p.pos.y>7?'RF':p.pos.y>3?'L2':'L1')+'</span><b>生命 '+p.hp+'　·　估值 '+burden('value')+'</b>'+actBtn('close','返回　×')+'</header>'+
+  pouch.innerHTML='<header><strong>战术背包</strong><span>'+sectorAt(p.pos).name+'　/　'+(p.pos.y<0?'B1':p.pos.y>7?'RF':p.pos.y>3?'L2':'L1')+'</span><b>生命 '+p.hp+(s.raid?'　可带出 '+raidValue():'　·　估值 '+burden('value'))+'</b>'+actBtn('close','返回　×')+'</header>'+
     '<div class="packBody"><section><h3>穿戴装备 <small>青框为手持枪</small></h3><div class="cells worn">'+Object.entries(mounts).map(([k,n])=>renderCell('e'+k,G.slots[k],n)).join('')+'</div>'+
     '<h3>'+guns[p.mode].name+'　/　改装 <small>点按拆卸</small></h3><div class="sockets">'+links+'</div></section>'+
     '<section class="bagPanel"><h3>背包　'+space+' / 18 <small>'+loadNames[G.tier]+'　'+G.kg.toFixed(2)+' / 40 kg</small></h3>'+
     '<div class="mass"><i style="clip-path:inset(0 '+max(0,100-G.kg*2.5)+'% 0 0)"></i></div><div class="scale"><span>轻装 ≤16</span><span>常规 ≤24</span><span>重装 ≤32</span><span>超载</span></div>'+
     '<div class="cells gridBag">'+G.bag.map((v,i)=>renderCell('b'+i,v)).join('')+'</div><div class="organize">'+actBtn('sort','一键整理')+actBtn('auto','自动装配 '+(bench.data.auto?'开':'关'))+'<small>'+catalog[caliber(p.mode)].name+'　'+p.reserve[p.mode]+' 发</small></div></section>'+
-    '<section class="vicinity"><h3>附近物资 <small>可见 · 同层</small></h3>'+
+    '<section class="vicinity">'+(s.raid?'<h3>安全箱 <small>阵亡保留 · 点按取回</small></h3><div class="sockets">'+G.safe.map((o,i)=>o?'<button data-bag="recover'+i+'">'+itemPicture(o.key)+def(o).name+'</button>':'<button data-bag disabled>空 · 单件配件 / 收藏</button>').join('')+'</div>':'')+'<h3>附近物资 <small>可见 · 同层</small></h3>'+
     (nearby.length?nearby.map(b=>'<h4>'+b.name+'　'+range(p.pos,b.pos).toFixed(1)+' m</h4><div class="cells">'+b.items.map(v=>renderCell('n'+v.uid,v)).join('')+'</div>').join(''):'<p>靠近物资，长按 F 或触摸搜索。<br>隔墙或跨层无法取物。</p>')+
     '<div class="discard" data-cell="drop">拖到这里丢弃</div></section></div>'+
-    '<footer><div class="selection">'+(o?itemPicture(o.key):'')+'<div><strong>'+(o?d.name+'　'+grades[d.grade]+' · '+itemCost(o).toFixed(2)+' kg · 估值 '+itemCost(o,'value'):'选择一件物品')+'</strong><p>'+(o?desc(o):'拖放或点选两个格位来移动、合并与交换。点击已选格取消。')+'</p><output>'+(message||(o?projected(r.bin&&['head','body','plate'].includes(d.kind)?'e'+d.kind:r.bin?'take':'drop'):'战斗暂停 · Tab / Esc 返回'))+'</output></div></div><nav>'+buttons.join('')+'</nav></footer>';
+    '<footer><div class="selection">'+(o?itemPicture(o.key):'')+'<div><strong>'+(o?(o.task?'任务专件':sourceName(o))+' '+d.name+'　'+grades[d.grade]+' · '+itemCost(o).toFixed(2)+' kg · '+(s.raid?'可带出 '+estimate(collectAssets([o]).items):'估值 '+itemCost(o,'value')):'选择一件物品')+'</strong><p>'+(o?desc(o):'拖放或点选两个格位来移动、合并与交换。点击已选格取消。')+'</p><output>'+(message||(o?projected(r.bin&&['head','body','plate'].includes(d.kind)?'e'+d.kind:r.bin?'take':'drop'):'战斗暂停 · Tab / Esc 返回'))+'</output></div></div><nav>'+buttons.join('')+'</nav></footer>';
   $('.packBody').scrollTop=prev;$('.vicinity').scrollTop=near
 }
 function openPack(focus=null){
@@ -183,7 +183,9 @@ function bagAction(action){
   const r=cellRef(selectedCell),o=r?.item;
   let error='';
   if(action==='close')return closePack();
-  if(action==='sort')error=tidy();
+  if(action==='secure')error=storeSmall();
+  else if(action.startsWith('recover'))error=storeSmall(+action.slice(-1));
+  else if(action==='sort')error=tidy();
   else if(action==='auto'){bench.data.auto=!bench.data.auto;bench.persist()}
   else if(action.startsWith('off-'))error=changePart(action.slice(4),null,true);
   else if(!o)error='请先选择物品';

@@ -1,6 +1,6 @@
 # SKYBREAK · 破空行动测试1-2
 
-**[🎮 下载破空行动测试1-2 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak.zip)** · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak.html) · [下载版本对比页](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak-Compare.html)
+**[🎮 下载破空行动测试1-2 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.zip)** · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.html) · [实机演示 MP4](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.mp4) · [下载版本对比页](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak-Compare.html)
 
 在云港 07 号甲板守住五波空地混编部队。击中红色核心有额外伤害，在 3.5 秒内连续击破可以累积倍率。最后一波有护卫机、屏障和贴地冲击波。
 

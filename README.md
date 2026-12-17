@@ -1,6 +1,6 @@
 # SKYBREAK · 破空行动测试1-2
 
-**[🎮 下载破空行动测试1-2 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak.zip)** · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak.html) · [下载版本对比页](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak-Compare.html) · [操作指南](vector/README.md) · [源码](vector/)
+**[🎮 下载破空行动测试1-2 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.zip)** · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.html) · [实机演示 MP4](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.mp4) · [下载版本对比页](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak-Compare.html) · [操作指南](vector/README.md) · [源码](vector/)
 
 解压后用支持 WebGL 的 Chrome、Edge 或 Firefox 打开 `Skybreak.html`，即可离线游玩。手机建议横屏。
 

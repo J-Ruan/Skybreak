@@ -450,7 +450,8 @@ function city(scene){
   const traffic=makeAirTraffic(scene);
   const update=(time,eye)=>{
     lit.sky.position.copy(eye);rotor.rotation.z=-time*.052;
-    stream(eye);traffic(time);lit.uniforms.clock.value=time
+    stream(eye);traffic(time);lit.uniforms.clock.value=time;
+    lit.uniforms.gridPower.value=unpowered()?.09:1
   };
   update.reflection=lit.reflection;
   return update

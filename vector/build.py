@@ -9,7 +9,7 @@ def data(b,kind):
 def webp(name):
     return data(subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/(name+'.png')),'-c:v','libwebp','-quality','93' if name in ('cover','sky') else '86','-f','webp','-']),'image/webp')
 html=read('page.html').replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css'))
-scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','viewmodel','drones','traffic','surfaces','effects','infantry','armor','hound','carrier','gunship','impacts','world','harbor','districts','routes','ground','movement','ballistics','field','engine','hud','locker','controls']
+scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','viewmodel','drones','traffic','surfaces','effects','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','hud','guidance','locker','controls']
 html=html.replace('<!--CODE-->','\n'.join('<script>\n'+read(n+'.js')+'\n</script>' for n in scripts))
 html=html.replace('FONT_URI',data((folder/'russo.ttf').read_bytes(),'font/ttf'))
 for f in ['cover','sky','grit','hull']:

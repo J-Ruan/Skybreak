@@ -120,7 +120,7 @@ function clearLine(from,to){
   return true
 }
 function reinforce(e,code){
-  if(s.wave===5||s.clear||enemies.length>=8)return;
+  if(town.jam||s.wave===5||s.clear||enemies.length>=8)return;
   const back=e.facing+PI,jitter=(e.sent%2?1:-1)*.5;
   const start=e.pos.clone().add(new V(sin(back+jitter),0,cos(back+jitter)).multiplyScalar(e.code==='t'?2.55:3.75));
   spawn(code,start);e.sent++;s.total++;
@@ -134,11 +134,11 @@ function specialOrders(e,dt){
     if(e.sent<2&&e.age>2.75+e.sent*1.34)reinforce(e,e.sent?'m':'r')
   }
   if(e.code==='d'&&e.guardHp>0)e.behavior='举盾';
-  if(e.code==='a'&&b.visible&&e.alert>.95&&e.age>e.taskCD){
+  if(!unpowered()&&!town.jam&&e.code==='a'&&b.visible&&e.alert>.95&&e.age>e.taskCD){
     s.marked=4;e.taskCD=e.age+12;
     groundNoise(b.memory,52);notice('侦察兵标记了你的方位',1.25);Sound.cue('alert')
   }
-  if(e.code==='c'&&b.visible){
+  if(!town.jam&&e.code==='c'&&b.visible){
     if(e.age>4&&!e.sent)reinforce(e,'r');
     for(const q of enemies)if(q!==e&&q.ai&&range(q.pos,e.pos)<13)q.ai.fire-=dt*.32;
     e.behavior='指挥'

@@ -3,11 +3,12 @@
 function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch}){
   const pearl=0xc2cecf,cyan=0x63f5ff,amber=0xffb638,navy=0x214455,red=0xcb402a;
   const chunks=[],lights=[];
+  gridLights=glow.clone();
   const emit=(...a)=>lights.push(a);
   function batch(parent){
     bake(parent);
     for(const l of lights)box(...l);
-    lights.length=0;bake(parent,glow)
+    lights.length=0;bake(parent,gridLights)
   }
   let owner;
   function group(x,z,r=35){
@@ -145,7 +146,7 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
   }
   // B1 gallery, garage bays and a dog-leg service bypass behind the divider.
   group(0,-42,60);
-  slab(-53,53,-47,-37,-4,steel);slab(-53,-46,-54,-47,-4,steel);
+  slab(-53,53,-46,-38,-4,steel);slab(-53,-46,-54,-46,-4,steel);
   solid(0,-4.36,-42,120,.36,30,null);
   for(let [z,segments] of [[-46, [[-46,-42],[-38,-2],[2,53]]],[-38,[[-53,-42],[-38,-2],[2,38],[42,53]]]]){
     for(const [l,r] of segments){
@@ -265,7 +266,11 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     }
     gate(x-12,0,z,true);gate(x,0,z+5,false,false);
     for(let j of [-1,1]){
-      solid(x+j*11.81,8,z,.39,.86,20,steel);
+      if(i===4&&j===-1){
+        solid(x-11.81,8,z+1.8,.39,.86,16.4,steel)
+      }else if(i===3&&j===1){
+        for(let k of [-1,1])solid(x+j*11.81,8,z+k*6,.39,.86,8,steel)
+      }else solid(x+j*11.81,8,z,.39,.86,20,steel);
       solid(x,8,z+j*9.8,24,.86,.39,steel);
       box(x,8.87,z+j*9.8,24,.07,.42,accent);
       emit(x+j*11.77,7.41,z+10.34,.21,.44,.1,amber)
@@ -459,7 +464,7 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     solid(j*4,0,-71,1.48,9,1.48,navy);
     emit(j*4,5,-70.24,.45,7,.07,cyan);
     beam([j*4,8,-71],[0,12,-71],1.44,fire);
-    for(let k of [-1,1])block(j*9,-70+k*6,0,5);
+    for(let k of [-1,1])block(j>0&&k<0?13:j*9,-70+k*6,0,5);
     crate(j*16,-72,2.5,4,1.5,j>0?fire:steel)
   }
   gate(0,0,-66,false,false,5);gate(19,0,-70,true,false);
@@ -524,6 +529,7 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
       block(j*x,zz,0,3.3,x===25?navy:grey)
     }
   }
+  buildStreets({scene,box,beam,pipe,turn,cast,sign,solid,slab,flight,group,detail,emit,block,bake,glow,interruptBatch});
   batch(owner.shell);
 
   return eye=>{

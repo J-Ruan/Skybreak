@@ -70,7 +70,7 @@ const groundAI=(()=>{
   function observe(e,b){
     const from=eyes(e,b),now=e.age,d=range(e.pos,p.eye);
     const angle=abs(wrap(bearing(from,p.eye)-e.facing-e.lookYaw));
-    b.visible=(d<2.7||angle<1.09+.47*e.alert)&&d<(e.role==='sniper'?51:40)&&clearLine(from,p.eye);
+    b.visible=(d<2.7||angle<1.09+.47*e.alert)&&d<(e.role==='sniper'?51:40)*(unpowered()&&indoors(from)?.58:1)&&clearLine(from,p.eye);
     if(!b.visible){
       // A side peek can run into a shipping container. Pull the head back
       // instead of continually breaking and restarting the same sight line.
@@ -86,7 +86,7 @@ const groundAI=(()=>{
     }else b.velocity.set(0,0,0);
     b.lastPosition.copy(p.eye);b.lastSeen=now;b.source='visual';
     (b.memory||=new V()).copy(p.eye);
-    if(b.signal<=0){
+    if(!town.jam&&b.signal<=0){
       for(const other of enemies){
         if(other===e||other.type<4||other.type>6||range(other.pos,e.pos)>27)continue;
         alert(other,b.memory,'radio')
@@ -151,6 +151,8 @@ const groundAI=(()=>{
       mode=d>4.8||!b.visible||!clearLine(e.pos,target)?'pursuit':'attack'
     }else if(b.hide>0&&target){
       mode='retreat'
+    }else if(!target&&e.order){
+      mode='patrol';goal=frontPatrol(e,b)
     }else if(!target){
       mode='patrol';
       const {nodes,patrol}=b.nav;
@@ -182,6 +184,7 @@ const groundAI=(()=>{
       b.route.length=0;return
     }
     if(b.plan>0)return;
+    if(mode==='patrol'&&e.order&&range(goal,e.pos)<.4){b.route.length=0;b.plan=.5;return}
     b.plan=mode==='pursuit'?.59:mode==='reposition'?1:mode==='support'?.72:mode==='investigate'?1.31:mode==='patrol'?4.1:2.62;
     plan(e,b,mode,goal)
   }

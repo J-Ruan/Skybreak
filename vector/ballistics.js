@@ -232,6 +232,12 @@ function rounds(dt){
     const end=f.pos.clone().addScaledVector(dir,d);
     if(f.tracer&&f.d<45)trail(f.d===0?f.out:f.pos,end,f.power<1?0xffae56:0xffd99f,g.scope?.015:.006,.03);
     f.d+=d;
+    if(!body&&cover?.wall===relayBox){
+      f.shot.hit||s.hits++;f.shot.hit=true;
+      impacts.hit(end,cover.normal,'armor',1);
+      damageRelay(g.damage*f.power);
+      flights.splice(j,1);continue
+    }
     if(body){
       const {target:e,zone,mul}=body,crit=zone==='head'||zone==='core';
       const armor=e.type===5||e.type===3;

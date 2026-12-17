@@ -27,6 +27,7 @@ with sync_playwright() as pw:
     t.wait_for_function("state==='play'")
     js('requestAnimationFrame=()=>{}')
     assert js("drop===1&&nearestLift().door&&Array.from(document.images).every(i=>i.naturalWidth)")
+    js('pref.advance=false')
     for name, value in js((root / 'test_port.js').read_text()):
         print('PASS', name, value)
     assert js("gameAudio.state==='running'")

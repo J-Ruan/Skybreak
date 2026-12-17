@@ -37,15 +37,16 @@ const cellId=(x,z)=>floor(x/8)+64*floor(z/8);
 const nearby=o=>bins.get(cellId(o.x,o.z))||[];
 function indexPort(){
   // Pad bins for sweeps, stance tests and steering. A moving leaf never changes XZ.
-  for(const b of walls){
+  for(const b of walls)indexBox(b)
+}
+function indexBox(b,area=b){
     b.lo??=0;
-    for(let x=floor((b.x-b.w-4)/8);x<=floor((b.x+b.w+4)/8);x++)
-      for(let z=floor((b.z-b.d-4)/8);z<=floor((b.z+b.d+4)/8);z++){
+    for(let x=floor((area.x-area.w-4)/8);x<=floor((area.x+area.w+4)/8);x++)
+      for(let z=floor((area.z-area.d-4)/8);z<=floor((area.z+area.d+4)/8);z++){
         const id=x+64*z;
         if(!bins.has(id))bins.set(id,[]);
-        bins.get(id).push(b)
+        if(!bins.get(id).includes(b))bins.get(id).push(b)
       }
-  }
 }
 const overlaps=(b,o,r)=>abs(o.x-b.x)<b.w+r&&abs(o.z-b.z)<b.d+r;
 const indoors=o=>o.y<-.3||rooms.some(b=>overlaps(b,o,0)&&o.y<b.h-.02);
@@ -121,7 +122,7 @@ function arrival(pos,type,start){
     pos.y=max(pos.y,airFloor(pos,roles[type].r));return
   }
   const tank=type===5,nav=groundAI.graph(tank?1.26:type===6?.38:.48);
-  const node=nav.nearest(pos,tank?0:start?start.y-1:p.pos.y,20);
+  const node=nav.nearest(pos,tank?0:start?start.y-1:p.pos.y,20,true);
   if(node)pos.copy(node);
   const base=pos.y;
   pos.y+=type===4?1.22:tank?1.03:.59;

@@ -1,6 +1,6 @@
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
-const pref={tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,music:.48,mute:false,shake:true,assist:true};
+const pref={advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,music:.48,mute:false,shake:true,assist:true};
 try{Object.assign(pref,JSON.parse(localStorage.getItem(storage)||'{}'))}catch{}
 function save(){try{localStorage.setItem(storage,JSON.stringify(pref))}catch{}}
 const fmt=n=>String(n).padStart(6,'0');
@@ -116,7 +116,7 @@ function resetGame(){
   Object.assign(s,{tactical:pref.tactical,time:0,score:0,wave:0,kills:0,combo:0,comboT:0,best:0,bullets:0,hits:0,tags:0,attacker:0,
     marker:0,fatal:false,crit:false,msg:'',msgT:0,surge:0,boosts:[],level:pref.difficulty,
     hurt:[.58,1,1.36][pref.difficulty],pace:[.79,1,1.28][pref.difficulty],bonus:[.75,1,1.6][pref.difficulty]});
-  resetPort();
+  resetPort();resetTown();
   const [,x,y,z,yaw]=deployments[drop];
   p.pos.set(x,y,z);p.eye.set(x,y+1.72,z);p.yaw=yaw;
   initLoadout();movementInit();
@@ -128,7 +128,8 @@ function nextWave(){
   fieldReset();s.callTime=0;s.wave++;s.queue=waves[s.wave-1];s.spawn=0;s.total=s.queue.length;s.gap=0;s.clear=0;s.banner=2.2;s.msgT=0;s.comboT=0;
   p.cycle=p.heat=p.returnPitch=0;resetAmmo();p.swap=p.delay=p.kick=p.reload=p.pain=0;p.safe=1.5;p.shield=p.limit;p.hp=min(100,p.hp+32);p.zoom=false;
   p.dashCD=p.dash=0;
-  if(s.wave===5){
+  beginFront();
+  if(!s.advance&&s.wave===5){
     p.pos.set(0,0,14);p.vel.set(0,0,0);p.yaw=0;p.pitch=.11;p.eye.set(0,1.72,14);p.ground=true;movementInit()
   }
   for(let i=0;i<(s.wave===5?1:3);i++)spawn();
@@ -266,6 +267,8 @@ function spawn(extra,start){
   const role=['shield','scout','engineer','commander'].includes(variant)?'rifle':variant;
   const boss=type===3;
   let pos=new V();
+  const ordered=s.advance&&!extra;
+  if(ordered)start=frontSpawn(i,code,type);
   if(start)pos.copy(start);
   else if(s.wave===1&&i<3&&!drop){
     pos.set([0,-2.36,3.65][i],2.42+i*.52,[1.5,5.2,1.1][i])
@@ -297,7 +300,7 @@ function spawn(extra,start){
   model.rotation.set(0,0,0);model.visible=true;
   scene.add(model,shadow);
   const hp=round(actorHealth(code)*(s.level===2?1.12:s.level===0?.86:1));
-  enemies.push({base,type,role,code,variant,model,shadow,pos,taskCD:0,tool:0,sent:0,ramp:0,guardHp:code==='d'?160:0,guard:s.wave===5&&i>3,r:data.r,hp,max:hp,age:0,phase:i*2.4,fire:1.7+i%3*.78+random(),charge:0,flash:0,angry:false});
+  enemies.push({order:ordered||!!(extra&&s.advance&&s.queue===waves[s.wave-1]),base,type,role,code,variant,model,shadow,pos,taskCD:0,tool:0,sent:0,ramp:0,guardHp:code==='d'?160:0,guard:!extra&&s.wave===5&&i>3,r:data.r,hp,max:hp,age:0,phase:i*2.4,fire:1.7+i%3*.78+random(),charge:0,flash:0,angry:false});
   if(!extra)s.gap=boss?1.42:2.51-.21*s.wave
 }
 function actorDamage(code){return {s:28,h:11,k:15,t:13,c:15}[code]||roles[roster[code][1]].damage}
@@ -320,12 +323,13 @@ function launch(e,target=p.eye){
     const damage=actorDamage(e.code);
     shots.push({mesh,pos,vel,from:origin.clone(),life:5,damage})
   }
-  e.reveal=1.7;
+  gunPing(e);e.reveal=1.7;
   Sound.cue(type===4?'enemyRifle':type===5||type===7?'enemyTank':'enemy',pan(e.pos))
 }
 function opponents(dt){
   s.gap-=dt;
-  if(s.gap<=0&&enemies.length<min(6,3+s.wave)&&(s.wave<5||s.spawn<4))spawn();
+  const reserve=s.advance&&s.wave>1&&s.wave<5&&!s.front.activated&&s.spawn>=s.queue.length-3;
+  if(!reserve&&s.gap<=0&&enemies.length<min(6,3+s.wave)&&(s.wave<5||s.spawn<4))spawn();
   if(s.surge>0){
     s.surge+=dt*10.8*s.pace;
     if(abs(range(surge.position,p.pos)-s.surge)<.56&&abs(p.pos.y)<.74&&lineOfFire(surge.position,new V(p.pos.x,p.pos.y+.36,p.pos.z)))hurt(24,surge.position);
@@ -335,6 +339,11 @@ function opponents(dt){
     const data=roles[e.type],boss=e.type===3;
     e.age+=dt;e.flash=max(0,e.flash-dt);
     e.reveal=max(0,(e.reveal||0)-dt);
+    if(e.order&&e.type>=4&&e.type<=6&&range(e.pos,p.pos)>48&&!e.ai?.visible&&!e.charge){
+      e.bank=(e.bank||0)+dt;
+      if(e.bank<.05)continue;
+      groundThink(e,e.bank);specialOrders(e,e.bank);e.bank=0;continue
+    }
     if(e.type>=4&&e.type<=6){
       groundThink(e,dt);specialOrders(e,dt);continue
     }
@@ -351,10 +360,15 @@ function opponents(dt){
       }
     }
     const r=e.r,t=e.age+e.phase;
-    const seen=clearLine(e.pos,p.eye);
+    const seen=(!e.order||range(e.pos,p.pos)<49)&&clearLine(e.pos,p.eye);
+    const intercept=e.order&&!seen&&!boss&&!e.guard&&remaining()<=3;
     if(seen){e.track=p.eye.clone();e.seenAt=e.age}
-    if(!e.track||e.age-e.seenAt>3){
-      e.track=new V(p.pos.x+12*sin(t*.37),2,p.pos.z+12*cos(t*.37));e.seenAt=e.age
+    else if(intercept){
+      e.track=airExit()||p.pos;
+      e.seenAt=e.age
+    }else if(!e.track||e.age-e.seenAt>3){
+      const anchor=e.order&&remaining()>3?s.front.center:p.pos;
+      e.track=new V(anchor.x+12*sin(t*.37),2,anchor.z+12*cos(t*.37));e.seenAt=e.age
     }
     const a=atan2(e.track.x-e.pos.x,e.track.z-e.pos.z),d=range(e.track,e.pos);
     const allowed=boss?16:e.type===7?13:9+e.type*2;
@@ -365,6 +379,7 @@ function opponents(dt){
     if(noSight&&d<allowed+1)side=cos(e.phase)>0?1.65:-1.65;
     if(noSight){step=.8;e.climbUntil=e.age+1.2}
     if(e.type===7)side=1.33*sin(.75*t);
+    if(intercept){step=clamp(d*.28);side=.42*sin(t)}
     e.stride=(e.stride||0)+speed*hypot(side,step);
     e.pos.x+=(sin(a)*step+cos(a)*side)*speed;
     e.pos.z+=(cos(a)*step-sin(a)*side)*speed;
@@ -377,7 +392,8 @@ function opponents(dt){
     e.pos.y=damp(e.pos.y,h+sin(t*1.6)*.61+(e.age<e.climbUntil?3.65:0),2.3,dt);
     e.pos.x=clamp(e.pos.x,-edge+r,edge-r);e.pos.z=clamp(e.pos.z,north+r,south-r);
     if(boss||e.guard){
-      e.pos.x=clamp(e.pos.x,-18,18);e.pos.z=clamp(e.pos.z,-18,18)
+      const arena=s.advance?s.front.center:{x:0,z:0};
+      e.pos.x=clamp(e.pos.x,arena.x-18,arena.x+18);e.pos.z=clamp(e.pos.z,arena.z-18,arena.z+18)
     }
     e.pos.y=max(e.pos.y,airFloor(e.pos,r));
     if(e.age<.46)continue;
@@ -403,7 +419,7 @@ function opponents(dt){
       recycle(a.mesh);shots.splice(j,1)
     }
   }
-  if(!enemies.length&&s.spawn>=s.queue.length){
+  if(!enemies.length&&s.spawn>=s.queue.length&&s.front.done){
     if(!s.clear){
       Sound.cue('clear');addScore(500*s.wave);
       for(let a of shots)recycle(a.mesh);shots.length=0
@@ -432,7 +448,7 @@ function tick(dt){
   for(let k of ['safe','dashCD','dash','pulse','delay','pain','heal'])p[k]=max(0,p[k]-dt);
   p.hurtAgo+=dt;
   if(p.hurtAgo>4.2&&p.shield<p.limit)p.shield=min(p.limit,p.shield+15*dt);
-  tickPort(dt);tickMagazine(dt);walk(dt);aimHelp(dt);updateHandling(dt);fieldTick(dt);
+  tickPort(dt);frontTick(dt);tickMagazine(dt);walk(dt);aimHelp(dt);updateHandling(dt);fieldTick(dt);
   trigger(dt,carry);rounds(dt);impacts.tick(dt);
   p.shot=false;updateEffects(dt);
   opponents(dt);
@@ -520,7 +536,7 @@ function render(dt){
   camera.position.copy(p.eye);
   camera.rotation.set(p.pitch+p.swayY,-p.yaw-p.swayX,-p.lean*.15+v*(-p.side*.014+sin(s.time*48)*p.pain*.035),'YXZ');
   camera.updateMatrixWorld();
-  environment(s.time,p.eye);vfx.atmosphere(s.time);
+  drawFront();environment(s.time,p.eye);vfx.atmosphere(s.time);
   for(let q of packs){
     q.root.visible=q.base.visible=!q.cooldown&&range(q.pos,p.pos)<42&&
       (abs(q.y-p.pos.y)<2.8||lineOfFire(p.eye,q.pos));q.pos.y=q.y+1.04+sin(s.time*3+q.pos.z)*.16;q.root.lookAt(p.eye)

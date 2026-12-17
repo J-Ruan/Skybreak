@@ -10,7 +10,7 @@ function portGraph(radius){
     if(abs(x)>edge-r||z<north+r||z>south-r)return cells;
     if(tank&&rooms.some(b=>overlaps(b,{x,z},r)))return cells;
     const o={x,z},blocks=nearby(o).filter(b=>overlaps(b,o,r));
-    cells.moving=blocks.some(b=>b.dynamic);
+    cells.moving=mobileCell(x,z)||blocks.some(b=>b.dynamic);
     cells.version=navVersion;
     for(const b of blocks){
       if(!(b.floor||b.step)||tank&&(b.step||b.h!==0))continue;
@@ -19,14 +19,14 @@ function portGraph(radius){
     }
     return cells
   }
-  function nearest(o,feet=o.y,reach=4){
+  function nearest(o,feet=o.y,reach=4,accessible=false){
     let best=Infinity,result;
     for(let d=0;d<=reach&&d*d<=best+2;d++){
       for(let i=-d;i<=d;i++)for(let j=-d;j<=d;j++){
         if(abs(i)!==d&&abs(j)!==d)continue;
         for(const v of column(round(o.x)+i,round(o.z)+j)){
           const cost=(v.x-o.x)**2+(v.z-o.z)**2+3*(v.y-feet)**2;
-          if(cost<best){best=cost;result=v}
+          if(cost<best&&(!accessible||connected(v))){best=cost;result=v}
         }
       }
     }
@@ -41,6 +41,34 @@ function portGraph(radius){
       }
       return n
     }
+  }
+  // A floor may fit a unit but have no exit (e.g. above the press hall).
+  // Certify paths to tested public entrances lazily. A moving gate invalidates
+  // the certificates, not the static geometry. Vehicles stay in road lanes.
+  let revision=-1;
+  const reachable=new Map();
+  function connected(start){
+    if(tank)return true;
+    if(revision!==navVersion){
+      revision=navVersion;reachable.clear();
+      for(const entry of nodes){
+        const near=nearest(entry);
+        if(near)reachable.set(near,true)
+      }
+    }
+    if(reachable.has(start))return reachable.get(start);
+    const seen=new Set([start]);
+    let open=false;
+    outer:for(const v of seen){
+      for(let k=0;k<4;k++){
+        const n=neighbor(v,k<2?k*2-1:0,k<2?0:k*2-5);
+        if(!n||seen.has(n))continue;
+        if(reachable.get(n)){open=true;break outer}
+        seen.add(n)
+      }
+    }
+    for(const n of seen)reachable.set(n,open);
+    return open
   }
   // Binary min-heap A*. A bounded local Dijkstra search uses the same
   // clearance tests when scoring cover, firing lanes and squad spacing.

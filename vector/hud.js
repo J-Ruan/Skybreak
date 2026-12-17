@@ -1,4 +1,4 @@
-function radarContact(e){return !s.tactical||e.reveal>0||e.type===3||
+function radarContact(e){return town.scan||!s.tactical||e.reveal>0||e.type===3||
     (s.spawn===s.queue.length&&enemies.length<=1)||clearLine(p.eye,e.pos);}
 // Draw the instruments separately so they stay sharp at every render scale.
 function drawHUD(){
@@ -113,7 +113,7 @@ function drawHUD(){
   a.beginPath();a.moveTo(0,0);a.arc(0,0,rad,-2.29,-.85);a.fillStyle='#afeeff22';a.fill();
   a.rotate(-p.yaw);const meters=rad/32;
   for(const k of walls){
-    if(k.floor||k.step||abs(k.x-p.pos.x)>32+k.w||abs(k.z-p.pos.z)>32+k.d)continue;
+    if(k.floor||k.step||k===relayBox&&k.off||abs(k.x-p.pos.x)>32+k.w||abs(k.z-p.pos.z)>32+k.d)continue;
     const occupied=!k.off&&k.h>p.pos.y+.05&&k.lo<p.pos.y+p.height;
     if(k.dynamic?abs(k.y-p.pos.y)>1.8:!occupied)continue;
     box((k.x-p.pos.x-k.w)*meters,(k.z-p.pos.z-k.d)*meters,max(k.w*2*meters,k.dynamic?3:1),max(k.d*2*meters,k.dynamic?3:1),k.dynamic?(occupied?orange:aqua):'#dcecff53')
@@ -123,6 +123,7 @@ function drawHUD(){
     for(let i=-2;i<=2;i++)box(x-3,z+i*3,6,1.6,'#58bcff');
     ring(x,z+k.dir*8,2,aqua)
   }
+  drawTracks(a,meters,rad,ring,box);
   text('N',0,-rad+10,13,white);
   if(s.tactical)for(const q of caches){
     if(abs(q.pos.y-p.pos.y)>2.6)continue;
@@ -141,10 +142,7 @@ function drawHUD(){
   const region=sectorAt(p.pos),floorName=p.pos.y<-.35?'B1':p.pos.y>7.6?'RF':p.pos.y>3.55?'L2':'L1';
   const txt=region.id+' '+region.name+'  '+floorName;
   skew(13,cy+rad+4,151,25,dark);text(txt,87,cy+rad+17,15,aqua,'center',true);
-  if(enemies.length===1&&s.spawn>=s.queue.length){
-    const e=enemies[0],dy=e.pos.y-p.eye.y;
-    text(sectorAt(e.pos).name+' '+round(range(e.pos,p.pos))+'m'+(dy>2?' ↑':dy< -2?' ↓':''),22,cy+rad+45,16,'#ffce76','left',true,true)
-  }
+  drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle});
   const lift=nearestLift();
   const action=lift?(lift.goal!==lift.f?'运行中':lift.door?(lift.goal?'关门':'开门'):(lift.goal?'降挡板':'升挡板')):'';
   if(lift&&!mob)text('G  /  '+action,c,b+103,17,aqua,'center',true,true);
@@ -281,7 +279,7 @@ function drawHUD(){
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);
     const y=round(max(142,h*.228));
     skew(c-113,y-23,226,46,dark);skew(c-113,y-23,15,46,orange);
-    text(clear?'区 域 肃 清':waveNames[s.wave-1]+'   /   '+s.queue.length+' 个目标',c,y,19,white,'center',true);
+    text(clear?'区 域 肃 清':(s.advance?s.front.name:waveNames[s.wave-1])+'   /   '+s.queue.length+' 个目标',c,y,19,white,'center',true);
     a.globalAlpha=1
   }
   if(s.time<5&&s.wave===1&&!mob&&p.aim<.2){

@@ -1,4 +1,14 @@
-# SKYBREAK · 破空行动测试3 · 黑潮港
+# SKYBREAK · 破空行动测试3.5 · 黑潮港重构
+
+**[下载 3.5 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/tags/skybreak-test-3-5/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/tags/skybreak-test-3-5/vector/Skybreak.html)　[实机短片](https://github.com/J-Ruan/test1/raw/refs/tags/skybreak-test-3-5/vector/rebuild/Tide35.mp4)　[GitHub Release](https://github.com/J-Ruan/test1/releases/tag/skybreak-test-3-5)
+
+解压后用支持 WebGL 的浏览器打开 `Skybreak.html`。第一次游玩直接点 **开始行动**，跟随青色箭头和地面光点进圈，守住 1.65 秒。第三波瞄准红色中继开火，也可以去发电站断电。按 **M** 选设施导航，靠近终端按 **L**，闸门和挡板用 **G**。手机在暂停菜单打开战区图，靠近后点动作提示。
+
+![中央广场攻坚](vector/rebuild/relay.jpg)
+
+[操作与五波路线](vector/README.md) · [战区图](vector/rebuild/chart.jpg) · [开发交接和测试](vector/HANDOFF.md)
+
+## 旧版测试3 · 黑潮港
 
 **[下载测试3 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/Skybreak.html)　[实机演示 MP4](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/harbor/BlackTide.mp4)
 

@@ -3,7 +3,7 @@ const icon=id=>'<svg><use href="#'+id+'"/></svg>';
 let panel='',returnTo='',locked=false,live=false;
 if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 function sync(){
-  $('#deploy').textContent='黑潮港  /  03　'+sectors[deployments[drop][0]].name+'　⌄';
+  $('#deploy').textContent='黑潮港 3.5　'+sectors[deployments[drop][0]].name+'　⌄';
   $('#currentGun').textContent=guns[primaryGun()].name;
   Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music);
   const audio=$('[data-do=sound]');
@@ -55,19 +55,10 @@ function openScreen(id){
     }
     words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('back','完成',true)
   }
-  if(id==='chart'){
-    const menu=state==='menu';
-    words+='<div class="chart">'+sectors.map((a,i)=>{
-      const n=deployments.findIndex(v=>v[0]===i);
-      const active=menu?n===drop:a===sectorAt(p.pos);
-      const enemy=!menu&&enemies.some(e=>sectorAt(e.pos)===a&&radarContact(e));
-      const line='<small>'+a.id+' / '+a.kind+'</small>'+a.name+(enemy?' ●':'');
-      return '<button class="'+(active?'here':'')+'" '+(menu&&n>=0?'data-do="drop'+n+'"':'disabled')+'>'+line+'</button>'
-    }).join('')+'</div>';
-    words+='<p>北 ↑　青色为当前区域。'+(menu?'亮色区域可部署，选择后点击开始行动。':'● 雷达接触　G 操作门与挡板。')+' 10—11—12 地下连通，10 西北暗门通向商业街。04、05 东梯上二层，西梯上天台。第五波回防码头。</p>'+btn(menu?'back':'continue',menu?'返回':'继续行动',true)
-  }
+  if(id==='chart')words+=commandMap(state==='menu');
   if(id==='guide'){
-    words+='<p><b>黑潮港 · 测试 3</b>　主菜单点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
+    words+='<p><b>黑潮港重构 · 3.5</b>　主菜单点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
+    words+='<p><b>推进</b>　跟随青色箭头和地面光点，进入信标圈坚守 1.65 秒。第三波射击红色中继或断电。第五波前往北部。M 点选区域与设施，按 L 或触屏使用。橙色空圈是残留情报，扩散圈是枪声。敌军不足四人时会定期扫描。主菜单战区图可切换原地驻守。</p>';
     words+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。脱战后护盾会恢复，青色十字修复生命。最后一波先打掉为首领供能的紫线护卫。</p>';
     words+='<p><b>战术模式</b>　冲刺、滑铲和屏息消耗体力。靠近黄色弹药箱按住 F 补给，过关也会补满。木板能被子弹穿透，混凝土可挡住火力。烟雾会遮断视野。</p>';
     words+='<p><b>街机模式</b>　无限备弹、空中二段跳，按 Shift 瞬间冲刺。</p>';
@@ -138,6 +129,17 @@ function fullscreen(){
 }
 function act(key){
   Sound.unlock();
+  if((key==='advance'||key==='hold')&&state==='menu'){
+    pref.advance=key==='advance';save();sync();openScreen('chart')
+  }
+  if(panel==='chart'&&state==='paused'&&(key.startsWith('nav')||key.startsWith('pin')||key==='autoRoute')){
+    if(key.startsWith('pin'))town.target=stationById(key.slice(3));
+    else if(key.startsWith('nav')){
+      const zone=sectors[Number(key.slice(3))];
+      town.target={pos:new V(...zone.entry),name:zone.name}
+    }else town.target=null;
+    planGuide();proceed();return
+  }
   if(key==='chart')openScreen('chart');
   if(key.startsWith('drop')&&state==='menu'){drop=Number(key.slice(4));home()}
   if(key==='sound'){pref.mute=!pref.mute;sync();save()}
@@ -192,6 +194,7 @@ window.onkeydown=e=>{
   if(code==='KeyJ')p.shot=true;
   if(code==='Space')jump();
   if(code==='ShiftLeft'||code==='ShiftRight')dash();
+  if(code==='KeyL')activateStation();
   if(code==='KeyG')operate();
   if(code==='KeyM')openScreen('chart');
   if(code==='KeyX')storm();
@@ -275,6 +278,7 @@ $$('[data-touch]').forEach(button=>{
   pointer(button,()=>{
     button.classList.add('pressed');
     if(key==='fire'){p.shot=true;input.fire=true}
+    if(key==='station')activateStation();
     if(key==='gate')operate();
     if(key==='aim')p.zoom=!p.zoom;
     if(key==='swap')swap();if(key==='jump')jump();if(key==='reload')reload();

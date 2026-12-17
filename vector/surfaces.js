@@ -18,11 +18,11 @@ function lighting(scene){
   const filter=new T.PMREMGenerator(display);
   scene.environment=filter.fromEquirectangular(env).texture;
   filter.dispose();env.dispose();
-  const uniforms={pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
+  const uniforms={gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
   const common=`
     uniform vec3 sun;
     uniform sampler2D pano,hull,dust;
-    uniform float clock;
+    uniform float clock,gridPower;
     varying vec3 wp;
     varying vec2 tex;
     varying vec3 N;
@@ -114,12 +114,12 @@ function lighting(scene){
             float span=foundry?rel.x:wx;
             float pool=exp(-.11*span*span);
             float line=cos((foundry?rel.y:wz)*1.36);
-            shade+=tint*(.11+.39*pool)*(.85+.15*line);
+            shade+=gridPower*tint*(.11+.39*pool)*(.85+.15*line);
             peak*=.35;isSun*=.36;
           }
           if(wp.y<-.1){
             float lamp=pow(max(0.,cos(wp.x*1.047)),4.);
-            shade+=vec3(.19,.31,.39)*(.52+lamp);
+            shade+=gridPower*vec3(.19,.31,.39)*(.52+lamp);
             isSun=.0;peak=.0;
           }
           c*=dirt*(shade+warm*isSun*.92);

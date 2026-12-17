@@ -1,6 +1,4 @@
-// Ground patrols use two clearance graphs: boots can slip through passages too
-// narrow for tracks. Nodes sit at crate corners and at the middle of low walls.
-// Each edge is tested against the full expanded box, including diagonal moves.
+// Foot, track and hound clearances use the same volumes as the player.
 function groundUnit(type,role='rifle'){
   return type===6?makeHound():type===4?makeInfantry(role):makeArmor()
 }
@@ -17,76 +15,27 @@ const groundAI=(()=>{
   const bearing=(a,b)=>atan2(b.x-a.x,b.z-a.z);
   const wrap=a=>atan2(sin(a),cos(a));
   function graph(radius){
-    const cached=builds.get(radius);
-    if(cached?.count===walls.length)return cached;
-    const blocks=walls.map(b=>({
-      x0:b.x-b.w-radius,x1:b.x+b.w+radius,
-      z0:b.z-b.d-radius,z1:b.z+b.d+radius
-    }));
-    const nodes=[],limit=edge-radius;
-    function usable(x,z){
-      return abs(x)<=limit&&abs(z)<=limit&&!blocks.some(b=>x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1)
-    }
-    function lane(a,b){
-      const dx=1/(b.x-a.x||1e-10),dz=1/(b.z-a.z||1e-10);
-      for(const r of blocks){
-        const l=(r.x0-a.x)*dx,h=(r.x1-a.x)*dx;
-        const near=max(0,min(l,h)),far=min(1,max(l,h));
-        if(near>=far)continue;
-        const u=(r.z0-a.z)*dz,v=(r.z1-a.z)*dz;
-        if(max(near,min(u,v))<min(far,max(u,v)))return false
-      }
-      return true
-    }
-    function add(x,z){
-      if(usable(x,z)&&!nodes.some(n=>abs(n.x-x)<.05&&abs(n.z-z)<.05))
-        nodes.push(new V(x,0,z))
-    }
-    // Sweep all alleys in a repeatable order when contact is lost. Patrol points
-    // are fixed map coordinates, never read from the hidden player's transform.
-    for(const [x,z] of [[0,14],[16,10],[16,-6],[10,-15],[0,-18],[-13,-15],[-15,0],[-15,11],[-6,18],[0,0]])add(x,z);
-    const patrol=nodes.length;
-    for(const r of blocks){
-      const l=r.x0-.11,h=r.x1+.11,u=r.z0-.11,v=r.z1+.11;
-      for(const x of [l,h])for(const z of [u,v])add(x,z);
-      if(h-l>v-u){add((l+h)/2,u);add((l+h)/2,v)}
-      else{add(l,(u+v)/2);add(h,(u+v)/2)}
-    }
-    const edges=nodes.map(()=>[]);
-    for(let i=0;i<nodes.length;i++)for(let j=0;j<i;j++){
-      if(!lane(nodes[i],nodes[j]))continue;
-      const d=range(nodes[i],nodes[j]);edges[i].push([j,d]);edges[j].push([i,d])
-    }
-    // Spawn only within the connected play area. Never relocate a living unit.
-    const connected=new Set([0]);
-    if(nodes.length)for(const i of connected)for(const [j] of edges[i])connected.add(j);
-    const result={nodes,edges,connected,patrol,usable,lane,count:walls.length};
-    builds.set(radius,result);
-    return result
+    if(!builds.has(radius))builds.set(radius,portGraph(radius));
+    return builds.get(radius)
   }
 
   function init(e){
     const tank=e.type===5,hound=e.type===6,kit=hound?loadouts.hound:tank?loadouts.tank:loadouts[e.role]||loadouts.rifle;
     const radius=tank?1.26:hound?.38:.48,nav=graph(radius);
-    if(nav.nodes.length&&(!nav.usable(e.pos.x,e.pos.z)||!nav.nodes.some((v,i)=>nav.connected.has(i)&&nav.lane(e.pos,v)))){
-      let best=Infinity,where;
-      for(const i of nav.connected){
-        const v=nav.nodes[i],dist=range(e.pos,v);
-        if(dist<best){best=dist;where=v}
-      }
-      e.pos.x=where.x;e.pos.z=where.z
-    }
+    const node=nav.nearest(e.pos,e.base,16);
+    if(node){e.pos.x=node.x;e.pos.z=node.z;e.base=node.y;e.pos.y=e.base+(tank?1.03:hound?.59:1.22)}
     const phase=e.phase||0;
-    e.facing??=atan2(-e.pos.x,((s.wave===1)?14:0)-e.pos.z)+sin(phase)*.32;
+    e.facing??=bearing(e.pos,p.pos)+sin(phase)*.32;
     Object.assign(e,{reload:0,charge:0,stride:0,lean:0,crouch:0,alert:0,aimPitch:0,lookYaw:0,
       sprint:false,behavior:'巡逻',healing:null,aid:0,ammo:kit.mag});
     return e.ai={kit,nav,radius,tank,hound,route:[],mode:'',modeTime:0,memory:null,visible:false,
       sense:0,signal:0,plan:0,hide:0,medCooldown:0,fire:1.1+random()*.86,
       hp:e.hp,burst:0,interval:0,side:sin(phase)>=0?1:-1,lastSeen:-100,heard:-100,lock:null,
-      patrol:floor(abs(phase*3+e.pos.z))%max(1,nav.patrol),stuck:0,
+      patrol:sectors.indexOf(sectorAt(e.pos)),stuck:0,
       // Direct sight and radio messages carry distinct confidence and expiry.
       velocity:new V(),lastPosition:new V(),estimated:new V(),eye:new V(),probe:new V(),
-      distance:new Float32Array(nav.nodes.length),prev:new Int16Array(nav.nodes.length),visited:new Uint8Array(nav.nodes.length)}
+      version:navVersion}
+
   }
 
   function alert(e,point,source){
@@ -101,7 +50,7 @@ const groundAI=(()=>{
       b.memory.x+=(random()*2-1)*uncertainty;
       b.memory.z+=(random()*2-1)*uncertainty
     }
-    b.memory.y=max(.4,b.memory.y);
+
     b.source=source;e.alert=max(e.alert,source==='sound'?.57:.82)
   }
   function noise(point,radius){
@@ -126,7 +75,7 @@ const groundAI=(()=>{
       // A side peek can run into a shipping container. Pull the head back
       // instead of continually breaking and restarting the same sight line.
       if(abs(e.lean)>.13)b.pullBack=now+2.7;
-      if(now-max(b.lastSeen,b.heard)>8){b.memory=null}
+      if(now-max(b.lastSeen,b.heard)>8&&!b.route.length){b.memory=null}
       return
     }
     if(!b.memory)b.plan=0;
@@ -146,59 +95,25 @@ const groundAI=(()=>{
     }
   }
 
-  // A single shortest-path tree supports scoring many candidate positions at
-  // once. Plans are consumed over several seconds and never recomputed per frame.
   function plan(e,b,mode,point){
-    const {nav,distance,prev,visited}=b,{nodes,edges,lane}=nav;
-    const path=b.route;path.length=0;
-    const approach=['support','patrol','investigate','pursuit','reposition'].includes(mode);
-    const needLane=mode==='reposition'||mode==='pursuit';
-    if(approach&&nav.usable(point.x,point.z)&&lane(e.pos,point)){
-      path.push(point.clone());return
+    const {nav}=b;
+    const start=nav.nearest(e.pos,e.base),end=nav.nearest(point,point.y-(mode==='patrol'?0:1),16);
+    const attack=['attack','flank','retreat'].includes(mode);
+    const dir=bearing(e.pos,point);
+    function score(v,d){
+      const delta=range(v,point);
+      const watch=b.probe.copy(v);watch.y+=b.hound?.59:b.tank?1.36:1.54;
+      const open=clearLine(watch,point);
+      watch.y=v.y+.76;
+      const low=!b.tank&&open&&!clearLine(watch,point);
+      const side=clamp((cos(dir)*(v.x-e.pos.x)-sin(dir)*(v.z-e.pos.z))*b.side,-6,6);
+      const crowded=enemies.some(q=>q!==e&&q.ai&&(q.pos.distanceToSquared(v)<5||q.ai.route.at(-1)===v));
+      const cost=.71*d+abs(delta-b.kit.range)*.59+(crowded?8:0);
+      if(mode==='retreat')return cost+(open&&!low?13:0)-min(9,delta)*.48;
+      return cost+(open?0:9)-(low?4:0)-side*(mode==='flank'?.94:.41)
     }
-    visited.fill(0);
-    for(let i=0;i<nodes.length;i++){
-      distance[i]=lane(e.pos,nodes[i])?range(e.pos,nodes[i]):Infinity;
-      prev[i]=-1
-    }
-    let end=-1,score=Infinity;
-    const hidden=mode==='retreat',limit=hidden?11:mode==='attack'?13:Infinity;
-    const dir=bearing(e.pos,point),ideal=b.kit.range;
-    for(let iter=0;iter<nodes.length;iter++){
-      let i=-1,d=Infinity;
-      for(let j=0;j<nodes.length;j++)if(!visited[j]&&distance[j]<d){d=distance[j];i=j}
-      if(i<0||d>limit)break;
-      visited[i]=1;
-      for(const [j,w] of edges[i]){
-        if(visited[j]||distance[j]<=d+w+.001)continue;
-        distance[j]=d+w;prev[j]=i
-      }
-      const v=nodes[i],delta=range(v,point);
-      const watch=b.probe.copy(v);watch.y=b.hound?.59:b.tank?1.03:1.22;
-      let cost;
-      if(approach){
-        cost=delta*3+d*.22;
-        if(mode==='investigate'&&clearLine(watch,point))cost-=4;
-        if(needLane&&clearLine(watch,point)&&(!b.hound||delta<5))cost-=12;
-        if(needLane&&d<.33)cost+=14
-      }else{
-        if(delta<3||d<1.2)continue;
-        const open=clearLine(watch,point);
-        watch.y=.76;
-        const lowCover=!b.tank&&open&&!clearLine(watch,point);
-        const lateral=cos(dir)*(v.x-e.pos.x)-sin(dir)*(v.z-e.pos.z);
-        const side=clamp(lateral*b.side,-6,6);
-        const crowded=enemies.some(q=>q!==e&&q.type>=4&&q.type<=6&&
-          (range(q.pos,v)<2.2||q.ai?.route.at(-1)===v));
-        // Hide when wounded. In combat favour a firing lane with nearby
-        // cover and enough lateral separation from a friendly firing line.
-        cost=d*.71+abs(delta-ideal)*.59+(crowded?8:0);
-        if(hidden)cost+=(open&&!lowCover?13:0)-min(9,delta)*.48;
-        else cost+=(open?0:9)-(lowCover?4:0)-side*(mode==='flank'?.94:.41);
-      }
-      if(cost<score){score=cost;end=i}
-    }
-    for(let k=end;k>=0;k=prev[k])path.unshift(nodes[k])
+    b.route=nav.search(start,end,attack?score:null);
+    if(b.route.length&&range(e.pos,b.route[0])<.55)b.route.shift()
   }
   function support(e,b,t){
     if(e.role!=='medic'||b.tank)return;
@@ -241,7 +156,10 @@ const groundAI=(()=>{
       const {nodes,patrol}=b.nav;
       if(!patrol){b.mode=mode;b.route.length=0;return}
       if(range(e.pos,nodes[b.patrol])<1.2||b.modeTime>14){
-        b.patrol=(b.patrol+1)%patrol;b.modeTime=0;b.plan=0
+        const exits=sectors[b.patrol].exits;
+        const match=exits.filter(n=>sectors[n].types.includes(e.code));
+        const choices=match.length&&random()<.66?match:exits;
+        b.patrol=choices[floor(random()*choices.length)];b.modeTime=0;b.plan=0
       }
       goal=nodes[b.patrol]
     }else if(b.visible&&ready&&e.crouch<.1&&!clearLine(e.pos,target)){
@@ -254,7 +172,7 @@ const groundAI=(()=>{
     if(mode!==old){b.plan=0;b.modeTime=0;b.mode=mode}
     // Empty a path when the destination is reached. Hold low cover while
     // reloading, rather than switching between two neighbouring cover points.
-    if(e.aid>0||!goal||(mode==='investigate'&&d<.8)||(b.hound&&mode==='attack')||
+    if(e.aid>0||!goal||(mode==='investigate'&&d<.8&&abs(e.pos.y-goal.y)<2)||(b.hound&&mode==='attack')||
        (mode==='attack'&&contact&&(e.charge>0||b.burst>0))||
        (mode==='retreat'&&!b.visible&&(!b.tank||d>b.kit.range))){
       b.route.length=0;return
@@ -282,7 +200,7 @@ const groundAI=(()=>{
   }
   function traverse(e,b,dt,t){
     const {route,nav}=b,at=e.pos;
-    if(route.length>1&&nav.lane(at,route[1]))route.shift();
+
     if(route.length&&range(at,route[0])<.085)route.shift();
     const to=route[0];
     const x=at.x,z=at.z;
@@ -297,7 +215,7 @@ const groundAI=(()=>{
     // Overlapping patrols get asymmetric separation so a leading squad member
     // can exit a doorway. Collision against cover is always applied afterward.
     for(const q of enemies){
-      if(q.type<4||q.type>6||q===e)continue;
+      if(q.type<4||q.type>6||q===e||abs(q.pos.y-at.y)>2)continue;
       const d=range(at,q.pos),space=b.radius+(q.ai?.radius||.48)+.26-d;
       if(space<=0)continue;
       const dx=d>.001?(at.x-q.pos.x)/d:b.side,dz=d>.001?(at.z-q.pos.z)/d:0;
@@ -305,24 +223,26 @@ const groundAI=(()=>{
       at.x+=(dx+dz*b.side*.35)*n;at.z+=(dz-dx*b.side*.35)*n
     }
     const d=range(at,p.pos);
-    if(d<1.02&&d>.001&&p.pos.y<1.8){
+    if(d<1.02&&d>.001&&abs(p.pos.y-e.base)<1.8){
       const n=min(dt*5,(1.02-d))/d;
       at.x+=(at.x-p.pos.x)*n;at.z+=(at.z-p.pos.z)*n
     }
-    pushOut(at,b.radius+.012,0);
+    pushOut(at,b.radius+.012,e.base,b.hound?1.1:b.tank?2.1:1.92,true);
+    const base=floorHeight(at,b.radius+.012,e.base,true);
+    if(abs(base-e.base)>.26){at.x=x;at.z=z}else e.base=base;
     const move=hypot(at.x-x,at.z-z);
     e.stride+=move;
     b.stuck=to&&move<.41*t&&!e.charge?b.stuck+dt:0;
     if(b.stuck>.55){b.stuck=0;b.plan=0;b.side*=-1;b.route.length=0}
-    if(b.hound)at.y=.59;
+    if(b.hound)at.y=e.base+.59;
     else if(!b.tank){
       const rest=b.fire>.69||e.reload||b.hide>0;
       const still=!to&&!b.burst&&!e.charge;
-      const low=still&&b.memory&&(e.aid||rest||e.role==='sniper'&&b.visible&&clearLine(b.probe.set(at.x,.76,at.z),b.memory));
+      const low=still&&b.memory&&(e.aid||rest||e.role==='sniper'&&b.visible&&clearLine(b.probe.set(at.x,e.base+.76,at.z),b.memory));
       e.crouch=damp(e.crouch,low?1:0,10,dt);
-      at.y=1.22-.46*e.crouch;
+      at.y=e.base+1.22-.46*e.crouch;
       e.lean=damp(e.lean,still&&b.visible&&!low&&b.memory&&e.age>(b.pullBack||0)?b.side*.72:0,8,dt)
-    }else at.y=1.03
+    }else at.y=e.base+1.03
   }
   function fight(e,b,t){
     const {kit,memory}=b;
@@ -353,7 +273,7 @@ const groundAI=(()=>{
     const offset=dist*kit.spread*(s.level===0?1.65:s.level===2?.75:1);
     target.x+=(random()-.5)*offset*2;
     target.z+=(random()-.5)*offset*2;
-    target.y=max(target.y-.24,.35);
+    target.y-=.24;
     if(!b.lock)target.addScaledVector(b.velocity,min(.29,dist*.011));
     launch(e,clearLine(e.pos,target)?target:memory.clone());
     e.charge=0;e.ammo--;b.burst--;
@@ -365,6 +285,9 @@ const groundAI=(()=>{
   }
   function update(e,dt){
     const b=e.ai||init(e),t=dt*s.pace;
+    if(b.version!==navVersion){
+      b.plan=b.sense=0;b.version=navVersion;b.route.length=0
+    }
     b.plan-=dt;b.signal-=dt;b.fire-=t;b.hide-=t;b.medCooldown-=t;
     b.modeTime+=dt;
     e.repaired=max(0,(e.repaired||0)-dt);
@@ -394,6 +317,6 @@ const groundAI=(()=>{
       b.mode==='investigate'?(b.source==='sound'?'侦听':b.source==='radio'?'支援':'搜索'):
       e.crouch>.5?'隐蔽':'警戒'
   }
-  return {update,noise,loadouts}
+  return {update,noise,loadouts,graph,alert}
 })();
 const groundNoise=groundAI.noise,groundThink=groundAI.update;

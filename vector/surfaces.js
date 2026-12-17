@@ -104,6 +104,24 @@ function lighting(scene){
             c*=.58+.51*grain+.17*seams;
             c*=.71+.29*smoothstep(.01,.76,wp.y);
           #endif
+          // Fixed light strips form local pools on dry interior surfaces.
+          vec2 rel=abs(wp.xz-vec2(40.,-70.));
+          bool foundry=rel.x<11.99&&rel.y<10.99&&wp.y<8.8;
+          float wx=min(abs(wp.x+40.),abs(wp.x)),wz=min(abs(wp.z+104.),abs(wp.z+138.));
+          bool ward=wx<11.95&&wz<9.94&&wp.y<7.88&&!(wp.x>-12.&&wp.z< -121.);
+          if(foundry||ward){
+            vec3 tint=foundry?vec3(1.,.73,.46):vec3(.57,.89,1.);
+            float span=foundry?rel.x:wx;
+            float pool=exp(-.11*span*span);
+            float line=cos((foundry?rel.y:wz)*1.36);
+            shade+=tint*(.11+.39*pool)*(.85+.15*line);
+            peak*=.35;isSun*=.36;
+          }
+          if(wp.y<-.1){
+            float lamp=pow(max(0.,cos(wp.x*1.047)),4.);
+            shade+=vec3(.19,.31,.39)*(.52+lamp);
+            isSun=.0;peak=.0;
+          }
           c*=dirt*(shade+warm*isSun*.92);
           c+=mix(vec3(.12,.15,.19),vec3(.31,.4,.49),clamp(r.y+.3,0.,1.))*(.16+rim*.42)*grain;
           c+=warm*(pow(peak,16.)*.4+pow(peak,78.)*1.7)*grain*dirt;
@@ -122,9 +140,9 @@ function lighting(scene){
   const shadowTex=new T.WebGLRenderTarget(1024,1024,{depthBuffer:false});
   const mask=new T.ShaderMaterial({
     depthWrite:false,depthTest:false,side:T.DoubleSide,
-    uniforms:{sun:{value:axis}},
+    uniforms:{sun:{value:axis},center:{value:new T.Vector2()}},
     vertexShader:`
-      uniform vec3 sun;
+      uniform vec3 sun;uniform vec2 center;
       #include <skinning_pars_vertex>
       void main(){
         #include <begin_vertex>
@@ -135,7 +153,7 @@ function lighting(scene){
           p=instanceMatrix*p;
         #endif
         p=modelMatrix*p;
-        gl_Position=vec4((p.xz-p.y*sun.xz/sun.y)/27.,0.,1.);
+        gl_Position=vec4((p.xz-center-p.y*sun.xz/sun.y)/27.,0.,1.);
       }`,
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'
   });
@@ -145,13 +163,16 @@ function lighting(scene){
     if(!enabled)return;
     const n=pref.quality==='ultra'?1536:pref.quality==='auto'?768:1024;
     shadowTex.setSize(n,n);
+    mask.uniforms.center.value.set(p.eye.x,p.eye.z);
+    caster.position.set(p.eye.x,70,p.eye.z);caster.updateMatrixWorld();
     display.setRenderTarget(shadowTex);display.clear();
     scene.overrideMaterial=mask;display.render(scene,caster);scene.overrideMaterial=null;
     display.setRenderTarget(null)
   }
   let floor;
-  const deckUniforms={...uniforms,projected:{value:shadowTex.texture},moving:{value:false},paint:{value:null},reflection:{value:buffer.texture},viewSize:{value:new T.Vector2()},useMirror:{value:false}};
-  function addDeck(deck){
+  const deckUniforms={...uniforms,center:mask.uniforms.center,cityMap:{value:null},projected:{value:shadowTex.texture},moving:{value:false},paint:{value:null},reflection:{value:buffer.texture},viewSize:{value:new T.Vector2()},useMirror:{value:false}};
+  function addDeck(deck,paint){
+    paint.colorSpace=T.NoColorSpace;paint.anisotropy=low?2:8;deckUniforms.cityMap.value=paint;
     deck.colorSpace=T.NoColorSpace;deck.anisotropy=low?2:8;
     deckUniforms.paint.value=deck;
     const mat=new T.ShaderMaterial({
@@ -163,14 +184,17 @@ function lighting(scene){
         gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
       }`,
       fragmentShader:common+`
-      uniform sampler2D reflection,paint,projected;
+      uniform sampler2D reflection,paint,projected,cityMap;uniform vec2 center;
       uniform bool moving;
       uniform vec2 viewSize;
       uniform bool useMirror;
       void main(){
         vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;
         vec2 q=wp.xz;
-        vec3 base=texture2D(paint,tex).rgb;
+        if((abs(q.y+33.)<5. && min(abs(q.x),abs(abs(q.x)-40.))<2.) ||
+           (abs(q.y+51.)<5. && min(abs(q.x),abs(q.x+40.))<2.) ||
+           (abs(q.y+59.)<5. && abs(q.x+50.)<2.)) discard;
+        vec3 base=max(abs(q.x),abs(q.y))<27.?texture2D(paint,.5+vec2(q.x,-q.y)/54.).rgb:texture2D(cityMap,tex).rgb;
         float mid=texture2D(dust,q*.157).r;
         float broad=texture2D(dust,vec2(q.x+.52*q.y,q.y-.52*q.x)*.049).r;
         float fine=texture2D(dust,q*.76).r;
@@ -198,8 +222,8 @@ function lighting(scene){
         color=mix(color,ref,fresnel*(.57+.38*light));
         color+=vec3(1.,.64,.26)*spec*light*(.16+.69*wet+flecks*.27);
         color*=.89+mid*.23;
-        if(moving){
-          vec2 uv=.5+q/54.;
+        if(moving&&max(abs(q.x-center.x),abs(q.y-center.y))<26.9){
+          vec2 uv=.5+(q-center)/54.;
           vec2 off=vec2(.00064,.00036)*(1.+.53*min(2.,d*.05));
           float shadow=(texture2D(projected,uv+off).r+texture2D(projected,uv-off).r
             +texture2D(projected,uv+vec2(-off.y,off.x)).r+texture2D(projected,uv+vec2(off.y,-off.x)).r)*.25;
@@ -208,8 +232,8 @@ function lighting(scene){
         gl_FragColor=vec4(air(grade(color),ray,d),1.);
       }`
     });
-    floor=new T.Mesh(new T.PlaneGeometry(54,54),mat);
-    floor.rotation.x=-PI*.5;scene.add(floor)
+    floor=new T.Mesh(new T.PlaneGeometry(120,186),mat);
+    floor.position.z=-67;floor.rotation.x=-PI*.5;scene.add(floor)
   }
   function reflection(camera){
     shadowPass();

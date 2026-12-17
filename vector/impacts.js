@@ -117,6 +117,7 @@ window.makeImpacts=function(scene){
     let cursor=0;
     function spawn(id,at,normal,tint,scale,life,alpha){
       const a=slots[cursor++%limit];
+      a.base=id>3?floorHeight(at,0):0;
       a.pos.copy(at).addScaledVector(normal,id===3?.008:id<4?.024:.065);
       a.v.set(0,0,0);a.id=id;a.tint=tint;a.scale=scale;a.ttl=a.life=life;
       a.alpha=alpha;a.angle=random()*pi*2;a.spin=signed();a.bounced=false;
@@ -136,9 +137,9 @@ window.makeImpacts=function(scene){
             v.y+=dt*(id===6?.92:-11.2);
             if(id===6)v.multiplyScalar(Math.exp(-3.4*dt));
             pos.addScaledVector(v,dt);
-            if(pos.y<.013&&id!==6){
+            if(pos.y<a.base+.013&&id!==6){
               if(a.bounced){a.ttl=0;continue}
-              a.bounced=true;pos.y=.015;v.y=Math.abs(v.y)*.36;v.multiplyScalar(.77)
+              a.bounced=true;pos.y=a.base+.015;v.y=Math.abs(v.y)*.36;v.multiplyScalar(.77)
             }
           }
           if(id===4){

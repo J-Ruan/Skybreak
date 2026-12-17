@@ -1,4 +1,4 @@
-// Simulation units are tuned to this 52-unit arena, including the speed of tracers.
+// Keep weapon velocities calibrated to the original port deck.
 // The camera and the projectile both use the same offset even when leaning.
 const flights=[], selectors=['连发','单发','三连发'];
 const weaponSpec=guns.map((g,i)=>({
@@ -168,23 +168,22 @@ function shoot(carry=0){
   p.heat=min(1,p.heat+.19);p.chain++
 }
 // Swept segments prevent tunneling at slow frame rates and retain time of flight.
-function materialHit(origin,dir,length,ignored){
+function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4?nearby(origin):walls){
   let distance=length+.0001,wall=null,exit=0,normal=null;
-  if(dir.y<0&&-origin.y/dir.y<distance){
-    distance=-origin.y/dir.y;normal=new V(0,1,0)
-  }
-  for(const b of walls){
-    if(ignored===b)continue;
-    const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
+  const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
+  for(const b of candidates){
+    if(ignored===b||b.off)continue;
     const ax=(b.x-b.w-origin.x)*ix,bx=(b.x+b.w-origin.x)*ix;
-    const ay=-origin.y*iy,by=(b.h-origin.y)*iy;
+    const ay=(b.lo-origin.y)*iy,by=(b.h-origin.y)*iy;
     const az=(b.z-b.d-origin.z)*iz,bz=(b.z+b.d-origin.z)*iz;
     const x=min(ax,bx),y=min(ay,by),z=min(az,bz),near=max(0,x,y,z),far=min(max(ax,bx),max(ay,by),max(az,bz));
     if(near>far||near>=distance)continue;
+    if(fast){distance=near;continue}
     normal=near===x?new V(ix>0?-1:1,0,0):near===y?new V(0,iy>0?-1:1,0):new V(0,0,iz>0?-1:1);
     wall=b;distance=near;exit=far
   }
-  return normal?{normal,wall,distance,exit,kind:wall?wall.material||'steel':'deck'}:null
+  if(fast)return min(length,distance);
+  return normal?{normal,wall,distance,exit,kind:wall.dynamic?'armor':wall.floor&&wall.h===0&&!indoors(origin)?'deck':wall.material||'steel'}:null
 }
 function traceBody(f,dir,limit){
   let distance=limit,target=null,zone='',mul=1;
@@ -208,8 +207,8 @@ function traceBody(f,dir,limit){
       sphere(e,x,y-.235,z,.272+help,'body',.91);
       for(const d of [-1,1]){
         sphere(e,x+d*.295*cos(a),y+.024,z-d*.295*sin(a),.153+help*.58,'limb',.69);
-        sphere(e,x+d*.14*cos(a),y*.43,z-d*.14*sin(a),.205+help*.58,'limb',.72);
-        sphere(e,x+d*.14*cos(a),y*.195,z-d*.14*sin(a),.177+help*.58,'limb',.67)
+        sphere(e,x+d*.14*cos(a),(e.base||0)*.57+y*.43,z-d*.14*sin(a),.205+help*.58,'limb',.72);
+        sphere(e,x+d*.14*cos(a),(e.base||0)*.805+y*.195,z-d*.14*sin(a),.177+help*.58,'limb',.67)
       }
     }else{
       const before=distance;
@@ -238,7 +237,7 @@ function rounds(dt){
       const armor=e.type===5||e.type===3;
       const falloff=1-clamp((f.d-g.reach)/g.reach)*(g.pellets>1?.78:.43);
       const mult=armor&&mode===9?1.48:armor&&mode===11?1.22:1;
-      if(e.guardHp>0&&!crit&&end.y>.43&&-dir.x*sin(e.facing)-dir.z*cos(e.facing)>.38){
+      if(e.guardHp>0&&!crit&&end.y>(e.base||0)+.43&&-dir.x*sin(e.facing)-dir.z*cos(e.facing)>.38){
         e.guardHp=max(0,e.guardHp-round(g.damage*f.power*falloff*mult));
         if(f.tracer)impacts.hit(end,dir.clone().negate(),'armor',1);
         if(!e.guardHp){s.shatter=.85;Sound.cue('crack',pan(end));splinters(end,0xacc3cb,12,4)}
@@ -259,7 +258,7 @@ function rounds(dt){
         f.pos.copy(end).addScaledVector(dir,.004);continue
       }
       if(f.tracer&&random()>.5)Sound.cue('ricochet',pan(end))
-    }else if(f.d<82){
+    }else if(f.d<(g.scope?190:120)){
       f.pos.copy(end);f.vel.y-=dt*12;continue
     }
     flights.splice(j,1)

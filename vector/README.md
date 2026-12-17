@@ -1,8 +1,44 @@
-# SKYBREAK · 破空行动测试1-2
+# SKYBREAK · 破空行动测试3 · 黑潮港
+
+**[下载测试3 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/Skybreak.html)　[实机演示 MP4](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/harbor/BlackTide.mp4)
+
+解压后用支持 WebGL 的浏览器打开 `Skybreak.html`。选「黑潮港」→「09 工业厂房」→「开始行动」。按 **G** 升起西闸，向东走到黄色挡板旁再按 **G**，按 **C** 蹲下换弹。手机点屏幕提示。按 **M** 或暂停查看战区图。
+
+![从指挥中心俯瞰中央广场和港区](harbor/vista.jpg)
+
+## 15 区路线
+
+北在上，西在左。地面通往相邻街区。10、11 在道路下方，12 由南坡道接入地下。五波沿用原来的强化、武器和难度，前四波可自由转区，第五波回防 14 码头。
+
+| 西线 | 中线 | 东线 |
+| --- | --- | --- |
+| 01 住宅区 · 房间和阳台 | 02 雷达站 · 旋转天线 | 03 山地哨所 · 双梯高台 |
+| 04 废弃医院 · 病房和屋顶 | 05 指挥中心 · 终端和天台 | 06 军事基地 · 装甲车道 |
+| 07 商业街 · 遮阳棚与柜台 | 08 中央广场 · 拱门和挡板 | 09 工业厂房 · 压机和双闸 |
+| 10 地下停车场 · 暗门 | 11 地下隧道 · 防线 | 12 发电站 · 双塔和管廊 |
+| 13 集装箱区 · 错列箱巷 | 14 港口码头 · 云港 07 | 15 停机坪 · 环灯起降区 |
+
+- **部署**　可选 03、04、05、08、09、11、14，默认码头。部署点只影响本次浏览器会话的开局和重开。点选 05 可直接从天台开始。
+- **登高**　04、05 从南门进入，东侧楼梯往北上二层，绕过北端平台，走西侧楼梯往南上天台。开放窗洞能射击，窗台可以挡住低位火力。小心战术模式坠落伤害。
+- **暗道**　10 从南口下楼，沿地下车道靠北一侧往西走，在尽头转北，经过生命补给和 S-03 闸门，沿窄梯抵达商业街西南角。中路从 14 向北下 11，直穿地下再上楼抵达 08。
+- **交火**　从 08 向东，先经过广场东侧挡板，再到 09 西闸。关门会切断视野，步兵会调查最后目击点，也能从南门绕进来。西闸刚开时可以先打腿，净空足够再过人。厂房内挡板能保护蹲姿，上方仍可射击。门和挡板有防夹联锁，过波保留，重开复位。**G** 为单次操作，长按 **F** 仍为战术补给。
+- **雷达**　蓝色梯段的圆点为高端，橙线表示当前姿态受阻，青线表示可通行。B1 为地下，L1 为地面，L2 为二层或高台，RF 为屋顶。末敌显示所在区域、距离和高度方向。战区图的圆点表示雷达接触。
+
+[部署入口](harbor/deploy.jpg) · [关门](harbor/closed.jpg) · [同机位开门](harbor/open.jpg) · [升挡板](harbor/barrier.jpg) · [厂房交火](harbor/battle.jpg) · [地下](harbor/tunnel.jpg) · [医院](harbor/hospital.jpg) · [商业街](harbor/market.jpg) · [五波结算](harbor/result.jpg)
+
+截图和无声短片用游戏实时渲染器脚本取景。短片按固定模拟步长录制，包含切换机位及预置敌人。结算来自脚本操控的完整五波。软渲染设备建议自动或流畅档。测试版本的远处细节会按距离切换，地面载具留在室外，飞机在楼外上空活动，进楼避敌后可能需要出楼收尾。当前没有搜打撤、背包或系统性破坏。
+
+[开发交接、逐区验收及性能数据](HANDOFF.md)
+
+## 旧版测试 1–2
+
 
 **[🎮 下载破空行动测试1-2 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.zip)** · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.html) · [实机演示 MP4](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.mp4) · [下载版本对比页](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak-Compare.html)
 
-在云港 07 号甲板守住五波空地混编部队。击中红色核心有额外伤害，在 3.5 秒内连续击破可以累积倍率。最后一波有护卫机、屏障和贴地冲击波。
+
+## 战役基础规则
+
+守住五波空地混编部队。击中红色核心有额外伤害，在 3.5 秒内连续击破可以累积倍率。最后一波有护卫机、屏障和贴地冲击波。
 
 ![云港甲板](gameplay.jpg)
 
@@ -93,6 +129,7 @@ AA12 每发同时计算九枚弹丸。AMR 和 M338 有装甲伤害加成，M24 �
 | 左键 / J，右键 | 开火、瞄准 |
 | B，滚轮 | 打开军械库、循环切枪 |
 | T，Y | 切换当前枪可用的射击模式、切换 MG3 射速 |
+| G，M | 操作闸门或挡板、查看战区图 |
 | R，按住 F | 换弹、在黄色弹药箱旁补给。弹匣打空且有备弹时会自动换弹 |
 | 按住 Shift | 战术模式下向前疾跑，或静止使用狙击镜时屏息。街机模式中点按冲刺 |
 | C 或 Ctrl，Z | 蹲起、卧倒。战术模式疾跑时按蹲键滑铲 |
@@ -120,6 +157,7 @@ AA12 每发同时计算九枚弹丸。AMR 和 M338 有装甲伤害加成，M24 �
 - arsenal.js、locker.js 管理武器属性和可旋转的模型预览。
 - viewmodel.js、marksman.js、compact.js、assault.js、belts.js、optics.js 构建第一人称模型与动作。
 - ground.js、infantry.js、armor.js、drones.js、hound.js、carrier.js、gunship.js 负责敌人寻路、模型和动画。
+- harbor.js、districts.js、routes.js 定义区域、分层实体、动态机关和导航。
 - world.js、traffic.js 生成三维场景与运输艇。
 - surfaces.js、effects.js、impacts.js 负责着色、反射、粒子与补给站。
 - audio.js 使用 Web Audio 实时合成配乐和效果音。电台播报使用 FFmpeg 的 Flite 语音合成，已内嵌。
@@ -130,3 +168,5 @@ AA12 每发同时计算九枚弹丸。AMR 和 M338 有装甲伤害加成，M24 �
 ## 离线验证
 
 安装 Python Playwright 和 Chromium 后，在本目录运行 `python test_game.py`。测试会校验 ZIP 中的 HTML，禁用网络运行游戏，检查按键、弹匣与上膛、身法、穿透、护盾、投掷物、增援和 14 把枪的渲染状态。游玩不依赖测试工具。
+
+用 `python test_port.py` 验证第三阶段并运行两种模式的五波脚本。性能复现方式见 [HANDOFF.md](HANDOFF.md)。

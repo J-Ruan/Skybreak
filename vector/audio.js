@@ -499,6 +499,11 @@
       const rate=1+.035*random();
       take[index]^=1;
       shot('report'+index+'-'+take[index],level,rate);
+      if(p.eye&&indoors(p.eye)){
+        const deep=p.pos.y<-.3;
+        note(space[4],'return0',t+.039,send*(deep?.93:.62),deep?.71:1.05);
+        if(deep)note(space[9],'return1',t+.142,send*.52,.78)
+      }
       // Offset stereo returns from the dry source; never pan the close shot.
       for(let side=0;side<2;side++){
         note(space[side?10:2],'return'+side,t+.008,send*.54,

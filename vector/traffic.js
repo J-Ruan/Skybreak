@@ -145,7 +145,7 @@
       // Climb to clear the two outer towers before crossing their perimeter.
       const u=max(0,min(1,(abs(sin(a))-.284)/.35));
       const lift=max(0,33-h);
-      xyz.set(r*sin(a),h+.55*sin(t*.35+phase)+u*u*(3-2*u)*lift,-r*cos(a));
+      xyz.set(r*sin(a),max(h,23)+.55*sin(t*.35+phase)+u*u*(3-2*u)*lift,-r*cos(a));
       const pitch=-lift*6*u*(1-u)*cos(a)*Math.sign(sin(a))/(.35*r);
       // Crosswind correction keeps the double tails offset in silhouette.
       rot.set(Math.atan(pitch)*.49,PI/2-a+.162*cos(a),-.2+.042*sin(t*.26+phase));

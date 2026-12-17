@@ -3,6 +3,7 @@ const icon=id=>'<svg><use href="#'+id+'"/></svg>';
 let panel='',returnTo='',locked=false,live=false;
 if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 function sync(){
+  $('#deploy').textContent='黑潮港  /  03　'+sectors[deployments[drop][0]].name+'　⌄';
   $('#currentGun').textContent=guns[primaryGun()].name;
   Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music);
   const audio=$('[data-do=sound]');
@@ -40,9 +41,9 @@ function openScreen(id){
   if(state==='play'){
     returnTo='pause';state='paused';unlock();resetInput()
   }
-  const sub=['guide','settings'].includes(id);
+  const sub=['guide','settings','chart'].includes(id);
   let words=sub?'<button class="close" aria-label="返回" data-do="back">'+icon('close')+'</button>':'';
-  const title={pause:'行动暂停',settings:'游戏设置',guide:'操作指南',upgrade:'选择强化',victory:'行动成功',lost:'行动失败',error:'无法启动游戏'};
+  const title={chart:state==='menu'?'黑潮港 · 选择部署点':'黑潮港 · 战区图',pause:'行动暂停',settings:'游戏设置',guide:'操作指南',upgrade:'选择强化',victory:'行动成功',lost:'行动失败',error:'无法启动游戏'};
   words+='<h2>'+title[id]+'</h2>';
   if(id==='settings'){
     words+='<label class="row">开局枪械<select data-opt="primary">'+guns.map((g,i)=>'<option value="'+i+'" '+(i===(+pref.primary||0)?'selected':'')+'>'+g.name+' · '+g.kind+'</option>').join('')+'</select></label>';
@@ -54,15 +55,27 @@ function openScreen(id){
     }
     words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('back','完成',true)
   }
+  if(id==='chart'){
+    const menu=state==='menu';
+    words+='<div class="chart">'+sectors.map((a,i)=>{
+      const n=deployments.findIndex(v=>v[0]===i);
+      const active=menu?n===drop:a===sectorAt(p.pos);
+      const enemy=!menu&&enemies.some(e=>sectorAt(e.pos)===a&&radarContact(e));
+      const line='<small>'+a.id+' / '+a.kind+'</small>'+a.name+(enemy?' ●':'');
+      return '<button class="'+(active?'here':'')+'" '+(menu&&n>=0?'data-do="drop'+n+'"':'disabled')+'>'+line+'</button>'
+    }).join('')+'</div>';
+    words+='<p>北 ↑　青色为当前区域。'+(menu?'亮色区域可部署，选择后点击开始行动。':'● 雷达接触　G 操作门与挡板。')+' 10—11—12 地下连通，10 西北暗门通向商业街。04、05 东梯上二层，西梯上天台。第五波回防码头。</p>'+btn(menu?'back':'continue',menu?'返回':'继续行动',true)
+  }
   if(id==='guide'){
-    words+='<p>守住云港，击退五波空地部队。瞄准头部或发光核心。脱战后护盾会恢复，青色十字修复生命。最后一波先打掉为首领供能的紫线护卫。</p>';
+    words+='<p><b>黑潮港 · 测试 3</b>　主菜单点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
+    words+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。脱战后护盾会恢复，青色十字修复生命。最后一波先打掉为首领供能的紫线护卫。</p>';
     words+='<p><b>战术模式</b>　冲刺、滑铲和屏息消耗体力。靠近黄色弹药箱按住 F 补给，过关也会补满。木板能被子弹穿透，混凝土可挡住火力。烟雾会遮断视野。</p>';
     words+='<p><b>街机模式</b>　无限备弹、空中二段跳，按 Shift 瞬间冲刺。</p>';
     words+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['切换枪械','B 军械库 · 滚轮'],['直接切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
     words+='<p>战术模式下狙击枪需要逐发点击。无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，拖动开火键跟枪，点闪电圆环释放风暴，点 ··· 展开战术操作。</p>'+btn('back','知道了',true)
   }
   if(id==='pause'){
-    words+='<p>'+(s.tactical?'战术':'街机')+' · '+dims[s.level]+'　/　第 '+s.wave+' 波　/　已击破 '+s.kills+' 个</p>'+btn('continue','继续行动',true)+btn('armory','军械库')+btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart','重新开始')+btn('menu','返回主菜单')
+    words+='<p>'+(s.tactical?'战术':'街机')+' · '+dims[s.level]+'　/　第 '+s.wave+' 波　/　已击破 '+s.kills+' 个</p>'+btn('continue','继续行动',true)+btn('chart','战区图 · M')+btn('armory','军械库')+btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart','重新开始')+btn('menu','返回主菜单')
   }
   if(id==='upgrade'){
     words+='<p>第 '+s.wave+' 波已清除。选择一项强化，进入下一波。护盾将充满，生命恢复 32 点，弹药补满。</p><div class="choices">'+s.offers.map((id,i)=>{
@@ -92,8 +105,9 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
+  if(panel==='chart'&&returnTo==='pause'){proceed();return}
   if(panel==='pause'){proceed();return}
-  if(panel==='settings'||panel==='guide'){
+  if(panel==='settings'||panel==='guide'||panel==='chart'){
     if(returnTo==='pause')openScreen('pause');else home()
   }else if(panel==='error')home()
 }
@@ -124,6 +138,8 @@ function fullscreen(){
 }
 function act(key){
   Sound.unlock();
+  if(key==='chart')openScreen('chart');
+  if(key.startsWith('drop')&&state==='menu'){drop=Number(key.slice(4));home()}
   if(key==='sound'){pref.mute=!pref.mute;sync();save()}
   if(key==='raise'||key==='lower'){
     pref.difficulty=(pref.difficulty+(key==='raise'?1:2))%3;sync();save()
@@ -163,6 +179,7 @@ window.onkeydown=e=>{
   const code=e.code;
   if($('#rack').open){locker.key(e);return}
   if(modal.open){
+    if(!e.repeat&&code==='KeyM'&&panel==='chart')back();
     if(!e.repeat&&code==='KeyP'&&panel==='pause')proceed();
     if(!e.repeat&&panel==='upgrade'&&/^Digit[123]$/.test(code))act('boost'+(Number(code.at(-1))-1));
     return
@@ -175,6 +192,8 @@ window.onkeydown=e=>{
   if(code==='KeyJ')p.shot=true;
   if(code==='Space')jump();
   if(code==='ShiftLeft'||code==='ShiftRight')dash();
+  if(code==='KeyG')operate();
+  if(code==='KeyM')openScreen('chart');
   if(code==='KeyX')storm();
   if(['ControlLeft','ControlRight','KeyC'].includes(code))toggleCrouch();
   if(code==='KeyZ')toggleProne();
@@ -256,6 +275,7 @@ $$('[data-touch]').forEach(button=>{
   pointer(button,()=>{
     button.classList.add('pressed');
     if(key==='fire'){p.shot=true;input.fire=true}
+    if(key==='gate')operate();
     if(key==='aim')p.zoom=!p.zoom;
     if(key==='swap')swap();if(key==='jump')jump();if(key==='reload')reload();
     if(key==='dash'){input.sprint=true;dash()}

@@ -1,3 +1,5 @@
+function radarContact(e){return !s.tactical||e.reveal>0||e.type===3||
+    (s.spawn===s.queue.length&&enemies.length<=1)||clearLine(p.eye,e.pos);}
 // Draw the instruments separately so they stay sharp at every render scale.
 function drawHUD(){
   const a=ctx,mob=touch(),vertical=W<H,small=H<540;
@@ -55,8 +57,7 @@ function drawHUD(){
     a.save();a.translate(c,b);a.rotate(s.attacker-p.yaw);a.beginPath();a.arc(0,0,101,-2,-1.14);a.strokeStyle=red;a.lineWidth=7;a.stroke();a.restore()
   }
   // The last patrol is pinged to prevent an empty search at the end of the wave.
-  const contact=e=>!s.tactical||e.reveal>0||e.type===3||
-    (s.spawn===s.queue.length&&enemies.length<=1)||clearLine(p.eye,e.pos);
+  const contact=radarContact;
   const lens=guns[p.mode].scope&&p.aim>.79;
   const captions=[];
   for(let e of enemies){
@@ -111,8 +112,20 @@ function drawHUD(){
   ring(0,0,rad*.54,'#c4edff39',1);ring(0,0,rad-1,'#f4fbffa0',2);
   a.beginPath();a.moveTo(0,0);a.arc(0,0,rad,-2.29,-.85);a.fillStyle='#afeeff22';a.fill();
   a.rotate(-p.yaw);const meters=rad/32;
-  for(let k of walls)box((k.x-p.pos.x-k.w)*meters,(k.z-p.pos.z-k.d)*meters,k.w*2*meters,k.d*2*meters,'#dcecff41');
+  for(const k of walls){
+    if(k.floor||k.step||abs(k.x-p.pos.x)>32+k.w||abs(k.z-p.pos.z)>32+k.d)continue;
+    const occupied=!k.off&&k.h>p.pos.y+.05&&k.lo<p.pos.y+p.height;
+    if(k.dynamic?abs(k.y-p.pos.y)>1.8:!occupied)continue;
+    box((k.x-p.pos.x-k.w)*meters,(k.z-p.pos.z-k.d)*meters,max(k.w*2*meters,k.dynamic?3:1),max(k.d*2*meters,k.dynamic?3:1),k.dynamic?(occupied?orange:aqua):'#dcecff53')
+  }
+  for(const k of stairs)if(p.pos.y>=k.y-.6&&p.pos.y<=k.y+4.6){
+    const x=(k.x-p.pos.x)*meters,z=(k.z-p.pos.z)*meters;
+    for(let i=-2;i<=2;i++)box(x-3,z+i*3,6,1.6,'#58bcff');
+    ring(x,z+k.dir*8,2,aqua)
+  }
+  text('N',0,-rad+10,13,white);
   if(s.tactical)for(const q of caches){
+    if(abs(q.pos.y-p.pos.y)>2.6)continue;
     const x=(q.pos.x-p.pos.x)*meters,z=(q.pos.z-p.pos.z)*meters;
     box(x-3,z-2,6,4,q.timer?'#b3bbbf80':'#ffd76a')
   }
@@ -121,10 +134,20 @@ function drawHUD(){
     let x=e.pos.x-p.pos.x,z=e.pos.z-p.pos.z,fac=min(meters,(rad-6)/hypot(x,z));
     ring(x*fac,z*fac,e.type===3?4:2.3,e.charge?red:'#ff7744',4)
   }
-  for(let q of packs)if(!q.cooldown){
+  for(let q of packs)if(!q.cooldown&&abs(q.y-p.pos.y)<2.4){
     let x=(q.pos.x-p.pos.x)*meters,z=(q.pos.z-p.pos.z)*meters;box(x-3,z-1,6,2,aqua);box(x-1,z-3,2,6,aqua)
   }
   a.rotate(p.yaw);triangle(0,0,8,white);a.restore();
+  const region=sectorAt(p.pos),floorName=p.pos.y<-.35?'B1':p.pos.y>7.6?'RF':p.pos.y>3.55?'L2':'L1';
+  const txt=region.id+' '+region.name+'  '+floorName;
+  skew(13,cy+rad+4,151,25,dark);text(txt,87,cy+rad+17,15,aqua,'center',true);
+  if(enemies.length===1&&s.spawn>=s.queue.length){
+    const e=enemies[0],dy=e.pos.y-p.eye.y;
+    text(sectorAt(e.pos).name+' '+round(range(e.pos,p.pos))+'m'+(dy>2?' ↑':dy< -2?' ↓':''),22,cy+rad+45,16,'#ffce76','left',true,true)
+  }
+  const lift=nearestLift();
+  const action=lift?(lift.goal!==lift.f?'运行中':lift.door?(lift.goal?'关门':'开门'):(lift.goal?'降挡板':'升挡板')):'';
+  if(lift&&!mob)text('G  /  '+action,c,b+103,17,aqua,'center',true,true);
   const head=vertical?17:22;
   skew(c-105,head,210,44,dark);
   text('波次',c-64,head+22,15,white,'center',true);text('0'+s.wave,c-18,head+22,24,aqua);
@@ -213,6 +236,8 @@ function drawHUD(){
     a.closePath();a.fill()
   }else text(floor(p.energy)+'%',c,ey+1,14,white);
   if(mob){
+    const gate=$('[data-touch=gate]');
+    gate.hidden=!lift;if(gate.textContent!==action)gate.textContent=action;
     $('[data-touch=use]').hidden=!p.supply;
     $('#touchRate').hidden=p.mode!==13;
     const button=$('[data-touch=dash]');

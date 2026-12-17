@@ -9,7 +9,6 @@ function canvasMap(w,h,fn){
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
 }
 const walls=[];
-const edge=26;
 function city(scene){
   let seed=9981;
   const rand=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
@@ -60,7 +59,7 @@ function city(scene){
       colors.push(col.r*brightness,col.g*brightness,col.b*brightness);
       gradient.fromBufferAttribute(no,i).applyNormalMatrix(n);
       const l=abs(gradient.x),u=abs(gradient.y),f=abs(gradient.z);
-      const freq=(abs(x)>38||abs(z)>38)?.044:.165;
+      const freq=(abs(x)>61||z<-160||z>27)?.044:.165;
       uvs.push((l>max(f,u)?v.z:v.x)*freq+.11,(u>max(l,f)?v.z:v.y)*freq+.026);
       norm.push(gradient.x,gradient.y,gradient.z)
     }
@@ -68,6 +67,11 @@ function city(scene){
     const idx=geom.index;
     if(idx)for(let i=0;i<idx.count;i++)index.push(idx.array[i]+start);
     else for(let i=0;i<p.count;i++)index.push(i+start)
+  }
+  function interruptBatch(){
+    const saved=[pos,norm,colors,index,uvs];
+    pos=[];norm=[];colors=[];index=[];uvs=[];
+    return ()=>{[pos,norm,colors,index,uvs]=saved}
   }
   function bake(parent=scene,material=white){
     if(!pos.length)return;
@@ -136,20 +140,21 @@ function city(scene){
     }
   }
   for(let i of [-1,1]){
-    tower(46*i,-45,i===1?24:14,10);
-    tower(52*i,-46,9,9);
-    tower(45*i,-38,6,6);
-    tower(58*i,32,i===1?19:23,13);
+    tower(69*i,-145,i===1?24:14,10);
+    tower(72*i,-96,9,9);
+    tower(70*i,-35,6,6);
+    tower(61*i,38,i===1?19:23,13);
     for(let j=0;j<7;j++){
       tower(i*(17+j*10),96+rand()*16,3+rand()*38,8+rand()*6)
     }
     for(let j=0;j<5;j++){
       tower(i*(91+rand()*20),-48+rand()*112,5+rand()*28,13)
     }
-    beam([i*46,-2,-44],[i*99,10,-28],2,0x3a484c,4.1)
+    beam([i*66,-2,-44],[i*99,10,-28],2,0x3a484c,4.1)
   }
+  for(let j=-5;j<=5;j++)tower(j*13,-178-rand()*18,8+rand()*28,11);
   bake(scene,lit.facade);
-  const rotor=new T.Group();rotor.position.set(7,12,-85);scene.add(rotor);
+  const rotor=new T.Group();rotor.position.set(7,12,-193);scene.add(rotor);
   for(let i=0;i<80;i++){
     const a=i*tau/80;
     box(16*sin(a),16*cos(a),0,1.27,1.72,2.61,i%20<3?fire:steel,turn(-a));
@@ -164,24 +169,14 @@ function city(scene){
   }
   bake(rotor,glow);
   for(let side of [-1,1]){
-    beam([7+side*5,-28,-85],[7+side*14,3,-85],2.38,grey,4.7);
-    beam([7+side*6,-22,-85],[7+side*12,2,-85],.75,fire);
-    tower(7+side*18,-85,5,8)
+    beam([7+side*5,-28,-193],[7+side*14,3,-193],2.38,grey,4.7);
+    beam([7+side*6,-22,-193],[7+side*12,2,-193],.75,fire);
+    tower(7+side*18,-193,5,8)
   }
   bake(scene,lit.facade);
   casting=true;
   // Outer deck, rails, pylons and service gantries.
   for(let k of [-1,1]){
-    for(let j=0;j<2;j++){
-      function rail(x,y,z,w,h,d,c){if(j)box(z,y,x,d,h,w,c);else box(x,y,z,w,h,d,c)}
-      rail(0,.15,k*26.54,54,.3,.85,slate);
-      rail(0,.9,k*26.54,54,.098,.12,ice);
-      rail(0,.58,k*26.54,54,.06,.09,steel);
-      for(let i=-26;i<=26;i+=2){
-        rail(i,.55,k*26.54,.1,.95,.12,steel);
-        if(i%6===0)rail(i,.86,k*26.54,.44,.13,.18,fire)
-      }
-    }
     for(let far of [-1,1]){
       const x=23*k,z=24*far;
       box(x,3.3,z,4.2,6.6,3.3,slate);box(x,5,z,4.6,1.7,3.6,fire);
@@ -199,6 +194,8 @@ function city(scene){
       label(x,5,z-far*1.825,2.77,1.12,far===1?'S-2':'N-1','#b44012','#ffe3b6',far===1?PI:0)
     }
     let x=k*28;
+    walls.push({x,z:0,w:1.85,d:6.5,h:6.1});
+    for(let z of [-5,5])walls.push({x,z,w:1.9,d:.85,h:9});
     box(x,2.65,0,3,5.3,13,slate);box(x,5.63,0,4,.65,15,ice);box(x,6,0,4.3,.15,15,fire);
     box(x,3,0,3.3,2.4,10,steel);
     for(let z of [-5,5]){
@@ -216,6 +213,7 @@ function city(scene){
     }
   }
   for(let z of [-23,23]){
+    walls.push({x:0,z,w:8.7,d:1.1,lo:5.97,h:7.8});
     box(0,6.58,z,14.8,.62,2.15,ice);box(0,6.94,z,14.8,.11,2.16,fire);
     box(0,6.19,z,13,.25,1.66,slate);box(0,6.02,z,9,.1,.4,teal);
     label(0,6.55,z-Math.sign(z)*1.09,4.3,.62,'PORT    /    07','#233851','#fff',z<0?0:PI)
@@ -446,11 +444,13 @@ function city(scene){
     a.drawImage(shadeMask,0,0,W,H);a.restore()
   });
 
-  lit.addDeck(deck);
+  const stream=buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch});
+  indexPort();resetPort();
+  lit.addDeck(deck,portPaint());
   const traffic=makeAirTraffic(scene);
   const update=(time,eye)=>{
     lit.sky.position.copy(eye);rotor.rotation.z=-time*.052;
-    traffic(time);lit.uniforms.clock.value=time
+    stream(eye);traffic(time);lit.uniforms.clock.value=time
   };
   update.reflection=lit.reflection;
   return update

@@ -59,8 +59,8 @@ function vaultTarget(){
      p.reload||p.swap||p.melee||p.exhausted||p.stamina<14)return null;
   const dx=sin(p.yaw),dz=-cos(p.yaw),at=p.pos;
   let near=1.35,landing=null;
-  for(const b of walls){
-    if(b.h<at.y+.08)continue;
+  for(const b of nearby(at)){
+    if(b.off||b.step||b.dynamic||b.lo>at.y+1.6||b.h<at.y+.08)continue;
     const x=clamp(at.x,b.x-b.w,b.x+b.w),z=clamp(at.z,b.z-b.d,b.z+b.d);
     if(abs(x-at.x)>near||abs(z-at.z)>near)continue;
     const tx=dx?(b.x-Math.sign(dx)*b.w-at.x)/dx:-Infinity;
@@ -76,9 +76,9 @@ function vaultTarget(){
   const x=clamp(at.x+dx*(near+.69),landing.x-spanX,landing.x+spanX);
   const z=clamp(at.z+dz*(near+.69),landing.z-spanZ,landing.z+spanZ);
   const len=hypot(x-at.x,z-at.z);
-  if(len>2.25||max(abs(x),abs(z))>edge-.4)return null;
-  for(const b of walls){
-    if(b.h<=landing.h)continue;
+  if(len>2.25||abs(x)>edge-.4||z<north+.4||z>south-.4)return null;
+  for(const b of nearby(at)){
+    if(b.off||b.lo>landing.h+2.09||b.h<=landing.h)continue;
     const ix=1/(x-at.x||1e-9),iz=1/(z-at.z||1e-9);
     const x1=(b.x-b.w-.397-at.x)*ix,x2=(b.x+b.w+.397-at.x)*ix;
     const z1=(b.z-b.d-.397-at.z)*iz,z2=(b.z+b.d+.397-at.z)*iz;
@@ -149,13 +149,15 @@ function contact(dt,x,y,weight){
   }
   const oldX=at.x,oldZ=at.z;
   at.x+=v.x*dt;at.z+=v.z*dt;
-  pushOut(at,.4,at.y);
+  pushOut(at,.4,at.y,p.height,p.ground);
   if(abs(at.x-oldX-v.x*dt)>.00001)v.x=0;
   if(abs(at.z-oldZ-v.z*dt)>.00001)v.z=0;
   if(p.slide&&hypot(v.x,v.z)<1.55)p.slide=0;
-  const base=floorHeight(at,.398);
+  const base=floorHeight(at,.4,at.y,p.ground);
+  const roof=ceiling(at,.399);
   v.y-=(s.tactical?18:20)*dt;at.y+=v.y*dt;
-  if(at.y<=base){
+  if(at.y+p.height>roof){at.y=roof-p.height;v.y=min(0,v.y)}
+  if(at.y<=base||p.ground&&at.y-base<.27){
     at.y=base;
     if(!p.ground)playerLanding(-v.y);
     v.y=0;p.jumps=s.tactical?1:2;p.ground=true
@@ -169,8 +171,8 @@ function contact(dt,x,y,weight){
   p.stepDistance+=travel/stride;p.step+=PI*travel/stride;
   if(p.stepDistance>=1){
     p.stepDistance%=1;p.foot=1-p.foot;
-    const metal=at.y>.01||max(abs(at.x),abs(at.z))>21;
-    const dry=hypot(at.x,at.z)<6.6;
+    const metal=at.y<-.01||at.y>.01&&!indoors(at)||sectorAt(at)===sectors[8];
+    const dry=indoors(at)||hypot(at.x,at.z)<6.6;
     const noise=p.stance==='prone'?1.5:p.stance==='crouch'?4:8+7*p.sprint;
     movementNoise(noise*(p.silent?.28:1)*(metal?1.15:1));
     Sound.cue(p.silent||p.stance==='prone'?'cloth':metal?'bootMetal':dry?'bootDry':'bootWet',p.foot?.14:-.14)
@@ -185,8 +187,8 @@ function leanEye(dt,dir){
   const dx=cos(p.yaw)*Math.sign(lean),dz=sin(p.yaw)*Math.sign(lean);
   let cap=abs(lean)*.49;
   if(cap<.001){p.lean=0;return}
-  for(const b of walls){
-    if(eye.y>b.h+.13)continue;
+  for(const b of nearby(eye)){
+    if(b.off||eye.y<b.lo-.14||eye.y>b.h+.13)continue;
     const ix=1/(dx||1e-9),iz=1/(dz||1e-9);
     const x1=(b.x-b.w-.14-eye.x)*ix,x2=(b.x+b.w+.14-eye.x)*ix;
     const z1=(b.z-b.d-.14-eye.z)*iz,z2=(b.z+b.d+.14-eye.z)*iz;
@@ -195,7 +197,7 @@ function leanEye(dt,dir){
   }
   p.lean=Math.sign(lean)*cap/.49;
   eye.x=clamp(eye.x+dx*cap,-edge+.14,edge-.14);
-  eye.z=clamp(eye.z+dz*cap,-edge+.14,edge-.14)
+  eye.z=clamp(eye.z+dz*cap,north+.14,south-.14)
 }
 function walk(dt){
   const [x,y]=axis(),gun=guns[p.mode];
@@ -230,6 +232,7 @@ function walk(dt){
   const height=p.slide?.81:p.stance==='prone'?.45:p.stance==='crouch'?1.06:1.72;
   p.eyeLevel=damp(p.eyeLevel,height,p.slide?18:11,dt);
   const mantle=p.vault?.31*sin(PI*p.vault/p.vaultMax):0;
+  p.eyeLevel=min(p.eyeLevel,ceiling(p.pos,.399)-p.pos.y-.18);
   p.height=p.eyeLevel+.18-mantle;
   const bob=sin(p.step)*p.move*(.028+.016*p.sprint)*(1-.68*p.aim);
   const breath=sin(s.time*(p.exhausted?5.5:2.3))*(p.exhausted?.015:.003)*(1-p.breath);
@@ -237,7 +240,7 @@ function walk(dt){
   leanEye(dt,lean);
   for(const q of packs){
     q.cooldown=max(0,q.cooldown-dt);
-    if(!q.cooldown&&p.hp<100&&range(q.pos,p.pos)<1.65&&p.pos.y<2.4){
+    if(!q.cooldown&&p.hp<100&&range(q.pos,p.pos)<1.65&&abs(p.pos.y-q.y)<2.2&&lineOfFire(p.eye,q.pos)){
       p.hp=min(p.hp+35,100);p.heal=.5;q.cooldown=22;Sound.cue('heal');notice('生命修复')
     }
   }

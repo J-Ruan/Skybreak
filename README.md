@@ -1,4 +1,14 @@
-# SKYBREAK · 破空行动测试1-2
+# SKYBREAK · 破空行动测试3 · 黑潮港
+
+**[下载测试3 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/Skybreak.html)　[实机演示 MP4](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-3/vector/harbor/BlackTide.mp4)
+
+解压后用支持 WebGL 的浏览器打开 `Skybreak.html`。选「黑潮港」→「09 工业厂房」→「开始行动」。按 **G** 升起西闸，向东走到黄色挡板旁再按 **G**，按 **C** 蹲下换弹。手机点屏幕提示。按 **M** 或暂停查看战区图。
+
+![从指挥中心俯瞰中央广场和港区](vector/harbor/vista.jpg)
+
+[15 区路线、操作和实机截图](vector/README.md) · [开发交接及验收](vector/HANDOFF.md)
+
+## 旧版测试 1–2
 
 **[🎮 下载破空行动测试1-2 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.zip)** · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.html) · [实机演示 MP4](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/releases/破空行动测试1-2.mp4) · [下载版本对比页](https://github.com/J-Ruan/test1/raw/refs/heads/main/vector/Skybreak-Compare.html) · [操作指南](vector/README.md) · [源码](vector/)
 

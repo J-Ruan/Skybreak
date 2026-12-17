@@ -104,7 +104,7 @@ function deployEnemyDevice(e,kind,goal){
   obj.position.copy(e.pos);obj.position.y+=.32;
   const velocity=goal.clone().sub(obj.position);
   const t=clamp(velocity.length()*.062,.49,1.13);
-  velocity.multiplyScalar(1/t);velocity.y=7.5*t-obj.position.y/t;
+  velocity.multiplyScalar(1/t);velocity.y=7.5*t+(floorHeight(goal,.05)-obj.position.y)/t;
   s[key]=s.time+(smoke?10:7);
   scene.add(obj);devices.push({obj,velocity,age:0,fuse:t+(smoke?.18:1.16),kind});
   Sound.cue('throw',pan(e.pos))

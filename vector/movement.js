@@ -126,7 +126,7 @@ function playerLanding(impact){
   if(drop>2.75){
     const loss=round((drop-2.75)*16);
     if(!loss)return;
-    p.hp=max(0,p.hp-loss);p.pain=.37;p.hurtAgo=0;
+    cancelUse();G.hit={zone:'坠落',absorbed:0,until:s.time+1.6};p.hp=max(0,p.hp-loss);p.pain=.37;p.hurtAgo=0;
     Sound.cue('damage');notice('坠落受伤  −'+loss,.95)
   }
 }
@@ -134,7 +134,7 @@ function contact(dt,x,y,weight){
   const at=p.pos,v=p.vel;
   const run=1+p.sprint*.74;
   const pace=p.stance==='prone'?1.32:p.stance==='crouch'?2.71:s.tactical?4.86:7.6;
-  const speed=pace*run*(p.silent?.45:1)*(1-.47*p.aim)*(s.tactical&&y<0?.81:1)/
+  const speed=pace*run*G.drag*wield().speed*(p.silent?.45:1)*(1-.47*p.aim)*(s.tactical&&y<0?.81:1)/
     Math.pow(weight,.42);
   if(p.slide){
     p.slide=max(0,p.slide-dt);
@@ -200,8 +200,8 @@ function leanEye(dt,dir){
   eye.z=clamp(eye.z+dz*cap,north+.14,south-.14)
 }
 function walk(dt){
-  const [x,y]=axis(),gun=guns[p.mode];
-  const turnSpeed=dt*(p.aim>.5?(gun.scope?.54:.88):1.86)*pref.sensitivity;
+  const [x,y]=axis(),gun=wield();
+  const turnSpeed=dt*(p.aim>.5?(gun.lens?.54:.88):1.86)*pref.sensitivity;
   if(input.l)p.yaw-=turnSpeed;if(input.r)p.yaw+=turnSpeed;
   if(input.u)p.pitch+=turnSpeed;if(input.d)p.pitch-=turnSpeed;
   p.pitch=clamp(p.pitch,-1.35,1.4);
@@ -215,12 +215,12 @@ function walk(dt){
   const lean=p.ground&&!occupied?(input.leanR?1:0)-(input.leanL?1:0):0;
   const run=s.tactical&&input.sprint&&y>.25&&p.ground&&p.stance==='stand'&&
     !p.silent&&!lean&&!sight&&!busy&&!p.exhausted&&!input.fire&&!p.shot&&!p.finger&&!p.burst&&!p.kick;
-  const hold=s.tactical&&input.sprint&&sight&&gun.scope&&p.ground&&
+  const hold=s.tactical&&input.sprint&&sight&&gun.lens&&p.ground&&
     !p.exhausted&&p.aim>.6&&hypot(x,y)<.1;
   p.sprint=damp(p.sprint,run?1:0,run?9:20,dt);
   p.breath=damp(p.breath,hold?1:0,12,dt);
-  p.aim=damp(p.aim,sight?1:0,(p.exhausted?10:16)/gun.weight,dt);
-  if(run||hold)spendStamina(dt*(hold?21:12*sqrt(gun.weight)));
+  p.aim=damp(p.aim,sight?1:0,(p.exhausted?10:16)*gun.ads*G.drag/gun.weight,dt);
+  if(run||hold)spendStamina(dt*(hold?21:12*sqrt(gun.weight)/(G.drag*G.drag)*(G.boost?.52:1)));
   else if(!p.recoverIn){
     p.stamina=min(100,p.stamina+dt*(p.move>.3?12:19));
     if(p.stamina>=26)p.exhausted=false
@@ -240,7 +240,7 @@ function walk(dt){
   leanEye(dt,lean);
   for(const q of packs){
     q.cooldown=max(0,q.cooldown-dt);
-    if(!q.cooldown&&p.hp<100&&range(q.pos,p.pos)<1.65&&abs(p.pos.y-q.y)<2.2&&lineOfFire(p.eye,q.pos)){
+    if(!s.tactical&&!q.cooldown&&p.hp<100&&range(q.pos,p.pos)<1.65&&abs(p.pos.y-q.y)<2.2&&lineOfFire(p.eye,q.pos)){
       p.hp=min(p.hp+35,100);p.heal=.5;q.cooldown=22;Sound.cue('heal');notice('生命修复')
     }
   }

@@ -3,7 +3,7 @@ const icon=id=>'<svg><use href="#'+id+'"/></svg>';
 let panel='',returnTo='',locked=false,live=false;
 if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 function sync(){
-  $('#deploy').textContent='黑潮港 3.5　'+sectors[deployments[drop][0]].name+'　⌄';
+  $('#deploy').textContent='黑潮港 4　'+sectors[deployments[drop][0]].name+'　⌄';
   $('#currentGun').textContent=guns[primaryGun()].name;
   Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music);
   const audio=$('[data-do=sound]');
@@ -46,7 +46,7 @@ function openScreen(id){
   const title={chart:state==='menu'?'黑潮港 · 选择部署点':'黑潮港 · 战区图',pause:'行动暂停',settings:'游戏设置',guide:'操作指南',upgrade:'选择强化',victory:'行动成功',lost:'行动失败',error:'无法启动游戏'};
   words+='<h2>'+title[id]+'</h2>';
   if(id==='settings'){
-    words+='<label class="row">开局枪械<select data-opt="primary">'+guns.map((g,i)=>'<option value="'+i+'" '+(i===(+pref.primary||0)?'selected':'')+'>'+g.name+' · '+g.kind+'</option>').join('')+'</select></label>';
+    words+='<label class="row">开局枪械<select data-opt="primary">'+guns.slice(0,14).map((g,i)=>'<option value="'+i+'" '+(i===(+pref.primary||0)?'selected':'')+'>'+g.name+' · '+g.kind+'</option>').join('')+'</select></label>';
     const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
     words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效');
     words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
@@ -57,26 +57,41 @@ function openScreen(id){
   }
   if(id==='chart')words+=commandMap(state==='menu');
   if(id==='guide'){
-    words+='<p><b>黑潮港重构 · 3.5</b>　主菜单点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
+    words+='<p><b>黑潮港 · 装备与物资</b>　主菜单点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
     words+='<p><b>推进</b>　跟随青色箭头和地面光点，进入信标圈坚守 1.65 秒。第三波射击红色中继或断电。第五波前往北部。M 点选区域与设施，按 L 或触屏使用。橙色空圈是残留情报，扩散圈是枪声。敌军不足四人时会定期扫描。主菜单战区图可切换原地驻守。</p>';
-    words+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。脱战后护盾会恢复，青色十字修复生命。最后一波先打掉为首领供能的紫线护卫。</p>';
-    words+='<p><b>战术模式</b>　冲刺、滑铲和屏息消耗体力。靠近黄色弹药箱按住 F 补给，过关也会补满。木板能被子弹穿透，混凝土可挡住火力。烟雾会遮断视野。</p>';
-    words+='<p><b>街机模式</b>　无限备弹、空中二段跳，按 Shift 瞬间冲刺。</p>';
-    words+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['切换枪械','B 军械库 · 滚轮'],['直接切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
+    words+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。最后一波先打掉为首领供能的紫线护卫。</p>';
+    words+='<p><b>出发前</b>　军械库选枪 → 改装工坊 → 选插槽。原厂可撤下配件，保存蓝图后仍需确认带入。方案只在下一局生效。旧战术记录 '+fmt(pref.tacticalBest[pref.difficulty])+' 分。</p>';
+    words+='<p><b>战术</b>　长按 F 搜索身边的出发补给。Tab 或 B 管理装备，点物品再点目标，或直接拖放。取回配件后选择安装，点已装插槽可拆下。1 / 2 主武器，3 手枪，滚轮仅切换携带枪械。同弹种枪械共享备弹，手枪使用轻型弹，枪内余弹随枪转移。雷达空心小方块标记附近物资，金色为保险箱。黄色箱一次补至当前弹种配额，军需和医疗站各两次。全枪耗尽时长按换弹 3 秒，有声回收 8 发手枪弹。</p>';
+    words+='<p>实体甲不自愈，板可替换，维修包优先修耐久比例最低的头盔或衣。K 快速用药或取消，开火、受击或冲刺会中断。青色十字提供急救包。波间物资自选，装备和消耗延续。16 / 24 / 32 kg 逐档降低移速与举镜速度，增加耗体，最高 40 kg。风暴清弹并攻击 26 米内无遮挡敌人。木板可穿透，混凝土挡弹，烟雾阻挡视野。</p>';
+    words+='<p><b>街机</b>　B 自由切换 14 把枪，无限备弹，过波恢复，脱战回盾，青色十字回血。二段跳，Shift 冲刺，风暴全图打击。</p>';
+    words+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['战术 / 背包 · 治疗','Tab 或 B · K'],['侧挂开关','N'],['街机 / 快捷切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
     words+='<p>战术模式下狙击枪需要逐发点击。无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，拖动开火键跟枪，点闪电圆环释放风暴，点 ··· 展开战术操作。</p>'+btn('back','知道了',true)
   }
   if(id==='pause'){
     words+='<p>'+(s.tactical?'战术':'街机')+' · '+dims[s.level]+'　/　第 '+s.wave+' 波　/　已击破 '+s.kills+' 个</p>'+btn('continue','继续行动',true)+btn('chart','战区图 · M')+btn('armory','军械库')+btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart','重新开始')+btn('menu','返回主菜单')
   }
   if(id==='upgrade'){
-    words+='<p>第 '+s.wave+' 波已清除。选择一项强化，进入下一波。护盾将充满，生命恢复 32 点，弹药补满。</p><div class="choices">'+s.offers.map((id,i)=>{
-      const [pic,name,info]=skills[id];
+    if(s.tactical){
+      const [key,n]=reservePack();
+      words+='<p>第 '+s.wave+' 波已清除。可先领取一份物资，再选强化继续。装备和伤势保留。</p><div id="ration">'+btn('ration-ammo',catalog[key].name+' +'+rationSize(n))+btn('ration-aid','急救包')+btn('ration-plate','护甲板')+'</div>'
+    }else words+='<p>第 '+s.wave+' 波已清除。选择一项强化，进入下一波。护盾将充满，生命恢复 32 点，弹药补满。</p>';
+    words+='<div class="choices">'+s.offers.map((id,i)=>{
+      let [pic,name,info]=skills[id];
+      if(s.tactical){
+        if(id===1){name='复合护甲';info='获得一块护甲板，空槽自动安装'}
+        if(id===2)info='容量提高，狙击 +3、手枪 +4、其他 +12';
+        if(id===3)info='每次击破恢复 2 点生命'
+      }
       return '<button class="choice" data-do="boost'+i+'">'+icon(pic)+'<b>'+name+'</b><small>'+info+'</small></button>'
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
     words+='<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
+    if(s.tactical){
+      const r=G.counts;
+      words+=rows([['搜索 / 拾取 / 丢弃',r.search+' / '+r.pick+' / '+r.drop],['治疗 / 维修',r.heal+' / '+r.repair],['护甲吸收',r.absorbed],['携带估值',burden('value')]])
+    }
     words+=btn('restart','再来一次',true)+btn('menu','返回主菜单')
   }
   if(id==='error'){
@@ -151,6 +166,8 @@ function act(key){
   if(key==='start'||key==='restart'){start();return}
   if(key==='settings'||key==='guide')openScreen(key);
   if(key==='armory')locker.open();
+  if(key==='pack')openPack();
+  if(key.startsWith('ration-'))requisition(key.slice(7));
   if(key==='rate')burstMode();
   if(key==='pause')pause();
   if(key==='continue')proceed();
@@ -175,10 +192,14 @@ content.oninput=e=>{
   sync();save()
 };
 const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyJ:'fire',
- ShiftLeft:'sprint',ShiftRight:'sprint',AltLeft:'silent',AltRight:'silent',KeyQ:'leanL',KeyE:'leanR',KeyF:'use'};
+ ShiftLeft:'sprint',ShiftRight:'sprint',AltLeft:'silent',AltRight:'silent',KeyQ:'leanL',KeyE:'leanR',KeyF:'use',KeyR:'recover'};
 window.onkeydown=e=>{
   if(e.metaKey||((e.altKey||e.ctrlKey)&&state!=='play'))return;
   const code=e.code;
+  if(pouch.open){
+    if(['Tab','Escape','KeyB'].includes(code)){e.preventDefault();if(!e.repeat)closePack()}
+    return
+  }
   if($('#rack').open){locker.key(e);return}
   if(modal.open){
     if(!e.repeat&&code==='KeyM'&&panel==='chart')back();
@@ -189,8 +210,8 @@ window.onkeydown=e=>{
   if(state==='menu'&&code==='Enter'&&!e.target.closest('button')&&!e.repeat){act('start');return}
   if(state!=='play')return;
   e.preventDefault();
-  if(keys[code])input[keys[code]]=true;
   if(e.repeat)return;
+  if(keys[code])input[keys[code]]=true;
   if(code==='KeyJ')p.shot=true;
   if(code==='Space')jump();
   if(code==='ShiftLeft'||code==='ShiftRight')dash();
@@ -205,17 +226,20 @@ window.onkeydown=e=>{
   if(code==='KeyI')inspectWeapon();
   if(code==='KeyT')fireMode();
   if(code==='KeyR')reload();
-  if(code==='KeyB')locker.open();
+  if(code==='KeyB')s.tactical?openPack():locker.open();
+  if(code==='Tab'&&s.tactical)openPack();
+  if(code==='KeyN')toggleRail();
+  if(code==='KeyK'&&s.tactical)quickMed();
   if(code==='KeyY')burstMode();
-  if(hotkeys.includes(code))swap(hotkeys.indexOf(code));
+  if(hotkeys.includes(code))s.tactical?selectSlot(hands[hotkeys.indexOf(code)]):swap(hotkeys.indexOf(code));
   if(code==='KeyP'||code==='Escape')pause()
 };
 window.onkeyup=e=>{if(keys[e.code])input[keys[e.code]]=false};
 window.onblur=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()};
 cv.oncontextmenu=e=>e.preventDefault();
-cv.onwheel=e=>{if(state==='play')swap((p.mode+(e.deltaY<0?guns.length-1:1))%guns.length)};
+cv.onwheel=e=>{if(state==='play')cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){
-  const sens=pref.sensitivity*(mobile?2.55/min(H,W):.00228)*(1-(guns[p.mode].scope?.81:.4)*p.aim);
+  const sens=pref.sensitivity*(mobile?2.55/min(H,W):.00228)*(1-(wield().lens?.81:.4)*p.aim);
   p.yaw+=x*sens;p.pitch=clamp(p.pitch-y*sens,-1.35,1.4);
   p.turn=clamp(p.turn+x*sens*4,-1,1);p.lift=clamp(p.lift+y*sens*4,-1,1)
 }
@@ -281,7 +305,10 @@ $$('[data-touch]').forEach(button=>{
     if(key==='station')activateStation();
     if(key==='gate')operate();
     if(key==='aim')p.zoom=!p.zoom;
-    if(key==='swap')swap();if(key==='jump')jump();if(key==='reload')reload();
+    if(key==='swap')cycleSlot();if(key==='jump')jump();
+    if(key==='reload'){input.recover=true;reload()}
+    if(key==='medicine'&&s.tactical)quickMed();
+    if(key==='rail')toggleRail();
     if(key==='dash'){input.sprint=true;dash()}
     if(['use','leanL','leanR','silent'].includes(key))input[key]=true;
     if(key==='more')$('#extra').hidden=!$('#extra').hidden;
@@ -294,6 +321,7 @@ $$('[data-touch]').forEach(button=>{
   },(e,x,y)=>{if(key==='fire')look(x,y,true)},()=>{
     if(['fire','use','leanL','leanR','silent'].includes(key))input[key]=false;
     if(key==='dash')input.sprint=false;
+    if(key==='reload')input.recover=false;
     button.classList.toggle('pressed',key==='aim'&&p.zoom)
   })
 });

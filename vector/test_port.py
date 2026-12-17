@@ -41,6 +41,8 @@ with sync_playwright() as pw:
             assert result['wave'] == wave and result['hits'] > 0
             if wave < 5:
                 assert result['panel'] == 'upgrade'
+                if tactical:
+                    js("act('ration-ammo')")
                 js("act('boost'+(s.offers.includes(0)?s.offers.indexOf(0):0))")
             else:
                 assert result['panel'] == 'victory' and result['guards']

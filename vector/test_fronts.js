@@ -52,12 +52,12 @@
     const n=nav.nearest(new V(x,y,z),y,20,true);
     check(nav.search(dock,n).at(-1)===n,'isolated cell excluded '+[x,y,z],n.toArray())
   }
-  setup();p.hp=9;p.shield=0;use('med');
+  pref.tactical=false;resetGame();clearObjects();p.hp=9;p.shield=0;use('med');
   check(p.hp===100&&p.shield===p.limit,'medical repair');
   p.hp=20;activateStation();check(p.hp===20,'cooldown');
   p.ammo.fill(0);p.reserve.fill(0);use('supply');
   check(p.ammo.every((n,i)=>n===p.mag[i]&&p.reserve[i]===weaponSpec[i].reserve),'all magazines and reserves');
-  use('tunnel');for(let i=0;i<100;i++)tickPort(.01);
+  setup();use('tunnel');for(let i=0;i<100;i++)tickPort(.01);
   check(lifts.filter(b=>b.y<0&&b.door&&b.off).length===2,'two physical shutters');
   spawn('r',new V(-40,-3,-42));const unit=enemies[0];
   stand(new V(40,0,12));unit.order=true;groundThink(unit,.01);launch(unit);

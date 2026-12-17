@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#d4edff">
-<title>SKYBREAK · 破空行动测试3.5 · 黑潮港重构</title>
+<title>SKYBREAK · 破空行动测试4 · 黑潮港装备行动</title>
 <style>/*STYLES*/</style>
 </head>
 <body>
@@ -81,6 +81,9 @@
  <canvas id="hud"></canvas>
  <button class="round" data-do="pause" aria-label="暂停"><svg><use href="#pause"/></svg></button>
  <div id="touch">
+   <button data-do="pack" id="packKey">背包</button>
+   <button data-touch="medicine">治疗</button>
+   <button data-touch="rail">侧挂</button>
    <button id="touchRack" data-do="armory">军械库</button>
    <button id="touchRate" data-do="rate" hidden>变速</button>
    <button data-touch="more" aria-label="战术操作">···</button>
@@ -104,9 +107,10 @@
  </div>
 </section>
 <dialog id="modal"><div id="content"></div></dialog>
+<dialog id="pouch" aria-label="战术背包"></dialog>
 <dialog id="rack" aria-label="军械库">
   <header>
-    <button id="arms">军械库</button><button id="intel">敌情档案</button>
+    <button id="arms">军械库</button><button id="intel">敌情档案</button><button id="forge">改装工坊</button>
     <button id="rackBack" aria-label="关闭军械库"><svg><use href="#close"/></svg></button>
   </header>
   <section id="bay">

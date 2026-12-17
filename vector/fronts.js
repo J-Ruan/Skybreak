@@ -156,11 +156,25 @@ function stationLabel(t){
   if(t.cool>0)return t.name+' '+ceil(t.cool)+'s';
   if(t.id==='crane')return cargo.goal!==cargo.f?'吊机运行中':'移动货箱';
   if(town[t.id]===true)return t.name+' · 已启用';
-  return t.name
+  return t.name+(s.tactical&&t.uses!=null?' ×'+t.uses:'')
 }
 function activateStation(){
   const t=nearestStation();
   if(state!=='play'||!t||t.cool>0||town[t.id]===true)return;
+  if(s.tactical&&(t.id==='supply'||t.id==='med')){
+    if(!t.uses){notice('本局配额已用完');return}
+    if(!canEdit())return notice('动作中，稍后再试');
+    if(t.id==='med'){
+      if(p.hp===100)return notice('生命已满');
+      p.hp=min(100,p.hp+65);G.counts.station++;Sound.cue('heal')
+    }else{
+      const [k,n]=reservePack(),main=issue(k,n),side=issue('light',12);
+      if(!main||!side)notice('空间不足 · 余量放在附近地面');
+      s.resupplies++;Sound.cue('resupply')
+    }
+    --t.uses;t.cool=15;movementNoise(14);town.target=null;town.guideAt=0;
+    radio((t.id==='med'?'医疗完成':'定量补给')+' · 余 '+t.uses+' 次');return
+  }
   switch(t.id){
     case 'med':p.hp=100;p.shield=p.limit;t.cool=32;Sound.cue('heal');break;
     case 'supply':

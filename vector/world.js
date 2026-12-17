@@ -445,13 +445,15 @@ function city(scene){
   });
 
   const stream=buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch});
-  indexPort();resetPort();
+  installFixtures();indexPort();resetPort();
   lit.addDeck(deck,portPaint());
   const traffic=makeAirTraffic(scene);
   const update=(time,eye)=>{
     lit.sky.position.copy(eye);rotor.rotation.z=-time*.052;
     stream(eye);traffic(time);lit.uniforms.clock.value=time;
-    lit.uniforms.gridPower.value=unpowered()?.09:1
+    lit.uniforms.gridPower.value=unpowered()?.09:1;
+    const beam=lit.uniforms.lampAxis.value;
+    if(G.arcade&&railOn()==='lamp')beam.copy(forward());else beam.set(0,0,0)
   };
   update.reflection=lit.reflection;
   return update

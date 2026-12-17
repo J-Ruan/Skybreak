@@ -27,7 +27,8 @@ const locker=(()=>{
   waveTag.id='intelWave';waveTag.hidden=true;viewport.append(waveTag);
   stats.setAttribute('aria-live','polite');
   let stage,cam,pivot,selected,gunId,foe,origin,zoom,drag,extent,model,enemyId=0,dirty=false;
-  const foes=new Map(),arms=[];
+  const foes=new Map();
+  let editing=false,draft={},socket='sight';
   function dossier(code){
     const [name,type,variant,info]=roster[code];
     const [kind,tip]=briefing[code];
@@ -43,11 +44,11 @@ const locker=(()=>{
     ]}
   }
   function gunCard(i){
-    const v=guns[i];
+    const v=origin!=='menu'&&s.tactical&&i===p.mode?wield():derive(i,bench.read(i));
     return {...v,values:[
       ['基础伤害',v.pellets===1?v.damage:v.damage+' × '+v.pellets,v.damage*v.pellets/135],
       ['射速 / 分',i===13?'660 / 990':v.rpm,(i===13?990:v.rpm)/1200],
-      ['弹匣容量',v.mag,v.mag/100],['换弹时间',v.load+' s',v.load/5.3],
+      ['弹匣容量',v.mag,v.mag/100],['换弹时间',(+v.load.toFixed(2))+' s',v.load/5.3],
       ['稳定性',round(100-1650*v.kick),1-16.5*v.kick]
     ]}
   }
@@ -106,7 +107,7 @@ const locker=(()=>{
     request()
   }
   function weaponPreview(id){
-    const {g,mag,action,feed}=rig.weapon(id);
+    const {g,mag,action,feed}=rig.customize(id,editing?draft:origin!=='menu'&&s.tactical&&p.mode===id?configOf(activeGun()):bench.read(id));
     const copy=g.clone();copy.visible=true;
     const part=node=>copy.children[g.children.indexOf(node)];
     const magazine=part(mag);
@@ -141,13 +142,13 @@ const locker=(()=>{
   function showModel(){
     pivot.clear();drag=null;
     const code=codes[selected];
-    let view=foe?foes.get(code):arms[selected];
+    let view=foe?foes.get(code):null;
     if(!view){
       model=foe?actorModel(code):weaponPreview(selected);
       if(foe)model.userData.update(2,.12,0,1,.05);
       pose();
       view=frameModel(model);
-      if(foe)foes.set(code,view);else arms[selected]=view
+      if(foe)foes.set(code,view)
     }else{
       model=view.obj;pivot.add(model);pose()
     }
@@ -157,24 +158,26 @@ const locker=(()=>{
     selected=i;
     if(foe)enemyId=i;else gunId=i;
     const {name,kind,info,tip,wave,values}=foe?dossier(codes[i]):gunCard(i);
-    const total=foe?codes.length:guns.length;
+    const total=foe?codes.length:14;
     const advice=foe?'<p class="intelTip"><strong>应对</strong>'+tip+'</p>':'';
     stats.innerHTML='<div class="role">'+kind+'</div><h2>'+name+'</h2><p>'+info+'</p>'+advice+
       '<div class="meters">'+values.map(([n,val,k])=>'<div><span data-short="'+n.slice(-2)+'">'+n+'</span><strong>'+val+'</strong><i style="--fraction:'+clamp(k)+'"></i></div>').join('')+'</div>';
     waveTag.hidden=!foe||wave<0;
     if(!waveTag.hidden)waveTag.textContent='首次出现 · 第 '+(wave+1)+' 波';
-    $('#equip').textContent=foe?'返回军械库':origin==='menu'?'设为开局武器':'装备并继续';
+    $('#equip').textContent=foe?'返回军械库':origin==='menu'?'设为开局武器':s.tactical?'只读图鉴 · 返回':'装备并继续';
     $('#slot').textContent=(foe?'INTEL':'ARMORY')+'    /    '+pad(i+1)+' – '+total;
     Array.from(items.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
     stats.parentElement.scrollTop=0;
     showModel()
   }
   function tab(enemy){
+    editing=false;host.classList.remove('editing');
+    $('#forge').hidden=origin!=='menu';$('#forge').setAttribute('aria-pressed',false);
     foe=enemy;
     $('#intel').setAttribute('aria-pressed',foe);$('#arms').setAttribute('aria-pressed',!foe);
     items.classList.toggle('intel',foe);host.classList.toggle('intelMode',foe);
     items.setAttribute('aria-label',foe?'敌人列表':'武器列表');
-    items.innerHTML=(foe?codes:guns).map((item,i)=>{
+    items.innerHTML=(foe?codes:guns.slice(0,14)).map((item,i)=>{
       const equipped=!foe&&(origin==='menu'?primaryGun():p.mode)===i;
       const name=foe?roster[item][0]:item.name;
       const info=foe?briefing[item][0]:equipped?'已装备':item.kind;
@@ -186,7 +189,7 @@ const locker=(()=>{
     const was=origin;
     host.close();drag=null;
     document.body.prepend(cv);resize();
-    if(equip){
+    if(equip&&(was==='menu'||!s.tactical)){
       if(was==='menu'){pref.primary=gunId;save();sync()}
       else{
         p.swap=0;p.queuedGun=null;
@@ -203,7 +206,7 @@ const locker=(()=>{
   async function open(){
     if(host.open||state==='loading')return;
     origin=state==='menu'?'menu':state==='play'?'play':'pause';
-    gunId=origin==='menu'?primaryGun():p.mode;
+    gunId=origin==='menu'?primaryGun():p.mode===14?primaryGun():p.mode;
     if(origin==='play'){state='paused';unlock();resetInput()}
     $('#equip').disabled=true;
     closeModal();host.showModal();$('#slot').textContent='载入模型…';
@@ -219,6 +222,10 @@ const locker=(()=>{
   }
   function key(e){
     if(e.repeat||!stage||!model)return;
+    if(editing){
+      if(e.code==='Escape'){e.preventDefault();tab(false)}
+      return
+    }
     const k=e.code,i=hotkeys.indexOf(k);
     if(k==='KeyB')leave();
     else if(k==='ArrowLeft'||k==='ArrowRight'){
@@ -229,10 +236,49 @@ const locker=(()=>{
   }
   host.oncancel=e=>{e.preventDefault();leave()};
   $('#rackBack').onclick=()=>leave();
-  $('#equip').onclick=()=>foe?tab(false):leave(true);
+  function refresh(msg='确认后生效 · 对比当前方案',keep=false){
+    const r=pivot.rotation.clone(),z=zoom;
+    stats.innerHTML=workshopHTML(gunId,draft,socket,msg);
+    items.innerHTML=fittingCards(gunId,draft,socket);
+    showModel();
+    if(keep){pivot.rotation.copy(r);zoom=z}
+    request()
+  }
+  $('#forge').onclick=()=>{
+    if(!stage||origin!=='menu')return;
+    tab(false);editing=true;draft=bench.read(gunId);host.classList.add('editing');
+    $('#forge').setAttribute('aria-pressed',true);$('#arms').setAttribute('aria-pressed',false);
+    $('#equip').textContent='确认改装 · 设为开局';$('#slot').textContent='WORKSHOP    /    '+guns[gunId].name;
+    refresh()
+  };
+  stats.onclick=e=>{
+    const b=e.target.closest('button');if(!b||!editing)return;
+    const d=b.dataset;
+    if(d.cancel!==undefined)return tab(false);
+    if(d.socket){socket=d.socket;items.innerHTML=fittingCards(gunId,draft,socket);items.scrollTop=0;
+      for(const el of stats.querySelectorAll('[data-socket]'))el.classList.toggle('lit',el===b);
+      return
+    }
+    if(d.restore!==undefined)draft={};
+    if(d.store)return refresh(bench.save(gunId,draft,d.store)?'方案 '+d.store+' 已保存':'本地存储不可用 · 本次有效',true);
+    if(d.plan)draft=bench.read(gunId,d.plan);
+    refresh('预览中 · 确认后生效',true)
+  };
+  $('#equip').onclick=()=>{
+    if(editing)bench.save(gunId,draft);
+    if(foe)tab(false);else leave(origin==='menu'||!s.tactical)
+  };
   $('#arms').onclick=()=>{if(stage)tab(false)};
   $('#intel').onclick=()=>{if(stage)tab(true)};
   items.onclick=e=>{
+    if(editing){
+      const option=e.target.closest('[data-mod]');
+      if(!option||option.disabled)return;
+      const k=option.dataset.mod;
+      if(k)draft[socket]=k;else delete draft[socket];
+      refresh(k?parts[k].tip:'恢复原厂插槽',true);
+      items.querySelector('[data-mod="'+k+'"]')?.focus({preventScroll:true});return
+    }
     const item=e.target.closest('[data-id]');
     if(item){pick(+item.dataset.id);Sound.cue('click')}
   };

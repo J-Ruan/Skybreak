@@ -1,3 +1,74 @@
+# 第四阶段交接 · 黑潮港装备行动
+
+基线是 `refs/heads/skybreak-test-3-5` 和 `refs/tags/skybreak-test-3-5` 共同指向的 `1337a3b7b014ea47fbc5f750bc02579cd9450e07`。从独立工作分支开发，GitHub 验收分支为 `skybreak-test-4-review`。只更新 vector。首个提交 `a1658df` 单独处理任务书第 03 节的审查结果。旧标签、旧发布及 main 保留。见 [中文实测与截图](phase4/TESTS.md)。
+
+## 数据与边界
+
+- `build.py` 显式排列普通脚本。构建仍使用 Python 3、FFmpeg 的 libwebp 与原字体和资源。运行没有外部请求。模型工坊可能在首次 resetGame 之前使用，预览只读原型或草案，不能依赖 G 已初始化。
+- `arsenal.js` 保持原型 0–13，K9 为 14。旧敌方枪声占用音库 14、15，手枪报告独立映射到 16。K9 固定副槽、逐次扣扳机，只在局内安装适配物品。蓝图只服务 14 把开局枪，每把 3 个方案，确认选择另存。数值与列表见下表。
+- `gear.js` 的 catalog 是模板，makeItem 产生本局唯一 uid，枪另含 rounds、chamber、style、rapid、light 与 mods。chamber 为真表示待上膛，不另计膛内弹。G.slots、G.bag 和站点 items 拥有实例，枪的 mods 拥有配件。G.active 是槽名。G.serial 在新局重置。后续跨局物品需要独立的持久 ID。
+- `bench.clean` 只接受白名单插槽和配件名。`skybreak.workshop` 版本 1 存 active、plans 和自动装配偏好，不序列化局内物品。原 `skybreak.v1` 保留 primary、bests、tacticalBest 等键，新战术分数用 gearBest。浏览器抛出存储异常时回退到内存。
+- `derive` 从原型、配件、强化次数重算，先做弹匣容量，再加波间强化。refreshGear 同步当前枪、体重档位和护甲读数。syncArms 为旧数组入口提供按手持实例优先的访问器，同型号枪必须用槽位和 uid 操作。ballistics 的飞行弹保存发射瞬间的原型与伤害，20% 退匣、62% 入匣、87% 上膛。无处退余弹时取消动作并保留原数。
+- `fittings.js` 与 viewmodel 共用材质和枪模，按原型缓存实体配件，替代瞄具隐藏原厂镜，弹匣附件跟随原挂点。locker 克隆同一模型。屏幕准星和缩放读 wield，枪体类别独立。N 切换侧挂，激光减小腰射散布，手电在墙面和地坪 shader 上形成光斑。消音器同时修改 AI 听距、枪口碰撞、音量、音调、回声和火光。
+- `pouch.js` 的 transact 对装备、背包、附近容器复制位置数组并试算重量，校验后一次提交。拆分新建 uid，合并保留接收方 uid。脱装、退弹、整理和自动安装分别走 changePart、unload、tidy、applyBag。整理只处理 18 个包格，不移动武器槽。背包状态为 paused / pouch，关闭或失焦会释放输入。搜索和医疗按模拟时钟计。
+- `loot.js` 从独立的 32 位 G.seed、站点 id 或击杀序号生成内容。resetLoot 可传复现种子，正式局使用浏览器随机源。每局预生成 15 个区域箱、15 处地面物、3 个装备柜和当前起点补给。另登记原有弹药箱和生命包。Z、D、L、Start 和 drop 分别表示区域箱、地面物、柜、开局箱和新增掉落。6 米空间格索引，38 米内实例化、39 米外回池。实体柜和箱在街机停用，散落包不阻挡行走。
+- 地下柜从候选点向西移 2 米至 (-52,-4,-51)，保留直通暗门的通道。医院、指挥中心和停车场区域箱避开横道。敌人掉落以死亡位置、步兵脚底或空中单位下方的可走面为依据，经导航和动态机关排除检查。地面物可合并到邻近同一袋内，物品仍分开记账。主动丢弃若无可达落点保持原状。
+- `field.accessible` 同时检查距离、高差和首个射线命中。目标自身外壳允许命中。fronts.captureState 为进度和引导提供同一判断。updateIntel 的玩家扫敌只会令无记忆敌人重新巡逻。真实枪声、搜索声、视野和可用侦察仍会触发 AI。战术风暴清除全场敌弹，伤害受 26 米和实体遮挡限制。
+- `resetGame → initGear → resetLoot` 是新局，nextWave 清瞬态战斗对象并延续战术资源。fieldReset 只回收临时对象及街机冷却。战术可在三选一强化前另领一次补给，弹量按军需份额的 58% 向上取整。战术护盾强化变为一块护甲板，击杀回复每级 2 点。体重档移动及举镜系数为 1 / 0.95 / 0.86 / 0.72，疾跑耗体按系数平方的倒数增加。
+- 玩家弹击经 regionHit → hurt → protectedDamage。用当前身高、脚底、眼位和朝向区分头、胸、腹、臂、腿，倍率为 2 / 1 / 0.9 / 0.65 / 0.7。头盔只护头，甲板先于防弹衣结算，腹部防护系数 0.78，爆炸 0.48，肢体和冲击不吃防具，坠落按落地速度独立扣血。维修依耐久比例选衣或盔，板只换不修。beginUse、cancelUse 和 useTick 按 uid 完成一次扣除，受击、疾跑或射击可中断。
+
+## 兼容速查
+
+各枪可用机瞄、红点、补偿器、消焰器、激光、手电和三款纯外观。除 K9 外支持全息。倍率候选为 2、3、4、6、8，按表中上限筛选。表中「握把」指垂直、直角、轻型，「枪托」指轻型、战术、稳定。原厂状态保留原镜型及动作。
+
+| 原型 | 倍率上限 | 消音器 | 握把 | 弹匣 | 枪托 |
+|---|---|---|---|---|---|
+| 0 P90 | 3 | 是 | — | 扩容 | — |
+| 1 AUG | 4 | 是 | — | 三种 | 是 |
+| 2 AKM | 4 | 是 | 是 | 三种 | 是 |
+| 3 SCAR-L | 6 | 是 | 是 | 三种 | 是 |
+| 4 M249 | 4 | — | 是 | 快速 | — |
+| 5 ARX | 4 | 是 | 是 | 三种 | 是 |
+| 6 ACE32 | 4 | 是 | 是 | 三种 | 是 |
+| 7 AA12 | 2 | — | — | 快速、扩容 | — |
+| 8 Uzi | 2 | 是 | — | 三种 | — |
+| 9 AMR | 8 | — | — | 快速、扩容 | — |
+| 10 M24 | 8 | 是 | — | 快速、扩容 | 是 |
+| 11 M338 | 6 | — | 是 | 快速 | — |
+| 12 PKM | 4 | — | 是 | 快速 | — |
+| 13 MG3 | 4 | — | 是 | 快速 | — |
+| 14 K9 | 1 | 是 | — | 三种 | — |
+
+
+## 验证与后续
+
+在仓库根目录执行。Python Playwright 使用 PATH 中的 chromium，安装 FFmpeg 时确认支持 libwebp。素材采集额外使用 libx264。性能基线从指定提交单独导出。单独运行性能测量，避免并发浏览器争抢软件渲染资源。
+
+```sh
+git merge-base --is-ancestor 1337a3b7b014ea47fbc5f750bc02579cd9450e07 HEAD
+git show 1337a3b7b014ea47fbc5f750bc02579cd9450e07:vector/Skybreak.html > /tmp/skybreak35.html
+cd vector
+python build.py
+python test_game.py
+python test_port.py
+python test_fronts.py
+python test_touch.py
+python test_gear.py
+python test_loot.py
+python test_runs.py
+python benchmark.py /tmp/skybreak35.html Skybreak.html
+git diff --check
+```
+
+- test_game 读 ZIP 并逐字节比较 HTML。test_port 和 test_fronts 保留驻守和推进脚本。test_gear、test_loot 共用 test_bundle.py，包含为检查特定状态所做的隔离摆位。test_runs 用正常 tick、移动、F 搜索、背包操作、枪械、敌军、药品和波间选择跑标准难度。所有测试辅助仅在测试脚本中注入。
+- 重新采集用 `python capture_gear.py`、`python test_runs.py --capture` 和 `python record_gear.py`。后两者分别输出实战结算图与固定步长短片。截图及视频不嵌入 HTML。
+- 第五阶段可沿用 reservedSites.exfil、导航的连通性检查、站点索引、交互计时和 transact。物资的局内价值由 burden('value') 汇总，尚未引入跨局资产。单人死亡结算保留，后续可在 hurt 扣血和 finish(false) 之间插入倒地与救援状态。没有撤离、组队和市场入口。
+- 已知边界包括用比例区域近似人物碰撞、手电只照亮场景墙面与地面、配件按原型缓存以复用模型、相邻掉落共用物资包模型。旧战术分数保留但不会参与新排名。测试采用 Chromium 软件渲染与模拟触控，未测真机或其他浏览器。
+
+---
+
+以下是 3.5 及更早阶段的原始交接记录。
+
 # 破空行动测试3.5 · 黑潮港重构
 
 本次从测试3 的 `4344b29` 延续开发，独立分支和发布标签为 `skybreak-test-3-5`。原有 120 × 186 米地图、七个开局位置、15 区、14 把枪、16 类敌人、画质档和本地存储键 `skybreak.v1` 均保留。玩家的路线偏好存在 `pref.advance`，缺省开启推进。主菜单战区图提供原地驻守，两种路线沿用各难度的战术和街机纪录。下方另附测试3 历史交接，其版本数据、待办和第五波回港规则仅适用于原版。

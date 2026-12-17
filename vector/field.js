@@ -34,7 +34,7 @@ function fieldReset(){
   for(const d of devices){scene.remove(d.obj);tossPool.push(d.obj)}
   for(const c of clouds){scene.remove(c.obj);cloudPool.push(c.obj)}
   clouds.length=devices.length=0;
-  for(const b of caches)b.timer=0;
+  if(!s.tactical)for(const b of caches)b.timer=0;
   s.smokeCD=s.grenadeCD=s.marked=s.penTime=s.shatter=0
 }
 function accessible(item,limit=2.54){
@@ -46,21 +46,7 @@ function accessible(item,limit=2.54){
 }
 function fieldTick(dt){
   s.penTime=max(0,s.penTime-dt);s.marked=max(0,s.marked-dt);s.shatter=max(0,s.shatter-dt);
-  let nearest=null;
-  for(const b of caches){
-    b.timer=max(0,b.timer-dt);
-    if(!b.timer&&accessible(b))nearest=b
-  }
-  if(p.supply!==nearest)p.interact=0;
-  p.supply=s.tactical?nearest:null;
-  if(input.use&&p.supply&&!p.reload&&!p.swap&&!p.vault){
-    p.interact+=dt/.46;
-    if(p.interact>=1){
-      for(const [i,spec] of weaponSpec.entries())p.reserve[i]=max(p.reserve[i],spec.reserve);
-      p.supply.timer=14;p.supply=null;p.interact=0;s.resupplies++;
-      Sound.cue('resupply');notice('所有枪械备弹已补满')
-    }
-  }else p.interact=0;
+  if(s.tactical)lootTick(dt);
   for(let i=devices.length-1;i>=0;i--){
     const q=devices[i],o=q.obj.position;q.age+=dt;
     q.velocity.y-=dt*15;
@@ -78,7 +64,7 @@ function fieldTick(dt){
     if(q.kind==='grenade'){
       Sound.cue('grenade',pan(o));nova(o,0xff8122,2,.33);splinters(o,0xff9821,27,10);
       const d=o.distanceTo(p.eye);
-      if(d<5.6&&lineOfFire(o,p.eye))hurt(42*(1-d/6),o)
+      if(d<5.6&&lineOfFire(o,p.eye))hurt(42*(1-d/6),o,'爆炸')
     }else{
       Sound.cue('smoke',pan(o));const obj=cloudPool.pop()||new T.Group();
       if(!obj.children.length)for(let k=0;k<9;k++){

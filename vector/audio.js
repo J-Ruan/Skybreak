@@ -102,7 +102,8 @@
     [ 75, 389, 2060,.067, .82,.57,.4 ], // PKM
     [ 94, 579, 3610,.044,1.08,.47,.31], // MG3
     [125, 547, 1940,.043, .94,.34,.48], // perimeter rifle
-    [ 44, 183,  940,.151, .52,.63,.84]  // tracked cannon
+    [ 44, 183,  940,.151, .52,.63,.84], // tracked cannon
+    [169, 927, 3210,.026,1.42,.39,.14]  // K9
   ];
   // Constant-energy resonators turn a noise impulse into a damped shell or
   // body resonance. All filter passes are baked once when unlocking audio.
@@ -493,10 +494,12 @@
       notes.forEach((m,i)=>shot('beacon',vol,440/660*2**((m-69)/12),gap*i));
     };
     if(id.startsWith('gun')||id==='enemyRifle'||id==='enemyTank'){
-      const index=id==='enemyRifle'?14:id==='enemyTank'?15:Number(id.slice(3));
+      const index=id==='enemyRifle'?14:id==='enemyTank'?15:id==='gun14'?16:Number(id.slice(3));
       if(!reports[index])return;
-      const [,,,,action,level,send]=reports[index];
-      const rate=1+.035*random();
+      const [,,,,action,gain,spaceGain]=reports[index];
+      const quiet=id.startsWith('gun')&&wield().cfg.muzzle==='suppress';
+      const level=quiet?gain*.29:gain,send=quiet?spaceGain*.13:spaceGain;
+      const rate=(quiet?.69:1)+.035*random();
       take[index]^=1;
       shot('report'+index+'-'+take[index],level,rate);
       if(p.eye&&indoors(p.eye)){
@@ -509,7 +512,7 @@
         note(space[side?10:2],'return'+side,t+.008,send*.54,
           (.84+.18*action)*(1+.06*random()));
       }
-      if(index>=14)return;
+      if(index===14||index===15)return;
       const bolt=index===10;
       note(space[8],'metal',t+(bolt?.39:.023/action),bolt?.36:.19,action*1.28);
       if(bolt)note(space[8],'metal',t+.63,.29,.85);
@@ -523,7 +526,7 @@
       if(radio)radio.stop();
       radio=note(bus,id,t+.075,.84,.94);return
     }
-    const pitch=(reports[mode]||reports[0])[4];
+    const pitch=(reports[mode===14?16:mode]||reports[0])[4];
     const belt=mode===4||mode===11||mode===12||mode===13;
     switch(id){
       case 'bootMetal':case 'bootDry':case 'bootWet':{

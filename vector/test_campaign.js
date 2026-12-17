@@ -23,5 +23,5 @@
     if(!p.reserve[p.mode]&&!p.ammo[p.mode]&&s.tactical&&!p.swap)swap();
     tick(.01)
    }
-   return {panel,wave:s.wave,kills:s.kills,hits:s.hits,guards,ring,remaining:enemies.length}
+   return {time:+s.time.toFixed(2),ammo:p.ammo[p.mode],reserve:p.reserve[p.mode],counts:{...G.counts},panel,wave:s.wave,kills:s.kills,hits:s.hits,guards,ring,remaining:enemies.length}
 }

@@ -15,7 +15,8 @@ const arsenalRows=[
  ['M24',  '狙击步枪',    5,  46,2.85,79, .029, 51, 52,.028,1.14,'栓动狙击步枪，开镜后精度高，弱点命中倍率高。'],
  ['M338', '轻机枪',     75, 610,4.8, 58, .016, 30, 43,.018,1.42,'重型弹链供弹，单发威力强，适合压制装甲目标。'],
  ['PKM',  '轻机枪',    100, 650,5.2, 51, .012, 19, 38,.016,1.35,'百发弹箱，换弹较慢，适合长时间持续射击。'],
- ['MG3',  '轻机枪',     75, 660,4.4, 40, .009, 20, 34,.017,1.33,'按 Y 在 660 与 990 发／分之间切换。高速模式后坐力更强。']
+ ['MG3',  '轻机枪',     75, 660,4.4, 40, .009, 20, 34,.017,1.33,'按 Y 在 660 与 990 发／分之间切换。高速模式后坐力更强。'],
+ ['K9','半自动手枪',12,425,1.55,36,.009,19,21,.016,.68,'轻型弹副武器，逐次扣动扳机。']
 ];
 const guns=arsenalRows.map(([name,kind,mag,rpm,load,damage,kick,zoom,reach,spread,weight,info],id)=>({
   name,kind,mag,rpm,load,damage,kick,zoom,reach,spread,weight,info,id,
@@ -24,8 +25,8 @@ const guns=arsenalRows.map(([name,kind,mag,rpm,load,damage,kick,zoom,reach,sprea
 }));
 const hotkeys=[...'1234567890'].map(k=>'Digit'+k).concat('Minus','Equal','BracketLeft','BracketRight');
 const dialRPM=g=>g.id===13&&p.rapid?990:g.rpm;
-const primaryGun=()=>guns[Number(pref.primary)]?.id??0;
+const primaryGun=()=>guns[Number(pref.primary)]?.id<14?Number(pref.primary):0;
 function burstMode(){
   if(p.mode!==13||p.swap)return;
-  p.rapid=!p.rapid;Sound.cue('switch',0,13);notice('MG3  /  '+dialRPM(guns[13])+' 发／分')
+  p.rapid=!p.rapid;if(s.tactical)activeGun().rapid=p.rapid;Sound.cue('switch',0,13);notice('MG3  /  '+dialRPM(guns[13])+' 发／分')
 }

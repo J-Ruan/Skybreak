@@ -10,6 +10,13 @@ function drawTracks(a,meters,rad,ring,box){
     for(const v of town.route)a.lineTo(dx(v),dz(v));
     a.stroke()
   }
+  if(s.tactical)for(const b of localLoot(4)){
+    if(!b.type||abs(b.floor-p.pos.y)>1.5||b.open&&!b.items.length||range(p.pos,b.pos)>19)continue;
+    const x=dx(b.pos),z=dz(b.pos);
+    if(hypot(x,z)>rad-4)continue;
+    const color=b.open?'#cee7f9':b.type==='safe'?'#ffb657':'#52e6c4';
+    box(x-2.6,z-2.6,5.2,5.2,color);box(x-1.5,z-1.5,3,3,'#102638')
+  }
   for(const t of stations){
     if(abs(t.pos.y-p.pos.y)>3.6)continue;
     const x=dx(t.pos),z=dz(t.pos);
@@ -98,7 +105,7 @@ function commandMap(menu){
      '<p>推进模式跟随青色导航，在圈内坚守。第三波射击红色中继，第五波到北部击败主宰。</p>'+btn('back','返回主菜单')
   }else{
     tools='<div class="stationList">'+stations.map(t=>'<button data-do="pin'+t.id+'"><b>'+
-      sectors[t.zone].id+'　'+stationLabel(t)+'</b><small>'+t.info+'</small></button>').join('')+'</div>'+
+      sectors[t.zone].id+'　'+stationLabel(t)+'</b><small>'+(s.tactical&&t.id==='med'?'治疗 65 点生命 · 限两次':s.tactical&&t.id==='supply'?'当前弹种与轻型弹 · 限两次':t.info)+'</small></button>').join('')+'</div>'+
       btn('autoRoute','恢复任务导航',true)+btn('continue','继续行动')
   }
   return '<div class="brief"><div><div class="chart">'+zones+'</div><p>'+

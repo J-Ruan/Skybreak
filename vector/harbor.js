@@ -21,7 +21,7 @@ const sectors=[
   x:i%3*40-40,z:[-138,-104,-70,-42,0][floor(i/3)],
   exits:[i>=3?i-3:null,i<12?i+3:null,i%3?i-1:null,i%3!==2?i+1:null].filter(n=>n!==null)
 }));
-// Free pads with no loot/extraction logic in this phase.
+// Locker anchors. Extraction pads remain reserved for phase 5.
 const reservedSites={locker:[[-50,-4,-51],[6,4,-112],[-45,4,-99]],exfil:[[-56,0,20],[43,0,0],[0,0,-152]]};
 const deployments=[
   [13,0,0,14,0],[8,25.8,0,-70,PI/2],[3,-40,0,-90,0],[4,0,8,-99,PI],

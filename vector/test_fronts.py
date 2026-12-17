@@ -51,12 +51,14 @@ with sync_playwright() as pw:
                 assert result['shotsAtRelay'] > 0 and result['relayHP'] == 0
             if wave < 5:
                 assert result['panel'] == 'upgrade'
+                if tactical:
+                    js("act('ration-ammo')")
                 js("act('boost'+(s.offers.includes(0)?s.offers.indexOf(0):0))")
             else:
                 assert result['panel'] == 'victory' and result['guards'] and result['kills'] >= 42
                 if tactical and '--capture' in argv:
                     js('render(.01)')
                     t.wait_for_timeout(350)
-                    t.screenshot(path=str(root / 'rebuild/result.jpg'), quality=91)
+                    t.screenshot(path=str(root / 'phase4/advance.jpg'), quality=91)
     assert not errors, errors
     browser.close()

@@ -229,15 +229,37 @@ window.createRig = function createRig(){
   let simple=false;
   function weapon(id){
     if(arms[id])return arms[id];
-    const factory=[0,7,8].includes(id)?compactModel:guns[id].scope?precisionModel:guns[id].heavy?beltModel:assaultModel;
+    const factory=id===14?kestrel:[0,7,8].includes(id)?compactModel:guns[id].scope?precisionModel:guns[id].heavy?beltModel:assaultModel;
     const arm=factory(id,tools);
-    attachOptic(id,arm,tools);
+    arm.body=arm.g.children.filter(n=>n.isMesh);
+    arm.factorySight=group(arm.g);arm.fittings=new Map();
+    if(id!==14)attachOptic(id,{g:arm.factorySight,sy:arm.sy},tools);
     arm.g.visible=false;
     arm.g.traverse(node=>{
       if(node.material!==metal)return;
       panels.push(node);if(simple)node.material=lite
     });
     return arms[id]=arm
+  }
+  function customize(id,cfg){
+    const arm=weapon(id);
+    const key=JSON.stringify(cfg);if(arm.key===key)return arm;
+    arm.key=key;arm.factorySight.visible=!cfg.sight;
+    for(const o of arm.fittings.values())o.visible=false;
+    for(const name of Object.values(cfg)){
+      if(parts[name].slot==='skin')continue;
+      if(!arm.fittings.has(name)){
+        const obj=buildFitting(id,arm,name,tools);
+        obj.traverse(n=>{if(n.material===metal){panels.push(n);if(simple)n.material=lite}});
+        arm.fittings.set(name,obj)
+      }
+      arm.fittings.get(name).visible=true
+    }
+    const ext=parts[cfg.magazine]?.cap;
+    arm.mag.scale.set(id===7&&ext?1.12:1,ext&&id!==0?1.17:1,id===0&&ext?1.12:1);
+    finishBody(arm,cfg.skin);
+    arm.eyeY=!cfg.sight||cfg.sight==='iron'?arm.sy:id===14?.152:[2,8,12,13].includes(id)?.247:arm.sy;
+    return arm
   }
   const bloom=canvas(128,128);
   const fade=bloom.ctx.createRadialGradient(64,64,0,64,64,64);
@@ -478,7 +500,7 @@ window.createRig = function createRig(){
   function update({dt=1/60,time=0,aspect=16/9,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
     sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,bolt=false}={}){
     if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
-    const {g,mag,len,sy,action,feed}=weapon(mode),gun=guns[mode];
+    const gun=wield(),{g,mag,len,eyeY:sy,action,feed}=customize(mode,gun.cfg);
     const reset=time<lastTime||lastTime<0;
     const changed=mode!==lastMode;
     if(changed||reset){
@@ -493,7 +515,7 @@ window.createRig = function createRig(){
     dt=max(0,min(dt,.15));
     const fired=!swap&&!changed&&!reset&&(shotCount===undefined?ammo<lastAmmo&&!reload:shotCount>previousShots);
     previousShots=shotCount??0;lastAmmo=ammo;lastTime=time;
-    const top=mode===0,heavy=gun.heavy,manual=mode===10,scope=gun.scope;
+    const pistol=mode===14,top=mode===0,heavy=gun.heavy,manual=mode===10,scope=gun.scope;
     const narrow=min(1,aspect/1.26),mass=gun.weight;
     const holster=sin(swap*PI);
     // Hide the mirrored shoulder transition below the sight line.
@@ -542,11 +564,11 @@ window.createRig = function createRig(){
     const hip=1-aim;
     const hustle=run*(1-charge)*(1-review)*(1-bash)*(1-slip)*(1-leap);
     const close=wall*(1-charge)*(1-bash)*(1-leap)*(1-review);
-    const angle=scope?.19:top?.293:heavy?.23:.252;
+    const angle=pistol?.147:scope?.19:top?.293:heavy?.23:.252;
     const carry=side*mirror;
     const crouchShift=-.016*crouched+.028*prone;
     const sizeAdjustment=clamp((len-.73)/1.22);
-    const x=(.305+(.012+.035*hustle)*step-.024*turn*mirror-.016*carry
+    const x=((pistol?.225:.305)+(.012+.035*hustle)*step-.024*turn*mirror-.016*carry
       +(top?.038:.068)*charge-.08*(1-narrow)-.116*hustle-.067*slip+.041*leap
       +.07*lean*mirror+.129*close-.081*review+.123*windup-.35*knock);
     const y=-.282-(sy-.18)*.64-.075*(1-narrow)+(.007+.015*hustle)*bob+inhale-.056*dash
@@ -567,7 +589,7 @@ window.createRig = function createRig(){
       -.29*close-.07*pull-.05*seat-.326*review+1.13*rollView-.32*windup-.55*knock;
     root.rotation.set(pitch*hip+jump*(.048-.033*aim),yaw*hip+.026*bias*jump,(roll*hip)+.021*jump*bias);
     unit.position.z=.012*jump;
-    pulse.position.z=-len-.055;
+    pulse.position.z=-len-.055-(parts[gun.cfg.muzzle]?.length||0);
     const reach=mode===1?.754:top?.55:mode===8?.51:heavy?.332:scope?.36:.244;
     const retained=(dry?.49:.345)*(heavy?1.15:1);
     mag.position.set((- .056-.087*drop)*drop,(top?.263:-retained)*drop+.011*seat,(top?.245:.03)*drop);
@@ -585,11 +607,19 @@ window.createRig = function createRig(){
     hand.position.set(-.115+grasp*(heavy?-.103:-.016)+mag.position.x-.044*rackHand,
       -.099+grasp*(top?.167:scope?-.083:-.134)+mag.position.y+.104*rackHand,
       -.37+reach*grasp+mag.position.z+.324*rackHand+.146*pull+.011*jump).sub(wrist);
+    if(pistol){
+      // Close the supporting palm on the grip, not the slide or muzzle.
+      grip.position.z=-.044;
+      hand.position.x+=.019*(1-grasp);
+      hand.position.y-=.102*(1-grasp)*(1-rackHand);
+      hand.position.z+=.414-.205*grasp-.39*rackHand;
+      hand.position.y-=.036*grasp
+    }
     if(action){
       action.position.z=.246+max(manual?.141*cycleBolt:.09*kick,.121*pull);
       action.rotation.z=manual?.94*max(handle,rackHand):0
     }
-    root.visible=!scope||aim<.79;
+    root.visible=!gun.lens||aim<.79;
     const localSmoke=top?.41:heavy?.94:.72;
     if(fired){
       flareAge=0;flame.material.rotation=rnd()*tau;rays.material.rotation=(rnd()-.5)*.55;
@@ -602,7 +632,7 @@ window.createRig = function createRig(){
         q.obj.material.rotation=rnd()*tau;q.size=localSmoke;q.strength=heat
       }
     }else flareAge+=dt;
-    const glow=Math.exp(-flareAge*39);
+    const glow=gun.flash*Math.exp(-flareAge*39);
     lite.uniforms.flash.value=glow;lite.uniforms.tint.value=hot;
     bounce.color.copy(hot);bounce.intensity=glow*.14;
     pulse.visible=flareAge<.056;
@@ -655,6 +685,6 @@ window.createRig = function createRig(){
       joint.quaternion.slerp(neutral,.1)
     }
   }
-  return {scene,camera,update,setLite,weapon}
+  return {scene,camera,update,setLite,weapon,customize}
 };
 })();

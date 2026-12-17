@@ -18,11 +18,16 @@ function lighting(scene){
   const filter=new T.PMREMGenerator(display);
   scene.environment=filter.fromEquirectangular(env).texture;
   filter.dispose();env.dispose();
-  const uniforms={gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
+  const uniforms={lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
   const common=`
     uniform vec3 sun;
     uniform sampler2D pano,hull,dust;
     uniform float clock,gridPower;
+    uniform vec3 lampAxis;
+    vec3 lampGlow(vec3 ray,float dist){
+      float spot=dot(normalize(ray),lampAxis);
+      return vec3(.87,.93,1.)*(.39*smoothstep(.947,.99,spot)+.29*smoothstep(.987,.998,spot))/(1.+.013*dist*dist);
+    }
     varying vec3 wp;
     varying vec2 tex;
     varying vec3 N;
@@ -126,7 +131,7 @@ function lighting(scene){
           c+=mix(vec3(.12,.15,.19),vec3(.31,.4,.49),clamp(r.y+.3,0.,1.))*(.16+rim*.42)*grain;
           c+=warm*(pow(peak,16.)*.4+pow(peak,78.)*1.7)*grain*dirt;
           c+=warm*pow(max(dot(sun,view),0.),46.)*.14;
-          gl_FragColor=vec4(air(grade(c),view,dist),1.);
+          gl_FragColor=vec4(air(grade(c+lampGlow(view,dist)),view,dist),1.);
         }`
     })
   }
@@ -229,7 +234,7 @@ function lighting(scene){
             +texture2D(projected,uv+vec2(-off.y,off.x)).r+texture2D(projected,uv+vec2(off.y,-off.x)).r)*.25;
           color*=mix(vec3(1.),vec3(.42,.53,.67),shadow*light);
         }
-        gl_FragColor=vec4(air(grade(color),ray,d),1.);
+        gl_FragColor=vec4(air(grade(color+lampGlow(ray,d)),ray,d),1.);
       }`
     });
     floor=new T.Mesh(new T.PlaneGeometry(120,186),mat);

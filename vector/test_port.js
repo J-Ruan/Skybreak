@@ -118,7 +118,7 @@
     for(let j=0;j<n&&e.pos.distanceTo(goal)>1.33;j++)run(e,1);
     check(e.pos.distanceTo(goal)<1.34,'AI route '+code,e.pos.toArray())
   }
-  setup(40,0,-66);spawn('r',new V(40,1.22,-74));
+  pref.tactical=false;setup(40,0,-66);spawn('r',new V(40,1.22,-74));
   const rifle=enemies[0];rifle.facing=0;rifle.lean=0;p.safe=0;
   launch(rifle);for(let i=0;i<30;i++)opponents(.01);
   check(p.shield<50&&shot(p.eye,rifle.pos),'two-way combat beyond 29');

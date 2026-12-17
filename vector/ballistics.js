@@ -2,11 +2,11 @@
 // The camera and the projectile both use the same offset even when leaning.
 const flights=[], selectors=['连发','单发','三连发'];
 const weaponSpec=guns.map((g,i)=>({
-  speed:[184,241,213,234,231,237,224,146,158,312,300,264,228,229][i],
-  drift:[.07,-.21,.32,-.16,.3,.19,-.27,.14,.05,-.16,.08,.34,-.23,.28][i],
-  selector:g.scope?[1]:g.heavy||g.pellets>1?[0,1]:[0,1,2],
+  speed:[184,241,213,234,231,237,224,146,158,312,300,264,228,229,169][i],
+  drift:[.07,-.21,.32,-.16,.3,.19,-.27,.14,.05,-.16,.08,.34,-.23,.28,.08][i],
+  selector:g.scope||i===14?[1]:g.heavy||g.pellets>1?[0,1]:[0,1,2],
   reserve:g.mag*(g.scope?4:g.heavy?1:2),
-  length:[.6,.76,.9,.81,.93,.72,.78,.71,.46,1.22,1.05,1.02,1.11,1.09][i]
+  length:[.6,.76,.9,.81,.93,.72,.78,.71,.46,1.22,1.05,1.02,1.11,1.09,.41][i]
 }));
 function initLoadout(){
   Object.assign(p,{queuedGun:null,fireModes:weaponSpec.map((g,i)=>guns[i].scope&&s.tactical?1:0),
@@ -16,6 +16,7 @@ function initLoadout(){
 }
 function resetAmmo(){
   flights.length=0;
+  if(s.tactical){p.burst=p.finger=p.returnYaw=p.melee=p.inspect=p.wall=p.chain=p.interact=0;p.empty=!!activeGun().chamber;return}
   p.ammo=p.mag.slice();p.reserve=weaponSpec.map(w=>w.reserve);
   p.chamber=guns.map(()=>false);p.burst=p.finger=p.returnYaw=p.melee=p.inspect=p.wall=p.chain=0;
   p.interact=0;p.empty=false
@@ -61,7 +62,10 @@ function reload(){
   }
   p.burst=p.finger=p.inspect=p.cycle=0
 }
-function swap(next=(p.mode+1)%guns.length){
+function swap(next){
+  if(next===undefined)return cycleSlot();
+  if(s.tactical)return selectSlot(hands.find(k=>G.slots[k]&&def(G.slots[k]).gun===next));
+  if(next>=14)return;
   if(!guns[next]||p.mode===next||p.swap||p.melee||p.vault)return;
   p.next=next;p.cycle=p.reload=p.burst=p.inspect=p.finger=0;p.swap=.001;Sound.cue('switch',0,next)
 }
@@ -72,40 +76,43 @@ function tickMagazine(dt){
   if(p.swap){
     const old=p.swap;p.swap+=dt/(.29*guns[p.next].weight);
     if(old<.5&&p.swap>=.5){
-      p.mode=p.next;p.empty=!!p.chamber[p.mode];p.heat=p.kick=p.chain=0;
+      if(s.tactical){G.active=p.nextSlot;refreshGear()}else p.mode=p.next;
+      p.empty=!!p.chamber[p.mode];p.heat=p.kick=p.chain=0;
       notice(guns[p.mode].name+'  /  '+guns[p.mode].kind,.9)
     }
     if(p.swap>=1){p.swap=0;p.delay=0}
   }
   if(!p.reload)return;
   const i=p.mode,prev=p.reload;
-  p.reload+=dt/(guns[i].load*(p.empty?1:.78));
+  p.reload+=dt/(wield().load*(p.empty?1:.78));
   // Return the removed magazine to the pouch, then seat the fresh magazine.
   // A switch before bolt closure must not turn an empty chamber into a ready shot.
   if(prev<.2&&p.reload>=.2){
-    if(s.tactical)p.reserve[i]+=p.ammo[i];
-    p.ammo[i]=0
+    const n=p.ammo[i];p.ammo[i]=0;
+    if(s.tactical&&n&&!stow(makeItem(caliber(i),n))){
+      p.ammo[i]=n;p.reload=0;notice('无法收回余弹 · 请先腾出背包格位');return
+    }
   }
   if(prev<.62&&p.reload>=.62){
     const n=s.tactical?min(p.reserve[i],p.mag[i]):p.mag[i];
-    if(s.tactical)p.reserve[i]-=n;
-    p.ammo[i]=n;p.chamber[i]=p.empty;Sound.cue('insert',0,i)
+    if(s.tactical)subtract(caliber(i),n);
+    p.ammo[i]=n;p.chamber[i]=p.empty;if(s.tactical)refreshGear();Sound.cue('insert',0,i)
   }
   if(prev<.87&&p.reload>=.87&&p.empty){p.chamber[i]=false;Sound.cue('rack',0,i)}
   if(p.reload>=1){p.reload=0;p.empty=false}
 }
 function updateHandling(dt){
-  const gun=guns[p.mode],profile=weaponSpec[p.mode],dir=forward();
+  const gun=wield(),profile=gun,dir=forward();
   const gap=freeRay(p.eye,dir,2);
   p.wall=damp(p.wall,clamp((profile.length+.18-gap)/.38),21,dt);
   p.heat=max(0,p.heat-dt*(p.delay?.45:1.63));
   if(!p.heat)p.chain=0;
-  const back=1-exp(-dt*9/gun.weight);
+  const back=1-exp(-dt*9*gun.returning/gun.weight);
   p.pitch=clamp(p.pitch-p.returnPitch*back,-1.35,1.39);
   p.yaw-=p.returnYaw*back;p.returnPitch*=1-back;p.returnYaw*=1-back;
   p.kick=max(0,p.kick-dt*(gun.scope?5.3:12.1));
   const stance=p.stance==='prone'?.48:p.stance==='crouch'?.73:1;
-  const breathing=(1-p.breath*.965)*p.aim*stance*(1+p.move*2.1)*(gun.scope?.0051:.0015)*(p.exhausted?1.7:1);
+  const breathing=(1-p.breath*.965)*p.aim*stance*(1+p.move*2.1)*(gun.lens?.0051:.0015)*gun.sway*(p.exhausted?1.7:1);
   p.swayX=sin(s.time*1.87)*breathing;p.swayY=sin(s.time*3.11+.76)*breathing*.72;
   if(p.inspect){
     p.inspect+=dt/2.46;
@@ -123,7 +130,7 @@ function trigger(dt,carry){
   p.finger=p.shot?.21:max(0,p.finger-dt);p.shot=false;
   if(p.swap||p.reload||p.melee||p.vault||p.inspect||p.sprint>.42||p.delay)return;
   if(!p.ammo[i]||p.chamber[i]){
-    if(availableAmmo()||p.chamber[i])reload();
+    if(availableAmmo()||p.chamber[i]&&p.ammo[i])reload();
     else if(p.finger>0){p.finger=0;Sound.cue('empty');notice('备弹耗尽 · 寻找黄色弹药箱',1)}
     return
   }
@@ -136,33 +143,33 @@ function trigger(dt,carry){
   shoot(carry);
   if(p.burst&&!--p.burst)p.delay+=.145
 }
-function spreadFor(g){
+function spreadFor(g=wield()){
   const posture=p.stance==='prone'?.52:p.stance==='crouch'?.73:1;
   const scatter=g.pellets>1;
   const motion=p.move*(p.silent?.42:1);
-  return g.spread*(scatter?1:posture)*(1+motion*.92+.62*p.heat+(!p.ground?2.35:0)+p.slide*2.5)
+  return g.spread*(railOn()==='laser'?(.64+.36*p.aim):1)*(scatter?1:posture)*(1+motion*.92+.62*p.heat+(!p.ground?2.35:0)+p.slide*2.5)
     *(1-p.aim*(scatter?.21:.97)*(1-p.wall))+.002*motion+.012*p.land
 }
 function shoot(carry=0){
-  const mode=p.mode,gun=guns[mode],spec=weaponSpec[mode];
+  const mode=p.mode,gun=wield(),spec=weaponSpec[mode];
   if(!p.ammo[mode]||p.chamber[mode])return;
   p.ammo[mode]--;p.kick=1;s.bullets++;
   const fast=mode===13&&p.rapid;
   p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);
-  Sound.cue('gun'+mode);groundNoise(p.pos,gun.scope||gun.heavy?37:gun.kind==='冲锋枪'?26:32);
+  if(s.tactical)refreshGear();Sound.cue('gun'+mode);groundNoise(p.pos,gun.noise);
   const dir=forward(),start=p.eye,right=sideVec(),up=right.clone().cross(dir);
   const out=start.clone().addScaledVector(dir,.62).addScaledVector(right,p.shoulder*(.22-.2*p.aim)).addScaledVector(up,-.19+.13*p.aim);
   const assist=pref.assist&&(touch()||input.l||input.r||input.d||input.u);
   const recoil=gun.kick*(1-.57*p.aim)*(fast?1.24:1)*(p.stance==='prone'?.4:p.stance==='crouch'?.7:1)*(1+p.move*.23);
   const cone=spreadFor(gun),rot=random()*tau;
-  const shot={mode,hit:false,tag:false};
+  const shot={mode,gun,damage:p.damage,hit:false,tag:false};
   for(let j=0;j<gun.pellets;j++){
     const a=rot+j*2.4,r=cone*(gun.pellets===1?sqrt(random()):sqrt(j/9));
     const vel=dir.clone().addScaledVector(right,r*cos(a)).addScaledVector(up,r*sin(a)).normalize().multiplyScalar(spec.speed);
     flights.push({pos:start.clone(),vel,out,d:0,power:1,shot,assist:assist&&j===0,tracer:j%3===0,ignored:null})
   }
   const rise=min(1.39-p.pitch,recoil*(1+p.heat*.31));
-  const yaw=recoil*((random()-.5)*.48+spec.drift+sin(p.chain*(.64+mode*.025))*.44)*(fast?1.27:1);
+  const yaw=gun.horizontal*recoil*((random()-.5)*.48+spec.drift+sin(p.chain*(.64+mode*.025))*.44)*(fast?1.27:1);
   p.pitch+=rise;p.returnPitch+=rise*.68;
   p.yaw+=yaw;p.returnYaw+=yaw*.73;
   p.heat=min(1,p.heat+.19);p.chain++
@@ -224,7 +231,7 @@ function traceBody(f,dir,limit){
 function rounds(dt){
   const damage=new Map();
   for(let j=flights.length-1;j>=0;j--){
-    const f=flights[j],mode=f.shot.mode,g=guns[mode];
+    const f=flights[j],mode=f.shot.mode,g=f.shot.gun||guns[mode];
     const dir=f.vel.clone().normalize(),len=f.vel.length()*dt;
     const cover=materialHit(f.pos,dir,len,f.ignored);
     const body=traceBody(f,dir,cover?cover.distance:len);
@@ -235,7 +242,7 @@ function rounds(dt){
     if(!body&&cover?.wall===relayBox){
       f.shot.hit||s.hits++;f.shot.hit=true;
       impacts.hit(end,cover.normal,'armor',1);
-      damageRelay(g.damage*f.power);
+      damageRelay(g.damage*f.power*(f.shot.damage??p.damage));
       flights.splice(j,1);continue
     }
     if(body){
@@ -252,7 +259,7 @@ function rounds(dt){
         flights.splice(j,1);continue
       }
       const hit=damage.get(e)||{amount:0,crit:false,pierced:false};
-      hit.amount+=g.damage*falloff*mult*f.power*mul*(crit?(mode===10?2.52:1.86):1);
+      hit.amount+=(f.shot.damage??p.damage)*g.damage*falloff*mult*f.power*mul*(crit?(mode===10?2.52:1.86):1);
       hit.crit||=crit;hit.pierced||=f.power<1;damage.set(e,hit);
       if(f.tracer)impacts.hit(end,dir.clone().negate(),e.type===4?'cloth':'armor',g.scope?1.6:.74);
       if(!f.shot.hit){s.hits++;f.shot.hit=true}
@@ -271,6 +278,6 @@ function rounds(dt){
   }
   for(const [target,hit] of damage){
     if(hit.pierced){s.pierced++;s.penTime=.42}
-    strike(target,hit.amount*p.damage/(hit.crit?1.86:1),hit.crit)
+    strike(target,hit.amount/(hit.crit?1.86:1),hit.crit)
   }
 }

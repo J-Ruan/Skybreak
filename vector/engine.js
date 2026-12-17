@@ -1,7 +1,18 @@
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
 const pref={advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,music:.48,mute:false,shake:true,assist:true};
-try{Object.assign(pref,JSON.parse(localStorage.getItem(storage)||'{}'))}catch{}
+try{
+  const saved=JSON.parse(localStorage.getItem(storage)||'{}');
+  for(const key of [...Object.keys(pref),'primary','gearBest']){
+    if(!Object.hasOwn(saved,key))continue;
+    const value=saved[key];
+    if(key==='primary'){
+      if(Number.isInteger(+value)&&+value>=0&&+value<14)pref.primary=+value
+    }else if(key==='gearBest'||typeof value===typeof pref[key])pref[key]=value
+  }
+}catch{}
+if(!['auto','high','ultra','low'].includes(pref.quality))pref.quality='auto';
+for(const key of ['fx','music','sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
 function save(){try{localStorage.setItem(storage,JSON.stringify(pref))}catch{}}
 const fmt=n=>String(n).padStart(6,'0');
 const dims=['休闲','标准','极限'];
@@ -18,7 +29,9 @@ const roles=[
 ];
 const waves=['urvkar','hmsruiki','dverhsambk','gtkamcshubid','xrvbii'];
 const waveNames=['前哨接触','交叉火力','装甲推进','空地增援','天穹主宰'];
-const bestList=()=>pref.tactical?pref.tacticalBest:pref.bests;
+for(const k of ['bests','tacticalBest','gearBest'])if(!Array.isArray(pref[k])||pref[k].length!==3||pref[k].some(n=>!Number.isFinite(n)))pref[k]=[0,0,0];
+if(![0,1,2].includes(pref.difficulty))pref.difficulty=1;
+const bestList=()=>pref.tactical?pref.gearBest:pref.bests;
 const skills=[
   ['fire','超频核心','所有枪械伤害提高 25%'],
   ['shield','离子护盾','护盾上限增加 35 点'],
@@ -119,14 +132,15 @@ function resetGame(){
   resetPort();resetTown();
   const [,x,y,z,yaw]=deployments[drop];
   p.pos.set(x,y,z);p.eye.set(x,y+1.72,z);p.yaw=yaw;
-  initLoadout();movementInit();
+  initLoadout();movementInit();initGear();
   for(let q of packs)q.cooldown=0;
   nextWave()
 }
 function notice(txt,t=1.65){s.msg=txt;s.msgT=t}
 function nextWave(){
   fieldReset();s.callTime=0;s.wave++;s.queue=waves[s.wave-1];s.spawn=0;s.total=s.queue.length;s.gap=0;s.clear=0;s.banner=2.2;s.msgT=0;s.comboT=0;
-  p.cycle=p.heat=p.returnPitch=0;resetAmmo();p.swap=p.delay=p.kick=p.reload=p.pain=0;p.safe=1.5;p.shield=p.limit;p.hp=min(100,p.hp+32);p.zoom=false;
+  p.cycle=p.heat=p.returnPitch=0;resetAmmo();p.swap=p.delay=p.kick=p.reload=p.pain=0;p.safe=1.5;p.zoom=false;
+  if(s.tactical){G.med=null;refreshGear()}else{p.shield=p.limit;p.hp=min(100,p.hp+32)}
   p.dashCD=p.dash=0;
   beginFront();
   if(!s.advance&&s.wave===5){
@@ -138,9 +152,12 @@ function nextWave(){
 function upgrade(k){
   const id=s.offers[k];if(id===undefined)return;
   if(id===0)p.damage+=.25;
-  if(id===1)p.limit+=35;
-  if(id===2){p.mag=p.mag.map((n,i)=>n+(guns[i].scope?3:12))}
-  if(id===3)p.leech+=7;
+  if(id===1){
+    if(s.tactical){if(!G.slots.plate&&G.kg+catalog.plate.kg<=40)G.slots.plate=makeItem('plate');else issue('plate',1)}
+    else p.limit+=35
+  }
+  if(id===2&&!s.tactical){p.mag=p.mag.map((n,i)=>n+(guns[i].scope?3:12))}
+  if(id===3)p.leech+=s.tactical?2:7;
   if(id===4)p.dashTime*=.65;
   if(id===5)p.rate+=.6;
   s.boosts.push(id);Sound.cue('upgrade');nextWave()
@@ -218,6 +235,7 @@ function strike(e,base,critical,ultimate=false){
   const n=pointText(e.pos,value,critical?'#ffed73':'#fff');
   n.pos.y+=e.r*.8;
   if(e.hp<=0){
+    if(s.tactical)enemyLoot(e);
     s.kills++;s.combo=s.comboT?min(8,s.combo+1):1;s.comboT=3.5;s.best=max(s.best,s.combo);
     const call=e.type===3?6:s.kills===1?0:s.combo>1?min(5,s.combo):1;
     s.callTime=1.44;s.call=['首杀','击杀','双杀','三杀','四杀','势不可挡','首领已消灭'][call]+'  /  '+roster[e.code][0];
@@ -244,11 +262,14 @@ function strike(e,base,critical,ultimate=false){
     Sound.cue(critical?'critical':'hit')
   }
 }
-function hurt(value,source){
+function hurt(value,source,zone='冲击'){
   if(p.safe>0||p.hp<=0)return;
-  const damage=round(value*s.hurt),shield=min(p.shield,damage);
-  if(p.shield&&shield===p.shield)Sound.cue('crack');
-  p.shield-=shield;p.hp=max(0,p.hp-(damage-shield));
+  if(s.tactical)p.hp=max(0,p.hp-protectedDamage(value*s.hurt,zone));
+  else{
+    const damage=round(value*s.hurt),shield=min(p.shield,damage);
+    if(p.shield&&shield===p.shield)Sound.cue('crack');
+    p.shield-=shield;p.hp=max(0,p.hp-(damage-shield))
+  }
   p.pain=.43;p.hurtAgo=0;p.safe=.26;
   s.attacker=atan2(source.x-p.pos.x,p.pos.z-source.z);
   Sound.cue('damage',pan(source))
@@ -414,7 +435,7 @@ function opponents(dt){
     const offset=upper?p.eye:p.pos,d=range(a.pos,offset);
     const hit=!blocked&&d<(upper?.43:.39)&&a.pos.y>p.pos.y-.08&&a.pos.y<p.pos.y+p.height;
     if(!hit&&!a.whizzed&&a.pos.distanceTo(p.eye)<1.38){a.whizzed=true;Sound.cue('whiz',pan(a.pos));s.flybys++}
-    if(hit)hurt(a.damage,a.from);
+    if(hit)hurt(a.damage,a.from,regionHit(a.pos));
     if(blocked||hit||a.life<0||abs(a.pos.x)>edge||a.pos.z<north||a.pos.z>south||a.pos.y< -4.4){
       if(a.life>0)splinters(a.pos,0xff395d,6,3);
       recycle(a.mesh);shots.splice(j,1)
@@ -448,8 +469,10 @@ function tick(dt){
   for(let k of ['callTime','marker','banner','comboT','msgT'])s[k]=max(0,s[k]-dt);
   for(let k of ['safe','dashCD','dash','pulse','delay','pain','heal'])p[k]=max(0,p[k]-dt);
   p.hurtAgo+=dt;
-  if(p.hurtAgo>4.2&&p.shield<p.limit)p.shield=min(p.limit,p.shield+15*dt);
+  if(s.tactical)useTick(dt);
+  if(!s.tactical&&p.hurtAgo>4.2&&p.shield<p.limit)p.shield=min(p.limit,p.shield+15*dt);
   tickPort(dt);frontTick(dt);tickMagazine(dt);walk(dt);aimHelp(dt);updateHandling(dt);fieldTick(dt);
+  if(pouch.open)return;
   trigger(dt,carry);rounds(dt);impacts.tick(dt);
   p.shot=false;updateEffects(dt);
   opponents(dt);
@@ -532,12 +555,14 @@ function updateEffects(dt){
 function render(dt){
   const v=pref.shake?1:0;
   p.turn=damp(p.turn,0,12,dt);p.lift=damp(p.lift,0,12,dt);
-  const fov=(W<H?79:67)-p.aim*guns[p.mode].zoom+(p.dash?10:p.sprint*6+p.slide*8)*v;
+  const baseFov=W<H?79:67,optic=wield();
+  const zoom=optic.lens&&optic.cfg.sight?baseFov-360/PI*Math.atan(Math.tan(baseFov*PI/360)/optic.power):optic.zoom;
+  const fov=baseFov-p.aim*zoom+(p.dash?10:p.sprint*6+p.slide*8)*v;
   camera.fov=damp(camera.fov,fov,13,dt);camera.updateProjectionMatrix();
   camera.position.copy(p.eye);
   camera.rotation.set(p.pitch+p.swayY,-p.yaw-p.swayX,-p.lean*.15+v*(-p.side*.014+sin(s.time*48)*p.pain*.035),'YXZ');
   camera.updateMatrixWorld();
-  drawFront();environment(s.time,p.eye);vfx.atmosphere(s.time);
+  drawLoot();drawFront();environment(s.time,p.eye);vfx.atmosphere(s.time);
   for(let q of packs){
     q.root.visible=q.base.visible=!q.cooldown&&range(q.pos,p.pos)<42&&
       (abs(q.y-p.pos.y)<2.8||lineOfFire(p.eye,q.pos));q.pos.y=q.y+1.04+sin(s.time*3+q.pos.z)*.16;q.root.lookAt(p.eye)

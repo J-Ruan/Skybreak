@@ -1,5 +1,5 @@
 // Pilot follows the same guidance as the HUD. No repositioning or damage hooks.
-()=>{
+sustain=>{
   let route=[],lastPath=null,guards=false,shotsAtRelay=0,first=-1,still=0,age=0;
   const origin=p.pos.clone();
   for(;age<15000&&state==='play';age++){
@@ -30,8 +30,19 @@
         input.forward=true
       }
     }
+    if(sustain&&s.tactical){
+      if(!shoot&&!G.med&&canEdit()&&p.hp<95){
+        const aid=G.bag.find(o=>o?.key==='aid')||G.bag.find(o=>o?.key==='wrap');
+        if(aid&&!needMed(aid))beginUse(aid)
+      }
+      if(G.med){input.fire=input.aim=p.shot=false}
+      if(s.wave===5&&s.surge&&p.ground)jump()
+    }
     if(p.energy>=100&&targets.length>=2)storm();
-    if(!p.reserve[p.mode]&&!p.ammo[p.mode]&&s.tactical&&!p.swap)swap();
+    if(!p.reserve[p.mode]&&!p.ammo[p.mode]&&s.tactical&&!p.swap){
+      if(G.dry){input.recover=true;input.fire=p.shot=false}
+      else swap()
+    }else input.recover=false;
     const before=relayBox.hp;
     tick(.01);
     // Shots aimed at enemies can strike the relay behind them.
@@ -41,7 +52,7 @@
       if(still>18)break
     }
   }
-  return {wave:s.wave,panel,guards,age,first,captures:town.captures,site:s.front.center,event:s.front.event,
+  return {time:+s.time.toFixed(2),ammo:p.ammo[p.mode],reserve:p.reserve[p.mode],counts:{...G.counts},wave:s.wave,panel,guards,age,first,captures:town.captures,site:s.front.center,event:s.front.event,
     hits:s.hits,wall:p.wall,hp:p.hp,kills:s.kills,relayHP:relayBox.hp,shotsAtRelay,remaining:enemies.length,at:p.pos,route:town.route.slice(0,4),
     targets:enemies.map(e=>[e.code,e.pos,e.behavior])}
 }

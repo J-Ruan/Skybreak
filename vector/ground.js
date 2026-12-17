@@ -320,6 +320,6 @@ const groundAI=(()=>{
       b.mode==='investigate'?(b.source==='sound'?'侦听':b.source==='radio'?'支援':'搜索'):
       e.crouch>.5?'隐蔽':'警戒'
   }
-  return {update,noise,loadouts,graph,alert}
+  return {update,noise,loadouts,graph,alert,invalidate:()=>builds.clear()}
 })();
 const groundNoise=groundAI.noise,groundThink=groundAI.update;

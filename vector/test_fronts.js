@@ -63,7 +63,7 @@
   stand(new V(40,0,12));unit.order=true;groundThink(unit,.01);launch(unit);
   check(town.noise.length===1&&unit.reveal>0,'gunshot ping');
   unit.reveal=0;town.lastContact=6;town.sweep=0;updateIntel(.01);
-  check(unit.intel&&!unit.intel.precise&&unit.ai.source==='hunt','lost contact sweep');
+  check(unit.intel&&!unit.intel.precise&&!unit.ai.memory&&unit.ai.orders&&unit.ai.orders.distanceTo(p.eye)>15,'lost contact sweep');
   s.time+=8;
   check(guideDestination()?.e!==unit,'stale contact expires');
   s.spawn=1;town.echo=0;updateIntel(.01);

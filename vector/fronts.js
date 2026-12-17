@@ -98,7 +98,8 @@ function signalTarget(e){
   // real audio, direct sight, a radio report or its patrol waypoints.
   const b=e.ai;
   if(!b||b.visible||b.memory&&e.age-b.lastSeen<1)return;
-  groundAI.alert(e,p.eye,'hunt');
+  // Sweep recent reports or renew a patrol around the public objective.
+  if(!b.memory){b.orders=null;b.ordersEnd=0;frontPatrol(e,b)}
   b.plan=0
 }
 function frontPatrol(e,b){
@@ -199,6 +200,13 @@ function captureFront(){
   for(const e of enemies)e.reveal=max(e.reveal||0,3);
   addScore(350);charge(20);radio(f.name+'完成 · 敌情已同步')
 }
+function captureState(at=p.pos,eye=p.eye){
+  const c=s.front.center;
+  if(abs(at.y-c.y)>=1.7)return {text:'前往信标楼层'};
+  if(at.distanceTo(c)>=5)return {text:'进圈'};
+  if(!lineOfFire(eye,c.clone().add(new V(0,.9,0))))return {text:'绕至信标一侧'};
+  return {ok:true,text:'坚守'}
+}
 function frontTick(dt){
   facilityTick(dt);
   const f=s.front,c=f.center,d=p.pos.distanceTo(c);
@@ -209,7 +217,7 @@ function frontTick(dt){
     }
     if(f.activated&&f.event&&!f.eventDone&&f.elapsed>5&&s.spawn<s.queue.length)frontEvent();
     if(!f.done&&s.wave!==3){
-      const exposed=d<5&&abs(p.pos.y-c.y)<1.7&&lineOfFire(p.eye,c.clone().add(new V(0,.9,0)));
+      const exposed=captureState().ok;
       f.progress=clamp(f.progress+(exposed?dt/1.65:-dt*.14));
       if(f.progress===1)captureFront()
     }
@@ -294,6 +302,12 @@ function planGuide(){
   const nav=groundAI.graph(.48),from=nav.nearest(p.pos,p.pos.y,8,true);
   const v=goal.pos,q=goal.e;
   let to;
+  if(goal.kind==='site'&&!s.front.done&&s.wave!==3){
+    for(let i=0;i<=12;i++){
+      const n=nav.nearest(new V(v.x+sin(i*2.4)*i/3,v.y,v.z+cos(i*2.4)*i/3),v.y,4,true);
+      if(n&&captureState(n,n.clone().add(new V(0,1.65,0))).ok){to=n;break}
+    }
+  }
   if(q&&q.base==null){
     // Find an accessible firing position outside instead of pointing at a ceiling.
     const exit=airExit();

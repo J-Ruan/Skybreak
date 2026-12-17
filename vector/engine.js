@@ -201,6 +201,7 @@ function storm(){
   p.energy=0;p.pulse=.72;p.safe=1.3;Sound.cue('burst');
   for(let a of shots)recycle(a.mesh);shots.length=0;
   for(let e of enemies.slice()){
+    if(s.tactical&&(p.eye.distanceTo(e.pos)>26||!lineOfFire(p.eye,e.pos)))continue;
     trail(p.eye.clone().add(new V(0,-.45,0)),e.pos,0x4bffff,.13,.24);
     strike(e,e.type===3?285:140,false,true)
   }

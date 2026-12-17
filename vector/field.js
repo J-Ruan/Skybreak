@@ -37,13 +37,21 @@ function fieldReset(){
   for(const b of caches)b.timer=0;
   s.smokeCD=s.grenadeCD=s.marked=s.penTime=s.shatter=0
 }
+function accessible(item,limit=2.54){
+  const dest=item.pos;
+  if(!dest||abs(p.pos.y-dest.y)>2.25||range(p.pos,dest)>=limit)return false;
+  const ray=dest.clone().sub(p.eye),length=ray.length();
+  const hit=materialHit(p.eye,ray.normalize(),length);
+  return !hit||hit.wall===item.shell
+}
 function fieldTick(dt){
   s.penTime=max(0,s.penTime-dt);s.marked=max(0,s.marked-dt);s.shatter=max(0,s.shatter-dt);
   let nearest=null;
   for(const b of caches){
     b.timer=max(0,b.timer-dt);
-    if(!b.timer&&range(p.pos,b.pos)<2.54&&abs(p.pos.y-b.pos.y)<2.4)nearest=b
+    if(!b.timer&&accessible(b))nearest=b
   }
+  if(p.supply!==nearest)p.interact=0;
   p.supply=s.tactical?nearest:null;
   if(input.use&&p.supply&&!p.reload&&!p.swap&&!p.vault){
     p.interact+=dt/.46;

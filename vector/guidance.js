@@ -52,12 +52,13 @@ function drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle}){
     let direction=sectorAt(g.pos).name;
     if(g.exit)direction='前往室外 · 对空射击';
     else if(g.kind==='enemy'&&g.e.intel&&!g.e.intel.precise)direction+=' · 约位';
-    if(g.kind==='site'&&!f.done&&s.wave!==3)direction+=d<5?' · 坚守':' · 进圈';
+    const zone=g.kind==='site'&&!f.done&&s.wave!==3?captureState():null;
+    if(zone)direction+=' · '+zone.text;
     text(direction,27,y+35,14,'#e3f0ff','left',true);
     if(!f.done&&g.kind==='site')box(16,y+49,190*(s.wave===3?1-relayBox.hp/240:f.progress),3,color);
     const route=town.route;
     const direct=g.kind==='enemy'&&clearLine(p.eye,g.pos);
-    if(!direct&&d>2&&!(g.kind==='site'&&!f.done&&s.wave!==3&&f.progress>0&&d<5)){
+    if(!direct&&(d>2||zone)&&!zone?.ok){
       const point=route.find(v=>range(v,p.pos)>3.4)||g.pos;
       const dir=atan2(point.x-p.pos.x,p.pos.z-point.z)-p.yaw;
       a.save();a.translate(c,b);a.rotate(dir);

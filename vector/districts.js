@@ -122,7 +122,7 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
   }
   function ammo(x,y,z){
     caches.push({pos:new V(x,y+.27,z),timer:0});
-    solid(x,y,z,1.28,.57,.72,null);
+    solid(x,y,z,1.28,.57,.72,null);caches.at(-1).shell=walls.at(-1);
     cast(x,y+.26,z,1.27,.49,.71,0xbf7012,.05);
     box(x,y+.51,z,1.28,.12,.72,yellow);
     for(let k of [-1,1]){

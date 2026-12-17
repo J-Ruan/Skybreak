@@ -3,17 +3,20 @@ const icon=id=>'<svg><use href="#'+id+'"/></svg>';
 let panel='',returnTo='',locked=false,live=false;
 if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 function sync(){
+  $('#currentGun').textContent=guns[primaryGun()].name;
   Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music);
   const audio=$('[data-do=sound]');
   audio.innerHTML=icon(pref.mute?'silent':'sound');audio.setAttribute('aria-label',pref.mute?'开启声音':'静音');
   $('#level b').textContent=dims[pref.difficulty];
   $$('#level i').forEach((el,i)=>el.classList.toggle('dim',i>pref.difficulty));
-  $('#best').textContent=fmt(pref.bests[pref.difficulty]);
+  $('#best').textContent=fmt(bestList()[pref.difficulty]);
+  for(const b of $$('.rules button'))b.setAttribute('aria-pressed',(b.dataset.do==='tactical')===pref.tactical);
+  $('#start').title=pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
   $('[data-do=full]').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
 }
 function resetInput(){
   for(let k of Object.keys(input))delete input[k];
-  p.shot=p.zoom=false;pad.firstElementChild.style.transform='';
+  p.shot=p.zoom=false;p.burst=p.finger=0;$('#extra').hidden=true;pad.firstElementChild.style.transform='';
   $$('.pressed').forEach(n=>n.classList.remove('pressed'))
 }
 function lock(){
@@ -42,6 +45,7 @@ function openScreen(id){
   const title={pause:'行动暂停',settings:'游戏设置',guide:'操作指南',upgrade:'选择强化',victory:'行动成功',lost:'行动失败',error:'无法启动游戏'};
   words+='<h2>'+title[id]+'</h2>';
   if(id==='settings'){
+    words+='<label class="row">开局枪械<select data-opt="primary">'+guns.map((g,i)=>'<option value="'+i+'" '+(i===(+pref.primary||0)?'selected':'')+'>'+g.name+' · '+g.kind+'</option>').join('')+'</select></label>';
     const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
     words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效');
     words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
@@ -51,22 +55,24 @@ function openScreen(id){
     words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('back','完成',true)
   }
   if(id==='guide'){
-    words+='<p>守住云港，击破五波无人机。命中发光核心可造成额外伤害。躲开红色能量弹，护盾会在脱离攻击后恢复。青色十字能修复生命。</p>';
-    words+=rows([['移动与转向','WASD · 鼠标'],['开火与聚焦','左键或 F · 右键'],['切换脉冲 / 电弧','Q、滚轮或 1 / 2'],['充能','R · 耗尽自动充能'],['二段跳与冲刺','空格 · Shift'],['释放风暴','能量满时按 E'],['暂停','Esc 或 P']]);
-    words+='<p>无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，左手移动，右手滑动转向，拖动开火键可跟踪敌机。点击底部满能量圆环释放风暴。</p>'+btn('back','知道了',true)
+    words+='<p>守住云港，击退五波空地部队。瞄准头部或发光核心。脱战后护盾会恢复，青色十字修复生命。最后一波先打掉为首领供能的紫线护卫。</p>';
+    words+='<p><b>战术模式</b>　冲刺、滑铲和屏息消耗体力。靠近黄色弹药箱按住 F 补给，过关也会补满。木板能被子弹穿透，混凝土可挡住火力。烟雾会遮断视野。</p>';
+    words+='<p><b>街机模式</b>　无限备弹、空中二段跳，按 Shift 瞬间冲刺。</p>';
+    words+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['切换枪械','B 军械库 · 滚轮'],['直接切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
+    words+='<p>战术模式下狙击枪需要逐发点击。无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，拖动开火键跟枪，点闪电圆环释放风暴，点 ··· 展开战术操作。</p>'+btn('back','知道了',true)
   }
   if(id==='pause'){
-    words+='<p>'+dims[s.level]+'　/　第 '+s.wave+' 波　/　已击破 '+s.kills+' 架</p>'+btn('continue','继续行动',true)+btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart','重新开始')+btn('menu','返回主菜单')
+    words+='<p>'+(s.tactical?'战术':'街机')+' · '+dims[s.level]+'　/　第 '+s.wave+' 波　/　已击破 '+s.kills+' 个</p>'+btn('continue','继续行动',true)+btn('armory','军械库')+btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart','重新开始')+btn('menu','返回主菜单')
   }
   if(id==='upgrade'){
-    words+='<p>第 '+s.wave+' 波已清除。选择一项强化，进入下一波。护盾将充满，生命恢复 32 点。</p><div class="choices">'+s.offers.map((id,i)=>{
+    words+='<p>第 '+s.wave+' 波已清除。选择一项强化，进入下一波。护盾将充满，生命恢复 32 点，弹药补满。</p><div class="choices">'+s.offers.map((id,i)=>{
       const [pic,name,info]=skills[id];
       return '<button class="choice" data-do="boost'+i+'">'+icon(pic)+'<b>'+name+'</b><small>'+info+'</small></button>'
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
-    words+='<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(pref.bests[s.level]))+'</p>';
-    words+=rows([['波次',s.wave+' / 5'],['无人机击破',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['核心命中',s.tags]]);
+    words+='<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
+    words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
     words+=btn('restart','再来一次',true)+btn('menu','返回主菜单')
   }
   if(id==='error'){
@@ -92,15 +98,19 @@ function back(){
   }else if(panel==='error')home()
 }
 function pause(){if(state==='play')openScreen('pause')}
+let preparing;
+async function prepare(){
+  if(live)return;
+  if(!preparing)preparing=Promise.all([$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),document.fonts.ready,new Promise(requestAnimationFrame)])
+    .then(()=>{build();live=true}).finally(()=>{preparing=null});
+  return preparing
+}
 async function start(){
   if(state==='loading')return;
   closeModal();state='loading';$('#start b').textContent='正在载入';
   lock();
   try{
-    if(!live){
-      await Promise.all([$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),document.fonts.ready,new Promise(requestAnimationFrame)]);
-      build();live=true
-    }
+    await prepare();
     resetGame();render(.016);proceed()
   }catch(err){
     console.error(err);state='menu';unlock();openScreen('error')
@@ -118,9 +128,12 @@ function act(key){
   if(key==='raise'||key==='lower'){
     pref.difficulty=(pref.difficulty+(key==='raise'?1:2))%3;sync();save()
   }
+  if(state==='menu'&&(key==='tactical'||key==='arcade')){pref.tactical=key==='tactical';sync();save()}
   if(key==='full')fullscreen();
   if(key==='start'||key==='restart'){start();return}
   if(key==='settings'||key==='guide')openScreen(key);
+  if(key==='armory')locker.open();
+  if(key==='rate')burstMode();
   if(key==='pause')pause();
   if(key==='continue')proceed();
   if(key==='back')back();
@@ -143,10 +156,12 @@ content.oninput=e=>{
   }
   sync();save()
 };
-const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyF:'fire'};
+const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyJ:'fire',
+ ShiftLeft:'sprint',ShiftRight:'sprint',AltLeft:'silent',AltRight:'silent',KeyQ:'leanL',KeyE:'leanR',KeyF:'use'};
 window.onkeydown=e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.metaKey||((e.altKey||e.ctrlKey)&&state!=='play'))return;
   const code=e.code;
+  if($('#rack').open){locker.key(e);return}
   if(modal.open){
     if(!e.repeat&&code==='KeyP'&&panel==='pause')proceed();
     if(!e.repeat&&panel==='upgrade'&&/^Digit[123]$/.test(code))act('boost'+(Number(code.at(-1))-1));
@@ -157,21 +172,28 @@ window.onkeydown=e=>{
   e.preventDefault();
   if(keys[code])input[keys[code]]=true;
   if(e.repeat)return;
-  if(code==='KeyF')p.shot=true;
+  if(code==='KeyJ')p.shot=true;
   if(code==='Space')jump();
   if(code==='ShiftLeft'||code==='ShiftRight')dash();
-  if(code==='KeyE')storm();
+  if(code==='KeyX')storm();
+  if(['ControlLeft','ControlRight','KeyC'].includes(code))toggleCrouch();
+  if(code==='KeyZ')toggleProne();
+  if(code==='KeyH')switchShoulder();
+  if(code==='KeyV')melee();
+  if(code==='KeyI')inspectWeapon();
+  if(code==='KeyT')fireMode();
   if(code==='KeyR')reload();
-  if(code==='KeyQ')swap();
-  if(code==='Digit1'||code==='Digit2')swap(+code.at(-1)-1);
+  if(code==='KeyB')locker.open();
+  if(code==='KeyY')burstMode();
+  if(hotkeys.includes(code))swap(hotkeys.indexOf(code));
   if(code==='KeyP'||code==='Escape')pause()
 };
 window.onkeyup=e=>{if(keys[e.code])input[keys[e.code]]=false};
 window.onblur=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()};
 cv.oncontextmenu=e=>e.preventDefault();
-cv.onwheel=e=>{if(state==='play')swap()};
+cv.onwheel=e=>{if(state==='play')swap((p.mode+(e.deltaY<0?guns.length-1:1))%guns.length)};
 function look(x,y,mobile){
-  const sens=pref.sensitivity*(mobile?2.55/min(H,W):.00228)*(1-.4*p.aim);
+  const sens=pref.sensitivity*(mobile?2.55/min(H,W):.00228)*(1-(guns[p.mode].scope?.81:.4)*p.aim);
   p.yaw+=x*sens;p.pitch=clamp(p.pitch-y*sens,-1.35,1.4);
   p.turn=clamp(p.turn+x*sens*4,-1,1);p.lift=clamp(p.lift+y*sens*4,-1,1)
 }
@@ -218,6 +240,10 @@ document.onmouseup=e=>{
   if(e.button===0)input.fire=false;
   if(e.button===2)input.aim=false
 };
+function switchShoulder(){
+  if(p.vault||p.melee||p.reload||p.swap)return;
+  p.shoulder*=-1;Sound.cue('cloth')
+}
 function joystick(e){
   const rect=pad.getBoundingClientRect(),r=rect.width*.5;
   const x=e.clientX-rect.x-r,y=e.clientY-rect.y-r,den=max(r*.73,hypot(x,y));
@@ -231,9 +257,19 @@ $$('[data-touch]').forEach(button=>{
     button.classList.add('pressed');
     if(key==='fire'){p.shot=true;input.fire=true}
     if(key==='aim')p.zoom=!p.zoom;
-    if(key==='swap')swap();if(key==='dash')dash();if(key==='jump')jump();if(key==='reload')reload()
+    if(key==='swap')swap();if(key==='jump')jump();if(key==='reload')reload();
+    if(key==='dash'){input.sprint=true;dash()}
+    if(['use','leanL','leanR','silent'].includes(key))input[key]=true;
+    if(key==='more')$('#extra').hidden=!$('#extra').hidden;
+    if(key==='crouch')toggleCrouch();
+    if(key==='prone')toggleProne();
+    if(key==='melee')melee();
+    if(key==='inspect')inspectWeapon();
+    if(key==='shoulder')switchShoulder();
+    if(key==='mode')fireMode()
   },(e,x,y)=>{if(key==='fire')look(x,y,true)},()=>{
-    if(key==='fire')input.fire=false;
+    if(['fire','use','leanL','leanR','silent'].includes(key))input[key]=false;
+    if(key==='dash')input.sprint=false;
     button.classList.toggle('pressed',key==='aim'&&p.zoom)
   })
 });
@@ -255,6 +291,7 @@ function loop(now){
       }
     }
   }
+  Sound.exertion(state==='play'?p.sprint:0,p.stamina??100,p.breath||0);
   Sound.tick(dt,state==='play',s.wave||1,p.move||0,!!p.dash,(p.hp||0)/100);
   requestAnimationFrame(loop)
 }
@@ -263,5 +300,7 @@ for(let i=0;i<26;i++){
   mote.style.cssText='top:'+random()*150+'%;opacity:'+(.22+random()*.58)+';animation-delay:-'+random()*13+'s;animation-duration:'+(6+random()*9)+'s';
   $('.specks').appendChild(mote)
 }
-window.onresize=resize;
+window.onresize=()=>{
+  if($('#rack').open)locker.request();else resize()
+};
 resize();sync();requestAnimationFrame(loop)

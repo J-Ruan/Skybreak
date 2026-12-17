@@ -348,8 +348,45 @@ function city(scene){
     crate(k*18,16,3.33,3.1,1.43,ice);
     crate(k*19,0,2.35,6,1.5,fire)
   }
+  // Offset cargo stacks form side alleys, with low steps onto the upper deck.
+  for(const k of [-1,1]){
+    crate(5.2*k,4.7,3.3,1.45,1.05,steel);
+    crate(12*k,-1.5*k,2.2,5,3.9,steel);
+    crate(15*k,5*k,3.8,2.3,2.32,fire);
+    crate(19*k,-7*k,4.6,1.65,1.19,ice);
+    crate(6*k,-12,2.6,4.3,3.42,steel);
+    crate(10*k,16,4,2,1.17,steel);
+    crate(11*k,18.2,4,2.35,2.4,fire)
+  }
+  crate(0,-6,5.5,1.8,1.17,steel);
   crate(-3.2,-15,4.2,2.11,1.34,fire);
   crate(3,18.8,4.3,1.92,1.41,steel);
+  // Thin slatted barricades and concrete blast blocks have distinct hit responses.
+  for(const k of [-1,1]){
+    const x=k*15.6,z=-k*9.2;
+    walls.push({x,z,w:1.86,d:.115,h:1.76,material:'wood'});
+    for(let i=0;i<8;i++)box(x,(i+.5)*.22,z,3.7,.209,.18,i%3===0?0x79533b:0x926341);
+    for(let j of [-1,1]){
+      box(x+j*1.5,.88,z,.16,1.76,.23,slate);
+      box(x+j*1.5,1.62,z,.166,.068,.233,fire)
+    }
+    const cx=5.8*k,cz=12.45;
+    walls.push({x:cx,z:cz,w:1.34,d:.44,h:1.12,material:'concrete'});
+    cast(cx,.52,cz,2.68,1.03,.86,0x8a8c8a,.07);
+    box(cx,1.052,cz,2.62,.12,.72,0x626867);
+    for(let j=-2;j<=2;j++)box(cx+j*.46,.72,cz,.202,.49,.866,0xc5a847,turn(-.46))
+  }
+  for(const [x,z,h] of [[-5.2,4.7,1.05],[5.2,4.7,1.05],[-3.2,-15,1.34],[3,18.8,1.41]]){
+    caches.push({pos:new V(x,h+.24,z),timer:0});
+    cast(x,h+.225,z,1.14,.355,.62,0xc58310,.062);
+    cast(x,h+.41,z,1.17,.114,.66,0xeebc44,.033);
+    box(x,h+.5,z,.39,.07,.07,dusk);
+    for(const j of [-1,1]){
+      box(x+j*.35,h+.263,z,.098,.43,.683,slate);
+      box(x,h+.254,z+j*.314,.512,.184,.012,dusk);
+      for(let i=-1;i<=1;i++)lamp(x+i*.108,h+.25,z+j*.326,.054,.123,.014,0xffcb36)
+    }
+  }
   bake();
   casting=false;
   for(const l of lamps)box(...l);bake(scene,glow);

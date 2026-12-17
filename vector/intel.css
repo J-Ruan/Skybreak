@@ -1,0 +1,69 @@
+/* Four columns on portrait displays, two rows everywhere else. */
+#inventory.intel{grid-template-columns:repeat(8,minmax(0,1fr))}
+#inventory.intel b{font-family:inherit;font-weight:800;font-size:clamp(13px,min(1.35vw,2.28vh),22px);line-height:1.4;white-space:nowrap}
+#inventory.intel small{top:auto;bottom:14%}
+#inventory.intel button{padding-inline:min(.83vw,14px);min-width:0}
+#rack aside{touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin}
+#rack .zoom button{min-width:2.45em;height:2.45em}
+#intelWave{position:absolute;top:var(--gap);right:var(--gap);font-size:clamp(11px,1.42vh,16px);font-weight:700;line-height:1;color:#c5dbe6;letter-spacing:.08em;pointer-events:none}
+.intelMode #specs h2{font-family:inherit;font-weight:900;font-size:clamp(22px,min(3.45vw,5vh),56px);line-height:1.21}
+.intelMode #specs p{min-height:0;margin:.52em 0}
+.intelMode #specs .intelTip{border-left:2px solid #ff7944;padding-left:.7em;color:#edf5fc;margin-top:.2em}
+#specs .intelTip strong{color:#ff9b69;font-weight:900;margin-right:.55em}
+@media(orientation:landscape) and (max-width:1050px){
+  #inventory.intel b{font-size:min(1.56vw,16px)}
+  #inventory.intel small{display:none}
+}
+@media(orientation:landscape) and (max-height:680px){
+  .intelMode #specs h2{font-size:clamp(17px,3.5vw,22px)}
+  .intelMode #specs p{display:block;line-height:1.4}
+  #inventory.intel small{display:none}
+  #inventory.intel button{align-items:center}
+}
+@media(orientation:landscape) and (max-height:470px){
+  #rack[open]{max-height:96dvh;grid-template-rows:11% 62% 27%}
+  #inventory button{align-items:center;padding:0}
+  #inventory small{display:none}
+  #inventory.intel b{font-size:clamp(10px,1.66vw,14px)}
+  #inventory b{font-size:min(2.1vw,14px)}
+  #rack aside{padding:8px 10px}
+  .intelMode #specs p{margin:.28em 0}
+  .intelMode #specs .meters{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;align-content:space-evenly}
+  .intelMode #specs .meters strong{font-size:1em}
+  .intelMode #specs .meters div{gap:1px}
+}
+@media(orientation:portrait){
+  #rack[open]{max-height:96dvh;grid-template-rows:7% 33% 31% 29%}
+  #inventory.intel{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #inventory.intel button{align-items:center;padding:0}
+  #inventory.intel small{display:none}
+  #inventory.intel b{font-size:clamp(11px,3.24vw,18px)}
+  .intelMode #specs p{margin:.32em 0;line-height:1.4}
+  .intelMode #specs h2{font-size:22px}
+  #specs{display:flex}
+  #specs .role{position:absolute;right:14px}
+  #specs .meters{align-content:space-evenly}
+  .zoom span{display:none}
+}
+@media(orientation:portrait) and (max-height:710px){
+  #rack[open]{grid-template-rows:7% 30% 35% 28%}
+  #rack aside{padding:6px 10px}
+  .intelMode #specs h2,#specs h2{font-size:19px}
+  #specs p{font-size:11px;line-height:1.3}
+  #specs .meters{gap:3px 12px}
+}
+@media(orientation:landscape) and (max-width:755px){
+  #rack[open].intelMode{grid-template-columns:minmax(0,1fr) 35%}
+  .zoom span{display:none}
+  .intelMode #specs .meters span{font-size:0}
+  .intelMode #specs .meters span:after{content:attr(data-short);font-size:11px}
+  .intelMode #specs .meters{gap:3px 6px}
+  #inventory.intel button{padding:0}
+}
+@media(orientation:landscape) and (max-height:350px){
+  #rack aside{padding:5px 8px}
+  .intelMode #specs h2{font-size:17px}
+  .intelMode #specs p{line-height:1.32}
+  .intelMode #specs .meters i{display:none}
+  #equip{min-height:28px;margin-top:4px}
+}

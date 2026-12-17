@@ -23,6 +23,12 @@ function drawHUD(){
     return [c*(1+q.x),b*(1-q.y),q.z>1||q.z< -1]
   }
   a.clearRect(0,0,W,H);a.save();a.scale(sc,sc);
+  if(guns[p.mode].scope&&p.aim>.79){
+    const r=min(w,h)*.43;
+    a.beginPath();a.rect(0,0,w,h);a.arc(c,b,r,0,tau);a.fillStyle="#04080bf7";a.fill("evenodd");
+    ring(c,b,r,"#10181d",12);box(c-r,b-1,2*r,2,"#141411");box(c-1,b-r,2,2*r,"#141411");
+    for(let i=-8;i<=8;i++){box(c+i*r/10,b-6,1,12,"black");box(c-6,b+i*r/10,12,1,"black")}
+  }
   // Narrow lens ghosts stay attached to the world-space sun direction.
   if(!low||pref.quality==='high'||pref.quality==='ultra'){
     const sun=new V(-.58,.44,-.81).normalize();
@@ -48,8 +54,15 @@ function drawHUD(){
   if(p.pain){
     a.save();a.translate(c,b);a.rotate(s.attacker-p.yaw);a.beginPath();a.arc(0,0,101,-2,-1.14);a.strokeStyle=red;a.lineWidth=7;a.stroke();a.restore()
   }
+  // The last patrol is pinged to prevent an empty search at the end of the wave.
+  const contact=e=>!s.tactical||e.reveal>0||e.type===3||
+    (s.spawn===s.queue.length&&enemies.length<=1)||clearLine(p.eye,e.pos);
+  const lens=guns[p.mode].scope&&p.aim>.79;
+  const captions=[];
   for(let e of enemies){
+    if(!contact(e))continue;
     const [x,y,behind]=project(e.pos),off=behind||x<12||x>w-12||y<8||y>h-12;
+    if(lens&&(off||hypot(x-c,y-b)>min(w,h)*.42))continue;
     if(off){
       const angle=atan2(e.pos.x-p.pos.x,p.pos.z-e.pos.z)-p.yaw;
       a.save();a.translate(c,b);a.rotate(angle);
@@ -62,22 +75,49 @@ function drawHUD(){
     if(e.type!==3){
       box(x-24,top-6,48,5,dark);box(x-23,top-5,46*e.hp/e.max,3,e.charge?red:orange)
     }
+    if(e.guardHp>0){
+      box(x-24,top+1,48,4,dark);box(x-23,top+2,46*e.guardHp/160,2,aqua)
+    }
+    if(e.type>=4&&top>65&&(!lens||hypot(x-c,top-b)<min(w,h)*.38)){
+      const underFire=e.charge>.16,distance=range(e.pos,p.pos);
+      const detail=e.repaired?'修复':e.behavior;
+      if((distance<19||p.aim>.42||underFire||e.type===7)&&
+         !captions.some(([u,v])=>abs(u-x)<114&&abs(v-top)<29)){
+        const label=roster[e.code][0]+(detail&&(!mob||p.aim>.3)?'  ·  '+detail:'');
+        const color=e.repaired||e.aid||e.tool?'#63ffd3':underFire?'#ffca80':'#f6fbff';
+        text(label,x,top-18,mob?15:13,color,'center',true,true);
+        captions.push([x,top])
+      }
+      if(e.role==='sniper'&&underFire){
+        const [u,v]=project(e.pos.clone().add(new V(0,.31,0)));
+        const [dx,dy]=project((e.ai.lock||p.eye).clone().addScaledVector(forward(),.98));
+        const line=a.createLinearGradient(u,v,dx,dy);
+        line.addColorStop(0,'#ff4000');line.addColorStop(1,'#ff8d1600');
+        a.beginPath();a.moveTo(u,v);a.lineTo(dx,dy);a.strokeStyle=line;a.lineWidth=1+e.charge*2;a.stroke();
+        ring(u,v,4,'#fff5c8',2)
+      }
+    }
     if(e.charge>.15){ring(x,y,12+max(14,y-top)*.98,'#ff2d525c',2,e.charge)}
   }
   for(const n of numbers){
-    const [x,y,back]=project(n.pos);if(back)continue;
+    const [x,y,back]=project(n.pos);if(back||lens&&hypot(x-c,y-b)>min(w,h)*.41)continue;
     a.globalAlpha=clamp(n.life*6);text(n.text,x+n.x,y-88*(.56-n.life),n.color===white?18:23,n.color,'center',false,true)
   }
   a.globalAlpha=1;
   // Compass mini-radar, locked to heading
-  const rad=vertical?45:small?52:65;
+  const rad=vertical?clamp(w*.25-74,31,45):small?52:65;
   const cx=rad+26,cy=rad+24;
   a.save();a.translate(cx,cy);a.beginPath();a.arc(0,0,rad,0,tau);a.fillStyle='#061820b0';a.fill();a.clip();
   ring(0,0,rad*.54,'#c4edff39',1);ring(0,0,rad-1,'#f4fbffa0',2);
   a.beginPath();a.moveTo(0,0);a.arc(0,0,rad,-2.29,-.85);a.fillStyle='#afeeff22';a.fill();
   a.rotate(-p.yaw);const meters=rad/32;
   for(let k of walls)box((k.x-p.pos.x-k.w)*meters,(k.z-p.pos.z-k.d)*meters,k.w*2*meters,k.d*2*meters,'#dcecff41');
+  if(s.tactical)for(const q of caches){
+    const x=(q.pos.x-p.pos.x)*meters,z=(q.pos.z-p.pos.z)*meters;
+    box(x-3,z-2,6,4,q.timer?'#b3bbbf80':'#ffd76a')
+  }
   for(let e of enemies){
+    if(!contact(e))continue;
     let x=e.pos.x-p.pos.x,z=e.pos.z-p.pos.z,fac=min(meters,(rad-6)/hypot(x,z));
     ring(x*fac,z*fac,e.type===3?4:2.3,e.charge?red:'#ff7744',4)
   }
@@ -123,16 +163,47 @@ function drawHUD(){
     const k=clamp(p.shield/p.limit*10-i);if(k>.1)skew(24+19.7*i,-61,18.7*k,8,aqua)
   }
   a.restore();
-  // The display on the projector itself is the ammunition counter.
-  if(p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)&&!p.reload&&!p.swap)
-    text(mob?'能量不足':'能量不足 · R 充能',c,b+48,15,'#ffd46a','center',true,true);
+  const announceY=s.banner||s.clear?max(b-101,max(142,h*.228)+44):max(b-101,head+(boss?118:70));
+  if(s.callTime)text(s.call,c,announceY,19,'#ffe2ab','center',true,true);
+  const reserve=s.tactical?p.reserve[p.mode]:'∞',style=selectors[p.fireModes[p.mode]];
+  const posture=p.vault?'翻越':p.slide?'滑铲':!p.ground?'腾空':p.breath>.5?'屏息':p.sprint>.5?'疾跑':
+    abs(p.lean)>.25?(p.lean<0?'左探':'右探'):p.silent?'静步':p.stance==='prone'?'卧倒':p.stance==='crouch'?'蹲伏':'站立';
+  if(mob||vertical){
+    text(guns[p.mode].name+'   '+p.ammo[p.mode]+' / '+reserve+'  '+style,28,y-(vertical?69:84),17,white,'left',true,true);
+    if(s.tactical){box(27,y+6,164,4,dark);box(27,y+6,p.stamina*1.64,4,p.exhausted?orange:aqua)}
+  }else{
+    skew(w-274,y-65,246,69,dark);
+    text(guns[p.mode].name,w-248,y-36,19,white,'left');
+    text(p.ammo[p.mode],w-108,y-36,34,white,'right');
+    text('/ '+reserve,w-97,y-32,17,thin,'left');
+    text('T  '+style+'    ·    '+(p.mode===13?'Y  '+dialRPM(guns[13])+' RPM':'B  军械库'),w-248,y-14,12,thin,'left',true);
+    skew(w-270,y-2,224*p.ammo[p.mode]/p.mag[p.mode],4,orange);
+    if(s.tactical){
+      skew(36,y-94,214,26,dark);
+      text(posture,52,y-81,13,white,'left',true);
+      const color=p.exhausted?red:p.stamina<30?'#ffc655':aqua;
+      box(94,y-83,99,4,'#486272');box(94,y-83,p.stamina*.99,4,color);
+      for(let i=0;i<5;i++){
+        const h=3+i*2.4;
+        box(205+i*6,y-75-h,3,h,p.noiseRadius>i*3?(i>2?orange:white):'#576878')
+      }
+    }
+  }
+  if(!p.reload&&!p.swap){
+    const hint=p.wall>.8?'枪口受阻':p.supply?(mob?'长按补给':'按住 F  补充备弹'):p.canVault?(mob?'跳跃翻越':'空格  翻越'):
+      !p.ammo[p.mode]&&!availableAmmo()?'备弹耗尽 · 切枪或补给':
+      p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)?(mob?'弹量不足':'弹量不足 · R 换弹'):
+      lens&&s.tactical?(p.breath>.5?'屏息中':mob?'按住疾跑屏息':'静止时按住 Shift 屏息'):'';
+    if(hint)text(hint,c,b+48,15,'#ffdb88','center',true,true);
+    if(p.interact)ring(c,b,24,'#ffcc55',3,p.interact)
+  }
   const ey=vertical?y-88:y-38;
   if(!mob){
     skew(c-112,ey-18,82,36,dark);text('SHIFT',c-78,ey+1,13,white);
     text('»',c-48,ey,23,p.dashCD?thin:aqua);
     box(c-112,ey+19,74*(1-p.dashCD/p.dashTime),3,aqua);
     skew(c+30,ey-18,82,36,dark);text('风暴',c+61,ey,14,white,'center',true);
-    text('E',c+91,ey,16,aqua)
+    text('X',c+91,ey,16,aqua)
   }
   ring(c,ey,29,dark,7);ring(c,ey,29,p.energy>=100?orange:aqua,4,p.energy/100);
   a.fillStyle=p.energy>=100?orange:dark;a.beginPath();a.arc(c,ey,25,0,tau);a.fill();
@@ -142,40 +213,57 @@ function drawHUD(){
     a.closePath();a.fill()
   }else text(floor(p.energy)+'%',c,ey+1,14,white);
   if(mob){
+    $('[data-touch=use]').hidden=!p.supply;
+    $('#touchRate').hidden=p.mode!==13;
     const button=$('[data-touch=dash]');
-    button.style.opacity=p.dashCD>0?.4:1
+    button.style.opacity=(s.tactical?p.exhausted:p.dashCD>0)?.4:1
   }
   // Reticle. Dark outline remains legible against clouds and the deck.
-  const gap=7+p.kick*6+p.move*1.5-p.aim*3;
+  const gap=clamp(4+spreadFor(guns[p.mode])*242+p.kick*6+p.move*1.5-p.aim*2,4,29);
   a.save();a.translate(c,b);
-  for(let i=0;i<4;i++){
+  if(p.aim<.8)for(let i=0;i<4;i++){
     a.rotate(PI/2);box(-2,gap-1,4,10,'#02162acd');box(-1,gap,2,8,white)
   }
-  ring(0,0,1.6,dark,3);ring(0,0,1,white,2);
+  if(p.aim>.81){
+    if([3,4,7].includes(p.mode)){
+      ring(0,0,18,'#ff4928db',1.7);
+      for(let i=0;i<4;i++){a.rotate(PI/2);box(-1,15,2,9,'#ff4928')}
+    }
+    ring(0,0,2,'#440900ad',3);ring(0,0,1.1,'#ff3718',2.6)
+  }else{ring(0,0,1.6,dark,3);ring(0,0,1,white,2)}
   if(s.marker){
     a.rotate(PI/4);
     for(let i=0;i<4;i++){a.rotate(PI/2);box(-2,11,4,13,dark);box(-1.3,12,2.6,11,s.fatal?red:s.crit?'#ffde34':white)}
   }
   a.restore();
   if(p.reload){
-    ring(c,b,22,aqua,2.5,p.reload);text('充能中',c,b+45,15,white,'center',true,true)
+    ring(c,b,22,aqua,2.5,p.reload);text(p.reload<.2?'取下弹匣':p.reload<.62?'装填弹药':p.empty&&p.reload<.87?'上膛':'就绪',c,b+45,15,white,'center',true,true)
   }
-  if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
+  if(s.marked)text('已被标记   '+ceil(s.marked)+'s',cx,cy+rad+17,14,'#ffbb85','center',true,true);
+  if(s.penTime||s.shatter)text(s.shatter?'破盾':'穿透',c,b-52,15,'#ffe6a7','center',true,true);
+  const grenade=devices.find(q=>q.kind==='grenade'&&q.obj.position.distanceTo(p.eye)<8.8);
+  if(grenade){
+    const at=grenade.obj.position;
+    a.save();a.translate(c,b);a.rotate(atan2(at.x-p.pos.x,p.pos.z-at.z)-p.yaw);
+    triangle(0,-86,11,red);a.restore();
+    skew(c-92,b+59,184,36,'#ce123ce3');
+    text('手榴弹    '+(grenade.fuse-grenade.age).toFixed(1)+' s',c,b+77,17,white,'center',true)
+  }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
-  }else if(s.msgT)text(s.msg,c,b+77,16,white,'center',true,true);
+  }else if(s.msgT&&p.aim<.75)text(s.msg,c,b+77,16,white,'center',true,true);
   if(s.clear>0||s.banner>0){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);
     const y=round(max(142,h*.228));
     skew(c-113,y-23,226,46,dark);skew(c-113,y-23,15,46,orange);
-    text(clear?'空 域 肃 清':s.wave===5?'最终波 · 主宰降临':'第 '+s.wave+' 波   /   击破 '+s.queue.length+' 架',c,y,19,white,'center',true);
+    text(clear?'区 域 肃 清':waveNames[s.wave-1]+'   /   '+s.queue.length+' 个目标',c,y,19,white,'center',true);
     a.globalAlpha=1
   }
   if(s.time<5&&s.wave===1&&!mob&&p.aim<.2){
-    const help=document.pointerLockElement===cv?'WASD 移动   ·   左键开火   ·   右键聚焦   ·   Q 切换   ·   Esc 暂停':'拖动环视   ·   点击开火   ·   方向键瞄准   ·   F 连发   ·   P 暂停';
+    const help=document.pointerLockElement===cv?'WASD 移动   ·   右键瞄准   ·   Q / E 探头   ·   C 蹲伏   ·   R 换弹   ·   Esc 暂停':'拖动环视   ·   点击开火   ·   方向键瞄准   ·   J 开火   ·   P 暂停';
     if(!vertical){
       a.globalAlpha=clamp(5-s.time);
-      skew(c-231,y-117,462,35,'#07151ab3');
+      skew(c-266,y-117,532,35,'#07151ab3');
       text(help,c,y-100,14,white,'center',true)
     }
   }

@@ -115,8 +115,42 @@ function lighting(scene){
   const metal=skin(false),facade=skin(true);
   const reflectCam=new T.PerspectiveCamera();
   const buffer=new T.WebGLRenderTarget(8,8,{depthBuffer:true});
+  // Rasterize moving silhouettes along the sunset axis in deck coordinates.
+  // Only solid meshes on layer 1 contribute, leaving flares and sprites out.
+  const caster=new T.OrthographicCamera(-42,42,42,-42,.1,160);
+  caster.position.set(0,70,0);caster.up.set(0,0,-1);caster.lookAt(0,0,0);caster.layers.set(1);
+  const shadowTex=new T.WebGLRenderTarget(1024,1024,{depthBuffer:false});
+  const mask=new T.ShaderMaterial({
+    depthWrite:false,depthTest:false,side:T.DoubleSide,
+    uniforms:{sun:{value:axis}},
+    vertexShader:`
+      uniform vec3 sun;
+      #include <skinning_pars_vertex>
+      void main(){
+        #include <begin_vertex>
+        #include <skinbase_vertex>
+        #include <skinning_vertex>
+        vec4 p=vec4(transformed,1.);
+        #ifdef USE_INSTANCING
+          p=instanceMatrix*p;
+        #endif
+        p=modelMatrix*p;
+        gl_Position=vec4((p.xz-p.y*sun.xz/sun.y)/27.,0.,1.);
+      }`,
+    fragmentShader:'void main(){gl_FragColor=vec4(1.);}'
+  });
+  function shadowPass(){
+    const enabled=pref.quality==='high'||pref.quality==='ultra'||(!low&&pref.quality==='auto');
+    deckUniforms.moving.value=enabled;
+    if(!enabled)return;
+    const n=pref.quality==='ultra'?1536:pref.quality==='auto'?768:1024;
+    shadowTex.setSize(n,n);
+    display.setRenderTarget(shadowTex);display.clear();
+    scene.overrideMaterial=mask;display.render(scene,caster);scene.overrideMaterial=null;
+    display.setRenderTarget(null)
+  }
   let floor;
-  const deckUniforms={...uniforms,paint:{value:null},reflection:{value:buffer.texture},viewSize:{value:new T.Vector2()},useMirror:{value:false}};
+  const deckUniforms={...uniforms,projected:{value:shadowTex.texture},moving:{value:false},paint:{value:null},reflection:{value:buffer.texture},viewSize:{value:new T.Vector2()},useMirror:{value:false}};
   function addDeck(deck){
     deck.colorSpace=T.NoColorSpace;deck.anisotropy=low?2:8;
     deckUniforms.paint.value=deck;
@@ -129,7 +163,8 @@ function lighting(scene){
         gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
       }`,
       fragmentShader:common+`
-      uniform sampler2D reflection,paint;
+      uniform sampler2D reflection,paint,projected;
+      uniform bool moving;
       uniform vec2 viewSize;
       uniform bool useMirror;
       void main(){
@@ -163,6 +198,13 @@ function lighting(scene){
         color=mix(color,ref,fresnel*(.57+.38*light));
         color+=vec3(1.,.64,.26)*spec*light*(.16+.69*wet+flecks*.27);
         color*=.89+mid*.23;
+        if(moving){
+          vec2 uv=.5+q/54.;
+          vec2 off=vec2(.00064,.00036)*(1.+.53*min(2.,d*.05));
+          float shadow=(texture2D(projected,uv+off).r+texture2D(projected,uv-off).r
+            +texture2D(projected,uv+vec2(-off.y,off.x)).r+texture2D(projected,uv+vec2(off.y,-off.x)).r)*.25;
+          color*=mix(vec3(1.),vec3(.42,.53,.67),shadow*light);
+        }
         gl_FragColor=vec4(air(grade(color),ray,d),1.);
       }`
     });
@@ -170,6 +212,7 @@ function lighting(scene){
     floor.rotation.x=-PI*.5;scene.add(floor)
   }
   function reflection(camera){
+    shadowPass();
     const w=display.domElement.width,h=display.domElement.height;
     const factor=pref.quality==='ultra'?.65:.45;
     const enable=pref.quality==='ultra'||pref.quality==='high'||(pref.quality==='auto'&&!low&&density>.84&&!touch());

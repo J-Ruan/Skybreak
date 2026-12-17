@@ -1,12 +1,12 @@
-// Aether / Helix. All dimensions are local to the first-person camera.
+// First-person weapons. All dimensions are local to the first-person camera.
 (() => {
 window.createRig = function createRig(){
   const T=THREE, {sin,cos,PI,min,max,abs,pow}=Math, tau=PI*2;
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.025,6);
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.145,6);
   function group(parent,x=0,y=0,z=0){
     const g=new T.Group();parent.add(g);g.position.set(x,y,z);return g
   }
-  const root=group(scene),unit=group(root),hand=group(root);
+  const carrier=group(scene),root=group(carrier),unit=group(root),hand=group(root);
   const light=new T.Color(0x22deff),hot=new T.Color(0xff6a1a);
   const hemi=new T.HemisphereLight(0xc1dcff,0xffc899,1.14);
   const sun=new T.DirectionalLight(0xffdfad,3.85);sun.position.set(-.58,.44,-.81);
@@ -69,7 +69,7 @@ window.createRig = function createRig(){
         float weave=vFinish.z<0.?1.:0.;
         float scratch=(grain.g*.64+dust.g*.18)*(1.-weave);
         float chip=clamp((vFinish.z*.84+grain.g*.76+fleck*.93+stain*.65-.67)*2.,0.,.87);
-        float wear=clamp(chip+scratch*.65,0.,1.);
+        float wear=clamp(chip*.69+scratch*.42,0.,1.);
         float thread=texture2D(helixFinish,st*.83).b-.5;
         diffuseColor.rgb*=1.+fleck*.39+stain*.29+thread*weave*1.24;
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.47,.46,.424),wear);
@@ -85,7 +85,7 @@ window.createRig = function createRig(){
         // Retain the sky strip on curved machined edges when no PMREM is bound.
         vec3 rv=reflect(-normalize(vViewPosition),normal);
         float skyBand=smoothstep(.21,.35,rv.y)*(1.-smoothstep(.6,.85,rv.y));
-        outgoingLight+=vec3(.62,.78,1.)*(.055+.39*skyBand)*metalnessFactor*(1.-roughnessFactor);
+        outgoingLight+=vec3(.62,.78,1.)*(.028+.22*skyBand)*metalnessFactor*(1.-roughnessFactor);
         outgoingLight*=vFinish.w;
         outgoingLight/=1.+max(outgoingLight-vec3(.62),vec3(0.))*.72;
         #include <opaque_fragment>
@@ -194,7 +194,7 @@ window.createRig = function createRig(){
   // Voxelize the assembly once. Use a blurred occupancy field along the
   // outward normal to darken joints, screws, fabric folds and vent recesses.
   function bakeOcclusion({pos:p,normal:n,idx,finish}){
-    const box=new T.Box3().setFromArray(p),s=95;
+    const box=new T.Box3().setFromArray(p),s=80;
     const dim=box.getSize(V()).multiplyScalar(s).ceil().addScalar(12);
     const w=dim.x,h=dim.y,l=dim.z,wh=w*h;
     const field=new Float32Array(wh*l),temp=new Float32Array(field.length);
@@ -223,212 +223,22 @@ window.createRig = function createRig(){
       finish[j]=max(.17,min(1,1.15-field[index]*2.69))
     }
   }
-  // Water-slide markings. Fine scratches cut through the printed layers.
-  const logo=canvas(1024,256),serial=canvas(512,192),scaleMarks=canvas(1024,128);
-  {
-    const c=logo.ctx;
-    c.fillStyle='#20242a';c.font='900 135px Arial';c.fillText('AETHER',230,136,780);
-    c.beginPath();c.moveTo(0,137);c.lineTo(104,0);c.lineTo(204,137);c.lineTo(138,137);c.lineTo(104,78);c.lineTo(65,137);c.fill();
-    c.fillStyle='#d9490b';c.fillRect(0,168,194,42);
-    c.fillStyle='#282626';c.font='bold 53px monospace';c.fillText('HELIX   //   07-B',238,210);
-    for(let i=0;i<39;i++)c.fillRect(800+i*5,161,i%3===0?4:2,49);
-    const s=serial.ctx;
-    s.fillStyle='#f8772e';s.fillRect(2,4,508,58);
-    s.fillStyle='#151717';s.font='900 48px Arial';s.fillText('!   HIGH  FLUX',19,52);
-    s.fillStyle='#ebe3d9';s.font='bold 40px monospace';s.fillText('LIFT TO RELEASE',6,109);
-    for(let i=0;i<91;i++)s.fillRect(i*5.5,129,rnd()*3+1,50);
-    const t=scaleMarks.ctx;
-    for(let i=0;i<51;i++){
-      t.fillStyle=i===25?'#fd5a0c':'#d4dad9';
-      t.fillRect(10+i*20,0,i%5?4:9,i%5?37:79)
-    }
-    for(const ctx of [c,s,t]){
-      ctx.globalCompositeOperation='destination-out';
-      for(let i=0;i<1200;i++)ctx.fillRect(rnd()*1024,rnd()*256,1+rnd()*7,rnd()*4)
-    }
+  const walnut=[0x954928,.09,.39,.45],sand=[0x967853,.37,.47,.52],olive=[0x565936,.1,.73,.21];
+  const arms=[],panels=[];
+  const tools={T,kit,mesh,group,canvas,label,unit,steel,titan,smoke,ink,dark,silver,shell,ceramic,orange,brass,black,cloth,fiber,leather,seam,walnut,sand,olive};
+  let simple=false;
+  function weapon(id){
+    if(arms[id])return arms[id];
+    const factory=[0,7,8].includes(id)?compactModel:guns[id].scope?precisionModel:guns[id].heavy?beltModel:assaultModel;
+    const arm=factory(id,tools);
+    attachOptic(id,arm,tools);
+    arm.g.visible=false;
+    arm.g.traverse(node=>{
+      if(node.material!==metal)return;
+      panels.push(node);if(simple)node.material=lite
+    });
+    return arms[id]=arm
   }
-  const readout=canvas(576,216),display=group(unit,0,.029,.266);
-  display.rotation.set(-.54,-.16,0);
-  function makeDisplay(){
-    const {box,pipe,bolt,finish}=kit(display);
-    box(0,-.006,-.003,.214,.119,.074,ink,.025,undefined,.14,.07);
-    box(0,0,.026,.219,.111,.019,titan,.009);
-    box(0,0,.033,.205,.095,.016,steel,.007);
-    box(0,0,.038,.197,.089,.014,dark,.006);
-    box(0,0,.042,.172,.077,.011,smoke,.005);
-    label(display,0,0,.0478,.161,.066,[0,0,0],readout.map,true);
-    box(0,.052,.036,.157,.009,.024,fiber,.004);
-    box(0,.056,.036,.121,.003,.009,steel,.001);
-    for(let i=-3;i<=3;i++)box(i*.013,.058,.036,.004,.002,.01,i===0?orange:ink,.0008);
-
-    for(const k of [-1,1]){
-      box(k*.0945,.002,.033,.023,.089,.03,smoke,.009);
-      box(k*.096,.001,.046,.012,.047,.005,dark,.002);
-      for(let i=0;i<3;i++)box(k*.096,.013-i*.012,.049,.006,.007,.002,i===0?lamp:steel,.001);
-      for(const j of [-1,1])bolt(k*.093,j*.031,.0485,.0058,'z');
-      pipe([[k*.112,-.041,.02],[k*.111,.039,.034],[k*.101,.054,.028],[k*.08,.059,-.009]],.005,steel,10);
-    }
-    finish()
-  }
-  makeDisplay();
-  function makeBody(){
-    const {box,ring,band,bolt,pipe,finish}=kit(unit);
-    // Graphite spine with a swept, overlapping ceramic saddle.
-    box(0,-.037,.004,.208,.179,.58,ink,.048,undefined,-.22,.22);
-    // Shock-isolated telemetry housing, inset data tag and braided elastomer seal.
-    box(0,-.083,.289,.186,.092,.061,smoke,.023,undefined,-.18);
-    box(0,-.078,.309,.179,.081,.041,titan,.018,undefined,-.18);
-    box(0,-.076,.322,.165,.059,.028,ink,.012,undefined,-.18);
-    box(0,-.073,.336,.116,.047,.009,black,.004);
-    label(unit,0,-.074,.3408,.087,.032,[0,0,0],serial.map);
-    for(const k of [-1,1]){
-      box(k*.085,-.074,.316,.027,.082,.041,fiber,.011,undefined,-.23);
-      box(k*.086,-.059,.328,.027,.008,.019,orange,.003);
-      bolt(k*.068,-.074,.338,.007,'z')
-    }
-    box(0,-.045,-.018,.219,.137,.52,fiber,.043,undefined,-.32,.11);
-    box(0,-.106,.005,.181,.063,.485,smoke,.022);
-    box(0,-.126,.016,.135,.052,.361,black,.019);
-    box(0,-.123,-.209,.161,.066,.221,ink,.021,undefined,-.36,.12);
-    box(0,.023,.087,.208,.123,.355,titan,.039,undefined,-.24,.05);
-    box(0,.006,-.179,.225,.133,.243,smoke,.044,undefined,-.43);
-    box(0,.049,-.056,.169,.082,.36,dark,.029);
-    box(0,.055,.173,.201,.083,.139,smoke,.035,undefined,-.22,-.22);
-    box(0,.088,.17,.165,.036,.138,fiber,.016);
-    box(0,.111,.177,.121,.025,.105,ink,.012);
-    for(const k of [-1,1]){
-      box(k*.068,.104,.173,.016,.007,.101,steel,.003);
-      box(k*.068,.107,.164,.009,.005,.036,orange,.002);
-      bolt(k*.068,.108,.21,.005,'y')
-    }
-    for(let i=0;i<6;i++){
-      box(0,.123,.144+i*.013,.099-i*.004,.011,.007,i===0?orange:titan,.003,[.23,0,0]);
-    }
-    for(const k of [-1,1]){
-      const x=a=>k*a;
-      // A dark gasket separates the shell plates and catches dirt along each seam.
-      box(x(.092),.019,-.101,.066,.113,.338,ink,.025,undefined,-.56);
-      box(x(.094),.022,-.115,.073,.115,.293,shell,.028,undefined,-.56);
-      box(x(.107),.03,-.101,.052,.092,.245,ceramic,.022,undefined,-.56);
-      box(x(.099),.016,.04,.071,.116,.03,orange,.013,undefined,-.56);
-      box(x(.098),.016,.062,.069,.113,.012,steel,.005,undefined,-.56);
-      box(x(.094),.008,.139,.073,.132,.138,smoke,.029,undefined,-.56);
-      box(x(.095),.011,.144,.078,.128,.123,fiber,.026,undefined,-.56);
-      box(x(.101),.026,.207,.047,.101,.073,steel,.02,undefined,-.51);
-      box(x(.101),.026,.224,.049,.099,.025,ink,.011,undefined,-.51);
-      box(x(.102),.041,.147,.069,.058,.109,smoke,.018,undefined,-.56);
-      box(x(.12),.014,.135,.035,.074,.103,titan,.016,undefined,-.56);
-      box(x(.128),.012,.135,.023,.061,.094,dark,.01,undefined,-.56);
-      for(let j=0;j<5;j++){
-        box(x(.138),.012,.103+j*.016,.011,.044,.005,j===0?orange:steel,.002,undefined,-.56);
-        box(x(.137),.011,.11+j*.016,.006,.037,.002,lamp,.001,undefined,-.56)
-      }
-      // Lower valley with insulated copper buses and cooling fins.
-      box(x(.109),-.048,-.044,.031,.052,.392,ink,.012,undefined,-.45);
-      box(x(.117),-.055,-.036,.021,.033,.358,dark,.009,undefined,-.45);
-      for(let j=0;j<12;j++){
-        box(x(.126),-.057,-.184+.022*j,.012,.043,.008,titan,.003,[.39,0,0])
-      }
-      pipe([[x(.099),-.062,-.272],[x(.137),-.076,-.18],[x(.138),-.081,.045],[x(.12),-.067,.151],[x(.108),-.048,.19]],.0085,brass,18);
-      pipe([[x(.098),-.046,-.242],[x(.143),-.057,-.19],[x(.144),-.069,.043],[x(.128),-.057,.121],[x(.094),-.037,.19]],.005,ink,18);
-      for(const z of [-.191,-.033,.061]){
-        box(x(.134),-.071,z,.023,.043,.012,smoke,.004,[.3,0,0])
-      }
-      // Anodized twin rails protect the recessed transparent cell.
-      box(x(.087),.08,-.059,.033,.039,.364,ink,.014);
-      box(x(.089),.091,-.066,.03,.033,.349,titan,.014);
-      box(x(.094),.104,-.069,.008,.011,.321,steel,.003);
-      box(x(.084),.103,-.071,.006,.009,.265,lamp,.002);
-      box(x(.089),.097,-.195,.035,.029,.057,orange,.01);
-      box(x(.087),.098,.092,.036,.035,.059,steel,.012);
-      box(x(.088),.099,.124,.032,.026,.018,ink,.007);
-      for(let j=0;j<3;j++)box(x(.095),.081,.141+j*.018,.049,.022,.011,titan,.004,[.25,0,0]);
-      for(const z of [-.154,.027,.092])bolt(x(.114),z===.092?.067:.076,z,.0058,'y')
-    }
-    for(const [y,z] of [[.034,-.217],[.022,-.004],[-.023,.177]])bolt(-.134,y,z,.007);
-    label(unit,-.1335,.032,-.112,.164,.041,[0,-PI/2,0],logo.map);
-    label(unit,-.136,-.019,.104,.058,.023,[0,-PI/2,0],serial.map);
-    label(unit,-.115,.079,-.071,.101,.013,[-PI/2,0,0],scaleMarks.map);
-    // Layered porcelain neck and brushed-metal sockets.
-    ring(0,.012,-.277,.115,.068,titan);
-    ring(0,.012,-.301,.118,.029,smoke);
-    ring(0,.012,-.315,.109,.012,steel);
-    band(0,.012,-.319,.104,.003,orange);
-    ring(0,.107,-.044,.046,.273,dark);
-    for(const k of [-1,1]){
-      const z=.101*k-.044;
-      ring(0,.107,z,.058,.039,ink);
-      ring(0,.107,z+.007*k,.064,.013,steel);
-      ring(0,.107,z+.013*k,.061,.011,smoke);
-      ring(0,.107,z+.027*k,.056,.017,titan);
-      ring(0,.107,z+.038*k,.05,.009,brass);
-      band(0,.107,z-.014*k,.056,.003,lamp);
-      for(let j=0;j<11;j++){
-        const a=(j-5)*.26;
-        box(.064*sin(a),.107+.064*cos(a),z+.011*k,.008,.007,.021,j===5?orange:smoke,.002,[0,0,-a])
-      }
-    }
-    // Recessed ceramic face exposed behind the last ring.
-    ring(0,.107,.096,.047,.012,ink);
-    ring(0,.107,.101,.041,.007,titan);
-    ring(0,.107,.105,.035,.006,dark);
-    ring(0,.107,.109,.028,.005,fiber);
-    band(0,.107,.109,.024,.0018,steel);
-    ring(0,.107,.111,.014,.006,smoke,undefined,12);
-    for(let j=-4;j<=4;j++){
-      const a=j*.273;
-      box(.037*sin(a),.107+.037*cos(a),.1057,.004,.006,.002,j%2?steel:brass,.0007,[0,0,-a])
-    }
-    for(let j=0;j<2;j++){
-      const z=j*.063-.076;
-      band(0,.107,z,.052,.0045,titan);
-      band(0,.107,z+.002,.055,.0015,silver)
-    }
-    finish()
-  }
-  makeBody();
-  const indicator=mesh(unit,new T.TorusGeometry(.019,.0024,5,26,PI*.97),neon,0,.107,.112);
-  // Pack each cross-section together so the charge arc can be clipped without rebuilding it.
-  {
-    const indices=indicator.geometry.index.array,order=[];
-    for(let i=0;i<26;i++)for(let j=0;j<5;j++){
-      const base=6*(j*26+i);
-      order.push(...indices.subarray(base,base+6))
-    }
-    indicator.geometry.setIndex(order)
-  }
-  const fluxTime={value:0},fluxTint={value:light},fluxPower={value:1};
-  const plasma=new T.ShaderMaterial({
-    uniforms:{tick:fluxTime,tint:fluxTint,power:fluxPower,field:{value:finishMap}},
-    vertexShader:`
-      varying vec2 p;
-      varying vec3 n,v;
-      void main(){
-        p=uv;n=normalMatrix*normal;
-        vec4 view=modelViewMatrix*vec4(position,1.);
-        v=-view.xyz;gl_Position=projectionMatrix*view;
-      }`,
-    fragmentShader:`
-      varying vec2 p;
-      varying vec3 n,v;
-      uniform float tick,power;
-      uniform vec3 tint;
-      uniform sampler2D field;
-      void main(){
-        float f=clamp(dot(normalize(n),normalize(v)),0.,1.);
-        float u=texture2D(field,p*vec2(.31,.015)+vec2(tick*.024,-tick*.045)).r;
-        float filament=pow(.5+.5*sin(128.*p.x+sin(20.*p.y-tick*5.)*.95+u*3.),3.);
-        float endfade=smoothstep(0.,.13,min(p.y,1.-p.y));
-        float light=(filament*.86+pow(f,3.)*.89+.055+u*.19)*power*endfade;
-        vec3 rgb=tint*light*1.26+vec3(pow(light,4.)*.19);
-        rgb+=vec3(.4,.72,.99)*pow(1.-f,2.);
-        rgb+=vec3(.85,.92,.99)*pow(max(0.,1.-abs(f-.75)*12.),3.);
-        gl_FragColor=vec4(rgb,1.);
-        #include <colorspace_fragment>
-      }`
-  });
-  const tube=mesh(unit,new T.CylinderGeometry(.048,.048,.178,40,1,true),plasma,0,.107,-.044);
-  tube.rotation.x=PI/2;
   const bloom=canvas(128,128);
   const fade=bloom.ctx.createRadialGradient(64,64,0,64,64,64);
   ['#ffffffff','#ffffff83','#ffffff23','#ffffff07','#ffffff00'].forEach((c,i)=>fade.addColorStop(i/4,c));
@@ -437,64 +247,44 @@ window.createRig = function createRig(){
     const m=new T.SpriteMaterial({map:bloom.map,blending:T.AdditiveBlending,depthWrite:false,color,opacity:alpha});
     const s=new T.Sprite(m);s.scale.set(w,h,1);s.position.set(x,y,z);parent.add(s);return s
   }
-  const shine=halo(unit,.234,.182,light,.29,0,.152,-.043);
-  const glint=halo(unit,.31,.012,light,.26,0,.157,-.039);
-  function emitter(heavy){
-    const g=group(unit,0,.002,-.326),part=kit(g);
-    const {box,ring,band,pipe}=part;
-    ring(0,0,-.021,.098,.087,ink);
-    ring(0,0,-.052,.11,.034,titan);
-    ring(0,0,-.075,.105,.019,steel);
-    band(0,0,-.085,.097,.003,lamp);
-    ring(0,0,-.101,.096,.027,orange);
-    ring(0,0,-.171,.09,.15,fiber);
-    for(let j=0;j<4;j++)ring(0,0,-.133-j*.023,.094,.009,smoke);
-    if(!heavy){
-      ring(0,0,-.255,.067,.081,titan);
-      ring(0,0,-.284,.073,.016,silver);
-      ring(0,0,-.302,.06,.032,ink);
-      for(const k of [-1,1]){
-        const x=.084*k;
-        box(x,.009,-.281,.07,.112,.291,smoke,.027,[0,k*.053,0],-.49,-.33);
-        box(x,.025,-.292,.071,.082,.229,shell,.026,[0,k*.053,0],-.48,-.33);
-        box(x,.055,-.307,.051,.042,.256,titan,.017,[0,k*.053,0],-.48,-.33);
-        box(x,.063,-.396,.059,.041,.043,orange,.015,undefined,-.48);
-        box(x,.076,-.283,.031,.013,.154,ink,.005);
-        box(x,.082,-.287,.008,.005,.122,lamp,.002);
-        box(x,.027,-.432,.071,.084,.058,ink,.023,undefined,-.48);
-        box(x,.042,-.448,.067,.06,.055,steel,.018,undefined,-.48);
-        pipe([[k*.079,.045,-.088],[k*.064,.069,-.169],[k*.048,.061,-.281],[k*.061,.042,-.392]],.007,brass);
-        pipe([[k*.087,.061,-.101],[k*.086,.069,-.155],[k*.092,.068,-.213]],.005,black)
-      }
-    }else{
-      for(let j=0;j<3;j++){
-        const z=-.178-j*.081;
-        ring(0,0,z,.146+j*.006,.034,smoke,undefined,40,.11);
-        ring(0,0,z+.014,.143+j*.006,.011,steel,undefined,40,.122);
-        band(0,0,z+.021,.134+j*.006,.005,lamp)
-      }
-      for(let i=0;i<4;i++){
-        const a=i*PI*.5+PI*.25,x=cos(a),y=sin(a);
-        const plate=(r,z,w,h,l,coat,b)=>box(x*r,y*r,z,w,h,l,coat,b,[0,0,a],-.21);
-        plate(.124,-.225,.076,.091,.318,smoke,.027);
-        plate(.143,-.231,.064,.084,.284,titan,.022);
-        plate(.164,-.219,.03,.068,.205,orange,.012);
-        plate(.175,-.222,.018,.05,.145,dark,.008);
-        for(let j=0;j<5;j++)plate(.184,-.168-.027*j,.004,.04,.008,lamp,.002);
-        plate(.148,-.367,.085,.091,.103,ceramic,.021);
-        plate(.148,-.415,.087,.095,.037,ink,.014)
-      }
-    }
-    part.finish();return g
-  }
-  const ends=[emitter(false),emitter(true)];
   const pulse=group(unit,0,.018,-.832);
   const spark=mesh(pulse,new T.SphereGeometry(.064,14,10),snow);
   const flash=halo(pulse,.48,.48,light,1);
   const rays=halo(pulse,.66,.05,light,1);
+  // One shared mask per effect. Offset the billows from the moving gun so
+  // a hot muzzle leaves a little smoke behind when the weapon kicks back.
+  const smokeMap=canvas(128,128);
+  for(let i=0;i<170;i++){
+    const a=rnd()*tau,r=rnd()*49,x=64+r*cos(a),y=64+r*sin(a);
+    const f=smokeMap.ctx.createRadialGradient(x,y,0,x,y,12+16*rnd());
+    f.addColorStop(0,'rgba(245,250,255,'+(.33*(1-r/50))+')');f.addColorStop(1,'rgba(200,199,183,0)');
+    smokeMap.ctx.fillStyle=f;smokeMap.ctx.fillRect(0,0,128,128)
+  }
+  const puffPool=Array.from({length:9},()=>{
+    const mat=new T.SpriteMaterial({map:smokeMap.map,color:0xd4c9b4,transparent:true,depthWrite:false});
+    const obj=new T.Sprite(mat);scene.add(obj);obj.visible=false;
+    return {obj,age:1,velocity:V()}
+  });
+  const plume=canvas(192,192);
+  {
+    const a=plume.ctx;
+    a.translate(96,96);a.globalCompositeOperation='lighter';
+    for(let j=0;j<7;j++){
+      a.rotate(tau/7);
+      const l=40+50*rnd(),w=5+9*rnd(),c=a.createLinearGradient(0,0,l,0);
+      c.addColorStop(0,'#fff9dfff');c.addColorStop(.32,'#ffb227cd');c.addColorStop(1,'#ff390100');
+      a.fillStyle=c;a.beginPath();a.moveTo(-.18*l,-w);
+      for(let i=0;i<10;i++)a.lineTo(i*l/9,(rnd()-.95)*w*(1-i*.095));
+      for(let i=9;i>=0;i--)a.lineTo(i*l/9,rnd()*w*(1-i*.095));
+      a.closePath();a.fill()
+    }
+  }
+  const flame=new T.Sprite(new T.SpriteMaterial({map:plume.map,blending:T.AdditiveBlending,transparent:true,depthWrite:false}));
+  flame.scale.setScalar(.45);pulse.add(flame);
+  const joints=[];
   // Smooth swept gloves. Vary radius along each tendon and gather cloth around the wrist.
   function gloves(parent,left){
-    const {add,pipe,finish}=kit(parent);
+    let add,pipe,finish;
     const ball=new T.SphereGeometry(1,13,9);
     const pad=(p,r,c,rot)=>add(ball,...p,c,rot,r);
     function sweep(points,radii,c,n=18,k=12,wrinkle=0){
@@ -520,12 +310,15 @@ window.createRig = function createRig(){
     }
     const elbow=left?V(-.69,-.406,.162):V(.40,-.395,.465);
     const wrist=left?V(-.179,-.126,-.338):V(.097,-.178,.169);
+    const joint=group(parent,...wrist.toArray());
+    joints.push({direction:elbow.clone().sub(wrist).normalize(),left,joint});
+    ({add,pipe,finish}=kit(group(joint,-wrist.x,-wrist.y,-wrist.z)));
     const forearm=t=>elbow.clone().lerp(wrist,t).toArray();
     function sleeve(t,u,r,c,n,k,w=0){
       sweep([forearm(t),forearm(u)],r,c,n,k,w)
     }
     if(left){
-      sleeve(0,.776,[.119,.122,.11,.105,.107,.106,.101,.093,.087],cloth,52,28,.103);
+      sleeve(-.28,.776,[.119,.122,.11,.105,.107,.106,.101,.093,.087],cloth,52,28,.103);
       sleeve(.678,.795,[.096,.103,.103,.101,.095,.086],black,10,24,.028);
       sleeve(.693,.709,[.1,.106,.107,.104],leather,6,22,.018);
       sleeve(.731,.758,[.101,.104,.104,.1],fiber,5,28,.01);
@@ -546,10 +339,12 @@ window.createRig = function createRig(){
       }
       sleeve(.864,.871,[.087,.089,.087],orange,3,28);
     }else{
-      sleeve(0,1.04,[.113,.106,.103,.095,.089,.076],black,12,14,.05);
+      sleeve(-.6,1.04,[.113,.106,.103,.095,.089,.076],black,12,14,.05);
       sleeve(.67,.84,[.098,.103,.101,.09],leather,4,16,.03);
       sleeve(.81,.82,[.096,.098,.095],orange,2,16)
     }
+    finish();
+    ({add,pipe,finish}=kit(parent));
     if(left){
       pad([-.153,-.119,-.394],[.083,.083,.124],leather,[.13,.47,.16]);
       pad([-.182,-.09,-.382],[.058,.075,.111],black,[.18,.46,.04]);
@@ -582,41 +377,24 @@ window.createRig = function createRig(){
         pipe([[-.161,.059-i*.004,z],[-.149,.071-i*.004,z],[-.13,.068-i*.004,z]],.0028,leather,6)
       }
     }else{
-      pad([.046,-.167,.116],[.103,.082,.108],leather,[0,.43,.15]);
+      pad([.069,-.217,.161],[.081,.116,.106],leather,[0,.43,.15]);
+      pad([.052,-.224,.195],[.082,.087,.067],black);
+      sweep([[.075,-.194,.195],[.012,-.161,.216],[-.045,-.14,.199],[-.061,-.142,.148]],
+        [.044,.046,.039,.03,.024,.012,.002],leather,18,12,.04);
       for(let i=0;i<4;i++){
-        const y=-.127-i*.033;
-        sweep([[.063,y,.064],[-.007,y,.032],[-.069,y,.044],[-.088,y,.092],[-.084,y,.131]],[
-          .026,.024,.022,.023,.019,.019,.012,.003],black,10,9,.04);
-        pad([-.083,y,.066],[.02,.019,.027],leather)
+        const y=-.164-i*.041,z=i===0?-.009:.057+i*.009;
+        sweep([[.091,y,z+.067],[.054,y,z-.006],[.004,y,z-.021],[-.049,y,z-.009],[-.067,y,z+.026],[-.066,y,z+.074]],[
+          .031,.028,.023,.025,.023,.023,.021,.02,.014,.002],black,24,12,.035);
+        pad([-.056,y,z+.001],[.023,.022,.029],leather,[0,.39,0]);
+        pad([-.069,y,z+.049],[.022,.021,.032],leather);
+        pipe([[-.073,y+.011,z+.011],[-.085,y+.013,z+.024],[-.087,y+.013,z+.053]],.0015,fiber,5)
       }
     }
     finish()
   }
-  gloves(hand,true);gloves(unit,false);
-  let last='',walk=0;
-  function lcd(ammo,maxAmmo,mode,loading){
-    const key=[mode,ammo,maxAmmo,loading].join();
-    if(last===key)return;last=key;
-    const c=readout.ctx,col=loading?'#ffeaa9':ammo<1?'#ff5444':mode?'#ffa55a':'#68edff';
-    const grad=c.createLinearGradient(60,0,100,216);
-    grad.addColorStop(0,'#183144');grad.addColorStop(.54,'#0a1721');grad.addColorStop(1,'#030811');
-    c.fillStyle=grad;c.fillRect(0,0,576,216);
-    c.fillStyle=col;c.shadowBlur=9;c.shadowColor=col;
-    c.font='900 178px Arial';c.fillText(String(ammo).padStart(2,'0'),15,151,225);
-    c.shadowBlur=0;c.fillStyle='#e4f3f8';c.font='900 61px Arial';c.fillText(loading?'SYNC':mode?'ARC':'PULSE',282,80,247);
-    c.font='bold 41px monospace';c.fillStyle='#b7d2df';c.fillText('/ '+maxAmmo,286,142);
-    c.fillStyle=col;
-    for(let i=0;i<5;i++)c.fillRect(440+i*20,128-i*6,12,14+i*6);
-    for(let i=0;i<22;i++){
-      c.fillStyle=ammo*22/maxAmmo>i?col:'#23364c';
-      c.fillRect(20+24.5*i,174,19,21)
-    }
-    c.fillStyle='#09141c22';
-    for(let i=0;i<216;i+=4)c.fillRect(0,i,576,1);
-    c.fillStyle='rgba(161,212,245,.095)';c.beginPath();
-    c.moveTo(0,0);c.lineTo(490,0);c.lineTo(153,216);c.lineTo(0,216);c.fill();
-    readout.map.needsUpdate=true
-  }
+  const grip=group(unit);
+  gloves(hand,true);gloves(grip,false);
+  let walk=0;
   // Software devices use the same geometry, finish and wear with the
   // reflection strip evaluated on the mesh. No cubemap convolutions per pixel.
   const lite=new T.ShaderMaterial({
@@ -638,7 +416,7 @@ window.createRig = function createRig(){
         float metal=finish.x;
         shade=sqrt(color)*sqrt(ambient+day*heat*1.24)*(1.-metal*.51);
         float horizon=smoothstep(-.24,.36,R.y)*(1.-smoothstep(.46,.82,R.y));
-        highlight=vec3(.59,.74,.95)*(.17+.64*horizon)*metal*satin;
+        highlight=vec3(.59,.74,.95)*(.09+.36*horizon)*metal*satin;
         highlight+=day*(.28*pow(peak,9.)+.94*pow(peak,48.))*satin;
         highlight+=vec3(.17,.21,.23)*edge*(.28+satin);
         local=position;coat=finish;
@@ -654,49 +432,229 @@ window.createRig = function createRig(){
         vec3 b=texture2D(surface,uv*.212+vec2(.12,.71)).rgb;
         float chip=clamp((coat.z*.84+a.g*.76+a.r*.93+b.r*.65-1.46)*2.,0.,.87);
         vec3 rgb=shade*(.8+.23*a.r+.17*b.r+(coat.z<0.?(a.b-.5)*.6:0.));
-        rgb=mix(rgb,vec3(.64,.61,.55),chip);
+        rgb=mix(rgb,vec3(.64,.61,.55),chip*.68);
         rgb+=highlight*(.77+.45*a.r);
         rgb+=tint*flash*.14;
         gl_FragColor=vec4(rgb*sqrt(coat.w),1.);
       }`
   });
-  const panels=[];
+  const shells=[];
+  for(let j=0;j<7;j++){
+    const obj=group(scene),b=kit(obj);
+    b.ring(0,0,0,.009,.046,brass,undefined,10,.0075);
+    b.ring(0,0,.021,.01,.004,brass,undefined,10);
+    b.ring(0,0,.024,.004,.001,titan,undefined,8);
+    b.finish();obj.visible=false;shells.push({obj,age:1})
+  }
   scene.traverse(m=>{if(m.material===metal)panels.push(m)});
   function setLite(active){
+    simple=active;
     for(let part of panels)part.material=active?lite:metal;
     finishMap.anisotropy=active?1:4
   }
-  function update({dt=1/60,time=0,aspect=16/9,move=0,run=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,maxAmmo=30,air=0,turn=0,lift=0}={}){
-    if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
-    walk+=dt*(8+run*4)*move;
-    const narrow=min(1,aspect/1.26),step=sin(walk)*move,bob=sin(walk*2)*move;
-    const switchY=sin(swap*PI),charge=sin(reload*PI),breath=sin(time*2.04)*.003;
-    root.position.set((.301-.14*aim+.013*step-.027*turn-.015*side+.032*charge-.103*(1-narrow))*narrow,
-      -.241-.022*aim-.032*mode-.05*charge-.075*(1-narrow)+.008*bob+breath-.035*run-.047*dash-.19*switchY-.012*air-.01*lift,
-      -.922+.049*kick-.307*(1-narrow)-.037*run+.029*aim);
-    root.rotation.set(.065-.022*mode+kick*.038-.09*run-.13*dash+.039*charge-.41*switchY,
-      (.208-.089*aim)*narrow+.029*turn+.125*charge-.054*run,
-      -.052+.021*step-.074*side+.048*turn+.37*charge+.16*dash);
-    hand.position.set(-.031*charge,-.077*charge,.108*charge);
-    hand.rotation.z=-.11*charge;
-    unit.position.z=.007*kick;
-    ends[0].visible=!mode;ends[1].visible=!!mode;
-    const color=mode?hot:light;lite.uniforms.flash.value=kick;lite.uniforms.tint.value=color;
-    neon.color.copy(color).multiplyScalar(.92+kick);
-    bounce.color.copy(color);bounce.intensity=.014+kick*.021;
-    fluxTint.value=color;fluxTime.value=time;fluxPower.value=(.96+.044*sin(time*9)+kick*.92)*(1-.74*charge);
-    tube.rotation.y=time*.26+reload*tau;
-    indicator.rotation.z=tau*reload+.015*sin(time*2);
-    indicator.geometry.setDrawRange(0,30*max(0,Math.round(26*(reload>0?reload:ammo/max(1,maxAmmo)))));
-    shine.material.color.copy(color);glint.material.color.copy(color);
-    shine.material.opacity=.53*fluxPower.value;
-    pulse.visible=kick>.22;
-    if(pulse.visible){
-      pulse.scale.setScalar((kick-.22)*(mode?2.32:1.58));spark.rotation.z=time*37;
-      flash.material.color.copy(color);rays.material.color.copy(color)
+  const clamp=x=>max(0,min(1,x));
+  const ease=t=>{const x=clamp(t);return x*x*(3-2*x)};
+  const ramp=(x,a,b)=>ease((x-a)/(b-a));
+  const envelope=(x,a,b,c,d)=>ramp(x,a,b)*(1-ramp(x,c,d));
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const approach=(from,to,speed,dt)=>mix(from,to,1-Math.exp(-speed*dt));
+  const scratch=V(),neutral=new T.Quaternion();
+  let lastMode=-1,lastAmmo=0,previousShots=0,lastTime=-1,wasLeft=false;
+  let recoil=0,velocity=0,bias=0,flareAge=1,crouched=0,prone=0;
+  let run=0,offset=0,impact=0,wasRacking=false,slip=0,show=0,bash=0;
+  // Opposing impulses form a damped spring with an analytic solution.
+  // Variable step length (including low-FPS touch devices) is intentional.
+  function spring(dt,weight,fire,strength){
+    const w=39/weight,loss=w*.73,k=Math.exp(-loss*dt);
+    const c=cos(w*dt),s=sin(w*dt),b=(velocity+loss*recoil)/w;
+    const y=k*(c*recoil+s*b);
+    velocity=k*w*(c*b-s*recoil)-loss*y;recoil=y;
+    if(fire){
+      velocity+=w*.94*strength;
+      recoil+=strength*.58;
+      bias=(rnd()-.5)*strength
     }
-    lcd(ammo,maxAmmo,mode,reload>0&&reload<1)
   }
-  update();return {scene,camera,update,setLite}
+  function update({dt=1/60,time=0,aspect=16/9,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
+    sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,bolt=false}={}){
+    if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
+    const {g,mag,len,sy,action,feed}=weapon(mode),gun=guns[mode];
+    const reset=time<lastTime||lastTime<0;
+    const changed=mode!==lastMode;
+    if(changed||reset){
+      if(arms[lastMode])arms[lastMode].g.visible=false;
+      lastMode=mode;lastAmmo=ammo;g.visible=true;
+      recoil=velocity=bias=0;flareAge=1;wasRacking=false;
+      if(reset){
+        walk=run=offset=crouched=prone=slip=impact=show=bash=0;
+        for(const q of [...puffPool,...shells]){q.age=1;q.obj.visible=false}
+      }
+    }
+    dt=max(0,min(dt,.15));
+    const fired=!swap&&!changed&&!reset&&(shotCount===undefined?ammo<lastAmmo&&!reload:shotCount>previousShots);
+    previousShots=shotCount??0;lastAmmo=ammo;lastTime=time;
+    const top=mode===0,heavy=gun.heavy,manual=mode===10,scope=gun.scope;
+    const narrow=min(1,aspect/1.26),mass=gun.weight;
+    const holster=sin(swap*PI);
+    // Hide the mirrored shoulder transition below the sight line.
+    const left=shoulder<0;
+    if(left!==wasLeft){wasLeft=left;offset=reset?0:1}
+    else offset=max(0,offset-dt*4.8);
+    const mirror=left?-1:1;
+    carrier.scale.x=mirror;
+    const inspectPose=envelope(inspect,0,.21,.8,1);
+    const swipe=envelope(melee,0,.14,.68,1);
+    show=inspectPose?inspectPose:approach(show,0,32,dt);
+    bash=swipe?swipe:approach(bash,0,32,dt);
+    const review=show*(1-aim);
+    const rollView=review*ramp(inspect,.31,.63);
+    const knock=bash*envelope(melee,.14,.355,.39,.74);
+    const windup=bash*(1-ramp(melee,.18,.36));
+    const leap=vault?sin(PI*clamp(vault/(vaultMax||.49))):0;
+    crouched=approach(crouched,stance==='crouch'?1:0,15,dt);
+    prone=approach(prone,stance==='prone'?1:0,10,dt);
+    run=approach(run,sprint,16/mass,dt);
+    slip=approach(slip,slide?1:0,22,dt);
+    impact=max(land,impact*Math.exp(-dt*15));
+    const mobility=1-.25*crouched-.44*prone;
+    // On resume a zero-length step can have an undefined travel speed.
+    // Never let one bad sample poison the accumulated walk phase.
+    if(!Number.isFinite(move))move=0;
+    walk+=dt*(7.3+4.6*run)*move*mobility;
+    const sway=move*mobility*(1-.73*slip),step=sin(walk)*sway;
+    const bob=(sin(walk*2)-.28*cos(walk*4))*sway;
+    const inhale=sin(time*2.04)*(.003+heat*.001)*(1-breath);
+    // The empty reload withdraws the old magazine quickly, seats a fresh
+    // one at 62% and sends the support hand forward for the final cycle.
+    const dry=empty||bolt;
+    const charge=envelope(reload,0,.19,dry?.8:.65,1);
+    const grasp=envelope(reload,0,.18,.62,dry?.742:.9);
+    const drop=envelope(reload,.19,dry?.313:.36,dry?.46:.42,.62);
+    const seat=envelope(reload,.58,.62,.63,.69);
+    const rackHand=dry?envelope(reload,.65,.753,.88,1):0;
+    const pull=rackHand*envelope(reload,.757,.829,.843,.882);
+    const latch=(dry?envelope(reload,.849,.87,.875,.947):0)+.56*seat;
+    const cycleBolt=manual?envelope(cycle,.18,.38,.47,.62):0;
+    const handle=manual?envelope(cycle,.108,.204,.613,.716):0;
+    const fireScale=(.59+min(.98,gun.kick*31))*(1+heat*.13);
+    spring(dt,mass,fired,fireScale);
+    const jump=clamp(kick)*fireScale*.27+recoil;
+    const hip=1-aim;
+    const hustle=run*(1-charge)*(1-review)*(1-bash)*(1-slip)*(1-leap);
+    const close=wall*(1-charge)*(1-bash)*(1-leap)*(1-review);
+    const angle=scope?.19:top?.293:heavy?.23:.252;
+    const carry=side*mirror;
+    const crouchShift=-.016*crouched+.028*prone;
+    const sizeAdjustment=clamp((len-.73)/1.22);
+    const x=(.305+(.012+.035*hustle)*step-.024*turn*mirror-.016*carry
+      +(top?.038:.068)*charge-.08*(1-narrow)-.116*hustle-.067*slip+.041*leap
+      +.07*lean*mirror+.129*close-.081*review+.123*windup-.35*knock);
+    const y=-.282-(sy-.18)*.64-.075*(1-narrow)+(.007+.015*hustle)*bob+inhale-.056*dash
+      -.27*holster-.39*offset-.035*air-.01*lift+(top?.007:.15)*charge-.025*pull+.012*latch
+      +crouchShift-.076*hustle-.111*leap-.048*slip-.058*impact-.033*close
+      +.201*review+.022*sin(inspect*tau)*review-.085*windup+.211*knock;
+    const z=-1.021-.36*(1-narrow)+.042*aim-.122*charge+.02*latch-.06*hustle+.04*air+.042*impact
+      -.084*close-.072*leap-(.172+.317*sizeAdjustment)*review+.087*windup-.34*knock;
+    root.position.set(x*narrow*hip,y*hip-sy*aim,z+.066*jump);
+    const pitch=.067-.13*dash+.122*charge-.46*holster-.41*offset-.07*cycleBolt
+      -.092*impact+.032*air-.046*slip-.11*leap+.02*bob*hustle-.072*hustle
+      +(.73-.21*sizeAdjustment)*close-.048*review+.06*rollView+.241*windup-.064*knock;
+    const yaw=angle*narrow+.03*turn*mirror+.36*charge+.52*hustle+.041*hustle*step
+      +.12*slip-.47*leap-.204*close+(1.02-.23*sizeAdjustment)*review-.225*rollView
+      -.26*windup+.58*knock;
+    const roll=-.075+.016*step-.071*carry+.041*turn*mirror+(top?.7:-1.04)*charge
+      +.143*dash-.09*cycleBolt-.144*lean*mirror-.32*hustle+.31*slip+.38*leap
+      -.29*close-.07*pull-.05*seat-.326*review+1.13*rollView-.32*windup-.55*knock;
+    root.rotation.set(pitch*hip+jump*(.048-.033*aim),yaw*hip+.026*bias*jump,(roll*hip)+.021*jump*bias);
+    unit.position.z=.012*jump;
+    pulse.position.z=-len-.055;
+    const reach=mode===1?.754:top?.55:mode===8?.51:heavy?.332:scope?.36:.244;
+    const retained=(dry?.49:.345)*(heavy?1.15:1);
+    mag.position.set((- .056-.087*drop)*drop,(top?.263:-retained)*drop+.011*seat,(top?.245:.03)*drop);
+    mag.rotation.z=(top?.115:-.115)*drop;
+    if(feed){
+      feed.position.y=.019*jump;feed.position.x=(mode===12?-1:1)*.017*jump;
+      feed.visible=ammo>0||reload>.41
+    }
+    grip.position.z=(scope?(manual?.107:.069):mode===8?-.079:top?-.075:0)+.155*cycleBolt;
+    grip.position.y=(manual?.058:0)+.195*handle;
+    grip.rotation.z=.43*handle;
+    hand.rotation.set(-.52*rackHand+.22*review,.07*step*hustle+.23*pull,-root.rotation.z*max(grasp,rackHand,review*.44));
+    // Hold the pick-up point fixed while the palm turns around it.
+    const wrist=scratch.set(-.15,-.099,-.37).applyQuaternion(hand.quaternion);
+    hand.position.set(-.115+grasp*(heavy?-.103:-.016)+mag.position.x-.044*rackHand,
+      -.099+grasp*(top?.167:scope?-.083:-.134)+mag.position.y+.104*rackHand,
+      -.37+reach*grasp+mag.position.z+.324*rackHand+.146*pull+.011*jump).sub(wrist);
+    if(action){
+      action.position.z=.246+max(manual?.141*cycleBolt:.09*kick,.121*pull);
+      action.rotation.z=manual?.94*max(handle,rackHand):0
+    }
+    root.visible=!scope||aim<.79;
+    const localSmoke=top?.41:heavy?.94:.72;
+    if(fired){
+      flareAge=0;flame.material.rotation=rnd()*tau;rays.material.rotation=(rnd()-.5)*.55;
+      const q=puffPool.find(x=>x.age>.72);
+      if(q&&root.visible){
+        q.age=0;
+        pulse.getWorldPosition(q.obj.position);
+        q.obj.position.z-=.041;
+        q.velocity.set((rnd()-.39)*.38,.19+rnd()*.31,-.36-rnd()*.42);
+        q.obj.material.rotation=rnd()*tau;q.size=localSmoke;q.strength=heat
+      }
+    }else flareAge+=dt;
+    const glow=Math.exp(-flareAge*39);
+    lite.uniforms.flash.value=glow;lite.uniforms.tint.value=hot;
+    bounce.color.copy(hot);bounce.intensity=glow*.14;
+    pulse.visible=flareAge<.056;
+    if(pulse.visible){
+      pulse.scale.setScalar((.43+.57*glow)*(scope||mode===7?1.52:top?.86:1.16));
+      spark.scale.set(.37*glow,.37*glow,1.2*glow);
+      flash.material.color.set(0xff8a28);rays.material.color.set(0xffe0a0);
+      flash.material.opacity=glow;rays.material.opacity=glow*.66;flame.material.opacity=glow
+    }
+    for(const q of puffPool){
+      q.obj.visible=q.age<.72&&root.visible;
+      if(!q.obj.visible){q.age=1;continue}
+      const f=q.age/.72;
+      q.obj.position.addScaledVector(q.velocity,dt);
+      q.obj.position.x-=turn*dt*.99;
+      q.obj.position.y-=lift*dt*.81;
+      q.obj.scale.setScalar(q.size*(.14+.7*Math.sqrt(f)));
+      q.obj.material.opacity=(.18+.19*q.strength)*(1-f)*(1-f)*(.7+.3*sin(f*PI));
+      q.obj.material.rotation+=dt*.88;q.age+=dt
+    }
+    // The bolt-action case comes out with the manual stroke, rather than at the flash.
+    const boltOpen=cycleBolt>.56;
+    if((manual?boltOpen&&!wasRacking:fired)&&!swap&&root.visible){
+      const q=shells.find(s=>s.age>.36);
+      if(q){
+        q.age=0;q.seed=rnd();
+        scratch.set(top?0:.085,top?-.184:.036,top?.186:.073);
+        unit.localToWorld(scratch);q.obj.position.copy(scratch);
+        q.vx=(top?.15:1.87+.76*q.seed)*mirror;
+        q.vy=top?-1.58:1.12+.79*q.seed;
+        q.obj.scale.setScalar(mode===7?1.68:heavy||scope?1.24:.91)
+      }
+    }
+    wasRacking=boltOpen;
+    for(const q of shells){
+      const a=q.age;q.obj.visible=a<.37&&root.visible;
+      if(q.obj.visible){
+        q.obj.position.x+=(q.vx-turn)*dt;
+        q.obj.position.y+=dt*(q.vy-15*a-lift);q.obj.position.z+=dt*.47;
+        q.obj.rotation.set(a*23,q.seed+a*33,a*11)
+      }
+      q.age+=dt
+    }
+    // Align each free elbow to a camera-space anchor while the wrist
+    // remains parented to its grip. This keeps forearms below the frame.
+    for(const {joint,direction,left} of joints){
+      const anchor=scratch.set((left?-.53:.59)*mirror,-.81,-.42);
+      joint.parent.worldToLocal(anchor);
+      joint.quaternion.setFromUnitVectors(direction,anchor.sub(joint.position).normalize());
+      joint.quaternion.slerp(neutral,.1)
+    }
+  }
+  return {scene,camera,update,setLite,weapon}
 };
 })();

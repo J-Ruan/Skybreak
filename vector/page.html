@@ -57,7 +57,12 @@
    <span class="cn"><i></i>破空行动<i></i></span>
   </h1>
   <div class="launch">
+   <div class="rules" aria-label="行动模式">
+    <button data-do="tactical" title="有限备弹，疾跑、翻越与滑铲"><span>战术模式</span></button>
+    <button data-do="arcade" title="无限备弹，二段跳与瞬间冲刺"><span>街机模式</span></button>
+   </div>
    <button data-do="start" id="start"><span><svg><use href="#play"/></svg><b>开始行动</b></span></button>
+   <button id="rackLaunch" data-do="armory"><span><svg><use href="#swap"/></svg>军械库<b id="currentGun"></b><svg><use href="#arrow"/></svg></span></button>
    <div class="secondary">
     <button data-do="guide"><span><svg><use href="#book"/></svg>操作指南</span></button>
     <button data-do="settings"><span><svg><use href="#gear"/></svg>游戏设置</span></button>
@@ -75,6 +80,17 @@
  <canvas id="hud"></canvas>
  <button class="round" data-do="pause" aria-label="暂停"><svg><use href="#pause"/></svg></button>
  <div id="touch">
+   <button id="touchRack" data-do="armory">军械库</button>
+   <button id="touchRate" data-do="rate" hidden>变速</button>
+   <button data-touch="more" aria-label="战术操作">···</button>
+   <button data-touch="crouch">蹲</button>
+   <button data-touch="use" hidden>补给</button>
+   <div id="extra" hidden>
+     <button data-touch="leanL">左探</button><button data-touch="leanR">右探</button>
+     <button data-touch="prone">卧倒</button><button data-touch="silent">静步</button>
+     <button data-touch="mode">模式</button><button data-touch="shoulder">换肩</button>
+     <button data-touch="inspect">检视</button><button data-touch="melee">近战</button>
+   </div>
    <div id="pad"><i></i></div>
    <button data-touch="aim"><svg><use href="#focus"/></svg></button>
    <button data-touch="swap"><svg><use href="#swap"/></svg></button>
@@ -85,6 +101,18 @@
  </div>
 </section>
 <dialog id="modal"><div id="content"></div></dialog>
+<dialog id="rack" aria-label="军械库">
+  <header>
+    <button id="arms">军械库</button><button id="intel">敌情档案</button>
+    <button id="rackBack" aria-label="关闭军械库"><svg><use href="#close"/></svg></button>
+  </header>
+  <section id="bay">
+    <strong id="slot"></strong>
+    <div class="zoom"><span>拖动旋转</span><button id="wider" aria-label="缩小">−</button><button id="resetBay">复位</button><button id="closer" aria-label="放大">+</button></div>
+  </section>
+  <aside><div id="specs"></div><button id="equip" class="btn hot">装备</button></aside>
+  <nav id="inventory" aria-label="型号列表"></nav>
+</dialog>
 <!--CODE-->
 </body>
 </html>

@@ -4,6 +4,16 @@
 
 [连续驾驶实录](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/phase8/storm-run.mp4) · [实机截图与回归记录](vector/phase8/TESTS.md) · [操作与天气](vector/README.md) · [开发交接](vector/HANDOFF.md) · [测试 7 原版](https://github.com/J-Ruan/test1/tree/skybreak-test-7-review)
 
+## 破空行动 · 第九阶段开发交接
+
+**[下载第九阶段交接包（ZIP，1.77 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase9-Kit.zip)**　[在线阅读任务书与测试 8 修改意见](handoff/Skybreak-Phase9-Handoff.md)　[白线闪烁测试曲线](handoff/Skybreak-Phase9-Lines.svg)
+
+第九阶段开发 **爆破模式、大逃杀和两张原创新地图**。请从 [测试 8 风暴港源码](https://github.com/J-Ruan/test1/tree/skybreak-test-8-review/vector) 接手，评审基线为 [`10f641c`](https://github.com/J-Ruan/test1/commit/10f641cc02dc3751f4dd70bfe0eb0a6a9ea9314e)。保留原版「进入游戏」封面与现有存档。
+
+**优先修复地图地面白线闪烁。** 解压后打开 `Skybreak-Review-8.html` 查看四组实测曲线与实机图。包内附新 Codex 提示词、49 组原始回归记录、档案页补测和白线复现脚本。实验补丁在部分位置出现回退，仅供诊断。
+
+---
+
 ![原版头盔和进入游戏按钮](vector/phase8/entry1366.jpg)
 
 解压后用支持 WebGL 的现代浏览器打开 **Skybreak.html**。点击 **进入游戏**，或按 Enter / 空格到 3D 基地。模型、声音、字体与贴图随游戏提供，可全程离线。

@@ -1,5 +1,5 @@
 {
-  "html_sha256": "cf562f7cfd499399ab6eca6cbfd4fcbbdf14f38c43a310571b5e33be2e2b30eb",
+  "html_sha256": "c9716e37c78cd4890b640b7d38780441aed1a7c73064de6218f9ff7514869c02",
   "quality": "high",
   "seed": 41,
   "views": [
@@ -7,7 +7,7 @@
       "tag": "09-workshop",
       "mode": "royale",
       "weather": 0,
-      "sha256": "2692ebfa2126a100b237d68a11918608e08b524830839dfec3bcff0da67cb7a4",
+      "sha256": "91a97dae89130c9dcacc6bc61c359fabf4400baf5de89cdf44a3451563f82fcf",
       "errors": [],
       "eye": [
         76,
@@ -34,7 +34,7 @@
       "tag": "10-road",
       "mode": "royale",
       "weather": 0,
-      "sha256": "c6e2c8efc2bd43d0ae510b1b2c2f59e84c01762ae10cb66b02ed7b9d39a0cbe9",
+      "sha256": "8b7c2d425b79100cd9a7e542fd715972448c34f596d85b65985b8a2e8544184b",
       "errors": [],
       "eye": [
         105,
@@ -88,7 +88,7 @@
       "tag": "12-bridge",
       "mode": "royale",
       "weather": 0,
-      "sha256": "1933646e6c061adb66c563584846529a60d2f465bf1e827f255185bc81d7df7e",
+      "sha256": "127c89fd2583670a08093f885a167ff05f7420046feed38ab29a2ac21d4deb77",
       "errors": [],
       "eye": [
         159,
@@ -142,7 +142,7 @@
       "tag": "14-shore",
       "mode": "royale",
       "weather": 2,
-      "sha256": "f24d24bb3d448019b7946bbe64a7ac46c2321568db525e21662593a2ee2aec93",
+      "sha256": "f94391f6877e35da1065c645ccdc19b69a9c2897c3751b4bf50484587706922c",
       "errors": [],
       "eye": [
         141,
@@ -169,7 +169,7 @@
       "tag": "15-town",
       "mode": "royale",
       "weather": 0,
-      "sha256": "2359bcd8536063c10eaa9777a678d802f709b3b3d73b1e55e6c213920d3c2551",
+      "sha256": "932182ba51ccede1f613c0f9420d6a894f171a2aa822cfd52ac866c6a6e905d2",
       "errors": [],
       "eye": [
         65,

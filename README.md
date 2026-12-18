@@ -1,3 +1,22 @@
+# SKYBREAK · 破空行动测试5 · 黑潮撤离
+
+**[下载测试 5 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.html)　[源码](vector/)　[实测报告与截图](vector/phase5/TESTS.md)
+
+测试 5 验收版位于 `skybreak-test-5-review` 分支。解压 ZIP 后用支持 WebGL 的浏览器打开 `Skybreak.html`，即可离线游玩。下载新版本后请保留同一浏览器配置和文件路径，以便继续使用本地带出清单。
+
+- **黑潮撤离**　搜集物资，启动设施，守住接应圈 8 秒。成功撤离后可以在下一局重新带入战利品。
+- **团队竞技**　离线 5 对 5，先得 40 分或在 6 分钟结束时领先即可获胜。
+- **训练靶场**　从工坊带草案入场，试射 15 把武器，比较两套改装的弹着与换弹时间。
+- **经典五波**　保留推进、驻守、战术和街机规则。
+
+首次体验可以选「黑潮撤离」，输入种子 **3**，使用免费包出发。按 **M** 选择「航单 / 改装枪」，下到指挥中心二楼搜金柜，再前往 A 货运通道。进入绿圈后按 **F** 发起接应。
+
+[操作说明与复试路线](vector/README.md) · [开发交接](vector/HANDOFF.md) · [测试 4 验收版](https://github.com/J-Ruan/test1/tree/skybreak-test-4-review/vector)
+
+![测试 5 主菜单](vector/phase5/menu.jpg)
+
+---
+
 # SKYBREAK · 破空行动测试3.5 · 黑潮港重构
 
 **[下载 3.5 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/tags/skybreak-test-3-5/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/tags/skybreak-test-3-5/vector/Skybreak.html)　[实机短片](https://github.com/J-Ruan/test1/raw/refs/tags/skybreak-test-3-5/vector/rebuild/Tide35.mp4)　[GitHub Release](https://github.com/J-Ruan/test1/releases/tag/skybreak-test-3-5)

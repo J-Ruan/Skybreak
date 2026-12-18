@@ -1,6 +1,6 @@
 # SKYBREAK · 破空行动测试5 · 黑潮撤离
 
-**[单文件 HTML](Skybreak.html)**　[离线 ZIP](Skybreak.zip)　[实测记录与截图](phase5/TESTS.md)　[开发交接](HANDOFF.md)
+**[下载测试 5 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.html)　[实测记录与截图](phase5/TESTS.md)　[开发交接](HANDOFF.md)
 
 解压后用开启 WebGL 和硬件加速的现代浏览器打开 `Skybreak.html`。游戏自带依赖、材质、字体、图标、声音与许可。主菜单右边选模式，左边的橙色按钮出发。手机建议横屏。
 

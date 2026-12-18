@@ -62,3 +62,12 @@ with rig((960,540),touch=True,source=Path(sys.argv[sys.argv.index('--source')+1]
  return rows
  }"""),flush=True)
 print('PASS')
+if not old:
+ import runpy
+ # Use the original readback code, with its original test-8 8x8 control, too.
+ lines=runpy.run_path(str(root/'test_lines9.py'))
+ a=lines['after']
+ assert a[1,12][1]<=.03 and a[1,12][2]==0 and abs(lines['ratio']-1)<=.10
+ assert a[1,10][1]<=.09 and a[1,10][2]==0
+ assert a[0,4][2]==0 and a[0,1][2]==17
+ print('PASS B1 lines')

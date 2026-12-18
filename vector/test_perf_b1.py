@@ -9,6 +9,7 @@ init="""async q=>{
  window.stageB=tag=>{
   if(state==='play')home();
   resetInput();front.hidden=true;overlay.hidden=false;state='play';pref.primary=3;
+  syncB();frameB=0;
   const mode=tag==='port'?'raid':tag==='hall'?'defuse':'royale';
   resetGame(mode,{n:tag.endsWith('16')?16:32,seed:14,practice:true,weather:tag==='drive'?7:0,load:[],id:uniqueId()});
   const m=s.match;
@@ -29,8 +30,10 @@ init="""async q=>{
     }
   }
  };
+ let frameB=0;
  window.sampleB=()=>{
-  display.info.reset();const a=performance.now();advance8(1);render(.01);const b=performance.now();
+  display.info.reset();const a=performance.now();if(s.mode==='defuse'&&frameB++%30===0)p.shot=true;
+  advance8(1);render(.01);const b=performance.now();
   gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,buf);
   const end=performance.now(),d=display.info;
   if(gl.getError()||state!=='play')throw Error(state);
@@ -41,6 +44,10 @@ init="""async q=>{
 old=subprocess.check_output(['git','show','08654d3:vector/Skybreak.html'])
 probe='--probe' in sys.argv
 with rig((640,360),auto=False) as (t,js,_):
+ # Both pages capture Math.random when the bundle loads. Reset its
+ # cosmetic stream as well as using the game's existing simulation seed.
+ t.context.add_init_script('let nB=14;window.syncB=()=>{nB=14};Math.random=()=>((nB=Math.imul(nB,1664525)+1013904223)>>>0)/4294967296')
+ t.reload()
  b=t.context.new_page()
  b.route('https://old.test/',lambda r:r.fulfill(content_type='text/html;charset=utf-8',body=old))
  b.goto('https://old.test/')
@@ -70,6 +77,9 @@ with rig((640,360),auto=False) as (t,js,_):
      results.append([statistics.median(times),times[math.ceil(samples*.95)-1],max(times),*[statistics.median(x) for x in list(zip(*data))[3:9]]])
     print('DATA',q,tag,trial,json.dumps(rows,separators=(',',':')),flush=True)
     print('SUMMARY',q,tag,trial,results,flush=True)
+    meta=[page.evaluate('[s.bullets,s.driver?.lights,s.match?.stage,s.match?.me.air]') for page in pages]
+    print('END',q,tag,meta,flush=True)
+    if tag=='hall' and not probe:assert all(a[0]>0 for a in meta)
     assert all(x[8:]==y[8:] for x,y in zip(*rows)),(tag,next((x,y) for x,y in zip(*rows) if x[8:]!=y[8:]))
     if trial==0 and (probe or all(results[1][k]<=results[0][k]*v for k,v in enumerate((1.05,1.10) if q=='low' else (1.15,1.20)))):break
 print('PASS')

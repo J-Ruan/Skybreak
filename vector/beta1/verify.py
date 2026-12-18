@@ -8,7 +8,7 @@ root=Path(__file__).resolve().parents[1]
 old='fronts runs profile7 port extraction hangar voyage cycles7 portraits team game cast gear ui7 resilience story7 account review7 operators faults icons assets passives restore touch missions7 range progress7 contracts modes honors7 seeds continuity7 balance audit loot hold bay'.split()
 new='review8 entry8 climate8 drive8 damage8 vehicle8 journey8 forecast8 transfer8 cycles8 perf8'.split()
 extra='descent9 file9 account9 lines9 tyres9 rounds9 mist9 save9 places9 field9 cycles9 mobile9 perf9 surfaces9 end9 routes9'.split()
-beta=["render_b1","perf_b1"]
+beta=["residency_b1","matrix_b1","compat_b1","render_b1","perf_b1"]
 def package():
  for line in Path('beta1/SHA256SUMS').read_text().splitlines():
   expect,file=line.split()

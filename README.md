@@ -1,10 +1,14 @@
 # SKYBREAK · 破空行动测试6 · 港区基地
 
-**[下载测试 6 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.html)　[源码](vector/)　[实机截图和复测记录](vector/phase6/TESTS.md)
+**[下载测试 6 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.html)　[源码](vector/)　[八人实机近景和复测](vector/phase6/portrait/)
 
 这是 `skybreak-test-6-review` 独立验收版。解压后用支持 WebGL 的现代浏览器打开 `Skybreak.html`。无需安装或联网。老玩家请先看[清单迁移步骤](vector/README.md#换版本前保留资产)，再更换文件。
 
-![港区基地高清档实机画面](vector/phase6/base.jpg)
+**干员模型更新**　点「干员」选择角色，再点画面下方「近看」。拖动可查看脸部、耳机、背架和枪械，点「检视」看握枪动作，点「复位」回到初始机位。八人沿用原来的技能、装备和资产。
+
+![雷霆在机库内的实时近景](vector/phase6/portrait/role0.jpg)
+
+[八人近景](vector/phase6/portrait/) · [全身和基地](vector/phase6/portrait/base.jpg) · [测试 6 首版对照](vector/phase6/TESTS.md)
 
 - 拖动干员转身，滚轮或双指推近。选「干员 → 白鸮 → 进入能力演练」，按两次 **U** 放下急救信标，观察血量变化。
 - 在「仓库」查实物短编号。到「市场」补弹、买配件，再试装或投保。「黑潮撤离」的正式局会改变仓库，手填种子只用于复试。

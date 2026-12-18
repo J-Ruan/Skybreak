@@ -1,8 +1,16 @@
 # SKYBREAK · 破空行动测试6 · 港区基地
 
-**[离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.html)　[实机截图与复测](phase6/TESTS.md)　[开发交接](HANDOFF.md)
+**[离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.html)　[近景与复测](phase6/portrait/)　[首版记录](phase6/TESTS.md)　[开发交接](HANDOFF.md)
 
 解压后用启用硬件加速、支持 WebGL 的浏览器打开 `Skybreak.html`。推荐桌面横屏，设置中可开「高清」查看地面实时倒影，或开「低动态大厅」。开声需要先点一次界面。
+
+### 八人近景更新
+
+打开「干员」后选择一人，点「近看」。拖动或按左右方向键转身，滚轮、双指或上下方向键连续变焦。再次点「近看」或「复位」退出特写。可先看雷霆眨眼、幽灵转头和白鸮抬枪，再转到机械师背面查看工具臂。选择干员会保存当前人选，单纯调整镜头不会改变资产。
+
+![实时近景](phase6/portrait/role2.jpg)
+
+从测试 6 首版升级时，建议先在原页面用「仓库 → 账单 / 备份」导出清单，保留原文件副本。新旧页面共用账本格式，存储能否直接沿用取决于浏览器和路径。
 
 ## 换版本前保留资产
 
@@ -19,7 +27,7 @@
 - **交易和试用**　点击可出售的战利品，核对短编号、余弹、附件与实收，再确认出售。没带回枪就用开户的 10,000 币到武器商买 SCAR-L。裸枪无弹，买步枪弹后回仓库点「装满」。买 4 倍镜并安装至相应短编号，或用「补齐工坊缺件」按保存的方案购买缺件。可存三套整备并复用上次装备。试枪走副本，B 调试、Tab 看报告，仓库不扣弹。
 - **投保出战**　将自有枪加入出战再点投保，SCAR-L 保费 240，正式入场才扣。进入出发清单核对装备、总重、投保和风险，留空种子出发。若阵亡或超时，回基地时按原编号返还一次空枪身或残余耐久防具。弹药、配件、主动丢弃、放弃与中断不赔。成功撤出按实际状态带回。
 
-![白鸮手持 17 发带镜 SCAR-L](phase6/scope.jpg)
+[测试 6 首版实机存证 · 白鸮手持 17 发带镜 SCAR-L](phase6/scope.jpg)
 
 ## 八人演练
 

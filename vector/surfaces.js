@@ -224,10 +224,18 @@ function lighting(scene){
       void main(){
         vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;
         vec2 q=wp.xz;
+        vec2 uvDeck=.5+vec2(q.x,-q.y)/54.;
+        vec2 dx=dFdx(uvDeck),dy=dFdy(uvDeck),cx=dFdx(tex),cy=dFdy(tex);
+        float edgeDist=max(abs(q.x),abs(q.y))-27.;
+        float seam=clamp(fwidth(edgeDist)*.65,.015,.36);
         if((abs(q.y+33.)<5. && min(abs(q.x),abs(abs(q.x)-40.))<2.) ||
            (abs(q.y+51.)<5. && min(abs(q.x),abs(q.x+40.))<2.) ||
            (abs(q.y+59.)<5. && abs(q.x+50.)<2.)) discard;
-        vec3 base=max(abs(q.x),abs(q.y))<27.?texture2D(paint,.5+vec2(q.x,-q.y)/54.).rgb:texture2D(cityMap,tex).rgb;
+        // Compute gradients in uniform flow, before deck cutouts and the UV seam.
+        vec3 base;
+        if(edgeDist<-seam)base=textureGrad(paint,uvDeck,dx,dy).rgb;
+        else if(edgeDist>seam)base=textureGrad(cityMap,tex,cx,cy).rgb;
+        else base=mix(textureGrad(paint,uvDeck,dx,dy).rgb,textureGrad(cityMap,tex,cx,cy).rgb,smoothstep(-seam,seam,edgeDist));
         float mid=texture2D(dust,q*.157).r;
         float broad=texture2D(dust,vec2(q.x+.52*q.y,q.y-.52*q.x)*.049).r;
         float fine=texture2D(dust,q*.76).r;

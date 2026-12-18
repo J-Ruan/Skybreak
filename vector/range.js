@@ -22,6 +22,7 @@ function makeBay(){
     const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}));m.position.set(x,y,z);sc.add(m)
   }
   panel(0,-.18,-43,26,.36,120,0x535e66,true);
+  const strokes=[];
   const deck=canvasMap(512,2048,a=>{
     a.fillStyle='#485360';a.fillRect(0,0,512,2048);
     a.globalAlpha=.25;
@@ -50,14 +51,14 @@ function makeBay(){
   sign(0,6,-98.45,'黑 潮   /   05',11,2.4);
   for(let i=0;i<30;i++){
     const z=14-i*4;
-    panel(0,.006,z,24,.01,.048,slate);
+    strokes.push([0,.006,z,24,.048,slate]);
     for(const k of [-1,1]){
       panel(k*9,2.65,z,.38,5.3,4,i%2?0x3e5c65:0x4e6671,true);
       panel(k*8.73,2.5,z,.24,5,.29,slate);
       panel(k*8.54,3.96,z,.09,.18,3.55,teal);
       panel(k*8.6,.41,z,.38,.75,3.93,0x25384c);
-      panel(k*5,.02,z,.095,.02,3.82,0xffaa22);
-      panel(k*2.8,.02,z,.04,.02,3.9,0xb5bdba);
+      strokes.push([k*5,.008,z,.095,3.82,0xffaa22]);
+      strokes.push([k*2.8,.008,z,.04,3.9,0xb5bdba]);
       if(i%3===0){
         panel(k*8.66,6.4,z,.29,5,.29,steel);
         panel(k*8.1,6.2,z,1.25,.13,.16,steel);
@@ -70,16 +71,17 @@ function makeBay(){
       panel(0,5,z,6,.08,.29,0xf7ddac)
     }
   }
-  for(let i=0;i<54;i++)panel(i*.32-8.5,.026,10,.19,.025,.48,i%2?yellow:slate);
+  for(let i=0;i<54;i++)strokes.push([i*.32-8.5,.01,10,.19,.48,i%2?yellow:slate]);
   for(const d of distances){
     const z=10-d;
     for(const k of [-1,1]){
       panel(k*5,1.5,z,.12,3,.16,steel);
       sign(k*5,2.6,z+.15,d+' M',2.7,.75)
     }
-    panel(0,.03,z,10,.01,.11,0xff8d28)
+    strokes.push([0,.009,z,10,.11,0xff8d28])
   }
-  for(let i=-4;i<=4;i++)panel(i*2,.02,-42,.03,.015,106,0x35444b);
+  for(let i=-4;i<=4;i++)strokes.push([i*2,.007,-42,.03,106,0x35444b]);
+  sc.add(roadPaint("bay-lines",strokes));
   const batch=new T.InstancedMesh(cube,new T.MeshStandardMaterial({roughness:.76}),blocks.length);
   blocks.forEach(([x,y,z,w,h,d,tint],i)=>{
     batch.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));batch.setColorAt(i,new T.Color(tint))

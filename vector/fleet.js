@@ -185,6 +185,17 @@ const fleet=(()=>{
    if(group){group.removeFromParent();group=null;navVersion++}
    s.driver=near=choice=null;s.board=hold=0;cars.length=0;document.body.classList.remove('driving')
  }
+ let paint9;
+ function yardMarkings(){
+   if(paint9)return paint9;
+   const rows=[];
+   for(const [x,z] of [[-24,11],[40,10]])for(let i=0;i<27;i++)for(const side of [-1,1]){
+     const t=z-i,plate=x===40&&t<=-10.175?round((-10.5-t)/.65):-1;
+     const lift=plate<0?0:min(5,plate+1,15-plate)*.04;
+     rows.push([x+side*1.43,.04+lift,t,.084,i%5?.27:.72,i<20?ivory:fire,.02,0,x===-24&&side<0&&t===7?.11:0])
+   }
+   return paint9=roadPaint('yard-paint',rows)
+ }
  function reset(seed){
    clear();if(s.team||s.lab&&!s.lab.yard||s.mode==='classic'&&!s.advance)return;
    group=new T.Group();scene.add(group);
@@ -201,12 +212,11 @@ const fleet=(()=>{
        }
      }))
    }
-   if(s.lab)group.add(batch('yard-lines',b=>{
+   if(s.lab)group.add(yardMarkings(),batch('yard-lines',b=>{
      for(const [x,start] of [[-24,11],[40,10]]){
        for(const [z,c] of [[start,teal],[start-20,fire],[start-25,ivory]]){
          for(let i=-2;i<=2;i++)b(x+i*.55,x===40&&z<0?.23:.031,z,.46,.013,.22,c)
        }
-       for(let i=0;i<27;i++)for(let a of [-1,1])b(x+a*1.43,.03,start-i,.084,.02,i%5?.27:.72,i>=20?fire:ivory)
      }
    },light));
    plume||=new T.SpriteMaterial({map:glyph,depthWrite:false,transparent:true,color:0x45484a,opacity:.47});
@@ -299,10 +309,11 @@ const fleet=(()=>{
      if(!materialHit(a,dir.normalize(),length,null,false,nearby(a).filter(b=>b.car!==v)))return at
    }
  }
+ const exitLimit=3;
  function leave(){
    const v=s.driver;
    if(!v)return;
-   if(abs(v.speed)>.85)return notice('先刹停 · 低于 3 km/h 离车');
+   if(abs(v.speed)*3.6>=exitLimit)return notice('先刹停 · 低于 '+exitLimit+' km/h 离车');
    const pos=exitSpot(v,true);
    if(!pos)return notice('门侧被挡 · 倒车或长按手刹拖移');
    sortie.trace(4,pos);s.driver=null;v.speed=v.throttle=v.steer=v.slip=0;v.lights=false;
@@ -322,7 +333,7 @@ const fleet=(()=>{
    if(!v||s.driver||v!==closest())return false;
    resetInput();abilityKit.abort();p.supply=G.hold=null;p.interact=0;p.melee=p.inspect=p.aim=p.sprint=0;
    if(s.mission)s.mission.hold=0;
-   s.driver=v;v.lights=s.climate.night>.53;v.cam=0;v.viewX=v.viewY=0;s.run.port.boards++;sortie.trace(3);
+   s.driver=v;v.remainder=0;v.lights=s.climate.night>.53;v.cam=0;v.viewX=v.viewY=0;s.run.port.boards++;sortie.trace(3);
    seat(v);document.body.classList.add('driving');Sound.weather('shunt',.42);notice(document.body.classList.contains('touch')?'按住油门 · 停稳后离车':'W S 行驶　空格手刹　O 离车');return true
  }
  function seat(v){
@@ -420,7 +431,14 @@ const fleet=(()=>{
      if(hold>=.42-1e-7){enter(near);hold=0}
    }
    s.board=hold/.42;
-   if(s.driver)drive(s.driver,dt)
+   // Keep tyre drag, scrape damping, contact cooldown and travel on the
+   // original 100 Hz calibration even when the browser runs at 144 Hz.
+   const seat=s.driver;
+   if(!seat)return;
+   seat.remainder+=dt;
+   while(seat.remainder>=.01-1e-10&&s.driver===seat){
+     seat.remainder-=.01;drive(seat,.01)
+   }
  }
  function view(){
    const v=s.driver;if(!v)return;
@@ -466,5 +484,5 @@ const fleet=(()=>{
      }
    }
  }
- return {cars,specs,reset,clear,action,look,tick,draw,view,closest,enter,leave,exitSpot,hurtCar,ray,visible,contact,touches,overlapsCar,push,transform,publish,check}
+ return {cars,specs,exitLimit,reset,clear,action,look,tick,draw,view,closest,enter,leave,exitSpot,hurtCar,ray,visible,contact,touches,overlapsCar,push,transform,publish,check}
 })();

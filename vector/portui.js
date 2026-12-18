@@ -74,7 +74,7 @@ const portUI=(()=>{
    const compact=W<870;
    let line=climate.names[w.id];
    if(v){
-     line+='　'+v.name+'　'+round(abs(v.speed)*3.6)+' km/h'+(v.speed<0?' R':'')+'　'+v.hp+'/'+v.max;
+     line+='　'+v.name+'　'+(abs(v.speed)*3.6).toFixed(abs(v.speed)*3.6<fleet.exitLimit+1?2:0)+' km/h'+(v.speed<0?' R':'')+'　'+v.hp+'/'+v.max;
      if(v.lights)line+=' ◉';
      if(!l)line+='　HP '+Math.ceil(p.hp);
      const fault=!v.hp?'动力失效':v.tyre?'轮胎受损':!v.glass?'前窗碎裂':v.hp<v.max*.48?'引擎受损':'';

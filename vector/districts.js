@@ -333,6 +333,12 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
   rooms.push({x:40,z:-70,w:12,d:11,h:9});
   slab(28,52,-81,-59,9,steel);
   box(40,.005,-70,23.96,.01,21.9,0x58626a);
+  const aisle=[];
+  for(const k of [-1,1]){
+    aisle.push([40,.014,-70+k*1.9,23,.14,yellow],[40+k*1.88,.016,-70,.12,21,pearl]);
+    for(let j=0;j<26;j++)aisle.push([29+j*.87,.018,-70+k*2.15,.32,.17,pearl])
+  }
+  owner.shell.add(roadPaint('foundry-lines',aisle));
   for(let k of [-1,1]){
     solid(40+k*9.3,4.52,-70,2.8,.42,21.7,steel);
     facade(40,-70+k*11,0,false,k,24,9,true,true,fire);
@@ -365,9 +371,6 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
   ammo(47,0,-64);
   detail(()=>{
     for(let k of [-1,1]){
-      box(40,.034,-70+k*1.9,23,.018,.14,yellow);
-      box(40+k*1.88,.035,-70,.12,.02,21,pearl);
-      for(let j=0;j<26;j++)box(29+j*.87,.04,-70+k*2.15,.32,.023,.17,pearl);
       for(let j=0;j<8;j++)box(40,4+j*.31,-70+k*10.73,20,.16,.19,navy);
       for(let j=0;j<5;j++)emit(40+k*11.63,6.87,-78+j*4,.1,.8,3,0xffe0a6)
     }

@@ -1,0 +1,15 @@
+PASS 1366 768 Enter cover ms 4384.39999999851 entry to live ms 12890.89999999851
+immediate 1366 {'panel': 'archive', 'opened': True} []
+PASS visible archive 1366
+PASS 390 844 tap cover ms 3100.3000000044703 entry to live ms 14809.60000000149
+immediate 390 {'panel': 'archive', 'opened': True} []
+PASS visible archive 390
+PASS 844 390 double cover ms 4268.79999999702 entry to live ms 11028.79999999702
+immediate 844 {'panel': 'archive', 'opened': True} []
+PASS visible archive 844
+PASS 1600 900 Space cover ms 4225.9000000059605 entry to live ms 22501.30000000447
+immediate 1600 {'panel': 'archive', 'opened': True} []
+PASS visible archive 1600
+['PASS duplicate real previous day & quota failure', 2]
+['PASS double tab, retry, restore x2', 10100, 150]
+PASS in-flight recovery after entry only, two reloads

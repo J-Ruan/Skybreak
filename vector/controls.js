@@ -56,7 +56,7 @@ function openScreen(id){
     for(let [k,v] of [['reduced','低动态大厅'],['mute','全部静音'],['shake','镜头晃动与车辆悬挂'],['assist','触屏与键盘辅助瞄准']]){
       words+='<label class="row">'+v+'<input type="checkbox" data-opt="'+k+'" '+(pref[k]?'checked':'')+'></label>'
     }
-    words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('back','完成',true)
+    words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('diagnose9','下载画面诊断 · 不含存档')+btn('back','完成',true)
   }
   if(id==='chart')words+=commandMap(state==='menu');
   if(id==='guide'){
@@ -170,6 +170,16 @@ function fullscreen(){
 function act(key){
   if(state==='loading')return;
   Sound.unlock();
+  if(key==='diagnose9'){
+    const ctx=display?.getContext();
+    const data={version:VERSION_NUMBER,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
+      buffer:ctx&&[ctx.drawingBufferWidth,ctx.drawingBufferHeight],depth:ctx?.getParameter(ctx.DEPTH_BITS),
+      msaa:ctx?.getContextAttributes()?.antialias,eye:camera?.position.toArray(),angles:camera?.rotation.toArray(),
+      fov:camera?.fov,scale:density,weather:s.climate?.id,wet:s.climate?.wet,time:s.time,seat:s.driver?.cam};
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download='skybreak-visual-9.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
+  }
   if(modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
@@ -373,7 +383,7 @@ $$('[data-touch]').forEach(button=>{
     button.classList.toggle('pressed',key==='aim'&&p.zoom)
   })
 });
-let samples=0,cost=0;
+let samples=0,cost=0,rescaleAfter=0;
 function loop(now){
   const elapsed=max(0,(now-lastFrame)*.001);lastFrame=now;
   const dt=min(.13,elapsed);
@@ -386,7 +396,7 @@ function loop(now){
       if(samples>42){
         const avg=cost/samples;
         const newDensity=clamp(density+(avg>.033?-.085:avg<.019?.04:0),low?.89:.82,1);
-        if(newDensity!==density){density=newDensity;resize()}
+        if(newDensity!==density&&now>=rescaleAfter){density=newDensity;resize();rescaleAfter=now+2300}
         samples=cost=0
       }
     }

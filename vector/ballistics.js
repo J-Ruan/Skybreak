@@ -192,7 +192,7 @@ function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||
   let distance=length+.0001,wall=null,exit=0,normal=null;
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){
-    if(ignored===b||b.off)continue;
+    if(ignored===b||b.off||ignored&&b.car===ignored)continue;
     if(b.car){
       const h=fleet.ray(b,origin,dir,distance);
       if(h){distance=h.distance;exit=h.exit;normal=h.normal;wall=b}
@@ -296,7 +296,7 @@ function rounds(dt){
     }else if(cover){
       portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,'player');
       if(s.lab)labWall(f,cover,end);
-      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82);
+      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic);
       if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;
         f.pos.copy(end).addScaledVector(dir,.004);continue

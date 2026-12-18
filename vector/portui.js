@@ -31,7 +31,7 @@ const portUI=(()=>{
  function yard(){
    const l=s.lab;
    sheet('lab','港务试车场　/　免费演练',
-     '<p>蓝线起步，橙线刹停。沿车道冲破围栏，观察同一处缺口。巡逻车起点北侧有低窗和木板，向南看三种箱体状态。</p>'+
+     '<p>蓝线起步，橙线刹停。皮卡道有凸起的地磅。沿车道冲破围栏，观察同一处缺口。巡逻车起点北侧有低窗和木板，向南看三种箱体状态。</p>'+
      '<label class="row">天气与时段<select id="demoSky">'+climate.options()+'</select></label>'+
      btn('port8sky','应用天气')+btn('port8demo','巡逻车起点')+btn('port8truck','皮卡起点')+btn('port8reset','复位试车场',true)+
      '<p>长按 O 上车，W / S 油门与倒车，A / D 转向，空格制动，T 切镜头，N 车灯，停稳按 O 离车。长按手刹并前进或后退可拖移受困残骸。</p>'+
@@ -75,9 +75,11 @@ const portUI=(()=>{
    let line=climate.names[w.id];
    if(v){
      line+='　'+v.name+'　'+round(abs(v.speed)*3.6)+' km/h'+(v.speed<0?' R':'')+'　'+v.hp+'/'+v.max;
-     if(v.lights)line+='　◉';
+     if(v.lights)line+=' ◉';
+     if(!l)line+='　HP '+Math.ceil(p.hp);
      const fault=!v.hp?'动力失效':v.tyre?'轮胎受损':!v.glass?'前窗碎裂':v.hp<v.max*.48?'引擎受损':'';
-     line+='<br>'+(s.msgT?s.msg:(fault?fault+'　':'')+(compact?'停稳离车':'空格制动　T 视角　N 车灯　O 离车'))+
+     const note=s.msgT?escapeText(s.msg):(compact?'停稳离车':'空格制动　T 视角　N 车灯　O 离车');
+     line+='<br>'+(fault?fault+'　':'')+note+
        '<i style="width:'+100*v.hp/v.max+'%"></i>'
    }else if(near)line+='　'+near.name+'　'+(s.board?round(s.board*100)+' %':'长按 O 上车');
    else if(l?.yard)line+='　B 设置 · '+round(s.run.port.metres)+' m';

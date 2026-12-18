@@ -35,7 +35,7 @@ with rig() as (t,js,snap):
      for(const [i,d] of [10,25,45].entries()){
        resetGame('raid',{seed:0,load:[],practice:true,weather:id});clearObjects();
        p.pos.set(-58,0,-56);p.eye.set(-58,1.72,-56);
-       spawn('r',new V(-58,1.2,-56-d));
+       postGuard(new V(-58,0,-56-d));
        const e=enemies[0],b=e.ai||groundAI.init(e);e.facing=0;e.age=4;b.fire=0;
        const at=e.pos.clone();groundAI.observe(e,b);
        const seen=b.visible;
@@ -53,6 +53,18 @@ with rig() as (t,js,snap):
   js(f'climate.reset(0,{id})')
   snap(name)
  js("p.aim=1;pref.flash='off';climate.reset(0,9)");snap('scope')
+ print(js('''()=>{
+    Sound.unlock();Sound.set(1,0);Sound.quiet();
+    for(let i=0;i<100;i++)Sound.weather('plop8');
+    const limited=Sound.portNodes();
+    Sound.set(0,0);Sound.weather('thunder');
+    expect8(limited===12&&Sound.portNodes()===9,'mute');
+    town.blackout=3;climate.reset(0,7);render(.016);
+    const lamp=portDamage.list.find(o=>o.type===3);
+    expect8(!lamp.lamp.visible,'power');
+    return ['PASS power loss, rain node limit, mute',limited,Sound.portNodes()]
+ }'''))
+ snap('blackout')
  js("p.aim=0;pause()")
  assert js("()=>{const w=JSON.stringify(s.climate);loop(performance.now()+9000);return state==='paused'&&w===JSON.stringify(s.climate)}")
  print('PASS paused clock')

@@ -30,6 +30,20 @@ const climate=(()=>{
     if(at.y<-.15)return true;
     return nearby(at).some(b=>!b.off&&!b.car&&b.lo>at.y+.01&&overlaps(b,at,0))
   }
+  // The same shallow patches drive the shader, low splashes and the local rain bed.
+  const pool=(x,z)=>sin(x*1.34+z*.27)+sin(z*1.81-x*.36)>1.16;
+  function drops(c){
+    if(c.rain<.1||s.time<(c.dropAt||0))return;
+    const i=floor(s.time*100);
+    c.dropAt=s.time+.094+portRand(313,i)*.15;
+    const x=p.pos.x+portRand(127,i)*3-1.5,z=p.pos.z+portRand(733,i)*3-1.5;
+    let top=0,metal=false;
+    for(const b of nearby({x,z}))if(!b.off&&b.h>top&&abs(x-b.x)<b.w&&abs(z-b.z)<b.d){
+      top=b.h;metal=!!b.car||b.material==='steel'||b.weigh
+    }
+    const id=metal?'plink8':!top&&c.wet>.5&&pool(x,z)?'plop8':'drop8';
+    Sound.weather(id,c.rain*(1-.82*c.indoor)*(s.msgT||s.callTime?.022:.053),.76+.51*portRand(513,i))
+  }
   function step(dt){
     const c=s.climate;
     const t=s.time-c.start,idx=min(c.ids.length-1,c.classic?max(0,s.wave-1):floor((t+.00001)/24));
@@ -49,6 +63,7 @@ const climate=(()=>{
     c.night=clamp((c.time-1));c.noise=c.rain*(1-c.indoor*.82);
     c.visibility=(1-.5*c.fog-.067*c.rain)*(1-.24*c.night);
     c.gust=c.wind*(.85+.15*sin(s.time*.83));
+    drops(c);
     c.flash=max(0,c.flash-2.8*dt);
     if(c.storm>.7&&s.time>=c.next){
       const n=portRand(c.seed,4701+floor(s.time));
@@ -110,13 +125,17 @@ const climate=(()=>{
       const key=cellId(x,z);
       let list=binsRain.get(key);
       if(!list){list=nearby({x,z});binsRain.set(key,list)}
-      let top=0;
-      for(const b of list)if(!b.off&&b.h>top&&abs(x-b.x)<b.w+.105&&abs(z-b.z)<b.d+.035)top=b.h;
+      let top=0,steel=false;
+      for(const b of list)if(!b.off&&b.h>top&&abs(x-b.x)<b.w+.105&&abs(z-b.z)<b.d+.035){
+        top=b.h;steel=!!b.car||b.material==='steel'
+      }
       if(y<top)continue;
       const len=.24+.26*portRand(111,i);
       arr[j++]=x;arr[j++]=y;arr[j++]=z;
       if(y-top<len){
-        arr[j-2]=top+.026;arr[j++]=x+.078*sin(i*3);arr[j++]=top+.08;arr[j++]=z+.06*cos(i)
+        const water=!top&&c.wet>.5&&pool(x,z);
+        arr[j-2]=top+.026;arr[j++]=x+(water?.2:.078)*sin(i*3);
+        arr[j++]=top+(water?.03:steel?.13:.08);arr[j++]=z+.06*cos(i)
       }else{arr[j++]=x+len*.21*c.gust;arr[j++]=y-len;arr[j++]=z+.023}
     }
     lines.geometry.setDrawRange(0,j/3);lines.geometry.attributes.position.needsUpdate=true

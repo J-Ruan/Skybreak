@@ -9,6 +9,7 @@ root = Path(__file__).resolve().parent
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=which('chromium'))
     t = browser.new_page(offline=True, viewport={'width': 1280, 'height': 720})
+    t.set_default_timeout(90000)  # allow first WebGL shader compilation under shared CI load
     errors = []
     t.on('pageerror', lambda e: errors.append(str(e)))
     t.on('console', lambda e: errors.append(e.text[:300]) if e.type == 'error' else None)

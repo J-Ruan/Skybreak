@@ -173,7 +173,7 @@ window.makeImpacts=function(scene){
   };
   const white=[1,1,1],gold=[1,.76,.47],ember=[1,.48,.23],cold=[.61,.86,1];
   const up=new V(0,1,0),right=new V(1,0,0),n=new V(),u=new V(),v=new V();
-  function hit(point,normal,material,strength=1){
+  function hit(point,normal,material,strength=1,stampable=true){
     n.copy(normal);
     if(!n.lengthSq())n.copy(up);else n.normalize();
     u.crossVectors(Math.abs(n.y)>.86?right:up,n).normalize();v.crossVectors(n,u);
@@ -182,7 +182,7 @@ window.makeImpacts=function(scene){
     const metal=material==='steel'||material==='armor';
     const glass=material==='glass',cloth=material==='cloth',wet=material==='deck';
     const scale=Math.min(1.5,Math.max(.6,Math.sqrt(strength)));
-    if(id>=0){
+    if(stampable&&id>=0){
       const d=(.145+.05*random())*scale;
       const stamp=marks.spawn(id,point,n,white,d,17+random()*6,.965);
       const x=Math.cos(stamp.angle)*d,y=Math.sin(stamp.angle)*d;

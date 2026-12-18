@@ -6,7 +6,7 @@ from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor
 root=Path(__file__).resolve().parents[1]
 old='fronts runs profile7 port extraction hangar voyage cycles7 portraits team game cast gear ui7 resilience story7 account review7 operators faults icons assets passives restore touch missions7 range progress7 contracts modes honors7 seeds continuity7 balance audit loot hold bay'.split()
-new='review8 entry8 climate8 drive8 damage8 vehicle8 journey8 cycles8 perf8'.split()
+new='review8 entry8 climate8 drive8 damage8 vehicle8 journey8 forecast8 transfer8 cycles8 perf8'.split()
 def package():
  for line in Path('phase8/SHA256SUMS').read_text().splitlines():
   expect,file=line.split()
@@ -25,7 +25,7 @@ if __name__=='__main__':
  args=parser.parse_args()
  package()
  if args.package:sys.exit()
- for ref in ['421f845','d42a7f5']:
+ for ref in ['421f845','d42a7f5','88085e9']:
   subprocess.check_call(['git','cat-file','-e',ref+':vector/Skybreak.html'])
  suites=args.suites or old+new
  if suites==['legacy']:suites=old

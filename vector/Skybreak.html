@@ -1365,7 +1365,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   let rain8,tyre,motor,rev;
   const clips=new Set();
   function weather(id,level=.45,rate=1){
-    if(!ctx||!fxLevel||clips.size>=9||!bank[id])return;
+    if(!ctx||!fxLevel||clips.size>=(id==='drop8'||id==='plink8'||id==='plop8'?3:9)||!bank[id])return;
     const clip=note(space[6],id,ctx.currentTime,level,rate);
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
@@ -1381,6 +1381,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     motor.connect(filter(vol,'lowpass',240));motor.start();
     let rumble=0;
     make('thunder',2.9,t=>exp(-1.33*t)*((rumble=rumble*.956+random()*.22)+.24*sin(tau*46*t+sin(32*t))));
+    make('drop8',.08,t=>exp(-72*t)*random());
+    make('plink8',.14,t=>exp(-47*t)*(.38*random()+.68*sin(t*14660)+.31*sin(t*8420)));
+    make('plop8',.12,t=>exp(-37*t)*(.23*random()+sin(t*(2380+17500*t))));
     make('glass',.58,t=>exp(-9*t)*(random()*.49+.3*sin(t*15311)+.28*sin(t*9911))+exp(-5*t)*sin(t*22324)*.19);
     make('shunt',.35,t=>exp(-17*t)*(.7*random()+sin(400*t+sin(t*240))));
     make('rattle',.26,t=>exp(-24*t)*(.64*random()+.4*sin(t*4190)));
@@ -1503,6 +1506,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }
   function set(f, m) {
     fxLevel = unit(f);
+    if(!fxLevel&&ctx)quiet();
     musicLevel = unit(m);
     if (!ctx) return;
     glide(fx.gain, fxLevel,.018);
@@ -4873,7 +4877,10 @@ function lighting(scene){
         float fine=texture2D(dust,q*.76).r;
         float wet=smoothstep(.27,.51,broad*.85+mid*.48-.11*fine);
         bool shed=abs(q.y+70.)<11.99&&abs(q.x-40.)<12. || min(abs(q.y+104.),abs(q.y+138.))<10.&&min(abs(q.x+40.),abs(q.x))<12.;
-        if(!shed)wet=mix(wet,clamp(.38+wet+.32*mid,0.,1.),rainFilm);
+        if(!shed&&rainFilm>.001){
+          float patch8=smoothstep(.96,1.29,sin(q.x*1.34+q.y*.27)+sin(q.y*1.81-q.x*.36));
+          wet=mix(wet,clamp(.22+wet+.23*mid+.38*patch8,0.,1.),rainFilm);
+        }
         float flecks=(mid-.39)*1.2+(fine-.42)*.71;
         float light=clamp(dot(base,vec3(.41,.39,.2))*1.9-.19,.1,1.);
         vec3 albedo=base*(.71+flecks*.68+.42*broad);
@@ -8556,7 +8563,7 @@ window.makeImpacts=function(scene){
   };
   const white=[1,1,1],gold=[1,.76,.47],ember=[1,.48,.23],cold=[.61,.86,1];
   const up=new V(0,1,0),right=new V(1,0,0),n=new V(),u=new V(),v=new V();
-  function hit(point,normal,material,strength=1){
+  function hit(point,normal,material,strength=1,stampable=true){
     n.copy(normal);
     if(!n.lengthSq())n.copy(up);else n.normalize();
     u.crossVectors(Math.abs(n.y)>.86?right:up,n).normalize();v.crossVectors(n,u);
@@ -8565,7 +8572,7 @@ window.makeImpacts=function(scene){
     const metal=material==='steel'||material==='armor';
     const glass=material==='glass',cloth=material==='cloth',wet=material==='deck';
     const scale=Math.min(1.5,Math.max(.6,Math.sqrt(strength)));
-    if(id>=0){
+    if(stampable&&id>=0){
       const d=(.145+.05*random())*scale;
       const stamp=marks.spawn(id,point,n,white,d,17+random()*6,.965);
       const x=Math.cos(stamp.angle)*d,y=Math.sin(stamp.angle)*d;
@@ -11303,7 +11310,7 @@ function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||
   let distance=length+.0001,wall=null,exit=0,normal=null;
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){
-    if(ignored===b||b.off)continue;
+    if(ignored===b||b.off||ignored&&b.car===ignored)continue;
     if(b.car){
       const h=fleet.ray(b,origin,dir,distance);
       if(h){distance=h.distance;exit=h.exit;normal=h.normal;wall=b}
@@ -11407,7 +11414,7 @@ function rounds(dt){
     }else if(cover){
       portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,'player');
       if(s.lab)labWall(f,cover,end);
-      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82);
+      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic);
       if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;
         f.pos.copy(end).addScaledVector(dir,.004);continue
@@ -11779,14 +11786,14 @@ function finish(victory){
 function addScore(n){s.score+=round(n*s.bonus)}
 // Ray / deck geometry query common to shots, markers and obstacle avoidance.
 const rayStart=new V(),rayCenter=new V();
-function freeRay(origin,dir,far){
+function freeRay(origin,dir,far,ignoreCar=null){
   // The four metre padding on each spatial bin covers a centred 8 m
   // segment. Long sight lines visit only the bins they traverse.
   for(let start=0;start<far;start+=8){
     const span=min(far-start,8);
     rayStart.copy(origin).addScaledVector(dir,start);
     rayCenter.copy(rayStart).addScaledVector(dir,span*.5);
-    const t=materialHit(rayStart,dir,span,null,true,nearby(rayCenter));
+    const t=materialHit(rayStart,dir,span,ignoreCar,true,nearby(rayCenter));
     if(t<span)return start+t
   }
   return far
@@ -17472,6 +17479,20 @@ const climate=(()=>{
     if(at.y<-.15)return true;
     return nearby(at).some(b=>!b.off&&!b.car&&b.lo>at.y+.01&&overlaps(b,at,0))
   }
+  // The same shallow patches drive the shader, low splashes and the local rain bed.
+  const pool=(x,z)=>sin(x*1.34+z*.27)+sin(z*1.81-x*.36)>1.16;
+  function drops(c){
+    if(c.rain<.1||s.time<(c.dropAt||0))return;
+    const i=floor(s.time*100);
+    c.dropAt=s.time+.094+portRand(313,i)*.15;
+    const x=p.pos.x+portRand(127,i)*3-1.5,z=p.pos.z+portRand(733,i)*3-1.5;
+    let top=0,metal=false;
+    for(const b of nearby({x,z}))if(!b.off&&b.h>top&&abs(x-b.x)<b.w&&abs(z-b.z)<b.d){
+      top=b.h;metal=!!b.car||b.material==='steel'||b.weigh
+    }
+    const id=metal?'plink8':!top&&c.wet>.5&&pool(x,z)?'plop8':'drop8';
+    Sound.weather(id,c.rain*(1-.82*c.indoor)*(s.msgT||s.callTime?.022:.053),.76+.51*portRand(513,i))
+  }
   function step(dt){
     const c=s.climate;
     const t=s.time-c.start,idx=min(c.ids.length-1,c.classic?max(0,s.wave-1):floor((t+.00001)/24));
@@ -17491,6 +17512,7 @@ const climate=(()=>{
     c.night=clamp((c.time-1));c.noise=c.rain*(1-c.indoor*.82);
     c.visibility=(1-.5*c.fog-.067*c.rain)*(1-.24*c.night);
     c.gust=c.wind*(.85+.15*sin(s.time*.83));
+    drops(c);
     c.flash=max(0,c.flash-2.8*dt);
     if(c.storm>.7&&s.time>=c.next){
       const n=portRand(c.seed,4701+floor(s.time));
@@ -17552,13 +17574,17 @@ const climate=(()=>{
       const key=cellId(x,z);
       let list=binsRain.get(key);
       if(!list){list=nearby({x,z});binsRain.set(key,list)}
-      let top=0;
-      for(const b of list)if(!b.off&&b.h>top&&abs(x-b.x)<b.w+.105&&abs(z-b.z)<b.d+.035)top=b.h;
+      let top=0,steel=false;
+      for(const b of list)if(!b.off&&b.h>top&&abs(x-b.x)<b.w+.105&&abs(z-b.z)<b.d+.035){
+        top=b.h;steel=!!b.car||b.material==='steel'
+      }
       if(y<top)continue;
       const len=.24+.26*portRand(111,i);
       arr[j++]=x;arr[j++]=y;arr[j++]=z;
       if(y-top<len){
-        arr[j-2]=top+.026;arr[j++]=x+.078*sin(i*3);arr[j++]=top+.08;arr[j++]=z+.06*cos(i)
+        const water=!top&&c.wet>.5&&pool(x,z);
+        arr[j-2]=top+.026;arr[j++]=x+(water?.2:.078)*sin(i*3);
+        arr[j++]=top+(water?.03:steel?.13:.08);arr[j++]=z+.06*cos(i)
       }else{arr[j++]=x+len*.21*c.gust;arr[j++]=y-len;arr[j++]=z+.023}
     }
     lines.geometry.setDrawRange(0,j/3);lines.geometry.attributes.position.needsUpdate=true
@@ -17686,7 +17712,8 @@ const portDamage=(()=>{
     [0,-35,-90,1],[1,-44,-89],[2,-20,-101],[3,-24,-111],[4,-20,-118],
     [0,0,-122],[1,9,-121],[2,19,-117],[3,22,-112],[4,24,-115],
     [1,-15,20,1],[0,8,21],[3,14,21],[4,26,21],[2,33,19],
-    [1,-53,-29],[0,-52,-35],[3,-55,-28],[4,-54,-31],[2,-55,-48]
+    [1,-53,-29],[0,-52,-35],[3,-55,-28],[4,-54,-31],[2,-55,-48],
+    [4,-18.6,-118]
   ];
   function model(o){
     const k=o.type,a=o.alt,tag='break'+k+Number(a),w=o.width,h=o.height;
@@ -17881,7 +17908,7 @@ const portDamage=(()=>{
 <script>
 // X points right and -Z is forward in vehicle space. No implicit link to escort IDs.
 const fleet=(()=>{
- const cars=[],specs=[
+ const cars=[],plates=[],specs=[
    {name:'巡逻车',w:.78,d:1.38,height:1.68,axle:1.86,wheel:.312,hp:180,top:12,reverse:3,drive:5.8,brake:8.4,lock:.61},
    {name:'港务皮卡',w:.96,d:2.04,height:1.92,axle:2.66,wheel:.371,hp:340,top:9,reverse:2.5,drive:3.9,brake:6.2,lock:.52}
  ];
@@ -18061,6 +18088,7 @@ const fleet=(()=>{
    cars.push(v);publish(v)
  }
  function clear(){
+   plates.forEach(portIndex.remove);plates.length=0;
    for(const v of cars)v.boxes.forEach(portIndex.remove);
    if(group){group.removeFromParent();group=null;navVersion++}
    s.driver=near=choice=null;s.board=hold=0;cars.length=0;document.body.classList.remove('driving')
@@ -18068,10 +18096,23 @@ const fleet=(()=>{
  function reset(seed){
    clear();if(s.team||s.lab&&!s.lab.yard||s.mode==='classic'&&!s.advance)return;
    group=new T.Group();scene.add(group);
+   if(s.lab){
+     // A signed 6% raised weighbridge. Small landing steps share the on-foot solver.
+     for(let i=0;i<15;i++){
+       const b={x:40,z:-10.5-i*.65,w:1.84,d:.325,lo:0,h:min(5,1+i,15-i)*.04,step:true,material:'steel',weigh:true};
+       plates.push(b);portIndex.put(b)
+     }
+     group.add(batch('weighbridge',b=>{
+       for(const a of plates){
+         b(a.x,a.h/2,a.z,3.68,a.h,.65,0x596872);
+         for(const d of [-1,1])b(a.x+d*1.68,a.h+.008,a.z,.23,.016,.33,yellow)
+       }
+     }))
+   }
    if(s.lab)group.add(batch('yard-lines',b=>{
      for(const [x,start] of [[-24,11],[40,10]]){
        for(const [z,c] of [[start,teal],[start-20,fire],[start-25,ivory]]){
-         for(let i=-2;i<=2;i++)b(x+i*.55,.031,z,.46,.013,.22,c)
+         for(let i=-2;i<=2;i++)b(x+i*.55,x===40&&z<0?.23:.031,z,.46,.013,.22,c)
        }
        for(let i=0;i<27;i++)for(let a of [-1,1])b(x+a*1.43,.03,start-i,.084,.02,i%5?.27:.72,i>=20?fire:ivory)
      }
@@ -18139,7 +18180,7 @@ const fleet=(()=>{
    if(s.driver===v)s.run.port.damage+=damage;
    if(where&&where.y-v.y<.61)v.tyre=min(1,v.tyre+n*.027);
    if(!v.hp){
-     v.lights=false;v.speed=v.throttle=0;v.tyre=1;
+     v.lights=false;v.speed=v.throttle=0;v.tyre=1;v.glass=0;v.boxes[1].off=true;
      nova(v.center,0xff9c45,1,.36);Sound.weather('shunt');
      if(v===s.driver){notice('动力失效 · 按 O 离车');hurt(23,v.center,'碰撞')}
    }
@@ -18168,6 +18209,7 @@ const fleet=(()=>{
  }
  function leave(){
    const v=s.driver;
+   if(!v)return;
    if(abs(v.speed)>.85)return notice('先刹停 · 低于 3 km/h 离车');
    const pos=exitSpot(v,true);
    if(!pos)return notice('门侧被挡 · 倒车或长按手刹拖移');
@@ -18189,7 +18231,7 @@ const fleet=(()=>{
    resetInput();abilityKit.abort();p.supply=G.hold=null;p.interact=0;p.melee=p.inspect=p.aim=p.sprint=0;
    if(s.mission)s.mission.hold=0;
    s.driver=v;v.lights=s.climate.night>.53;v.cam=0;v.viewX=v.viewY=0;s.run.port.boards++;sortie.trace(3);
-   seat(v);document.body.classList.add('driving');Sound.weather('shunt',.42);notice('W S 行驶　空格手刹　O 离车');return true
+   seat(v);document.body.classList.add('driving');Sound.weather('shunt',.42);notice(document.body.classList.contains('touch')?'按住油门 · 停稳后离车':'W S 行驶　空格手刹　O 离车');return true
  }
  function seat(v){
    p.pos.copy(transform(v,-.29,0));p.vel.set(0,0,0);
@@ -18208,14 +18250,14 @@ const fleet=(()=>{
    const at={x,z};
    if(abs(x)+abs(cos(a))*v.w+abs(sin(a))*v.d>edge||z-abs(sin(a))*v.w-abs(cos(a))*v.d<north||z+abs(sin(a))*v.w+abs(cos(a))*v.d>south)
      return {nx:abs(x)>edge-3?-Math.sign(x):0,nz:abs(x)>edge-3?0:z<0?1:-1};
-   let high=-Infinity,low=Infinity;
+   let high=-Infinity,low=Infinity,pitch=0;
    for(const sign of [-1,1])for(const side of [-1,1]){
      const q={x:x+side*cos(a)*v.w-sign*sin(a)*v.axle/2,z:z+side*sin(a)*v.w+sign*cos(a)*v.axle/2};
-     const y=floorHeight(q,.09,v.y,true);high=max(high,y);low=min(low,y)
+     const y=floorHeight(q,.09,v.y,true);high=max(high,y);low=min(low,y);pitch-=.5*sign*y/v.axle
    }
    if(high-low>.63||abs(high-v.y)>.28)return {nx:-v.sn,nz:v.c};
    for(const b of nearby(at)){
-     if(b.off||b.car===v||b.h<=high+.002||b.lo>=high+v.height)continue;
+     if(b.off||b.car===v||b.weigh||b.h<=high+.002||b.lo>=high+v.height)continue;
      const hit=contact(v,x,z,a,b);if(!hit)continue;
      if(b.part&&impact>3.8&&v.cool<=0){
        portDamage.hit(b.part,impact*(v.kind?23:17),'ram');
@@ -18236,7 +18278,7 @@ const fleet=(()=>{
      if(impact>2.8&&v.cool<=0&&!e.safe&&!e.player)strike(e,impact*(v.kind?19:14),false,true,null,'ram');
      return hit
    }
-   return {y:high}
+   return {y:high,pitch}
  }
  function drive(v,dt){
    v.cool=max(0,v.cool-dt);v.bump=max(0,v.bump-dt*3);v.noise-=dt;
@@ -18268,7 +18310,7 @@ const fleet=(()=>{
        if(hypot(dx,dz)<.32*abs(ds)||(hit=check(v,v.x+dx,v.z+dz,v.yaw,0)).y==null){v.speed=0;break}
        v.speed*=.97
      }else v.yaw=a;
-     v.x+=dx;v.z+=dz;v.y=hit.y;
+     v.x+=dx;v.z+=dz;v.y=hit.y;v.grade=damp(v.grade||0,hit.pitch,13,dt/steps);
      const moved=hypot(dx,dz);v.spin-=Math.sign(ds)*moved/v.wheel;
      s.run.port.metres+=moved;publish(v)
    }
@@ -18292,14 +18334,15 @@ const fleet=(()=>{
    const v=s.driver;if(!v)return;
    const wobble=pref.shake&&!pref.reduced?v.bump*.067+sin(v.spin*1.63)*min(.015,abs(v.speed)*.002):0;
    camera.position.y+=wobble;
-   camera.rotation.set(p.pitch,-p.yaw,-v.steer*.022+wobble*.13,'YXZ');
+   camera.rotation.set(p.pitch+(v.grade||0),-p.yaw,-v.steer*.022+wobble*.13,'YXZ');
    if(v.cam){
      const pivot=transform(v,0,0,v.height+.09),dir=new V(-sin(p.yaw),.38,cos(p.yaw)).normalize();
      let len=6.1;
      for(let x of [-.23,.23])for(let y of [-.15,.15]){
-       const at=pivot.clone().add(new V(x,y,0));len=min(len,freeRay(at,dir,6.1)-.32)
+       const at=pivot.clone().add(new V(x*cos(p.yaw),y,x*sin(p.yaw)));
+       len=min(len,freeRay(at,dir,6.1,v)-.32)
      }
-     if(len>1.25){camera.position.copy(pivot).addScaledVector(dir,len);camera.rotation.x=-.264+v.viewY*.56}
+     if(len>v.d+.26){camera.position.copy(pivot).addScaledVector(dir,len);camera.rotation.x=-.264+v.viewY*.56}
    }
  }
  function draw(){
@@ -18310,7 +18353,7 @@ const fleet=(()=>{
    for(const v of cars){
      const g=v.model;
      g.visible=v===s.driver||range(camera.position,v)<62;
-     g.position.set(v.x,v.y,v.z);g.rotation.y=-v.yaw;
+     g.position.set(v.x,v.y,v.z);g.rotation.set((v.grade||0)+(pref.shake&&!pref.reduced?.018*v.bump:0),-v.yaw,-.017*v.slip,'YXZ');
      if(!g.visible)continue;
      if(v.hp<v.max*.48&&smokeCount<16){
        for(let i=0;i<8;i++){
@@ -18369,7 +18412,7 @@ const portUI=(()=>{
  function yard(){
    const l=s.lab;
    sheet('lab','港务试车场　/　免费演练',
-     '<p>蓝线起步，橙线刹停。沿车道冲破围栏，观察同一处缺口。巡逻车起点北侧有低窗和木板，向南看三种箱体状态。</p>'+
+     '<p>蓝线起步，橙线刹停。皮卡道有凸起的地磅。沿车道冲破围栏，观察同一处缺口。巡逻车起点北侧有低窗和木板，向南看三种箱体状态。</p>'+
      '<label class="row">天气与时段<select id="demoSky">'+climate.options()+'</select></label>'+
      btn('port8sky','应用天气')+btn('port8demo','巡逻车起点')+btn('port8truck','皮卡起点')+btn('port8reset','复位试车场',true)+
      '<p>长按 O 上车，W / S 油门与倒车，A / D 转向，空格制动，T 切镜头，N 车灯，停稳按 O 离车。长按手刹并前进或后退可拖移受困残骸。</p>'+
@@ -18413,9 +18456,11 @@ const portUI=(()=>{
    let line=climate.names[w.id];
    if(v){
      line+='　'+v.name+'　'+round(abs(v.speed)*3.6)+' km/h'+(v.speed<0?' R':'')+'　'+v.hp+'/'+v.max;
-     if(v.lights)line+='　◉';
+     if(v.lights)line+=' ◉';
+     if(!l)line+='　HP '+Math.ceil(p.hp);
      const fault=!v.hp?'动力失效':v.tyre?'轮胎受损':!v.glass?'前窗碎裂':v.hp<v.max*.48?'引擎受损':'';
-     line+='<br>'+(s.msgT?s.msg:(fault?fault+'　':'')+(compact?'停稳离车':'空格制动　T 视角　N 车灯　O 离车'))+
+     const note=s.msgT?escapeText(s.msg):(compact?'停稳离车':'空格制动　T 视角　N 车灯　O 离车');
+     line+='<br>'+(fault?fault+'　':'')+note+
        '<i style="width:'+100*v.hp/v.max+'%"></i>'
    }else if(near)line+='　'+near.name+'　'+(s.board?round(s.board*100)+' %':'长按 O 上车');
    else if(l?.yard)line+='　B 设置 · '+round(s.run.port.metres)+' m';

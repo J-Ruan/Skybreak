@@ -19,8 +19,10 @@ with rig() as (t,js,snap):
   snap('chase'+str(i))
   t.keyboard.down('w')
   for n in range(4):
-   print('rolling',i,js('advance8(100);[v8.x,v8.z,v8.speed,v8.hp,s.run.port]'),flush=True)
+   print('rolling',i,js('advance8(100);[v8.x,v8.y,v8.z,v8.speed,v8.hp,s.run.port]'),flush=True)
+   if n==3 and i==1:assert js('v8.y>.15')
   t.keyboard.up('w');t.keyboard.down('Space');js('advance8(200)');t.keyboard.up('Space')
+  if i==1:assert js('v8.y===0')
   snap('brake'+str(i))
   print('braked',js('[v8.z,v8.speed,s.run.port.metres,v8.hp,portDamage.events]'),flush=True)
   assert js("v8.speed===0 && s.run.port.metres>16 && s.run.port.breaks[2]>0")

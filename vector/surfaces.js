@@ -233,7 +233,10 @@ function lighting(scene){
         float fine=texture2D(dust,q*.76).r;
         float wet=smoothstep(.27,.51,broad*.85+mid*.48-.11*fine);
         bool shed=abs(q.y+70.)<11.99&&abs(q.x-40.)<12. || min(abs(q.y+104.),abs(q.y+138.))<10.&&min(abs(q.x+40.),abs(q.x))<12.;
-        if(!shed)wet=mix(wet,clamp(.38+wet+.32*mid,0.,1.),rainFilm);
+        if(!shed&&rainFilm>.001){
+          float patch8=smoothstep(.96,1.29,sin(q.x*1.34+q.y*.27)+sin(q.y*1.81-q.x*.36));
+          wet=mix(wet,clamp(.22+wet+.23*mid+.38*patch8,0.,1.),rainFilm);
+        }
         float flecks=(mid-.39)*1.2+(fine-.42)*.71;
         float light=clamp(dot(base,vec3(.41,.39,.2))*1.9-.19,.1,1.);
         vec3 albedo=base*(.71+flecks*.68+.42*broad);

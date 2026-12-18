@@ -49,7 +49,7 @@ with rig() as (t,js,snap):
    clearObjects();
    const list=portDamage.list,log=portDamage.events,crate=list[1];
    for(const i of [0,1,3,4,5]){
-     const o=list[i],a=o.pos.clone();a.z+=.86;
+     const o=list[i],a=o.pos.clone();a.z+=o.depth/2+.135;
      const dir=new V(0,0,-1);
      ok8(materialHit(a,dir,1.6).wall===o.box,'material '+i);
      portDamage.hit(o,6);ok8(o.state===1&&o.damage.visible,'damage');
@@ -59,6 +59,12 @@ with rig() as (t,js,snap):
      ok8(log.filter(e=>e.id===o.id).length===1&&!materialHit(a,dir,1.2),'once '+i)
    }
    ok8(!lineOfFire(new V(-26,.51,8),new V(-26,.51,6)),'remaining sill');
+   const pair=[list[30],list[46]];
+   portDamage.hit(pair[0],100);
+   s.time+=.85;portDamage.tick();
+   ok8(pair[0].state===2&&pair[1].fuse&&pair[1].state===1,'delayed chain');
+   portDamage.hit(pair[1],100,'ram');s.time+=.85;portDamage.tick();
+   ok8(log.filter(e=>e.id==='P46').length===1&&log.at(-1).cause==='chain','chain once');
    const data=log.slice();nextWave();
    ok8(crate.box.off&&portDamage.events.length===data.length,'wave');
    resetGame();ok8(!portDamage.events.length&&portDamage.list.every(o=>o.state===0&&!o.box.off),'round');

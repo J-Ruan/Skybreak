@@ -323,7 +323,7 @@
   let rain8,tyre,motor,rev;
   const clips=new Set();
   function weather(id,level=.45,rate=1){
-    if(!ctx||!fxLevel||clips.size>=9||!bank[id])return;
+    if(!ctx||!fxLevel||clips.size>=(id==='drop8'||id==='plink8'||id==='plop8'?3:9)||!bank[id])return;
     const clip=note(space[6],id,ctx.currentTime,level,rate);
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
@@ -339,6 +339,9 @@
     motor.connect(filter(vol,'lowpass',240));motor.start();
     let rumble=0;
     make('thunder',2.9,t=>exp(-1.33*t)*((rumble=rumble*.956+random()*.22)+.24*sin(tau*46*t+sin(32*t))));
+    make('drop8',.08,t=>exp(-72*t)*random());
+    make('plink8',.14,t=>exp(-47*t)*(.38*random()+.68*sin(t*14660)+.31*sin(t*8420)));
+    make('plop8',.12,t=>exp(-37*t)*(.23*random()+sin(t*(2380+17500*t))));
     make('glass',.58,t=>exp(-9*t)*(random()*.49+.3*sin(t*15311)+.28*sin(t*9911))+exp(-5*t)*sin(t*22324)*.19);
     make('shunt',.35,t=>exp(-17*t)*(.7*random()+sin(400*t+sin(t*240))));
     make('rattle',.26,t=>exp(-24*t)*(.64*random()+.4*sin(t*4190)));
@@ -461,6 +464,7 @@
   }
   function set(f, m) {
     fxLevel = unit(f);
+    if(!fxLevel&&ctx)quiet();
     musicLevel = unit(m);
     if (!ctx) return;
     glide(fx.gain, fxLevel,.018);

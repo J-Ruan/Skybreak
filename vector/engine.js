@@ -195,14 +195,14 @@ function finish(victory){
 function addScore(n){s.score+=round(n*s.bonus)}
 // Ray / deck geometry query common to shots, markers and obstacle avoidance.
 const rayStart=new V(),rayCenter=new V();
-function freeRay(origin,dir,far){
+function freeRay(origin,dir,far,ignoreCar=null){
   // The four metre padding on each spatial bin covers a centred 8 m
   // segment. Long sight lines visit only the bins they traverse.
   for(let start=0;start<far;start+=8){
     const span=min(far-start,8);
     rayStart.copy(origin).addScaledVector(dir,start);
     rayCenter.copy(rayStart).addScaledVector(dir,span*.5);
-    const t=materialHit(rayStart,dir,span,null,true,nearby(rayCenter));
+    const t=materialHit(rayStart,dir,span,ignoreCar,true,nearby(rayCenter));
     if(t<span)return start+t
   }
   return far

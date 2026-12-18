@@ -1,7 +1,6 @@
 """Cold load with real input, original intro assets and protected data under Web Locks."""
 from rig8 import *
 from enter8 import enter8
-from time import monotonic
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=which('chromium'))
  url='https://door.test/Skybreak.html'

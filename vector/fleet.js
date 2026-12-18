@@ -1,6 +1,6 @@
 // X points right and -Z is forward in vehicle space. No implicit link to escort IDs.
 const fleet=(()=>{
- const cars=[],specs=[
+ const cars=[],plates=[],specs=[
    {name:'巡逻车',w:.78,d:1.38,height:1.68,axle:1.86,wheel:.312,hp:180,top:12,reverse:3,drive:5.8,brake:8.4,lock:.61},
    {name:'港务皮卡',w:.96,d:2.04,height:1.92,axle:2.66,wheel:.371,hp:340,top:9,reverse:2.5,drive:3.9,brake:6.2,lock:.52}
  ];
@@ -180,6 +180,7 @@ const fleet=(()=>{
    cars.push(v);publish(v)
  }
  function clear(){
+   plates.forEach(portIndex.remove);plates.length=0;
    for(const v of cars)v.boxes.forEach(portIndex.remove);
    if(group){group.removeFromParent();group=null;navVersion++}
    s.driver=near=choice=null;s.board=hold=0;cars.length=0;document.body.classList.remove('driving')
@@ -187,10 +188,23 @@ const fleet=(()=>{
  function reset(seed){
    clear();if(s.team||s.lab&&!s.lab.yard||s.mode==='classic'&&!s.advance)return;
    group=new T.Group();scene.add(group);
+   if(s.lab){
+     // A signed 6% raised weighbridge. Small landing steps share the on-foot solver.
+     for(let i=0;i<15;i++){
+       const b={x:40,z:-10.5-i*.65,w:1.84,d:.325,lo:0,h:min(5,1+i,15-i)*.04,step:true,material:'steel',weigh:true};
+       plates.push(b);portIndex.put(b)
+     }
+     group.add(batch('weighbridge',b=>{
+       for(const a of plates){
+         b(a.x,a.h/2,a.z,3.68,a.h,.65,0x596872);
+         for(const d of [-1,1])b(a.x+d*1.68,a.h+.008,a.z,.23,.016,.33,yellow)
+       }
+     }))
+   }
    if(s.lab)group.add(batch('yard-lines',b=>{
      for(const [x,start] of [[-24,11],[40,10]]){
        for(const [z,c] of [[start,teal],[start-20,fire],[start-25,ivory]]){
-         for(let i=-2;i<=2;i++)b(x+i*.55,.031,z,.46,.013,.22,c)
+         for(let i=-2;i<=2;i++)b(x+i*.55,x===40&&z<0?.23:.031,z,.46,.013,.22,c)
        }
        for(let i=0;i<27;i++)for(let a of [-1,1])b(x+a*1.43,.03,start-i,.084,.02,i%5?.27:.72,i>=20?fire:ivory)
      }
@@ -258,7 +272,7 @@ const fleet=(()=>{
    if(s.driver===v)s.run.port.damage+=damage;
    if(where&&where.y-v.y<.61)v.tyre=min(1,v.tyre+n*.027);
    if(!v.hp){
-     v.lights=false;v.speed=v.throttle=0;v.tyre=1;
+     v.lights=false;v.speed=v.throttle=0;v.tyre=1;v.glass=0;v.boxes[1].off=true;
      nova(v.center,0xff9c45,1,.36);Sound.weather('shunt');
      if(v===s.driver){notice('动力失效 · 按 O 离车');hurt(23,v.center,'碰撞')}
    }
@@ -287,6 +301,7 @@ const fleet=(()=>{
  }
  function leave(){
    const v=s.driver;
+   if(!v)return;
    if(abs(v.speed)>.85)return notice('先刹停 · 低于 3 km/h 离车');
    const pos=exitSpot(v,true);
    if(!pos)return notice('门侧被挡 · 倒车或长按手刹拖移');
@@ -308,7 +323,7 @@ const fleet=(()=>{
    resetInput();abilityKit.abort();p.supply=G.hold=null;p.interact=0;p.melee=p.inspect=p.aim=p.sprint=0;
    if(s.mission)s.mission.hold=0;
    s.driver=v;v.lights=s.climate.night>.53;v.cam=0;v.viewX=v.viewY=0;s.run.port.boards++;sortie.trace(3);
-   seat(v);document.body.classList.add('driving');Sound.weather('shunt',.42);notice('W S 行驶　空格手刹　O 离车');return true
+   seat(v);document.body.classList.add('driving');Sound.weather('shunt',.42);notice(document.body.classList.contains('touch')?'按住油门 · 停稳后离车':'W S 行驶　空格手刹　O 离车');return true
  }
  function seat(v){
    p.pos.copy(transform(v,-.29,0));p.vel.set(0,0,0);
@@ -327,14 +342,14 @@ const fleet=(()=>{
    const at={x,z};
    if(abs(x)+abs(cos(a))*v.w+abs(sin(a))*v.d>edge||z-abs(sin(a))*v.w-abs(cos(a))*v.d<north||z+abs(sin(a))*v.w+abs(cos(a))*v.d>south)
      return {nx:abs(x)>edge-3?-Math.sign(x):0,nz:abs(x)>edge-3?0:z<0?1:-1};
-   let high=-Infinity,low=Infinity;
+   let high=-Infinity,low=Infinity,pitch=0;
    for(const sign of [-1,1])for(const side of [-1,1]){
      const q={x:x+side*cos(a)*v.w-sign*sin(a)*v.axle/2,z:z+side*sin(a)*v.w+sign*cos(a)*v.axle/2};
-     const y=floorHeight(q,.09,v.y,true);high=max(high,y);low=min(low,y)
+     const y=floorHeight(q,.09,v.y,true);high=max(high,y);low=min(low,y);pitch-=.5*sign*y/v.axle
    }
    if(high-low>.63||abs(high-v.y)>.28)return {nx:-v.sn,nz:v.c};
    for(const b of nearby(at)){
-     if(b.off||b.car===v||b.h<=high+.002||b.lo>=high+v.height)continue;
+     if(b.off||b.car===v||b.weigh||b.h<=high+.002||b.lo>=high+v.height)continue;
      const hit=contact(v,x,z,a,b);if(!hit)continue;
      if(b.part&&impact>3.8&&v.cool<=0){
        portDamage.hit(b.part,impact*(v.kind?23:17),'ram');
@@ -355,7 +370,7 @@ const fleet=(()=>{
      if(impact>2.8&&v.cool<=0&&!e.safe&&!e.player)strike(e,impact*(v.kind?19:14),false,true,null,'ram');
      return hit
    }
-   return {y:high}
+   return {y:high,pitch}
  }
  function drive(v,dt){
    v.cool=max(0,v.cool-dt);v.bump=max(0,v.bump-dt*3);v.noise-=dt;
@@ -387,7 +402,7 @@ const fleet=(()=>{
        if(hypot(dx,dz)<.32*abs(ds)||(hit=check(v,v.x+dx,v.z+dz,v.yaw,0)).y==null){v.speed=0;break}
        v.speed*=.97
      }else v.yaw=a;
-     v.x+=dx;v.z+=dz;v.y=hit.y;
+     v.x+=dx;v.z+=dz;v.y=hit.y;v.grade=damp(v.grade||0,hit.pitch,13,dt/steps);
      const moved=hypot(dx,dz);v.spin-=Math.sign(ds)*moved/v.wheel;
      s.run.port.metres+=moved;publish(v)
    }
@@ -411,14 +426,15 @@ const fleet=(()=>{
    const v=s.driver;if(!v)return;
    const wobble=pref.shake&&!pref.reduced?v.bump*.067+sin(v.spin*1.63)*min(.015,abs(v.speed)*.002):0;
    camera.position.y+=wobble;
-   camera.rotation.set(p.pitch,-p.yaw,-v.steer*.022+wobble*.13,'YXZ');
+   camera.rotation.set(p.pitch+(v.grade||0),-p.yaw,-v.steer*.022+wobble*.13,'YXZ');
    if(v.cam){
      const pivot=transform(v,0,0,v.height+.09),dir=new V(-sin(p.yaw),.38,cos(p.yaw)).normalize();
      let len=6.1;
      for(let x of [-.23,.23])for(let y of [-.15,.15]){
-       const at=pivot.clone().add(new V(x,y,0));len=min(len,freeRay(at,dir,6.1)-.32)
+       const at=pivot.clone().add(new V(x*cos(p.yaw),y,x*sin(p.yaw)));
+       len=min(len,freeRay(at,dir,6.1,v)-.32)
      }
-     if(len>1.25){camera.position.copy(pivot).addScaledVector(dir,len);camera.rotation.x=-.264+v.viewY*.56}
+     if(len>v.d+.26){camera.position.copy(pivot).addScaledVector(dir,len);camera.rotation.x=-.264+v.viewY*.56}
    }
  }
  function draw(){
@@ -429,7 +445,7 @@ const fleet=(()=>{
    for(const v of cars){
      const g=v.model;
      g.visible=v===s.driver||range(camera.position,v)<62;
-     g.position.set(v.x,v.y,v.z);g.rotation.y=-v.yaw;
+     g.position.set(v.x,v.y,v.z);g.rotation.set((v.grade||0)+(pref.shake&&!pref.reduced?.018*v.bump:0),-v.yaw,-.017*v.slip,'YXZ');
      if(!g.visible)continue;
      if(v.hp<v.max*.48&&smokeCount<16){
        for(let i=0;i<8;i++){

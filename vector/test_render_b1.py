@@ -2,12 +2,12 @@
 from rig8 import *
 import json,subprocess,tempfile
 old='--baseline' in sys.argv
-with rig((960,540),touch=True) as (t,js,_):
+with rig((960,540),touch=True,source=Path(sys.argv[sys.argv.index('--source')+1]) if '--source' in sys.argv else None) as (t,js,_):
  print(js("""()=>{
  const gl=display.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
  window.beginB=(mode,weather=2)=>{
   front.hidden=true;overlay.hidden=false;state='play';
-  resetGame(mode,{seed:41,load:[],id:uniqueId(),practice:true,n:16,weather,yard:mode==='range',vehicle:0})
+  resetGame(mode,{seed:41,load:[],id:mode==='raid'?uniqueId():3,practice:true,n:16,weather,yard:mode==='range',vehicle:0})
  };
  window.frameB=()=>{
   render(.016);

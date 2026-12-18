@@ -86,7 +86,13 @@ const climate=(()=>{
     lit.axis.set(-.58,.44+.52*clamp(1-c.time)-.24*night,-.81).normalize();
     lit.sun.position.copy(lit.axis);lit.sun.intensity=3.35*(.1+.9*c.day)*(1-.85*cloud)+c.flash*1.9;
     lit.sun.color.set(0xffd49f).lerp(new T.Color(0xc6e1ff),max(cloud,abs(c.time-1)));
-    lit.hemi.intensity=1.45+.46*cloud-.57*night+c.flash;
+    // c.indoor already follows a 100 Hz damped response. Keep the
+    // weather and gameplay exposure independent of the render cadence.
+    const gain=1+c.indoor*(.13+.08*night);
+    u.exposureB.value=gain;
+    lit.hemi.intensity=(1.38+.41*cloud-.64*night+c.flash*.77)*gain;
+    lit.hemi.groundColor.set(0x826b55).lerp(new T.Color(0x414e65),night);
+    lit.sun.color.lerp(new T.Color(0xffeac7),.54*clamp(1-c.time)*(1-cloud));
     lit.hemi.color.set(0xc0dfff).lerp(new T.Color(0x82b4de),night);
     scene.fog.density=s.mode==='royale'?.0023+fog*.013+c.rain*.001:.009+fog*.051+c.rain*.003;
     scene.fog.color.set(0x9baab2).lerp(new T.Color(0x23364d),night);
@@ -141,6 +147,6 @@ const climate=(()=>{
     }
     lines.geometry.setDrawRange(0,j/3);lines.geometry.attributes.position.needsUpdate=true
   }
-  function clear(){binsRain.clear();if(lines)lines.visible=false;lines?.removeFromParent();s.climate=null}
+  function clear(){environment?.lit?.contacts.clear();binsRain.clear();if(lines)lines.visible=false;lines?.removeFromParent();s.climate=null}
   return {label,names,options,trend,titles,reset,step,sight,paint,clear,roof,sequences}
 })();

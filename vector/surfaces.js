@@ -18,11 +18,12 @@ function lighting(scene){
   const filter=new T.PMREMGenerator(display);
   scene.environment=filter.fromEquirectangular(env).texture;
   filter.dispose();env.dispose();
-  const uniforms={beam8:{value:new T.Vector4()},service8:{value:new V()},frontWeather:{value:new T.Vector4(0,0,0,0)},rainFilm:{value:0},noon:{value:0},cabin:{value:0},lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
+  const contacts=contactBatch();
+  const uniforms={exposureB:{value:1},beam8:{value:new T.Vector4()},service8:{value:new V()},frontWeather:{value:new T.Vector4(0,0,0,0)},rainFilm:{value:0},noon:{value:0},cabin:{value:0},lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
   const common=`
     uniform vec3 sun;
     uniform sampler2D pano,hull,dust;
-    uniform float clock,gridPower,rainFilm,noon,cabin;
+    uniform float exposureB,clock,gridPower,rainFilm,noon,cabin;
     uniform vec4 frontWeather,beam8;
     uniform vec3 service8;
     #define cloud frontWeather.x
@@ -66,12 +67,13 @@ function lighting(scene){
       float l=pow(max(dot(sun,ray),0.),8.);
       vec3 haze=mix(vec3(.54,.64,.69),vec3(1.,.69,.39),l);
       float d=max(0.,distanceToEye-7.);
+      haze*=.92+.08*smoothstep(-.12,.22,ray.y);
       haze=mix(mix(haze,vec3(.60,.69,.74),cloud),vec3(.137,.213,.30),night)+flash*.27;
       return mix(rgb,haze,1.-exp(-d*(.0035+.000035*d)-seaFog*seaFog*.003*d*d));
     }
     vec3 grade(vec3 rgb){
       rgb=mix(rgb,vec3(dot(rgb,vec3(.25,.60,.15)))*vec3(.86,.98,1.12),cloud*.46);
-      return max(rgb*mix(vec3(.98),vec3(.20,.34,.49),night)+vec3(-.008,.006,.012)+flash*(rgb*.6+.08),vec3(.0));
+      return max(rgb*mix(vec3(.98),vec3(.255,.397,.545),night)*exposureB+vec3(-.008,.006,.012)+flash*(rgb*.6+.08),vec3(.0));
     }
   `;
   const sky=new T.Mesh(new T.SphereGeometry(376,42,20),new T.ShaderMaterial({
@@ -114,7 +116,7 @@ function lighting(scene){
           vec3 c=sqrt(C);
           float grain=texture2D(hull,tex).r;
           vec3 shade=vec3(.47,.595,.69)+n.y*.23;
-          vec3 warm=vec3(1.,.67,.33);
+          vec3 warm=mix(vec3(1.,.67,.33),vec3(1.,.87,.68),noon);
           float dustMask=texture2D(dust,tex*1.39).r;
           float dirt=clamp(.67+dustMask*.77,.56,1.26);
           #ifdef DISTANT
@@ -196,7 +198,9 @@ function lighting(scene){
     if(!enabled)return;
     const n=pref.quality==='ultra'?1536:pref.quality==='auto'?768:1024;
     shadowTex.setSize(n,n);
-    mask.uniforms.center.value.set(p.eye.x,p.eye.z);
+    // Lock the moving projection to texel centres during sub-pixel motion.
+    const step=54/n;
+    mask.uniforms.center.value.set(round(p.eye.x/step)*step,round(p.eye.z/step)*step);
     caster.position.set(p.eye.x,70,p.eye.z);caster.updateMatrixWorld();
     display.setRenderTarget(shadowTex);display.clear();
     scene.overrideMaterial=mask;display.render(scene,caster);scene.overrideMaterial=null;
@@ -273,7 +277,7 @@ function lighting(scene){
           vec2 off=vec2(.00064,.00036)*(1.+.53*min(2.,d*.05));
           float shadow=(texture2D(projected,uv+off).r+texture2D(projected,uv-off).r
             +texture2D(projected,uv+vec2(-off.y,off.x)).r+texture2D(projected,uv+vec2(off.y,-off.x)).r)*.25;
-          color*=mix(vec3(1.),vec3(.42,.53,.67),shadow*light*(1.-.82*max(night,cloud)));
+          color*=mix(vec3(1.),vec3(.42,.53,.67),shadow*light*(1.-.82*max(night,cloud))*(1.-smoothstep(23.,26.8,max(abs(q.x-center.x),abs(q.y-center.y)))));
         }
         vec3 reflectedLamp=localLight(wp)*(.45+.6*wet);
         float line8=abs(abs(q.x)-8.45);
@@ -305,5 +309,5 @@ function lighting(scene){
     display.setRenderTarget(buffer);display.clear();display.render(scene,reflectCam);display.setRenderTarget(null);
     floor.visible=true;sky.position.copy(camera.position)
   }
-  return {sun,hemi,sky,metal,facade,axis,addDeck,reflection,uniforms}
+  return {contacts,contactHas:contacts.has,sun,hemi,sky,metal,facade,axis,addDeck,reflection,uniforms}
 }

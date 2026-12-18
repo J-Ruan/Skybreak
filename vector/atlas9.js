@@ -85,7 +85,7 @@ function atlas9(m){
     }
     for(const [x,z,a,d] of paths){c.fillStyle='#434c53';c.fillRect(x-a/2,z-d/2,a,d)}
     for(const b of walls){
-      if(b.sea||b.step)continue;
+      if(b.sea||b.step||doors.some(d=>d.b===b))continue;
       if(b.lo>2){
         if(b.w>1.2&&b.d>1.2){
           for(const v of [.3,.7,1.18]){

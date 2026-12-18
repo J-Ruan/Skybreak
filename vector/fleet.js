@@ -146,8 +146,7 @@ const fleet=(()=>{
      const n=batch('needles',b=>b(0,.032,0,.005,.067,.006,0xfa500b),light);
      n.position.set(-.404+i*.191,1.118,-.34);g.add(n);return n
    });
-   const shade=batch(tag+'shadow',b=>b(0,.022,0,w*1.88,.013,d*1.98,0x20282e));
-   g.add(shade)
+
  }
  // Oriented lower hull and independent upper panes. Local ray clipping uses exactly
  // the same axes as hull contact, on-foot collision and the navigation grid.

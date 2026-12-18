@@ -678,6 +678,7 @@ function render(dt){
     sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:p.lean,land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
     shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
+  if(!s.lab||s.lab.yard)environment.lit.contacts.sync();
   if(!s.match&&(!s.lab||s.lab.yard))environment.reflection(camera);
   display.clear();display.render(scene,camera);display.clearDepth();if(!s.team?.me.dead&&!s.driver&&!s.match?.me.dead&&!s.match?.me.air)display.render(rig.scene,rig.camera);
 

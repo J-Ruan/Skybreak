@@ -8,6 +8,14 @@
 
 **已经有存档？** 先在旧版仓库备份并关闭旧版。用原浏览器、同一用户配置和原路径打开新版可自动迁移。不同路径可能隔离记录。测试 6 导出的资产文件缺少旧设置、工坊和团队成绩，想保留全部内容请先看[迁移步骤](vector/phase7/SAVES.md)。
 
+## 破空行动 · 第八阶段开发交接
+
+**[下载第八阶段交接包（ZIP，8.86 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase8-Kit.zip)**　[在线阅读任务书与测试 7 修改意见](handoff/Skybreak-Phase8-Handoff.md)　[查看“进入游戏”封面](handoff/Skybreak-Phase8-Intro.jpg)
+
+第八阶段开发 **动态天气、可驾驶载具与场景破坏**。请从 [测试 7 云港档案源码](https://github.com/J-Ruan/test1/tree/skybreak-test-7-review/vector) 接手，评审基线为 [`94dcac0`](https://github.com/J-Ruan/test1/commit/94dcac08c7d3afbcc5f30ddbe61f36761df8cdc7)。完整包附新 Codex 提示词、图文复核、38 项回归日志和独立复现脚本。
+
+**保留开始页面**　解压后打开 `intro/Skybreak-Entry-Demo.html`，点击「进入游戏」进入现有 3D 基地。示例使用测试 7 加封面补丁，建议在独立浏览器配置中试用。第八阶段玩法尚待开发。
+
 ## 五分钟看见第一次成长
 
 1. 在「基地 → 档案 → 主线」接取「失联运输机」。选白鸮或其他干员，点「整备」。第一次可以免费包出发。**让种子栏保持空白**，手填种子只会复试。

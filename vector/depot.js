@@ -33,7 +33,7 @@ function mint(k,n){
 }
 const dealNames={buy:'购买',sell:'出售',trash:'永久丢弃',equip:'调整出战',lock:'保护锁',star:'收藏',claim:'接收入库',move:'移位 / 合堆',
  split:'拆分',fit:'安装',remove:'拆除',load:'装弹',unload:'退弹',repair:'维修',policy:'单局保险',expand:'扩仓',safe:'扩安全箱',sort:'整理',
- save:'保存整备',delete:'清空预设',fill:'补齐并穿戴',basic:'改用免费包',blueprint:'工坊配置补齐',operator:'更换干员'};
+ save:'保存整备',delete:'清空预设',fill:'补齐并穿戴',basic:'改用免费包',blueprint:'工坊配置补齐',supply:'港区补给组',coat:'港务黄涂装',operator:'更换干员'};
 function applyDeal(d,c){
   const {op,pid,key,n=1,slot}=c,lines=[],before=d.coins,count=d.stock.length;
   const label=dealNames[op],assert=(ok,msg='物品或数量已失效')=>{if(!ok)throw Error(msg)};
@@ -82,6 +82,13 @@ function applyDeal(d,c){
   assert(Number.isInteger(n)&&n>0&&n<=999);
   if(o)lines.push(itemLabel(o));
   switch(op){
+    case 'supply':
+      assert(career.rank(d.book)>=2,'需港务商人 Lv.2');
+      for(const k of ['aid','repair','v5']){purchase(k,1);put(k,1)}
+      units=3;break;
+    case 'coat':
+      assert(career.rank(d.book)>=3&&!d.book.claims.shop,'需港务商人 Lv.3 且未拥有');
+      d.book.claims.shop=true;lines.push('港务黄 · 永久授权 · 档案军械页装备　−1200');d.coins-=1200;break;
     case 'operator':assert(Number.isInteger(c.id)&&c.id>=0&&c.id<8);d.operator=c.id;break;
     case 'basic':d.kit=[];d.insured=[];break;
     case 'equip':

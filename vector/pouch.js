@@ -23,6 +23,7 @@ function transact(from,to,commit=false){
   const a=cellRef(from),b=cellRef(to),src=a?.item,dst=b?.item;
   const fail=error=>({error});
   if(!src||from===to)return fail('先选取一件物品');
+  if((src.proof===3&&a.bin||dst?.proof===3&&b?.bin)&&s.mission?.stage!==2)return fail('先核对病历和信标');
   if(!canEdit())return fail('动作进行中，请稍后操作');
   if(to==='drop'&&a.bin||to==='take'&&!a.bin)return fail('物品已在该位置');
   if(from==='eside'||to==='eside')return fail('应急手枪固定携带');
@@ -95,6 +96,7 @@ function unload(o){
 const suits=o=>def(o).kind==='ammo'?hands.some(k=>G.slots[k]&&caliber(def(G.slots[k]).gun)===o.key):
   o.key in parts?compatible(p.mode,o.key):true;
 function desc(o){
+  if(o.evidence)return ({key:'检修钥匙 · 东端 B1',black:'货板 HX-17 · 记录仪',data:'港口核心 · 终端数据'})[o.evidence]||'机密文件 0'+o.evidence.slice(-1);
   if(o.task)return '封存专件 · 保持随身，成功带出兑现行动奖励';
   if(o.sealed)return '未解密航单 · 基础估值 420，正式撤出后解密至 4,200';
   const d=def(o);

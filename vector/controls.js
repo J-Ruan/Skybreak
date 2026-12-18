@@ -90,7 +90,7 @@ function openScreen(id){
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
-    words+='<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
+    words+=dossier.summary(manifest.data.book.reports[0]?.id===s.run.id?manifest.data.book.reports[0]:s.freeze)+'<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
     if(s.tactical){
       const r=G.counts;
@@ -107,6 +107,7 @@ function openScreen(id){
 }
 function closeModal(){modal.close();panel=''}
 function home(){
+  if(s.registered&&manifest.data.active&&!sortie.finish('放弃'))return dossier.retry();
   if(live)leaveField();manifest.free();
   closeModal();state='menu';unlock();resetInput();
   overlay.hidden=true;front.hidden=false;sync();lobby.reset()
@@ -116,6 +117,7 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
+  if(panel==='archive')return dossier.close();
   if(['depot','journal'].includes(panel))return depot.back();
   if(['outfit','teamSetup','blocked','summary'].includes(panel)){home();return}
   if(['lab','respawn','roster'].includes(panel)){proceed();return}
@@ -136,20 +138,25 @@ async function prepare(){
 }
 async function start(mode='classic',opts={}){
   if(state==='loading')return;
+  if(s.registered&&manifest.data.active&&!sortie.finish('放弃'))return dossier.retry();
+  if(s.registered){manifest.free();s.registered=false}
   closeModal();state='loading';$('#start b').textContent='正在载入';
   lock();
   try{
+    const ranked=mode==='classic'||mode==='team';
+    if(ranked&&(!await manifest.acquire()||!manifest.recover()))throw Error('档案被占用');
     await prepare();
     await lobby.depart(mode,opts);
     // Until the first complete frame exists, stock remains the sole owner.
     // The simulation receives a detached preview under the same writer lease.
     resetGame(mode,opts);render(.016);
     if(mode==='raid'&&!opts.practice&&!manifest.begin(opts.load.map(o=>o.pid),opts.id))throw Error('出发写入失败');
-    proceed()
+    if(ranked&&!manifest.enter(s.run))throw Error('档案写入失败');
+    s.registered=ranked;proceed()
   }catch(err){
     console.warn(err);state='menu';unlock();resetInput();
     if(live&&state==='menu'&&(s.raid||s.lab||s.team))leaveField();
-    if(mode==='raid')manifest.free()
+    manifest.free()
     openScreen('error')
   }finally{syncMode()}
 }

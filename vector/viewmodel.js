@@ -243,7 +243,27 @@ window.createRig = function createRig(){
   }
   function customize(id,cfg){
     const arm=weapon(id);
-    const key=JSON.stringify(cfg);if(arm.key===key)return arm;
+    const key=JSON.stringify(cfg),skin=career.finish(id,cfg),plate=career.plate(id);
+    if(arm.key===key&&arm.skin===skin&&arm.plate===plate)return arm;
+    arm.plate=plate;
+    if(arm.badges)for(const m of arm.badges.values())m.visible=false;
+    if(plate){
+      arm.badges||=new Map();
+      if(!arm.badges.has(plate)){
+        const {ctx,map}=canvas(384,72),mount=group(arm.g);
+        ctx.fillStyle='#d7a755';ctx.fillRect(0,0,384,72);
+        ctx.fillStyle='#112735';ctx.fillRect(4,4,376,64);
+        ctx.fillStyle='#ffcb77';ctx.font='bold 47px sans-serif';ctx.textAlign='center';
+        ctx.fillText(plate.trim()+'  /  '+guns[id].name,192,54,345);
+        // Receiver widths in model units at z=-.085, sampled on both
+        // sides. Leave the charging handle, magazine and ejection port clear.
+        const [width,height]=[[84,-60],[101,-60],[65,55],[92,55],[97,-60],[87,-60],[79,55],
+          [105,55],[91,55],[101,55],[67,-18],[97,-60],[97,-60],[97,-60]][id];
+        for(const side of [-1,1])label(mount,side*(width+2)*.001,height*.001,-.085,.177,.033,[0,side*PI/2,0],map);
+        arm.badges.set(plate,mount)
+      }
+      arm.badges.get(plate).visible=true
+    }
     arm.key=key;arm.factorySight.visible=!cfg.sight;
     for(const o of arm.fittings.values())o.visible=false;
     for(const name of Object.values(cfg)){
@@ -257,7 +277,7 @@ window.createRig = function createRig(){
     }
     const ext=parts[cfg.magazine]?.cap;
     arm.mag.scale.set(id===7&&ext?1.12:1,ext&&id!==0?1.17:1,id===0&&ext?1.12:1);
-    finishBody(arm,cfg.skin);
+    finishBody(arm,skin);
     arm.eyeY=!cfg.sight||cfg.sight==='iron'?arm.sy:id===14?.152:[2,8,12,13].includes(id)?.247:arm.sy;
     return arm
   }
@@ -695,11 +715,11 @@ window.createRig = function createRig(){
     if(feed&&at(mag)){const belt=at(mag).children[mag.children.indexOf(feed)];belt.visible=true;belt.position.x=belt.position.y=0}
     // Fitting visibility and magazine transforms belong to the clone. Paint
     // colours are the sole mutable vertex data. Keep a bounded copy per finish.
-    if(cfg.skin||previous.skin)for(const n of arm.body){
+    if(arm.skin||previous.skin)for(const n of arm.body){
       if(!n.geometry.attributes.finish)continue;
       n.coats||=new Map();
-      if(!n.coats.has(cfg.skin))n.coats.set(cfg.skin,n.geometry.clone());
-      at(n).geometry=n.coats.get(cfg.skin)
+      if(!n.coats.has(arm.skin))n.coats.set(arm.skin,n.geometry.clone());
+      at(n).geometry=n.coats.get(arm.skin)
     }
     copy.traverse(o=>{if(o.material===lite)o.material=metal});
     customize(id,previous);

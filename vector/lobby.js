@@ -7,6 +7,8 @@ const lobby=(()=>{
   rail.append($('#rackLaunch'));rail.insertAdjacentHTML('beforeend','<button data-base="store" id="storageLink">仓库</button>'+action('shop','市场')+'<div id="funds"></div>');
   rail.append($('#tools'),$('.secondary'));
   for(const b of $$('.secondary button')){b.title=b.textContent;b.setAttribute('aria-label',b.textContent)}
+  const record=rail.querySelector('#funds');
+  record.insertAdjacentHTML('beforebegin',action('archive','云港档案'));
   const pane=document.createElement('div');pane.id='sortie';front.append(pane);pane.append($('#modes'),$('#deploy'),$('.rules'),$('#level'),$('#start'),$('.best'));
   front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
@@ -23,21 +25,23 @@ const lobby=(()=>{
     $('#identity').innerHTML='<small>OPERATOR　 /　0'+(index+1)+'　　'+r[1]+'</small><h2>'+r[0]+'</h2>'+
       '<h4><i>U</i> '+r[2]+'</h4><p>'+r[4]+'</p><p>被动　'+r[3]+'</p>'+
       (gallery?'<p class="story">'+r[5]+'</p><p>“'+r[6]+'”</p><p>出击 '+stats.runs+'　撤离 '+stats.wins+'　技能 '+stats.uses+'</p>'+action('drill','进入能力演练  ›'):
-       '<div id="loadCard"><small>撤离装备　/　'+kit.kg.toFixed(2)+' KG</small>'+action('weapon',itemPicture('w'+id)+'<span>'+v.name+'<br>'+(w?shortId(w)+'　'+w.rounds+' / '+v.mag:'借用　'+guns[id].mag+' / '+v.mag+' 发')+'</span>')+
+       '<div id="loadCard"><small>撤离装备　/　'+kit.kg.toFixed(2)+' KG</small>'+action('weapon',itemPicture('w'+id)+'<span>'+v.name+career.plate(id)+'<br>'+(w?shortId(w)+'　'+w.rounds+' / '+v.mag:'借用　'+guns[id].mag+' / '+v.mag+' 发')+'</span>')+
        '<p>'+(Object.values(cfg).map(k=>catalog[k].name).join(' · ')||'原厂配置')+'</p>'+
        action('armor',[...list,...kit.kit].filter(o=>def(o).max).map(o=>def(o).name+' '+o.hp).join('　'))+
        (w&&!w.rounds?action('ammo','缺弹 · 补给 '+catalog[caliber(id)].name):'')+(list.some(o=>o.hp===0)?action('armor','破损 · 去维修'):'')+(!cfg.sight?action('optic','选配瞄具 ›'):'')+'</div>');
     $('#recruit').innerHTML='<strong>编队名册　 /　 08</strong>'+operators.map(([name,job,skill],i)=>'<button data-base="role'+i+'" aria-pressed="'+(index===i)+'"><em>0'+(i+1)+'</em><b>'+name+'</b><span>'+job+' · '+skill+'</span></button>').join('')+action('base','确认并返回');
     front.classList.toggle('gallery',gallery);pane.hidden=gallery;$('#recruit').hidden=!gallery;
     for(const b of $$('#navigation [data-base]'))b.classList.toggle('chosen',b.dataset.base===(gallery?'roles':'base'));
+    dossier.hud(d,gallery);
     const a=d.last;
-    $('#dock').innerHTML=action('report',a?'上次'+a.reason+'　综合 '+signed(a.total??a.net-(a.fee||0)):'黑潮港　/　06　基地简报')+
+    $('#dock').innerHTML=action('report',a?'上次'+a.reason+'　综合 '+signed(a.total??a.net-(a.fee||0)):'黑潮港　/　07　基地简报')+
       action('inbox','待接收 '+d.inbox.length+(a?.claims?.length?' · 保险 '+a.claims.length:''))+
       '<span>'+escapeText(note||error||(!ready?'正在检查存储':manifest.status()))+'</span>'+action('motion',pref.reduced?'低动态':'标准动态');
     stamp=[index,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join()
   }
   function frame(now){
     if(document.hidden||modal.open||$('#rack').open||state!=='menu')return;
+    if(!manifest.held&&career.day()>manifest.data.book.daily.key)refresh=true;
     if(refresh&&!manifest.held){
       refresh=false;manifest.refresh().then(ok=>{ready=true;note=ok?'':'清单占用 · 在仓库刷新';update()})
     }
@@ -77,7 +81,7 @@ const lobby=(()=>{
     if(k==='base'||k==='roles')roster(k==='roles');
     else if(k.startsWith('role')){
       const i=+k.slice(-1);
-      try{await confirmDeal(quoteDeal({op:'operator',id:i}));note='';Sound.cue('insert');Sound.speak(i);inspect=1.95}
+      try{await confirmDeal(quoteDeal({op:'operator',id:i}));note='';Sound.cue('insert');Sound.speak(manifest.data.book.gear.voice.includes(i)?i+9:i);inspect=1.95}
       catch(e){note=e.message}
       update()
     }else if(k==='shop')depot.open(true);
@@ -90,6 +94,7 @@ const lobby=(()=>{
     else if(k==='portrait'){depth=depth>1.56?(gallery&&!pref.reduced?1.45:0):1.76;target=-.23;inspect=0}
     else if(k==='reset'){target=-.13;depth=gallery&&!pref.reduced?1.45:0}
     else if(k==='motion'){pref.reduced=!pref.reduced;save();update()}
+    else if(k==='archive')await dossier.open();
     else if(k==='report'){
       const a=manifest.data.last;
       sheet('summary','港区基地　/　06','<p>黑潮撤离可使用实物，按 U 或点能力键。市场只用本地币。先到仓库的账单页导出快照。选「近看」查看干员，按方向键旋转和缩放，点枪进入工坊，点防具整备。</p>'+
@@ -120,7 +125,7 @@ const lobby=(()=>{
     if(['ArrowLeft','ArrowRight'].includes(e.code))target+=e.code==='ArrowLeft'?-.17:.17;
     if(['ArrowUp','ArrowDown'].includes(e.code))depth=clamp(depth+(e.code==='ArrowUp'?.09:-.09),-.15,1.76)
   });
-  window.addEventListener('storage',e=>{if(e.key==='skybreak.manifest.2')refresh=true});
+  window.addEventListener('storage',e=>{if(e.key==='skybreak.manifest.3')refresh=true});
   async function depart(mode,opts){
     Sound.hush();
     if(!hangar||pref.reduced||low||!front.classList.contains('live'))return;

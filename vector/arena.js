@@ -88,7 +88,7 @@ function bodyRegion(hit,end){
   if(hit.target===s.team?.proxy)return regionHit(end);
   return {head:'头部',chest:'胸部',body:'腹部',limb:end.y<hit.target.base+.7?'腿部':'手臂',core:'核心',shell:'外壳'}[hit.zone]
 }
-function teamHit(e,attack,value,zone){
+function teamHit(e,attack,value,zone,shot=null){
   const t=s.team,u=e.player,k=t.players[attack?.id];
   if(t.ends||u.dead||u.actor!==e||u.shield>0||k?.side===u.side)return;
   const {damage,absorbed,broken}=armorDamage(u.armor,value,zone);
@@ -96,11 +96,13 @@ function teamHit(e,attack,value,zone){
   if(k){
     k.damage+=actual;u.credits.set(k.id,{time:s.time,n:(u.credits.get(k.id)?.n||0)+actual});
     if(!k.id){
+      sortie.hit(e,actual,!e.hp,zone==='头部',shot);
       s.marker=.17;s.fatal=!e.hp;s.crit=zone==='头部';s.damage+=actual;
       pointText(e.pos,actual,'#fff');Sound.cue(e.hp?'hit':'kill')
     }
   }
   if(!u.id){
+    sortie.hurtBy(actual,!e.hp,k?guns[attack.weapon].name+' · '+zone:'环境');
     p.hp=e.hp;p.pain=.43;refreshGear();G.hit={zone,absorbed,broken,until:s.time+1.6};
     if(k)s.attacker=atan2(k.actor.pos.x-p.pos.x,p.pos.z-k.actor.pos.z);
     Sound.cue('damage')
@@ -114,6 +116,7 @@ function teamHit(e,attack,value,zone){
   }
   const event={time:+s.time.toFixed(3),shooter:k?.id??null,team:k?.side??null,life:attack?.life,target:u.id,targetLife:u.life,
     weapon:k?guns[attack.weapon].name:'环境',source:attack?.source||'坠落',assists};
+  if(assists.includes(0))sortie.progress();
   t.events.push(event);t.feed.push(event);if(t.feed.length>4)t.feed.shift();
   t.danger.push({pos:e.pos.clone(),time:s.time});if(t.danger.length>12)t.danger.shift();
   if(u.id){
@@ -219,10 +222,9 @@ function endTeam(){
   for(const v of t.players)v.wait=null;
   const [a,b]=t.score,result=a===b?'平局':a>b?'胜利':'战败';
   const best=t.players.slice().sort((u,v)=>v.kills-u.kills||v.damage-u.damage)[0];
-  let saved=false;
-  try{localStorage.setItem('skybreak.team',JSON.stringify({result,score:t.score,kills:t.me.kills,deaths:t.me.deaths,assists:t.me.assists}));saved=true}catch{}
+  const saved=sortie.finish(result);if(!saved)return dossier.retry();
   announce(result);
-  finishPanel('团队竞技　/　'+result,'<div class="balance">'+a+'　:　'+b+'</div><p>最佳队员　'+best.name+' · '+best.kills+' 次淘汰　/　'+clockText(s.time)+(saved?'':' · 未保存')+'</p>'+teamTable()+btn('restart','再战一局',true)+btn('menu','返回主菜单'))
+  finishPanel('团队竞技　/　'+result,'<div class="balance">'+a+'　:　'+b+'</div><p>最佳队员　'+best.name+' · '+best.kills+' 次淘汰　/　'+clockText(s.time)+(saved?'':' · 未保存')+'</p>'+dossier.summary(saved)+teamTable()+btn('restart','再战一局',true)+btn('menu','返回主菜单'))
 }
 function teamLabel(e,project,text,box){
   const [x,y,behind]=project(e.pos.clone().add(new V(0,.91,0))),u=e.player;
@@ -253,7 +255,7 @@ function gunPicker(action,selected,k9=false){
 function teamSetup(dead=false){
   let last='';
   try{
-    const r=JSON.parse(localStorage.getItem('skybreak.team'));
+    const r=manifest.data.team;
     if(r&&[r.kills,r.assists,r.deaths].every(Number.isFinite))last='上局淘汰 / 阵亡 / 助攻　'+r.kills+' / '+r.deaths+' / '+r.assists
   }catch{}
   sheet(dead?'respawn':'teamSetup','团队竞技　/　离线人机 5 v 5','<p>六分钟先得 40 分，平局加时 30 秒。无友伤，三秒复活。'+last+'</p>'+

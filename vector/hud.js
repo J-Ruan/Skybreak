@@ -171,6 +171,7 @@ function drawHUD(){
   if(lift&&!mob)text('G  /  '+action,c,b+103,17,aqua,'center',true,true);
   const head=vertical?17:22;
   const boss=enemies.find(e=>e.type===3);
+  if(s.mission)missions.hud({text,box,c,b,head,vertical});
   if(s.mode!=='classic')modeHUD({c,b,head,w,h,vertical,mob,lens,text,box,ring,project});
   else{
   skew(c-105,head,210,44,dark);

@@ -153,9 +153,9 @@ const abilityKit=(()=>{
       }
       if(i===4){a.unit.userData.ring.material.color.set(warm);movementNoise(44);Sound.cue('alert')}
     }
-    a.cd=operators[i][9];a.left--;a.used++;a.log.push([s.time,'启用',i]);status();
-    if(s.raid&&!s.raid.practice&&!manifest.checkpoint(G.safe))notice('技能已启动 · 检查点未保存',2);
-    notice(operators[i][2]+(i===7?' · '+a.distance+' 米':i===4?' · 3 秒后落弹':'')+' · 余 '+a.left+' 次');Sound.cue('ping');return true
+    a.cd=operators[i][9];a.left--;a.used++;a.log.push([s.time,'启用',i]);status();sortie.progress();
+    const failed=s.raid&&!s.raid.practice&&!manifest.checkpoint(G.safe);
+    notice(operators[i][2]+(i===7?' · '+a.distance+' 米':i===4?' · 3 秒后落弹':'')+' · 余 '+a.left+' 次'+(failed?' · 检查点未保存':''));Sound.cue('ping');return true
   }
   function damage(amount){
     const a=s.skill;if(!a?.box)return;

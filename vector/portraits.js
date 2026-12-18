@@ -57,7 +57,10 @@ const portraits=(()=>{
         skin*=mix(vec3(1.),vec3(1.35,.94,.98),scar*front);
       }
       float eyes=band(h+.08,1.89)*band(u-3.6,2.8)*front;
-      skin*=mix(vec3(1.),vec3(.68,.61,.62),eyes);
+      skin*=mix(vec3(1.),vec3(.73,.68,.66),eyes);
+      // Soft contact from the ear seals at the temples and jaw.
+      float seal=smoothstep(5.1,7.5,u)*band(h+1.,6.3)*(1.-smoothstep(1.,6.,f));
+      skin*=1.-seal*.42;
       float stripe=0.;
       if(paint==1.)stripe=band(h+2.04-.25*(u-4.),.45)*band(u-5.,2.2);
       if(paint==2.)stripe=band(h+1.54-.3*(u-4.),1.32)*smoothstep(1.5,3.4,u);
@@ -76,7 +79,7 @@ const portraits=(()=>{
       float wet=pow(max(0.,dot(windowLight,normal)),430.);
       vec2 center=vMapUv.x<.5?vec2(.294,.29):vec2(.705,.706);
       float beacon=1.-smoothstep(.002,.009,length(vMapUv-center-vec2(-.015,.018)));
-      wet+=.69*beacon;
+      wet+=.79*beacon+.21*(1.-smoothstep(.002,.013,length(vMapUv-center-vec2(.013,.009))));
       float iris=1.-smoothstep(.18,.56,diffuseColor.g);
       outgoingLight=outgoingLight*mix(vec3(.91,.94,.96),vec3(.77,.65,.64),iris)+vec3(1.,.92,.88)*wet*1.85;
       #include <opaque_fragment>
@@ -90,6 +93,7 @@ const portraits=(()=>{
       float tuft=.052*cos(482.*strand)+.038*sin(828.*strand);
       float fine=(.138*cos(1964.*strand)+.097*sin(3168.*strand))*(1.-smoothstep(.0005,.004,fwidth(strand)));
       diffuseColor.rgb*=1.+tuft+fine;
+      diffuseColor.a=smoothstep(.14,.87,diffuseColor.a+fine*.36);
     `).replace('#include <opaque_fragment>',`
       outgoingLight*=1.+.33*tuft+.34*fine;
       #include <opaque_fragment>
@@ -157,11 +161,11 @@ const portraits=(()=>{
         map:texture(key),roughness:eye?.19:skin?.55:.65,metalness:0,
         color:skin?tint:eye?key==='eye_brown'?0xdad9d6:0xc5bcac:j===4?0xffffff:j===3?0xf8decc:hair,
         vertexColors:skin,side:fiber?T.DoubleSide:T.FrontSide,
-        transparent:j===3||j===4,opacity:j===4?.54:j===3?.92:1,depthWrite:!fiber||j===5,alphaTest:fiber?j===5?.45:.04:0,envMapIntensity:eye?.64:skin?.17:.28
+        transparent:fiber,opacity:j===4?.54:j===3?.92:1,depthWrite:!fiber||j===5,alphaTest:fiber?j===5?.16:.04:0,envMapIntensity:eye?.64:skin?.17:.28
       });
       if(skin){mat.onBeforeCompile=skinShader;mat.userData={beard,paint}}
       const mesh=new T.Mesh(g,mat);parent.add(mesh);mesh.name=key;
-      if(j===5)mat.onBeforeCompile=fibers;
+      if(j===5){mat.onBeforeCompile=fibers;mat.forceSinglePass=true}
       if(key==='ponytail01')tail=mesh;
       if(skin||j===3)brows.push(mesh);
       if(eye){

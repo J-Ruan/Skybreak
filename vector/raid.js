@@ -6,7 +6,7 @@ const contracts=[
 ];
 const deckName=y=>y<-.5?'B1':y>7?'RF':y>3?'L2':'L1';
 const taskItem=k=>Object.assign(makeItem(k),{task:true});
-const hasTask=()=>carried().some(o=>o.task);
+const hasTask=()=>carried().some(o=>o.task&&!o.evidence);
 const siteBy=id=>sites.find(b=>b.id===id);
 function stockRaid(b){
   const r=s.raid;
@@ -84,10 +84,11 @@ function padReason(q){
 function raidGuide(){
   const r=s.raid,[a,b]=r.pads;
   let q=({normal:a,alt:b.need&&!town[b.need.id]?b.need:b,goal:hasTask()?a:r.goal,gold:r.gold,near:r.local})[r.navigate];
+  if(r.navigate==='story')q=missions.objective()||a;
   if(r.navigate==='manual')q=town.target;
   if(r.navigate==='goal'&&!hasTask()){
     // Follow the actual dropped evidence, including a discard after pickup.
-    const bin=sites.find(b=>b.items?.some(o=>o.task));
+    const bin=sites.find(b=>b.items?.some(o=>o.task&&!o.evidence));
     if(bin)q={pos:bin.pos,floor:bin.floor,name:contracts[r.contract][0]}
   }
   if(q){
@@ -152,10 +153,11 @@ function settleRaid(reason){
   const r=s.raid;
   if(!r.receipt){
     const success=reason==='撤离成功';
-    const whole=collectAssets(carried().map(o=>success&&o.sealed?{...o,sealed:false}:o));
+    const whole=collectAssets(carried().filter(o=>!o.evidence&&!o.proof).map(o=>success&&o.sealed?{...o,sealed:false}:o));
     const kept=success?whole:collectAssets(G.safe);
     const bonus=success&&hasTask()?makeItem(contracts[r.contract][2]):null;
     const items=kept.items.slice();if(bonus)items.push(bonus);
+    sortie.receipt(reason,{contract:!!bonus,haul:success?items.filter(o=>!o.task&&o!==bonus&&o.owner==='find').length:0});
     r.receipt={items,reason,stats:{old:kept.old,found:kept.found,bonus:bonus?def(bonus).value:0,loan:whole.loans,
       spent:max(0,(r.practice?estimate(r.load):manifest.data.flight.stake)-whole.old),lost:whole.old+whole.found-kept.old-kept.found,
       exit:success?r.holding.name:'未离场',elapsed:s.time,zone:sectorAt(p.pos).name}}
@@ -163,16 +165,16 @@ function settleRaid(reason){
   const {items,stats}=r.receipt;r.ends=true;
   abilityKit.clear();
   if(r.practice){
-    finishPanel('复试 · '+reason,'<p>航次 '+r.seed+' · '+clockText(s.time)+' · '+stats.exit+' · 击败 '+s.kills+' 人</p><p>本次为训练副本，未扣除保费，物品和结果不写入正式资产。</p>'+cardsOf(items)+btn('outfit','重新整备',true)+btn('menu','返回基地'));return
+    finishPanel('复试 · '+reason,dossier.summary(s.freeze)+'<p>航次 '+r.seed+' · '+clockText(s.time)+' · '+stats.exit+' · 击败 '+s.kills+' 人</p><p>本次为训练副本，未扣除保费，物品和结果不写入正式资产。</p>'+cardsOf(items)+btn('outfit','重新整备',true)+btn('menu','返回基地'));return
   }
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
-  finishPanel(reason,'<div class="balance">'+signed(last.total)+' <small>综合变化</small></div>'+
+  finishPanel(reason,dossier.summary(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>综合变化</small></div>'+
     rows([['物资变化',signed(last.net)],['钱包变化（含保费）',signed(last.walletChange)],['实扣保费 / 待返还',last.fee+' / '+last.claims.length],['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
       ['原装消耗、折损或丢弃 / 结局遗失',last.spent+' / '+last.lost],['借用收回（不计入）',last.loan],
       [last.zone+' · '+clockText(s.time),last.exit],['伤害 / 淘汰',s.damage+' / '+s.kills],['拾取 / 丢下（件，弹按发）',G.counts.inUnits+' / '+G.counts.outUnits]])+
-    '<p>'+manifest.status()+'</p>'+cardsOf(items)+btn('receive','入库 · 去仓库')+btn('outfit','查看清单 · 再部署',true)+btn('menu','返回主菜单'))
+    '<p>'+escapeText(manifest.status())+'</p>'+cardsOf(items)+btn('receive','入库 · 去仓库')+btn('outfit','查看清单 · 再部署',true)+btn('menu','返回主菜单'))
 }
 const padModels=[];
 function drawPads(){

@@ -205,7 +205,7 @@ function enemyLoot(e){
     const key=e.role==='sniper'?'precision':e.role==='heavy'?'belt':e.role==='medic'?'light':'rifle';
     items.push(makeItem(key,key==='precision'?6:24));
     if(!roll(4))items.push(makeItem(caliber(p.mode),6));
-    if(e.elite){const tag=taskItem('chip');items.push(tag);s.raid.goal={pos:n,name:'取回精英凭证'};s.raid.eliteDown=true}
+    if(e.elite){const tag=taskItem('chip');if(s.run?.chapter===4){tag.run=s.run.id;tag.proof=4}items.push(tag);s.raid.goal={pos:n,name:'取回精英凭证'};s.raid.eliteDown=true}
   }else{const [k,count]=reservePack();items.push(makeItem(k,ceil(count*.46)))}
   leaveItems(items,n,flesh?'步兵装备':'机械残骸')
 }
@@ -226,7 +226,7 @@ function chooseLoot(){
   return out
 }
 function lootTick(dt){
-  if(s.raid&&reception(dt))return;
+  if(s.raid&&reception(dt)||s.mission&&missions.interact(dt))return;
   const b=p.supply=chooseLoot();
   if(!b||!input.use||!canEdit()||input.fire||p.shot||p.hp<=0){
     p.interact=0;G.hold=null
@@ -238,7 +238,7 @@ function lootTick(dt){
     if(p.interact>=1&&usable(b)){
       p.interact=0;G.hold=null;input.use=false;
       if(b.type){
-        if(!b.open){b.open=true;G.counts.search++;movementNoise(15)}
+        if(!b.open){b.open=true;G.counts.search++;sortie.search(b);movementNoise(15)}
         openPack(b)
       }else if(b.root){
         if(stow(makeItem('aid'))){b.cooldown=Infinity;notice('获得急救包')}else notice('背包已满')

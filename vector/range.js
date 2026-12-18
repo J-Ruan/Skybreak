@@ -225,7 +225,7 @@ function labPanel(edit=false,msg=''){
   const tabs=(a,arr,current)=>'<div class="tabs">'+arr.map((v,i)=>btn(a+i,v,i===current)).join('')+'</div>';
   const report=(l.shots||!l.samples.length?sampleCard(labRecord()):'')+
     (l.samples.length?'<h4>已保留对照</h4>':'')+l.samples.map(sampleCard).join('');
-  sheet('lab','训练靶场　/　'+(edit?'自由试装':'射击报告'),
+  sheet('lab','练习不计成长　/　'+(edit?'自由试装':'射击报告'),
     '<div class="tabs">'+btn('continue','继续射击',true)+btn('labTab',edit?'看报告':'试装')+btn('labRetry','重试 · 清痕')+btn('training',l.training?'标准试枪':'能力演练')+btn('menu',l.draft?'回工坊':l.storeReturn?'返回整备':l.trial?'回清单':'返回菜单')+'</div>'+
     '<p>'+msg+'</p><div class="briefing"><section>'+
     (edit?gunPicker('labGun',l.id,true)+'<h4>试装副本 · 换装后重置靶道</h4>'+

@@ -1,0 +1,88 @@
+@media(min-width:971px) and (min-height:551px){
+ #front:not(.gallery) #identity h2{font-size:3em;margin:0 0 .16em}
+ #front:not(.gallery) #loadCard{margin-top:.75em}
+ #front:not(.gallery) #identity p{margin:.25em 0;line-height:1.48}
+ #front:not(.gallery) #identity.honor{max-height:81%;top:51%}
+}
+#navigation{gap:.53em}
+#navigation h1{margin-right:.65em}
+#navigation>button,#navigation #rackLaunch{padding:0 .57em}
+#navigation [data-base=archive]{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.23em;color:#ffe2b8;min-width:11em}
+#navigation [data-base=archive] small{font-size:.65em;white-space:nowrap;letter-spacing:.01em}
+.d7bar{height:4px;background:#50637467;margin:.65em 0;overflow:hidden;border-radius:1px;width:100%}
+.d7bar i{display:block;height:100%;background:linear-gradient(90deg,#1b9fba,#76ffec)}
+#navigation .d7bar{margin:0;height:2px}
+#identity.honor{border-left:3px solid #edac58;padding-left:.78em}
+.honorName{display:flex;align-items:center;gap:.6em;color:#ffd992}
+.honorName svg{width:30px;height:34px}
+.next7{margin-top:.75em;padding:.67em .86em;background:linear-gradient(110deg,#091c29e6,#101e29ab);border-left:2px solid #ec8841}
+#front .next7 button{display:inline-block;width:auto;margin:.15em .3em .1em 0;padding:.43em .8em;font-size:.86em}
+#front .next7 button:first-child{padding-left:0;background:none;color:#ffc38d;font-weight:bold}
+#modal[data-screen=archive]{width:min(1120px,96vw);max-width:none;max-height:none;height:min(770px,94dvh);border:1px solid #58778a66;border-radius:5px;background:#081621;box-shadow:0 24px 88px #000c;overflow:hidden}
+[data-screen=archive] #content{padding:0;border:0;height:100%}
+[data-screen=archive] #content>h2{display:none}
+.files7{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;background:radial-gradient(ellipse at 22% 0,#20425680,transparent 67%),repeating-linear-gradient(0deg,#1b39452b 0 1px,transparent 1px 35px),repeating-linear-gradient(90deg,#1b39452b 0 1px,transparent 1px 35px);text-align:left;color:#e7f5ff;font-size:clamp(13px,1.05vw,16px)}
+.files7 header,.files7 footer{display:flex;align-items:center;gap:1em;padding:1em 1.45em;background:#0b1b27e6;border-bottom:1px solid #7ecce331}
+.files7 header span{margin-left:auto;font:1.04em Russo,sans-serif;color:#f8d7ae}
+.files7 header strong{display:block;font-size:1.55em;letter-spacing:.08em}
+#modal .files7 small{color:#78dbde;font:normal .84em Russo,sans-serif;letter-spacing:.09em}
+.files7 nav,.filefilters{display:flex;gap:.4em;overflow:auto;padding:.5em 1.4em;scrollbar-width:thin}
+.files7 nav{border-bottom:1px solid #73a5b755;background:#0f2532}
+.d7b{background:#153344;color:#eefaff;border:1px solid #628a9c5e;font:600 .94em system-ui,sans-serif;border-radius:3px;min-height:2.54em;padding:.45em .94em;white-space:nowrap;margin:.17em .28em .17em 0;cursor:pointer}
+.d7b:hover,.d7b:focus-visible{border-color:#89f2ff;background:#215364}
+.d7b.live{background:linear-gradient(104deg,#e35926,#ff8b3d);border-color:#ff975f;color:white}
+.files7 nav .d7b{flex:1;border:none;background:none}
+.files7 nav .d7b.live{background:#224454;box-shadow:inset 0 -3px #ff8a4a;color:#ffca94}
+.paper7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9em;align-content:start;overflow:auto;padding:1.3em;scrollbar-width:thin}
+.filetile{border:1px solid #5276855e;background:linear-gradient(123deg,#163343e6,#0c202ee8);padding:1.2em;min-width:0;overflow-wrap:anywhere;border-radius:3px}
+.filetile h3{font-size:1.45em;margin:.51em 0;color:#fff;letter-spacing:.035em}
+#modal .filetile p,#modal .d7summary p{color:#c0d3db;line-height:1.68;font-size:.95em;margin:.58em 0}
+.filetile em{display:inline-block;font-style:normal;color:#829da9;margin-right:.68em}
+.filetile details{margin-top:.6em}
+.filetile summary{cursor:pointer;color:#a2e5f6}
+.filetile.prime{background:linear-gradient(115deg,#4c3025bd,#142333dd),repeating-linear-gradient(-55deg,#ffd29419 0 2px,transparent 2px 14px);border-color:#c8884f77}
+.filetile.prime small{color:#ffbf7e!important}
+.filetile .itemPicture{width:78%;display:block}
+.filefilters,.wide{grid-column:1/-1;flex-wrap:wrap;padding:.15em}
+.filetile.wide{padding:1em}
+.files7 footer{justify-content:space-between;border-top:1px solid #76a3b446;padding:.6em 1.4em;color:#add0df}
+.filequote{position:absolute;inset:0;background:#00101bc9;display:grid;place-items:center;z-index:2}
+.filequote .filetile{width:min(480px,90%);background:#142e40}
+.d7summary{padding:.7em 1em;border-left:3px solid #f6854c;background:#193344;margin:.75em 0}
+.chart7{display:inline-grid;width:150px;max-width:41%;margin:1%;vertical-align:top;padding:.5em;background:#091826;border:1px solid #34566a}
+.chart7 svg{width:100%;background:repeating-linear-gradient(0deg,#24556a66 0 1px,transparent 1px 20px),repeating-linear-gradient(90deg,#24556a66 0 1px,transparent 1px 20px)}
+@media(max-width:1250px){
+ #navigation [data-base=archive]{min-width:0}
+ #navigation [data-base=archive] small,#navigation .d7bar{display:none}
+ #navigation>button,#navigation #rackLaunch{padding:0 .4em}
+}
+@media(max-width:970px){
+ .paper7{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #navigation h1{display:none}
+ #navigation {gap:.25em}
+ #navigation [data-base=archive]{font-size:.9em}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .files7 header,.files7 footer,.files7 nav{padding:.16em 1em}
+ .files7 header svg,.files7 header small{display:none}
+ .files7 header strong{font-size:1.12em}
+ .files7 .paper7{padding:.7em}
+ #front .next7{padding:3px;margin:4px 0}
+ #front .next7 p{display:none}
+}
+@media(max-width:690px) and (orientation:portrait){
+ #navigation>button,#navigation #rackLaunch{padding:0 .8vw;font-size:3.4vw}
+ #navigation [data-base=archive]{font-size:3.15vw}
+ #front .next7{padding:.25em;margin-top:.25em}
+ #front .next7 button{font-size:10px;padding:.42em}
+ #front .next7 p{font-size:10px}
+ .paper7{grid-template-columns:1fr;padding:.75em}
+ .files7 header,.files7 footer,.files7 nav{padding:.37em .6em;gap:.14em}
+ .files7 header svg,.files7 header small{display:none}
+ .files7 header strong{font-size:1.16em}
+ .files7 header span{font-size:.76em}
+ .files7 nav{display:grid;grid-template-columns:repeat(4,1fr)}
+ .files7 .d7b{padding:.5em .7em}
+ .files7 nav button{margin:0}
+ .files7 footer span{font-size:.82em}
+}

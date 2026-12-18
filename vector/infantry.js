@@ -831,6 +831,11 @@
         const small=carry.id===14;
         gun.position.set(small?-.073:-.106,.085+.011*v+.177*a+.121*m,small?.485:.356+.007*w+.036*a);
         gun.rotation.set(.49-.28*a-.35*m,small?.56:1.4-.24*m+.037*w,-.258+.25*a-.022*v,'ZXY');
+        if(state.salute){
+          const tilt=a*(.17+.05*cos(t*2+operator));
+          spine.rotation.y+=tilt;gun.rotation.z+=tilt;gun.rotation.y+=tilt*.7;
+          head.rotation.y-=tilt*.62;head.rotation.z-=tilt*.42
+        }
         lens.visible=false
       }else{
         const g=state.player&&guns[state.player.weapon];

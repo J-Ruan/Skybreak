@@ -173,6 +173,7 @@ function shoot(carry=0){
   const recoil=gun.kick*(1-.57*p.aim)*(fast?1.24:1)*(p.stance==='prone'?.4:p.stance==='crouch'?.7:1)*(1+p.move*.23);
   const cone=spreadFor(gun),rot=random()*tau;
   const shot={mode,gun,damage:p.damage,hit:false,tag:false};
+  sortie.fire(shot);
   if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time}
   if(s.lab)labShot(shot,out);
   for(let j=0;j<gun.pellets;j++){
@@ -266,7 +267,7 @@ function rounds(dt){
       const mult=armor&&mode===9?1.48:armor&&mode===11?1.22:1;
       if(s.team||s.lab){
         const raw=g.damage*falloff*mult*f.power;
-        if(s.team){teamHit(e,f.shot.attack,raw,bodyRegion(body,end));if(s.team.ends)return}
+        if(s.team){teamHit(e,f.shot.attack,raw,bodyRegion(body,end),f.shot);if(s.team.ends)return}
         else if(labHit(f,body,end,raw)){
           f.passed=e;f.pos.copy(end).addScaledVector(dir,.02);f.power*=.6;continue
         }
@@ -280,9 +281,10 @@ function rounds(dt){
         if(!f.shot.hit){s.hits++;f.shot.hit=true}
         flights.splice(j,1);continue
       }
-      const hit=damage.get(e)||{amount:0,crit:false,pierced:false};
+      const hit=damage.get(e)||{amount:0,crit:false,pierced:false,bullets:[]};
+      const old=hit.amount;
       hit.amount+=(f.shot.damage??p.damage)*g.damage*falloff*mult*f.power*mul*(crit?(mode===10?2.52:1.86):1);
-      hit.crit||=crit;hit.pierced||=f.power<1;damage.set(e,hit);
+      hit.bullets.push([f.shot,hit.amount-old,zone==='head']);hit.crit||=crit;hit.pierced||=f.power<1;damage.set(e,hit);
       if(f.tracer)impacts.hit(end,dir.clone().negate(),e.type===4?'cloth':'armor',g.scope?1.6:.74);
       if(!f.shot.hit){s.hits++;f.shot.hit=true}
       if(!f.shot.tag&&crit){s.tags++;f.shot.tag=true;if(zone==='head')s.headshots++}
@@ -301,6 +303,6 @@ function rounds(dt){
   }
   for(const [target,hit] of damage){
     if(hit.pierced){s.pierced++;s.penTime=.42}
-    strike(target,hit.amount/(hit.crit?1.86:1),hit.crit)
+    strike(target,hit.amount/(hit.crit?1.86:1),hit.crit,false,hit.bullets)
   }
 }

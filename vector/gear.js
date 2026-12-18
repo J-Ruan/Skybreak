@@ -65,7 +65,7 @@ const G={};
 const bench=(()=>{
   let data={version:1,active:{},plans:{},auto:false};
   try{
-    const raw=JSON.parse(localStorage.getItem('skybreak.workshop'));
+    const raw=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.workshop||JSON.parse(localStorage.getItem('skybreak.workshop'));
     if(raw?.version===1&&raw.plans&&typeof raw.plans==='object'&&raw.active&&typeof raw.active==='object')
       data={version:1,active:{...raw.active},plans:{...raw.plans},auto:raw.auto===true}
   }catch{}
@@ -78,7 +78,7 @@ const bench=(()=>{
     return result
   }
   function persist(){
-    try{localStorage.setItem('skybreak.workshop',JSON.stringify(data));return true}catch{return false}
+    return manifest.preferences()
   }
   return {data,clean,persist,read:(id,slot)=>clean(id,slot?data.plans[id+'-'+slot]:data.active[id]),
     save(id,cfg,slot){if(slot)data.plans[id+'-'+slot]=clean(id,cfg);else data.active[id]=clean(id,cfg);return persist()}}

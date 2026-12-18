@@ -14,12 +14,13 @@ def collect(data,n,events):
 lib.espeak_SetSynthCallback(collect)
 lines=re.findall(r"'([^']+[。！])','[a-z]+'",Path('operators.js').read_text())+['六号机库，地勤组准备就绪。']
 assert len(lines)==9
+lines.extend(['雷霆开路，跟紧我。','幽灵就位，等待信号。','白鸮收到，保持呼吸。','堡垒展开，注意侧翼。','火山就绪，远离落点。','夜刃接近，保持静默。','线路接通，准备撤离。','猎鹰已到，视野清晰。'])
 Path('comms').mkdir(exist_ok=True)
 for i,phrase in enumerate(lines):
  stream.clear()
- assert lib.espeak_SetVoiceByName(('cmn+'+['m3','f4','f3','m1','m4','f2','m5','m2','f4'][i]).encode())==0
- lib.espeak_SetParameter(1,[197,187,188,165,184,172,191,174,172][i],0)
- lib.espeak_SetParameter(3,[40,52,61,32,38,46,41,38,55][i],0)
+ assert lib.espeak_SetVoiceByName(('cmn+'+['m3','f4','f3','m1','m4','f2','m5','m2','f4'][i%9]).encode())==0
+ lib.espeak_SetParameter(1,[197,187,188,165,184,172,191,174,172][i%9],0)
+ lib.espeak_SetParameter(3,[40,52,61,32,38,46,41,38,55][i%9],0)
  data=phrase.encode()
  assert not lib.espeak_Synth(data,len(data)+1,0,1,0,1,None,None)
  assert len(stream)>rate

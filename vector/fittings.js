@@ -102,6 +102,11 @@ function buildFitting(id,arm,key,t){
 function finishBody(arm,skin){
   if(arm.skin===skin)return;
   arm.skin=skin;
+  const pattern=skin?.startsWith('port')?[
+    [0x1d2829,0x6e7254,0xaca480],[0x0a2b49,0x1d617e,0xff8233],
+    [0x2d322c,0xc48022,0xffcc55],[0x0b254a,0x2163aa,0x55b3d6],
+    [0x40261d,0xb46539,0xedbc67],[0x182c54,0x42b2a7,0xbc7beb]
+  ][+skin.slice(-1)-1]:null;
   for(const node of arm.body){
     const geo=node.geometry,a=geo.attributes.color,pos=geo.attributes.position;
     if(!a||!geo.attributes.finish)continue;
@@ -110,7 +115,7 @@ function finishBody(arm,skin){
       const z=pos.getZ(i),y=pos.getY(i),x=pos.getX(i);
       if(z< -arm.len*.85||abs(x)<.025||y<-.155)continue;
       const k=sin(floor(z*32)*2.51+floor(y*40)*4.1+floor(abs(x)*44));
-      const c=skin==='paint'?0xe46a24:skin==='wear'?0xb59058:k>.42?0x8da59e:k<-.32?0x203745:0x376165;
+      const c=pattern?pattern[k>.42?2:k<-.32?0:1]:skin==='paint'?0xe46a24:skin==='wear'?0xb59058:k>.42?0x8da59e:k<-.32?0x203745:0x376165;
       const rgb=new T.Color(c),f=skin==='wear'?(k>.39?.67:.09):.76;
       a.setXYZ(i,mix(a.getX(i),rgb.r,f),mix(a.getY(i),rgb.g,f),mix(a.getZ(i),rgb.b,f))
     }

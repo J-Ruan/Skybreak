@@ -188,7 +188,19 @@ function makeHangar(){
       actor=people[index]||=makeInfantry(operators[index][7],index);
       actor.position.y=1.31;bay.add(actor);lastId=index;gunKey=''
     }
-    const sig=JSON.stringify([id,cfg]);
+    const gear=manifest.data.book.gear;
+    const sig=JSON.stringify([id,cfg,career.finish(id,cfg),career.plate(id)]);
+    if(gear.mark.includes(index)&&!actor.userData.patch){
+      const map=canvasMap(192,160,c=>{
+        c.fillStyle='#eda852';c.fillRect(0,0,192,160);c.fillStyle='#11232d';c.fillRect(6,6,180,148);
+        c.fillStyle='#d6eef0';c.textAlign='center';c.font='bold 43px sans-serif';c.fillText('0'+(index+1)+' / V',96,61);
+        c.fillStyle='#ffc16c';c.font='bold 62px sans-serif';c.fillText(operators[index][0],96,132,160)
+      });
+      const patch=new T.Mesh(new T.PlaneGeometry(.112,.093),new T.MeshStandardMaterial({map,roughness:.88}));
+      patch.position.set(.096,.14,.219);actor.getObjectByName('chest').add(patch);
+      actor.userData.patch=patch
+    }
+    if(actor.userData.patch)actor.userData.patch.visible=gear.mark.includes(index);
     if(sig!==gunKey){
       const copy=rig.carryModel(id,cfg);
       measure(copy);actor.userData.mount(copy,id,cfg);gunKey=sig
@@ -219,7 +231,7 @@ function makeHangar(){
     cam.position.y=mix(cam.position.y,1.84,focus);
     cam.lookAt(0,mix((portrait?.825:1.073)+.46*zoom,portrait?1.714:1.768,focus),0);cam.updateProjectionMatrix();
     actor.userData.setClose(zoom>.48);
-    actor.rotation.y=yaw;actor.userData.update(t,0,0,1,0,{inspect,depart});
+    actor.rotation.y=yaw;actor.userData.update(t,0,0,1,0,{inspect,depart,salute:manifest.data.book.gear.pose.includes(lastId)});
     actor.updateMatrixWorld(true);
     // Keep the barrel and stock inside the gap between the two UI panels.
     cam.updateMatrixWorld();

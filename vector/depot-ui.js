@@ -2,6 +2,19 @@ const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const money=v=>v.toLocaleString('en-US');
 const depot=(()=>{
   let market=false,filter=0,sort=0,search='',selected='',moving='',batch=new Set(),message='',page=0,scroll=0,qty=1;
+  let restoreRev=0,replacing=false,partial='',restoringLocal=false;
+  const count=d=>d.stock.length+d.inbox.length+d.returns.length;
+  const describe=d=>count(d)+' 件 · '+d.coins+' 币 · Lv.'+career.level(d.book.xp)+' · 交付 '+d.book.story+' 章 · 战报 '+d.book.reports.length+' 局';
+  function preview(src,local=false){
+    const a=archive.parse(src);
+    if((a.version===1||a.version===2)&&!manifest.blocked&&(db().migrated||count(db())||db().history.length||db().book.serial||db().book.xp))throw Error('旧档仅可迁入空白新档');
+    partial=a.version<3?'旧资产档缺少设置、工坊、团队记录与成长。保留此设备的设置、工坊与团队记录。':'';
+    if(a.version>3)throw Error('未来版本只读，保留原文件');
+    restoreRev=db().rev;restoringLocal=local;replacing=false;
+    restore=local?manifest.check(a):manifest.preview(src);
+    if(restore.flight||restore.active)throw Error('在途快照不可导入');
+    draw()
+  }
   let quote=null,restore=null,busy=false,lastPick='',lastTap=0,readOnly=false,failed=[],drag=null,focusGun='';
   const shops=['武器商','配件商','军需商','医疗商','回收商'],bins=['全部','枪械','防具','配件','弹药','医疗','收藏品','★','待接收'];
   const button=(k,label,on=false)=>'<button data-stock="'+k+'"'+(on?' class="on"':'')+'>'+label+'</button>';
@@ -42,7 +55,9 @@ const depot=(()=>{
   }
   function kitPanel(){
     const d=db(),kit=kitOf(d),plan=carryPlan(kit);
-    return '<h3>出战整备 <small>'+plan.kg.toFixed(2)+' / 40 kg</small></h3><p>借用 · '+guns[primaryGun()].name+' + K9<br>自有估值 '+estimate(kit)+'　保费 '+kit.filter(o=>d.insured.includes(o.pid)).reduce((v,o)=>v+premium(o),0)+'</p>'+
+    return (market?'<h3>港务商人 · Lv.'+career.rank(d.book)+'</h3><p>声望 '+d.book.story+'　交付 2 / 5 章晋级</p><div class="actions">'+
+      (career.rank(d.book)>=2?button('supply','医疗 · 维修 · 5 级防护 ›'):'Lv.2 补给组')+
+      (d.book.claims.shop?'已拥有港务黄':career.rank(d.book)>=3?button('coat','港务黄　◈ 1,200 ›'):'Lv.3 港务黄')+'</div>':'')+'<h3>出战整备 <small>'+plan.kg.toFixed(2)+' / 40 kg</small></h3><p>借用 · '+guns[primaryGun()].name+' + K9<br>自有估值 '+estimate(kit)+'　保费 '+kit.filter(o=>d.insured.includes(o.pid)).reduce((v,o)=>v+premium(o),0)+'</p>'+
       kit.map(o=>button('locate:'+o.pid,itemPicture(o.key)+'<span>'+def(o).name+' '+(d.insured.includes(o.pid)?'保':'')+'<br>'+shortId(o)+' '+brief(o)+'</span>')).join('')+
       '<div class="actions">'+button('basic','免费基础包')+button('outfit','出发清单',true)+'</div><h3>整备预设</h3>'+
       [...d.plans,d.recent].map((plan,i)=>'<div class="actions">'+button('fill:'+i,(i===3?'上次':'0'+(i+1))+' · 补齐')+(i<3?button('save:'+i,'存')+button('delete:'+i,'清空'):'')+'</div><p>'+
@@ -51,7 +66,7 @@ const depot=(()=>{
         const missing=Object.values(t.cfg||{}).filter(k=>!Object.values(a?.mods||{}).some(m=>m.key===k)&&!d.stock.some(o=>o.key===k&&!o.locked));
         return catalog[t.key].name+' '+(a?.locked?'锁定':!a&&catalog[t.key].kind==='trade'?'暂不可买':!a||a.n<t.n?'缺 '+(t.n-(a?.n||0)): '已有')+missing.map(k=>' · 缺'+catalog[k].name).join('')
       }).join('<br>'):'未记录')+'</p>').join('')+
-      '<h3>基地设施</h3><div class="actions">'+(d.capacity<120?button('expand','扩仓 +30'):'')+(d.safeSize<3?button('safe','安全箱 +1'):'')+'</div><p>安全箱 '+d.safeSize+' 格 · 待接收 '+d.inbox.length+'<br>'+manifest.status()+'</p>'
+      '<h3>基地设施</h3><div class="actions">'+(d.capacity<120?button('expand','扩仓 +30'):'')+(d.safeSize<3?button('safe','安全箱 +1'):'')+'</div><p>安全箱 '+d.safeSize+' 格 · 待接收 '+d.inbox.length+'<br>'+escapeText(manifest.status())+'</p>'
   }
   function detail(){
     const d=db(),o=target();
@@ -91,18 +106,18 @@ const depot=(()=>{
   function review(){
     if(!quote&&!restore)return '';
     const q=quote,d=restore;
-    return '<div class="veil"><article><h3>'+(q?q.label+' · 第 '+q.epoch+' 批':'替换本机资产？')+'</h3>'+
+    return '<div class="veil"><article><h3>'+(q?q.label+' · 第 '+q.epoch+' 批':replacing?'最后确认 · 替换整份档案？':'核对两份档案')+'</h3>'+
       (q?q.lines.map(l=>'<p>'+escapeText(l)+'</p>').join('')+'<p>净占格 '+signed(q.space)+'　出战 '+q.kg.toFixed(2)+' kg<br>余额 '+money(db().coins)+' → '+money(q.coins)+'</p><strong>◈ '+signed(q.delta)+'</strong>'+
       (q.c.op==='sell'?'<label><input id="keep" type="checkbox" '+(q.c.keep?'checked':'')+'> 保留枪上附件及余弹</label>':''):
-      '<p>当前记录将被整份替换，无法撤销。请先导出备份。新档 '+d.stock.length+' 件，待领 '+d.inbox.length+'，估值 '+manifest.value(d)+'，余额 '+d.coins+'。</p>')+
-      '<div class="actions">'+button('cancel','取消')+button('confirm',d?'确认覆盖':'确认'+q.label,true)+'</div></article></div>'
+      '<p>本机　'+describe(db())+'<br>导入　'+describe(d)+'</p><p>'+partial+'恢复会回退此后的记录。完整替换前自动保存上份原件。</p>'+button('download','先下载本机备份'))+
+      '<div class="actions">'+button('cancel','取消')+button(replacing&&d?'replace':'confirm',d?replacing?'确认覆盖':'继续恢复':'确认'+q.label,true)+'</div></article></div>'
   }
   function draw(reset=false){
     if(reset)scroll=0;
     const d=db(),tabs=market?shops:bins;
-    sheet('depot','', '<div class="depot" data-page="'+page+'"><header><strong>06 / '+(market?'离线市场':'基地仓库')+'</strong>'+
+    sheet('depot','', '<div class="depot" data-page="'+page+'"><header><strong>07 / '+(market?'离线市场':'基地仓库')+'</strong>'+
       button('switch',market?'去仓库':'去市场')+button('journal','账单 / 备份')+button('refresh','刷新')+'<b>◈ '+money(d.coins)+'　▦ '+d.stock.length+'/'+d.capacity+'</b>'+button('close','返回 ×')+'</header>'+
-      '<nav class="mobileBins">'+['物品','出战','详情'].map((a,i)=>button('tab:'+i,a,page===i)).join('')+'</nav>'+
+      '<nav class="mobileBins">'+['物品',market?'港务商人':'出战','详情'].map((a,i)=>button('tab:'+i,a,page===i)).join('')+'</nav>'+
       '<aside>'+kitPanel()+'</aside><section><nav>'+tabs.map((a,i)=>button('filter:'+i,a+(i===8?' '+d.inbox.length:''),filter===i)).join('')+
       '</nav><nav><input type="search" placeholder="名称 / 编号" id="find" value="'+escapeText(search)+'"><select id="sort">'+['格位','时间 ↓','价值 ↓','耐久 ↑','适配 '+guns[gunId()].name].map((s,i)=>'<option '+(i===sort?'selected':'')+'>'+s+'</option>').join('')+'</select>'+
       (!market?button('sort','整理'):'')+(batch.size?button('batch','批售 '+batch.size,true)+button('clear','取消'):'')+'</nav>'+
@@ -122,7 +137,7 @@ const depot=(()=>{
     }catch(err){$('#subtotal').textContent=err.message}
   }
   function journal(){
-    sheet('journal','资产记录　/　'+db().rev,'<p>'+manifest.status()+'</p><div class="actions">'+button('download','导出备份')+button('old','导出旧档')+(manifest.memory?button('raw','导出原记录'):'')+button('return','返回')+'</div><p>校验并恢复快照 · 仅可替换，不会叠加</p><input id="importFile" type="file" accept=".json"><p id="fileError"></p>'+
+    sheet('journal','资产记录　/　'+db().rev,'<p>'+escapeText(manifest.status())+'</p><div class="actions">'+button('download','导出完整档案')+button('old','导出旧档')+button('raw','下载原记录')+button('previous','上份可用备份')+button('rollback','恢复替换前备份')+button('return','返回')+'</div><p>切换文件路径或浏览器前请下载完整档案。仅保存在本机，不会云同步。导入前可取消，恢复整份快照会回滚历史</p><input id="importFile" type="file" accept=".json"><p id="fileError"></p>'+
       failed.map(l=>'<p>失败 · '+escapeText(l)+'</p>').join('')+db().history.map(l=>'<p>批 '+l.epoch+'　#'+escapeText(l.id.slice(-8))+'　'+escapeText(l.label)+' ×'+l.n+'<br>◈ '+signed(l.delta)+'　余额 '+l.coins+'</p>').join(''))
   }
   function locate(id){
@@ -137,6 +152,7 @@ const depot=(()=>{
   function backStore(){
     if(quote||restore||moving){quote=restore=null;moving='';draw()}
     else if(panel==='journal')draw();
+    else if(page&&getComputedStyle($('.mobileBins')).display!=='none'){page=0;draw()}
     else{home();$('#storageLink')?.focus()}
   }
   async function action(str){
@@ -144,17 +160,23 @@ const depot=(()=>{
     if(busy)return;
     if($('#tiles'))scroll=$('#tiles').scrollTop;
     if(quote||restore){
-      if(!['confirm','cancel'].includes(op))return
+      if(!['confirm','replace','download','cancel'].includes(op))return
     }
     message='';Sound.unlock();Sound.cue('click');
     let c={op,pid:o?.pid},focus=false;
     try{
       busy=true;
-      if(op==='close'||op==='cancel')return backStore();
+      if(op==='close')return home();
+      if(op==='cancel')return backStore();
       if(op==='return')return draw();
       if(op==='journal')return journal();
+      if(op==='previous'||op==='rollback'){
+        const src=localStorage.getItem(op==='previous'?manifest.priorKey:manifest.key+'.rollback');
+        if(!src)throw Error('没有可用备份');
+        return preview(src,true)
+      }
       if(['download','old','raw'].includes(op)){
-        const data=op==='download'?manifest.backup():op==='raw'?localStorage.getItem('skybreak.manifest.2'):localStorage.getItem('skybreak.manifest.1.backup')||localStorage.getItem('skybreak.manifest.1');
+        const data=op==='download'?manifest.blocked?manifest.originalFile():archive.pack(db()):op==='raw'?manifest.originalFile():localStorage.getItem('skybreak.manifest.2')||localStorage.getItem('skybreak.manifest.1.backup')||localStorage.getItem('skybreak.manifest.1');
         if(!data)throw Error('没有旧版记录');
         const a=document.createElement('a');a.download='Skybreak-'+op+'-'+Date.now()+'.json';
         a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return
@@ -182,6 +204,7 @@ const depot=(()=>{
           return draw()
         }
       }
+      if(op==='move')page=0;
       if(op==='move'||(op==='pick'&&x===moving)){moving=moving?'':o.pid;return draw()}
       if(op==='pick'&&moving||op==='drop'){c={op:'move',pid:moving||y,to:x};moving=''}
 
@@ -191,11 +214,12 @@ const depot=(()=>{
         $('#rack').addEventListener('close',()=>{if(state==='menu')open(false,0,'',true)},{once:true});
         return locker.resume({id,cfg,socket:'sight'})
       }
-      if(readOnly)throw Error('只读状态，请先刷新');
-      if(op==='confirm'){
+      if(readOnly&&!restore)throw Error('只读状态，请先刷新');
+      if(op==='confirm'||op==='replace'){
         if(restore){
-          const rev=db().rev;
-          await manifest.update(rev,d=>({...restore,rev:d.rev}));restore=null
+          if(!replacing&&(count(db())||db().rev>1||manifest.blocked)){replacing=true;return draw()}
+          if(replacing&&op!=='replace')return;
+          await manifest.restore(restore,restoreRev);restore=null;readOnly=false
         }else await confirmDeal(quote);
         quote=null;batch.clear();message='已确认 · '+manifest.status()
       }else{
@@ -205,7 +229,7 @@ const depot=(()=>{
         if(op==='remove'||op==='fit')Object.assign(c,{slot:x,to:y});
         if(op==='batch')c={op:'sell',ids:[...batch]};
         const q=quoteDeal(c);
-        if(['sell','buy','trash','repair','policy','expand','safe','fill','save','delete','blueprint','basic'].includes(c.op))quote=q;
+        if(['sell','buy','trash','repair','policy','expand','safe','fill','save','delete','blueprint','basic','coat','supply'].includes(c.op))quote=q;
         else{await confirmDeal(q);batch.clear();message=q.label+' · 已完成'}
       }
       if(!quote&&!target()){selected='';page=0}
@@ -237,11 +261,10 @@ const depot=(()=>{
     }
     if(e.target.id==='importFile'&&e.target.files.length){
       try{
+        if(e.target.files[0].size>archive.limit)throw Error('档案超过 2 MiB');
         const source=await e.target.files[0].text();
         if(panel!=='journal')return;
-        const a=JSON.parse(source);
-        if(a.version===1&&(db().migrated||db().history.length||db().stock.length||db().rev>1))throw Error('旧档仅可迁入空白新档');
-        restore=manifest.preview(source);draw()
+        preview(source)
       }catch(err){$('#fileError').textContent='未导入 · '+err.message}
     }
   });

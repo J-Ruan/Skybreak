@@ -2,7 +2,7 @@ const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
 const pref={lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,music:.48,mute:false,shake:true,assist:true};
 try{
-  const saved=JSON.parse(localStorage.getItem(storage)||'{}');
+  const saved=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.settings||JSON.parse(localStorage.getItem(storage)||'{}');
   for(const key of [...Object.keys(pref),'primary','gearBest']){
     if(!Object.hasOwn(saved,key))continue;
     const value=saved[key];
@@ -13,7 +13,7 @@ try{
 }catch{}
 if(!['auto','high','ultra','low'].includes(pref.quality))pref.quality='auto';
 for(const key of ['fx','music','sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
-function save(){try{localStorage.setItem(storage,JSON.stringify(pref))}catch{}}
+function save(){return manifest.preferences()}
 const fmt=n=>String(n).padStart(6,'0');
 const dims=['休闲','标准','极限'];
 let shell,surge;const links=[];
@@ -136,6 +136,7 @@ function resetGame(mode='classic',opts={}){
   resetPort();resetTown();if(mode!=='classic')s.advance=false;
   const [,x,y,z,yaw]=deployments[drop];
   p.pos.set(x,y,z);p.eye.set(x,y+1.72,z);p.yaw=yaw;
+  s.registered=false;sortie.init(opts);
   initLoadout();movementInit();initGear();
   for(let q of packs)q.cooldown=0;
   if(mode==='classic')nextWave();
@@ -146,6 +147,7 @@ function resetGame(mode='classic',opts={}){
     if(s.lab)beginLab();
     walk(.001)
   }
+  missions.start()
 }
 function notice(txt,t=1.65){s.msg=txt;s.msgT=t}
 function nextWave(){
@@ -174,6 +176,7 @@ function upgrade(k){
   s.boosts.push(id);Sound.cue('upgrade');nextWave()
 }
 function finishWave(){
+  s.run.waves=s.wave;sortie.progress();
   if(s.wave===5){finish(true);return}
   s.offers=[];
   const pool=skills.map((_,i)=>i).filter(i=>s.boosts.filter(x=>x===i).length<2);
@@ -182,8 +185,10 @@ function finishWave(){
 }
 function finish(victory){
   if(victory)addScore(2000+p.hp*10);
-  s.record=s.score>bestList()[s.level];bestList()[s.level]=max(s.score,bestList()[s.level]);
-  save();Sound.cue(victory?'victory':'lose');openScreen(victory?'victory':'lost')
+  s.record=s.score>bestList()[s.level];
+  if(!sortie.finish(victory?'胜利':'战败'))return dossier.retry();
+  if(!s.registered)bestList()[s.level]=max(s.score,bestList()[s.level]);
+  Sound.cue(victory?'victory':'lose');openScreen(victory?'victory':'lost')
 }
 function addScore(n){s.score+=round(n*s.bonus)}
 // Ray / deck geometry query common to shots, markers and obstacle avoidance.
@@ -236,7 +241,8 @@ function storm(){
   }
   notice('风暴释放 · 清除能量弹',1.1)
 }
-function strike(e,base,critical,ultimate=false){
+function strike(e,base,critical,ultimate=false,bullets=null){
+  if(e.hp<=0)return;
   if(s.team)return teamHit(e,attackOf(s.team.me,'近战'),base,'胸部');
   if(s.lab)return;
   if(guarded(e)){
@@ -244,6 +250,13 @@ function strike(e,base,critical,ultimate=false){
     Sound.cue('hit');return
   }
   const value=round(base*(critical?1.86:1));
+  let left=min(e.hp,value);
+  if(bullets){
+    for(let i=0;i<bullets.length&&left>0;i++){
+      const [shot,n,head]=bullets[i],q=min(left,i===bullets.length-1?left:n);
+      left-=q;sortie.hit(e,q,!left&&e.hp<=value,head,shot)
+    }
+  }else sortie.hit(e,left,e.hp<=value,critical);
   s.damage+=min(e.hp,value);e.hp-=value;e.flash=.13;
   s.marker=.17;s.crit=critical;s.fatal=e.hp<=0;
   const n=pointText(e.pos,value,critical?'#ffed73':'#fff');
@@ -278,12 +291,14 @@ function strike(e,base,critical,ultimate=false){
 }
 function hurt(value,source,zone='冲击'){
   if(p.safe>0||p.hp<=0)return;
+  const beforeHP=p.hp;
   if(s.tactical)p.hp=max(0,p.hp-protectedDamage(value*s.hurt,zone));
   else{
     const damage=round(value*s.hurt),shield=min(p.shield,damage);
     if(p.shield&&shield===p.shield)Sound.cue('crack');
     p.shield-=shield;p.hp=max(0,p.hp-(damage-shield))
   }
+  sortie.hurtBy(beforeHP-p.hp,!p.hp,'敌方命中 · '+zone);
   p.pain=.43;p.hurtAgo=0;p.safe=.26;
   s.attacker=atan2(source.x-p.pos.x,p.pos.z-source.z);
   Sound.cue('damage',pan(source))
@@ -482,7 +497,7 @@ function aimHelp(dt){
 function tick(dt){
   if(!(dt>0)||s.raid?.ends||s.team?.ends)return;
   const carry=p.delay>0?max(0,dt-p.delay):0;
-  s.time+=dt;
+  s.time+=dt;sortie.trace();
   for(let k of ['callTime','marker','banner','comboT','msgT'])s[k]=max(0,s[k]-dt);
   for(let k of ['safe','dashCD','dash','pulse','delay','pain','heal'])p[k]=max(0,p[k]-dt);
   p.hurtAgo+=dt;
@@ -491,6 +506,7 @@ function tick(dt){
   if(!s.lab)tickPort(dt);
   if(s.mode==='classic')frontTick(dt);
   if(s.raid)raidTick(dt);
+  if(s.mission)missions.tick(dt);
   if(s.lab)labTick(dt);
   if(!s.team?.me.dead){
     tickMagazine(dt);if(s.skill)abilityKit.update(dt);walk(dt);aimHelp(dt);updateHandling(dt);
@@ -591,7 +607,7 @@ function render(dt){
   camera.updateMatrixWorld();
   if(!s.lab){
     drawLoot();drawFront();environment(s.time,p.eye);vfx.atmosphere(s.time);
-    if(s.raid)drawPads()
+    if(s.raid)drawPads();if(s.mission)missions.draw()
   }
   for(let q of packs){
     q.root.visible=q.base.visible=!s.team&&!s.lab&&!q.cooldown&&range(q.pos,p.pos)<42&&

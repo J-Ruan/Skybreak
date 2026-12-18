@@ -1,15 +1,16 @@
 // Both releases take the same Web Lock. V1 stays readable as a rollback copy.
 // All movable assets, the wallet and the quote epoch share one atomic record.
 const manifest=(()=>{
-  const legacy='skybreak.manifest.1',key='skybreak.manifest.2';
-  const fresh=()=>({version:2,rev:0,stock:[],flight:null,last:null,inbox:[],returns:[],capacity:60,safeSize:2,
+  const legacy='skybreak.manifest.1',v2='skybreak.manifest.2',key='skybreak.manifest.3',priorKey=key+'.previous';
+  const fresh=()=>({...archive.create(),version:3,rev:0,stock:[],flight:null,last:null,inbox:[],returns:[],capacity:60,safeSize:2,
     coins:10000,epoch:0,sold:{},kit:[],insured:[],plans:[null,null,null],recent:null,
     history:[],operator:0,stats:Array.from({length:8},()=>({runs:0,wins:0,uses:0}))});
   let db=fresh(),raw=null,held=false,busy=false,memory=false,warning='',release,task,releasing;
+  let blocked=false,dirty=null,timer=0,loaded=false,bytes=0,ms=0,original=null;
   const valid=n=>Number.isSafeInteger(n)&&n>=0;
   function check(record){
     const old=record?.version===1;
-    if(!old&&record?.version!==2||!valid(record.rev)||!Array.isArray(record.stock))throw Error('版本或修订号异常');
+    if(!old&&![2,3].includes(record?.version)||!valid(record.rev)||!Array.isArray(record.stock))throw Error('版本或修订号异常');
     const last=record.last;
     if(last&&(!['阵亡','超时','放弃','中断放弃','撤离成功'].includes(last.reason)||
        typeof last.id!=='string'||!Number.isSafeInteger(last.net)||last.id===record.flight?.id))throw Error('结算记录异常');
@@ -60,6 +61,7 @@ const manifest=(()=>{
       if(f.used!=null&&(!valid(f.used)||f.used>(f.operator===4?1:2)))throw Error('flight.used 异常');
       f.safe.forEach(o=>{if(!smallAsset(o))throw Error('安全箱异常');item(o)})
     }
+    if(record.version===3)archive.check(record);
     return record
   }
   function reserve(d,items){
@@ -67,12 +69,16 @@ const manifest=(()=>{
   }
   const value=d=>estimate([...d.stock,...d.inbox,...d.returns]);
   function convert(source,importing=false){
-    const v=check(JSON.parse(source));
+    const v=check(archive.parse(source,importing));
+    if(importing&&(v.flight||v.active))throw Error('在途快照不可导入');
+    if(v.version===3)return v;
+    const config=importing?{settings:db.settings,workshop:db.workshop,team:db.team}:{};
     if(v.version===2){
-      if(importing&&v.flight)throw Error('在途快照不可导入');
-      return v
+      const out={...v,...archive.create(),...structuredClone(config),version:3,migrated:true};
+      out.book.claims.veteran=true;
+      return check(out)
     }
-    const d=fresh();d.rev=v.rev;d.last=v.last;d.migrated=true;
+    const d={...fresh(),...structuredClone(config)};d.book.claims.veteran=true;d.rev=v.rev;d.last=v.last;d.migrated=true;
     reserve(d,v.stock.map(persistItem));
     if(v.flight){
       const f=v.flight;
@@ -84,31 +90,54 @@ const manifest=(()=>{
   }
   function read(){
     if(memory)return;
-    let prior;
-    try{raw=localStorage.getItem(key)??null;prior=raw===null?localStorage.getItem(legacy)??null:null}
-    catch{memory=true;warning='存储不可用';return}
-    try{db=raw!==null?check(JSON.parse(raw)):prior!==null?convert(prior):fresh();if(db.version!==2)throw Error()}
-    catch{memory=true;warning='记录损坏，原件未覆盖，请导出后恢复';db=fresh();return}
+    let prior,kind;
+    try{
+      const stored=localStorage.getItem(key)??null;
+      if(loaded&&stored===raw&&!blocked)return;
+      raw=stored;kind=v2;
+      if(raw===null){prior=localStorage.getItem(v2)??null;if(prior===null){kind=legacy;prior=localStorage.getItem(legacy)??null}}
+    }catch{memory=true;warning='存储不可用';return}
+    try{
+      original=raw??prior??null;
+      if(raw!==null){
+        const a=archive.parse(raw);
+        if(a.version>3||a.schemaVersion>3)throw Error('未来版本只读');
+        if(a.version!==3)throw Error('版本异常');
+        db=check(a)
+      }else db=prior!==null?convert(prior):fresh();
+      blocked=false;loaded=true;
+      if(raw)bytes=archive.size(raw);
+      if(raw&&dirty&&dirty.rev!==db.rev){warning='其他窗口已更新，未覆盖其设置';dirty=null}
+      if(!dirty&&raw)archive.hydrate(db)
+    }catch(e){blocked=true;warning='记录损坏或不兼容 · '+e.message+' · 原件未覆盖';return}
     if(raw===null){
       try{
-        if(prior!==null&&localStorage.getItem(legacy+'.backup')===null){
-          localStorage.setItem(legacy+'.backup',prior);
-          if(localStorage.getItem(legacy+'.backup')!==prior)throw Error()
+        if(prior!==null&&localStorage.getItem(kind+'.backup')===null){
+          localStorage.setItem(kind+'.backup',prior);
+          if(localStorage.getItem(kind+'.backup')!==prior)throw Error()
         }
         if(!save({...db}))throw Error()
       }catch{memory=true;warning='未获写入权限，保留原件'}
     }
   }
-  function save(next){
-    if(!held)return false;
+  function save(next,rotate=true){
+    if(!held||blocked)return false;
+    const then=performance.now();
+    if(dirty){
+      next.settings=structuredClone(dirty.settings);
+      for(const k of ['gearBest','bests'])next.settings[k]=next.settings[k].map((n,i)=>max(n,db.settings[k][i],next.book.best?.['classic-'+(k==='gearBest'?1:0)+'-'+i]?.score||0));
+      next.workshop=dirty.workshop
+    }
     next.rev=db.rev+1;
     try{
       // Acquisition order is independent of grid swaps and visual sorting.
       const ids=new Set([...next.stock,...next.inbox,...next.returns].map(o=>o.pid));
       next.order=[...(next.order||[]).filter(pid=>ids.delete(pid)),...ids];
       check(next);
+      const out=JSON.stringify(next);
+      if(out.length>archive.limit||archive.size(out)>archive.limit)throw Error('空间不足');
       if(!memory){
-        const out=JSON.stringify(next);
+
         if((localStorage.getItem(key)??null)!==raw)return false;
         localStorage.setItem(key,out);
         let ok=false;
@@ -117,10 +146,17 @@ const manifest=(()=>{
           if(!ok){if(raw===null)localStorage.removeItem(key);else localStorage.setItem(key,raw)}
         }
         if(!ok)return false;
+        // Never rotate a backup on a failed commit or replace it with a
+        // damaged input or in-flight snapshot.
+        if(rotate&&raw&&!db.flight&&!db.active){
+          try{localStorage.setItem(priorKey,raw)}catch{}
+        }
         raw=out
       }
-      db=next;return true
-    }catch{return false}
+      db=next;dirty=null;loaded=true;bytes=archive.size(out);ms=performance.now()-then;
+      if(!memory)warning='';
+      return true
+    }catch(e){warning='写入失败 · '+e.message;return false}
   }
   async function acquire(){
     if(releasing)await releasing;
@@ -144,7 +180,7 @@ const manifest=(()=>{
     d.history.length=min(40,d.history.length)
   }
   function begin(ids,id=uniqueId()){
-    if(db.flight||db.last?.id===id)return false;
+    if(db.flight||db.active||db.last?.id===id||db.book.reports.some(r=>r.id===id))return false;
     const load=db.stock.filter(o=>ids.includes(o.pid)&&!o.locked);
     if(load.length!==ids.length)return false;
     const policies=load.filter(o=>db.insured.includes(o.pid)).map(o=>({pid:o.pid,key:o.key,policy:uniqueId(),fee:premium(o)}));
@@ -152,6 +188,7 @@ const manifest=(()=>{
     if(fee>db.coins)return false;
     const f={id,before:value(db),stake:estimate(load),used:0,safe:[],policies,fee,operator:db.operator};
     const d=structuredClone(db);
+    career.rollDay(d.book);f.day=d.book.daily.key;f.chapter=d.book.track;
     d.stock=d.stock.filter(o=>!ids.includes(o.pid));d.flight=f;d.coins-=fee;d.recent=planOf(load);
     d.kit=[];d.insured=[];d.stats[d.operator].runs++;
     if(fee)log(d,'出战保险',policies.length,-fee,id);
@@ -182,22 +219,42 @@ const manifest=(()=>{
     }
     const last={...stats,id,reason,before:f.before,stake:f.stake,after:value(d),fee:f.fee,claims,
       used,walletChange:-f.fee,total:value(d)-f.before-f.fee,net:value(d)-f.before,safe:estimate(f.safe),carried:estimate(items)};
+    const r=s.raid?.id===id&&s.freeze?.id===id?structuredClone(s.freeze):sortie.interrupted(f);
+    if(!s.freeze||r.result==='中断放弃'){r.result=reason;r.success=reason==='撤离成功';r.excluded=!['撤离成功','阵亡','超时'].includes(reason)}
+    Object.assign(r,{ledger:stats,used,fee:f.fee,net:last.net,total:last.total,walletChange:last.walletChange});
+    career.apply(d,r);last.report=r.serial;
     d.last=last;return save(d)?last:null
   }
   // This is only called after obtaining a new lock. An old held flight is never auto-closed.
+  function enter(r){
+    if(db.active||db.flight||!held||!['classic','team'].includes(r.mode))return false;
+    const d=structuredClone(db);career.rollDay(d.book);
+    d.active={tactical:r.tactical,difficulty:r.difficulty,id:r.id,mode:r.mode,operator:r.operator,chapter:r.chapter,day:r.day};return save(d)
+  }
+  function complete(receipt){
+    if(!held||receipt.id!==db.active?.id)return null;
+    const d=structuredClone(db),r=structuredClone(receipt);
+    d.active=null;career.apply(d,r);
+    if(!save(d))return null;
+    if(r.mode==='classic')for(const k of ['gearBest','bests'])pref[k]=d.settings[k].slice();
+    return r
+  }
   function recover(){
+    if(blocked)return false;
+    if(db.active&&!complete(sortie.interrupted(db.active)))return false;
     const f=db.flight;
     if(f&&!settle(f.id,f.safe,'中断放弃'))return false;
     if(db.returns.length){
       const d=structuredClone(db),items=d.returns.splice(0);
       reserve(d,items);log(d,'保险返还',items.length,0);return save(d)
     }
+    if(career.day()>db.book.daily.key){const d=structuredClone(db);career.rollDay(d.book);return save(d)}
     return true
   }
   async function update(rev,fn){
     if(!await acquire())throw Error('清单正由另一窗口使用，稍后刷新');
     try{
-      if(db.flight||rev!==db.rev)throw Error('清单或报价已更新，请刷新并重新确认');
+      if(db.flight||db.active||rev!==db.rev)throw Error('清单或报价已更新，请刷新并重新确认');
       const next=fn(structuredClone(db));
       if(!save(next))throw Error('写入失败，原记录保留，请检查空间后重试');
       return db
@@ -208,12 +265,39 @@ const manifest=(()=>{
     try{return recover()}finally{free()}
   }
   function backup(){
-    if(db.flight)throw Error('行动期间无法导出');
+    if(db.flight||db.active)throw Error('行动期间无法导出');
     return JSON.stringify(db,null,2)
   }
-  return {acquire,free,recover,refresh,update,log,check,begin,checkpoint,settle,value,backup,
+  function preferences(){
+    dirty=structuredClone({rev:db.rev,settings:pref,workshop:bench.data});
+    clearTimeout(timer);
+    timer=setTimeout(flush,180);return !blocked&&!memory
+  }
+  async function flush(){
+    if(!dirty||blocked)return;
+    if(held){save(structuredClone(db));return}
+    if(!await acquire()){warning='设置待保存 · 另一标签占用';return}
+    try{if(dirty)save(structuredClone(db))}finally{free()}
+  }
+  async function restore(next,rev){
+    if(!await acquire())throw Error('另一标签占用');
+    try{
+      if(rev!==db.rev||db.flight||db.active)throw Error('档案已变化，请重新预览');
+      if(blocked&&warning.includes('未来'))throw Error('未来版本只读');
+      const stopped=blocked;dirty=null;blocked=false;
+      if(!memory&&raw){
+        try{localStorage.setItem(key+'.rollback',raw);if(localStorage.getItem(key+'.rollback')!==raw)throw Error()}
+        catch{blocked=stopped;throw Error('无法备份原件，未替换')}
+      }
+      if(!save(structuredClone(next),!stopped)){blocked=stopped;throw Error('恢复失败，原档保留')}
+      archive.hydrate(db)
+    }finally{free()}
+  }
+  function originalFile(){return blocked?original:raw}
+  return {enter,complete,preferences,flush,restore,originalFile,priorKey,key,get blocked(){return blocked},
+    metrics:()=>({bytes,ms}),acquire,free,recover,refresh,update,log,check,begin,checkpoint,settle,value,backup,
     preview:src=>convert(src,true),get data(){return db},get held(){return held},get memory(){return memory},
-    status:()=>memory?warning+' · 仅本次打开有效':db.migrated?'已迁移 · 旧档已备份':'本机保存 · 当前浏览器与路径',
+    status:()=>blocked?warning:memory?warning+' · 仅本次打开有效':warning|| (db.migrated?'已迁移 · 旧档已备份':'本机保存 · 当前浏览器与路径'),
     discard:pid=>!db.flight&&db.stock.some(o=>o.pid===pid&&!o.locked&&!db.kit.includes(pid))&&save({...db,stock:db.stock.filter(o=>o.pid!==pid)})}
 })();
 function uniqueId(){return Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('')}

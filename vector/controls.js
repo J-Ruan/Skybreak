@@ -175,13 +175,13 @@ function act(key){
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
-    const data={version:VERSION_NUMBER,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
+    const data={release:"Beta 1",render:environment?.lit?.diagnostics,version:VERSION_NUMBER,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
       buffer:ctx&&[ctx.drawingBufferWidth,ctx.drawingBufferHeight],depth:ctx?.getParameter(ctx.DEPTH_BITS),
       msaa:ctx?.getContextAttributes()?.antialias,eye:camera?.position.toArray(),angles:camera?.rotation.toArray(),
       fov:camera?.fov,scale:density,weather:s.climate?.id,wet:s.climate?.wet,time:s.time,seat:s.driver?.cam};
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-    a.download='skybreak-visual-9.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
+    a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
   if(action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){

@@ -122,6 +122,8 @@ function atlasFinish(lit,wide,base,cover){
       vec3 pool=vec3(.0);
       #ifdef ISLAND
         float road=maskB.g;
+        float moss=smoothstep(.45,.65,grain.g+.6*(rock-.39));
+        albedo*=mix(vec3(.87,.94,.78)+moss*vec3(.18,.15,.07),vec3(1.),road);
         float shoulder=4.*road*(1.-road);
         float bank=1.-smoothstep(0.,3.5,abs(abs(q.x-180.)-30.));
         float mud=smoothstep(.39,.58,patchB+.35*(grain.b-.5));
@@ -171,7 +173,8 @@ function strait(lit){
         vec2 flow=vec2(.032,-.05)*clock;
         vec2 currents=texture2D(wearB,q*vec2(.17,.041)+flow).gb+
                       texture2D(wearB,q.yx*vec2(.104,.27)-flow*.64).bg-1.;
-        float ripple=sin(dot(q,vec2(3.1,1.7))+clock*1.86+currents.y*4.);
+        float phase=dot(q,vec2(3.1,1.7));
+        float ripple=sin(phase+clock*1.86+currents.y*4.)*(1.-smoothstep(.6,3.,fwidth(phase)));
         vec3 n=normalize(vec3(currents.x*.4+.048*ripple,1.,currents.y*.33));
         vec3 r=reflect(ray,n);
         vec3 sky=mix(vec3(.54,.67,.73),atmosphere(r),.64);
@@ -184,6 +187,7 @@ function strait(lit){
         vec3 water=mix(vec3(.021,.196,.26),vec3(.088,.44,.43),shoal);
         float rim=1.-clamp(-dot(n,ray),0.,1.);
         water=mix(water,sky,.13+.59*rim*rim);
+        water+=vec3(.07,.135,.14)*smoothstep(-.28,.55,currents.x+.39*ripple);
         water+=glint*vec3(1.,.77,.47)*(1.-cloud);
         water+=shoal*smoothstep(.38,.67,currents.x+.34*ripple)*.46;
         gl_FragColor=vec4(air(grade(water),ray,d),1.);

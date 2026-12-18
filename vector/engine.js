@@ -60,6 +60,7 @@ function resize(){
   if(pref.quality==='ultra')pixelTarget=max(pixelTarget,1.5);
   if(pref.quality==='high'&&!display.getContext().getContextAttributes().antialias)pixelTarget=max(pixelTarget,1.16);
   const fast=pref.quality==='low'||(auto&&low);
+  environment.lit.diagnostics=environment.lit.quality();
   rig.setLite(fast);
   rig.scene.environment=fast?null:scene.environment;
   display.setPixelRatio(min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1));

@@ -563,7 +563,10 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     for(const c of chunks){
       const dist=hypot(eye.x-c.x,eye.z-c.z);
       c.shell.visible=dist<c.r+90;
-      c.near.visible=dist<c.r+7;
+      // Preserve the original detail radius; use a wider exit threshold
+      // to avoid oscillating detail draws on a stationary boundary.
+      const extra=pref.quality==='ultra'?20:pref.quality==='high'?10:0;
+      c.near.visible=dist<c.r+7+extra+(c.near.visible&&!c.details.length?3:0);
       if(c.near.visible&&c.details.length){
         for(const f of c.details)f();
         batch(c.near);c.details.length=0

@@ -84,6 +84,8 @@ function lighting(scene){
     void main(){
       vec3 dir=normalize(wp);
       vec3 c=atmosphere(dir);
+      float horizon=1.-smoothstep(.01,.28,abs(dir.y));
+      c=mix(c,vec3(.62,.716,.78),horizon*(.24+.19*cloud));
       float glare=dot(dir,sun);
       c+=(1.-max(cloud,night))*vec3(1.,.62,.28)*(.24*pow(max(glare,0.),32.)+.57*pow(max(glare,0.),550.));
       gl_FragColor=vec4(mix(grade(c),mix(vec3(.60,.69,.74),vec3(.137,.213,.30),night)+flash*.27,seaFog*(1.-.64*abs(dir.y))),1.);
@@ -115,6 +117,8 @@ function lighting(scene){
           float peak=max(dot(r,sun),0.);
           vec3 c=sqrt(C);
           float grain=texture2D(hull,tex).r;
+          // Bound local contrast and drop the boost before minification.
+          grain+=clamp((grain-.5)*.13,-.037,.037)*(1.-smoothstep(4.,18.,dist));
           vec3 shade=vec3(.47,.595,.69)+n.y*.23;
           vec3 warm=mix(vec3(1.,.67,.33),vec3(1.,.87,.68),noon);
           float dustMask=texture2D(dust,tex*1.39).r;
@@ -303,7 +307,7 @@ function lighting(scene){
         vec2 upright=clamp(.5+(vec2(.395,3.5)-vec2(abs(pad.x-2.),pad.y))/footprint,0.,1.);
         vec2 crossbar=clamp(.5+(vec2(2.,.43)-pad)/footprint,0.,1.);
         float ink=max(upright.x*upright.y,crossbar.x*crossbar.y);
-        color=mix(color,vec3(.77,.79,.77)*(.92+.19*mid-.24*film),ink);
+        color=mix(color,(vec3(.77,.79,.77)+.041*crossbar.x*crossbar.y)*(.92+.19*mid-.24*film),ink);
         vec3 reflectedLamp=localLight(wp)*(.45+.6*wet);
         float line8=abs(abs(q.x)-8.45);
         float runway8=exp(-1.08*line8*line8)*smoothstep(-24.,-11.,q.y)*(1.-smoothstep(15.,21.,q.y));
@@ -318,7 +322,7 @@ function lighting(scene){
   function reflection(camera,world=null){
     shadowPass();
     const w=display.domElement.width,h=display.domElement.height;
-    const factor=world?.26:pref.quality==='ultra'?.56:.36;
+    const factor=world ? .26 : pref.quality==='ultra'?.56:.36;
     const enable=pref.quality==='ultra'||pref.quality==='high'||(pref.quality==='auto'&&!low&&density>.84&&!touch());
     deckUniforms.viewSize.value.set(w,h);
     deckUniforms.useMirror.value=enable&&(!world||world.wide&&abs(camera.position.x-180)<65&&camera.position.y<22);
@@ -334,5 +338,14 @@ function lighting(scene){
     display.setRenderTarget(buffer);display.clear();display.render(scene,reflectCam);display.setRenderTarget(null);
     if(world){world.ground.visible=true;for(const v of world.water)v.visible=true}else floor.visible=true;sky.position.copy(camera.position)
   }
-  return {common,deckUniforms,shadowPass,contacts,contactHas:contacts.has,sun,hemi,sky,metal,facade,axis,addDeck,reflection,uniforms}
+  function quality(){
+    const ceiling=display.capabilities.getMaxAnisotropy()||1;
+    const target=min(ceiling,pref.quality==='ultra'?8:pref.quality==='high'?4:low?1:4);
+    for(const t of [grit,hull,uniforms.wearB.value]){
+      if(t.anisotropy!==target){t.anisotropy=target;t.needsUpdate=true}
+    }
+    const aa=display.getContext().getContextAttributes().antialias;
+    return {filter:target,software:low,edge:aa?'MSAA':pref.quality==='high'||pref.quality==='ultra'?'no MSAA, scaled buffer':'no MSAA, analytic markings'}
+  }
+  return {quality,common,deckUniforms,shadowPass,contacts,contactHas:contacts.has,sun,hemi,sky,metal,facade,axis,addDeck,reflection,uniforms}
 }

@@ -79,7 +79,7 @@ with bundle() as t:
     js("modeAction('launchRaid')")
     t.wait_for_function("state==='play'")
     assert js("activeGun().owner==='old'&&wield().cfg.sight==='x4'&&s.raid.seed===4")
-    js("crypto.getRandomValues=rollSeed")
+    js("()=>{crypto.getRandomValues=rollSeed}")
     pilot('near')
     assert pick(['metal'])
     js("""()=>{openPack();$('.gridBag .cell:has([data-item=metal])').click();$('[data-bag=secure]').click()}""")

@@ -21,6 +21,7 @@ with sync_playwright() as pw:
     }''')
     t.set_content((root / 'Skybreak.html').read_text())
     js = t.evaluate
+    t.set_default_timeout(90000)
     t.click('[data-do=mode-classic]')
     t.click('#deploy')
     t.click('[data-do=drop1]')

@@ -135,7 +135,7 @@ function contact(dt,x,y,weight){
   const run=1+p.sprint*.74;
   const pace=p.stance==='prone'?1.32:p.stance==='crouch'?2.71:s.tactical?4.86:7.6;
   const speed=pace*run*G.drag*wield().speed*(p.silent?.45:1)*(1-.47*p.aim)*(s.tactical&&y<0?.81:1)/
-    Math.pow(weight,.42);
+    Math.pow(weight,hasRole(4)&&wield().heavy?.24:.42);
   if(p.slide){
     p.slide=max(0,p.slide-dt);
     const drag=exp(-1.87*dt);
@@ -174,7 +174,7 @@ function contact(dt,x,y,weight){
     const metal=at.y<-.01||at.y>.01&&!indoors(at)||sectorAt(at)===sectors[8];
     const dry=indoors(at)||hypot(at.x,at.z)<6.6;
     const noise=p.stance==='prone'?1.5:p.stance==='crouch'?4:8+7*p.sprint;
-    movementNoise(noise*(p.silent?.28:1)*(metal?1.15:1));
+    movementNoise(noise*(p.silent?(hasRole(1)?.15:.28):1)*(metal?1.15:1));
     Sound.cue(p.silent||p.stance==='prone'?'cloth':metal?'bootMetal':dry?'bootDry':'bootWet',p.foot?.14:-.14)
   }
 }
@@ -217,10 +217,10 @@ function walk(dt){
     !p.silent&&!lean&&!sight&&!busy&&!p.exhausted&&!input.fire&&!p.shot&&!p.finger&&!p.burst&&!p.kick;
   const hold=s.tactical&&input.sprint&&sight&&gun.lens&&p.ground&&
     !p.exhausted&&p.aim>.6&&hypot(x,y)<.1;
-  p.sprint=damp(p.sprint,run?1:0,run?9:20,dt);
+  p.sprint=damp(p.sprint,run?1:0,run?(hasRole(0)?12:9):20,dt);
   p.breath=damp(p.breath,hold?1:0,12,dt);
   p.aim=damp(p.aim,sight?1:0,(p.exhausted?10:16)*gun.ads*G.drag/gun.weight,dt);
-  if(run||hold)spendStamina(dt*(hold?21:12*sqrt(gun.weight)/(G.drag*G.drag)*(G.boost?.52:1)));
+  if(run||hold)spendStamina(dt*(hold?(hasRole(7)?15:21):12*sqrt(gun.weight)/(G.drag*G.drag)*(G.boost?.52:1)));
   else if(!p.recoverIn){
     p.stamina=min(100,p.stamina+dt*(p.move>.3?12:19));
     if(p.stamina>=26)p.exhausted=false

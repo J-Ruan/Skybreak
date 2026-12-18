@@ -685,6 +685,26 @@ window.createRig = function createRig(){
       joint.quaternion.slerp(neutral,.1)
     }
   }
-  return {scene,camera,update,setLite,weapon,customize}
+  function carryModel(id,cfg){
+    const arm=weapon(id),previous=arm.key?JSON.parse(arm.key):{};
+    const {g,mag,action,feed}=customize(id,cfg);
+    const copy=g.clone();copy.visible=true;
+    const at=n=>copy.children[g.children.indexOf(n)];
+    if(at(mag)){at(mag).position.set(0,0,0);at(mag).rotation.z=0}
+    if(action&&at(action)){at(action).position.z=.246;at(action).rotation.z=0}
+    if(feed&&at(mag)){const belt=at(mag).children[mag.children.indexOf(feed)];belt.visible=true;belt.position.x=belt.position.y=0}
+    // Fitting visibility and magazine transforms belong to the clone. Paint
+    // colours are the sole mutable vertex data. Keep a bounded copy per finish.
+    if(cfg.skin||previous.skin)for(const n of arm.body){
+      if(!n.geometry.attributes.finish)continue;
+      n.coats||=new Map();
+      if(!n.coats.has(cfg.skin))n.coats.set(cfg.skin,n.geometry.clone());
+      at(n).geometry=n.coats.get(cfg.skin)
+    }
+    copy.traverse(o=>{if(o.material===lite)o.material=metal});
+    customize(id,previous);
+    return copy
+  }
+  return {scene,camera,update,setLite,weapon,customize,carryModel}
 };
 })();

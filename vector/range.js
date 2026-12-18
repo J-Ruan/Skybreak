@@ -121,7 +121,8 @@ function beginLab(){
   s.lab.original={id:s.lab.id,cfg:{...s.lab.cfg}};resetLab();notice('试射线　/　B 试装　Tab 报告')
 }
 function resetLab(){
-  const l=s.lab;
+  abilityKit.init();
+  const l=s.lab;if(!l.training)p.hp=100;
   resetInput();flights.length=0;numbers.length=0;enemies.length=0;impacts.clear();
   for(const f of effects)recycle(f.mesh);effects.length=0;
   const cfg=bench.clean(l.id,l.cfg);l.cfg=cfg;
@@ -225,7 +226,7 @@ function labPanel(edit=false,msg=''){
   const report=(l.shots||!l.samples.length?sampleCard(labRecord()):'')+
     (l.samples.length?'<h4>已保留对照</h4>':'')+l.samples.map(sampleCard).join('');
   sheet('lab','训练靶场　/　'+(edit?'自由试装':'射击报告'),
-    '<div class="tabs">'+btn('continue','继续射击',true)+btn('labTab',edit?'看报告':'试装')+btn('labRetry','重试 · 清痕')+btn('menu',l.draft?'回工坊':l.trial?'回清单':'返回菜单')+'</div>'+
+    '<div class="tabs">'+btn('continue','继续射击',true)+btn('labTab',edit?'看报告':'试装')+btn('labRetry','重试 · 清痕')+btn('training',l.training?'标准试枪':'能力演练')+btn('menu',l.draft?'回工坊':l.storeReturn?'返回整备':l.trial?'回清单':'返回菜单')+'</div>'+
     '<p>'+msg+'</p><div class="briefing"><section>'+
     (edit?gunPicker('labGun',l.id,true)+'<h4>试装副本 · 换装后重置靶道</h4>'+
       '<div class="tabs">'+Object.entries(sockets).map(([k,n])=>btn('socket-'+k,n,l.slot===k)).join('')+'</div>'+
@@ -247,10 +248,11 @@ function labAction(k){
   if(k==='report'){labPanel();return true}
   if(k==='menu'&&l.storeReturn){home();depot.open(false,0,'',true);return true}
   if(k==='menu'&&(l.draft||l.trial)){
-    const d=l.draft;home();if(d)locker.resume(d);else outfit();return true
+    const d=l.draft;home();if(d)locker.resume(d);else outfit(l.packing);return true
   }
   if(k==='restart'){resetLab();proceed();return true}
   if(panel!=='lab')return false;
+  if(k==='training'){l.training=!l.training;resetLab();proceed();return true}
   const n=+k.at(-1);
   if(k==='labTab'){labPanel(!l.edit);return true}
   if(k==='labSample'){if(!l.shots){labPanel(false,'开火后可保存本轮');return true}l.samples.unshift(labRecord());l.samples.length=min(2,l.samples.length);labPanel();return true}

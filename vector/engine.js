@@ -1,6 +1,6 @@
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
-const pref={advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,music:.48,mute:false,shake:true,assist:true};
+const pref={lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,music:.48,mute:false,shake:true,assist:true};
 try{
   const saved=JSON.parse(localStorage.getItem(storage)||'{}');
   for(const key of [...Object.keys(pref),'primary','gearBest']){
@@ -66,6 +66,7 @@ function resize(){
   display.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()
 }
 function build(){
+  if(live&&display&&rig)return;
   // The MSAA flag is immutable once the drawing surface is allocated.
   // Probe on a separate, short-lived WebGL context before choosing it.
   const probe=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'});
@@ -140,7 +141,7 @@ function resetGame(mode='classic',opts={}){
   if(mode==='classic')nextWave();
   else{
     resetAmmo();p.safe=1.5;
-    if(s.raid)beginRaid();
+    if(s.raid){abilityKit.init();beginRaid()}
     if(s.team)beginTeam();
     if(s.lab)beginLab();
     walk(.001)
@@ -444,6 +445,7 @@ function opponents(dt){
     a.life-=dt;
     const impact=freeRay(a.pos,a.vel.clone().normalize(),dt*a.vel.length());
     const blocked=impact<dt*a.vel.length();
+    if(blocked&&s.skill?.box&&materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length())?.wall===s.skill.box)abilityKit.damage(a.damage);
     a.pos.addScaledVector(a.vel,blocked?impact/a.vel.length():dt);
     const upper=a.pos.y>p.pos.y+p.height*.56;
     const offset=upper?p.eye:p.pos,d=range(a.pos,offset);
@@ -491,7 +493,7 @@ function tick(dt){
   if(s.raid)raidTick(dt);
   if(s.lab)labTick(dt);
   if(!s.team?.me.dead){
-    tickMagazine(dt);walk(dt);aimHelp(dt);updateHandling(dt);
+    tickMagazine(dt);if(s.skill)abilityKit.update(dt);walk(dt);aimHelp(dt);updateHandling(dt);
     if(!s.team&&!s.lab)fieldTick(dt)
   }
   if(pouch.open){if(s.raid)raidEndStep(dt);return}

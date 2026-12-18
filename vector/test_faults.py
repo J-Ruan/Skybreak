@@ -9,6 +9,7 @@ before='--before' in sys.argv
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=which('chromium'))
  c=b.new_context(offline=True)
+ c.add_init_script('const nextFrame=requestAnimationFrame.bind(window);requestAnimationFrame=f=>f.name==="loop"?0:nextFrame(f)')
  c.route(url,lambda r:r.fulfill(content_type='text/html; charset=utf-8',body=(root/'Skybreak.html').read_bytes()))
  t=c.new_page()
  js=t.evaluate

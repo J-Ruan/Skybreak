@@ -256,7 +256,7 @@ function armorDamage(slots,amount,zone){
     const item=slots[slot];
     if(!item?.hp)return;
     const soak=min(item.hp,round(damage*min(.92,def(item).rate*portion)));
-    item.hp-=soak;damage-=soak;broken||=!item.hp
+    item.hp-=slot==='body'&&slots===G.slots&&hasRole(3)?round(soak*.88):soak;damage-=soak;broken||=!item.hp
   };
   if(zone==='头部')protect('head',1);
   if(zone==='胸部'||zone==='腹部'||zone==='爆炸'){
@@ -286,7 +286,8 @@ function needMed(o){
 function beginUse(o){
   const err=needMed(o);
   if(err||!G.bag.includes(o)||!canEdit())return err||'动作中，稍后再试';
-  G.med={uid:o.uid,left:def(o).seconds,total:def(o).seconds,name:def(o).name};
+  const seconds=def(o).seconds*(hasRole(2)&&['wrap','aid','case'].includes(o.key)?.8:1);
+  G.med={uid:o.uid,left:seconds,total:seconds,name:def(o).name};
   resetInput();movementNoise(7);Sound.cue('bandage');return ''
 }
 function cancelUse(why='已取消'){

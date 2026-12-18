@@ -34,6 +34,13 @@ function drawHUD(){
     text(wield().power+'×',c+r*.46,b+r*.56,16,white,'center',false,true);
     for(let i=-8;i<=8;i++){box(c+i*r/10,b-6,1,12,"black");box(c-6,b+i*r/10,12,1,"black")}
   }
+  if(s.skill?.mark&&s.skill.life){
+    const [mx,my,behind]=project(s.skill.mark);
+    if(!behind){
+      ring(mx,my,14,aqua,1.4);
+      text((s.skill.id===7?s.skill.distance+' m':'侦察')+' · 快照',mx,my-23,13,aqua,'center',true,true)
+    }
+  }
   // Narrow lens ghosts stay attached to the world-space sun direction.
   if(!low||pref.quality==='high'||pref.quality==='ultra'){
     const sun=new V(-.58,.44,-.81).normalize();

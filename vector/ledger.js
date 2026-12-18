@@ -16,9 +16,10 @@ const manifest=(()=>{
     const seen=new Set();
     function item(o){
       const d=catalog[o.key];
-      if(!Object.hasOwn(catalog,o.key)||!valid(o.n)||!o.n||o.n>d.stack||
+      if(typeof o.key!=='string'||!Object.hasOwn(catalog,o.key)||!valid(o.n)||!o.n||o.n>d.stack||
          typeof o.pid!=='string'||!/^[\w-]{1,90}$/.test(o.pid)||seen.has(o.pid)||o.owner!=='old'||
          o.task||o.aidAmmo||o.lots||o.sealed&&(o.key!=='file'||o.n!==1))throw Error('重复编号或非法物品');
+      if(o.uid!=null||o.sealed!=null&&typeof o.sealed!=='boolean'||o.rapid!=null&&typeof o.rapid!=='boolean'||o.light!=null&&typeof o.light!=='boolean'||o.policy!=null&&typeof o.policy!=='string'||o.favorite!=null&&typeof o.favorite!=='boolean'||o.locked!=null&&typeof o.locked!=='boolean')throw Error('实物标记损坏');
       seen.add(o.pid);
       if(d.max&&(!valid(o.hp)||o.hp>d.max))throw Error('耐久异常');
       if(d.kind==='gun'){
@@ -35,18 +36,23 @@ const manifest=(()=>{
           !valid(coins)||!valid(epoch)||!valid(operator)||operator>=8||stats.length!==8||
           !stats.every(a=>[a.runs,a.wins,a.uses].every(valid))||plans.length!==3||
           !Object.values(sold).every(valid)||!Array.isArray(history)||history.length>40)throw Error('基地账目异常');
+      if(!Array.isArray(kit)||!Array.isArray(insured)||!Array.isArray(stats)||!Array.isArray(plans)||
+        history.some(h=>typeof h.label!=='string'||typeof h.id!=='string'||!valid(h.coins)||!valid(h.epoch)||!valid(h.n)||!Number.isSafeInteger(h.delta))||
+        Object.entries(sold).some(([k,q])=>!Object.hasOwn(catalog,k)||q>2))throw Error('交易记录损坏');
       record.inbox.forEach(item);record.returns.forEach(item);
-      if(!Array.isArray(kit)||new Set(kit).size!==kit.length||kit.some(id=>!stock.some(o=>o.pid===id&&!o.locked))||
+      if(record.order&&(!Array.isArray(record.order)||record.order.some(x=>typeof x!=='string')))throw Error('入库顺序损坏');
+      if(new Set(kit).size!==kit.length||kit.some(id=>!stock.some(o=>o.pid===id&&!o.locked))||
           new Set(insured).size!==insured.length||insured.some(id=>!kit.includes(id)||!insurable(stock.find(o=>o.pid===id))))throw Error('出战清单异常');
       for(const plan of [...plans,record.recent])if(plan){
         if(!Array.isArray(plan)||plan.length>17)throw Error('预设容量');
         for(const v of plan)if(!Object.hasOwn(catalog,v.key)||!valid(v.n)||!v.n||v.n>catalog[v.key].stack||
-          v.cfg&&Object.keys(bench.clean(catalog[v.key].gun,v.cfg)).length!==Object.keys(v.cfg).length)throw Error('预设异常')
+          (catalog[v.key].kind==='gun')!==!!v.cfg||v.cfg&&Object.keys(bench.clean(catalog[v.key].gun,v.cfg)).length!==Object.keys(v.cfg).length)throw Error('预设异常')
       }
     }
     const f=record.flight;
     if(f){
       if(typeof f.id!=='string'||!valid(f.before)||!valid(f.stake)||!Array.isArray(f.safe)||f.safe.length>(old?2:record.safeSize))throw Error('在途异常');
+      if(!old&&(!valid(f.fee)||!Array.isArray(f.policies)||!valid(f.operator)||f.operator>=8||f.policies.some(x=>typeof x.policy!=='string'||!valid(x.fee)||!Object.hasOwn(catalog,x.key))))throw Error('保单异常');
       f.safe.forEach(o=>{if(!smallAsset(o))throw Error('安全箱异常');item(o)})
     }
     return record
@@ -92,6 +98,9 @@ const manifest=(()=>{
     if(!held)return false;
     next.rev=db.rev+1;
     try{
+      // Acquisition order is independent of grid swaps and visual sorting.
+      const ids=new Set([...next.stock,...next.inbox,...next.returns].map(o=>o.pid));
+      next.order=[...(next.order||[]).filter(pid=>ids.delete(pid)),...ids];
       check(next);
       if(!memory){
         const out=JSON.stringify(next);

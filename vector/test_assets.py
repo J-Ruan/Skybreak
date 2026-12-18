@@ -8,6 +8,7 @@ key='skybreak.manifest.2'
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=which('chromium'))
     context=b.new_context(offline=True)
+    context.add_init_script('const nextFrame=requestAnimationFrame.bind(window);requestAnimationFrame=f=>f.name==="loop"?0:nextFrame(f)')
     context.route(url,lambda r:r.fulfill(content_type='text/html; charset=utf-8',body=(root/'Skybreak.html').read_bytes()))
     errors=[]
     def fresh():
@@ -56,7 +57,8 @@ with sync_playwright() as pw:
     assert js("""async()=>{
       const raw=localStorage.getItem('skybreak.manifest.2');
       await outfit();modeAction('look'+manifest.data.stock.indexOf(persisted));modeAction('trial');
-      await Promise.resolve();
+      // Wait for the asynchronous deployment transition, independent of GPU speed.
+      for(let n=0;n<100&&state==='loading';n++)await new Promise(done=>setTimeout(done,10));
       if(!s.lab?.trial||wield().cfg.sight!=='x4')throw Error('no trial');
       p.shot=true;steps(50,tick);labPanel(true);labAction('labStock');
       resetGame('team');proceed();steps(410,tick);home();

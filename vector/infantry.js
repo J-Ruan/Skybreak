@@ -634,7 +634,7 @@
   }
   // Rigid meshes attached to skeletal pivots share buffers and move without
   // vertex skinning. The shadow projection sees the same bone transforms.
-  window.makeInfantry=(role='rifle')=>{
+  window.makeInfantry=(role='rifle',operator=-1)=>{
     if(!['rifle','medic','heavy','sniper','shield','commander','engineer','scout'].includes(role))role='rifle';
     resource ||= materials();
     const rig=loadout(role);
@@ -668,6 +668,24 @@
       part(shoulder,rig.upperArm,k);part(elbow,rig.lowerArm,k);part(wrist,resource.palm,k);
       arms.push({shoulder,elbow,wrist,k})
     }
+    const baseGun=gun.children.find(n=>n.isMesh);
+    let carry=null;
+    if(operator>=0){
+      mat.fragmentShader=mat.fragmentShader.replace('c*=shadow*shadow;','c*=shadow*(.52+.75*shadow); c+=.44*grain*max(0.,dot(n,normalize(vec3(-.3,.6,1.))));');
+      tailor(root,operator,batch,part);
+      baseGun.visible=mag.visible=false;
+      const cloth=mat.uniforms.roleTint.value;
+      cloth.setHex([0xd9c3ab,0x73aed3,0xeeffff,0x91a2be,0xda7856,0x253044,0xfbc97c,0xdedfa0][operator]);
+      root.userData.mount=(copy,id,cfg)=>{
+        if(carry)gun.remove(carry.copy);
+        const size=[.66,.63,.64,.65,.6,.65,.64,.63,.67,.59,.62,.59,.59,.59,.66][id];
+        const support=[.38,.54,.58,.56,.69,.55,.56,.67,.422,.69,.66,.72,.74,.72,.07][id];
+        const z=id===14?.06:.016;
+        copy.rotation.set(0,PI,0);copy.position.set(0,0,z);copy.scale.setScalar(size);gun.add(copy);
+        carry={copy,id,cfg,right:V(-.018,-.187*size,z-.054*size),left:V(.03,-(cfg.grip?.209:id===14?.213:.119)*size,z+size*support)};
+        root.userData.hold=carry
+      }
+    }
     const lens=new T.Sprite(new T.SpriteMaterial({map:glyph,blending:T.AdditiveBlending,transparent:true,depthWrite:false,color:0xff2b06}));
     head.add(lens);lens.position.set(0,.034,.228);
     const blast=new T.Sprite(lens.material.clone());blast.material.color.set(0xff972c);muzzle.add(blast);
@@ -676,7 +694,8 @@
     // outwards and down, also during the magazine hand-off.
     function reach(arm,pull,run){
       const {shoulder,elbow,wrist,k}=arm;
-      if(k<0)target.set(-.023,-.087,.232);
+      if(carry)target.copy(k<0?carry.right:carry.left);
+      else if(k<0)target.set(-.023,-.087,.232);
       else target.set(.023+(.021+mag.position.x)*pull,-.066+(mag.position.y-.028)*pull,.59+(mag.position.z-.59)*pull);
       target.applyQuaternion(gun.quaternion).add(gun.position);
       if(k>0&&shield?.visible)target.set(.174,-.083,-.136).applyQuaternion(shield.quaternion).add(shield.position);
@@ -767,6 +786,22 @@
       }
       mag.position.set(.036*detach,-.056-.308*detach,.371+.039*detach);
       mag.rotation.set(-.29*detach,0,.25*detach);
+      if(carry){
+        const a=state.inspect||0,m=state.depart||0,w=sin(t*.93+operator),v=sin(t*1.94+operator);
+        spine.rotation.y=-.16+.064*w-.125*a;
+        spine.rotation.z=.033*w-.043*m;
+        chest.position.y+=v*.007;
+        head.position.set(-.018,.508,.044);
+        head.rotation.set(.034+.031*v+.31*a,.193+.205*sin(t*.69+operator)+.077*w,-.05+.051*a);
+        const small=carry.id===14;
+        gun.position.set(small?-.073:-.104,.155+.011*v+.129*a+.08*m,small?.485:.365+.008*w+.034*a);
+        gun.rotation.set(.48-.29*a-.35*m,small?.56:1.46-.24*m+.037*w,-.265+.23*a-.022*v,'ZXY');
+        lens.visible=false
+      }else{
+        const g=state.player&&guns[state.player.weapon];
+        baseGun.scale.z=!g?1:g.scope?1.32:g.heavy?1.16:g.kind==='冲锋枪'?.76:1;
+        mag.scale.set(g?.heavy?2.3:1,g?.heavy?1.3:1,g?.heavy?1.6:1)
+      }
       for(const arm of arms)reach(arm,pull,run);
       lens.scale.set(.39+charge*.37,.136+charge*.32,1);lens.material.opacity=(.46+.48*charge)*(1-fall);
       blast.visible=energy>0;blast.scale.setScalar(.87*energy);

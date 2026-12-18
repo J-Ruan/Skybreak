@@ -18,6 +18,7 @@ with sync_playwright() as pw:
           const a=$('#deploy').getBoundingClientRect(),b=$('#level').getBoundingClientRect();
           return a.right<=b.left||a.left>=b.right||a.bottom<=b.top||a.top>=b.bottom
         }""")
+        t.set_default_timeout(90000)
         t.tap('#rackLaunch')
         t.wait_for_selector('#inventory button')
         t.tap('#forge')

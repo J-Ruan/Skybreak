@@ -2,9 +2,9 @@ const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const money=v=>v.toLocaleString('en-US');
 const depot=(()=>{
   let market=false,filter=0,sort=0,search='',selected='',moving='',batch=new Set(),message='',page=0,scroll=0,qty=1;
-  let quote=null,restore=null,busy=false,keep=false,readOnly=false,failed=[],drag=null,focusGun='';
+  let quote=null,restore=null,busy=false,lastPick='',lastTap=0,readOnly=false,failed=[],drag=null,focusGun='';
   const shops=['武器商','配件商','军需商','医疗商','回收商'],bins=['全部','枪械','防具','配件','弹药','医疗','收藏品','★','待接收'];
-  const button=(k,label,on=false)=>'<button data-store="'+k+'"'+(on?' class="on"':'')+'>'+label+'</button>';
+  const button=(k,label,on=false)=>'<button data-stock="'+k+'"'+(on?' class="on"':'')+'>'+label+'</button>';
   const db=()=>manifest.data,shop=()=>market&&filter<4;
   const owned=()=>db().stock.concat(db().inbox);
   const equip=o=>db().kit.includes(o.pid);
@@ -18,7 +18,10 @@ const depot=(()=>{
     const list=shop()?Object.values(catalog).filter(v=>v.gun!==14&&['gun','mod','ammo head body plate','med'][filter].split(' ').includes(v.kind)).map(v=>({key:v.key,n:1})):
       market?owned():filter===8?db().inbox:db().stock.filter(o=>!filter||filter===7&&o.favorite||['','gun','head body plate','mod','ammo','med','trade',''][filter].split(' ').includes(def(o).kind));
     let out=list.filter(o=>def(o).name.toLowerCase().includes(search.toLowerCase())||o.pid?.endsWith(search));
-    if(sort===1)out.reverse();
+    if(sort===1){
+      const rank=new Map((db().order||[]).map((id,i)=>[id,i]));
+      out.sort((a,b)=>(rank.get(b.pid)??-1)-(rank.get(a.pid)??-1))
+    }
     if(sort===2)out.sort((a,b)=>itemCost(b,'value')-itemCost(a,'value'));
     if(sort===3)out.sort((a,b)=>(a.hp??999)-(b.hp??999));
     if(sort===4)out=out.filter(o=>match(def(o)));
@@ -30,7 +33,7 @@ const depot=(()=>{
       const v=def(o),id=o.pid||o.key,price=shop()?listing(db(),o.key):null;
       const protectedItem=o.locked||equip(o);
       const state=price?!match(v)?'不适配':price.left===0?'售罄':'':o.locked?'锁定':equip(o)?'出战':db().inbox.includes(o)?'待领':o.favorite?'★':'';
-      return '<button draggable="'+(!price&&!market&&filter!==8)+'" class="tile grade'+v.grade+(selected===id?' active':'')+'" data-store="pick:'+id+'">'+
+      return '<button draggable="'+(!price&&!market&&filter!==8)+'" class="tile grade'+v.grade+(selected===id?' active':'')+'" data-stock="pick:'+id+'">'+
         '<small>'+['•','Ⅱ','◆','✦'][v.grade]+' '+grades[v.grade]+'　'+state+'</small>'+itemPicture(o.key)+'<b>'+v.name+'</b><span>'+
         (price?'◈ '+money(price.cost):market?brief(o)+'　'+(protectedItem?'保护':'+'+cashOut(o)):brief(o))+'</span>'+
         (!price&&!protectedItem?'<em data-mark="'+id+'">'+(batch.has(id)?'✓':'')+'</em>':'')+'</button>'
@@ -106,7 +109,10 @@ const depot=(()=>{
       '<p class="statusLine">'+escapeText(message||(moving?'请选择目标格 · 再点原物取消':market?'本地报价 '+d.epoch+' · 正式撤出、死亡或超时后更新。借用、应急及任务物不可售。':'总估值 '+money(manifest.value(d))+'　·　'+manifest.status()))+'</p><div id="tiles">'+grid()+'</div></section>'+
       '<aside>'+detail()+'</aside>'+review()+'</div>');
     $('#tiles').scrollTop=scroll;subtotal();
-    if(quote||restore)$('#content [data-store=cancel]').focus()
+    if(quote||restore){
+      for(const n of $$('.depot>:not(.veil)'))n.inert=true;
+      $('#content [data-stock=cancel]').focus()
+    }
   }
   function subtotal(){
     if(!$('#subtotal'))return;
@@ -116,14 +122,14 @@ const depot=(()=>{
     }catch(err){$('#subtotal').textContent=err.message}
   }
   function journal(){
-    sheet('journal','资产记录　/　'+db().rev,'<p>'+manifest.status()+'</p><div class="actions">'+button('download','导出备份')+button('old','导出旧档')+button('return','返回')+'</div><p>校验并恢复快照 · 仅可替换，不会叠加</p><input id="importFile" type="file" accept=".json"><p id="fileError"></p>'+
+    sheet('journal','资产记录　/　'+db().rev,'<p>'+manifest.status()+'</p><div class="actions">'+button('download','导出备份')+button('old','导出旧档')+(manifest.memory?button('raw','导出原记录'):'')+button('return','返回')+'</div><p>校验并恢复快照 · 仅可替换，不会叠加</p><input id="importFile" type="file" accept=".json"><p id="fileError"></p>'+
       failed.map(l=>'<p>失败 · '+escapeText(l)+'</p>').join('')+db().history.map(l=>'<p>批 '+l.epoch+'　#'+escapeText(l.id.slice(-8))+'　'+escapeText(l.label)+' ×'+l.n+'<br>◈ '+signed(l.delta)+'　余额 '+l.coins+'</p>').join(''))
   }
   function locate(id){
     selected=id;market=false;filter=db().inbox.some(o=>o.pid===id)?8:0;search='';sort=0;page=2;qty=target()?.n||1
   }
   async function open(trade=false,tab=0,id='',resume=false){
-    if(!resume){market=trade;filter=tab;search='';sort=0;selected=id;page=id?2:0;batch.clear();qty=1;scroll=0}
+    lastPick='';if(!resume){market=trade;filter=tab;search='';sort=0;selected=id;page=id?2:0;batch.clear();qty=1;scroll=0}
     message=moving='';quote=restore=null;
     readOnly=!await manifest.refresh();if(readOnly)message='另一标签占用或记录未保存 · 只读，请刷新';
     draw()
@@ -147,8 +153,8 @@ const depot=(()=>{
       if(op==='close'||op==='cancel')return backStore();
       if(op==='return')return draw();
       if(op==='journal')return journal();
-      if(op==='download'||op==='old'){
-        const data=op==='download'?manifest.backup():localStorage.getItem('skybreak.manifest.1.backup')||localStorage.getItem('skybreak.manifest.1');
+      if(['download','old','raw'].includes(op)){
+        const data=op==='download'?manifest.backup():op==='raw'?localStorage.getItem('skybreak.manifest.2'):localStorage.getItem('skybreak.manifest.1.backup')||localStorage.getItem('skybreak.manifest.1');
         if(!data)throw Error('没有旧版记录');
         const a=document.createElement('a');a.download='Skybreak-'+op+'-'+Date.now()+'.json';
         a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return
@@ -166,10 +172,19 @@ const depot=(()=>{
       if(op==='clear'){batch.clear();return draw()}
       if(op==='mark'){if(batch.has(x))batch.delete(x);else batch.add(x);return draw()}
       if(op==='locate'){locate(x);return draw(true)}
-      if(op==='pick'&&!moving){selected=x;page=2;qty=target()?.n||1;if(target()?.mods)focusGun=x;return draw()}
+      if(op==='pick'&&!moving){
+        const now=performance.now();
+        if(!shop()&&lastPick===x&&now-lastTap<380&&selected===x){
+          lastPick='';c={op:'equip',pid:x}
+        }else{
+          lastTap=now;lastPick=selected=x;page=2;qty=target()?.n||1;
+          if(target()?.mods)focusGun=x;
+          return draw()
+        }
+      }
       if(op==='move'||(op==='pick'&&x===moving)){moving=moving?'':o.pid;return draw()}
-      if(op==='pick'||op==='drop'){c={op:'move',pid:moving||y,to:x};moving=''}
-      if(op==='quick')c={op:'equip',pid:x};
+      if(op==='pick'&&moving||op==='drop'){c={op:'move',pid:moving||y,to:x};moving=''}
+
       if(op==='model'||op==='try'){
         const cfg=o.mods?configOf(o):{},id=def(o).gun;
         if(op==='try')return start('range',{id,cfg,storeReturn:true});
@@ -194,6 +209,7 @@ const depot=(()=>{
         else{await confirmDeal(q);batch.clear();message=q.label+' · 已完成'}
       }
       if(!quote&&!target()){selected='';page=0}
+      if(!quote&&target()?.pid)qty=min(qty||1,target().n)
     }catch(err){
       message=err.message;failed.unshift(op+' · '+message);failed.length=min(10,failed.length);
       quote=restore=null;page=0;
@@ -202,16 +218,13 @@ const depot=(()=>{
     draw()
   }
   document.addEventListener('click',e=>{
-    const b=e.target.closest('[data-store]');
-    if(b)action(e.target.dataset.mark?'mark:'+e.target.dataset.mark:b.dataset.store)
+    const b=e.target.closest('[data-stock]');
+    if(b)action(e.target.dataset.mark?'mark:'+e.target.dataset.mark:b.dataset.stock)
   });
-  document.addEventListener('dblclick',e=>{
-    const a=e.target.closest('.tile');
-    if(a&&!shop()&&!e.target.dataset.mark)action('quick:'+a.dataset.store.slice(5))
-  });
-  document.addEventListener('dragstart',e=>{const a=e.target.closest('.tile');if(a){drag=a.dataset.store.slice(5);e.dataTransfer.setData('text/plain',drag)}});
+
+  document.addEventListener('dragstart',e=>{const a=e.target.closest('.tile');if(a){drag=a.dataset.stock.slice(5);e.dataTransfer.setData('text/plain',drag)}});
   document.addEventListener('dragover',e=>{if(drag&&e.target.closest('.tile'))e.preventDefault()});
-  document.addEventListener('drop',e=>{const a=e.target.closest('.tile');if(drag&&a){e.preventDefault();action('drop:'+a.dataset.store.slice(5)+':'+drag)}drag=null});
+  document.addEventListener('drop',e=>{const a=e.target.closest('.tile');if(drag&&a){e.preventDefault();action('drop:'+a.dataset.stock.slice(5)+':'+drag)}drag=null});
   document.addEventListener('dragend',()=>drag=null);
   document.addEventListener('input',e=>{
     if(e.target.id==='find'){search=e.target.value;$('#tiles').innerHTML=grid()}

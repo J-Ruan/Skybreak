@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>破空行动 • 测试 5 只读备份</title>
+<style>
+body{margin:10vh auto;padding:1.5em;max-width:36em;background:#0a1c2a;color:#ecf6ff;font:17px/1.7 sans-serif}
+strong{color:#66e9e4}button{background:#ff813e;padding:1em;border:0;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4}
+</style>
+<strong>SKYBREAK　 /　05 → 06</strong>
+<h1>导出旧版带出清单</h1>
+<p>先在测试 5 结束行动，关闭游戏，另存原游戏文件。把本页放到原来的完整路径并改成原文件名，在原浏览器和用户配置中打开。此页只读取旧档，不写入或删除任何记录。</p>
+<p id="status"></p><button id="export" disabled>下载测试 5 清单</button>
+<p>请妥善保管 JSON。打开空白的测试 6，进入仓库 → 账单 / 备份，选择该文件并核对数量。若已经自动迁移，无需再次导入。</p>
+<script>
+const statusLine=document.querySelector('#status'),save=document.querySelector('#export');
+try{
+  const src=localStorage.getItem('skybreak.manifest.1');
+  if(!src)throw Error();
+  save.disabled=false;
+  save.onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([src],{type:'application/json'}));
+    a.download='Skybreak-5-'+Date.now()+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+  };
+  const record=JSON.parse(src);
+  statusLine.textContent='仓库 '+record.stock.length+' 件，修订 '+record.rev+
+    (record.flight?'。注意，有未结束的行动。请先返回原游戏结算，否则迁移时仅保留安全箱和未出战物品。':'。未发现行动中的物品。')
+}catch{
+  statusLine.textContent=save.disabled?'未读到测试 5 清单。请检查浏览器、路径和站点数据权限。':'记录异常，建议保留原始备份，暂缓迁移。'
+}
+</script>
+</html>

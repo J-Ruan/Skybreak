@@ -196,7 +196,7 @@ function activateStation(){
 }
 function facilityTick(dt){
   for(const key of ['radioT','blackout','flakCD','sweep','guideAt'])town[key]=max(0,town[key]-dt);
-  for(const t of stations)t.cool=max(0,t.cool-dt);
+  for(const t of stations)t.cool=max(0,t.cool-dt*(hasRole(6)?1.21:1));
   advanceCargo(dt);
   if(town.flak&&!town.flakCD){
     const from=stationById('flak').pos.clone().add(new V(0,2,0));

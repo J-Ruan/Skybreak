@@ -93,7 +93,7 @@ function operate(){
 function tickPort(dt){
   for(const b of lifts){
     if(b.goal===b.f)continue;
-    const f=b.f+clamp(b.goal-b.f,-dt/.9,dt/.9);
+    const speed=dt/(hasRole(6)?.72:.9),f=b.f+clamp(b.goal-b.f,-speed,speed);
     const low=b.y+(b.door?f*2.8:0),top=b.y+(b.door?2.8:f*1.38);
     const jam=(o,r,y,h)=>overlaps(b,o,r)&&y<top+.04&&y+h>low-.02;
     if((b.door?!b.goal:b.goal)&&(

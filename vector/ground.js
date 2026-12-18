@@ -70,7 +70,7 @@ const groundAI=(()=>{
   function observe(e,b){
     const from=eyes(e,b),now=e.age,d=range(e.pos,p.eye);
     const angle=abs(wrap(bearing(from,p.eye)-e.facing-e.lookYaw));
-    b.visible=(d<2.7||angle<1.09+.47*e.alert)&&d<(e.role==='sniper'?51:40)*(unpowered()&&indoors(from)?.58:1)&&clearLine(from,p.eye);
+    b.visible=(d<2.7||angle<1.09+.47*e.alert)&&d<(e.role==='sniper'?51:40)*(e.type!==4&&hasRole(5)?(jammed(e.pos)?.18:.75):1)*(unpowered()&&indoors(from)?.58:1)&&clearLine(from,p.eye);
     if(!b.visible){
       // A side peek can run into a shipping container. Pull the head back
       // instead of continually breaking and restarting the same sight line.
@@ -86,9 +86,9 @@ const groundAI=(()=>{
     }else b.velocity.set(0,0,0);
     b.lastPosition.copy(p.eye);b.lastSeen=now;b.source='visual';
     (b.memory||=new V()).copy(p.eye);
-    if(!town.jam&&b.signal<=0){
+    if(!town.jam&&!jammed(e.pos)&&b.signal<=0){
       for(const other of enemies){
-        if(other===e||other.type<4||other.type>6||range(other.pos,e.pos)>27)continue;
+        if(other===e||jammed(other.pos)||other.type<4||other.type>6||range(other.pos,e.pos)>27)continue;
         alert(other,b.memory,'radio')
       }
       b.signal=1.27

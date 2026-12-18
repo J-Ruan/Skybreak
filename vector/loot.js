@@ -234,7 +234,7 @@ function lootTick(dt){
     if(G.hold!==b){
       G.hold=b;p.interact=0;movementNoise(b.open?5:13)
     }
-    p.interact+=dt/(b.open?.22:b.type==='safe'||b.type==='vault'?2:b.type?1.04:.46);
+    p.interact+=dt*(hasRole(6)&&b.type?1.24:1)/(b.open?.22:b.type==='safe'||b.type==='vault'?2:b.type?1.04:.46);
     if(p.interact>=1&&usable(b)){
       p.interact=0;G.hold=null;input.use=false;
       if(b.type){

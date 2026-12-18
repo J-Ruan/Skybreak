@@ -66,7 +66,7 @@ function applyDeal(d,c){
   function fit(w,m){
     assert(w.mods&&compatible(def(w).gun,m.key),'接口或倍率不兼容');
     const k=def(m).slot;
-    if(w.mods[k])d.stock.push(w.mods[k]);
+    if(w.mods[k]){lines.push('退回 '+itemLabel(w.mods[k]));d.stock.push(w.mods[k])}
     w.mods[k]=m;cap(w)
   }
   function refit(w,cfg){
@@ -180,7 +180,7 @@ function applyDeal(d,c){
     default:throw Error('未知操作')
   }
   const carry=carryPlan(kitOf(d));
-  if(['equip','fill','fit','load','blueprint'].includes(op)&&op!=='equip'||op==='equip'&&equipped(o))assert(!carry.error,carry.error);
+  if(['fill','fit','load','blueprint'].includes(op)||op==='equip'&&equipped(o))assert(!carry.error,carry.error);
   assert(d.coins>=0,'余额不足，还差 '+(-d.coins)+' 币');
   assert(d.stock.length<=d.capacity,'仓库还缺 '+(d.stock.length-d.capacity)+' 格');
   const delta=d.coins-before;

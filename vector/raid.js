@@ -109,7 +109,7 @@ function raidTick(dt){
     for(const e of enemies)if(radarContact(e))trackContact(e,true);
     raidGuide()
   }
-  if(!town.jam&&r.reserve&&s.time>r.next&&enemies.length<11&&
+  if(!town.jam&&!jammed(p.pos)&&r.reserve&&s.time>r.next&&enemies.length<11&&
       (r.gold.open||r.holding||enemies.some(e=>e.ai?.visible&&e.alert>.75))){
     r.next=s.time+22;
     const candidate=sectors.map(a=>new V(...a.entry)).filter(v=>range(v,p.pos)>19&&range(v,p.pos)<52&&
@@ -161,6 +161,7 @@ function settleRaid(reason){
       exit:success?r.holding.name:'未离场',elapsed:s.time,zone:sectorAt(p.pos).name}}
   }
   const {items,stats}=r.receipt;r.ends=true;
+  abilityKit.clear();
   if(r.practice){
     finishPanel('复试 · '+reason,'<p>航次 '+r.seed+' · '+clockText(s.time)+' · '+stats.exit+' · 击败 '+s.kills+' 人</p><p>本次为训练副本，未扣除保费，物品和结果不写入正式资产。</p>'+cardsOf(items)+btn('outfit','重新整备',true)+btn('menu','返回基地'));return
   }

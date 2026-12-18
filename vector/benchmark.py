@@ -11,6 +11,9 @@ with sync_playwright() as pw:
     for name in argv[1:] or ['Skybreak.html']:
         page = browser.new_page(offline=True, viewport={'width': 960, 'height': 540})
         page.evaluate('''()=>{
+          // Hold the automatic lobby before its first frame. The benchmark owns the renderer.
+          const frame=requestAnimationFrame.bind(window);
+          requestAnimationFrame=fn=>fn.name==='loop'?0:frame(fn);
           let seed=400;
           Math.random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296
         }''')
@@ -18,7 +21,7 @@ with sync_playwright() as pw:
         js = page.evaluate
         js("""()=>{
           requestAnimationFrame=()=>{};pref.quality='high';
-          build();resetGame();s.banner=0;display.info.autoReset=false
+          build();live=true;resetGame();s.banner=0;display.info.autoReset=false
         }""")
         print(name, js("""()=>{
           const gl=display.getContext();

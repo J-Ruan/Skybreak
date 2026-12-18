@@ -52,7 +52,7 @@ function openScreen(id){
     const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
     words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效');
     words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
-    for(let [k,v] of [['mute','全部静音'],['shake','镜头晃动'],['assist','触屏与键盘辅助瞄准']]){
+    for(let [k,v] of [['reduced','低动态大厅'],['mute','全部静音'],['shake','镜头晃动'],['assist','触屏与键盘辅助瞄准']]){
       words+='<label class="row">'+v+'<input type="checkbox" data-opt="'+k+'" '+(pref[k]?'checked':'')+'></label>'
     }
     words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('back','完成',true)
@@ -109,7 +109,7 @@ function closeModal(){modal.close();panel=''}
 function home(){
   if(live)leaveField();manifest.free();
   closeModal();state='menu';unlock();resetInput();
-  overlay.hidden=true;front.hidden=false;sync()
+  overlay.hidden=true;front.hidden=false;sync();lobby.reset()
 }
 function proceed(){
   closeModal();front.hidden=true;overlay.hidden=false;
@@ -117,7 +117,7 @@ function proceed(){
 }
 function back(){
   if(['depot','journal'].includes(panel))return depot.back();
-  if(['outfit','teamSetup','blocked'].includes(panel)){home();return}
+  if(['outfit','teamSetup','blocked','summary'].includes(panel)){home();return}
   if(['lab','respawn','roster'].includes(panel)){proceed();return}
   if(panel==='abandon'){openScreen('pause');return}
   if(panel==='chart'&&returnTo==='pause'){proceed();return}
@@ -140,6 +140,7 @@ async function start(mode='classic',opts={}){
   lock();
   try{
     await prepare();
+    await lobby.depart(mode,opts);
     // Until the first complete frame exists, stock remains the sole owner.
     // The simulation receives a detached preview under the same writer lease.
     resetGame(mode,opts);render(.016);
@@ -147,7 +148,8 @@ async function start(mode='classic',opts={}){
     proceed()
   }catch(err){
     console.warn(err);state='menu';unlock();resetInput();
-    if(mode==='raid'){if(live&&s.raid)leaveField();manifest.free()}
+    if(live&&state==='menu'&&(s.raid||s.lab||s.team))leaveField();
+    if(mode==='raid')manifest.free()
     openScreen('error')
   }finally{syncMode()}
 }
@@ -158,6 +160,7 @@ function fullscreen(){
   else document.documentElement.webkitRequestFullscreen?.()
 }
 function act(key){
+  if(state==='loading')return;
   Sound.unlock();
   if(modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
@@ -234,6 +237,8 @@ window.onkeydown=e=>{
   }
   if(s.team?.me.dead&&!['KeyP','Escape'].includes(code))return;
   if(keys[code])input[keys[code]]=true;
+  if(code==='KeyU'){abilityKit.activate();return}
+  if(code==='Escape'&&abilityKit.abort())return;
   if(code==='KeyJ')p.shot=true;
   if(code==='Space')jump();
   if(code==='ShiftLeft'||code==='ShiftRight')dash();
@@ -257,7 +262,7 @@ window.onkeydown=e=>{
   if(code==='KeyP'||code==='Escape')pause()
 };
 window.onkeyup=e=>{if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
-window.onblur=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()};
+window.onblur=pause;document.onvisibilitychange=()=>{if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onwheel=e=>{if(state==='play')cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){
@@ -366,6 +371,7 @@ function loop(now){
       }
     }
   }
+  if(state==='menu')lobby.frame(now);
   Sound.exertion(state==='play'?p.sprint:0,p.stamina??100,p.breath||0);
   Sound.tick(dt,state==='play',s.wave||1,p.move||0,!!p.dash,(p.hp||0)/100);
   requestAnimationFrame(loop)
@@ -378,4 +384,4 @@ for(let i=0;i<26;i++){
 window.onresize=()=>{
   if($('#rack').open)locker.request();else resize()
 };
-resize();sync();requestAnimationFrame(loop)
+resize();sync();lobby.update();requestAnimationFrame(loop)

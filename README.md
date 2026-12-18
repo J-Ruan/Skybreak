@@ -1,3 +1,15 @@
+## 破空行动 · 第八阶段开发交接
+
+**[下载第八阶段交接包（ZIP，8.86 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase8-Kit.zip)**　[在线阅读任务书与测试 7 修改意见](handoff/Skybreak-Phase8-Handoff.md)　[查看“进入游戏”封面](handoff/Skybreak-Phase8-Intro.jpg)
+
+第八阶段开发 **动态天气、可驾驶载具与场景破坏**。请从 [测试 7 云港档案源码](https://github.com/J-Ruan/test1/tree/skybreak-test-7-review/vector) 接手，评审基线为 [`94dcac0`](https://github.com/J-Ruan/test1/commit/94dcac08c7d3afbcc5f30ddbe61f36761df8cdc7)。完整包附新 Codex 提示词、图文复核、38 项回归日志和独立复现脚本。
+
+**保留开始页面**　解压后打开 `intro/Skybreak-Entry-Demo.html`，点击「进入游戏」进入现有 3D 基地。示例使用测试 7 加封面补丁，建议在独立浏览器配置中试用。第八阶段玩法尚待开发。
+
+[下载测试 7 游戏](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.zip) · [测试 7 说明与实机图](https://github.com/J-Ruan/test1/tree/skybreak-test-7-review#readme)
+
+---
+
 ## 破空行动 · 第七阶段开发交接
 
 **[下载第七阶段交接包（ZIP，3.85 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase7-Kit.zip)**　[在线阅读任务书与修改意见](handoff/Skybreak-Phase7-Handoff.md)

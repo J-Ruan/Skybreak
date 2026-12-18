@@ -69,3 +69,20 @@ python beta15/check_media.py
 ```
 
 check_media.py 会在本地重新打包审片 ZIP、从包中读取图片，在断网路由逐对解码并测试键盘和错误提示，再核验补拍及实录。只检查不带视频的部分可加 --review-only。复拍 walk 时在新副本先移走已归档的 walk 目录，脚本会拒绝覆盖。
+## 连续实录 · 7 段共 93 秒
+
+[输入与录制脚本](record.py)　[解码帧数、大小和哈希](logs/check-video.log)
+
+Linux x86-64，Xeon Platinum 8573C，4 核配额、32 GiB 内存上限，Chromium 156 与 SwiftShader。全程使用发布版、离线内存路由和现有 HUD。脚本固定 100 Hz 模拟时钟，每 10 个模拟步绘制一次，合成游戏与 HUD 画布，按顺序编码为无声 H.264，800 × 450、10 帧/秒。桥面高档源缓冲 927 × 522，其他片段 800 × 450。高档实录从流畅启动后切档，抗锯齿上下文沿用启动档位。四档原生启动与性能比较另测。录制帧率由时钟指定，不代表实机实时性能。未补帧、调色或拼接片段。
+
+|下载|时长|档位与场景|初始条件和操作|日志|
+|---|---:|---|---|---|
+|[集镇出入](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/town.mp4)|20.7 秒|流畅，晴|种子 41，预置门外 (76, −114.88)。交互开门，走入、蹲瞄、出后门，绕围栏上外梯到二层，走另一侧梯离开。|[轨迹](logs/video-town.log)|
+|[双桥转向](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/bridge.mp4)|10.4 秒|高，晴|种子 41，预置车在 (127, 110)。从车内切到第三人称，两次侧看海峡再回车内。|[轨迹](logs/video-bridge.log)|
+|[雨中同路](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/bank.mp4)|10.4 秒|流畅，暴雨|同车位与转向输入。湿地制动仍按原规则，停车点与晴天有差距。此对比同时改变天气与档位。|[轨迹](logs/video-bank.log)|
+|[跳伞到风电场](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/wind.mp4)|31.1 秒|流畅，晴|种子 22，机上预推进 11.4 秒，目标 (−124, 222)。离机俯瞰、降落上车，经过林缘，停车下车近看风机。|[轨迹](logs/video-wind.log)|
+|[港区交火与穿行](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/port.mp4)|10.1 秒|流畅，夜雷|撤离练习局种子 41，车旁 (42.19, 12.62)，在 (40, −11) 增设一名原版守卫。步行、蹲瞄，实弹击破围栏并与守卫交火，上车穿过缺口。|[轨迹](logs/video-port.log)|
+|[遮挡专项](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/cover.mp4)|4.0 秒|流畅，夜雷|同相机 (−24, −2.1)，同一守卫固定在 (−24, −8)。第 18 帧调用原破坏接口以隔离遮挡因素。射线从阻断变为直通。|[轨迹](logs/video-cover.log)|
+|[撤离标识](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/extract.mp4)|6.3 秒|流畅，夜雷|撤离练习局，预置于 (2, −144.85)，走进 C 点并回看。检查标记与照明。正式结算另见剧情回归。|[轨迹](logs/video-extract.log)|
+
+每个轨迹文件按顺序记录时钟、位置 xyz、偏航俯仰、生命、输入阶段、姿势、瞄准、累计出弹、门状态、空降、驾驶视角与速度、破坏、守卫生命和闪电。首次路线调试发现后门外有围栏，调整了脚本的绕行与制动点，地图碰撞保持原样。

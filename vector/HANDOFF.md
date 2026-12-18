@@ -1,3 +1,36 @@
+# 第七阶段交接 · 云港档案
+
+基线为 [d42a7f5](https://github.com/J-Ruan/test1/commit/d42a7f5f4c94a45ed05f748fef711cb1148b8ece)，包含评审固定版 71d8001。请从 `skybreak-test-7-review` 继续。根目录 [交接任务书](../handoff/Skybreak-Phase7-Handoff.md) 保留原文。[验收证据](phase7/TESTS.md) · [存档迁移](phase7/SAVES.md)
+
+## 代码入口
+
+| 文件 | 开发时要注意的行为 |
+|---|---|
+| [ledger.js](ledger.js)、[profile.js](profile.js) | 共用旧 Web Lock 名，单条 v3 原子写入并回读。存储结构检查与外部文件校验分开。外部备份请走 archive.pack，manifest.backup 是内部快照。 |
+| [sortie.js](sortie.js)、[ballistics.js](ballistics.js)、[arena.js](arena.js) | 开火时取枪型、局号、原点。按触发去重命中，按敌人实际损失分配伤害。终局复制后冻结，保存失败只交同一收据。 |
+| [career.js](career.js) | 稳定枪型键、六章与每日规则、评级、18 个成就定义、永久领取凭证。战报与流水仅供查询。战力计算不读档案等级。 |
+| [missions.js](missions.js)、[raid.js](raid.js)、[loot.js](loot.js) | 跟随现有导航网格，交互依赖楼层、距离、视线、动作状态与持续时间。任务物绑定本局。首领证明绑定当局掉落。结束时清空门和物件的激活状态。 |
+| [dossier.js](dossier.js)、[dossier.css](dossier.css) | 基地顶栏、追踪、战报、成长、外观和恢复入口。外部内容经 escapeText。先装载 depot-ui，再装载 dossier，最后初始化 lobby 与 controls。 |
+| [depot.js](depot.js)、[depot-ui.js](depot-ui.js) | 补给组合沿用库存、限购、报价、容量和版本复核。预设只保存配件组合，付费补齐仍按现有实物优先。 |
+| [viewmodel.js](viewmodel.js)、[hangar.js](hangar.js)、[portraits.js](portraits.js) | 工坊、机库、第一人称复用涂装。铭牌以各枪局部空间尺寸定位。标识与外观按需创建，额外语音占第 9–16 号离线音频。 |
+
+## 事务约定
+
+出发首帧渲染成功后才写入在途记录。撤离局持有 flight，经典和团队持有 active。局号由四个随机 32 位字产生。提交必须匹配正在持锁的活动局。最近撤离的重复调用可返回原收据，更早收据没有匹配的活动局就不能再次入账。中断只取已确认的安全箱和技能检查点。对局结束与领取为两笔事务，领取标识和权益在同一次保存中提交。
+
+- 迁移顺序为 v3 → v2 → v1，遇到损坏主档停止。旧档有效时保留原文。成功回读才轮换上一份静止快照，确认替换另存 rollback。不要在测试时改玩家浏览器的真实存储。
+- 战报保留 30 局、轨迹保留 5 局。常规采样间隔 3 秒，前 260 个点含普通采样，最多 400 个点含击败和死亡。保单返还转入仓库前已经计入物资估值。
+- 本地日期变更按入场日先结算。任务条目和昨天的领取窗口随档案移动。领取事实独立于流水和战报。个人最佳按模式、战术或街机与难度保存。
+- 成就表元组依次为稳定 ID、类别、目标描述、适用模式、阈值、计数名和奖励名。单局项目取最高值，累计项目按一次终局入账。不同枪型、干员、文件按 ID 去重，搜箱按当局容器编号去重。
+- 角色装饰与换装动作不改变战场碰撞体。原头部、服装、中文显示、音效及许可均保留。语音沿用 [bake_comms.py](bake_comms.py) 的离线生成流程，常规构建直接读取 PCM。
+
+## 构建与复测
+
+从完整仓库的 vector 目录运行 `python build.py`。需要 Python、FFmpeg 以及 libwebp。不要手改输出。验收包只含 Skybreak.html，ZIP 时间戳会随重建变化。复测需要 Playwright、系统 Chromium、421f845 和 d42a7f5 两个历史对象，详见 [TESTS.md](phase7/TESTS.md)。
+
+---
+
+
 # 第六阶段交接 · 港区基地
 
 独立分支 `skybreak-test-6-review`，代码继承 [421f845](https://github.com/J-Ruan/test1/commit/421f845ee6c28b83ae177590f3c2e35cb9e81840)，保留其后仅加交接资料的 `4466987`。[上手与迁移](README.md) · [复测、实机画面及限制](phase6/TESTS.md)

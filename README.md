@@ -1,3 +1,13 @@
+## 破空行动 · 第七阶段开发交接
+
+**[下载第七阶段交接包（ZIP，3.85 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase7-Kit.zip)**　[在线阅读任务书与修改意见](handoff/Skybreak-Phase7-Handoff.md)
+
+本期开发 **等级、任务、成就与完整本地存档**。请从 [测试 6 干员近景版源码](https://github.com/J-Ruan/test1/tree/skybreak-test-6-review/vector) 接手，评审基线为 [`71d8001`](https://github.com/J-Ruan/test1/commit/71d80017d79ade3a05d111fde0c0f7c80b2bc265)。交接包包含给新 Codex 的提示词、测试 6 图文审查、29 个脚本的复测日志与额外复现脚本。
+
+[下载测试 6 游戏](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.zip) · [查看测试 6 说明与实机图](https://github.com/J-Ruan/test1/tree/skybreak-test-6-review#readme)
+
+---
+
 ## 破空行动 · 第六阶段开发交接
 
 **[下载完整交接包（ZIP，1.5 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase6-Kit.zip)**

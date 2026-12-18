@@ -134,3 +134,109 @@ function furnish(w){
     }
   })
 }
+
+// Shore, verge and garden tufts are visual only. Cull 64 m sectors on the
+// CPU and retract each tuft below ground before the sector can disappear.
+function grassBanks(w){
+  const cells=new Map(),own=w.own;
+  let id=0;
+  function tuft(x,z){
+    const i=id++;
+    if(abs(x)>318||abs(z)>318||abs(x-180)<30.12||
+      w.paths.some(([a,b,d,e])=>abs(x-a)<d*.5+.06&&abs(z-b)<e*.5+.06)||
+      w.rooms.some(r=>abs(x-r.x)<8.44&&abs(z-r.z)<6.81)||
+      nearby({x,z}).some(b=>overlaps(b,{x,z},.11)))return;
+    const key=floor(x/64)+','+floor(z/64);
+    if(!cells.has(key))cells.set(key,[]);
+    cells.get(key).push(x,z,.38+.62*portRand(831,i),portRand(832,i))
+  }
+  for(const [a,b,width,length] of w.paths){
+    const v=width<length;
+    for(const k of [-1,1])for(let i=0;i<max(width,length)*1.6;i++){
+      const q=(portRand(624,id)-.5)*max(width,length),d=k*(min(width,length)*.5+.19+portRand(352,id)**2*4.8);
+      tuft(a+(v?d:q),b+(v?q:d))
+    }
+  }
+  for(const {x,z} of w.rooms)for(let i=0;i<260;i++){
+    const a=tau*portRand(634,id),r=8+portRand(822,id)*12;
+    tuft(x+cos(a)*r,z+sin(a)*r)
+  }
+  for(let i=0;i<1950;i++)tuft(180+(i%2?-1:1)*(30.2+portRand(10,i)**2*7),portRand(11,i)*640-320);
+  const uniforms={...environment.lit.uniforms,reach:{value:44}};
+  const m=own(new T.ShaderMaterial({
+    uniforms,side:T.DoubleSide,
+    vertexShader:`
+      uniform float reach,clock;
+      attribute vec4 tuft;
+      varying vec3 blade;
+      void main(){
+        float d=distance(cameraPosition,vec3(tuft.x,0.,tuft.y));
+        float weight=(1.-smoothstep(.61*reach,reach,d))*tuft.z;
+        vec3 p=vec3(tuft.x,-.018,tuft.y)+position*weight;
+        p.x+=position.y*.29*sin(clock*1.35+tuft.x*1.9+tuft.y)*weight;
+        blade=mix(vec3(.14,.205,.089),vec3(.66,.62,.32),tuft.w)*(.54+position.y*2.);
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:`varying vec3 blade;uniform vec4 frontWeather;
+      void main(){gl_FragColor=vec4(blade*(1.-.6*frontWeather.z-.19*frontWeather.x)+frontWeather.w*.13,1.);}`
+  }));
+  const points=[],sectors=[];
+  for(let i=0;i<7;i++){
+    const a=i*2.4,c=cos(a),s=sin(a);
+    points.push(c*.087+s*.044,0,s*.087-c*.044,c*.087-s*.044,0,s*.087+c*.044,c*.31,.146+portRand(817,i)*.128,s*.31)
+  }
+  const vertices=new T.Float32BufferAttribute(points,3);
+  for(const data of cells.values()){
+    const g=own(new T.InstancedBufferGeometry()),bounds=new T.Box3();
+    g.setAttribute('position',vertices);
+    g.setAttribute('tuft',new T.InstancedBufferAttribute(new Float32Array(data),4));
+    g.instanceCount=data.length/4;
+    for(let i=0;i<data.length;i+=4)bounds.expandByPoint(new V(data[i],0,data[i+1]));
+    const o=new T.Mesh(g,m);
+    g.boundingSphere=bounds.expandByScalar(.5).getBoundingSphere(new T.Sphere());
+    o.name='verge';scene.add(o);sectors.push({o,bounds})
+  }
+  return function update(){
+    const reach=uniforms.reach.value=pref.quality==='ultra'?64:pref.quality==='high'?51:35;
+    for(const {o,bounds} of sectors)o.visible=bounds.distanceToPoint(camera.position)<reach+12
+  }
+}
+
+// Irregular ridgelines sit beyond the square map, including the corners.
+// Side strips are continuous at the join. The playable heightfield is untouched.
+function outerRidges(w){
+  const coords=[],colors=[],indices=[];
+  for(let j=0;j<3;j++){
+    const steps=244,offset=coords.length/3;
+    for(let i=0;i<=steps;i++){
+      const t=i%steps,a=t*tau/steps+1.61*j,c=cos(a),s=sin(a);
+      const amp=.46+.225*sin(5*a+2*j)+.135*cos(13*a-j)+.18*portRand(722+j,t);
+      const h=13+amp*(53+49*j);
+      for(let l=0;l<4;l++){
+        const r=(322+24*j+6.5*l+4*portRand(816+j,t+l))/max(abs(c),abs(s));
+        coords.push(r*c,[-5,.29*h,.62*h,h][l],r*s);
+        const shade=.62+.28*portRand(552+j,t+l)+.22*l;
+        colors.push((.18+.044*j)*shade,(.27+.035*j)*shade,(.245+.062*j)*shade);
+        const k=offset+4*i+l;
+        if(i&&l)indices.push(k-5,k-1,k-4,k-4,k-1,k)
+      }
+    }
+  }
+  const g=w.own(new T.BufferGeometry());
+  g.setAttribute('position',new T.Float32BufferAttribute(coords,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.setIndex(indices);g.computeVertexNormals();
+  const m=w.own(new T.ShaderMaterial({
+    vertexColors:true,side:T.DoubleSide,uniforms:environment.lit.uniforms,
+    vertexShader:`varying vec3 shade;varying vec3 p;uniform vec3 sun;
+      void main(){p=position;shade=color*(.75+.53*abs(dot(normal,sun)));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+    fragmentShader:environment.lit.common+`
+      varying vec3 shade,p;
+      void main(){
+        float d=distance(p,cameraPosition);
+        vec3 haze=mix(vec3(.57,.68,.74),vec3(.12,.195,.27),night);
+        float veil=clamp(.07+smoothstep(35.,508.,d)*.83+seaFog*.75-.0014*p.y,.08,.96);
+        gl_FragColor=vec4(mix(grade(shade),haze+flash*.21,veil),1.);
+      }`
+  }));
+  scene.add(new T.Mesh(g,m))
+}

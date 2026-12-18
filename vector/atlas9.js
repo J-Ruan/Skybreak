@@ -87,6 +87,23 @@ function atlas9(m){
     }else{
       c.fillStyle='#4b5554';for(let i=-65;i<65;i+=3.25){c.fillRect(i,-54,.026,108);c.fillRect(-65,i,130,.026)}
     }
+    if(wide){
+      // Gravel aprons and packed trails lead to the actual entrances.
+      for(const r of w.rooms){
+        const {x,z}=r;
+        c.fillStyle='#5443386a';c.fillRect(x-8.64,z-6.92,17.28,13.84);
+        for(const k of [-1,1])for(let i=0;i<105;i++){
+          c.fillStyle=i%4?'#b191627a':'#6e625595';
+          c.fillRect(x+portRand(x,i)*4-2,z+k*(6+portRand(z,i)*7),.38+portRand(53,i),.72)
+        }
+      }
+      for(const [x,z,a,d] of paths){
+        for(let i=4;i>0;i--){
+          c.fillStyle=['','#887c69b6','#b39e7b7d','#96795554','#7b613f43'][i];
+          c.fillRect(x-a*.5-i*.69,z-d*.5-i*.69,a+1.38*i,d+1.38*i)
+        }
+      }
+    }
     for(const [x,z,a,d] of paths){
       c.fillStyle='#424c54';c.fillRect(x-a/2,z-d/2,a,d);
       if(!wide)continue;
@@ -175,6 +192,7 @@ function atlas9(m){
     }
     lit.sky.position.copy(camera.position);lit.uniforms.clock.value=s.time;climate.paint();fleet.draw();portDamage.draw();
     for(const d of doors)d.mesh.position.y=d.b.off?3:0;
+    w.verge?.();
     for(const o of rotors)if(range(camera.position,o.position)<170)o.rotation.z=s.time*.69;
 
   }

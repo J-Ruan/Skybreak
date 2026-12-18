@@ -17,6 +17,8 @@ function islands9(w){
         solid(x,k*110+dir*6.3,2,1.5,23,clay);box(x,18,k*110,1.86,2,12,bone);
         for(let i=1;i<9;i++){
           const dx=i*2.9*(x===153?1:-1);
+          box(x+dx,1.29,k*110+dir*5.94,.31,.37,.64,steel);
+          box(x+dx,1.47,k*110+dir*6.26,.28,.24,.34,clay,0,0,0,6);
           stays.push([[x,20.5,k*110+dir*6.3],[x+dx,1.5,k*110+dir*6.3]])
         }
       }
@@ -131,6 +133,17 @@ function islands9(w){
   box(-209.5,18,82,32,1.1,1.2,clay);
   for(const x of [-52,-10,46]){
     solid(x,170,3.4,3.4,31,bone);box(x,31,170,4,3.6,5,steel);
+    // Service plating wraps the original turbine foundation.
+    for(let j=0;j<4;j++){
+      box(x,.31+j*.62,170,3.49,.255,3.49,j%2?steel:clay);
+      box(x+1.72,1.6,170-1.21+j*.8,.17,3.07,.12,steel)
+    }
+    for(const k of [-1,1]){
+      box(x+k*1.747,10.8,170,.124,16,1.2,0x657979);
+      box(x+k*1.75,19,170,.1,1.88,3.51,clay)
+    }
+    box(x,1.54,171.77,1.58,3.06,.13,steel);
+    sign(x,3.58,171.775,'WT  0'+([-52,-10,46].indexOf(x)+1)+'   /   690 V','#955433',3.07);
     const fan=portArt.batch('blade9',b=>{
       for(let i=0;i<3;i++){
         const a=tau*i/3;
@@ -179,15 +192,26 @@ function islands9(w){
     }
   }
   for(let i=0;i<12;i++)box(266+cos(i*tau/12)*2.51,37,36+sin(i*tau/12)*2.51,.2,4,.2,steel);
-  const woods=[];
+  const woods=[],boulders=[];
   for(let i=0;i<1600;i++){
     const x=portRand(420,i)*618-309,z=portRand(541,i)*618-309;
     if(x>141&&x<218||w.paths.some(([a,b,d,e])=>abs(x-a)<d/2+2&&abs(z-b)<e/2+2))continue;
     if(w.poi.some(([,a,b])=>hypot(x-a,z-b)<36)||nearby({x,z}).some(b=>overlaps(b,{x,z},1)))continue;
     const h=3+portRand(632,i)*8;
-    if(i%4===0){solid(x,z,3.2,2.8,h*.34,null);box(x,h*.13,z,3.65,h*.44,3.5,0x6b6961,.2,i,.14,6);continue}
+    if(i%4===0){solid(x,z,3.2,2.8,h*.34,null);boulders.push([x,z,h]);continue}
     solid(x,z,.58,.58,h*.6,null,0,{pine:true});woods.push([x,z,h])
   }
+  const stone=own(new T.IcosahedronGeometry(1,0));
+  const rocks=own(new T.InstancedMesh(stone,own(new T.MeshLambertMaterial({flatShading:true})),boulders.length*2));
+  boulders.forEach(([x,z,h],i)=>{
+    for(let j=0;j<2;j++){
+      const v=new V(1.96-.95*j,h*(.259-.114*j),1.89-.65*j);
+      const m=new T.Matrix4().makeRotationY(i+j).scale(v).setPosition(x+.95*j*cos(i),h*(.122-.06*j),z+.93*j*sin(i));
+      rocks.setMatrixAt(2*i+j,m);
+      rocks.setColorAt(2*i+j,new T.Color(j?0x706851:0x696662).multiplyScalar(.72+.48*portRand(5,i)))
+    }
+  });
+  scene.add(rocks);
   function forest(geometry,color,k,q){
     const o=new T.InstancedMesh(own(geometry),own(new T.MeshStandardMaterial({color,flatShading:true})),woods.length);
     woods.forEach(([x,z,h],i)=>{
@@ -220,7 +244,7 @@ function islands9(w){
   const tm=new T.Matrix4(),size=new V();
   woods.forEach(([x,z,h],i)=>{
     for(let j=0;j<3;j++){
-      tm.makeRotationY(i*1.42+j*PI/3+.31*portRand(854,i+j)).scale(size.set(h*(.52+.33*portRand(264,i)),h*(.82+.29*portRand(6322,i)),1)).setPosition(x,h*.58,z);
+      tm.makeRotationY(i*1.42+j*PI/3+.31*portRand(854,i+j)).scale(size.set(h*(.49+.41*portRand(264,i))*(i%5?1:1.36),h*(.8+.39*portRand(6322,i)),1)).setPosition(x,h*.58,z);
       canopy.setMatrixAt(i*3+j,tm);
       canopy.setColorAt(i*3+j,new T.Color().setRGB(.65+portRand(1,i)*.65,.62+portRand(2,i)*.46,.74))
     }
@@ -233,19 +257,12 @@ function islands9(w){
     brush.setMatrixAt(i,tm.makeRotationY(i).scale(size.set(.29+r*.53,.07+.21*r,.33+r*.42)).setPosition(x+.3*cos(i),.025,z+.43*sin(i)));
     brush.setColorAt(i,new T.Color().setScalar(.58+.56*r))
   });
-  scene.add(brush)
+  scene.add(brush);own(brush);
+  w.verge=grassBanks(w);outerRidges(w);
 
-  // Irregular offshore silhouettes frame the playable coast.
-  const stone=own(new T.MeshStandardMaterial({color:0x555e60,roughness:1,flatShading:true}));
-  const rock=own(new T.IcosahedronGeometry(1,1));
-  const shore=own(new T.InstancedMesh(rock,stone,84));
-  for(let r=0;r<84;r++){
-    const a=tau*r/84,dist=415+portRand(1,r)*33;
-    shore.setMatrixAt(r,tm.makeRotationY(a*3).scale(size.set(36,22+57*portRand(3,r),34)).setPosition(cos(a)*dist,-10,sin(a)*dist))
-  }
-  scene.add(shore);own(shore);
+  // Keep wind-farm growth below a crouching sightline.
   for(let i=0;i<380;i++){
     const x=portRand(13,i)*90-50,z=portRand(17,i)*19+160;
-    for(let j=0;j<3;j++)box(x,.46,z,.08,.7+j*.19,.12,0x969453,0,i,j*.54-.5)
+    for(let j=0;j<3;j++)box(x,.117,z,.071,.17+j*.079,.092,0x969453,0,i,j*.54-.5)
   }
 }

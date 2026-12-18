@@ -64,6 +64,7 @@ function atlasFinish(lit,wide,base,cover){
     }`,
     fragmentShader:lit.common+`
     varying vec3 pigment;
+    uniform sampler2D coverB;
     void main(){
       vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;
       vec3 n=normalize(N),r=reflect(ray,n);
@@ -170,6 +171,9 @@ function atlasFinish(lit,wide,base,cover){
         float mud=smoothstep(.39,.58,patchB+.35*(grain.b-.5));
         albedo=mix(albedo,vec3(.48,.355,.216),mud*(1.-road)*.57);
         albedo=mix(albedo,vec3(.58,.52,.43),shoulder*(.37+.52*rock));
+        albedo*=1.+(1.-road)*(.58*(patchB-.4)+.48*(grain.g-.49));
+        float fleck=smoothstep(.51,.59,rock)*smoothstep(.44,.64,patchB);
+        albedo+=vec3(.145,.124,.084)*fleck*(1.-smoothstep(9.,33.,d));
         albedo*=1.-bank*(1.-road)*(.16+.48*mud);
         grain.r=mix(.51,grain.r,road);
         }
@@ -225,13 +229,18 @@ function strait(lit){
           sky=mix(sky,texture2D(reflection,clamp(vec2(uv.x,1.-uv.y)+currents*.094,.002,.998)).rgb,.73*mirrorWeight);
         }
         float glint=pow(max(0.,dot(r,sun)),85.);
-        float shoal=1.-smoothstep(.25,3.,edge+currents.y);
-        vec3 water=mix(vec3(.021,.196,.26),vec3(.088,.44,.43),shoal);
+        vec2 pier=vec2(abs(q.x-180.)-27.,abs(abs(q.y)-110.)-6.3);
+        float radius=length(pier*vec2(1.,.66));
+        float wake=(1.-smoothstep(1.,7.,radius))*(.5+.5*sin(radius*6.5-clock*2.+currents.y*3.));
+        float shoal=1.-smoothstep(.25,7.,edge+.94*currents.y-.91*wake);
+        vec3 water=mix(vec3(.021,.196,.26),vec3(.137,.485,.445),shoal);
         float rim=1.-clamp(-dot(n,ray),0.,1.);
         water=mix(water,sky,.13+.59*rim*rim);
         water+=vec3(.07,.135,.14)*smoothstep(-.28,.55,currents.x+.39*ripple);
         water+=glint*vec3(1.,.77,.47)*(1.-cloud);
-        water+=shoal*smoothstep(.38,.67,currents.x+.34*ripple)*.46;
+        water+=shoal*smoothstep(.26,.67,currents.x+.34*ripple+.31*wake)*.48;
+        water+=vec3(.31,.53,.53)*wake*.51;
+        water+=vec3(.095,.152,.16)*(1.-smoothstep(.04,.36,edge+currents.y));
         gl_FragColor=vec4(air(grade(water),ray,d),1.);
       }`
   })

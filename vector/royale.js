@@ -1,0 +1,288 @@
+const cycles9=[[200,85,65,1],[125,60,55,2],[75,45,45,3],[42,35,35,5],[20,25,30,8],[6,15,25,12],[0,10,20,20]];
+function royale9(m){
+  const {world:w,me,players,rnd}=m,{nav,own}=w;
+  portDamage.reset();fleet.reset(m.seed^3731);
+  const from=point9(-305,-74+148*rnd(31,135),136),to=point9(305,-85+170*rnd(33,135),136);
+  const sites=[],deaths=[],places=[],zones=[],drops=[],circle={x:0,z:0,r:455};
+  Object.assign(m,{stage:-1,phase:'flight',deadline:m.format.clock,dps:0,inside:0,flight:[from,to],live:true,sites,drops,circle,
+    rules,goal,jump,death,art,take,discard,fallback,zone,report:()=>({map:'mist',n:m.n,rank:me.rank||0,lived:round(me.time??s.time),inside:m.inside,zones,places})});
+  function open(o){
+    const q=nav.nearest(o,1);
+    return q&&ceiling(q,1)===Infinity&&abs(q.x)<307&&abs(q.z)<307&&!(q.x>145&&q.x<216)?q:null
+  }
+  // A chain of certified centres. Require ground access from two distinct approaches.
+  function zone(prev,i){
+    const radius=cycles9[i][0],limit=prev.r-radius;
+    for(let j=0;j<64;j++){
+      const d=limit*(.29+.64*rnd(512*i+j,1061)),a=tau*rnd(i*512+j,1022);
+      const q=open(point9(prev.x+cos(a)*d,prev.z+sin(a)*d));
+      if(!q||range(prev,q)>limit||abs(q.x)+radius>320||abs(q.z)+radius>320)continue;
+      if(i>=4&&[1,-1].some(k=>!nav.path(point9(q.x+14*k,q.z),q).length))continue;
+      return {x:q.x,z:q.z,r:radius}
+    }
+    return {x:prev.x,z:prev.z,r:radius}
+  }
+  function announceZone(i){
+    m.stage=i;const [,,,dps]=cycles9[i],wait=m.n===16?round(cycles9[i][1]*.63):cycles9[i][1]+(i<4?20:0);
+    m.dps=dps;m.origin={...circle};m.next=zone(circle,i);m.phase='wait';m.deadline+=wait;
+    zones.push([round(s.time),m.next.x,m.next.z,m.next.r]);
+    notice('第 '+(i+1)+' 圈 · '+wait+' 秒后收缩');Sound.cue('alert')
+  }
+  function updateZone(dt){
+    if(m.stage<0&&s.time>=m.deadline-1e-7)announceZone(0);
+    if(m.stage<0)return;
+    const shrink=cycles9[m.stage][2];
+    if(m.phase==='wait'&&s.time>=m.deadline-1e-7){m.phase='closing';m.deadline+=shrink;notice('安全区正在收缩')}
+    if(m.phase==='closing'){
+      const k=clamp(1-(m.deadline-s.time)/shrink);
+      for(const a of ['x','z','r'])circle[a]=mix(m.origin[a],m.next[a],k);
+      if(k>1-1e-8){
+        Object.assign(circle,m.next);
+        if(!me.dead&&range(me.pos,circle)<=circle.r)m.inside++;
+        if(m.stage===6)m.phase='terminal';else announceZone(m.stage+1)
+      }
+    }
+    for(const u of players)if(!u.dead&&!u.air&&range(u.pos,circle)>circle.r+1e-8)m.hit(u,null,m.dps*dt,'圈外',null,'圈外')
+  }
+  const wall=new T.Mesh(own(new T.CylinderGeometry(1,1,1,160,1,true)),own(new T.ShaderMaterial({
+    depthWrite:false,transparent:true,side:T.DoubleSide,uniforms:{t:{value:0}},
+    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 v;uniform float t;void main(){float y=v.y;float s=smoothstep(.8,1.,sin(y*57.-t*3.+sin(v.x*290.)));gl_FragColor=vec4(.12,.59,1.,(.26+.26*s+.33*exp(-y*22.))*(1.-y));}'
+  })));
+  scene.add(wall);
+  function cache(pos,items,kind='补给'){
+    const at=kind==='遗物'||kind==='丢弃'?pos.clone():nav.nearest(pos);
+    const color=kind==='空投'?0xf4521c:kind==='遗物'?0x40392d:0x146e70;
+    const mesh=portArt.batch('cargo9'+kind,b=>{
+      b(0,.26,0,1.16,.5,.72,color);b(0,.54,0,1.21,.07,.74,0x202b30);
+      for(const k of [-1,1])b(k*.39,.29,0,.07,.58,.78,0xd7ab53);
+      b(0,.32,.376,.42,.14,.02,0xf5e7b6)
+    });
+    mesh.position.copy(at);scene.add(mesh);
+    const q={pos:at,items,kind,mesh,lock:0};
+    sites.push(q);return q
+  }
+  let seq=0;
+  function kit(high=false){
+    const i=seq++,gun=floor(rnd(i,7401)*14);
+    return [makeItem('w'+gun,1,{sight:high?'x2':'dot',muzzle:'brake'}),makeItem(caliber(gun),min(weaponSpec[gun].reserve,def({key:caliber(gun)}).stack)),
+      makeItem('v'+(high?4:1+floor(rnd(i,7703)*2))),makeItem(high?'h3':'h1'),makeItem('aid'),makeItem(high?'case':'wrap'),makeItem('light',24)]
+  }
+  for(const [name,x,z,risk] of w.poi){
+    for(const k of [-1,1])for(const l of [-1,1])cache(point9(x+14*k,z+11*l),kit(risk==='高'&&l===k));
+    cache(point9(x+(x===262?-9:x===-212?-4:0),z+(x===-138?37:21)),kit(true))
+  }
+  for(let i=0;i<34;i++)cache(point9(rnd(i,228)*578-289,rnd(i,911)*578-289),kit());
+  function describe(q){
+    q.label=q.kind+' · '+q.items.slice(0,3).map(o=>def(o).name).join(' / ')
+  }
+  function pack(u){
+    const a=u.slots;
+    if(u===me){refreshGear();return}
+    const firearm=a.main||a.side;
+    u.weapon=def(firearm).gun;u.stats=derive(u.weapon,configOf(firearm));u.mag=firearm.rounds;u.stock=reserveOf(caliber(u.weapon),u.bag);
+    u.kg=burden('kg',u.bag,u.slots);u.drag=[1,.95,.86,.72][u.kg>32?3:u.kg>24?2:u.kg>16?1:0]
+  }
+  function reachable(u,q){
+    return q.items.length&&range(u.pos,q.pos)<2.9&&abs(q.pos.y-u.pos.y)<1.4&&lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.64,0)))
+  }
+  function take(u,q){
+    if(!q||u.air||u.dead||!reachable(u,q)||!u.id&&(s.driver||!canEdit()))return false;
+    const spare=[],a=u.slots,bag=u.bag;let got=0,weapon=false;
+    for(const o of q.items){
+      const d=def(o),slot=d.kind==='gun'?d.gun===14?'side':'main':d.max?d.kind:null;
+      if(slot){
+        const prev=a[slot];
+        if(prev&&(slot==='side'||d.max&&prev.hp>=o.hp||slot==='main'&&(weapon||u.id&&u.mag+u.stock>10))||
+          burden('kg',bag,a)-itemCost(prev)+itemCost(o)>40){spare.push(o);continue}
+        if(prev)spare.push(prev);a[slot]=o;
+        if(slot==='main'){weapon=true;if(!u.id)G.active='main';u.reload=0}
+      }else{
+        if(burden('kg',bag,a)+itemCost(o)>40||!applyBag(bag,o)){spare.push(o);continue}
+      }
+      got++
+    }
+    q.items=spare;describe(q);q.mesh.visible=!!spare.length;
+    if(!got){if(!u.id)notice('没有可装入或更好的装备');return false}
+    pack(u);
+    if(!u.id){notice('拾取 '+got+' 件　·　'+G.kg.toFixed(1)+' kg');Sound.cue('ping')}
+    return true
+  }
+  function discard(i){
+    const o=G.bag[i];if(!o||!canEdit()||me.dead||me.air||s.driver)return;
+    G.bag[i]=null;cache(me.pos,[o],'丢弃');refreshGear()
+  }
+  function fallback(u){
+    // The empty primary stays in the case. Only the actual sidearm can fire.
+    const side=u.slots.side;
+    u.weapon=14;u.stats=derive(14,configOf(side));u.mag=side.rounds;u.stock=reserveOf('light',u.bag);u.reload=0
+  }
+  function death(u){
+    const q=cache(u.pos,[...Object.values(u.slots),...u.bag].filter(Boolean),'遗物');
+    if(!u.id){
+      places.push([round(s.time),round(u.pos.x),round(u.pos.z)]);
+      // Keep only an empty view weapon for the renderer after possession transfers.
+      G.bag=Array(18).fill(null);G.slots={side:makeItem('w14')};G.slots.side.rounds=0;G.active='side';refreshGear()
+    }
+    u.slots={};u.bag=[]
+    deaths.push(u);describe(q)
+  }
+  const plane=portArt.batch('airlift9',b=>{
+    b(0,0,0,3.86,27,3.86,0x48575d,0,0,PI/2,12);b(-2,.62,0,5,.47,29,0x667b85);
+    b(-11,2.15,0,4,5,.77,0xc4552a,0,0,.27);
+    for(const k of [-1,1]){
+      b(-10,1,k*4,3,.34,7,0x303b40);
+      for(let i=1;i<=2;i++)b(-1,-.59,k*i*5,1.67,4.8,1.67,0x354753,0,0,PI/2,10)
+    }
+  });scene.add(plane);
+  const planePos=()=>from.clone().lerp(to,clamp(s.time/m.format.clock));
+  function jump(u){
+    if(u.air!==1||u.dead)return;
+    u.air=2;u.fallStart=s.time;u.dest=(u.id?u.land:m.pin)?.clone()||point9(u.pos.x+25,u.pos.z-50);
+    if(u===me){notice('离机 · WASD 滑翔　/　自动开伞');p.pitch=-.94}
+  }
+  function descend(u,dt){
+    if(u.air===1){
+      u.pos.copy(planePos());
+      if(s.time>=u.jumpAt-1e-7)jump(u)
+    }else{
+      const pos=u.pos;
+      if(!u.id&&pos.y>10){
+        const [i,j]=axis();
+        if(i||j){
+          const reach=u.air===2?75:min(75,2.4*(pos.y-5));
+          const wish=point9(pos.x+(i*cos(p.yaw)+j*sin(p.yaw))*reach,pos.z+(i*sin(p.yaw)-j*cos(p.yaw))*reach);
+          if(u.air===2)u.dest=wish;
+          else if(!u.trimAt||s.time>=u.trimAt){
+            // Keep the last reachable approach when steering over water or roofs.
+            // Reserve two seconds to settle over the new ground cell.
+            u.trimAt=s.time+.09;
+            const safe=nav.nearest(wish,1);
+            if(safe&&ceiling(safe,1)===Infinity&&abs(safe.x)<308&&abs(safe.z)<308&&range(safe,pos)<17*(pos.y/6-2))u.dest=safe
+          }
+        }
+      }
+      if(pos.y<=46&&u.air===2){
+        u.air=3;
+        const v=pos.clone().lerp(u.dest,min(1,96/max(1,range(pos,u.dest))));
+        u.dest=open(v)||open(pos)||nav.nearest(v,1);
+        if(!u.id)notice('伞已张开 · 落点修正')
+      }
+      const dy=dt*(u.air===3?6:13.5),d=range(u.dest,pos),amount=min(1,dt*(u.air===3?17:30)/max(.01,d));
+      pos.x=clamp(mix(pos.x,u.dest.x,amount),-309,309);pos.z=clamp(mix(pos.z,u.dest.z,amount),-309,309);
+      pos.y=max(0,pos.y-dy);
+      if(!pos.y){
+        u.air=0;u.plan=0;u.sense=s.time+.36;
+        if(!u.id){p.pitch=-.04;p.ground=true;p.vel.set(0,0,0);places.push([round(s.time),round(pos.x),round(pos.z)]);Sound.cue('land');notice('安全着陆 · F 拾取物资')}
+      }
+    }
+    if(u===me){p.eye.copy(u.pos);p.eye.y+=1.72}
+    u.actor.base=u.pos.y;u.actor.pos.copy(u.pos);u.actor.pos.y+=1.22;u.actor.hidden=!!u.air
+  }
+  for(const u of players){
+    m.life(u,from,PI/2);
+    if(u.id){
+      u.slots.side=makeItem('w14');u.bag[0]=makeItem('light',12);pack(u);
+      const i=(u.id*13+floor(rnd(367,372)*41))%40;
+      u.land=sites[i].pos.clone();u.jumpAt=clamp((u.land.x+305)/610*40+3*rnd(u.id,654)-2,1,39)
+    }else{u.jumpAt=40;p.pitch=-.86;p.ground=false}
+    u.air=1;u.actor.hidden=true
+  }
+  function goal(u,rand){
+    const next=m.next||circle,away=range(next,u.pos)-next.r;
+    const outside=range(circle,u.pos)>circle.r;
+    const med=u.bag.findIndex(o=>o&&['case','aid','wrap'].includes(o.key)&&u.hp<def(o).limit);
+    const delay=(med<0?16:7)+rnd(u.id,189)*26;
+    u.urgent=outside||away>0&&(m.phase!=='wait'||away/4+delay>m.deadline-s.time);
+    if(!u.urgent&&u.hp<68&&med>=0&&!u.focus&&!u.heal){u.heal=s.time+def(u.bag[med]).seconds;u.healing=med}
+    if(u.heal)return null;
+    if(!u.urgent){
+      let best=null,cost=Infinity;
+      if(!u.slots.main||!u.slots.body||u.mag+u.stock<10||u.hp<55&&med<0||!u.searched){
+        for(const q of sites){
+          if(q.banned===u||!q.items.length)continue;
+          const d=range(q.pos,u.pos);if(d>cost||d>175)continue;
+          if(!q.items.some(o=>def(o).kind==='gun'&&def(o).gun!==14&&(!u.slots.main||!u.stock)||o.key===caliber(u.weapon)||o.key==='aid'&&med<0||def(o).kind==='body'&&!u.slots.body))continue;
+          best=q;cost=d
+        }
+        if(best&&cost<3){
+          if(!take(u,best))best.banned=u;
+          u.searched=true;return null
+        }
+        if(best)return best.pos
+      }
+      if(u.memory&&u.expire>s.time)return u.memory;
+      if(m.stage<0)return point9(u.land.x+rand()*30-15,u.land.z+rand()*30-15);
+      // Hold cover between rotations rather than leading everyone to one point.
+      if(u.camp&&u.campStage===m.stage&&u.campUntil>s.time)return u.camp;
+      const radius=min(26,next.r*.48);
+      let pick=u.pos.clone(),value=-1;
+      for(let i=0;i<6;i++){
+        const q=nav.nearest(point9(u.pos.x+(rand()-.5)*radius,u.pos.z+(rand()-.5)*radius));
+        if(!q||range(q,circle)>circle.r)continue;
+        const cover=nearby(q).some(b=>!b.off&&!b.sea&&b.h>1&&overlaps(b,q,4));
+        const weight=rand()+(cover?1:0)+.2*(range(q,next)<next.r);
+        if(weight>value){value=weight;pick=q}
+      }
+      u.camp=pick;u.campStage=m.stage;u.campUntil=s.time+10+rand()*18;return pick
+    }
+    if(u.rotateStage===m.stage&&u.rotate&&range(u.pos,u.rotate)>5)return u.rotate;
+    const a=atan2(u.pos.z-next.z,u.pos.x-next.x)+(rand()-.5)*.46,d=next.r*(.45+.4*rand());
+    u.rotateStage=m.stage;u.rotate=point9(next.x+cos(a)*d,next.z+sin(a)*d);
+    return u.rotate
+  }
+  function rules(dt){
+    for(const u of players){
+      if(u.dead)continue;
+      if(u.air)descend(u,dt);
+      if(u.id&&u.heal&&s.time>=u.heal){
+        const o=u.bag[u.healing];
+        if(o&&def(o).kind==='med'){u.hp=u.actor.hp=max(u.hp,min(def(o).limit,u.hp+def(o).amount));if(!--o.n)u.bag[u.healing]=null}
+        u.heal=0
+      }
+    }
+    if(s.driver)for(const u of players)if(u.id&&!u.dead&&range(p.pos,u.pos)<min(72,18+abs(s.driver.speed)*3)){u.memory=p.pos.clone();u.expire=s.time+2}
+    updateZone(dt);
+    for(const [i,time] of (m.n===16?[87,195]:[114,272]).entries())if(s.time>=time&&drops.length===i){
+      const pos=nav.nearest(m.next,1);drops.push({pos,eta:s.time+15});announce('公共空投 · 15 秒后抵达')
+    }
+    for(const d of drops)if(!d.cache&&s.time>=d.eta){
+      d.cache=cache(d.pos,kit(true),'空投');
+      const smoke=portArt.batch('flare9',b=>{
+        for(let i=0;i<11;i++)b(.61*sin(i),1.57*i,0,1+i*.19,2,1+i*.19,0xff4f15,.2,i,.07,8)
+      },portArt.pane);smoke.position.copy(d.pos);d.smoke=smoke;scene.add(smoke);
+      for(const u of players)if(u.id&&!u.dead&&range(d.pos,u.pos)<112)u.searched=false
+    }
+    m.used=false;
+    if(!me.dead&&!me.air&&!s.driver){
+      if(!m.check||s.time>=m.check||input.use&&!m.held){
+        m.check=s.time+.13;m.near=sites.filter(q=>reachable(me,q)).sort((a,b)=>range(a.pos,me.pos)-range(b.pos,me.pos))[0];
+        if(m.near)describe(m.near)
+      }
+      if(input.use&&!m.held&&m.near){m.used=true;take(me,m.near);m.check=0}
+    }
+    if(deaths.length){
+      const left=m.alive();
+      for(const u of deaths)u.rank=left.length+1;
+      deaths.length=0;
+      if(!left.length)return m.finish(me.rank===1?'平局':'战败');
+      if(left.length===1){left[0].rank=1;return m.finish(me.dead?'战败':'胜利')}
+    }
+  }
+  function art(){
+    plane.position.copy(planePos());plane.position.y+=6;plane.visible=s.time<=40;
+    wall.visible=m.stage>=0;wall.position.set(circle.x,38,circle.z);wall.scale.set(circle.r,82,circle.r);wall.material.uniforms.t.value=s.time;
+    for(const o of w.water)o.position.y=.083+.043*sin(s.time*1.83);
+    for(const d of drops)if(d.smoke){d.smoke.visible=d.cache.items.length>0;d.smoke.rotation.y=s.time*.63}
+    for(const q of sites)q.mesh.visible=q.items.length>0&&range(q.pos,camera.position)<122;
+    for(const u of players){
+      if(u.air===3&&!u.canopy){
+        u.canopy=portArt.batch('chute9',b=>{
+          for(let i=-4;i<=4;i++)b(i*.91,4.87-i*i*.111,0,1.14,.36,3.14,i%2?0x355056:0xa06336,0,0,-.18*i);
+          for(const k of [-1,1])b(1.95*k,2.26,0,.036,4,.036,0xe9e8cd,0,0,-k)
+        });scene.add(u.canopy)
+      }
+      if(u.canopy){u.canopy.position.copy(u.pos);u.canopy.visible=u.air===3}
+    }
+  }
+}

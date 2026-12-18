@@ -88,7 +88,7 @@ const archive=(()=>{
     ok(owned.has(g.title)&&owned.has(g.badge)&&(!b.challenge||lv>=3)&&(!g.frame||lv>=2)&&
       (g.freight==null||typeof g.freight==='boolean'&&(!g.freight||b.claims.c5))&&(!b.claims.shop||career.rank(b)===3),'book.gear.unlock');
     ok(b.pins.every(i=>b.daily.items.some(o=>o.id===i))&&new Set(b.pins).size===b.pins.length,'book.pins');
-    for(const [key,a] of Object.entries(b.best))ok(/^(raid|team|classic-[01]-[012])$/.test(key)&&
+    for(const [key,a] of Object.entries(b.best))ok(/^(raid|team|defuse-gate|royale-mist|classic-[01]-[012])$/.test(key)&&
       int(a.wins,a.runs)&&[a.runs,a.streak,a.kills,a.score].every(n=>int(n))&&Number.isFinite(a.damage)&&a.damage>=0,'book.best');
 
     for(const k of ['mark','voice','pose','plate'])ok(Array.isArray(g[k])&&g[k].every(i=>int(i,k==='plate'?13:7)),'book.gear.'+k);
@@ -102,6 +102,12 @@ const archive=(()=>{
     for(const r of b.reports){
       const tag='book.reports.'+r.serial;
       ok(typeof r.id==='string'&&int(r.time,9e15)&&int(r.operator,7)&&['阵亡','撤离成功','超时','胜利','战败','平局','放弃','中断放弃'].includes(r.result),tag);
+      if(expedition(r.mode)&&r.result!=='中断放弃'){
+        const a=r.match,list=(x,n,m)=>Array.isArray(x)&&x.length<=n&&x.every(row=>Array.isArray(row)&&row.length===m&&row.every(Number.isFinite));
+        ok(a&&a.map===formats[r.mode].map&&formats[r.mode].people.includes(a.n)&&['放弃','胜利','战败','平局'].includes(r.result),tag+'.match');
+        if(r.mode==='defuse')ok(Array.isArray(a.score)&&a.score.length===2&&a.score.every(n=>int(n,6))&&int(a.plant,10)&&int(a.disarm,10)&&list(a.rounds,10,6),tag+'.rounds');
+        else ok(int(a.rank,a.n)&&(a.rank>0||r.excluded)&&int(a.inside,7)&&int(a.lived)&&list(a.zones,7,4)&&list(a.places,2,3),tag+'.place')
+      }
       if(Object.hasOwn(r,'port')){
         const q=r.port,sum=a=>a.reduce((x,y)=>x+y,0);
         const counts=(a,n,limit)=>Array.isArray(a)&&a.length===n&&a.every(v=>int(v,limit));
@@ -119,7 +125,7 @@ const archive=(()=>{
       if(r.ledger)ok(['old','found','bonus','loan','spent','lost'].every(k=>r.ledger[k]==null||int(r.ledger[k])),tag+'.ledger');
       if(r.mode==='raid')ok([r.net,r.total,r.walletChange,r.fee].every(Number.isSafeInteger)&&r.total===r.net+r.walletChange,tag+'.total')
     }
-    ok(!d.active||!d.flight&&['team','classic'].includes(d.active.mode)&&typeof d.active.id==='string','active');
+    ok(!d.active||!d.flight&&['team','classic','defuse','royale'].includes(d.active.mode)&&typeof d.active.id==='string','active');
     ok(p&&(p.flash===undefined||['weak','off','strong'].includes(p.flash))&&['low','auto','high','ultra'].includes(p.quality)&&int(p.difficulty,2)&&Object.hasOwn(career.modes,p.lastMode)&&
        (p.primary==null||int(+p.primary,13))&&[p.fx,p.music,p.sensitivity].every(n=>Number.isFinite(n)&&n>=0&&n<=2.5)&&
        [p.tactical,p.advance,p.reduced,p.assist,p.shake,p.mute].every(v=>typeof v==='boolean')&&

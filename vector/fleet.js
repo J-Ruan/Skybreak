@@ -152,7 +152,7 @@ const fleet=(()=>{
  // Oriented lower hull and independent upper panes. Local ray clipping uses exactly
  // the same axes as hull contact, on-foot collision and the navigation grid.
  function box(v,w,d,lo,h,z,glass=false){
-   const b={car:v,u:w,l:d,z0:z,bottom:lo,top:h,glass,dynamic:true,material:glass?'glass':'steel'};
+   const b={car:v,u:w,l:d,hullZ:z,bottom:lo,top:h,glass,dynamic:true,material:glass?'glass':'steel'};
    v.boxes.push(b)
  }
  function transform(v,dx=0,dz=0,y=0){
@@ -163,7 +163,7 @@ const fleet=(()=>{
    v.center.set(v.x,v.y+.69,v.z);
    const change=abs(v.x-v.bx)+abs(v.z-v.bz)+2*abs(v.yaw-v.ba)>.63;
    for(const b of v.boxes){
-     b.x=v.x-v.sn*b.z0;b.z=v.z+v.c*b.z0;
+     b.x=v.x-v.sn*b.hullZ;b.z=v.z+v.c*b.hullZ;
      b.w=abs(v.c)*b.u+abs(v.sn)*b.l;b.d=abs(v.sn)*b.u+abs(v.c)*b.l;
      b.lo=v.y+b.bottom;b.h=v.y+b.top;
      portIndex.put(b);if(change)portIndex.invalidate(b)
@@ -197,7 +197,7 @@ const fleet=(()=>{
    return paint9=roadPaint('yard-paint',rows)
  }
  function reset(seed){
-   clear();if(s.team||s.lab&&!s.lab.yard||s.mode==='classic'&&!s.advance)return;
+   clear();if(s.mode==="defuse"||s.team||s.lab&&!s.lab.yard||s.mode==='classic'&&!s.advance)return;
    group=new T.Group();scene.add(group);
    if(s.lab){
      // A signed 6% raised weighbridge. Small landing steps share the on-foot solver.
@@ -222,7 +222,7 @@ const fleet=(()=>{
    plume||=new T.SpriteMaterial({map:glyph,depthWrite:false,transparent:true,color:0x45484a,opacity:.47});
    if(!smoke.length)for(let i=0;i<16;i++)smoke.push(new T.Sprite(plume));
    group.add(...smoke);
-   const lots=s.lab?[[0,-24,11,0],[1,40,10,0]]:
+   const lots=s.match?s.match.world.lots:s.lab?[[0,-24,11,0],[1,40,10,0]]:
      [[0,-6,10.71,-PI/2],[1,40,10,0],[0,-20,-34,0],[1,20,-60,0],[0,19,-90,0],[1,-19,-129,PI],[0,-55,-67,0],[1,40,-53,0]];
    for(const [i,bay] of lots.entries())add(bay,i,seed);
    head||=new T.SpotLight(0xffe8b5,100,24,.53,.53,1.7);group.add(head,head.target);
@@ -284,7 +284,7 @@ const fleet=(()=>{
    if(!v.hp){
      v.lights=false;v.speed=v.throttle=0;v.tyre=1;v.glass=0;v.boxes[1].off=true;
      nova(v.center,0xff9c45,1,.36);Sound.weather('shunt');
-     if(v===s.driver){notice('动力失效 · 按 O 离车');hurt(23,v.center,'碰撞')}
+     if(v===s.driver){notice('动力失效 · 按 O 离车');hurt(23,v.center,'碰撞');if(s.match&&s.driver){v.speed=0;leave()}}
    }
  }
  function visible(from){
@@ -378,7 +378,7 @@ const fleet=(()=>{
      if(e.hidden||e.dummy||abs(e.pos.y-high)>2.35||range(at,e.pos)>3.7)continue;
      const r=e.ai?.radius||min(1.4,e.r),hit=contact(v,x,z,a,{x:e.pos.x,z:e.pos.z,w:r,d:r});
      if(!hit)continue;
-     if(impact>2.8&&v.cool<=0&&!e.safe&&!e.player)strike(e,impact*(v.kind?19:14),false,true,null,'ram');
+     if(impact>2.8&&v.cool<=0&&!e.safe&&(!e.player||s.match))strike(e,impact*(v.kind?19:14),false,true,null,'ram');
      return hit
    }
    return {y:high,pitch}

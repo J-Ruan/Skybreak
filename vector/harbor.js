@@ -1,5 +1,5 @@
 // Black Tide. World units are metres. The old deck retains its original origin.
-const north=-160,south=26,edge=60;
+let north=-160,south=26,edge=60;
 const sectors=[
   ['住宅区','HABITAT','室内','rkm',[-40,0,-127],[-46,0,-138]],
   ['雷达站','ARRAY','露天','isu',[0,0,-127],[6,0,-136]],
@@ -31,9 +31,9 @@ let drop=0;
 function sectorAt(o){
   return sectors[(o.z<-121?0:o.z<-87?3:o.z<-56?6:o.z<-25?9:12)+(o.x<-20?0:o.x<20?1:2)]
 }
-const lifts=[],stairs=[],rooms=[],bins=new Map();
+const lifts=[],stairs=[],rooms=[];let bins=new Map();
 let navVersion=0;
-const cellId=(x,z)=>floor(x/8)+64*floor(z/8);
+const cellId=(x,z)=>floor(x/8)+1024*floor(z/8);
 const nearby=o=>s.lab&&scene===labWorld?.scene?labWorld.boxes:bins.get(cellId(o.x,o.z))||[];
 function indexPort(){
   // Pad bins for sweeps, stance tests and steering. A moving leaf never changes XZ.
@@ -43,13 +43,13 @@ function indexBox(b,area=b){
     b.lo??=0;
     for(let x=floor((area.x-area.w-4)/8);x<=floor((area.x+area.w+4)/8);x++)
       for(let z=floor((area.z-area.d-4)/8);z<=floor((area.z+area.d+4)/8);z++){
-        const id=x+64*z;
+        const id=x+1024*z;
         if(!bins.has(id))bins.set(id,[]);
         if(!bins.get(id).includes(b))bins.get(id).push(b)
       }
 }
 const overlaps=(b,o,r)=>b.car?fleet.overlapsCar(b,o,r):abs(o.x-b.x)<b.w+r&&abs(o.z-b.z)<b.d+r;
-const indoors=o=>o.y<-.3||rooms.some(b=>overlaps(b,o,0)&&o.y<b.h-.02);
+const indoors=o=>s.match?ceiling(o,.02,o.y+.1)<Infinity:o.y<-.3||rooms.some(b=>overlaps(b,o,0)&&o.y<b.h-.02);
 function ceiling(o,r,y=o.y){
   let top=Infinity;
   for(const b of nearby(o))if(!b.off&&b.lo>y+.001&&overlaps(b,o,r))top=min(top,b.lo);
@@ -119,6 +119,7 @@ function airFloor(pos,r){
   return top+r*.82+.32
 }
 function arrival(pos,type,start){
+  if(s.match)return pos.y-1.22;
   if(type<4||type===7){
     pos.y=max(pos.y,airFloor(pos,roles[type].r));return
   }

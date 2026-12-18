@@ -1,5 +1,6 @@
 // Surface effects use one local atlas. Simulation never consumes gameplay RNG.
 window.makeImpacts=function(scene){
+  const surfaces9=[];
   const T=THREE,V=T.Vector3,pi=Math.PI;
   let seed=531;
   const random=()=>(seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296;
@@ -112,7 +113,7 @@ window.makeImpacts=function(scene){
     });
     mat.forceSinglePass=true;
     const mesh=new T.Mesh(geo,mat);mesh.visible=false;mesh.frustumCulled=false;
-    mesh.renderOrder=order;scene.add(mesh);
+    mesh.renderOrder=order;scene.add(mesh);surfaces9.push(mesh);
     const slots=Array.from({length:limit},()=>({pos:new V(),v:new V(),u:new V(),w:new V(),ttl:0}));
     let cursor=0;
     function spawn(id,at,normal,tint,scale,life,alpha){
@@ -212,5 +213,5 @@ window.makeImpacts=function(scene){
       scatter(a,1.45,1.55);a.v.y+=.42
     }
   }
-  return {hit,tick(dt){for(const pool of pools)pool.tick(dt)},clear(){for(const pool of pools)pool.clear()}}
+  return {move:target=>target.add(...surfaces9),hit,tick(dt){for(const pool of pools)pool.tick(dt)},clear(){for(const pool of pools)pool.clear()}}
 };

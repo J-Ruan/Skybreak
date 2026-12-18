@@ -118,6 +118,8 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
+  if(panel==='brief9'||s.match&&panel==='debrief'&&!manifest.data.active)return home();
+  if(['shop9','map9','load9'].includes(panel))return proceed();
   if(panel==='archive')return dossier.close();
   if(['depot','journal'].includes(panel))return depot.back();
   if(['outfit','teamSetup','blocked','summary'].includes(panel)){home();return}
@@ -138,13 +140,14 @@ async function prepare(){
   return preparing
 }
 async function start(mode='classic',opts={}){
-  if(state==='loading')return;
+  if(state==='loading'||!Object.hasOwn(formats,mode))return;
+  if(expedition(mode))opts={...opts,practice:!!opts.practice||opts.seed!=null};
   if(s.registered&&manifest.data.active&&!sortie.finish('放弃'))return dossier.retry();
   if(s.registered){manifest.free();s.registered=false}
   closeModal();state='loading';$('#start b').textContent='正在载入';
   lock();
   try{
-    const ranked=mode==='classic'||mode==='team';
+    const ranked=mode==='classic'||mode==='team'||expedition(mode)&&!opts.practice;
     if(ranked&&(!await manifest.acquire()||!manifest.recover()))throw Error('档案被占用');
     await prepare();
     await lobby.depart(mode,opts);
@@ -156,7 +159,7 @@ async function start(mode='classic',opts={}){
     s.registered=ranked;proceed()
   }catch(err){
     console.warn(err);state='menu';unlock();resetInput();
-    if(live&&state==='menu'&&(s.raid||s.lab||s.team))leaveField();
+    if(live&&state==='menu'&&(s.raid||s.lab||s.team||s.match))leaveField();
     manifest.free()
     openScreen('error')
   }finally{syncMode()}
@@ -180,7 +183,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-9.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(modeAction(key))return;
+  if(action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }
@@ -240,6 +243,7 @@ window.onkeydown=e=>{
   }
   if($('#rack').open){locker.key(e);return}
   if(modal.open){
+    if(!e.repeat&&((code==='KeyM'&&panel==='map9')||(['Tab','KeyB'].includes(code)&&['shop9','load9'].includes(panel)))){e.preventDefault();proceed();return}
     if(!e.repeat&&panel==='lab'&&['Tab','KeyB'].includes(code)){e.preventDefault();proceed();return}
     if(!e.repeat&&code==='KeyM'&&panel==='chart')back();
     if(!e.repeat&&code==='KeyP'&&panel==='pause')proceed();
@@ -250,6 +254,7 @@ window.onkeydown=e=>{
   if(state!=='play')return;
   e.preventDefault();
   if(e.repeat)return;
+  if(s.match&&key9(code))return;
   if(code==='KeyO'&&(s.driver||fleet.closest())){fleet.action('ride');return}
   if(s.lab?.yard&&code==='KeyB'){portUI.yard();return}
   if(s.driver){
@@ -321,7 +326,7 @@ function pointer(el,down,move,up){
   }
 }
 function stormButton(e){
-  if(s.lab||s.team||s.driver)return false;
+  if(s.lab||s.team||s.match||s.driver)return false;
   const v=W<H,sc=clamp(min(W/1370,H/789),v?.75:.63,1.75);
   return hypot(e.clientX-W/2,e.clientY-H+(v?119:69)*sc)<36*sc
 }
@@ -336,7 +341,7 @@ pointer(cv,e=>{
   if(!locked&&!draggedStorm)look(x,y,e.pointerType==='touch')
 },()=>{draggedStorm=false});
 cv.onmousedown=e=>{
-  if(state!=='play'||s.driver||e.sourceCapabilities?.firesTouchEvents)return;
+  if(state!=='play'||s.driver||s.match&&(!s.match.live||s.match.me.dead||s.match.me.air)||e.sourceCapabilities?.firesTouchEvents)return;
   if(e.button===0){input.fire=true;p.shot=true}
   if(e.button===2)input.aim=true
 };
@@ -359,6 +364,7 @@ $$('[data-touch]').forEach(button=>{
   const key=button.dataset.touch;
   pointer(button,()=>{
     button.classList.add('pressed');
+    if(s.match&&(!s.match.live||s.match.me.dead||s.match.me.air)){if(key==='jump')key9('Space');return}
     if(key==='fire'){p.shot=true;input.fire=true}
     if(key==='station')activateStation();
     if(key==='gate')operate();
@@ -388,8 +394,8 @@ function loop(now){
   const elapsed=max(0,(now-lastFrame)*.001);lastFrame=now;
   const dt=min(.13,elapsed);
   if(state==='play'){
-    const count=max(1,ceil(dt*100));
-    for(let i=0;i<count&&state==='play';i++)tick(dt/count);
+    const count=s.match?1:max(1,ceil(dt*100));
+    for(let i=0;i<count&&state==='play';i++)tick(s.match?elapsed:dt/count);
     render(dt);
     if(pref.quality==='auto'){
       samples++;cost+=min(elapsed,.25);

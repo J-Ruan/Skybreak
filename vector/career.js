@@ -1,7 +1,7 @@
 // Pure progression reducer. No DOM or storage access while evaluating a receipt.
 const career=(()=>{
   const weapons='p90 aug akm scar m249 arx ace32 aa12 uzi amr m24 pkm m338 mg3 k9'.split(' ');
-  const modes={raid:'黑潮撤离',classic:'经典五波',team:'团队竞技',range:'训练靶场'};
+  const modes=Object.fromEntries(Object.entries(formats).map(([k,v])=>[k,v.name]));
   const stories=[
     ['失联运输机','港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。',100,'回声'],
     ['港口核心','指挥中心 L2 · 接入终端并留在圈内 12 秒，取得数据后撤离。',150,'港务配色'],
@@ -66,10 +66,12 @@ const career=(()=>{
   const rank=b=>b.story>=5?3:b.story>=2?2:1;
   const tier=r=>r>=500?'旗舰':r>=250?'远洋':r>=100?'巡洋':'见习';
   const next=l=>({2:'港口边框',3:'挑战航线',5:'检视动作',10:'领航员 · 海蓝',20:'追风者 · 铜金',30:'云港传奇 · 极光'})[l]||'晋升纪念星';
-  const rule=r=>r.mode==='classic'?'classic-'+(+r.tactical)+'-'+r.difficulty:r.mode;
+  const rule=r=>expedition(r.mode)?r.mode+'-'+formats[r.mode].map:r.mode==='classic'?'classic-'+(+r.tactical)+'-'+r.difficulty:r.mode;
   const score=r=>{
-    const base=10*r.kills+floor(r.damage/50)+5*min(r.boxes.length,6);
-    const goal=r.mode==='raid'?(r.success?100+(r.contract?50:0):0):r.mode==='team'?(r.success?60:r.result==='平局'?20:0):15*r.waves+(r.success?40:0);
+    if(!['classic','team','raid','defuse','royale'].includes(r.mode))throw Error('未知结算');
+    if(r.excluded||r.practice)return {raw:0,base:0,goal:0,xp:0};
+    const base=10*r.kills+floor(r.damage/50)+(expedition(r.mode)?0:5*min(r.boxes.length,6));
+    const goal=expedition(r.mode)?matchXP(r):r.mode==='raid'?(r.success?100+(r.contract?50:0):0):r.mode==='team'?(r.success?60:r.result==='平局'?20:0):15*r.waves+(r.success?40:0);
     return {raw:base,base:min(200,base),goal,xp:min(350,min(200,base)+goal)}
   };
   function checkFeats(b,r){

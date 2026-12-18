@@ -209,7 +209,7 @@ function initGear(){
     if(G.slots.second){const w=G.slots.main;G.slots.main=G.slots.second;G.slots.second=w}
     refreshGear()
   }
-  G.origin='find';resetLoot(s.raid?.seed)
+  G.origin='find';if(!s.match)resetLoot(s.raid?.seed)
 }
 function selectSlot(slot){
   if(!hands.includes(slot)||!G.slots[slot]||G.active===slot||p.swap||p.melee||p.vault||G.med)return;

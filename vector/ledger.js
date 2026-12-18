@@ -135,7 +135,7 @@ const manifest=(()=>{
       next.order=[...(next.order||[]).filter(pid=>ids.delete(pid)),...ids];
       check(next);
       const out=JSON.stringify(next);
-      if(out.length>archive.limit||archive.size(out)>archive.limit)throw Error('空间不足');
+      if(out.length>archive.limit||archive.size(out)>archive.limit-256)throw Error('空间不足');
       if(!memory){
 
         if((localStorage.getItem(key)??null)!==raw)return false;
@@ -227,12 +227,12 @@ const manifest=(()=>{
   }
   // This is only called after obtaining a new lock. An old held flight is never auto-closed.
   function enter(r){
-    if(db.active||db.flight||!held||!['classic','team'].includes(r.mode))return false;
+    if(db.active||db.flight||!held||r.practice||r.serial||db.book.reports.some(q=>q.id===r.id)||!['classic','team','defuse','royale'].includes(r.mode))return false;
     const d=structuredClone(db);career.rollDay(d.book);
     d.active={tactical:r.tactical,difficulty:r.difficulty,id:r.id,mode:r.mode,operator:r.operator,chapter:r.chapter,day:r.day};return save(d)
   }
   function complete(receipt){
-    if(!held||receipt.id!==db.active?.id)return null;
+    if(!held||receipt.id!==db.active?.id||receipt.mode!==db.active.mode||receipt.practice)return null;
     const d=structuredClone(db),r=structuredClone(receipt);
     d.active=null;career.apply(d,r);
     if(!save(d))return null;

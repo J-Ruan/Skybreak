@@ -65,7 +65,7 @@ const portArt=(()=>{
     if(material===opaque)mesh.layers.enable(1);
     return mesh
   }
-  return {batch,light,pane,film,clock}
+  return {forget:key=>cache.delete(key),batch,light,pane,film,clock}
 })();
 
 // Shape ownership is symmetric: register / reindex / remove. Keep old bins clean,
@@ -88,7 +88,7 @@ const portIndex=(()=>{
     if(b.x0===x0&&b.x1===x1&&b.z0===z0&&b.z1===z1&&b.keys8)return;
     invalidate(b);unlink(b);Object.assign(b,{x0,x1,z0,z1,keys8:[]});
     indexBox(b);
-    for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++)b.keys8.push(x+64*z);
+    for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++)b.keys8.push(x+1024*z);
     invalidate(b)
   }
   function remove(b){
@@ -214,13 +214,14 @@ const portDamage=(()=>{
   function reset(){
     clear();if(s.lab&&!s.lab.yard)return;
     root=new T.Group();scene.add(root);
-    if(s.team)[[1,-21,-12],[1,21,-12],[1,-22,12],[1,22,12]].forEach(add);
+    if(s.match)s.match.world.parts.forEach(add);
+    else if(s.team)[[1,-21,-12],[1,21,-12],[1,-22,12],[1,22,12]].forEach(add);
     else points.forEach(add);
     if(s.lab)for(let j=0;j<3;j++){
       const i=list.length;add([1,-33+j*2,19],i);
       const o=list[i];o.state=j;o.hp=j?[0,51,0][j]:o.max;sync(o)
     }
-    if(!s.team){
+    if(!s.team&&!s.match){
       beacons=batch('apron8',b=>{
         for(const r of [-1,1])for(let z=-16;z<=20;z+=6){
           b(r*8.45,.062,z,.175,.099,.34,r<0?0x3bebfb:0xff973d)

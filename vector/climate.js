@@ -46,7 +46,7 @@ const climate=(()=>{
   }
   function step(dt){
     const c=s.climate;
-    const t=s.time-c.start,idx=min(c.ids.length-1,c.classic?max(0,s.wave-1):floor((t+.00001)/24));
+    const t=s.time-c.start,idx=min(c.ids.length-1,c.classic?max(0,s.wave-1):floor((t+.00001)/(s.mode==='royale'?172:24)));
     if(c.index!==idx){
       c.transition=s.time;c.from=c.index<0?null:{...c.values};
       c.index=idx;c.id=c.ids[idx];c.target=sample(c.id);
@@ -88,7 +88,7 @@ const climate=(()=>{
     lit.sun.color.set(0xffd49f).lerp(new T.Color(0xc6e1ff),max(cloud,abs(c.time-1)));
     lit.hemi.intensity=1.45+.46*cloud-.57*night+c.flash;
     lit.hemi.color.set(0xc0dfff).lerp(new T.Color(0x82b4de),night);
-    scene.fog.density=.009+fog*.051+c.rain*.003;
+    scene.fog.density=s.mode==='royale'?.0023+fog*.013+c.rain*.001:.009+fog*.051+c.rain*.003;
     scene.fog.color.set(0x9baab2).lerp(new T.Color(0x23364d),night);
     u.frontWeather.value.set(cloud,fog,night,c.flash);
     u.rainFilm.value=c.wet;u.noon.value=clamp(1-c.time);
@@ -112,6 +112,7 @@ const climate=(()=>{
       lines=new T.LineSegments(geo,new T.LineBasicMaterial({color:0xd1edff,transparent:true,depthWrite:false}));
       lines.frustumCulled=false;scene.add(lines)
     }
+    if(lines.parent!==scene)scene.add(lines);
     lines.visible=c.rain>.01;
     if(!lines.visible)return;
     const n=pref.quality==='low'?640:1740,t=s.time,eye=camera.position;
@@ -140,6 +141,6 @@ const climate=(()=>{
     }
     lines.geometry.setDrawRange(0,j/3);lines.geometry.attributes.position.needsUpdate=true
   }
-  function clear(){binsRain.clear();if(lines)lines.visible=false;s.climate=null}
+  function clear(){binsRain.clear();if(lines)lines.visible=false;lines?.removeFromParent();s.climate=null}
   return {label,names,options,trend,titles,reset,step,sight,paint,clear,roof,sequences}
 })();

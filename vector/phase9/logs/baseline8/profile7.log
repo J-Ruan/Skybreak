@@ -1,0 +1,6 @@
+PASS corrupt and unknown future versions blocked, exact original still readable
+PASS V2 full 120 + 3 pending + 1 safe, 90→120 fixture, legacy settings and workshop and team, interrupt exactly once
+['PASS invalid imports, quota on claim and import, prior preserved', 13]
+PASS race, one award from two writers
+['PASS mixed', 1000, 100, 26100, 18158, 1001, 40, 30, 'bytes', 25066, 'ms mean/max/total', 1.639100000038743, 28.80000000447035, 10714.30000000447]
+PASS post-stress restart, corrupt primary explicitly recovered, damaged bytes retained

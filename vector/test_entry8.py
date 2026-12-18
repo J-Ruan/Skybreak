@@ -28,7 +28,7 @@ with sync_playwright() as pw:
    t.keyboard.up(key)
   t.wait_for_selector('#front.live',state='attached')
   t.wait_for_selector('#introGate',state='detached')
-  assert js("!front.inert&&state==='menu'&&!manifest.data.flight&&!modal.open&&manifest.data.book.serial===0&&manifest.data.coins===10000&&$$('#modes button').length===4&&!document.pointerLockElement")
+  assert js("!front.inert&&state==='menu'&&!manifest.data.flight&&!modal.open&&manifest.data.book.serial===0&&manifest.data.coins===10000&&[...$$('#modes button')].map(b=>b.dataset.do.slice(5)).sort().join()==='classic,defuse,raid,range,royale,team'&&!document.pointerLockElement")
   print('PASS',w,h,key,'cover ms',cover,'entry to live ms',js('performance.now()-click8'),flush=True)
   if '--capture' in sys.argv:t.screenshot(path=out/f'base{w}.jpg',quality=91)
   t.click('[data-base=archive]')

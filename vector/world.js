@@ -8,7 +8,7 @@ function canvasMap(w,h,fn){
   fn(c.getContext('2d'),w,h);
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
 }
-const walls=[];
+let walls=[];
 function city(scene){
   let seed=9981;
   const rand=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;

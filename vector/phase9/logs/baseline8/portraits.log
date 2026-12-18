@@ -1,0 +1,38 @@
+base
+face/chest near/far/calls/triangles [8608, 24080, 18608, 217, 160200]
+role0
+blink
+face/chest near/far/calls/triangles [8716, 25948, 20476, 214, 157620]
+role1
+drone
+face/chest near/far/calls/triangles [8776, 26600, 21128, 217, 159662]
+role2
+face/chest near/far/calls/triangles [8640, 24080, 18608, 216, 158132]
+role3
+face/chest near/far/calls/triangles [8564, 27744, 22272, 217, 165468]
+role4
+inspect
+face/chest near/far/calls/triangles [8768, 24552, 18856, 217, 154700]
+role5
+face/chest near/far/calls/triangles [8608, 26424, 20952, 214, 156748]
+role6
+frame
+face/chest near/far/calls/triangles [8640, 30072, 24376, 217, 165212]
+role7
+PASS all 8 rigs, materials, animation channels, shared LOD buffers
+1366 reset 5.58 -0.13
+1366 portrait 1.035 -0.23
+touch1366
+1366 turn 1.035 1.341
+1366 reset 5.58 -0.13000000000000012
+844 reset 5.58 -0.13
+844 portrait 1.035 -0.23
+touch844
+844 turn 1.035 1.341
+844 reset 5.58 -0.13000000000000012
+390 reset 5.94 -0.13
+390 portrait 1.53 -0.23
+touch390
+390 turn 1.53 1.341
+390 reset 5.94 -0.13000000000000012
+PASS offline camera controls and touch targets

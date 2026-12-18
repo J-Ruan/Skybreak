@@ -85,7 +85,7 @@ function attackOf(u,source='射击'){
   return {id:u.id,life:u.life,side:u.side,weapon:u.id?u.weapon:p.mode,source}
 }
 function bodyRegion(hit,end){
-  if(hit.target===s.team?.proxy)return regionHit(end);
+  if(hit.target===s.team?.proxy||hit.target===s.match?.me.actor)return regionHit(end);
   return {head:'头部',chest:'胸部',body:'腹部',limb:end.y<hit.target.base+.7?'腿部':'手臂',core:'核心',shell:'外壳'}[hit.zone]
 }
 function teamHit(e,attack,value,zone,shot=null){

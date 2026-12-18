@@ -124,7 +124,7 @@ const dossier=(()=>{
   }
   function paths(r){
     if(!r.route?.length)return '<p>仅最近五局保留路线。</p>';
-    const t=r.mode==='team',x=a=>a[0]+60,z=a=>a[2]+(t?60:160);
+    const t=r.mode==='team',e=r.mode==='royale'?320:r.mode==='defuse'?65:60,x=a=>60+a[0]*60/e,z=a=>a[2]*60/e+(t||r.match?60:160);
     return [...new Set(r.route.map(a=>a[1]))].map(f=>{
       let data='',points='',pen='M';
       for(const a of r.route){
@@ -132,14 +132,14 @@ const dossier=(()=>{
         if(a[3])points+='<circle cx="'+x(a)+'" cy="'+z(a)+'" r="3.4" fill="'+(['','#ffb038','#ff445b','#7eff61','#88baff','#ff91ed','#f6f7b7'][a[3]]||'#fff')+'" fill-opacity=".64"/>';
         else{data+=pen+x(a)+' '+z(a)+' ';pen='L'}
       }
-      return '<div class="chart7"><small>'+deckName(f*4)+'</small><svg viewBox="0 0 120 '+(t?120:186)+'"><path fill="none" stroke="#4af1e0" stroke-width="1.4" d="'+data+'"/>'+points+'</svg></div>'
+      return '<div class="chart7"><small>'+(r.match?f*4+' m':deckName(f*4))+'</small><svg viewBox="0 0 120 '+(t||r.match?120:186)+'"><path fill="none" stroke="#4af1e0" stroke-width="1.4" d="'+data+'"/>'+points+'</svg></div>'
     }).join('')+'<p>青线 · 路线　橙点 · 击败　红点 · 阵亡　绿 / 蓝 · 上下车　粉 · 天气　浅黄 · 破坏　上方为北</p>'
   }
   function report(r){
     const use=Object.entries(r.guns).map(([k,a])=>'<p>'+guns[career.weapons.indexOf(k)].name+'　'+round(100*a.shots/max(1,r.shots))+'% 射击　'+a.kills+' 淘汰　+'+(a.xp||0)+' 熟练</p>').join('');
     const grade=r.excluded?'':r.xp>=280?'S':r.xp>=180?'A':r.xp>=100?'B':'C';
     const income=r.mode==='raid'?'<p>物资 '+signed(r.net)+'　钱包 '+signed(r.walletChange)+'（含保费 '+r.fee+'）　综合 '+signed(r.total)+'</p>'+(r.ledger?.old!=null?'<p>旧装备 '+r.ledger.old+' · 新物 '+r.ledger.found+' · 委托 '+r.ledger.bonus+' · 消耗折损 '+r.ledger.spent+' · 遗失 '+r.ledger.lost+' · 借用收回 '+r.ledger.loan+'</p>':''):'';
-    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
+    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
       '<p>结算前后 XP　'+r.beforeXP+' → '+r.afterXP+'</p>'+
       (r.mode==='team'?'<p>评级 '+signed(r.ratingChange)+' · 胜 +20 / 平 +5 / 负 −5</p>':'')+
       (r.mode==='classic'&&r.result!=='中断放弃'?'<p>'+(r.tactical?'战术':'街机')+' · '+dims[r.difficulty]+' · '+r.waves+' 波</p>':'')+
@@ -152,9 +152,9 @@ const dossier=(()=>{
   function summaryText(r){return '<p>'+txt([r.failure,...r.changes].filter(Boolean).join('　')||'本局没有任务变更')+'</p><p>'+(r.excluded?'放弃或中断，不计成长':'基础 '+r.base+'（上限 200） + 目标 '+r.goal+'　合计 '+r.xp+' / 350')+'</p>'}
   function history(b){
     const r=b.reports.find(a=>a.serial===detail);if(r)return report(r);
-    return '<div class="filefilters">'+['','raid','classic','team'].map(k=>actionBtn('mode:'+k,career.modes[k]||'全部模式',k===mode)).join('')+
+    return '<div class="filefilters">'+['','raid','classic','team','defuse','royale'].map(k=>actionBtn('mode:'+k,career.modes[k]||'全部模式',k===mode)).join('')+
       ['',...new Set(b.reports.map(a=>a.result))].map(k=>actionBtn('result:'+k,txt(k||'全部结果'),k===result)).join('')+'</div>'+
-      tile('历史最佳','生涯记录',Object.entries(b.best).map(([k,a])=>'<p>'+txt(k.startsWith('classic-')?(k[8]==='1'?'战术':'街机')+' · '+dims[+k.at(-1)]:career.modes[k])+'　'+a.wins+' / '+a.runs+' 胜　最高 '+a.kills+' 淘汰　'+round(a.damage)+' 伤害　'+a.score+' 分</p>').join('')||'<p>完成第一局正式行动后开始记录。</p>')+
+      tile('历史最佳','生涯记录',Object.entries(b.best).map(([k,a])=>'<p>'+txt(k.startsWith('classic-')?(k[8]==='1'?'战术':'街机')+' · '+dims[+k.at(-1)]:career.modes[k]||formats[k.split('-')[0]].place)+'　'+a.wins+' / '+a.runs+' 胜　最高 '+a.kills+' 淘汰　'+round(a.damage)+' 伤害　'+a.score+' 分</p>').join('')||'<p>完成第一局正式行动后开始记录。</p>')+
       b.reports.filter(a=>(!mode||mode===a.mode)&&(!result||result===a.result)).map(a=>tile(career.modes[a.mode]+' · '+new Date(a.time).toLocaleString(),txt(a.result)+'　+'+a.xp+' XP','<p>'+txt(a.failure||a.changes[0]||'')+'</p>'+actionBtn('detail:'+a.serial,'战报 #'+a.serial))).join('')
   }
   function storage(d,b){

@@ -325,4 +325,4 @@ const groundAI=(()=>{
   }
   return {observe,init,traverse,update,noise,loadouts,graph,alert,invalidate:()=>builds.clear()}
 })();
-const groundNoise=groundAI.noise,groundThink=groundAI.update;
+const groundNoise=(o,r)=>s.match?s.match.noise(o,r):groundAI.noise(o,r),groundThink=groundAI.update;

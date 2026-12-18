@@ -1,3 +1,26 @@
+# 《破空行动测试9》 · 双线行动
+
+[离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/Skybreak.html) · [五分钟体验路线](../README.md) · [实测与已知限制](phase9/TESTS.md) · [校验](phase9/SHA256SUMS) · [技术说明](HANDOFF.md)
+
+保留头盔封面、3D 基地和原四模式。离线打开 HTML 后点击「进入游戏」，也支持触摸、回车和空格。旧版迁移先导出，在新版档案预览和核对后再恢复，建议一直保留原件。新战报含有旧版不认识的模式字段，请勿用新版覆盖唯一旧备份。
+
+| 场景 | 键鼠 | 触屏 |
+|---|---|---|
+| 战术图 | M 打开和关闭，点击标点，界面可缩放 | 地图、点击标点、返回战场 |
+| 爆破整备 | B 选武器或撤销，替换购买只结一次差额 | 购买 |
+| 爆破指令 | 4 集合 A、5 集合 B、6 固守、7 跟随 | 购买面板下方四个指令 |
+| 装置 | G 放下，F 拾取，站定持续按 F 部署或解除 | 交接、互动 |
+| 大逃杀 | 空格离机，WASD 滑翔，F 取物，B 背包，K 用药 | 互动或跳跃、摇杆、背包、药品键 |
+| 驾驶 | O 上下车，T 换镜头，N 灯，空格手刹 | 靠近车辆，使用乘车及车内按键 |
+| 阵亡 | 空格换视角，大逃杀 Enter 提前结算已确认的名次 | 互动换视角、大逃杀结算 |
+| 暂停 | Esc，失焦自动暂停 | 右上暂停键 |
+
+战术图和装备页会暂停本地对局。练习可自定种子，大逃杀练习可选天气。正式局无需填写种子。爆破先到五分，4 比 4 后打两局加赛。大逃杀没有重生，物资来自共同库存。局内资金、枪弹和护甲均不进仓库。新玩法单独记战报，沿用同一份玩家档案。
+
+遇到闪烁时，可在现场暂停并进设置，下载不包含存档的画面诊断。请同时记录浏览器、设备、重现动作以及有无灯光或降雨。
+
+---
+
 # 《破空行动测试8》 · 风暴港
 
 [游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/Skybreak.html) · [校验](phase8/SHA256SUMS) · [实机证据](phase8/TESTS.md) · [技术交接](HANDOFF.md)

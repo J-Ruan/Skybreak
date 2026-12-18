@@ -1,3 +1,33 @@
+# 《破空行动测试9》 · 双线行动
+
+**[下载离线游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/Skybreak.zip)**　[直接下载 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/Skybreak.html)　[完整源码 ZIP](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-test-9-review.zip)　[SHA-256](vector/phase9/SHA256SUMS)　[测试 8 原版](https://github.com/J-Ruan/test1/tree/skybreak-test-8-review)
+
+解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。第一次换文件位置或换浏览器，先在旧版基地的档案里导出备份，保留旧文件，再到新版预览导入。离线存档取决于浏览器和文件路径。
+
+[白线同轨实录 · 左 8 右 9](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/phase9/lines.mp4)　[爆破实录](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/phase9/defuse.mp4)　[离机至落地](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/phase9/royale.mp4)　[实测数据与截图](vector/phase9/TESTS.md)
+
+![六模式基地](vector/phase9/base.jpg)
+
+## 五分钟体验 · 断讯行动
+
+1. 在基地点「爆破模式」，进入潮门枢纽。选练习，种子填 `0`。B 打开整备，800 点可以买 Uzi，点「跳过整备」。
+2. 进攻时按 4 集合 A，沿左外侧行李坪推进。持有干扰器时站进 A 区，保持静止长按 F 三秒。部署后找掩体看住装置，防守方还有 35 秒可以解除。按 G 可以交给队友。
+3. 下一轮改走售票大厅，从两侧楼梯跨步桥换点，或走检修通道进 B。防守时听报警赶到装置旁，长按 F 五秒。阵亡后按空格切队友。第四轮结束换边，正式局打完查看逐轮战报。
+
+![售票厅](vector/phase9/ticket.jpg)
+
+## 五分钟体验 · 最后一人
+
+1. 在「大逃杀」选 16 人练习，按 M 看航线，点一下地图标记雾脊隧道。航线自西向东，起飞约 5 秒按空格，WASD 修正滑翔，低空自动开伞。
+2. 在物资箱旁按 F 搜集，按 B 检查重量与弹药。向公路转移，长按 O 上车，T 换视角，N 切灯。速度低于 3 km/h 时按 O 下车。雨天留出更长的刹车距离。
+3. 看地图上的预告圈和方向箭头，决定是否追空投。走桥还是浅滩取决于敌方火力。圈外持续掉血，开车也一样。阵亡后可切换观战，或按 Enter 以当前名次结算。想要更长的战局可选 32 人正式局。
+
+![双桥与灯塔](vector/phase9/bridges.jpg)
+
+练习、指定种子与放弃不增加正式成长。两种新模式都是本地 AI 对战。购买点和搜集物资仅在本场有效。[操作指南](vector/README.md) · [开发交接](vector/HANDOFF.md)
+
+---
+
 # 《破空行动测试8》 · 风暴港
 
 **[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/Skybreak.html)　[下载完整源码](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-test-8-review.zip)　[校验值](vector/phase8/SHA256SUMS)

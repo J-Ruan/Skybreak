@@ -133,6 +133,7 @@ function resetGame(mode='classic',opts={}){
   Object.assign(s,{tactical:mode!=='classic'||pref.tactical,time:0,score:0,wave:0,kills:0,combo:0,comboT:0,best:0,bullets:0,hits:0,tags:0,attacker:0,
     marker:0,fatal:false,crit:false,msg:'',msgT:0,surge:0,boosts:[],level:pref.difficulty,
     hurt:[.58,1,1.36][pref.difficulty],pace:[.79,1,1.28][pref.difficulty],bonus:[.75,1,1.6][pref.difficulty]});
+  if(expedition(mode))return begin9(mode,opts);
   resetPort();resetTown();if(mode!=='classic')s.advance=false;
   const [,x,y,z,yaw]=deployments[drop];
   p.pos.set(x,y,z);p.eye.set(x,y+1.72,z);p.yaw=yaw;
@@ -223,7 +224,7 @@ function pushOut(o,r,foot,height=1.9,step=false){
   }
 }
 function floorHeight(o,r,foot=o.y,step=false){
-  let y=-4.36;
+  let y=s.match?0:-4.36;
   for(const b of nearby(o))if(!b.off&&overlaps(b,o,r)&&
       b.h<=foot+(step&&(b.step||b.floor)?.26:.002))y=max(y,b.h);
   return y
@@ -246,6 +247,7 @@ function storm(){
 }
 function strike(e,base,critical,ultimate=false,bullets=null,source=null){
   if(e.hp<=0)return;
+  if(s.match)return s.match.hit(e.player,source==='world'?null:s.match.me,base,'胸部',null,source||'近战');
   if(s.team)return teamHit(e,attackOf(s.team.me,'近战'),base,'胸部');
   if(s.lab)return;
   if(guarded(e)){
@@ -298,6 +300,7 @@ function strike(e,base,critical,ultimate=false,bullets=null,source=null){
   }
 }
 function hurt(value,source,zone='冲击'){
+  if(s.match)return s.match.hit(s.match.me,null,value,zone,null,'环境');
   if(p.safe>0||p.hp<=0)return;
   const beforeHP=p.hp;
   if(s.tactical)p.hp=max(0,p.hp-protectedDamage(value*s.hurt,zone));
@@ -508,6 +511,7 @@ function aimHelp(dt){
 }
 function tick(dt){
   if(!(dt>0)||s.raid?.ends||s.team?.ends)return;
+  if(s.match)return s.match.tick(dt);
   const carry=p.delay>0?max(0,dt-p.delay):0;
   s.time+=dt;sortie.trace();
   for(let k of ['callTime','marker','banner','comboT','msgT'])s[k]=max(0,s[k]-dt);
@@ -619,7 +623,8 @@ function render(dt){
   camera.position.copy(p.eye);
   camera.rotation.set(p.pitch+p.swayY,-p.yaw-p.swayX,-p.lean*.15+v*(-p.side*.014+sin(s.time*48)*p.pain*.035),'YXZ');
   fleet.view();camera.updateMatrixWorld();
-  if(!s.lab||s.lab.yard){
+  if(s.match)s.match.draw();
+  else if(!s.lab||s.lab.yard){
     fleet.draw();portDamage.draw();
 
     if(!s.lab){drawLoot();drawFront()}
@@ -627,7 +632,7 @@ function render(dt){
     if(s.raid)drawPads();if(s.mission)missions.draw()
   }
   for(let q of packs){
-    q.root.visible=q.base.visible=!s.team&&!s.lab&&!q.cooldown&&range(q.pos,p.pos)<42&&
+    q.root.visible=q.base.visible=!s.match&&!s.team&&!s.lab&&!q.cooldown&&range(q.pos,p.pos)<42&&
       (abs(q.y-p.pos.y)<2.8||lineOfFire(p.eye,q.pos));q.pos.y=q.y+1.04+sin(s.time*3+q.pos.z)*.16;q.root.lookAt(p.eye)
   }
   shell.visible=surge.visible=false;
@@ -652,7 +657,7 @@ function render(dt){
     e.shadow.position.copy(e.model.position);e.shadow.position.y=(e.base||0)+.035
   }
   for(const e of enemies){
-    if(e.dummy)continue;
+    if(e.dummy||s.match&&!e.model.visible)continue;
     e.model.position.copy(e.pos);
     if(e.type===4)e.model.position.y=(e.base||0)+1.22;
     if(e.type>=4&&e.type<=6)e.model.rotation.y=e.facing||0;
@@ -673,7 +678,8 @@ function render(dt){
     sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:p.lean,land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
     shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
-  if(!s.lab||s.lab.yard)environment.reflection(camera);
-  display.clear();display.render(scene,camera);display.clearDepth();if(!s.team?.me.dead&&!s.driver)display.render(rig.scene,rig.camera);
+  if(!s.match&&(!s.lab||s.lab.yard))environment.reflection(camera);
+  display.clear();display.render(scene,camera);display.clearDepth();if(!s.team?.me.dead&&!s.driver&&!s.match?.me.dead&&!s.match?.me.air)display.render(rig.scene,rig.camera);
+
   drawHUD();portUI.draw()
 }

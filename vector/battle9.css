@@ -1,0 +1,33 @@
+#sortie #modes button{height:7.5dvh}
+#sortie:has(.rules:not([hidden])) #modes button{height:6.15dvh}
+#sortie #modes button:nth-of-type(5) i{background-image:url(MODE4_URI)}
+#sortie #modes button:nth-of-type(6) i{background-image:url(MODE5_URI)}
+#modal:is([data-screen=shop9],[data-screen=brief9],[data-screen=map9],[data-screen=load9]){width:min(96vw,915px);max-height:95dvh;border-top:3px solid #51deda;background:linear-gradient(132deg,#0e2b36f7,#0c1623fc 66%)}
+#content .l9{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.l9>p{margin:0}.l9 b{color:#ffb763}.l9 .btn{margin:0;width:auto;min-width:8em}
+#arms9{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}
+#arms9 button{display:grid;align-items:center;justify-items:center;padding:5px 1px;background:#132f3c;border:1px solid #2b5765;color:white;font:14px Russo,sans-serif}
+#arms9 button.chosen,#arms9 button:hover{background:#794126;border-color:#ffb363}
+#arms9 button:disabled{opacity:.5}
+#arms9 button i{color:#ffb46b;font-style:normal}
+#arms9 .itemPicture{width:80px}#arms9 .itemPic,#arms9 svg,#arms9 img{max-width:90px;max-height:43px}
+#commands9{position:absolute;display:none;top:16%;right:1%;pointer-events:auto;gap:3px;flex-direction:column;touch-action:none}
+.touch #commands9{display:flex}
+#commands9 button{min-height:33px;color:#fff;background:#08202ad9;border:1px solid #9eb6c876;font-size:13px;padding:5px;border-radius:5px}
+#commands9 button:nth-child(2){background:#905127}
+#map9{width:min(100%,60vh);display:block;margin:auto;touch-action:none;cursor:crosshair}
+.battle9 #touch :is(#packKey,#touchRack,[data-touch=gate],[data-touch=station],[data-touch=use],#touchRate),.battle9 #ability{display:none!important}
+#seed9{padding:9px;width:11em;color:white;background:#071621;border:1px solid #8ebac5}
+@media(max-height:540px) and (orientation:landscape){
+  #sortie #modes button{height:8.9vh}
+  #sortie:has(.rules:not([hidden])) #modes button{height:5.9vh}
+  #commands9{top:2%;right:12%;flex-direction:row;max-width:23%;flex-wrap:wrap;justify-content:flex-end}
+  #commands9 button{min-height:28px;font-size:11px}
+}
+@media(max-width:690px) and (orientation:portrait){
+  #sortie #modes button,#sortie:has(.rules:not([hidden])) #modes button{height:4.95vh}
+  #arms9{grid-template-columns:repeat(3,1fr)}
+  #commands9{top:23%}
+  #front:not(.gallery) #pose{bottom:calc(40% + 3em)}
+  #front:not(.gallery):has(.rules:not([hidden])) #pose{bottom:calc(43% + 3em)}
+}

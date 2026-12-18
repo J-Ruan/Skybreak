@@ -174,6 +174,7 @@ function shoot(carry=0){
   const cone=spreadFor(gun),rot=random()*tau;
   const shot={mode,gun,damage:p.damage,hit:false,tag:false};
   sortie.fire(shot);
+  if(s.match)shot.attack=attackOf(s.match.me);
   if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time}
   if(s.lab)labShot(shot,out);
   for(let j=0;j<gun.pellets;j++){
@@ -192,7 +193,7 @@ function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||
   let distance=length+.0001,wall=null,exit=0,normal=null;
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){
-    if(ignored===b||b.off||ignored&&b.car===ignored)continue;
+    if(ignored===b||b.off||b.sea||ignored&&b.car===ignored)continue;
     if(b.car){
       const h=fleet.ray(b,origin,dir,distance);
       if(h){distance=h.distance;exit=h.exit;normal=h.normal;wall=b}
@@ -221,7 +222,7 @@ function traceBody(f,dir,limit){
     const h=max(0,d-sqrt(r*r-off));
     if(h<distance){distance=h;target=e;zone=area;mul=multiplier}
   }
-  for(const e of s.team?[...enemies,s.team.proxy]:enemies){
+  for(const e of s.match?s.match.bodies:s.team?[...enemies,s.team.proxy]:enemies){
     if(e.hidden||e.player&&(e.player.dead||e.player.id===f.shot.attack?.id||e.player.side===f.shot.attack?.side)||f.passed===e)continue;
     const {x,y,z}=e.pos;
     const help=f.assist?min(.48,(f.d+1)*.019):0;
@@ -270,9 +271,10 @@ function rounds(dt){
       const armor=e.type===5||e.type===3;
       const falloff=1-clamp((f.d-g.reach)/g.reach)*(g.pellets>1?.78:.43);
       const mult=armor&&mode===9?1.48:armor&&mode===11?1.22:1;
-      if(s.team||s.lab){
+      if(s.team||s.lab||s.match){
         const raw=g.damage*falloff*mult*f.power;
-        if(s.team){teamHit(e,f.shot.attack,raw,bodyRegion(body,end),f.shot);if(s.team.ends)return}
+        if(s.match)s.match.hit(e.player,s.match.players[f.shot.attack.id],raw,bodyRegion(body,end),f.shot,'射击');
+        else if(s.team){teamHit(e,f.shot.attack,raw,bodyRegion(body,end),f.shot);if(s.team.ends)return}
         else if(labHit(f,body,end,raw)){
           f.passed=e;f.pos.copy(end).addScaledVector(dir,.02);f.power*=.6;continue
         }
@@ -294,7 +296,7 @@ function rounds(dt){
       if(!f.shot.hit){s.hits++;f.shot.hit=true}
       if(!f.shot.tag&&crit){s.tags++;f.shot.tag=true;if(zone==='head')s.headshots++}
     }else if(cover){
-      portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,'player');
+      portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,s.match&&f.shot.attack.id?'bot':'player');
       if(s.lab)labWall(f,cover,end);
       if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic);
       if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){

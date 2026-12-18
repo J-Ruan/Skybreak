@@ -2,7 +2,9 @@ const modeList={
  raid:['黑潮撤离','10 分钟 · 搜刮撤离，阵亡仅保安全箱','选择出发装备'],
  team:['团队竞技','离线人机 5 对 5 · 6 分钟，独立配置','选择竞技配置'],
  range:['训练靶场','不限时 · 自由试装，不消耗实物','进入靶场'],
- classic:['经典五波','推进或驻守 · 五波决胜，装备限当局','开始行动']
+ classic:['经典五波','推进或驻守 · 五波决胜，装备限当局','开始行动'],
+ defuse:['爆破模式','潮门枢纽 · 离线 5 对 5','断讯行动　›'],
+ royale:['大逃杀','雾脊群岛 · 16 / 32 人','最后一人　›']
 };
 let menuMode=pref.lastMode in modeList?pref.lastMode:'raid',harborScene,harborImpacts,savedDrop=0,selection=[],contract=0,seedText='',viewAsset=-1;
 const clockText=n=>floor(max(0,ceil(n))/60)+':'+String(max(0,ceil(n))%60).padStart(2,'0');
@@ -30,6 +32,7 @@ function leaveField(){
   clearObjects();impacts.clear();flights.length=0;resetInput();window.speechSynthesis?.cancel();
   if(s.raid)drop=savedDrop;
   if(s.mode==='team')$('#scores').innerHTML='';
+  if(s.match){s.match.close();s.match=null}
   scene=harborScene;impacts=harborImpacts;
   for(const b of shown)releaseLoot(b);
   sites.length=0;lootMap.clear();town.route=[];town.target=town.guide=null;
@@ -50,6 +53,7 @@ function finishPanel(title,html){
   sheet('debrief',title,html)
 }
 function pauseMode(){
+  if(s.match)return '<p>'+s.match.format.place+'　·　'+(s.match.practice?'练习':'正式')+'　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+btn('settings','设置')+btn('quit9',s.match.wide&&s.match.me.dead?'保留名次并结算':'放弃本场');
   return '<p>'+modeList[s.mode][0]+'　/　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+
     (s.raid?btn('chart','战区图 · M'):s.lab?btn('report','靶场报告'):btn('roster','双方战绩'))+
     btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart',s.raid?'放弃并重新部署':'重新开始')+
@@ -123,7 +127,7 @@ function modeAction(k){
   if(k==='receive'){home();depot.open();return true}
   if(k.startsWith('mode-')){menuMode=k.slice(5);pref.lastMode=menuMode;save();sync();return true}
   if(k==='start'&&menuMode!=='classic'){
-    if(menuMode==='raid')outfit();else if(menuMode==='range')start('range');else teamSetup();return true
+    if(expedition(menuMode))brief9();else if(menuMode==='raid')outfit();else if(menuMode==='range')start('range');else teamSetup();return true
   }
   if(k==='outfit'){outfit();return true}
   if(panel==='outfit'){

@@ -35,6 +35,11 @@ function drawHUD(){
     text(wield().power+'×',c+r*.46,b+r*.56,16,white,'center',false,true);
     for(let i=-8;i<=8;i++){box(c+i*r/10,b-6,1,12,"black");box(c-6,b+i*r/10,12,1,"black")}
   }
+  if(s.match){
+    if(!s.driver&&!s.match.me.dead&&!s.match.me.air)reticle();
+    hud9(s.match,{a,w,h,c,b,box,ring,text,project,vertical,mob});
+    a.restore();return
+  }
   if(s.skill?.mark&&s.skill.life){
     const [mx,my,behind]=project(s.skill.mark);
     if(!behind){
@@ -296,6 +301,8 @@ function drawHUD(){
     const button=$('[data-touch=dash]');
     button.style.opacity=(s.tactical?p.exhausted:p.dashCD>0)?.4:1
   }
+  reticle();
+  function reticle(){
   // Reticle. Dark outline remains legible against clouds and the deck.
   const gap=clamp(4+spreadFor(wield())*242+p.kick*6+p.move*1.5-p.aim*2,4,29);
   a.save();a.translate(c,b);
@@ -318,6 +325,7 @@ function drawHUD(){
   a.restore();
   if(p.reload){
     ring(c,b,22,aqua,2.5,p.reload);text(p.reload<.2?'取下弹匣':p.reload<.62?'装填弹药':p.empty&&p.reload<.87?'上膛':'就绪',c,b+45,15,white,'center',true,true)
+  }
   }
   if(s.marked&&!s.lab)text('已被标记   '+ceil(s.marked)+'s',cx,cy+rad+98,14,'#ffbb85','center',true,true);
   if(s.penTime||s.shatter)text(s.shatter?'破盾':'穿透',c,b-52,15,'#ffe6a7','center',true,true);

@@ -127,6 +127,7 @@ function playerLanding(impact){
   if(drop>2.75){
     const loss=round((drop-2.75)*16);
     if(!loss)return;
+    if(s.match)return s.match.hit(s.match.me,null,loss,'腿部',null,'坠落');
     cancelUse();G.hit={zone:'坠落',absorbed:0,until:s.time+1.6};p.hp=max(0,p.hp-loss);p.pain=.37;p.hurtAgo=0;
     Sound.cue('damage');notice('坠落受伤  −'+loss,.95)
   }
@@ -172,7 +173,7 @@ function contact(dt,x,y,weight){
   p.stepDistance+=travel/stride;p.step+=PI*travel/stride;
   if(p.stepDistance>=1){
     p.stepDistance%=1;p.foot=1-p.foot;
-    const metal=at.y<-.01||at.y>.01&&!indoors(at)||sectorAt(at)===sectors[8];
+    const metal=at.y<-.01||at.y>.01&&!indoors(at)||!s.match&&sectorAt(at)===sectors[8];
     const dry=indoors(at)||hypot(at.x,at.z)<6.6;
     const noise=p.stance==='prone'?1.5:p.stance==='crouch'?4:8+7*p.sprint;
     movementNoise(noise*(p.silent?(hasRole(1)?.15:.28):1)*(metal?1.15:1));

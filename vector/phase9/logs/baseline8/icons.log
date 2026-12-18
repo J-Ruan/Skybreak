@@ -1,0 +1,10 @@
+PASS distinct, populated, offline inventory tiles 62
+PASS icons follow pickup, dragging, detaching and refitting
+PASS full inventory 1600 900
+PASS full inventory 1366 768
+PASS full inventory 1280 720
+PASS full inventory 1024 768
+PASS full inventory 1920 1080
+PASS full inventory 844 390
+PASS full inventory 390 844
+PASS full inventory 360 720

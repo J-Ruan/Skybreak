@@ -2,7 +2,7 @@
 
 [下载离线滑杆对照](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/review.zip)　[实录与测试](REPORT.md)　[原图与相机](after/)　[基线](before/)　[匹配记录](logs/pairs.log)
 
-解压审片包后打开 review.html，默认从 09 住宅开始。拖动分隔线，或按 1 看旧版、按 2 看新版。下表点档位打开并列图，左侧为 ac77596，右侧为 4825803。建议接着看 12、04、08、15 和 13。
+解压审片包后打开 review.html，默认从 09 住宅开始。拖动分隔线，或按 1 看旧版、按 2 看新版。下表点档位打开并列图，左侧为 ac77596，右侧为 5b856f8。建议接着看 12、04、08、15 和 13。
 
 ## 同机复拍
 

@@ -1,5 +1,5 @@
 {
-  "html_sha256": "c9716e37c78cd4890b640b7d38780441aed1a7c73064de6218f9ff7514869c02",
+  "html_sha256": "f49b620a6a5885a3e663a23fca2488024c3b332b9b18e56fc1c053c6df2a009f",
   "quality": "low",
   "seed": 41,
   "views": [
@@ -163,7 +163,7 @@
       "tag": "07-town",
       "mode": "royale",
       "weather": 0,
-      "sha256": "a0131e422020a964a1a020103da7de8af2e4a3087a0f0d663d3bf5d626abfa5d",
+      "sha256": "7ada46656f7df1a98a1d4c4dd26ebf8c8f4b6bfc35ff6e95d0776f0ebf1c9676",
       "eye": [
         96,
         1.72,
@@ -189,7 +189,7 @@
       "tag": "08-bridge",
       "mode": "royale",
       "weather": 0,
-      "sha256": "ccf9047ab5ee17d89bce1496a66d7ffd291549731959376168fb28c4fb5d59ae",
+      "sha256": "027a53b5cd542bfe75fb99d3e3bcb1fb133445c3cb983721ef991dc4c0eb5911",
       "eye": [
         132,
         1.72,

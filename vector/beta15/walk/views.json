@@ -1,12 +1,12 @@
 {
-  "build": "c9716e37c78cd4890b640b7d38780441aed1a7c73064de6218f9ff7514869c02",
+  "build": "f49b620a6a5885a3e663a23fca2488024c3b332b9b18e56fc1c053c6df2a009f",
   "quality": "low",
   "seed": 41,
   "views": [
     {
       "file": "front-0.jpg",
       "mode": "royale",
-      "sha256": "a0131e422020a964a1a020103da7de8af2e4a3087a0f0d663d3bf5d626abfa5d",
+      "sha256": "7ada46656f7df1a98a1d4c4dd26ebf8c8f4b6bfc35ff6e95d0776f0ebf1c9676",
       "eye": [
         96,
         1.72,
@@ -24,7 +24,7 @@
     {
       "file": "home-0.jpg",
       "mode": "royale",
-      "sha256": "f889deb0e201bbc1cda05b45746473e18112c54976e773d80896596ff073c96b",
+      "sha256": "680c7a510b25c3ce538fe456511d878f887601dc17a6fdff4fe639f34790fb55",
       "eye": [
         76,
         1.72,
@@ -42,7 +42,7 @@
     {
       "file": "wind-0.jpg",
       "mode": "royale",
-      "sha256": "b5d7d14d98f2707de63502086bdb9c2fbbaa5e6bf47bfa46c7426f3cbd2275fc",
+      "sha256": "78f4610f05254a6cb61c706cec097c4baa6baed7f34c6218458b2a20d29b46c6",
       "eye": [
         -9,
         1.72,
@@ -60,7 +60,7 @@
     {
       "file": "alley-0.jpg",
       "mode": "royale",
-      "sha256": "6fb36f1b66f343590da4259d19f486e64aa434b2656ffdf3a336e8f4cab711a3",
+      "sha256": "aa6ba556e6800e74e4955d52b3b4aa51acf41a9d34f7dd3ec8fcdf2a172fe7e8",
       "eye": [
         65,
         1.72,
@@ -96,7 +96,7 @@
     {
       "file": "cargo-0.jpg",
       "mode": "royale",
-      "sha256": "3964ec18a190314729c148168b9dd81612ac743a6564e1e342edd1e553dff147",
+      "sha256": "6b7b7e25727391adc4d1e72f7fb11736c2558d5a0b6cf15b07f8351b82a96429",
       "eye": [
         -216,
         1.72,
@@ -114,7 +114,7 @@
     {
       "file": "tile-0.jpg",
       "mode": "royale",
-      "sha256": "ddb7c7510120e418d1b0556d6aaaa1bf6cdaf37cec19fa4be7b24138e300acb5",
+      "sha256": "5ea78bb4d8b39675c8baf1f575586c16bad24c3cfae7117e9f5b4862fa003a56",
       "eye": [
         -138,
         1.72,
@@ -132,7 +132,7 @@
     {
       "file": "upstairs-0.jpg",
       "mode": "royale",
-      "sha256": "551222efd0d091bf2f848fecc470171d6170781a9a16e0ec168409e435f55afd",
+      "sha256": "375b9fe965ad32650d53919922ec62eec7114d08873a24ec506b8870ccc888ab",
       "eye": [
         81,
         5.72,
@@ -150,7 +150,7 @@
     {
       "file": "coast-0.jpg",
       "mode": "royale",
-      "sha256": "c56fd89e00fc14a473cd705e212e67f02bbb6d637d68aebd80505f222d78cde1",
+      "sha256": "d7d35b9e4bea5a9106336a2223a0cdf5959bcc2b1da7081ecf0178fcf9141976",
       "eye": [
         146,
         1.72,
@@ -168,7 +168,7 @@
     {
       "file": "front-2.jpg",
       "mode": "royale",
-      "sha256": "5726626f0d763541338072ec0ca08740f9edfd0a994173fccd436f8b031afa76",
+      "sha256": "a459f9a4f6ef2144a5a142660666a13de3b44579c9e99fee733095e005139df7",
       "eye": [
         96,
         1.72,
@@ -186,7 +186,7 @@
     {
       "file": "home-2.jpg",
       "mode": "royale",
-      "sha256": "f9df8e6e25e6da2def6c9747b32b7f8025ee3f2a4d3650abd6917ac98bd10804",
+      "sha256": "3ad041dd22178a3e477fb45adfd7d95a7fa59557c9ef4101218965d70cc296b4",
       "eye": [
         76,
         1.72,
@@ -204,7 +204,7 @@
     {
       "file": "wind-2.jpg",
       "mode": "royale",
-      "sha256": "50b637a3be2281fec62066f1da8327f11c31e75b479c3cfa7a6977d38203d43b",
+      "sha256": "996c7796a2f2ff9476305e8395a75f31841d9d6af7dd24f246b143e2046cdb9a",
       "eye": [
         -9,
         1.72,
@@ -222,7 +222,7 @@
     {
       "file": "alley-2.jpg",
       "mode": "royale",
-      "sha256": "f70369523958d3cfa0fd2594167ce01268c20635ebb2abaf62169286f8aa7485",
+      "sha256": "42116e9e7162a677150e54195f0b1fa64498d60602a850c2d9e259410a56d1f9",
       "eye": [
         65,
         1.72,
@@ -276,7 +276,7 @@
     {
       "file": "tile-2.jpg",
       "mode": "royale",
-      "sha256": "69460b64b8e80bc0f577fb670edd5c67f6983b71a31756188b62d10f8a47249e",
+      "sha256": "e090e2035c94a0af37f122efc1a746ab01bf59cdb3077836e64b55d0563ec849",
       "eye": [
         -138,
         1.72,
@@ -294,7 +294,7 @@
     {
       "file": "upstairs-2.jpg",
       "mode": "royale",
-      "sha256": "290722e29f709d0a7bf0b484572df33d84ac7887e0d63936e30ba301c3c6c73c",
+      "sha256": "548c832e9fed579a1fccf5c8bf6f08ef5ecd8023a300b63dc71c2e957430c51d",
       "eye": [
         81,
         5.72,
@@ -312,7 +312,7 @@
     {
       "file": "coast-2.jpg",
       "mode": "royale",
-      "sha256": "d9e003b81581c140d908e8ceed2d3119be15754f273cfc984ec7045e02061142",
+      "sha256": "90f5c9f30c22df804cb1c6a67be056c13581c23a7ef430f47d33d92538d56d4b",
       "eye": [
         146,
         1.72,

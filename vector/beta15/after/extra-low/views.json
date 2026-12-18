@@ -1,5 +1,5 @@
 {
-  "html_sha256": "c9716e37c78cd4890b640b7d38780441aed1a7c73064de6218f9ff7514869c02",
+  "html_sha256": "f49b620a6a5885a3e663a23fca2488024c3b332b9b18e56fc1c053c6df2a009f",
   "quality": "low",
   "seed": 41,
   "views": [
@@ -7,7 +7,7 @@
       "tag": "09-workshop",
       "mode": "royale",
       "weather": 0,
-      "sha256": "f889deb0e201bbc1cda05b45746473e18112c54976e773d80896596ff073c96b",
+      "sha256": "680c7a510b25c3ce538fe456511d878f887601dc17a6fdff4fe639f34790fb55",
       "errors": [],
       "eye": [
         76,
@@ -34,7 +34,7 @@
       "tag": "10-road",
       "mode": "royale",
       "weather": 0,
-      "sha256": "69ef18f3b67e28f51749348699ad7b21a608b234451922bdce429f7cdfc86411",
+      "sha256": "630931ebd1d1b4fe7887265ac51d03217639f0cf63372fcc1743a5959cf78e10",
       "errors": [],
       "eye": [
         105,
@@ -61,7 +61,7 @@
       "tag": "11-fan",
       "mode": "royale",
       "weather": 0,
-      "sha256": "b5d7d14d98f2707de63502086bdb9c2fbbaa5e6bf47bfa46c7426f3cbd2275fc",
+      "sha256": "78f4610f05254a6cb61c706cec097c4baa6baed7f34c6218458b2a20d29b46c6",
       "errors": [],
       "eye": [
         -9,
@@ -88,7 +88,7 @@
       "tag": "12-bridge",
       "mode": "royale",
       "weather": 0,
-      "sha256": "fc067b6a8602de95d9ec72e60610ce15179938eecb9b390e0c82399a980114bc",
+      "sha256": "9f25aee83a5c721cd88e4dd1d8b88e6a36c2aa7f64a145408332e19c177a182f",
       "errors": [],
       "eye": [
         159,
@@ -142,7 +142,7 @@
       "tag": "14-shore",
       "mode": "royale",
       "weather": 2,
-      "sha256": "5f17ad6d024c3b23ecd22d4abb96b8c0b0b92b31f2fd0c049dfbe3158dd1f6fb",
+      "sha256": "e1fd6181e7cafec498e4b53a17e2a7fd0a1147377a2d8c0bb73cd5e0e3f2ddce",
       "errors": [],
       "eye": [
         141,
@@ -169,7 +169,7 @@
       "tag": "15-town",
       "mode": "royale",
       "weather": 0,
-      "sha256": "6fb36f1b66f343590da4259d19f486e64aa434b2656ffdf3a336e8f4cab711a3",
+      "sha256": "aa6ba556e6800e74e4955d52b3b4aa51acf41a9d34f7dd3ec8fcdf2a172fe7e8",
       "errors": [],
       "eye": [
         65,

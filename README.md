@@ -1,3 +1,15 @@
+## 破空行动 · 第九阶段开发交接
+
+**[下载第九阶段交接包（ZIP，1.77 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase9-Kit.zip)**　[在线阅读任务书与测试 8 修改意见](handoff/Skybreak-Phase9-Handoff.md)　[白线闪烁测试曲线](handoff/Skybreak-Phase9-Lines.svg)
+
+第九阶段开发 **爆破模式、大逃杀和两张原创新地图**。请从 [测试 8 风暴港源码](https://github.com/J-Ruan/test1/tree/skybreak-test-8-review/vector) 接手，评审基线为 [`10f641c`](https://github.com/J-Ruan/test1/commit/10f641cc02dc3751f4dd70bfe0eb0a6a9ea9314e)。保留原版「进入游戏」封面与现有存档。
+
+**优先修复地图地面白线闪烁。** 解压后打开 `Skybreak-Review-8.html` 查看四组实测曲线与实机图。包内附新 Codex 提示词、49 组原始回归记录、档案页补测和白线复现脚本。实验补丁在部分位置出现回退，仅供诊断。
+
+[下载测试 8 游戏](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/Skybreak.zip) · [测试 8 说明与实机图](https://github.com/J-Ruan/test1/tree/skybreak-test-8-review#readme)
+
+---
+
 ## 破空行动 · 第八阶段开发交接
 
 **[下载第八阶段交接包（ZIP，8.86 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase8-Kit.zip)**　[在线阅读任务书与测试 7 修改意见](handoff/Skybreak-Phase8-Handoff.md)　[查看“进入游戏”封面](handoff/Skybreak-Phase8-Intro.jpg)

@@ -1,0 +1,4 @@
+PASS 9 restore 4
+rays/count [[['window', False], ['door', False], ['upper opening', True], ['roof', False], ['stairs', False], ['bridge side', False], ['over rail', True]], 1656] [[['window', False], ['door', False], ['upper opening', True], ['roof', False], ['stairs', False], ['bridge side', False], ['over rail', True]], 1656]
+PASS rays
+PASS offline reload

@@ -1,0 +1,10 @@
+PASS legacy identities and corrupt/duplicate validation
+PASS legacy interruption, overflow, expansion and claim
+PASS 10000 + 3000 = 13000, second tab rejected
+PASS quota rollback, 13000 - 1760 = 11240, reuse optic, policy once
+PASS 11240 - 240 = 11000, death, repeated claim, reload, insufficient funds [['rifle', 60, '4da08f49b89e2a140f2595b86e67bf47'], ['aid', 2, 'c7cc886063cc360a836ab7b88ba2eea0'], ['w3', 1, 'dc0ceeb996fa1b8eea0215eab0e39cca']]
+mixed {'pass': 698, 'reject': 802, 'types': {'lock': 86, 'sort': 98, 'star': 105, 'buy': 137, 'sell': 56, 'fit': 30, 'move': 23, 'load': 53, 'remove': 9, 'repair': 14, 'equip': 48, 'split': 3, 'unload': 25, 'policy': 11}}
+PASS loading failure prepare 2 reloads
+PASS loading failure resetGame 2 reloads
+PASS loading failure render 2 reloads
+PASS loading failure write 2 reloads

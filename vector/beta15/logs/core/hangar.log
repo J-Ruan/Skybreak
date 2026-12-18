@@ -1,0 +1,22 @@
+offline 1600 900 [3387.5, 14116, 152]
+warmup [2180, 152, 147918, 56, 24]
+stable [[1830, 152, 147918, 56, 24], [2392, 152, 147918, 56, 24], [2428, 152, 147918, 56, 24], [2052, 152, 147918, 56, 24], [1785, 152, 147918, 56, 24], [2168, 152, 147918, 56, 24], [1978, 152, 147918, 56, 24]] median 2052
+selected 0
+selected 1
+selected 2
+selected 3
+selected 4
+selected 5
+selected 6
+selected 7
+PASS dual SCAR, lock, policy, trade, attachment, rejected move, trial return
+cycle 1 [1520, 154, 139988, 309, 105]
+cycle 6 [1721, 154, 139988, 309, 105]
+cycle 10 [1141, 154, 139988, 309, 105]
+cycle 20 [1236, 154, 139988, 309, 105]
+PASS same tab x20
+offline 844 390 [4903.900000002235, 18557.800000000745, 152]
+PASS tap 844 390
+offline 390 844 [3624.800000000745, 13696, 144]
+PASS tap 390 844
+PASS offline HTML and ZIP, no requests or console errors

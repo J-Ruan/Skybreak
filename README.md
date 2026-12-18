@@ -1,3 +1,11 @@
+## 破空行动 · 第六阶段开发交接
+
+**[下载完整交接包（ZIP，1.5 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase6-Kit.zip)**
+
+包含第六阶段任务书、测试 5 图文审查报告、复测脚本和原始日志。开发请从 [skybreak-test-5-review 分支](https://github.com/J-Ruan/test1/tree/skybreak-test-5-review/vector) 接手，基准提交为 `421f845`。
+
+---
+
 # SKYBREAK · 破空行动测试5 · 黑潮撤离
 
 **[下载测试 5 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.html)　[源码](vector/)　[实测报告与截图](vector/phase5/TESTS.md)

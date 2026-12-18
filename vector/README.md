@@ -1,6 +1,6 @@
 # 《破空行动测试7》 · 云港档案
 
-**[离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.zip)** · [单 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.html) · [保留玩家档案](phase7/SAVES.md) · [回归和实机画面](phase7/TESTS.md) · [SHA-256](phase7/SHA256SUMS)
+**[离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.zip)** · [单 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.html) · [保留玩家档案](phase7/SAVES.md) · [经验与成就](phase7/RULES.md) · [回归和实机画面](phase7/TESTS.md) · [SHA-256](phase7/SHA256SUMS)
 
 第一次游玩时，建议用免费包熟悉撤离。曾玩过测试 5 或 6，请先导出原存档。启动后看基地底部保存提示，再从顶部打开档案。
 

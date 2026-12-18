@@ -1,0 +1,10 @@
+HOLD False 1 upgrade 100 6 10.42
+HOLD False 2 upgrade 100 14 22.57
+HOLD False 3 upgrade 100 24 37.64
+HOLD False 4 upgrade 100 36 54.34
+HOLD False 5 victory 100 42 60.62
+HOLD True 1 upgrade 100 6 9.89
+HOLD True 2 upgrade 100 14 22.05
+HOLD True 3 upgrade 100 24 36.76
+HOLD True 4 upgrade 100 39 53.74
+HOLD True 5 victory 93 45 62.94

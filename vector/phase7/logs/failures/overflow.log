@@ -1,0 +1,9 @@
+PASS no WebGL, export from warehouse
+PASS test 5 and 6 mutual exclusion
+PASS readback mismatch restored, stale quote rejected, rare stock unchanged by abandonment
+PASS 1500 individual bullet sales, 5 batch changes, repair and resale
+Traceback (most recent call last):
+  File "/workspace/test1/vector/test_resilience.py", line 81, in <module>
+    assert js("""async()=>{
+           ^^^^^^^^^^^^^^^^
+AssertionError

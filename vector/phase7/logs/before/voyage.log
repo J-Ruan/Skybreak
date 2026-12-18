@@ -1,0 +1,59 @@
+3 gold pouch 10.7 100 2
+3 gold pouch 10.91 100 3
+3 gold pouch 10.7 100 2
+3 gold pouch 10.89 100 3
+3 gold pouch 10.86 100 3
+3 gold pouch 10.78 100 2
+3 gold pouch 11.44 100 3
+3 gold pouch 10.78 100 2
+3 gold pouch 10.73 100 2
+3 gold pouch 10.9 100 3
+3 gold pouch 10.9 100 3
+3 gold pouch 10.82 100 2
+3 gold pouch 10.75 100 2
+3 gold pouch 10.87 100 3
+3 gold pouch 10.91 100 3
+3 gold pouch 10.7 100 2
+3 gold pouch 10.91 100 3
+3 gold pouch 10.91 100 3
+3 gold pouch 10.76 100 2
+3 gold pouch 10.88 100 3
+3 gold pouch 10.79 100 2
+PASS practice x21 net 0, mean time 10.851904761904763
+3 gold pouch 10.86 100 3
+PASS formal abandonment [10.859999999999813, 420, 270]
+0 alt  9.74 100 0
+0 alt 撤离成功 18.39 93 1
+1 alt  17.78 100 2
+1 alt 撤离成功 26.28 100 2
+2 alt  16.29 93 6
+2 alt 撤离成功 34.7 93 7
+3 alt  14.6 100 6
+3 alt 撤离成功 32.94 100 6
+4 alt  15.16 100 1
+4 alt 撤离成功 23.63 100 2
+5 alt  22.01 86 4
+5 alt 撤离成功 30.5 74 5
+6 alt  14.4 100 4
+6 alt 撤离成功 31.71 100 4
+56 alt  16.06 100 3
+56 alt 撤离成功 48.44 100 4
+57 alt  11.85 100 6
+57 alt 撤离成功 29.86 100 6
+58 alt  30.13 100 3
+58 alt 撤离成功 38.6 86 3
+59 alt  30.84 100 7
+59 alt 撤离成功 64.22 100 8
+60 alt  19.12 79 4
+60 alt 撤离成功 41.29 30 8
+61 alt  14.37 93 3
+61 alt 撤离成功 34.08 86 8
+62 alt  34.75 100 4
+62 alt 撤离成功 43.33 93 5
+PASS conditional {'B 停机坪': 6, 'C 雷达站': 6, 'A 货运通道': 2}
+3 gold pouch 12.12 100 3
+3 normal 撤离成功 58.47 93 8
+PASS moved under fire [8020, 58.469999999996936]
+trade SCAR-L #9181fadc ×1 · 30 发 · 4 倍镜/补偿器/快速扩容/垂直握把 · 估值 4280
+PASS second departure ['SCAR-L #9181fadc ×1 · 30 发 · 4 倍镜/补偿器/快速扩容/垂直握把 · 估值 4280', 12240]
+PASS insured loss ['超时', 599.9999999995994, 'SCAR-L #9181fadc ×1 · 0 发 · 原厂 · 估值 1630']

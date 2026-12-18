@@ -1,0 +1,53 @@
+PASS workshop before deployment, plans, shortcuts, mouse drag and read-only armory
+PASS P90 ['x2', 67, 3.052, 8.32]
+PASS AUG ['x2', 30, 1.716, 10.24]
+PASS AKM ['x2', 30, 1.95, 10.24]
+PASS SCAR-L ['x2', 30, 1.638, 10.24]
+PASS M249 ['x2', 75, 3.588, 41.440000000000005]
+PASS ARX ['x2', 30, 1.794, 10.24]
+PASS ACE32 ['x2', 30, 1.833, 10.24]
+PASS AA12 ['x2', 20, 2.418, 35.84]
+PASS Uzi ['x2', 25, 1.357, 8.32]
+PASS AMR ['x2', 5, 2.808, 41.440000000000005]
+PASS M24 ['x8', 5, 2.223, 11.84]
+PASS M338 ['x2', 75, 3.744, 41.440000000000005]
+PASS PKM ['x2', 100, 4.056, 41.440000000000005]
+PASS MG3 ['x2', 75, 3.432, 41.440000000000005]
+PASS K9 ['dot', 12, 1.209, 6.72]
+PASS WebAudio voices [43, 65, 88, 110, 137, 159, 181, 207, 230, 243, 262, 286, 310, 337, 361]
+PASS compatibility
+PASS SCAR-L conservation [[30, 40, 30], [30, 40, 40], [40, 30, 40], [30, 40, 30], [30, 40, 30]]
+PASS shot snapshot and recovered weapon
+PASS same model, two identities
+PASS laser hip spread
+PASS rail switch
+PASS cosmetic only
+PASS suppressed 10.24
+PASS sound memory 32
+PASS auto fit once
+PASS disable auto fit
+PASS vault lock
+PASS load thresholds [10.232, [8.460068422493675, 92.87236364563967], 38.732, 6.091249264195445, 86.2507014769281]
+PASS unarmored multipliers
+PASS armor levels head 3
+PASS armor levels body 5
+PASS plate and explosion [17, 14]
+PASS plate replacement
+PASS fall ignores armor
+PASS posture stand [0, 1.9, 0.9999863258039343]
+PASS posture crouch [-4, 1.240099483829563, 0.9999863258039343]
+PASS posture prone [8, 0.6301914310053713, 0.9999863258039343]
+PASS no waste at full HP
+PASS treatment clock paused
+PASS cancel treatment
+PASS hit interrupts
+PASS heal once
+PASS use wrap
+PASS use case
+PASS use drink
+PASS use repair
+PASS full bag rollback
+PASS full swap
+PASS full shrink rollback
+PASS seeded ledger [4085, 391, 459]
+PASS denied storage fallback

@@ -1,0 +1,40 @@
+0 normal 2 50.23 93 撤离成功 66 2
+1 normal 0 38.83 78 撤离成功 32 5
+2 normal 0 33.75 100 撤离成功 27 7
+3 normal 0 48.91 62 撤离成功 46 4
+4 normal 0 28.53 100 撤离成功 15 8
+5 normal 0 33.98 93 撤离成功 42 5
+6 normal 0 52.35 100 撤离成功 43 2
+28 normal 2 48.31 100 撤离成功 52 2
+29 normal 2 29.18 100 撤离成功 34 3
+30 normal 1 39.2 95 撤离成功 41 5
+31 normal 1 48.29 86 撤离成功 59 1
+32 normal 2 37.62 67 撤离成功 69 1
+33 normal 2 33.92 72 撤离成功 60 3
+34 normal 1 40.55 100 撤离成功 24 7
+56 normal 2 52.41 81 撤离成功 73 1
+57 normal 0 36.45 100 撤离成功 29 5
+58 normal 0 34.6 100 撤离成功 36 7
+59 normal 2 33.56 100 撤离成功 29 4
+60 normal 0 28.67 100 撤离成功 15 8
+61 normal 0 34.02 86 撤离成功 38 5
+62 normal 0 55.19 81 撤离成功 72 0
+walked exits {0, 1, 2}
+0 alt None 9.74 100  0 8
+0 alt 1 18.39 93 撤离成功 6 8
+conditional {'old': 0, 'found': 0, 'bonus': 0, 'loan': 6382, 'spent': 0, 'lost': 0, 'exit': 'B 停机坪', 'elapsed': 18.390000000000075, 'zone': '停机坪', 'id': '3150eb9840999ebfb8eb48f88797953d', 'reason': '撤离成功', 'before': 0, 'stake': 0, 'after': 0, 'fee': 0, 'claims': [], 'used': 0, 'walletChange': -0.0, 'total': 0, 'net': 0, 'safe': 0, 'carried': 0, 'report': 22}
+2 goal None 6.04 100 pouch 18 7
+opened ['Z3', ['aid', 'wrap', 'aid', 'case', 'aid', 'metal', 'rifle']]
+2 normal 0 43.95 100 撤离成功 41 3
+mission {'old': 0, 'found': 820, 'bonus': 595, 'loan': 6229, 'spent': 0, 'lost': 0, 'exit': 'A 货运通道', 'elapsed': 43.949999999999825, 'zone': '集装箱区', 'id': 'e97d2caa8f85eb9d6400838a67f96f05', 'reason': '撤离成功', 'before': 0, 'stake': 0, 'after': 1415, 'fee': 0, 'claims': [], 'used': 0, 'walletChange': -0.0, 'total': 1415, 'net': 1415, 'safe': 0, 'carried': 1415, 'report': 23}
+3 gold None 12.1 100 pouch 11 6
+opened ['L4', ['x3', 'holo', 'drink', 'x8', 'x6', 'file', 'w3']]
+3 normal 0 58.92 100 撤离成功 41 2
+prize {'old': 0, 'found': 8020, 'bonus': 0, 'loan': 7899, 'spent': 0, 'lost': 0, 'exit': 'A 货运通道', 'elapsed': 58.91999999999685, 'zone': '集装箱区', 'id': '748f7abd9e5722a31c85b8a00648b518', 'reason': '撤离成功', 'before': 1415, 'stake': 0, 'after': 9435, 'fee': 0, 'claims': [], 'used': 0, 'walletChange': -0.0, 'total': 8020, 'net': 8020, 'safe': 0, 'carried': 8020, 'report': 24}
+4 near None 2.58 100 pouch 0 8
+opened ['Z10', ['h2', 'shell', 'drink', 'aid', 'metal', 'rifle']]
+4 normal 0 23.79 100  6 8
+4 normal 0 33.45 100 撤离成功 12 7
+carrier {'old': 3760, 'found': 595, 'bonus': 0, 'loan': 6434, 'spent': 60, 'lost': 0, 'exit': 'A 货运通道', 'elapsed': 33.450000000001914, 'zone': '集装箱区', 'id': '42b9df4d3831fd782fdeff7d7a4fbeeb', 'reason': '撤离成功', 'before': 9435, 'stake': 3820, 'after': 9970, 'fee': 0, 'claims': [], 'used': 0, 'walletChange': -0.0, 'total': 535, 'net': 535, 'safe': 595, 'carried': 4355, 'report': 25}
+PASS complete runs 25
+PASS locked, floor, shutter, fatal, timeout, last tick, abandon

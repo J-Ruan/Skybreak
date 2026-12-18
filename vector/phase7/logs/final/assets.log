@@ -1,0 +1,9 @@
+balance 撤离成功 [4795, 6155, ['chip', 'metal', 'file']]
+balance 阵亡 [2840, 4200, ['file']]
+balance 超时 [2840, 4200, ['file']]
+balance 放弃 [-1360, 0, []]
+balance free [0, 1360, ['chip']]
+PASS trial and arena preserve the complete record
+PASS mixed ammunition, detachable parts, identity and durability
+PASS ownership audit [490, 510]
+PASS two tabs, quota rollback, interrupted flight, invalid and unavailable storage

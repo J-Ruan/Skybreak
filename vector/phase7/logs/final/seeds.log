@@ -1,0 +1,5 @@
+PASS stable seed 3 ['L4', [0, 2], ['x3', 'holo', 'drink', 'x8', 'x6', 'file', 'w3']]
+PASS stable seed 11 ['L9', [0, 1], ['lamp', 'plate', 'repair', 'quick', 'v5', 'file', 'w3']]
+PASS stable seed 16 ['L3', [0, 2], ['aid', 'wrap', 'aid', 'x6', 'file', 'w3']]
+PASS stable seed 27 ['Z1', [0, 2], ['x6', 'x4', 'drink', 'brake', 'file', 'w3']]
+PASS low detail

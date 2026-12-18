@@ -1,6 +1,6 @@
 migration ['已迁移 · 旧档已备份', 3, 'auto'] []
 PASS practice x1
-seed [0, False, 'd1dd47b3a7a4df5d51e600eadc6a248e', 17, 1]
+seed [0, False, 'd7760bfd9569440f6e66c81251af8e4d', 17, 1]
 first ['pouch', 'Start0']
 story  2.23 100 {'x': -2.03311773527814, 'y': 0, 'z': 9.314948589218307} 行动开始，C 雷达站开放
 device [1, 'HX-17 记录仪已装袋 · 前往接应区', 'play', [None, 'black', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]]

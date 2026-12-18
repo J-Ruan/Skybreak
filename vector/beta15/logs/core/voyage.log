@@ -54,6 +54,6 @@ PASS conditional {'B 停机坪': 6, 'C 雷达站': 6, 'A 货运通道': 2}
 3 gold pouch 12.19 100 3
 3 normal 撤离成功 56.28 65 7
 PASS moved under fire [8020, 56.27999999999737]
-trade SCAR-L #c083ed4c ×1 · 30 发 · 4 倍镜/补偿器/快速扩容/垂直握把 · 估值 4280
-PASS second departure ['SCAR-L #c083ed4c ×1 · 30 发 · 4 倍镜/补偿器/快速扩容/垂直握把 · 估值 4280', 12240]
-PASS insured loss ['超时', 599.9999999995994, 'SCAR-L #c083ed4c ×1 · 0 发 · 原厂 · 估值 1630']
+trade SCAR-L #6503b855 ×1 · 30 发 · 4 倍镜/补偿器/快速扩容/垂直握把 · 估值 4280
+PASS second departure ['SCAR-L #6503b855 ×1 · 30 发 · 4 倍镜/补偿器/快速扩容/垂直握把 · 估值 4280', 12240]
+PASS insured loss ['超时', 599.9999999995994, 'SCAR-L #6503b855 ×1 · 0 发 · 原厂 · 估值 1630']

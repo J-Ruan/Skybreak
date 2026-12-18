@@ -70,6 +70,7 @@ scenery_b15	0	PASS
 climate_b15	0	PASS
 upgrade_b15	0	PASS
 stream_b15	0	PASS
+culling_b15	0	PASS
 bay	0	PASS
 perf8	0	PASS
 perf9	0	PASS

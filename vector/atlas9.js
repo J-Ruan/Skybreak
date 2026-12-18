@@ -9,7 +9,7 @@ function atlas9(m){
   scene.environment=harborScene.environment;scene.fog=harborScene.fog.clone();
   scene.add(...sky);impacts.move(scene);
   lit.uniforms.gridPower.value=1;
-  const w=m.world={wide,edge,north,paths,doors,poi,rotors,parts:[],lots:[],walls,draw,close,action,own,sign,box,solid,road,strip,stair,crate,door};
+  const w=m.world={rooms:[],wide,edge,north,paths,doors,poi,rotors,parts:[],lots:[],walls,draw,close,action,own,sign,box,solid,road,strip,stair,crate,door};
   function own(o){owned.add(o);return o}
   function close(){
     harborScene.add(...sky);impacts.move(harborScene);
@@ -145,7 +145,7 @@ function atlas9(m){
   const finish=atlasFinish(lit,wide,base,cover),mat=own(finish.ground);
   own(finish.paint);
   w.cover=cover;
-  const ground=new T.Mesh(own(new T.PlaneGeometry(edge*2,edge*2)),mat);
+  const ground=new T.Mesh(own(wide?roomSurface(w):new T.PlaneGeometry(edge*2,edge*2)),mat);
   w.ground=ground;ground.rotation.x=-PI/2;scene.add(ground);
   const lines=roadPaint('route9',paint);own(lines.geometry);own(lines.material);scene.add(lines);
   // Keep collision/navigation complete. Upload a sector only on first approach

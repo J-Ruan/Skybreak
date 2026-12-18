@@ -47,14 +47,15 @@ function islands9(w){
   const dome=new T.Mesh(own(new T.IcosahedronGeometry(6.6,2)),own(new T.MeshStandardMaterial({color:bone,flatShading:true})));
   scene.add(dome);dome.position.set(-138,17,-170);
   for(let i=0;i<3;i++)box(-153,13,-178+i*4,.34,15,.34,clay);
-  function hut(x,z,t,upper){
+  function hut(x,z,t,upper,kind=1){
+    w.rooms.push({x,z,kind,upper});
     const accent=portRand(331,x+z)>.49?0x19737b:0xbd6a38;
     // Flush shutters on solid wall panels. Actual openings stay unobstructed.
     for(const k of [-1,1]){
       box(x+1.36*k,1.56,z+6.27,.12,3.12,.18,steel);
-      box(x+8.28*k,2.07,z, .14,1.52,3.82,0x223946);
+      box(x+8.28*k,2.07,z, .14,1.52,3.82,0x435456);
       for(const j of [-1,1])box(x+8.34*k,2.07+j*.77,z,.21,.14,4,bone);
-      for(let j=-2;j<=2;j++)box(x+k*8.38,2.07,z+j*.94,.06,1.55,.082,steel);
+      for(let j=-2;j<=2;j++)box(x+k*8.38,2.07+j*.265,z,.08,.14,3.77,steel,0,0,k*.32);
       // Equipment cabinets and worktop clad the existing 3x1 m solid.
       box(x+5*k,1.1,z,3.06,.09,1.04,bone);
       for(let j=-1;j<=1;j++){
@@ -63,9 +64,9 @@ function islands9(w){
       }
       if(upper){
         for(let j=-1;j<=1;j++){
-          box(x+k*8.24,5.96,z+j*3.65,.12,1.74,2.8,0x223946);
+          box(x+k*8.24,5.96,z+j*3.65,.12,1.74,2.8,0x435456);
           box(x+k*8.3,5.07,z+j*3.65,.27,.13,3.12,bone);
-          box(x+k*8.32,5.96,z+j*3.65,.1,1.8,.107,bone)
+          for(const l of [-1,0,1])box(x+k*8.32,5.96+l*.46,z+j*3.65,.1,.31,2.8,accent,0,0,k*.21)
         }
         box(x+8.26*k,7.48,z,.22,.31,12.2,accent);
         box(x,4.81,z+6.24*k,4.96,.28,.12,bone);
@@ -81,8 +82,8 @@ function islands9(w){
       for(let i=-2;i<=2;i++)box(x+k*8.26,2,z+2.45*i,.12,3.84,.2,steel)
     }
     for(const k of [-1,1]){
-      box(x+5*k,2.25,z+6.26,3.85,1.7,.12,0x223946);
-      for(let j=-1;j<=1;j++)box(x+5*k+j,2.25,z+6.34,.095,1.74,.11,0x9ea39b);
+      box(x+5*k,2.25,z+6.26,3.85,1.7,.12,0x435456);
+      for(let j=-3;j<=3;j++)box(x+5*k,2.25+j*.213,z+6.35,3.81,.136,.14,steel,.3);
       box(x+5*k,1.41,z+6.32,4.01,.1,.21,bone);
       box(x+5*k,3.18,z+6.32,4.01,.1,.21,bone);
       for(let i=-2;i<=2;i++)box(x+k*7.6,.81+i*.21,z+6.26,.19,.1,.19,clay);
@@ -108,7 +109,7 @@ function islands9(w){
   }
   for(let i=0;i<w.poi.length;i++){
     const [name,x,z]=w.poi[i],u=x+(i===7?-9:i===2?-4:0),v=z+(i===0?37:21);
-    hut(u,v,i%2?clay:0x4b7777,[1,2,7].includes(i));
+    hut(u,v,i%2?clay:0x4b7777,[1,2,7].includes(i),[2,1,3,2,3,1,2,2][i]);
     sign(u,3.02,v+6.83,'0'+(i+1)+'　/　'+name,'#124354',7);
     for(const k of [-1,1]){
       crate(x+16*k,v+5,1.6,k===1?clay:steel,3.8);
@@ -118,6 +119,7 @@ function islands9(w){
     if(i!==0)w.parts.push([2,u,v-12])
   }
   for(const x of [35,70])for(const z of [-189,-155])hut(x,z,x===35?0x466769:bone,z===-189);
+  furnish(w);
   // Slipway and hull cradles.
   for(let i=-2;i<=2;i++){
     solid(-211+i*7,87,1,16,1.34,steel);

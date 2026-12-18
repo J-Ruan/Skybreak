@@ -81,7 +81,13 @@ function atlasFinish(lit,wide,base,cover){
       float direct=max(0.,dot(n,sun))*(1.-.84*max(night,cloud));
       vec3 bounce=vec3(.0);
       float h=wp.y;
-      #ifndef ISLAND
+      #ifdef ISLAND
+        // Walls, cabinet faces and the underside of the existing slab.
+        float under=texture2D(coverB,vec2(.5+wp.x/640.,.5-wp.z/640.)).r;
+        if(h<3.66&&under>.5){
+          bounce=vec3(.35,.31,.22)*under;direct*=.23;
+        }
+      #else
         // Lamps track the actual ceiling channels, building B and ticket windows.
         if(abs(wp.x-34.)<14.5&&abs(wp.z+6.)<12.&&h<5.9){
           float line=min(abs(mod(wp.x+4.,8.)-4.),abs(wp.x-46.));
@@ -105,10 +111,20 @@ function atlasFinish(lit,wide,base,cover){
   const ground=new T.ShaderMaterial({
     uniforms,defines:defs,vertexShader:`
     varying vec2 tex;varying vec3 wp;
-    void main(){tex=uv;wp=(modelMatrix*vec4(position,1.)).xyz;
+    #ifdef ISLAND
+      attribute vec3 room15;varying vec3 room;
+    #endif
+    void main(){
+      #ifdef ISLAND
+        room=room15;
+      #endif
+      tex=uv;wp=(modelMatrix*vec4(position,1.)).xyz;
       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:lit.common+`
     uniform sampler2D surfaceB,coverB,projected;
+    #ifdef ISLAND
+      varying vec3 room;
+    #endif
     uniform bool moving;uniform vec2 center;
     void main(){
       vec2 q=wp.xz;
@@ -121,6 +137,31 @@ function atlasFinish(lit,wide,base,cover){
       float roof=maskB.r;
       vec3 pool=vec3(.0);
       #ifdef ISLAND
+        vec2 local=q-room.xy;
+        vec2 tile=local/(room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.));
+        if(room.z<1.5)tile.x+=.42*floor(tile.y);
+        vec2 footprint=max(fwidth(q),vec2(.0001));
+        vec2 spacing=room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.);
+        vec2 grout=1.-smoothstep(vec2(.0),footprint+.004,abs(fract(tile+.5)-.5)*spacing);
+        grout*=min(vec2(1.),.014/footprint);
+        if(room.z>.5){
+          // This branch replaces the terrain layer, also beneath the worktops.
+          roof=1.;
+          vec2 a=abs(local);
+          float band=fract(dot(floor(tile),vec2(.17,.41)));
+          vec3 oak=vec3(.49,.324,.202)*(.63+.72*grain.g);
+          vec3 tileColor=mix(vec3(.49,.55,.54),vec3(.25,.37,.37),step(6.,a.x));
+          albedo=room.z<1.5?oak:room.z<2.5?tileColor:vec3(.485,.47,.43);
+          albedo*=.91+.16*band-.36*max(grout.x,grout.y);
+          float wall=min(8.-a.x,6.-a.y+1.3*(1.-smoothstep(1.1,2.3,a.x)));
+          float foot=max(abs(a.x-5.)-1.5,a.y-.5);
+          albedo*=mix(.36,1.,smoothstep(.0,.78,min(wall,foot)));
+          float edge=max(a.x-1.12,abs(local.y-4.94)-.54);
+          vec3 mat=room.z<1.5?vec3(.19,.235,.239):vec3(.77,.521,.15);
+          if(edge<0.)albedo=mat*(.67+.4*grain.b+.32*step(-.067,edge));
+          float lamp=1./(1.+.25*(a.x-3.)*(a.x-3.)+.1*a.y*a.y);
+          pool=(room.z<1.5?vec3(.94,.67,.4):vec3(.64,.81,.88))*(.24+.69*lamp);
+        }else{
         float road=maskB.g;
         float moss=smoothstep(.45,.65,grain.g+.6*(rock-.39));
         albedo*=mix(vec3(.87,.94,.78)+moss*vec3(.18,.15,.07),vec3(1.),road);
@@ -131,6 +172,7 @@ function atlasFinish(lit,wide,base,cover){
         albedo=mix(albedo,vec3(.58,.52,.43),shoulder*(.37+.52*rock));
         albedo*=1.-bank*(1.-road)*(.16+.48*mud);
         grain.r=mix(.51,grain.r,road);
+        }
       #else
         float line=min(abs(mod(q.x+4.,8.)-4.),abs(q.x-46.));
         pool=vec3(.44,.32,.18)*roof/(1.+line*line*.42);

@@ -1,3 +1,17 @@
+# 破空行动 · Beta 1.5 环境美术专项
+
+**[下载 Beta 1.5 交接包 ZIP（13.07 MiB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Beta1.5-Kit.zip)**　[在线阅读任务书](handoff/Skybreak-Beta1.5-Handoff.md)　[复制给 Codex 的提示词](handoff/Skybreak-Beta1.5-Start.txt)
+
+本轮优先修复群岛桥面高画质反射报错和集镇室内草地，精修群岛景观、房屋陈设、港区工业细节与雨夜照明，复核港区帧耗。保留原「进入游戏」首屏、六种模式和离线存档。
+
+开发从 [Beta 1 源码 `ac77596`](https://github.com/J-Ruan/test1/tree/ac775962bf6806a3b193954783f1f453af5cd48f/vector) 接手。交接包附上轮离线滑杆评审、16 个机位的双档基线图、复拍工具、故障日志和验收清单。
+
+**当前可玩版本为 Beta 1**　[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/ac775962bf6806a3b193954783f1f453af5cd48f/vector/Skybreak.zip)　[查看实机与报告](https://github.com/J-Ruan/test1/blob/ac775962bf6806a3b193954783f1f453af5cd48f/vector/beta1/REPORT.md)
+
+---
+
+## 历史交接资料
+
 # 破空行动 · Beta 1 第一轮优化任务书
 
 **[下载交接包 ZIP（2.15 MiB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Beta1-Kit.zip)**　[在线阅读任务书](handoff/Skybreak-Beta1-Handoff.md)　[复制给 Codex 的提示词](handoff/Skybreak-Beta1-Start.txt)

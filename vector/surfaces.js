@@ -35,13 +35,39 @@ function lighting(scene){
       float spot=dot(normalize(ray),lampAxis);
       return vec3(.87,.93,1.)*(.39*smoothstep(.947,.99,spot)+.29*smoothstep(.987,.998,spot))/(1.+.013*dist*dist);
     }
+    // Rain rings live in metre space. The derivative is supplied before
+    // branching, so minified drops fade out rather than turning to noise.
+    float drops15(vec2 q,float footprint){
+      vec2 cell=floor(q*2.13);
+      float seed=fract(dot(cell,vec2(.131,.577)));
+      vec2 point=fract(q*2.13)-.28-.44*fract(seed*vec2(23.7,14.1));
+      float age=fract(clock*2.34+seed*19.);
+      float r=abs(length(point)-age*.253);
+      return (1.-smoothstep(.006,.022+footprint*.43,r))*(1.-age)*.62*step(.51,seed)*(1.-smoothstep(.025,.095,footprint));
+    }
+    vec3 portLamp(vec3 p){
+      vec2 q=p.xz;
+      float lane=abs(abs(q.x)-21.84);
+      float row=min(min(abs(abs(q.y+37.)-8.),abs(abs(q.y+72.)-8.)),
+                    min(abs(abs(q.y+103.)-8.),abs(abs(q.y+129.)-8.)));
+      float distance2=lane*lane+row*row;
+      float warm=max(0.,1.-distance2*.017);
+      vec2 bay=q-vec2(-29.5+clamp(round(q.y*.1),-1.,1.)*2.,clamp(round(q.y*.1),-1.,1.)*10.);
+      float task=max(0.,1.-.035*dot(bay,bay));
+      vec2 pier=vec2(abs(q.x)-25.91,abs(q.y)-2.74);
+      float flood=max(0.,1.-.039*dot(pier,pier));
+      return gridPower*night*(vec3(.43,.252,.101)*warm*warm+vec3(.37,.281,.135)*task*task+
+             vec3(.424,.265,.089)*flood*flood);
+    }
     vec3 localLight(vec3 p){
+      vec3 lamp=p-service8;
+      vec3 glow=vec3(1.,.73,.38)*((2.7+2.3*night)/(1.+dot(lamp,lamp)));
+      if(beam8.z==0.&&beam8.w==0.)return glow;
       vec2 rel=p.xz-beam8.xy;
       float along=dot(rel,beam8.zw),across=abs(dot(rel,vec2(-beam8.w,beam8.z)));
       float r=length(vec2(across,p.y-.88+.072*along));
       float spot=smoothstep(.02,.55,along)*(1.-smoothstep(12.,23.,along))*(1.-smoothstep(.3+.11*along,1.4+.36*max(0.,along),r));
-      vec3 lamp=p-service8;
-      return vec3(1.,.77,.43)*(.8*spot/(1.+.009*along*along)+2.7/(1.+dot(lamp,lamp)));
+      return glow+vec3(1.,.83,.63)*(.96*spot/(1.+.009*along*along));
     }
     varying vec3 wp;
     varying vec2 tex;
@@ -180,10 +206,14 @@ function lighting(scene){
           #ifdef DISTANT
             vec2 win=vec2(wp.x+wp.z,wp.y)*vec2(.46,.32);
             vec2 a=abs(fract(win)-.5);
-            float on8=step(.78,fract(33.69*sin(dot(floor(win),vec2(7.65,32.89)))));
+            float on8=step(.70,fract(33.69*sin(dot(floor(win),vec2(7.65,32.89)))));
             extra+=vec3(1.,.71,.36)*step(.5,wp.y)*on8*night*gridPower*step(a.x,.24)*step(a.y,.148);
           #else
             extra+=localLight(wp)*(.31+.49*c);
+            if(night>.01&&wp.y>=0.){
+              extra+=portLamp(wp)*(.19+.53*c)*(1.-smoothstep(2.7,7.,wp.y));
+              extra+=vec3(.054,.089,.118)*night*(.28+.72*rim)*grain;
+            }
           #endif
           gl_FragColor=vec4(air(grade(c)+lampGlow(view,dist)+extra,view,dist),1.);
         }`
@@ -310,6 +340,8 @@ function lighting(scene){
         float angle=clamp(1.+ray.y,0.,1.);
         vec2 shift=vec2(mid-fine,broad-fine*.42-mid*.58)*vec2(.12,.29);
         shift*=mix(1.,.13,wet)*(.48+.52*angle);
+        float rings=film>.12?drops15(q,max(footprint.x,footprint.y)):0.;
+        shift+=vec2(.038,-.053)*rings;
         vec3 ref;
         if(useMirror){
           vec2 coord=gl_FragCoord.xy/viewSize;
@@ -348,7 +380,8 @@ function lighting(scene){
         vec2 crossbar=clamp(.5+(vec2(2.,.43)-pad)/footprint,0.,1.);
         float ink=max(upright.x*upright.y,crossbar.x*crossbar.y);
         color=mix(color,(vec3(.77,.79,.77)+.041*crossbar.x*crossbar.y)*(.92+.19*mid-.24*film),ink);
-        vec3 reflectedLamp=localLight(wp)*(.45+.6*wet);
+        vec3 reflectedLamp=localLight(wp)*(.45+.6*wet)+vec3(.24,.31,.35)*rings;
+        if(night>.01)reflectedLamp+=portLamp(wp)*(.47+.28*film);
         float line8=abs(abs(q.x)-8.45);
         float runway8=exp(-1.08*line8*line8)*smoothstep(-24.,-11.,q.y)*(1.-smoothstep(15.,21.,q.y));
         vec3 guide8=mix(vec3(.04,.31,.38),vec3(.57,.19,.043),step(0.,q.x));

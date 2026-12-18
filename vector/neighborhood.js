@@ -118,6 +118,19 @@ function furnish(w){
           for(const j of [-1,1])box(x+k*7.66,2.3,z+j*1.48,.11,2.5,.11,amber);
           panel(14,x+5*k,.65,z+.59,1.12,.56)
         }
+        // Side fuse boxes, ceramic insulators and conduits hug the cladding.
+        box(x+8.345*k,1.22,z+3.64,.24,1.15,1.33,ink);
+        box(x+8.476*k,1.22,z+3.64,.048,1.01,1.19,0x80918b);
+        for(let n=0;n<4;n++)box(x+8.506*k,.86+n*.09,z+3.64,.049,.045,.88,ink);
+        for(const j of [-1,1]){
+          box(x+8.31*k,2.79,z+3.64+j*.35,.074,2.01,.074,ink);
+          box(x+8.31*k,3.62,z+3.64+j*.35,.128,.21,.128,ivory)
+        }
+        box(x+8.32*k,3.76,z,.22,.21,13.11,ink);
+        box(x+7.26*k,1.85,z+6.333,.132,3.71,.132,0x738784,0,0,0,6);
+        box(x+4.68*k,.35,z+6.273,6.42,.68,.09,ink);
+        box(x+4.68*k,.742,z+6.288,6.42,.101,.12,trim);
+        box(x+5*k,3.38,z+6.48,4.41,.079,.59,trim,.16);
         // Exterior downpipes, head flashing, lintels and switchgear on solid walls.
         box(x+k*7.69,1.84,z-6.35,.159,3.68,.159,ink,0,0,0,7);
         box(x+5.18*k,.39,z-6.267,5.3,.78,.077,ink);
@@ -235,7 +248,13 @@ function outerRidges(w){
         float d=distance(p,cameraPosition);
         vec3 haze=mix(vec3(.57,.68,.74),vec3(.12,.195,.27),night);
         float veil=clamp(.07+smoothstep(35.,508.,d)*.83+seaFog*.75-.0014*p.y,.08,.96);
-        gl_FragColor=vec4(mix(grade(shade),haze+flash*.21,veil),1.);
+        vec2 uv=vec2(p.x+.73*p.z,p.y);
+        vec3 grain=texture2D(wearB,uv*vec2(.023,.013)).rgb;
+        float scree=texture2D(dust,uv*.066).r;
+        float crest=smoothstep(55.,126.,p.y+18.*grain.b+7.*scree);
+        vec3 rock=mix(shade,vec3(.71,.732,.72),crest*.73);
+        rock*=.41+1.09*grain.b+.58*scree;
+        gl_FragColor=vec4(mix(grade(rock),haze+flash*.21,veil),1.);
       }`
   }));
   scene.add(new T.Mesh(g,m))

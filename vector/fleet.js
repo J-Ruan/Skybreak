@@ -103,10 +103,16 @@ const fleet=(()=>{
      b(0,.665,d+.022,.493,.12,.021,0x11181d);
      const n=v.skin<.5?7:5;
      for(let i=0;i<n;i++)b(i*.054-.165,.664,d+.037,.023,.075,.01,i<2?0xe8a333:0xb7e6dd)
-     // Reflective chevrons and cargo bed tie-downs, in the existing batch.
-     for(const side of [-1,1]){
-       for(let j=0;j<3;j++)b(side*(.365+j*.096),.686,d+.043,.04,.114,.024,j%2?iron:0xffbf42,0,0,side*.39);
-       if(k)for(let j=0;j<4;j++)b(side*.744,1.071,.79+.325*j,.116,.045,.121,trim)
+     // Recessed tailgate latches and tied straps over the two loads.
+     if(k)for(const side of [-1,1]){
+       b(side*.735,.982,d-.009,.083,.267,.035,iron);
+       for(const y of [.891,1.061])b(side*.735,y,d+.011,.049,.036,.016,trim);
+       for(const j of [-1,1]){
+         const x=side*.4+j*.183;
+         b(x,1.145,1.27,.054,.013,.751,black);
+         b(x,.982,1.65,.054,.318,.018,black);
+         b(x,1.028,1.663,.063,.057,.026,trim)
+       }
      }
    });g.add(tagPlate);
    v.screen=batch(tag+'window',b=>b(0,(h+1)/2,-.643,2*w-.33,h-1.15,.034,0x7da3b2,.185),pane);

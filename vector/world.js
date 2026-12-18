@@ -204,6 +204,10 @@ function city(scene){
       box(x,4.3,z,3.75,8.6,1.65,grey);box(x,7.7,z,3.85,1.12,1.72,fire);
       box(x,8.7,z,3,.72,1.42,slate)
     }
+    for(const j of [-1,1]){
+      box(k*26.18,1.66,j*2.74,.51,.18,.77,steel);
+      lamp(k*26,1.554,j*2.74,.135,.067,.654,0xffcf7d)
+    }
     label(k*26.305,3,0,6.4,2.36,k>0?'EAST':'WEST','#233c56','#f0ffff',-k*PI*.5);
     for(let row of [-1,1]){
       const z=row*23;

@@ -201,7 +201,7 @@ function islands9(w){
     if(i%4===0){solid(x,z,3.2,2.8,h*.34,null);boulders.push([x,z,h]);continue}
     solid(x,z,.58,.58,h*.6,null,0,{pine:true});woods.push([x,z,h])
   }
-  const stone=own(new T.IcosahedronGeometry(1,0));
+  const stone=own(new T.IcosahedronGeometry(1,1));
   const rocks=own(new T.InstancedMesh(stone,own(new T.MeshLambertMaterial({flatShading:true})),boulders.length*2));
   boulders.forEach(([x,z,h],i)=>{
     for(let j=0;j<2;j++){

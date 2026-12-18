@@ -83,5 +83,29 @@ function makeVFX(){
       fog.material.opacity=.28*sin(f*PI)
     }
   }
-  return {atmosphere,sprite,mount,cell}
+  // One retained stream for the active vehicle. Wheel spray is tied to
+  // simulation time and speed, and never participates in the hit system.
+  const points=new Float32Array(4*12*6),g=new T.BufferGeometry();
+  g.setAttribute('position',new T.BufferAttribute(points,3).setUsage(T.DynamicDrawUsage));
+  const mist=new T.LineSegments(g,new T.LineBasicMaterial({transparent:true,depthWrite:false,color:0xc6e3ec}));
+  mist.frustumCulled=false;mist.name='tyre-spray';
+  function spray(c){
+    const v=s.driver;
+    if(!v||abs(v.speed)<1.7||c.wet<.12||climate.roof(v.center)){mist.removeFromParent();return}
+    if(mist.parent!==scene)scene.add(mist);
+    const n=pref.quality==='low'?6:12,k=clamp(abs(v.speed)*.118);
+    mist.material.opacity=c.wet*(.24+.28*k);
+    let j=0;
+    for(const {pivot} of v.wheels){
+      const {x,z}=pivot.position;
+      for(let i=0;i<n;i++){
+        const f=(s.time*3.2+i/n)%1,r=portRand(313+i,2);
+        const a=fleet.transform(v,x+Math.sign(x)*(.12+f*k*(.38+.26*r)),z+f*v.speed*(.08+.071*r),.042+k*(1-r*.61)*f*(1.-f)*1.84);
+        points[j++]=a.x;points[j++]=a.y;points[j++]=a.z;
+        points[j++]=a.x-.017*v.sn*v.speed;points[j++]=a.y+.081*(1.-2*f);points[j++]=a.z+.017*v.c*v.speed
+      }
+    }
+    g.setDrawRange(0,j/3);g.attributes.position.needsUpdate=true
+  }
+  return {atmosphere,sprite,mount,cell,spray,detach:()=>mist.removeFromParent()}
 }

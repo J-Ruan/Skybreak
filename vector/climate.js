@@ -104,6 +104,9 @@ const climate=(()=>{
       const at=fleet.transform(v,0,-v.d,.8);
       u.beam8.value.set(at.x,at.z,v.sn,-v.c);u.lampAxis.value.set(0,0,0)
     }else u.beam8.value.set(0,0,0,0);
+    const plates=s.match?.world.plates||(!s.match&&lit.plates);
+    if(plates)plates.material.color.setRGB(.72-.37*night,.75-.34*night,.74-.29*night);
+    vfx.spray(c);
     rain(c)
   }
   // Cache the columns, not their heights. A moving roof or door can change a height
@@ -122,7 +125,7 @@ const climate=(()=>{
     lines.visible=c.rain>.01;
     if(!lines.visible)return;
     const n=pref.quality==='low'?640:1740,t=s.time,eye=camera.position;
-    lines.material.opacity=c.rain*(.35-.12*c.indoor);
+    lines.material.opacity=c.rain*(.32-.12*c.indoor-.071*c.night);
     if(binsRain.size>540)binsRain.clear();
     let j=0;
     for(let i=0;i<n;i++){
@@ -147,6 +150,6 @@ const climate=(()=>{
     }
     lines.geometry.setDrawRange(0,j/3);lines.geometry.attributes.position.needsUpdate=true
   }
-  function clear(){environment?.lit?.contacts.clear();binsRain.clear();if(lines)lines.visible=false;lines?.removeFromParent();s.climate=null}
+  function clear(){vfx?.detach();environment?.lit?.contacts.clear();binsRain.clear();if(lines)lines.visible=false;lines?.removeFromParent();s.climate=null}
   return {label,names,options,trend,titles,reset,step,sight,paint,clear,roof,sequences}
 })();

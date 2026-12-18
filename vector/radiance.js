@@ -105,6 +105,9 @@ function atlasFinish(lit,wide,base,cover){
       if(distance(pigment,vec3(.125,.215,.265))<.022||distance(pigment,vec3(.24,.44,.48))<.026)
         c+=mix(vec3(.026,.065,.08),vec3(.28,.51,.67),smoothstep(-.04,.42,r.y))*(.51+rim*rim);
       vec3 bulb=vec3(0.);
+      #ifdef ISLAND
+        bulb+=under*night*vec3(.128,.078,.032)*(1.-smoothstep(2.9,3.72,h));
+      #endif
       if(pigment.r>.96&&pigment.g>.81&&pigment.b<.82)bulb=vec3(.64,.51,.31);
       gl_FragColor=vec4(air(grade(c)+bulb+localLight(wp)*.42,ray,d),1.);
     }`
@@ -182,6 +185,7 @@ function atlasFinish(lit,wide,base,cover){
         pool=vec3(.44,.32,.18)*roof/(1.+line*line*.42);
         if(abs(q.x)<14.)pool=vec3(.16,.36,.44)*roof/(1.+.24*pow(abs(abs(q.x)-10.),2.));
       #endif
+      float rainPixel=length(fwidth(q));
       float wet=rainFilm*(1.-roof);
       float mirror=wet*smoothstep(.29,.56,patchB+.25*(grain.b-.5));
       float detail=.03+rock*.69+grain.r*.82+patchB*.68;
@@ -189,6 +193,7 @@ function atlasFinish(lit,wide,base,cover){
       c*=1.-.31*wet;
       float angle=clamp(1.+ray.y,0.,1.);
       c=mix(c,vec3(.55,.69,.78),(.08+.55*angle*angle)*mirror);
+      if(mirror>.06)c+=vec3(.32,.41,.47)*mirror*drops15(q,rainPixel);
       if(moving){
         vec2 v=(q-center)/54.;
         float fade=1.-smoothstep(.41,.49,max(abs(v.x),abs(v.y)));
@@ -219,6 +224,9 @@ function strait(lit){
         vec2 flow=vec2(.032,-.05)*clock;
         vec2 currents=texture2D(wearB,q*vec2(.17,.041)+flow).gb+
                       texture2D(wearB,q.yx*vec2(.104,.27)-flow*.64).bg-1.;
+        float footprint=length(fwidth(q));
+        float drops=rainFilm>.02?rainFilm*drops15(q,footprint):0.;
+        currents+=vec2(.24,-.37)*drops;
         float phase=dot(q,vec2(3.1,1.7));
         float ripple=sin(phase+clock*1.86+currents.y*4.)*(1.-smoothstep(.6,3.,fwidth(phase)));
         vec3 n=normalize(vec3(currents.x*.4+.048*ripple,1.,currents.y*.33));
@@ -237,6 +245,7 @@ function strait(lit){
         float rim=1.-clamp(-dot(n,ray),0.,1.);
         water=mix(water,sky,.13+.59*rim*rim);
         water+=vec3(.07,.135,.14)*smoothstep(-.28,.55,currents.x+.39*ripple);
+        water+=vec3(.36,.49,.54)*drops;
         water+=glint*vec3(1.,.77,.47)*(1.-cloud);
         water+=shoal*smoothstep(.26,.67,currents.x+.34*ripple+.31*wake)*.48;
         water+=vec3(.31,.53,.53)*wake*.51;

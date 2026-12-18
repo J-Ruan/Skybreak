@@ -32,7 +32,7 @@ function stockRaid(b){
 function raidContext(opts){
   const seed=opts.seed>>>0;
   drop=seed%7;
-  return {...opts,seed,left:600,contract:opts.contract||0,priority:['L4','L9','L3','Z1'][floor(seed/7)%4],
+  return {...opts,forfeit:new Set(),seed,left:600,contract:opts.contract||0,priority:['L4','L9','L3','Z1'][floor(seed/7)%4],
     holding:null,progress:0,alert:0,navigate:'normal',reserve:3,next:0,scan:0,cue:0,ends:false}
 }
 function postGuard(at,code='r',elite=false){
@@ -168,10 +168,10 @@ function settleRaid(reason){
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
   finishPanel(reason,'<div class="balance">'+signed(last.net)+' <small>净变化</small></div>'+
-    rows([['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
+    rows([['实扣保费 / 待返还',last.fee+' / '+last.claims.length],['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
       ['原装消耗、折损或丢弃 / 结局遗失',last.spent+' / '+last.lost],['借用收回（不计入）',last.loan],
       [last.zone+' · '+clockText(s.time),last.exit],['伤害 / 淘汰',s.damage+' / '+s.kills],['拾取 / 丢下（件，弹按发）',G.counts.inUnits+' / '+G.counts.outUnits]])+
-    '<p>'+manifest.status()+'</p>'+cardsOf(items)+btn('outfit','查看清单 · 再部署',true)+btn('menu','返回主菜单'))
+    '<p>'+manifest.status()+'</p>'+cardsOf(items)+btn('receive','入库 · 去仓库')+btn('outfit','查看清单 · 再部署',true)+btn('menu','返回主菜单'))
 }
 const padModels=[];
 function drawPads(){

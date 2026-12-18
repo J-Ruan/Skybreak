@@ -4,7 +4,7 @@ from shutil import which
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent
 url='https://skybreak.test/game.html'
-key='skybreak.manifest.1'
+key='skybreak.manifest.2'
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=which('chromium'))
     context=b.new_context(offline=True)
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
       window.sel=o=>selectedCell='b'+G.bag.indexOf(o);
       window.account=(reason)=>{if(reason==='撤离成功')s.raid.holding=s.raid.pads[0];settleRaid(reason);return manifest.data.last};
       window.giveChip=async()=>{
-        manifest.free();localStorage.setItem('skybreak.manifest.1',JSON.stringify({version:1,rev:0,flight:null,last:null,stock:[{key:'chip',pid:'old1',owner:'old',n:1}]}));
+        manifest.free();localStorage.removeItem('skybreak.manifest.2');localStorage.setItem('skybreak.manifest.1',JSON.stringify({version:1,rev:0,flight:null,last:null,stock:[{key:'chip',pid:'old1',owner:'old',n:1}]}));
         if(!await manifest.acquire())throw Error('claim');
       }
     }""")
@@ -54,14 +54,14 @@ with sync_playwright() as pw:
       window.persisted=manifest.data.stock.find(o=>o.key==='w3')
     }""")
     assert js("""async()=>{
-      const raw=localStorage.getItem('skybreak.manifest.1');
+      const raw=localStorage.getItem('skybreak.manifest.2');
       await outfit();modeAction('look'+manifest.data.stock.indexOf(persisted));modeAction('trial');
       await Promise.resolve();
       if(!s.lab?.trial||wield().cfg.sight!=='x4')throw Error('no trial');
       p.shot=true;steps(50,tick);labPanel(true);labAction('labStock');
       resetGame('team');proceed();steps(410,tick);home();
       if(!await manifest.acquire())throw Error('claim');
-      return raw===localStorage.getItem('skybreak.manifest.1')
+      return raw===localStorage.getItem('skybreak.manifest.2')
     }""")
     print('PASS trial and arena preserve the complete record')
     assert js("""()=>{
@@ -103,9 +103,9 @@ with sync_playwright() as pw:
     t.reload()
     js("outfit()")
     assert js("manifest.data.last.reason==='中断放弃'&&manifest.data.stock.some(o=>o.key==='file')")
-    js("manifest.free();localStorage.setItem('skybreak.manifest.1','{!')")
+    js("manifest.free();localStorage.setItem('skybreak.manifest.2','{!')")
     t.reload()
-    assert js("async()=>await manifest.acquire()&&manifest.status().includes('损坏')&&localStorage.getItem('skybreak.manifest.1')==='{!'")
+    assert js("async()=>await manifest.acquire()&&manifest.status().includes('损坏')&&localStorage.getItem('skybreak.manifest.2')==='{!'")
     t.reload()
     assert js("""async()=>{
       Object.defineProperty(window,'localStorage',{get(){throw Error()}});

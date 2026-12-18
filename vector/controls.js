@@ -116,6 +116,7 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
+  if(['depot','journal'].includes(panel))return depot.back();
   if(['outfit','teamSetup','blocked'].includes(panel)){home();return}
   if(['lab','respawn','roster'].includes(panel)){proceed();return}
   if(panel==='abandon'){openScreen('pause');return}

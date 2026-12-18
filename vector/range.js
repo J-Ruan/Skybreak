@@ -245,6 +245,7 @@ function labPanel(edit=false,msg=''){
 function labAction(k){
   const l=s.lab;if(!l)return false;
   if(k==='report'){labPanel();return true}
+  if(k==='menu'&&l.storeReturn){home();depot.open(false,0,'',true);return true}
   if(k==='menu'&&(l.draft||l.trial)){
     const d=l.draft;home();if(d)locker.resume(d);else outfit();return true
   }

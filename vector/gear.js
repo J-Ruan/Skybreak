@@ -187,7 +187,7 @@ function syncArms(){
   }
 }
 function initGear(){
-  Object.assign(G,{safe:[null,null],origin:'loan',serial:0,bag:Array(18).fill(null),slots:{main:null,second:null,side:null,head:null,body:null,plate:null},
+  Object.assign(G,{safe:Array(s.raid?manifest.data.safeSize:2).fill(null),origin:'loan',serial:0,bag:Array(18).fill(null),slots:{main:null,second:null,side:null,head:null,body:null,plate:null},
     active:'main',arcade:guns.map((g,i)=>derive(i,bench.read(i))),drag:1,tier:0,kg:0,med:null,hit:null,boost:0,
     counts:{search:0,heal:0,absorbed:0,drop:0,pick:0,cache:0,station:0,repair:0,backup:0,inUnits:0,outUnits:0},choices:0,emergency:0,rescueCD:0,dry:false,packedAmmo:false});
   if(s.tactical){

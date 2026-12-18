@@ -65,6 +65,7 @@ function transact(from,to,commit=false){
       const give=a.bin?returned:moved,get=a.bin?moved:returned;
       if(get){G.counts.pick++;G.counts.inUnits+=get}
       if(give){G.counts.drop++;G.counts.outUnits+=give}
+      if(give&&s.raid)s.raid.forfeit?.add((a.bin?dst:src).pid)
     }
     refreshGear();
     if(a.bin&&to==='take'&&bench.data.auto&&src.key in parts&&!activeGun().mods[def(src).slot])

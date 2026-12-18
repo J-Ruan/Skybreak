@@ -1,0 +1,61 @@
+#modal[data-screen=depot]{width:min(96vw,1600px);height:92dvh;max-width:none;background:#08131cfa;border:1px solid #a8e4fe42;overflow:hidden;border-radius:3px}
+[data-screen=depot] #content{height:100%;padding:0;border:0}
+[data-screen=depot] h2{display:none}
+.depot{display:grid;grid-template-columns:minmax(215px,20%) 1fr minmax(250px,23%);grid-template-rows:auto 1fr;height:100%;font-size:clamp(12px,1vw,16px);min-height:0;--a:#7de5ec;--e:#9de7ff29}
+.depot header,.depot nav,.actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.depot header{grid-column:1/-1;gap:1em;padding:1em 1.4em;background:#152733;border-bottom:1px solid var(--e)}
+.depot strong{color:#ff9258;font-size:1.3em}
+.depot header b{margin-left:auto;color:var(--a);font-family:Russo}
+.depot section,.depot aside{min-height:0;min-width:0;padding:1em;overflow:auto;scrollbar-color:#347686 #0c1921}
+.depot aside{background:linear-gradient(150deg,#142734,#0c1924)}
+.depot aside:last-of-type{border-left:1px solid var(--e)}
+.depot h3{display:flex;justify-content:space-between;align-items:center;font-size:1.14em;margin:.8em 0;padding-bottom:.6em;border-bottom:1px solid #96edff55}
+.depot p,.depot small{color:#adc6d4;font-size:.87em;line-height:1.7;margin: .7em 0}
+.depot p.statusLine{color:#fbc895;min-height:1.7em}
+.depot small{color:var(--a);margin:0}
+[data-store],.depot input,.depot select{border:1px solid #b9eaff30;background:#80bcdb14;color:#deedf4;font-size:.92em;min-height:2.65em;padding:.46em .78em;cursor:pointer}
+.depot input,.depot select{width:9em;background:#142733;user-select:text}
+.depot input[type=checkbox]{width:auto;vertical-align:middle}
+.depot select{width:10em}
+.depot label{display:block;margin:.7em 0}
+[data-store].on,[data-store]:hover{background:#ff7536;color:#090f16}
+.depot header [data-store],.depot nav [data-store]{background:none;border-color:transparent}
+.depot nav [data-store].on,.depot header [data-store]:hover,.depot nav [data-store]:hover{color:#8ceff0;border-bottom-color:currentColor;background:#95eff615}
+.depot nav+nav{margin-top:.7em}
+.depot section{display:flex;flex-direction:column;overflow:hidden}
+.depot .mobileBins{display:none}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(96px,8.2vw,150px),1fr));gap:6px;align-content:start;overflow:auto;padding:2px 5px 8px}
+#tiles>p{grid-column:1/-1;padding:2em;text-align:center}
+.depot .tile,.emptyBin{background:linear-gradient(155deg,#192833,#2a3a46);border:1px solid #9ab1b735;min-width:0;height:clamp(119px,9.3vw,180px);font-size:.9em;gap:0;flex-direction:column;position:relative;padding:.55em}
+.depot .tile{border-bottom:2px solid var(--tone,#8396a1);justify-content:space-between;overflow:hidden}
+.depot .tile.grade1{--tone:#7ae7da;background:linear-gradient(145deg,#162d35,#204544)}
+.depot .tile.grade2{--tone:#a0bcff;background:linear-gradient(145deg,#212c46,#314268)}
+.depot .tile.grade3{--tone:#ffc77c;background:linear-gradient(145deg,#36281d,#664427)}
+.depot .tile:hover,.depot .active{outline:1px solid #fff;outline-offset:-3px;color:white}
+.tile small{align-self:start;color:var(--tone,#bacadd)}
+.tile b{white-space:nowrap}
+.tile span{color:#d4e3ec;font:.91em Russo,sans-serif}
+.tile em{position:absolute;right:4px;top:3px;width:1.5em;height:1.5em;background:#0418246b;border:1px solid #dbefff87;font-style:normal;color:#ffb478}
+.tile .itemPicture{width:94%;max-width:14vh}
+.emptyBin{opacity:.33}
+.depot aside>.itemPicture{width:95%;margin:auto}
+.depot aside>button{width:100%;justify-content:start;text-align:left;margin-bottom:5px}
+.depot aside button .itemPicture{width:32%}
+.veil{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#010a10cc}
+.veil article{width:min(90%,440px);background:#142733;border-top:3px solid #ff783b;max-height:86dvh;overflow:auto;padding:1em 1.6em}
+.veil .actions{margin-top:1em;justify-content:end}
+@media(max-width:1000px),(max-height:510px){
+ #modal[data-screen=depot]{width:100%;height:100dvh;max-height:100dvh}
+ .depot{display:flex;flex-direction:column}
+ .depot header{gap:3px;padding:5px;justify-content:space-between}
+ .depot header strong{font-size:1em}
+ .depot .mobileBins{display:flex;justify-content:center}
+ .depot section,.depot aside{padding:6px 12px;flex:1}
+ .depot[data-page="0"] aside,.depot:not([data-page="0"]) section,.depot[data-page="1"] aside:last-of-type,.depot[data-page="2"] aside:first-of-type{display:none}
+ .depot aside>.itemPicture{width:145px}
+ .depot aside button .itemPicture{max-width:80px}
+ #tiles{grid-template-columns:repeat(auto-fill,minmax(95px,1fr))}
+ .depot nav{gap:2px}
+ .depot nav [data-store]{padding:4px 7px}
+ .tile .itemPicture{max-width:89px}
+}

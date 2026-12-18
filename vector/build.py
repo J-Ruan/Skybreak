@@ -8,8 +8,8 @@ def data(b,kind):
     return 'data:'+kind+';base64,'+b64encode(b).decode()
 def webp(name):
     return data(subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/(name+'.png')),'-c:v','libwebp','-quality','93' if name in ('cover','sky') else '86','-f','webp','-']),'image/webp')
-html=read('page.html').replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css')+'\n'+read('equipment.css')+'\n'+read('modes.css'))
-scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','ledger','raid','arena','range','modes','controls']
+html=read('page.html').replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css')+'\n'+read('equipment.css')+'\n'+read('modes.css')+'\n'+read('base.css'))
+scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','ledger','depot','raid','arena','range','modes','depot-ui','controls']
 html=html.replace('<!--CODE-->','\n'.join('<script>\n'+read(n+'.js')+'\n</script>' for n in scripts))
 for i,f in enumerate(['harbor/vista.jpg','art5/red.webp','art5/range.webp','rebuild/relay.jpg']):
     tile=(folder/f).read_bytes() if f.endswith('.webp') else subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/f),'-vf','scale=380:-2','-c:v','libwebp','-quality','86','-f','webp','-'])

@@ -1,0 +1,102 @@
+PASS connected 住宅区 145
+PASS connected 雷达站 142
+PASS connected 山地哨所 139
+PASS connected 废弃医院 111
+PASS connected 指挥中心 109
+PASS connected 军事基地 110
+PASS connected 商业街 77
+PASS connected 中央广场 75
+PASS connected 工业厂房 86
+PASS connected 地下停车场 52
+PASS connected 地下隧道 43
+PASS connected 发电站 51
+PASS connected 集装箱区 41
+PASS connected 港口码头 1
+PASS connected 停机坪 41
+PASS continuous 集装箱区 8.29
+PASS continuous 地下停车场 18.4
+PASS continuous 商业街 24.58
+PASS continuous 废弃医院 31.51
+PASS continuous 住宅区 37.89
+PASS continuous 雷达站 45.64
+PASS continuous 指挥中心 52.04
+PASS continuous 中央广场 58.8
+PASS continuous 地下隧道 64.79
+PASS continuous 发电站 73.04
+PASS continuous 停机坪 80.78
+PASS continuous 工业厂房 98.51
+PASS continuous 军事基地 104.25
+PASS continuous 山地哨所 110.57
+PASS continuous 港口码头 140.84
+PASS walk 0,-4,-42 [0, -4, -41.87887971058358]
+PASS walk 0,0,-59 [0, 0, -58.845101548676624]
+PASS walk -40,-4,-43.5 [-40, -4, -43.380447410477636]
+PASS walk -50,-4,-43.5 [-49.87190344944057, -4, -43.49846857256718]
+PASS walk -50,-4,-46 [-49.992860462746485, -4, -45.86057566156939]
+PASS walk -50,0,-65 [-49.99994260812352, 0, -64.84614584411872]
+PASS walk -40,0,-65 [-40.12850198074442, 0, -64.9980229322756]
+PASS walk -31,4,-111 [-31, 4, -110.85953004520887]
+PASS walk -49,4,-111 [-48.84590777405776, 4, -110.99879748177712]
+PASS walk -49,8,-97 [-49, 8, -97.14003540512654]
+PASS walk -49,4,-111 [-49, 4, -110.8442308606912]
+PASS walk -31,4,-111 [-31.154217034190317, 4, -110.9986654302954]
+PASS walk -31,0,-97 [-31.001542056664633, 0, -97.139976335533]
+PASS open window / solid sill
+PASS roof stops fire
+PASS jump under floor
+PASS walk 9,4,-111 [9, 4, -110.85953004520887]
+PASS walk -9,4,-111 [-8.84590777405789, 4, -110.99879748177712]
+PASS walk -9,8,-97 [-9, 8, -97.14003540512654]
+PASS walk -9,4,-111 [-9, 4, -110.8442308606912]
+PASS walk 9,4,-111 [8.845782965809615, 4, -110.9986654302954]
+PASS walk 9,0,-97 [8.998457943335367, 0, -97.139976335533]
+PASS open window / solid sill
+PASS roof stops fire
+PASS jump under floor
+PASS walk 32,4,-135 [32, 4, -134.87574431079528]
+PASS walk 48,4,-135 [47.878400901016754, 4, -134.9990556637594]
+PASS walk 48,0,-122 [47.99884121982829, 0, -122.12387466749442]
+PASS grenade on shutter
+PASS shutter 0 [False, False, False, 39]
+PASS shutter 0.5 [False, False, False, 39]
+PASS shutter 0.65 [True, True, False, 39]
+PASS shutter 1 [True, True, True, 11]
+PASS walk 31,0,-70 [30.850124776316683, 0, -70]
+PASS plate stance
+PASS plate impacts
+PASS plate lowered
+PASS repeat 0
+PASS repeat 1
+PASS repeat 2
+PASS repeat 3
+PASS repeat 4
+PASS repeat 5
+PASS pause
+PASS walk 28,0,-70 [27.84853926958398, 0, -70]
+PASS body interlock
+PASS walk 26,0,-70 [26.154609213986042, 0, -70]
+PASS infantry interlock
+PASS wave persistence
+PASS restart
+PASS closed detour 35
+PASS replanned 12
+PASS living unit entered
+PASS AI route r [-40.92279276577274, 9.22, -98.07720978424481]
+PASS AI route v [20, 1.03, -108.69717999999989]
+PASS AI route r [0, 1.22, -56.69792000000141]
+PASS two-way combat beyond 29
+PASS surge floor isolation
+PASS surge exposed
+PASS air-to-roof impact
+PASS double jump ceiling 3.4800000000000004
+PASS prone lean ADS wall clearance
+CAMPAIGN True {'time': 11.15, 'ammo': 50, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 1, 'kills': 6, 'hits': 12, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 24.94, 'ammo': 29, 'reserve': 113, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 2, 'kills': 14, 'hits': 22, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 46.71, 'ammo': 74, 'reserve': 76, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 3, 'kills': 24, 'hits': 37, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 63.47, 'ammo': 45, 'reserve': 114, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 4, 'kills': 37, 'hits': 61, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN True {'time': 70.27, 'ammo': 20, 'reserve': 152, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'victory', 'wave': 5, 'kills': 43, 'hits': 85, 'guards': True, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 8.56, 'ammo': 62, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 1, 'kills': 6, 'hits': 12, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 20.59, 'ammo': 60, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 2, 'kills': 14, 'hits': 25, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 35.37, 'ammo': 60, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 3, 'kills': 24, 'hits': 36, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 54.05, 'ammo': 7, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'upgrade', 'wave': 4, 'kills': 36, 'hits': 56, 'guards': False, 'ring': False, 'remaining': 0}
+CAMPAIGN False {'time': 57.51, 'ammo': 76, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'panel': 'victory', 'wave': 5, 'kills': 42, 'hits': 79, 'guards': True, 'ring': True, 'remaining': 0}

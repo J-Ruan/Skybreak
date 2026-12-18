@@ -1,0 +1,3 @@
+Local navigation failed Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/test1/vector/Skybreak.html
+Call log:
+  - navigating to "file:///workspace/test1/vector/Skybreak.html", waiting until "load"

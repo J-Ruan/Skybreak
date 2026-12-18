@@ -1,3 +1,19 @@
+# SKYBREAK · 破空行动测试6 · 港区基地
+
+**[下载测试 6 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.html)　[源码](vector/)　[实机截图和复测记录](vector/phase6/TESTS.md)
+
+这是 `skybreak-test-6-review` 独立验收版。解压后用支持 WebGL 的现代浏览器打开 `Skybreak.html`。无需安装或联网。老玩家请先看[清单迁移步骤](vector/README.md#换版本前保留资产)，再更换文件。
+
+![港区基地高清档实机画面](vector/phase6/base.jpg)
+
+- 拖动干员转身，滚轮或双指推近。选「干员 → 白鸮 → 进入能力演练」，按两次 **U** 放下急救信标，观察血量变化。
+- 在「仓库」查实物短编号。到「市场」补弹、买配件，再试装或投保。「黑潮撤离」的正式局会改变仓库，手填种子只用于复试。
+- 经典五波、黑潮撤离、离线 5 对 5 和训练靶场都能从基地进入。交易只使用本机虚拟币。
+
+[上手说明](vector/README.md) · [开发交接](vector/HANDOFF.md) · [下载该分支全部源码](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-test-6-review.zip) · [测试 5 历史版](https://github.com/J-Ruan/test1/tree/skybreak-test-5-review)
+
+---
+
 ## 破空行动 · 第六阶段开发交接
 
 **[下载完整交接包（ZIP，1.5 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase6-Kit.zip)**
@@ -8,7 +24,7 @@
 
 # SKYBREAK · 破空行动测试5 · 黑潮撤离
 
-**[下载测试 5 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.html)　[源码](vector/)　[实测报告与截图](vector/phase5/TESTS.md)
+**[下载测试 5 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-5-review/vector/Skybreak.html)　[源码](https://github.com/J-Ruan/test1/tree/skybreak-test-5-review/vector)　[实测报告与截图](vector/phase5/TESTS.md)
 
 测试 5 验收版位于 `skybreak-test-5-review` 分支。解压 ZIP 后用支持 WebGL 的浏览器打开 `Skybreak.html`，即可离线游玩。下载新版本后请保留同一浏览器配置和文件路径，以便继续使用本地带出清单。
 
@@ -19,7 +35,7 @@
 
 首次体验可以选「黑潮撤离」，输入种子 **3**，使用免费包出发。按 **M** 选择「航单 / 改装枪」，下到指挥中心二楼搜金柜，再前往 A 货运通道。进入绿圈后按 **F** 发起接应。
 
-[操作说明与复试路线](vector/README.md) · [开发交接](vector/HANDOFF.md) · [测试 4 验收版](https://github.com/J-Ruan/test1/tree/skybreak-test-4-review/vector)
+[操作说明与复试路线](https://github.com/J-Ruan/test1/blob/skybreak-test-5-review/vector/README.md) · [开发交接](https://github.com/J-Ruan/test1/blob/skybreak-test-5-review/vector/HANDOFF.md) · [测试 4 验收版](https://github.com/J-Ruan/test1/tree/skybreak-test-4-review/vector)
 
 ![测试 5 主菜单](vector/phase5/menu.jpg)
 

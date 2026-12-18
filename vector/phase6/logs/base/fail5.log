@@ -1,0 +1,5 @@
+failure ['menu', 'error', {'version': 1, 'rev': 2, 'stock': [], 'flight': {'id': '0d675eb932a76ad7ee8da95cc26f38d4', 'before': 1360, 'stake': 1360, 'safe': []}, 'last': None}]
+after_reopen {'version': 1, 'rev': 3, 'stock': [], 'flight': None, 'last': {'id': '0d675eb932a76ad7ee8da95cc26f38d4', 'reason': '中断放弃', 'before': 1360, 'stake': 1360, 'after': 0, 'net': -1360, 'safe': 0, 'carried': 0}}
+lab_first [0.19, 0.096, 29, 0.010060199999999998, 'stand']
+cold [0, 0.009]
+lab_reset [0.19, 0, 30, 0.010060199999999998, 'stand']

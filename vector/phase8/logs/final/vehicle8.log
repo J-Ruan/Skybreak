@@ -1,0 +1,5 @@
+PASS two held touch controls, lamp, camera, rotation and exit
+PASS demo settings and reset
+['PASS windshield, tire, exit geometry, wreck, 130ms sweep & contact cooldown, blur', 25.7401957142857, 313]
+['PASS terminal priority', '超时', '阵亡', 4.465999999999994]
+PASS recovery from moving vehicle after cover

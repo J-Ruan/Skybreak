@@ -1,0 +1,15 @@
+migration ['已迁移 · 旧档已备份', 3, 'auto'] []
+PASS practice x1
+seed [0, False, 'd7df2788ddad694549e466f5add093a0', 17, 1]
+first ['pouch', 'Start0']
+story  2.23 100 {'x': -2.03311773527814, 'y': 0, 'z': 9.314948589218307} 行动开始，C 雷达站开放
+device [1, 'HX-17 记录仪已装袋 · 前往接应区', 'play', [None, 'black', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]]
+near pouch 11.72 100 {'x': 0.360568313504948, 'y': 0, 'z': -20.3729164067258} HX-17 记录仪已装袋 · 前往接应区
+search [['Start0', 'Z13'], 'Z13']
+gold pouch 45.39 95 {'x': 7.624938405171278, 'y': 4, 'z': -110.33250445082102} 侦察兵标记了你的方位
+search [['Start0', 'Z13', 'L4'], 'L4']
+normal 撤离成功 68.45 88 {'x': -1.0362264540956578, 'y': 0, 'z': -149.3664783780079} 撤离成功
+interaction counters {'search': 3, 'heal': 4, 'absorbed': 36, 'drop': 0, 'pick': 1, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 1, 'outUnits': 0}
+outcome ['撤离成功', '已迁移 · 旧档已备份', 1, None, -325] []
+saved [('5034537183b9a2920b386466a15e96b6', 30), ('dc0ceeb996fa1b8eea0215eab0e39cca', 0)] 5678
+PASS restore all business fields equal except rev, double reload, no repeat, chapter 2 ready

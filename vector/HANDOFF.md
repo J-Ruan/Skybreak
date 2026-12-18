@@ -1,3 +1,39 @@
+# 第八阶段交接 · 风暴港
+
+从 [测试 7 最新验收分支](https://github.com/J-Ruan/test1/commit/88085e9984acd29e6ef932350608871e2ad3dc1d) 接手，包含 94dcac0。游戏和证据位于 skybreak-test-8-review。先读[任务书](../handoff/Skybreak-Phase8-Handoff.md)、[测试与限制](phase8/TESTS.md)和[存档说明](phase7/SAVES.md)。从保留完整历史的 Git 工作区运行，早期资产迁移测试要读取 421f845、d42a7f5 与 88085e9 的 HTML。
+
+## 构建与验证
+
+在 vector 目录运行。Python 需有 Playwright，PATH 需有 chromium、ffmpeg 和支持 libwebp 的编码器。发布时校验当前产物后再重建，避免用刚生成的摘要验证自己的结果。
+
+```bash
+python phase8/verify.py --package
+python build.py
+python phase8/verify.py --package
+python phase8/verify.py
+git diff --check
+```
+
+开发完成后若有意改变了文件，在核对构建差异之后运行 `sha256sum Skybreak.html Skybreak.zip > phase8/SHA256SUMS`。保留 phase7 下的历史摘要。build.py 统一写入版本号、内联资源和授权，ZIP 固定时间戳且仅有根目录 Skybreak.html。不要把交接包里的封面示例作为下载文件。
+
+## 运行机制
+
+| 位置 | 约束与扩展点 |
+|---|---|
+| [controls.js](controls.js)、[base.css](base.css) | 原封面在 3D 基地前拦住交互。只有用户主动确认后才启动基地及存储恢复。启动测试用 enter8，重载也要确认。 |
+| [profile.js](profile.js)、[career.js](career.js) | V3 原结构，日历、过期时间和重复日期校验。按奖励 ID 去重，继续走同一写锁和修订号。撤离搜箱成就限定模式，180 秒挑战按 elapsedMs 判定。 |
+| [climate.js](climate.js)、[portui.js](portui.js) | 正式天气在整备时抽种，出发沿用同一个数。预设用时段和气象的组合，序列在 24、48 秒切换，11 秒平滑插值。经典按波次。闪电、地面干湿、识别距离都由模拟时钟推进。 |
+| [surfaces.js](surfaces.js)、[world.js](world.js)、[audio.js](audio.js) | 单一渲染器共享太阳、雾、灯光与路面参数。分格检查屋顶和移动遮挡。低画质每帧最多 640 条近雨，高档 1,740 条。3 组持续声源，最多 9 个临时气象与车辆音片，水滴限 3 个。 |
+| [fleet.js](fleet.js) | O 键独立登车，接触判定使用车身投影、四轮地形探测和局部射线。驾驶按每步 8.4 cm 或 0.035 弧度上限细分，接触冷却 0.65 秒。右门、左门、前后端和斜向出口都查实体、净高、落差和视线。无油耗、车载库存或持久车辆。 |
+| [breakables.js](breakables.js)、[routes.js](routes.js) | 港区 47 件，P0 至 P46，地面层，车辆玻璃另计。靶场另加三态样板。状态按完好、损伤、破坏单向变化，玻璃保留窗台。P30 与 P46 可连锁，每步最多 2 次、最多三层。动态实体登记空间格和导航版本。改变点位后复测出生、升降门、中继、剧情和三种委托。 |
+| [ground.js](ground.js)、[missions.js](missions.js) | 引擎声先提供近似记忆，射线、天气与朝向再决定可见性。撤离 AI 夹具要用 postGuard 初始化相位。护送车单独计算距离、检查点、车损和交付，堵路时等待。 |
+| [sortie.js](sortie.js)、[dossier.js](dossier.js) | port 是可选摘要，按天气片段、上车次数、米、车损、五种材料、四种破坏来源、三种击败来源校验。路线 0–2 沿用旧含义，3 上车、4 离车、5 天气、6 破坏。最多 30 份战报，最近 5 局保留路线，每条最多 400 节点。中断只用已落盘的旧检查点恢复。 |
+| [ledger.js](ledger.js)、[raid.js](raid.js) | 继续在持锁状态下提交同一局号的冻结收据。复试和训练无正式进度，过期战报不再存逐物件事件。不要把车辆、碎片、音频节点或世界引用写入玩家档案。 |
+
+历史说明保留在下方。下一阶段应从测试 8 分支最新交付提交接手。
+
+---
+
 # 第七阶段交接 · 云港档案
 
 基线为 [d42a7f5](https://github.com/J-Ruan/test1/commit/d42a7f5f4c94a45ed05f748fef711cb1148b8ece)，包含评审固定版 71d8001。请从 `skybreak-test-7-review` 继续。根目录 [交接任务书](../handoff/Skybreak-Phase7-Handoff.md) 保留原文。[验收证据](phase7/TESTS.md) · [存档迁移](phase7/SAVES.md)

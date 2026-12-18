@@ -1,3 +1,30 @@
+# 《破空行动测试8》 · 风暴港
+
+**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/Skybreak.html)　[下载完整源码](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-test-8-review.zip)　[校验值](vector/phase8/SHA256SUMS)
+
+[连续驾驶实录](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-8-review/vector/phase8/storm-run.mp4) · [实机截图与回归记录](vector/phase8/TESTS.md) · [操作与天气](vector/README.md) · [开发交接](vector/HANDOFF.md) · [测试 7 原版](https://github.com/J-Ruan/test1/tree/skybreak-test-7-review)
+
+![原版头盔和进入游戏按钮](vector/phase8/entry1366.jpg)
+
+解压后用支持 WebGL 的现代浏览器打开 **Skybreak.html**。点击 **进入游戏**，或按 Enter / 空格到 3D 基地。模型、声音、字体与贴图随游戏提供，可全程离线。
+
+**先备份，再升级。** 在测试 7 结束当前行动，进入「档案 → 存档」下载完整档案，另外保留旧 HTML，关闭旧页面。沿用原浏览器配置和路径，或用「校验与恢复」预览后导入。浏览器可能按路径隔离存储。旧版和新版若共用同一存储区，请只用新版读写。档案只存在本机，导入会整份替换，无法合并两次进度。[测试 5 / 6 迁移与损坏档救援](vector/phase7/SAVES.md)
+
+### 五分钟体验路线
+
+1. **第 1 分钟**　在基地进「训练靶场」，按 B 选「风暴港 · 试驾」。触屏可直接点「港区试驾」。这里可以免费重来。
+2. **第 2 分钟**　雨中长按 O 登上巡逻车，按 N 开灯。沿标线按住 W，撞开木板与围栏。按 T 看车尾。过缺口松油门、按住空格刹停，再按 O 下车，从缺口步行返回。
+3. **第 3 分钟**　按 B 选「皮卡起点」，驶过稍微隆起的地磅。复位，切换晴天再试一次，比较同一速度下的制动距离。雷暴与浓雾也可以直接选。
+4. **第 4–5 分钟**　从试驾设置回基地，选「黑潮撤离」查看天气预报。新档可在「档案 → 主线」追踪「失联运输机」。带免费装备，种子留空进入正式局。按 M 导航，靠近 HX-17 长按 F 拿记录仪。留意小地图上的 V。抵达常开出口后下车步行进圈，按 F 守住 8 秒。战报可展开查看天气、里程、破坏和收入。遇到交火时可多留时间，本局上限 10 分钟。
+
+| 雾中港区 | 夜间驾驶 | 破开通道 |
+|---|---|---|
+| ![雾](vector/phase8/fog.jpg) | ![夜间驾驶](vector/phase8/truck8.jpg) | ![缺口](vector/phase8/gap.jpg) |
+
+---
+
+## 历史发布与交接原文
+
 # 《破空行动测试7》 · 云港档案
 
 **[下载离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.html)　[源码 ZIP](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-test-7-review.zip)　[SHA-256](vector/phase7/SHA256SUMS)

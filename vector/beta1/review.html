@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>破空行动 Beta 1 · 实机对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c131b;color:#e5ebee;font:16px/1.6 system-ui}main{max-width:1240px;padding:2.6vw;margin:auto}
+header,nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:clamp(20px,3vw,32px);letter-spacing:.04em;margin:0}small{font:600 12px monospace;color:#92cfcf;letter-spacing:.15em}button,select{border:1px solid #456073;border-radius:3px;color:inherit;background:#152431;font:inherit;padding:6px 12px;cursor:pointer}button[aria-pressed=true]{background:#ff9d4e;border-color:transparent;color:#17120b}nav{margin:22px 0;gap:6px}figure{aspect-ratio:16/9;position:relative;margin:0;background:black;touch-action:pan-y;cursor:ew-resize}img{width:100%;position:absolute;inset:0;user-select:none;pointer-events:none}#left{clip-path:inset(0 calc(100% - var(--p)) 0 0)}#divider{position:absolute;left:var(--p);width:2px;background:white;height:100%;transform:translateX(-1px)}footer{margin-top:12px}input{flex:1;accent-color:#ff9d4e}p{color:#acbac6;font-size:14px}b{color:#ffb467}
+</style>
+<main>
+<header><div><small>SKYBREAK　/　BETA 01</small><h1>破空行动 · 实机对照</h1></div>
+<select aria-label="比较画质"><option value="before-low after-low">流畅档 · 测试 9 和 Beta 1</option><option value="before-high after-high">高画质 · 测试 9 和 Beta 1</option><option value="after-low after-high">Beta 1 · 流畅和高画质</option><option value="after-auto after-ultra">Beta 1 · 自动和超清</option></select>
+</header>
+<nav></nav>
+<figure style="--p:50%"><img id="right" alt="右侧实机画面"><img id="left" alt="左侧实机画面"><div id="divider"></div></figure>
+<footer><span></span><input aria-label="左右画面对照" type="range" min="0" max="100" value="50"><b></b></footer>
+<p>拖动画面或滑杆比较同一机位。可用数字键 1 至 8 切换场景。原图取自离线 WebGL 画布，未叠加 HUD。种子 41，视口 960 × 540，垂直视角 67°。自动档为固定时钟初始尺寸。</p>
+</main>
+<script>
+const $=s=>document.querySelector(s),tags='01-east 02-west 03-rain 04-night 05-hall 06-b 07-town 08-bridge'.split(' '),buttons=[];
+let index=0;
+const names={'before-low':'测试 9 · 流畅','before-high':'测试 9 · 高','after-low':'Beta 1 · 流畅','after-high':'Beta 1 · 高','after-auto':'自动','after-ultra':'超清'};
+function update(i){
+ index=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('select').value.split(' ').forEach((path,j)=>{
+  $(j?'#right':'#left').src=path+'/'+tags[i]+'.jpg';
+  $(j?'b':'span').textContent=names[path];
+ })
+}
+'东侧 西侧 暴雨 夜雷 售票厅 换乘厅 集镇 双桥'.split(' ').forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent='0'+(i+1)+' '+name;b.onclick=()=>update(i);$('nav').append(b);buttons.push(b)
+});
+const fig=$('figure'),bar=$('input');
+bar.oninput=()=>fig.style.setProperty('--p',bar.value+'%');
+function slide(e){const r=fig.getBoundingClientRect();bar.value=(e.clientX-r.left)*100/r.width;bar.oninput()}
+fig.onpointerdown=e=>{fig.setPointerCapture(e.pointerId);slide(e)};
+fig.onpointermove=e=>{if(fig.hasPointerCapture(e.pointerId))slide(e)};
+$('select').onchange=()=>update(index);
+onkeydown=e=>{if(/^[1-8]$/.test(e.key))update(Number(e.key)-1)};
+update(0)
+</script>
+</html>

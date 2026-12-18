@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>破空行动 Beta 1.5 · 同机实机审片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e171e;color:#e4eee9;font:15px system-ui,sans-serif}main{max-width:1430px;padding:2vw 4vw;margin:auto}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;margin-bottom:1.3em}
+b{font-size:1.25em;letter-spacing:.05em}small{color:#f7a253}
+button,select{background:#202f38;color:inherit;font:inherit;padding:.58em .9em;border-radius:4px;border:1px solid #44545e;cursor:pointer}
+button:hover,button:focus{border-color:#f38434}figure{position:relative;margin:0;aspect-ratio:16/9;background:#19232b;overflow:hidden}
+img{width:100%;height:100%;position:absolute;inset:0}#a{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}i{position:absolute;inset:0 auto 0 var(--cut);width:2px;background:#ffac51;pointer-events:none}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}figure:focus-within{outline:2px solid #fbb860}
+footer{justify-content:space-between;margin:.65em 0;color:#aabcc7}p{font-size:1em;line-height:1.6}#note{color:#ffd39e}
+</style>
+<main>
+<header><b>SKYBREAK　<small>环境审片 / BETA 1.5</small></b>
+<nav><select id="tier" aria-label="画质"><option value="high">高画质</option><option value="low">流畅</option></select>
+<button id="prev" aria-label="上一机位">←</button><select id="view" aria-label="机位"></select><button id="next" aria-label="下一机位">→</button></nav></header>
+<footer><span>左　Beta 1</span><span id="info"></span><span>Beta 1.5　右</span></footer>
+<figure style="--cut:50%"><img id="b" alt="Beta 1.5 原图"><img id="a" alt="Beta 1 原图"><i></i><input type="range" id="slide" aria-label="分隔位置" min="0" max="1000" value="500"></figure>
+<footer><span>拖动分隔线，或按 1 / 2 切换整图。</span><nav><button data-pos="1000">旧版</button><button data-pos="500">对照</button><button data-pos="0">新版</button></nav></footer>
+<p id="note"></p></main>
+<script>
+const tags="east west rain night hall b town bridge workshop road fan bridge port shore town hall".split(' '),
+names="东侧 西侧 暴雨 夜雷 售票厅 换乘厅 集镇 双桥 室内 公路 风电场 桥面 厂房 雨岸 背街 售票窗".split(' '),
+element=id=>document.getElementById(id),view=element('view'),tier=element('tier'),slide=element('slide');
+names.forEach((n,i)=>view.add(new Option(String(i+1).padStart(2,'0')+'　'+n,i)));
+function select(i){
+ view.selectedIndex=(i+16)%16;i=view.selectedIndex;
+ const key=(i<8?'core-':'extra-')+tier.value+'/'+String(i+1).padStart(2,'0')+'-'+tags[i]+'.jpg';
+ element('a').src='before/'+key;element('b').src='after/'+key;
+ element('info').textContent=(tier.value==='high'?'1113 × 626':'960 × 540')+'　•　SEED 41';
+ element('note').textContent=i===11&&tier.value==='high'?'左图记录了 GL 1282 反馈循环，两帧均有错误。右图通过逐通道检查。':'画面由交接脚本从游戏画布直接导出。固定模拟时间和视角，隐藏 HUD。';
+}
+function split(v){slide.value=v;document.querySelector('figure').style.setProperty('--cut',v/10+'%')}
+view.onchange=tier.onchange=()=>select(view.selectedIndex);slide.oninput=()=>split(slide.value);
+element('prev').onclick=()=>select(view.selectedIndex-1);element('next').onclick=()=>select(view.selectedIndex+1);
+document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>split(b.dataset.pos));
+document.onkeydown=e=>{if(e.key==='1'||e.key==='2')split(e.key==='1'?1000:0)};select(8)
+</script></html>

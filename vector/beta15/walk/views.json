@@ -1,0 +1,547 @@
+{
+  "build": "cf562f7cfd499399ab6eca6cbfd4fcbbdf14f38c43a310571b5e33be2e2b30eb",
+  "quality": "low",
+  "seed": 41,
+  "views": [
+    {
+      "file": "front-0.jpg",
+      "mode": "royale",
+      "sha256": "c0d150c22ae71bf89d8a5eaf089cd23d399568862daacbddb30b250f1e51f298",
+      "eye": [
+        96,
+        1.72,
+        -104
+      ],
+      "rotation": [
+        0.085,
+        0.56,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "home-0.jpg",
+      "mode": "royale",
+      "sha256": "6e8ad5991242d2be5f4904b303270fa415b3d3d2d760eacd07b3192b0d112f70",
+      "eye": [
+        76,
+        1.72,
+        -119
+      ],
+      "rotation": [
+        -0.08,
+        0.72,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "wind-0.jpg",
+      "mode": "royale",
+      "sha256": "b5d7d14d98f2707de63502086bdb9c2fbbaa5e6bf47bfa46c7426f3cbd2275fc",
+      "eye": [
+        -9,
+        1.72,
+        211
+      ],
+      "rotation": [
+        0.09,
+        0.46,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "alley-0.jpg",
+      "mode": "royale",
+      "sha256": "f5ce33af14efa96931d5b4980531004dfdd94f0e9b4b4d80e825e82307e31f8b",
+      "eye": [
+        65,
+        1.72,
+        -132
+      ],
+      "rotation": [
+        -0.02,
+        0.5,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "service-0.jpg",
+      "mode": "royale",
+      "sha256": "e0e5063d493efaddee785a5a1bbd8f4c527e00082ff32ca6b0a5c8726061a12d",
+      "eye": [
+        -24,
+        1.72,
+        211
+      ],
+      "rotation": [
+        -0.09,
+        -0.82,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "cargo-0.jpg",
+      "mode": "royale",
+      "sha256": "3964ec18a190314729c148168b9dd81612ac743a6564e1e342edd1e553dff147",
+      "eye": [
+        -216,
+        1.72,
+        119
+      ],
+      "rotation": [
+        -0.11,
+        0.72,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "tile-0.jpg",
+      "mode": "royale",
+      "sha256": "ddb7c7510120e418d1b0556d6aaaa1bf6cdaf37cec19fa4be7b24138e300acb5",
+      "eye": [
+        -138,
+        1.72,
+        -130
+      ],
+      "rotation": [
+        -0.27,
+        0.82,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "upstairs-0.jpg",
+      "mode": "royale",
+      "sha256": "e0a79baf4b4035b1fb483da5ee01a3f18fcdf722061f6f74582b5f6a718e6c2c",
+      "eye": [
+        81,
+        5.72,
+        -125
+      ],
+      "rotation": [
+        -0.11,
+        0.67,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "coast-0.jpg",
+      "mode": "royale",
+      "sha256": "79153acab2f961a588d6365ecbfbe79a764f81482d96d3b033b52e6cf7381737",
+      "eye": [
+        146,
+        1.72,
+        -93
+      ],
+      "rotation": [
+        -0.23,
+        -1.95,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "front-2.jpg",
+      "mode": "royale",
+      "sha256": "765deffc0b658d873895c9cb6150c49c15bf32d3a61bbe6dbd06ee7b66cb96a6",
+      "eye": [
+        96,
+        1.72,
+        -104
+      ],
+      "rotation": [
+        0.085,
+        0.56,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "home-2.jpg",
+      "mode": "royale",
+      "sha256": "b95e62e137eac52e866981723c53aeca1f9804c8dcb95798cf6bf9ca14c187eb",
+      "eye": [
+        76,
+        1.72,
+        -119
+      ],
+      "rotation": [
+        -0.08,
+        0.72,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "wind-2.jpg",
+      "mode": "royale",
+      "sha256": "50b637a3be2281fec62066f1da8327f11c31e75b479c3cfa7a6977d38203d43b",
+      "eye": [
+        -9,
+        1.72,
+        211
+      ],
+      "rotation": [
+        0.09,
+        0.46,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "alley-2.jpg",
+      "mode": "royale",
+      "sha256": "5473941a093e913cb9e08b5451383dcfd1ac4f233d1e38a27c9e1395c126c82d",
+      "eye": [
+        65,
+        1.72,
+        -132
+      ],
+      "rotation": [
+        -0.02,
+        0.5,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "service-2.jpg",
+      "mode": "royale",
+      "sha256": "14e7a2028d2b39d8ac5f404760849618cde3591bbd901a90d75ae607582f9a76",
+      "eye": [
+        -24,
+        1.72,
+        211
+      ],
+      "rotation": [
+        -0.09,
+        -0.82,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "cargo-2.jpg",
+      "mode": "royale",
+      "sha256": "fe6cbbe6759d0d40bb9249a6d33fce975d6c2135e58624865d5d3d5775ec0e85",
+      "eye": [
+        -216,
+        1.72,
+        119
+      ],
+      "rotation": [
+        -0.11,
+        0.72,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "tile-2.jpg",
+      "mode": "royale",
+      "sha256": "69460b64b8e80bc0f577fb670edd5c67f6983b71a31756188b62d10f8a47249e",
+      "eye": [
+        -138,
+        1.72,
+        -130
+      ],
+      "rotation": [
+        -0.27,
+        0.82,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "upstairs-2.jpg",
+      "mode": "royale",
+      "sha256": "f9170790c42f999b2b177124d8ea5b81e5b6ceffa3d876be5957e72c3e9d348f",
+      "eye": [
+        81,
+        5.72,
+        -125
+      ],
+      "rotation": [
+        -0.11,
+        0.67,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "coast-2.jpg",
+      "mode": "royale",
+      "sha256": "a798c5f6d6c65cff6a1eb52517474460a1965b82e0837ef11863cb93733581cd",
+      "eye": [
+        146,
+        1.72,
+        -93
+      ],
+      "rotation": [
+        -0.23,
+        -1.95,
+        -0.0,
+        "YXZ"
+      ],
+      "weather": 2,
+      "time": 14.999999999999725
+    },
+    {
+      "file": "containers-0.jpg",
+      "mode": "raid",
+      "sha256": "4db8be75e3226e65438aef19489a85566ba711e4e39ea374d6fecbea10f381cf",
+      "eye": [
+        -40,
+        1.72,
+        -3.32
+      ],
+      "rotation": [
+        0.13,
+        -1.49,
+        0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "pump-0.jpg",
+      "mode": "raid",
+      "sha256": "c1275d0492a5bf2a6c19a7ba599208fef1885b9972ec7d58f4c396ce45c8dcd1",
+      "eye": [
+        40,
+        1.72,
+        -64
+      ],
+      "rotation": [
+        0.02,
+        -0.93,
+        0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "tools-0.jpg",
+      "mode": "raid",
+      "sha256": "40ebb35a7c2104899bdfced8d2ab37a3f44360dea1124adb02dd8f308aa70636",
+      "eye": [
+        -28,
+        -2.2800000000000002,
+        -43
+      ],
+      "rotation": [
+        -0.05,
+        -3.14,
+        0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "approach-0.jpg",
+      "mode": "raid",
+      "sha256": "61a1e69ab15e47ca17594aa50234625dd6b4eccc9b3af085b2235f2c3f39982a",
+      "eye": [
+        42.2,
+        1.72,
+        -56
+      ],
+      "rotation": [
+        0.08,
+        0.07,
+        0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "dock-0.jpg",
+      "mode": "raid",
+      "sha256": "e951e1880d8278127fa2ef0b1dd3e15ff84bf7b0ded78a080166841ea43d3747",
+      "eye": [
+        40,
+        1.72,
+        -89
+      ],
+      "rotation": [
+        -0.05,
+        0.22,
+        0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "exit-0.jpg",
+      "mode": "raid",
+      "sha256": "fe66c5623d98011356df1f515c6301acafc8156b22d90da7d1d2074540f08644",
+      "eye": [
+        2,
+        1.72,
+        -141
+      ],
+      "rotation": [
+        -0.06,
+        -0.04,
+        0,
+        "YXZ"
+      ],
+      "weather": 0,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "containers-7.jpg",
+      "mode": "raid",
+      "sha256": "2c9b84d5e53cc0b66be0ebc6e17f73040e47dd6bddf4bd4ede14a17ca305aa4a",
+      "eye": [
+        -40,
+        1.72,
+        -3.32
+      ],
+      "rotation": [
+        0.13,
+        -1.49,
+        0,
+        "YXZ"
+      ],
+      "weather": 7,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "pump-7.jpg",
+      "mode": "raid",
+      "sha256": "95cd2060602b0d57571b465c5ca0637f0f881d3ca75e637d9a6d9dd97bfe1fc6",
+      "eye": [
+        40,
+        1.72,
+        -64
+      ],
+      "rotation": [
+        0.02,
+        -0.93,
+        0,
+        "YXZ"
+      ],
+      "weather": 7,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "tools-7.jpg",
+      "mode": "raid",
+      "sha256": "622369cbe72eb2b29c82c34d064aa180fc6db9f18a51cdb107a781352f789296",
+      "eye": [
+        -28,
+        -2.2800000000000002,
+        -43
+      ],
+      "rotation": [
+        -0.05,
+        -3.14,
+        0,
+        "YXZ"
+      ],
+      "weather": 7,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "approach-7.jpg",
+      "mode": "raid",
+      "sha256": "71855cc308d48d11c1188626e44856027b9543d00b7f8561e90f18831c3cac78",
+      "eye": [
+        42.2,
+        1.72,
+        -56
+      ],
+      "rotation": [
+        0.08,
+        0.07,
+        0,
+        "YXZ"
+      ],
+      "weather": 7,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "dock-7.jpg",
+      "mode": "raid",
+      "sha256": "e93e0dd0c5b24ca9d7fb25d652861d5dd488de910ac6f56baf99fe14bfd8f40f",
+      "eye": [
+        40,
+        1.72,
+        -89
+      ],
+      "rotation": [
+        -0.05,
+        0.22,
+        0,
+        "YXZ"
+      ],
+      "weather": 7,
+      "time": 0.8000000000000005
+    },
+    {
+      "file": "exit-7.jpg",
+      "mode": "raid",
+      "sha256": "bcc4c8e83488cc02a4351398f41abfe572c07601d64af0d0d0d2258a4c9b0569",
+      "eye": [
+        2,
+        1.72,
+        -141
+      ],
+      "rotation": [
+        -0.06,
+        -0.04,
+        0,
+        "YXZ"
+      ],
+      "weather": 7,
+      "time": 0.8000000000000005
+    }
+  ]
+}

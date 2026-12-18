@@ -1,0 +1,224 @@
+{
+  "html_sha256": "cf562f7cfd499399ab6eca6cbfd4fcbbdf14f38c43a310571b5e33be2e2b30eb",
+  "quality": "high",
+  "seed": 41,
+  "views": [
+    {
+      "tag": "09-workshop",
+      "mode": "royale",
+      "weather": 0,
+      "sha256": "2692ebfa2126a100b237d68a11918608e08b524830839dfec3bcff0da67cb7a4",
+      "errors": [],
+      "eye": [
+        76,
+        1.72,
+        -119
+      ],
+      "rotation": [
+        -0.08,
+        0.72,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "10-road",
+      "mode": "royale",
+      "weather": 0,
+      "sha256": "c6e2c8efc2bd43d0ae510b1b2c2f59e84c01762ae10cb66b02ed7b9d39a0cbe9",
+      "errors": [],
+      "eye": [
+        105,
+        1.72,
+        80
+      ],
+      "rotation": [
+        -0.14,
+        -0.0,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "11-fan",
+      "mode": "royale",
+      "weather": 0,
+      "sha256": "972d4cf101f4745bac1c1a3d7a8b3157e31709c6b0d2176b332aaa594b1085b0",
+      "errors": [],
+      "eye": [
+        -9,
+        1.72,
+        211
+      ],
+      "rotation": [
+        0.09,
+        0.46,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "12-bridge",
+      "mode": "royale",
+      "weather": 0,
+      "sha256": "1933646e6c061adb66c563584846529a60d2f465bf1e827f255185bc81d7df7e",
+      "errors": [],
+      "eye": [
+        159,
+        1.72,
+        109
+      ],
+      "rotation": [
+        -0.16,
+        -0.0,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "13-port",
+      "mode": "range",
+      "weather": 3,
+      "sha256": "7e8d5e5d8cfce00601127d0b49a6c5b490c6f9bdc86867a1df404ffc1faf388c",
+      "errors": [],
+      "eye": [
+        41.9,
+        1.72,
+        -62
+      ],
+      "rotation": [
+        -0.16,
+        -0.0,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0.8000000000000005,
+      "climate": [
+        3
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "14-shore",
+      "mode": "royale",
+      "weather": 2,
+      "sha256": "f24d24bb3d448019b7946bbe64a7ac46c2321568db525e21662593a2ee2aec93",
+      "errors": [],
+      "eye": [
+        141,
+        1.72,
+        70
+      ],
+      "rotation": [
+        -0.15,
+        -1.52,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        2
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "15-town",
+      "mode": "royale",
+      "weather": 0,
+      "sha256": "2359bcd8536063c10eaa9777a678d802f709b3b3d73b1e55e6c213920d3c2551",
+      "errors": [],
+      "eye": [
+        65,
+        1.72,
+        -132
+      ],
+      "rotation": [
+        -0.02,
+        0.5,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "16-hall",
+      "mode": "defuse",
+      "weather": 0,
+      "sha256": "77ac2a938f214140e461958f06ab886f64a4268fa9f6246707cfe4483b98a904",
+      "errors": [],
+      "eye": [
+        2,
+        1.72,
+        2
+      ],
+      "rotation": [
+        0,
+        -3.14,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+}

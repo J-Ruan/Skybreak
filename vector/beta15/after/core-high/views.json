@@ -1,0 +1,216 @@
+{
+  "html_sha256": "cf562f7cfd499399ab6eca6cbfd4fcbbdf14f38c43a310571b5e33be2e2b30eb",
+  "quality": "high",
+  "seed": 41,
+  "views": [
+    {
+      "tag": "01-east",
+      "mode": "range",
+      "weather": 0,
+      "sha256": "f6b12e5f42a8c1a5593d5e80e29b76e06fceec3eed9605e5ad7f7b241fc45bb6",
+      "eye": [
+        41.43,
+        1.72,
+        14
+      ],
+      "rotation": [
+        -0.14,
+        -0.0,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0.8000000000000005,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "02-west",
+      "mode": "range",
+      "weather": 0,
+      "sha256": "2480af8173ba6df38a81c50fbd181cbd4ca995d1e7b8e10e81b6568458c30471",
+      "eye": [
+        -25.43,
+        1.72,
+        -4
+      ],
+      "rotation": [
+        -0.14,
+        -3.14159265,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0.8000000000000005,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "03-rain",
+      "mode": "range",
+      "weather": 2,
+      "sha256": "1d511af3d61b4122459549aaf55a4401f2230a3fabce0f31e1cc628ea307ddbf",
+      "eye": [
+        41.43,
+        1.72,
+        14
+      ],
+      "rotation": [
+        -0.14,
+        -0.0,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0.8000000000000005,
+      "climate": [
+        2
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "04-night",
+      "mode": "range",
+      "weather": 7,
+      "sha256": "edaeb87c83a98b1b40b6a048777dc2c2f51a54cd2cd7d3db7048a67598bd197c",
+      "eye": [
+        -25.43,
+        1.72,
+        -4
+      ],
+      "rotation": [
+        -0.14,
+        -3.14159265,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0.8000000000000005,
+      "climate": [
+        7
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "05-hall",
+      "mode": "defuse",
+      "weather": 0,
+      "sha256": "f7ec8ea7f1e24c011ff2513776354d9bade49a0bacd69419e5235f5b95577110",
+      "eye": [
+        9,
+        1.72,
+        24
+      ],
+      "rotation": [
+        0.04,
+        0.34,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "06-b",
+      "mode": "defuse",
+      "weather": 0,
+      "sha256": "48a9a4856f97ac8e980557927ba4f5c9ff8ff80fbdabda1973d740677ac85d75",
+      "eye": [
+        35,
+        1.72,
+        2
+      ],
+      "rotation": [
+        0.08,
+        0.14,
+        0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 0,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "07-town",
+      "mode": "royale",
+      "weather": 0,
+      "sha256": "c1c03806274a3d547935deb033f69bc16c6aecc8436dfbcefce9d911fb36031a",
+      "eye": [
+        96,
+        1.72,
+        -104
+      ],
+      "rotation": [
+        0.085,
+        0.56,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    },
+    {
+      "tag": "08-bridge",
+      "mode": "royale",
+      "weather": 0,
+      "sha256": "f16dd95945c62d6d1cb063e87b2fe3d2453abf4650b06a2b8f69a72576260b0c",
+      "eye": [
+        132,
+        1.72,
+        108
+      ],
+      "rotation": [
+        0.11,
+        -1.57079633,
+        -0.0,
+        "YXZ"
+      ],
+      "fov": 67,
+      "time": 14.999999999999725,
+      "climate": [
+        0
+      ],
+      "size": [
+        1113,
+        626
+      ]
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+}

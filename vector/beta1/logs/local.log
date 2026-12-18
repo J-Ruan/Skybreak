@@ -21,4 +21,3 @@ Traceback (most recent call last):
 playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmpqkkem528/Skybreak.html
 Call log:
   - navigating to "file:///tmp/tmpqkkem528/Skybreak.html", waiting until "load"
-

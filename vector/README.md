@@ -1,3 +1,17 @@
+# 破空行动 Beta 1
+
+**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-review/vector/Skybreak.html)　[完整源码](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-beta-1-review.zip)　[测试 9 回退包](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/Skybreak.zip)
+
+解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点橙色「进入游戏」。游戏无需服务器。建议先导出旧版完整档案并保留原件。不同文件路径可能对应不同的本机存储，换路径后请在档案中预览再恢复。
+
+[八机位离线对照工具](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-review/vector/beta1/review.zip)　[优化与测试](beta1/REPORT.md)　[画质对照](beta1/VISUAL.md)　[性能](beta1/PERF.md)　[校验值](beta1/SHA256SUMS)　[开发交接](beta1/NEXT.md)
+
+[白线对照](beta1/lines.mp4) · [雨夜驾驶](beta1/drive.mp4) · [换乘厅交火](beta1/hall.mp4) · [跳伞到集镇](beta1/town.mp4) · [动态阴影](beta1/contacts.mp4)
+
+![换乘厅 · 左测试 9，右 Beta 1](beta1/pairs-high/06-b.jpg)
+
+## 历史版本与使用说明
+
 # 《破空行动测试9》 · 双线行动
 
 [离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-9-review/vector/Skybreak.html) · [五分钟体验路线](../README.md) · [实测与已知限制](phase9/TESTS.md) · [校验](phase9/SHA256SUMS) · [技术说明](HANDOFF.md)

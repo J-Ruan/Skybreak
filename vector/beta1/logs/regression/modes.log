@@ -1,0 +1,13 @@
+PASS cycle 1 [['classic', 218, 3, 60], ['raid', 228, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 2 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 3 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 4 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 5 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 6 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 7 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 8 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 9 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS cycle 10 [['classic', 219, 3, 60], ['raid', 229, 8, 60], ['team', 230, 9, 0], ['range', 26, 1, 0], ['raid', 229, 8, 60], ['classic', 219, 3, 60]]
+PASS draft restored
+PASS mobile 844 390
+PASS mobile 390 844

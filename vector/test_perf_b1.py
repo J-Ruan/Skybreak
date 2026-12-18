@@ -2,6 +2,14 @@
 from rig8 import rig,root
 import subprocess,sys,json,statistics,math,hashlib
 stages=['port','drive','hall','jump16','jump32','final16','final32']
+# Reproduce the report with a fresh immutable MSAA context per case.
+selected=[tag for tag in stages if tag in sys.argv] or stages
+qualities=[q for q in ('low','high') if '--'+q in sys.argv] or ['low','high']
+if len(selected)*len(qualities)>1:
+ for q in qualities:
+  for tag in selected:
+   subprocess.run([sys.executable,'-u',__file__,'--'+q,tag]+(['--probe'] if '--probe' in sys.argv else []),check=True)
+ sys.exit(0)
 init="""async q=>{
  await manifest.refresh();pref.mute=true;pref.shake=false;pref.quality=q;await prepare();resize();
  const gl=display.getContext(),buf=new Uint8Array(4),ext=gl.getExtension('WEBGL_debug_renderer_info');
@@ -32,7 +40,9 @@ init="""async q=>{
  };
  let frameB=0;
  window.sampleB=()=>{
-  display.info.reset();const a=performance.now();if(s.mode==='defuse'&&frameB++%30===0)p.shot=true;
+  display.info.reset();const a=performance.now();// A different number of renderer UUIDs must not shift patrol RNG.
+  syncB(++frameB);
+  if(s.mode==='defuse'&&frameB%30===1)p.shot=true;
   advance8(1);render(.01);const b=performance.now();
   gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,buf);
   const end=performance.now(),d=display.info;
@@ -45,8 +55,8 @@ old=subprocess.check_output(['git','show','08654d3:vector/Skybreak.html'])
 probe='--probe' in sys.argv
 with rig((640,360),auto=False) as (t,js,_):
  # Both pages capture Math.random when the bundle loads. Reset its
- # cosmetic stream as well as using the game's existing simulation seed.
- t.context.add_init_script('let nB=14;window.syncB=()=>{nB=14};Math.random=()=>((nB=Math.imul(nB,1664525)+1013904223)>>>0)/4294967296')
+ # shared legacy stream as well as using the game's existing simulation seed.
+ t.context.add_init_script('let nB=14;window.syncB=(i=0)=>{nB=(Math.imul(i,2654435761)^14)>>>0};Math.random=()=>((nB=Math.imul(nB,1664525)+1013904223)>>>0)/4294967296')
  t.reload()
  b=t.context.new_page()
  b.route('https://old.test/',lambda r:r.fulfill(content_type='text/html;charset=utf-8',body=old))

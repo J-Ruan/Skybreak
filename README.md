@@ -4,6 +4,14 @@
 
 这是 `skybreak-test-6-review` 独立验收版。解压后用支持 WebGL 的现代浏览器打开 `Skybreak.html`。无需安装或联网。老玩家请先看[清单迁移步骤](vector/README.md#换版本前保留资产)，再更换文件。
 
+## 破空行动 · 第七阶段开发交接
+
+**[下载第七阶段交接包（ZIP，3.85 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase7-Kit.zip)**　[在线阅读任务书与修改意见](handoff/Skybreak-Phase7-Handoff.md)
+
+本期开发 **等级、任务、成就与完整本地存档**。请从 [测试 6 干员近景版源码](https://github.com/J-Ruan/test1/tree/skybreak-test-6-review/vector) 接手，评审基线为 [`71d8001`](https://github.com/J-Ruan/test1/commit/71d80017d79ade3a05d111fde0c0f7c80b2bc265)。交接包包含给新 Codex 的提示词、测试 6 图文审查、29 个脚本的复测日志与额外复现脚本。
+
+---
+
 **干员模型更新**　点「干员」选择角色，再点画面下方「近看」。拖动可查看脸部、耳机、背架和枪械，点「检视」看握枪动作，点「复位」回到初始机位。八人沿用原来的技能、装备和资产。
 
 ![雷霆在机库内的实时近景](vector/phase6/portrait/role0.jpg)

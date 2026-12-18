@@ -36,6 +36,12 @@ function makeBay(){
     for(const [pos,c] of [[0,'#040a12'],[.33,'#14203540'],[.68,'#e5a96845'],[1,'#061020']])shadow.addColorStop(pos,c);
     a.fillStyle=shadow;a.fillRect(0,0,512,2048)
   });
+  // Mipmapped foot wear and recessed guide lamps in the return gutters.
+  deck.anisotropy=low?2:8;
+  for(const k of [-1,1])for(let z=-96;z<12;z+=5){
+    panel(6.59*k,.021,z,.14,.032,1.74,0xeeb460);
+    panel(6.59*k,.021,z+1.6,.14,.032,.81,0x55aaaf)
+  }
   const ground=new T.Mesh(new T.PlaneGeometry(18,114),new T.MeshStandardMaterial({map:deck,metalness:.58,roughness:.43}));
   ground.position.set(0,.003,-42);ground.rotation.x=-PI/2;sc.add(ground);
   for(let i=0;i<23;i++)for(const k of [-1,1]){

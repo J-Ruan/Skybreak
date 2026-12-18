@@ -7,22 +7,31 @@ const portArt=(()=>{
   // texture atlases and a bevel over the last few millimetres of each panel.
   const film={value:0},clock={value:0};
   opaque.onBeforeCompile=shader=>{
+    shader.uniforms.wearB=environment.lit.uniforms.wearB;
     shader.uniforms.enamel=environment.lit.uniforms.dust;
     shader.uniforms.seamMap=environment.lit.uniforms.hull;
     shader.uniforms.film=film;
     shader.vertexShader='attribute vec3 panel8; varying vec3 stamp8,part8;\n'+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\n stamp8=position;part8=panel8;');
-    shader.fragmentShader='uniform sampler2D enamel,seamMap; uniform float film; varying vec3 stamp8,part8;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    shader.fragmentShader='uniform sampler2D enamel,seamMap,wearB; uniform float film; varying vec3 stamp8,part8;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       vec2 tile8=vec2(stamp8.x+.71*stamp8.z,stamp8.y+.36*stamp8.z);
       float flake8=texture2D(enamel,tile8*.64).r;
       float rub8=texture2D(seamMap,tile8*.24).r;
+      bool timber8=vColor.r>.22&&vColor.r<.72&&vColor.g>.082&&vColor.b<.19&&vColor.g>2.*vColor.b&&vColor.r<3.48*vColor.g;
+      bool rubber8=max(max(vColor.r,vColor.g),vColor.b)<.041;
+      vec3 wash8=texture2D(wearB,tile8*(timber8?vec2(.67,.37):vec2(.44))).rgb;
       float seam8=(1.-smoothstep(.001,.008,min(part8.x,part8.y)))*part8.z;
       diffuseColor.rgb*=clamp(.17+1.43*flake8+.57*rub8,.23,1.47)*(.62+.38*smoothstep(.12,1.12,stamp8.y));
+      if(timber8)diffuseColor.rgb*=.11+wash8.g*1.75;
+      else if(!rubber8)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.196,.063,.019),smoothstep(.64,.84,wash8.b)*smoothstep(.44,.59,flake8)*.62);
       diffuseColor.rgb+=seam8*(.04+.14*flake8)+vec3(.12,.09,.075)*smoothstep(.59,.74,flake8);
     `).replace('#include <roughnessmap_fragment>',`
       #include <roughnessmap_fragment>
-      roughnessFactor=clamp(roughnessFactor+.22*(flake8-.4)-film*.27,.24,.96);
+      roughnessFactor=rubber8?.92:timber8?.81:clamp(.46+.59*(flake8-.4)+.26*(wash8.r-.5)-film*.15,.21,.88);
+    `).replace('#include <metalnessmap_fragment>',`
+      #include <metalnessmap_fragment>
+      metalnessFactor=rubber8||timber8?.015:.42;
     `)
   };
   pane.onBeforeCompile=shader=>{
@@ -34,7 +43,9 @@ const portArt=(()=>{
       uv8.y+=clock8*.86*sin(floor(uv8.x)*.487);
       float rand8=fract(87.21*sin(dot(floor(uv8),vec2(51.62,31.63))));
       float dew8=(1.-smoothstep(.12,.24,length(fract(uv8)-.5)))*step(.65,rand8)*film;
-      diffuseColor.a=.19+.51*dew8;
+      float edge=1.-abs(dot(normalize(vViewPosition),normalize(vNormal)));
+      diffuseColor.a=.22+.51*dew8+.33*edge*edge;
+      diffuseColor.rgb+=vec3(.22,.39,.55)*edge;
       diffuseColor.rgb+=.52*dew8;
     `)
   };

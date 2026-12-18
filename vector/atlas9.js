@@ -56,7 +56,11 @@ function atlas9(m){
     o.position.set(x,y,z);o.rotation.y=angle;scene.add(o);return o
   }
   function stair(x,z,k=1,a=4,n=20){
-    for(let i=0;i<n;i++)solid(x,z+k*i*.43,a,.43,(i+1)*.2,i%2?0x738084:0x93938d,0,{step:true})
+    for(let i=0;i<n;i++){
+      solid(x,z+k*i*.43,a,.43,(i+1)*.2,i%2?0x738084:0x93938d,0,{step:true});
+      box(x,i*.2+.159,z+k*(i*.43-.216),a+.024,.066,.024,i%5===0?0xedb559:0xc6caba);
+      for(const side of [-1,1])box(x+side*a*.5,i*.2+.08,z+k*i*.43,.042,.145,.41,0x344856)
+    }
   }
   function crate(x,z,h=1.52,c=0xb36938,a=2.8,d=2){
     solid(x,z,a,d,h,c);
@@ -83,7 +87,24 @@ function atlas9(m){
     }else{
       c.fillStyle='#4b5554';for(let i=-65;i<65;i+=3.25){c.fillRect(i,-54,.026,108);c.fillRect(-65,i,130,.026)}
     }
-    for(const [x,z,a,d] of paths){c.fillStyle='#434c53';c.fillRect(x-a/2,z-d/2,a,d)}
+    for(const [x,z,a,d] of paths){
+      c.fillStyle='#424c54';c.fillRect(x-a/2,z-d/2,a,d);
+      if(!wide)continue;
+      const vertical=a<d;
+      c.save();c.translate(x,z);if(vertical)c.rotate(PI/2);
+      const len=max(a,d),width=min(a,d);
+      for(const side of [-1,1]){
+        for(const lane of [1.8,3.24]){
+          c.fillStyle='#1525313b';c.fillRect(-len/2,side*lane-.32,len,.64)
+        }
+        for(let i=0;i<len*6;i++){
+          const r=portRand(342,i)*1.7;
+          c.fillStyle=i%3?'#aa936076':'#44474095';
+          c.fillRect(len*(portRand(733,i)-.5),side*(width*.5+r-.44),.3+portRand(955,i)*.55,.4)
+        }
+      }
+      c.restore()
+    }
     for(const b of walls){
       if(b.sea||b.step||doors.some(d=>d.b===b))continue;
       if(b.lo>2){
@@ -109,23 +130,23 @@ function atlas9(m){
     }
   }));
   base.anisotropy=low?2:8;
-  const mat=own(new T.MeshStandardMaterial({map:base,metalness:.14,roughness:.74}));
-  mat.onBeforeCompile=g=>{
-    Object.assign(g.uniforms,lit.uniforms);
-    g.vertexShader='varying vec3 tile9;\n'+g.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntile9=(modelMatrix*vec4(position,1.)).xyz;');
-    g.fragmentShader='varying vec3 tile9;uniform sampler2D dust;uniform float rainFilm;uniform vec4 beam8;\n'+g.fragmentShader.replace('#include <color_fragment>',`
-      #include <color_fragment>
-      vec2 dist9=tile9.xz-beam8.xy;
-      float beam=dot(dist9,beam8.zw);
-      float flank=abs(dot(dist9,vec2(-beam8.w,beam8.z)));
-      vec2 uv9=tile9.xz;
-      float g9=texture2D(dust,uv9*.69).r;
-      diffuseColor.rgb*=clamp(.01+g9*1.36+texture2D(dust,uv9*.067).r*.67,.4,1.6);
-      diffuseColor.rgb+=vec3(.94,.79,.54)*smoothstep(0.,2.,beam)*(1.-smoothstep(3.,22.,beam))*(1.-smoothstep(1.,2.+max(0.,beam)*.32,flank));
-    `).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor-=rainFilm*.48;')
-  };
+  base.colorSpace=T.NoColorSpace;
+  // R = roofing, G = paved footprint. Filter in map space, not screen space.
+  const cover=own(canvasMap(1024,1024,c=>{
+    c.scale(512/edge,512/edge);c.translate(edge,edge);
+    c.fillStyle='black';c.fillRect(-edge,-edge,edge*2,edge*2);
+    c.fillStyle='#0f0';
+    for(const [x,z,a,d] of paths)c.fillRect(x-a/2,z-d/2,a,d);
+    c.globalCompositeOperation='lighter';c.fillStyle='red';
+    for(const b of walls)if(b.lo>=2&&b.w>.8&&b.d>.8)c.fillRect(b.x-b.w,b.z-b.d,2*b.w,2*b.d);
+    if(!wide)c.fillRect(-14,-20,28,40)
+  }));
+  cover.colorSpace=T.NoColorSpace;cover.anisotropy=1;
+  const finish=atlasFinish(lit,wide,base,cover),mat=own(finish.ground);
+  own(finish.paint);
+  w.cover=cover;
   const ground=new T.Mesh(own(new T.PlaneGeometry(edge*2,edge*2)),mat);
-  ground.rotation.x=-PI/2;scene.add(ground);
+  w.ground=ground;ground.rotation.x=-PI/2;scene.add(ground);
   const lines=roadPaint('route9',paint);own(lines.geometry);own(lines.material);scene.add(lines);
   // Keep collision/navigation complete. Upload a sector only on first approach
   // or sight, including airborne and spectator views. Rotated boxes fit inside
@@ -149,7 +170,7 @@ function atlas9(m){
         const {key,data,bounds}=pending[i];
         if(bounds.distanceToPoint(camera.position)>55&&!frustum.intersectsBox(bounds))continue;
         const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)});
-        own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
+        mesh.material=finish.paint;mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
       }
     }
     lit.sky.position.copy(camera.position);lit.uniforms.clock.value=s.time;climate.paint();fleet.draw();portDamage.draw();

@@ -135,7 +135,7 @@ function pause(){if(state==='play'){Sound.quiet();resetInput();openScreen('pause
 let preparing;
 async function prepare(){
   if(live)return;
-  if(!preparing)preparing=Promise.all([$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),document.fonts.ready,new Promise(requestAnimationFrame)])
+  if(!preparing)preparing=Promise.all([$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode(),document.fonts.ready,new Promise(requestAnimationFrame)])
     .then(()=>{build();live=true}).finally(()=>{preparing=null});
   return preparing
 }

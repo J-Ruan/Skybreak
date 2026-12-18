@@ -388,6 +388,22 @@ function city(scene){
   bake();
   casting=false;
   for(const l of lamps)box(...l);bake(scene,glow);
+  // Beyond the southern rail: cable runs and paired mooring bitts.
+  for(let i=-2;i<=2;i++){
+    const x=i*12;
+    for(const k of [-1,1]){
+      pipe(x+k*.61,.44,26.7,.31,.88,slate);
+      pipe(x+k*.61,.89,26.7,.4,.14,yellow)
+    }
+    pipe(x,4.3,28,.14,8.6,steel);
+    box(x,8.19,28,2.1,.14,.19,slate);
+    if(i===2)continue;
+    for(let j=0;j<8;j++){
+      const cable=t=>[x+t*12,8.4-3*t*(1-t),28];
+      beam(cable(j/8),cable((j+1)/8),.058,dusk)
+    }
+  }
+  bake();
   // AO and shadows are painted together on the deck texture, including in low quality.
   const deck=canvasMap(2048,2048,(a,W,H)=>{
     const scale=W/54;

@@ -22,6 +22,7 @@ html=html.replace('ITEMS_URI',data((folder/'items.webp').read_bytes(),'image/web
 html=html.replace('FONT_URI',data((folder/'russo.ttf').read_bytes(),'font/ttf'))
 for f in ['cover','sky','grit','hull']:
     html=html.replace(f.upper()+'_URI',webp(f))
+html=html.replace('WEAR_URI',data((folder/'beta1/wear.png').read_bytes(),'image/png'))
 for f in ['THREE-LICENSE.txt','russo-license.txt','cast/NOTICE.txt']:
     html+='\n<!--\n'+read(f)+'\n-->'
 output=folder/'Skybreak.html'

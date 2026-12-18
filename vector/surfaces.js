@@ -19,10 +19,10 @@ function lighting(scene){
   scene.environment=filter.fromEquirectangular(env).texture;
   filter.dispose();env.dispose();
   const contacts=contactBatch();
-  const uniforms={exposureB:{value:1},beam8:{value:new T.Vector4()},service8:{value:new V()},frontWeather:{value:new T.Vector4(0,0,0,0)},rainFilm:{value:0},noon:{value:0},cabin:{value:0},lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
+  const uniforms={wearB:{value:texture('wearB')},exposureB:{value:1},beam8:{value:new T.Vector4()},service8:{value:new V()},frontWeather:{value:new T.Vector4(0,0,0,0)},rainFilm:{value:0},noon:{value:0},cabin:{value:0},lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
   const common=`
     uniform vec3 sun;
-    uniform sampler2D pano,hull,dust;
+    uniform sampler2D pano,hull,dust,wearB;
     uniform float exposureB,clock,gridPower,rainFilm,noon,cabin;
     uniform vec4 frontWeather,beam8;
     uniform vec3 service8;
@@ -126,7 +126,15 @@ function lighting(scene){
             float seams=smoothstep(.27,.48,grain);
             float split=smoothstep(.68,.87,grain)*smoothstep(.43,.57,dustMask);
             c=mix(c,vec3(.68,.67,.63),.56*split);
+            vec3 weathering=texture2D(wearB,tex*1.83).rgb;
+            bool wood=C.r>1.8*C.g&&C.g>1.75*C.b&&C.r<.32;
+            float run=smoothstep(.59,.82,weathering.b);
+            float erode=run*smoothstep(.38,.61,dustMask);
             c*=.58+.51*grain+.17*seams;
+            c*=wood?.52+.91*weathering.g:.65+.62*weathering.r;
+            c=mix(c,vec3(.39,.206,.105),erode*.48);
+            c*=1.-.14*run;
+            peak*=wood?.66:1.-.12*erode;
             c*=.71+.29*smoothstep(.01,.76,wp.y);
           #endif
           // Fixed light strips form local pools on dry interior surfaces.
@@ -240,36 +248,45 @@ function lighting(scene){
         if(edgeDist<-seam)base=textureGrad(paint,uvDeck,dx,dy).rgb;
         else if(edgeDist>seam)base=textureGrad(cityMap,tex,cx,cy).rgb;
         else base=mix(textureGrad(paint,uvDeck,dx,dy).rgb,textureGrad(cityMap,tex,cx,cy).rgb,smoothstep(-seam,seam,edgeDist));
+        vec3 wear=texture2D(wearB,q*.223).rgb;
         float mid=texture2D(dust,q*.157).r;
         float broad=texture2D(dust,vec2(q.x+.52*q.y,q.y-.52*q.x)*.049).r;
         float fine=texture2D(dust,q*.76).r;
         float wet=smoothstep(.27,.51,broad*.85+mid*.48-.11*fine);
         bool shed=abs(q.y+70.)<11.99&&abs(q.x-40.)<12. || min(abs(q.y+104.),abs(q.y+138.))<10.&&min(abs(q.x+40.),abs(q.x))<12.;
+        if(shed)wet=.0;
         if(!shed&&rainFilm>.001){
           float patch8=smoothstep(.96,1.29,sin(q.x*1.34+q.y*.27)+sin(q.y*1.81-q.x*.36));
           wet=mix(wet,clamp(.22+wet+.23*mid+.38*patch8,0.,1.),rainFilm);
         }
         float flecks=(mid-.39)*1.2+(fine-.42)*.71;
         float light=clamp(dot(base,vec3(.41,.39,.2))*1.9-.19,.1,1.);
-        vec3 albedo=base*(.71+flecks*.68+.42*broad);
+        vec3 albedo=base*(.71+flecks*.68+.42*broad)*(.69+.57*wear.r);
+        float film=shed?0.:rainFilm*smoothstep(.22,.65,broad+.22*wear.b);
+        albedo*=1.-film*.33;
         albedo=mix(albedo,vec3(.41,.437,.45)*mid,.30*smoothstep(.52,.61,fine));
         vec3 reflected=reflect(ray,vec3(0.,1.,0.));
         float angle=clamp(1.+ray.y,0.,1.);
         vec2 shift=vec2(mid-fine,broad-fine*.42-mid*.58)*vec2(.12,.29);
-        shift*=mix(1.,.17,wet)*(.48+.52*angle);
+        shift*=mix(1.,.13,wet)*(.48+.52*angle);
         vec3 ref;
         if(useMirror){
           vec2 coord=gl_FragCoord.xy/viewSize;
           vec2 uv=vec2(coord.x,1.-coord.y)+shift;
           ref=texture2D(reflection,clamp(uv,.002,.998)).rgb;
         }else{
-          ref=atmosphere(normalize(reflected+vec3(shift.x,shift.y,0.)));
+          // A rough dry deck has no sharp sky lobe.
+          ref=mix(vec3(.47,.57,.67),vec3(.18,.39,.56),clamp(reflected.y,0.,1.));
+          if(film>.04)ref=atmosphere(normalize(reflected+vec3(shift.x,shift.y,0.)));
         }
         float gloss=dot(sun,normalize(reflected+vec3(shift.x,shift.y,0.)));
         float spec=pow(max(0.,gloss),37.)*.29+pow(max(0.,gloss),340.)*1.3;
         float fresnel=(.12+.74*angle*angle)*(.3+wet*.64);
         vec3 color=albedo*mix(vec3(.49,.62,.74),vec3(.74,.78,.79),light)*(.94-.22*wet);
-        color=mix(color,ref,fresnel*(.57+.38*light));
+        float shine=shed?0.:fresnel*(.57+.38*light);
+        shine=mix(shine*.69,min(.85,shine+.29),film);
+        color=mix(color,ref,shine);
+        color+=vec3(.10,.16,.21)*film*angle*smoothstep(.42,.59,wear.r);
         color+=(1.-max(night,cloud))*vec3(1.,.64,.26)*spec*light*(.16+.69*wet+flecks*.27);
         color*=.89+mid*.23;
         if(moving&&max(abs(q.x-center.x),abs(q.y-center.y))<26.9){
@@ -290,14 +307,14 @@ function lighting(scene){
     floor=new T.Mesh(new T.PlaneGeometry(120,186),mat);
     floor.position.z=-67;floor.rotation.x=-PI*.5;scene.add(floor)
   }
-  function reflection(camera){
+  function reflection(camera,world=null){
     shadowPass();
     const w=display.domElement.width,h=display.domElement.height;
-    const factor=pref.quality==='ultra'?.65:.45;
+    const factor=world?.26:pref.quality==='ultra'?.56:.36;
     const enable=pref.quality==='ultra'||pref.quality==='high'||(pref.quality==='auto'&&!low&&density>.84&&!touch());
     deckUniforms.viewSize.value.set(w,h);
-    deckUniforms.useMirror.value=enable;
-    if(!enable)return;
+    deckUniforms.useMirror.value=enable&&(!world||world.wide&&abs(camera.position.x-180)<65&&camera.position.y<22);
+    if(!deckUniforms.useMirror.value)return;
     const ratio=min(factor,1500/w,1100/h);
     buffer.setSize(Math.ceil(w*ratio),Math.ceil(h*ratio));
     reflectCam.copy(camera);
@@ -305,9 +322,9 @@ function lighting(scene){
     reflectCam.rotation.x*=-1;reflectCam.rotation.z*=-1;
     reflectCam.updateMatrixWorld();
     sky.position.copy(reflectCam.position);
-    floor.visible=false;
+    if(world){world.ground.visible=false;for(const v of world.water)v.visible=false}else floor.visible=false;
     display.setRenderTarget(buffer);display.clear();display.render(scene,reflectCam);display.setRenderTarget(null);
-    floor.visible=true;sky.position.copy(camera.position)
+    if(world){world.ground.visible=true;for(const v of world.water)v.visible=true}else floor.visible=true;sky.position.copy(camera.position)
   }
-  return {contacts,contactHas:contacts.has,sun,hemi,sky,metal,facade,axis,addDeck,reflection,uniforms}
+  return {common,deckUniforms,shadowPass,contacts,contactHas:contacts.has,sun,hemi,sky,metal,facade,axis,addDeck,reflection,uniforms}
 }

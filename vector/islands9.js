@@ -1,6 +1,7 @@
 // Mist Ridge. Main island, tidal strait and lighthouse service island.
 function islands9(w){
   const {solid,box,sign,door,stair,road,strip,crate,own}=w,steel=0x324953,bone=0xd3cfb7,clay=0xb15233,moss=0x516151;
+  const stays=[];
   w.poi.push(['山顶气象台',-138,-170,'高'],['悬桥集镇',76,-144,'高'],['干船坞',-212,94,'高'],['风电场',-24,186,'中'],
     ['盐田',38,48,'中'],['林间营地',-166,188,'低'],['隧道口',-218,-66,'中'],['灯塔副岛',262,50,'高']);
   w.lots.push([0,-245,-74,0],[1,-245,87,PI],[1,108,-163,0],[0,108,36,PI],[0,-126,222,PI/2],[1,-126,-220,PI/2],[0,233,-111,PI],[1,-25,222,PI/2]);
@@ -16,7 +17,7 @@ function islands9(w){
         solid(x,k*110+dir*6.3,2,1.5,23,clay);box(x,18,k*110,1.86,2,12,bone);
         for(let i=1;i<9;i++){
           const dx=i*2.9*(x===153?1:-1);
-          box(x+dx/2,11,k*110+dir*6.3,.18,hypot(19,dx),.18,bone,0,0,Math.atan(dx/19))
+          stays.push([[x,20.5,k*110+dir*6.3],[x+dx,1.5,k*110+dir*6.3]])
         }
       }
     }
@@ -29,7 +30,8 @@ function islands9(w){
     }
   }
   // Narrow shallow channel and wave glints, with true gaps for both bridges.
-  const sea=own(new T.MeshStandardMaterial({color:0x125267,roughness:.23,metalness:.53}));
+  staysB(w,stays);
+  const sea=own(strait(environment.lit));
   w.water=[];
   for(const k of [-1,1])for(const [z,d] of [[55,98],[218,204]]){
     const v=new T.Mesh(own(new T.PlaneGeometry(60,d,20,50)),sea);v.rotation.x=-PI/2;v.position.set(180,.08,k*z);w.water.push(v);scene.add(v)
@@ -46,6 +48,32 @@ function islands9(w){
   scene.add(dome);dome.position.set(-138,17,-170);
   for(let i=0;i<3;i++)box(-153,13,-178+i*4,.34,15,.34,clay);
   function hut(x,z,t,upper){
+    const accent=portRand(331,x+z)>.49?0x19737b:0xbd6a38;
+    // Flush shutters on solid wall panels. Actual openings stay unobstructed.
+    for(const k of [-1,1]){
+      box(x+1.36*k,1.56,z+6.27,.12,3.12,.18,steel);
+      box(x+8.28*k,2.07,z, .14,1.52,3.82,0x223946);
+      for(const j of [-1,1])box(x+8.34*k,2.07+j*.77,z,.21,.14,4,bone);
+      for(let j=-2;j<=2;j++)box(x+k*8.38,2.07,z+j*.94,.06,1.55,.082,steel);
+      // Equipment cabinets and worktop clad the existing 3x1 m solid.
+      box(x+5*k,1.1,z,3.06,.09,1.04,bone);
+      for(let j=-1;j<=1;j++){
+        box(x+5*k+j,.57,z+.51,.92,.84,.036,accent);
+        box(x+5*k+j,.82,z+.54,.37,.046,.042,bone)
+      }
+      if(upper){
+        for(let j=-1;j<=1;j++){
+          box(x+k*8.24,5.96,z+j*3.65,.12,1.74,2.8,0x223946);
+          box(x+k*8.3,5.07,z+j*3.65,.27,.13,3.12,bone);
+          box(x+k*8.32,5.96,z+j*3.65,.1,1.8,.107,bone)
+        }
+        box(x+8.26*k,7.48,z,.22,.31,12.2,accent);
+        box(x,4.81,z+6.24*k,4.96,.28,.12,bone);
+        box(x,6.5,z+6.24*k,5.12,.21,.17,accent)
+      }
+    }
+    box(x,.026,z+6,2.6,.042,.4,steel);
+    box(x,3.18,z+6.32,2.86,.16,.23,accent);
     for(const k of [-1,1]){
       solid(x+k*8,z,.44,13,4,t);solid(x+k*4.67,z+6,6.6,.45,4,t);
       solid(x+k*5.24,z-6,5.45,.45,4,t);
@@ -129,6 +157,26 @@ function islands9(w){
   for(let i=0;i<42;i++)box(266,.52+i*.79,39.64,1.01,.08,.24,steel);
   for(const k of [-1,1])box(266+k*.56,16.9,39.68,.11,33.85,.15,steel);
   for(let i=0;i<14;i++)box(266+cos(i*tau/14)*4.8,35.42,36+sin(i*tau/14)*4.8,.13,1.43,.13,bone);
+  for(const k of [-1,1]){
+    // High tension lines between the existing crane towers.
+    for(let i=0;i<8;i++){
+      const t=(i+.5)/8;
+      box(-225+31*t,17.6-4*t*(1-t),82+k*.67,3.9,.075,.075,steel,0,0,(8*t-4)/31)
+    }
+    for(const x of [153,207])for(const z of [110,-110]){
+      box(x,2,z+k*6.3,2.09,.47,1.63,bone);
+      box(x,3,z+k*6.3,2.09,.21,1.63,steel);
+      for(let i=0;i<4;i++)box(x,5+i*3.46,z+k*6.3,2.06,.11,1.58,steel)
+    }
+    // Tie-ins with the coast, outside the bridge passage.
+    for(let i=0;i<154;i++){
+      const z=portRand(681,i)*624-312;
+      if(abs(z)<7||abs(abs(z)-110)<7)continue;
+      const r=.28+portRand(351,i)*.9;
+      box(180+k*(29.8-r),.035,z,r*1.6,r*.56,r*2.3,0x596157,.15,i,.12,5)
+    }
+  }
+  for(let i=0;i<12;i++)box(266+cos(i*tau/12)*2.51,37,36+sin(i*tau/12)*2.51,.2,4,.2,steel);
   const woods=[];
   for(let i=0;i<1600;i++){
     const x=portRand(420,i)*618-309,z=portRand(541,i)*618-309;
@@ -170,12 +218,21 @@ function islands9(w){
   const tm=new T.Matrix4(),size=new V();
   woods.forEach(([x,z,h],i)=>{
     for(let j=0;j<3;j++){
-      tm.makeRotationY(i*1.42+j*PI/3).scale(size.set(h*.76,h,1)).setPosition(x,h*.58,z);
+      tm.makeRotationY(i*1.42+j*PI/3+.31*portRand(854,i+j)).scale(size.set(h*(.52+.33*portRand(264,i)),h*(.82+.29*portRand(6322,i)),1)).setPosition(x,h*.58,z);
       canopy.setMatrixAt(i*3+j,tm);
       canopy.setColorAt(i*3+j,new T.Color().setRGB(.65+portRand(1,i)*.65,.62+portRand(2,i)*.46,.74))
     }
   });
   scene.add(canopy);own(canopy);
+  // Low undergrowth at the roots, with the same footprint exclusions as trees.
+  const brush=own(new T.InstancedMesh(own(new T.IcosahedronGeometry(1,0)),own(new T.MeshLambertMaterial({color:0x698243,flatShading:true})),woods.length));
+  woods.forEach(([x,z,h],i)=>{
+    const r=portRand(124,i);
+    brush.setMatrixAt(i,tm.makeRotationY(i).scale(size.set(.29+r*.53,.07+.21*r,.33+r*.42)).setPosition(x+.3*cos(i),.025,z+.43*sin(i)));
+    brush.setColorAt(i,new T.Color().setScalar(.58+.56*r))
+  });
+  scene.add(brush)
+
   // Irregular offshore silhouettes frame the playable coast.
   const stone=own(new T.MeshStandardMaterial({color:0x555e60,roughness:1,flatShading:true}));
   const rock=own(new T.IcosahedronGeometry(1,1));
@@ -184,7 +241,7 @@ function islands9(w){
     const a=tau*r/84,dist=415+portRand(1,r)*33;
     shore.setMatrixAt(r,tm.makeRotationY(a*3).scale(size.set(36,22+57*portRand(3,r),34)).setPosition(cos(a)*dist,-10,sin(a)*dist))
   }
-  scene.add(shore);
+  scene.add(shore);own(shore);
   for(let i=0;i<380;i++){
     const x=portRand(13,i)*90-50,z=portRand(17,i)*19+160;
     for(let j=0;j<3;j++)box(x,.46,z,.08,.7+j*.19,.12,0x969453,0,i,j*.54-.5)

@@ -112,6 +112,56 @@ function terminal9(w){
   for(const x of [24,32,40,46])box(x,5.73,-6,.19,.21,18,0xffdea2);
   for(let z=-10;z<=2;z+=4)solid(41,z,2,.46,1.17,ink);
   solid(48,14,17,9,3.6,ink,3.19);solid(50,14,.73,9,3.2,rust);crate(44,17,1.3);
+  // Recessed windows above the validator consoles, aluminium sill and returns.
+  for(const k of [-1,1]){
+    for(let i=-3;i<=3;i+=2){
+      box(i,2.33,11+k*2.58,1.74,1.09,.065,0x3f727c);
+      box(i,2.34,11+k*2.62,.062,1.14,.06,ivory);
+      box(i,2.89,11+k*2.63,1.82,.06,.1,0xffdea2);
+      box(i,1.42,11+k*2.64,1.8,.11,.29,ivory)
+    }
+    box(k*4.06,1.61,11,.13,2.82,4.92,0x223946);
+    for(let i=-2;i<=2;i++)box(k*4.14,1.6,11+i,.08,2.84,.064,teal);
+    box(0,3.88,11+k*3.19,9.83,.085,.14,0xffdea2);
+    // Structural collars, suspended conduit and passenger wayfinding.
+    for(const z of [-18,-2,2,18]){
+      box(14*k,.14,z,1.15,.28,1.15,0x59666b);
+      box(14*k,5.19,z,1.04,.13,1.04,ivory)
+    }
+    for(let i=0;i<3;i++)box(k*(6.4+i*.31),11.46,0,.11,.12,36,i===1?teal:ink);
+    box(9*k,1.07,13,2.92,.19,2.34,ivory);
+    for(let i=0;i<3;i++)box(9*k+(i-1)*.82,.57,14.16,.71,.48,.054,ink)
+  }
+  for(const x of [-4,4])box(x,6.25,1.88,.095,5.3,.11,ink);
+  box(0,6.38,1.88,8.26,1.41,.25,ink);
+  sign(0,6.38,2.026,'‹  A    行李    /    换乘    B  ›','#163746',6.42);
+  for(const x of [24,32,40,46]){
+    box(x,5.83,-6,.52,.072,18.4,ink);
+    for(let i=0;i<6;i++)box(x,5.63,1.5-i*3,.26,.075,.17,ink)
+  }
+  for(const z of [-15,-9,-3,3]){
+    box(34,5.84,z,28.86,.049,.19,0x788484);
+    for(const x of [21,47])box(x,5.69,z,.92,.28,.51,ink)
+  }
+  for(const [x,z,d,k] of [[20,-7,11,1],[48,-4,10,-1]]){
+    box(x+k*.52,.29,z,.089,.58,d,ink);
+    box(x+k*.52,4.71,z,.09,.28,d,ivory);
+    for(let i=-2;i<=2;i++)box(x+k*.54,2.67,z+i*2,.12,5.22,.116,0x894022)
+  }
+  box(32,1.69,-16.78,9.87,.15,.08,rust);
+  for(let j=-3;j<=3;j++){
+    box(32+j*1.27,1,-16.78,1.17,1.05,.066,0x3f727c);
+    box(32+j*1.27,.47,-16.71,1.21,.078,.18,ivory)
+  }
+  for(const x of [29.1,34.9])box(x,4.21,-10,.081,3.32,.08,ink);
+  box(32,4.28,-10,6.25,1.19,.21,ink);
+  sign(32,4.28,-9.87,'B  /  02    快线   EXPRESS','#223743',5.48);
+  // Fit seat shells to the four existing narrow partitions, clear of the aisle.
+  for(let z=-10;z<=2;z+=4)for(let k=-1;k<=1;k++){
+    box(41+k*.49,.83,z,.91,.62,.49,0x196b77);
+    box(41+k*.49,.47,z,.93,.14,.58,0xd69b58);
+    box(41+k*.49,.28,z,.14,.4,.51,steel)
+  }
   // A: exposed baggage belt and open-sided bus shelters.
   for(const z of [-8,12]){
     solid(-46,z,10,3.8,4.23,ivory,3.89);

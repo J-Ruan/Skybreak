@@ -47,3 +47,188 @@ function contactBatch(){
   }
   return {sync,clear,has:o=>owners.has(o)}
 }
+
+// Atlas architecture uses the same display-referred lighting as the harbour.
+// Attribute selection happens once per vertex, no per-material draw splitting.
+function atlasFinish(lit,wide,base,cover){
+  const uniforms={...lit.deckUniforms,surfaceB:{value:base},coverB:{value:cover}};
+  const defs=wide?{ISLAND:1}:{};
+  const paint=new T.ShaderMaterial({
+    uniforms,defines:defs,vertexColors:true,
+    vertexShader:`
+    varying vec3 wp,N,pigment;varying vec2 tex;
+    void main(){
+      wp=position;N=normal;pigment=sqrt(color);
+      tex=vec2(abs(N.x)>.68?position.z:position.x,abs(N.y)>.68?position.z:position.y);
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    }`,
+    fragmentShader:lit.common+`
+    varying vec3 pigment;
+    void main(){
+      vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;
+      vec3 n=normalize(N),r=reflect(ray,n);
+      vec3 detail=texture2D(wearB,tex*.31).rgb;
+      float grit=texture2D(dust,tex*.72).r;
+      float closeB=1.-smoothstep(16.,62.,d);
+      float streak=smoothstep(.49,.83,detail.b);
+      float occlusion=mix(.56,1.,smoothstep(.0,1.4,wp.y+.64*streak));
+      float coat=step(.21,abs(pigment.r-pigment.b));
+      float rim=1.-abs(dot(ray,n));
+      vec3 tint=pigment*(.50+.76*detail.r+.28*grit);
+      tint*=1.-streak*(.071+.067*coat)*closeB;
+      tint=mix(tint,vec3(.48,.39,.28),coat*smoothstep(.52,.67,grit)*streak);
+      vec3 ambient=vec3(.61,.72,.84)+n.y*.16;
+      float direct=max(0.,dot(n,sun))*(1.-.84*max(night,cloud));
+      vec3 bounce=vec3(.0);
+      float h=wp.y;
+      #ifndef ISLAND
+        // Lamps track the actual ceiling channels, building B and ticket windows.
+        if(abs(wp.x-34.)<14.5&&abs(wp.z+6.)<12.&&h<5.9){
+          float line=min(abs(mod(wp.x+4.,8.)-4.),abs(wp.x-46.));
+          bounce=vec3(1.,.73,.45)*(.13+.48/(1.+line*line));direct*=.14;
+        }
+        if(abs(wp.x)<14.&&abs(wp.z)<20.&&h<11.){
+          bounce=vec3(.36,.83,.91)*(.17+.28/(1.+abs(abs(wp.x)-10.)));direct*=.36;
+        }
+      #endif
+      vec3 c=tint*(ambient+direct*vec3(.78,.65,.49)+bounce)*occlusion;
+      c+=vec3(.32,.54,.69)*rim*rim*(.07+coat*.17);
+      c+=vec3(1.,.81,.52)*pow(max(dot(r,sun),0.),26.)*direct*(.13+.51*coat)*detail.r;
+      // Dark glazing and luminous recessed strips are explicit palette entries.
+      if(distance(pigment,vec3(.125,.215,.265))<.022||distance(pigment,vec3(.24,.44,.48))<.026)
+        c+=mix(vec3(.026,.065,.08),vec3(.28,.51,.67),smoothstep(-.04,.42,r.y))*(.51+rim*rim);
+      vec3 bulb=vec3(0.);
+      if(pigment.r>.96&&pigment.g>.81&&pigment.b<.82)bulb=vec3(.64,.51,.31);
+      gl_FragColor=vec4(air(grade(c)+bulb+localLight(wp)*.42,ray,d),1.);
+    }`
+  });
+  const ground=new T.ShaderMaterial({
+    uniforms,defines:defs,vertexShader:`
+    varying vec2 tex;varying vec3 wp;
+    void main(){tex=uv;wp=(modelMatrix*vec4(position,1.)).xyz;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:lit.common+`
+    uniform sampler2D surfaceB,coverB,projected;
+    uniform bool moving;uniform vec2 center;
+    void main(){
+      vec2 q=wp.xz;
+      vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;
+      vec3 albedo=texture2D(surfaceB,tex).rgb;
+      vec3 maskB=texture2D(coverB,tex).rgb;
+      vec3 grain=texture2D(wearB,q*.277).rgb;
+      float rock=texture2D(dust,q*.69).r;
+      float patchB=texture2D(dust,q*.076).r;
+      float roof=maskB.r;
+      vec3 pool=vec3(.0);
+      #ifdef ISLAND
+        float road=maskB.g;
+        float shoulder=4.*road*(1.-road);
+        float bank=1.-smoothstep(0.,3.5,abs(abs(q.x-180.)-30.));
+        float mud=smoothstep(.39,.58,patchB+.35*(grain.b-.5));
+        albedo=mix(albedo,vec3(.48,.355,.216),mud*(1.-road)*.57);
+        albedo=mix(albedo,vec3(.58,.52,.43),shoulder*(.37+.52*rock));
+        albedo*=1.-bank*(1.-road)*(.16+.48*mud);
+        grain.r=mix(.51,grain.r,road);
+      #else
+        float line=min(abs(mod(q.x+4.,8.)-4.),abs(q.x-46.));
+        pool=vec3(.44,.32,.18)*roof/(1.+line*line*.42);
+        if(abs(q.x)<14.)pool=vec3(.16,.36,.44)*roof/(1.+.24*pow(abs(abs(q.x)-10.),2.));
+      #endif
+      float wet=rainFilm*(1.-roof);
+      float mirror=wet*smoothstep(.29,.56,patchB+.25*(grain.b-.5));
+      float detail=.03+rock*.69+grain.r*.82+patchB*.68;
+      vec3 c=albedo*detail*(vec3(.98,1.,1.03)+pool-.16*roof);
+      c*=1.-.31*wet;
+      float angle=clamp(1.+ray.y,0.,1.);
+      c=mix(c,vec3(.55,.69,.78),(.08+.55*angle*angle)*mirror);
+      if(moving){
+        vec2 v=(q-center)/54.;
+        float fade=1.-smoothstep(.41,.49,max(abs(v.x),abs(v.y)));
+        c*=1.-.45*texture2D(projected,v+.5).r*fade*(1.-.75*cloud);
+      }
+      gl_FragColor=vec4(air(grade(c)+localLight(wp)*(.38+.55*mirror),ray,d),1.);
+    }`
+  });
+  return {paint,ground}
+}
+
+// The strait lies only in the four non-walkable sea rectangles. No water
+// geometry above bridge decks or the shallow crossing.
+function strait(lit){
+  return new T.ShaderMaterial({
+    uniforms:lit.deckUniforms,
+    vertexShader:`varying vec3 wp;
+      void main(){
+        wp=(modelMatrix*vec4(position,1.)).xyz;
+        gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+      }`,
+    fragmentShader:lit.common+`
+      uniform sampler2D reflection;uniform vec2 viewSize;uniform bool useMirror;
+      void main(){
+        vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;
+        vec2 q=wp.xz;
+        float edge=min(30.-abs(q.x-180.),min(abs(abs(q.y)-110.)-6.,abs(q.y)-6.));
+        vec2 flow=vec2(.032,-.05)*clock;
+        vec2 currents=texture2D(wearB,q*vec2(.17,.041)+flow).gb+
+                      texture2D(wearB,q.yx*vec2(.104,.27)-flow*.64).bg-1.;
+        float ripple=sin(dot(q,vec2(3.1,1.7))+clock*1.86+currents.y*4.);
+        vec3 n=normalize(vec3(currents.x*.4+.048*ripple,1.,currents.y*.33));
+        vec3 r=reflect(ray,n);
+        vec3 sky=mix(vec3(.54,.67,.73),atmosphere(r),.64);
+        if(useMirror){
+          vec2 uv=gl_FragCoord.xy/viewSize;
+          sky=mix(sky,texture2D(reflection,clamp(vec2(uv.x,1.-uv.y)+currents*.094,.002,.998)).rgb,.73);
+        }
+        float glint=pow(max(0.,dot(r,sun)),85.);
+        float shoal=1.-smoothstep(.25,3.,edge+currents.y);
+        vec3 water=mix(vec3(.021,.196,.26),vec3(.088,.44,.43),shoal);
+        float rim=1.-clamp(-dot(n,ray),0.,1.);
+        water=mix(water,sky,.13+.59*rim*rim);
+        water+=glint*vec3(1.,.77,.47)*(1.-cloud);
+        water+=shoal*smoothstep(.38,.67,currents.x+.34*ripple)*.46;
+        gl_FragColor=vec4(air(grade(water),ray,d),1.);
+      }`
+  })
+}
+
+// Extrude cables in camera space. A one-pixel skirt integrates subpixel
+// coverage without a depth bias or any geometry through the parapets.
+function staysB(w,segments){
+  const p=[],other=[],side=[];
+  for(const [a,b] of segments){
+    for(const k of [0,1,2,2,1,3]){
+      p.push(...(k&2?b:a));other.push(...(k&2?a:b));side.push((k&1?1:-1)*(k&2?-1:1))
+    }
+  }
+  const g=w.own(new T.BufferGeometry());
+  for(const [key,data,n] of [['position',p,3],['other',other,3],['sideB',side,1]])g.setAttribute(key,new T.Float32BufferAttribute(data,n));
+  const mat=w.own(new T.ShaderMaterial({
+    transparent:true,depthWrite:false,forceSinglePass:true,side:T.DoubleSide,fog:true,
+    uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),heightB:{value:540},weatherB:environment.lit.uniforms.frontWeather},
+    vertexShader:`
+      #include <fog_pars_vertex>
+      uniform float heightB;attribute vec3 other;attribute float sideB;
+      varying float lateral;
+      void main(){
+        vec4 mvPosition=modelViewMatrix*vec4(position,1.);
+        vec3 q=(modelViewMatrix*vec4(other,1.)).xyz;
+        vec2 t=mvPosition.xy*q.z-q.xy*mvPosition.z;
+        float pixel=2.*abs(mvPosition.z)/(heightB*projectionMatrix[1][1]);
+        lateral=sideB*sign(other.y-position.y)*(.09+pixel);
+        mvPosition.xy+=vec2(-t.y,t.x)*sideB*(.09+pixel)/max(length(t),.00001);
+        gl_Position=projectionMatrix*mvPosition;
+        #include <fog_vertex>
+      }`,
+    fragmentShader:`
+      #include <fog_pars_fragment>
+      uniform vec4 weatherB;varying float lateral;
+      void main(){
+        float f=max(.0001,fwidth(lateral));
+        float coverage=clamp((.09-abs(lateral))/f+.5,0.,min(1.,.18/f));
+        gl_FragColor=vec4(vec3(.84,.8,.69)*(1.-.59*weatherB.z),coverage);
+        #include <fog_fragment>
+      }`
+  }));
+  const o=new T.Mesh(g,mat);
+  o.onBeforeRender=()=>{mat.uniforms.heightB.value=cv.height};scene.add(o)
+}

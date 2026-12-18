@@ -364,6 +364,18 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
       for(let n=0;n<6;n++)pipe(x,1.64+n*.56,z,1.24,.14,n===4?yellow:steel)
     }
   }
+  // Steam and return mains at truss height, mounted on the press line.
+  for(const k of [-1,1]){
+    for(let j=0;j<3;j++){
+      const x=40+k*(7.11+j*.36);
+      beam([x,6.65,-80.8],[x,6.65,-59.2],.21,j===1?fire:grey);
+      for(let i=0;i<7;i++)box(x,6.65,-79+i*3,.27,.27,.13,slate)
+    }
+    for(const z of [-79.2,-74.6,-65.4,-60.8]){
+      box(40+9*k,6.5,z,4.42,.12,.22,slate);
+      for(const j of [0,1,2])box(40+9*k,.52+j*.38,z,.72,.13,.72,yellow)
+    }
+  }
   sign(40,5,-58.72,10,1.85,'09  /  FOUNDRY','#9e3719','#fff');
   sign(27.72,4.55,-70,7,1.25,'09  FOUNDRY','#902a11','#fff',-PI/2);
   sign(51.72,4.55,-70,7,1.25,'LINE    /   04','#1c394d','#fff',-PI/2);
@@ -437,6 +449,14 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     for(let k=-2;k<=2;k++){
       box(x,4.73,-105+k*2.4,7.4,.37,.45,grey);
       emit(x,3.5,-105+k*2.4,7.12,.35,1.95,amber)
+    }
+    // Shallow shelving in the opaque distribution shed fronts.
+    for(const z of [-109,-106,-103,-100]){
+      box(x-j*3.54,1.56,z,.12,3.12,.11,fire);
+      for(let shelf=0;shelf<3;shelf++){
+        box(x-j*3.56,.19+shelf,z,.21,.09,2.95,grey);
+        for(let slot=-1;slot<=1;slot++)box(x-j*3.52,.56+shelf,z+slot*.9,.14,.63,.78,slot===shelf?0x967451:steel)
+      }
     }
     box(x,1.67,-98.86,5.81,3.39,.3,steel);
     sign(x,3.96,-98.77,4,.95,j<0?'06  /  A':'06  /  B','#2c362e','#ffe189');

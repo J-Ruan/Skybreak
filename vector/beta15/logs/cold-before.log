@@ -1,0 +1,5 @@
+GL ERROR 12-bridge [['batch 290,163,,Mesh,PlaneGeometry,ShaderMaterial,0,0,-67,.19,.043),step(0.,q.x));\n        reflectedLamp+=runway8*guide8*night*(.16+wet*.45)*smoothstep(.12,.63,mid);\n        gl_FragColor=vec4(air(grade(color)+lampGlow(ray,d)+reflectedLamp,ray,d),1.);\n      },-1', 1282], ['batch 290,163,,Mesh,PlaneGeometry,ShaderMaterial,0,0,-67,.19,.043),step(0.,q.x));\n        reflectedLamp+=runway8*guide8*night*(.16+wet*.45)*smoothstep(.12,.63,mid);\n        gl_FragColor=vec4(air(grade(color)+lampGlow(ray,d)+reflectedLamp,ray,d),1.);\n      },-1', 1282]]
+12-bridge [1113, 626] [0]
+WebGL [.WebGL-0x165c04ad5200] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+WebGL [.WebGL-0x165c04ad5200] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+FAILED ['12-bridge']

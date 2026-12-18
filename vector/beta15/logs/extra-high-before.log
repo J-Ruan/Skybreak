@@ -1,0 +1,12 @@
+09-workshop [1113, 626] [0]
+10-road [1113, 626] [0]
+11-fan [1113, 626] [0]
+GL ERROR 12-bridge [['draw 290x163', 1282], ['draw 290x163', 1282]]
+12-bridge [1113, 626] [0]
+WebGL [.WebGL-0x71400ce4c00] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+WebGL [.WebGL-0x71400ce4c00] GL_INVALID_OPERATION: glDrawElements: Feedback loop formed between Framebuffer and active Texture.
+13-port [1113, 626] [3]
+14-shore [1113, 626] [2]
+15-town [1113, 626] [0]
+16-hall [1113, 626] [0]
+FAILED ['12-bridge']

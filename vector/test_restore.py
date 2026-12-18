@@ -31,6 +31,7 @@ with sync_playwright() as pw:
   t.set_input_files('#importFile',dict(name='backup.json',mimeType='application/json',buffer=blob))
  def apply(blob):
   click('journal');upload(blob);click('confirm')
+  if js("!!document.querySelector('[data-stock=replace]')"):click('replace')
   t.wait_for_selector('.veil',state='detached')
   assert js('manifest.data.stock.length===4&&manifest.data.coins===10000')
  click('journal');upload(old);click('cancel')
@@ -42,7 +43,7 @@ with sync_playwright() as pw:
  export=download('[data-stock=download]')
  click('return')
  for i in range(2):apply(export)
- print('PASS read-only export, cross-origin V1 import, cancel, V1 repeat refused, V2 replace x2',flush=True)
+ print('PASS read-only export, cross-origin V1 import, cancel, V1 repeat refused, V3 replace x2',flush=True)
  click('close')
  assert js("""async()=>{
   const ids=manifest.data.stock.map(o=>o.pid);

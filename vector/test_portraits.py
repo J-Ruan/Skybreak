@@ -5,7 +5,7 @@ from sys import argv
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parent
-folder=root/'phase6'/'portrait'
+folder=root/'phase7'/'portrait'
 folder.mkdir(exist_ok=True,parents=True)
 url='https://portrait.test/base'
 errors=[]

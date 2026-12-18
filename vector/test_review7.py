@@ -29,7 +29,7 @@ with sync_playwright() as pw:
           duplicatePID:d=>{let o=mint('aid',1);d.stock=[o,o]}
         })){
             const d=structuredClone(manifest.data);patch(d);
-            try{manifest.preview(JSON.stringify(d));results[field]='accepted'}catch(e){results[field]='rejected'}
+            try{manifest.preview(d.version===3?archive.pack(d):JSON.stringify(d));results[field]='accepted'}catch(e){if(d.version===3&&field.startsWith('impossible')&&!e.message.includes('stats[0].'))throw e;results[field]='rejected'}
         }
         return results
     }"""))

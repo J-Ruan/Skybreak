@@ -165,9 +165,11 @@ with sync_playwright() as pw:
  before=js('manifest.backup()')
  for i in range(20):
   values=js("""async()=>{
+   await dossier.open();dossier.close();
    await depot.open();depot.back();
    await depot.open(true);depot.back();
    if(!manifest.held&&state==='menu')for(const mode of ['range','team','raid','classic'])await nextMode(mode);
+   await dossier.open(6);dossier.close();
    if(manifest.held||s.skill||input.fire||shots.length||flights.length||p.shot||modal.open||pouch.open||document.pointerLockElement||state!=='menu')throw Error('cleanup');
    return frame6()
   }""")

@@ -44,9 +44,9 @@ with sync_playwright() as pw:
   u.evaluate('manifest.free()')
   assert js('manifest.acquire()') and not u.evaluate('manifest.acquire()')
   js('manifest.free()');u.close()
-  print('PASS test 5 and 6 mutual exclusion')
+  print('PASS test 5 and 7 mutual exclusion')
  assert js("""async()=>{
-   const q=quoteDeal({op:'buy',key:'w9'}),raw=manifest.backup(),key='skybreak.manifest.2';
+   const q=quoteDeal({op:'buy',key:'w9'}),raw=manifest.backup(),key='skybreak.manifest.3';
    const store=Storage.prototype.setItem,get=Storage.prototype.getItem;
    const snap=localStorage.getItem(key);let mismatch=false,failed=false;
    Storage.prototype.setItem=function(k,v){store.call(this,k,v);mismatch=k===key&&v!==snap};

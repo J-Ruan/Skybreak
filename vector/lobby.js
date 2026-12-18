@@ -34,7 +34,7 @@ const lobby=(()=>{
     for(const b of $$('#navigation [data-base]'))b.classList.toggle('chosen',b.dataset.base===(gallery?'roles':'base'));
     dossier.hud(d,gallery);
     const a=d.last;
-    $('#dock').innerHTML=action('report',a?'上次'+a.reason+'　综合 '+signed(a.total??a.net-(a.fee||0)):'黑潮港　/　07　基地简报')+
+    $('#dock').innerHTML=error?action('retry3d','重试 3D')+action('store','档案救援')+'<span>'+error+'</span>':action('report',a?'上次'+a.reason+'　综合 '+signed(a.total??a.net-(a.fee||0)):'风暴港　/　0VERSION_NUMBER　基地简报')+
       action('inbox','待接收 '+d.inbox.length+(a?.claims?.length?' · 保险 '+a.claims.length:''))+
       '<span>'+escapeText(note||error||(!ready?'正在检查存储':manifest.status()))+'</span>'+action('motion',pref.reduced?'低动态':'标准动态');
     stamp=[index,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join()
@@ -78,6 +78,7 @@ const lobby=(()=>{
     if(state!=='menu')return;
     Sound.unlock();Sound.cue('click');if(!cool)cool=performance.now()+19000;
     const {id,cfg}=selected();
+    if(k==='retry3d'){error='';initial=false;update();return}
     if(k==='base'||k==='roles')roster(k==='roles');
     else if(k.startsWith('role')){
       const i=+k.slice(-1);
@@ -97,7 +98,7 @@ const lobby=(()=>{
     else if(k==='archive')await dossier.open();
     else if(k==='report'){
       const a=manifest.data.last;
-      sheet('summary','港区基地　/　06','<p>黑潮撤离可使用实物，按 U 或点能力键。市场只用本地币。先到仓库的账单页导出快照。选「近看」查看干员，按方向键旋转和缩放，点枪进入工坊，点防具整备。</p>'+
+      sheet('summary','港区基地　/　0VERSION_NUMBER','<p>黑潮撤离可使用实物，按 U 或点能力键。市场只用本地币。先到仓库的账单页导出快照。选「近看」查看干员，按方向键旋转和缩放，点枪进入工坊，点防具整备。</p>'+
         (a?'<p>'+a.reason+'　'+signed(a.total??a.net-(a.fee||0))+'<br>带回旧物 '+(+a.old||0)+'　新物 '+(+a.found||0)+'　奖励 '+(+a.bonus||0)+'<br>折损 '+(+a.spent||0)+'　遗失 '+(+a.lost||0)+'　保费 '+(+a.fee||0)+'<br>保险返还 '+(+a.claims?.length||0)+' 件</p>':'')+btn('receive','仓库 / 备份',true)+btn('menu','返回'))
     }
   }

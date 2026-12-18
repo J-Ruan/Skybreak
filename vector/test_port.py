@@ -1,4 +1,5 @@
 """Run after build.py. Browser-native geometry, AI, offline UI and campaign checks."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright
@@ -19,7 +20,7 @@ with sync_playwright() as pw:
         constructor(...args){super(...args);window.gameAudio=this}
       }
     }''')
-    t.set_content((root / 'Skybreak.html').read_text())
+    t.set_content((root / 'Skybreak.html').read_text());enter8(t)
     js = t.evaluate
     t.set_default_timeout(90000)
     t.click('[data-do=mode-classic]')

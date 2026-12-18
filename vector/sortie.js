@@ -62,7 +62,7 @@ const sortie=(()=>{
   function receipt(result,extra={}){
     if(s.freeze)return s.freeze;
     const r=structuredClone(s.run);
-    Object.assign(r,{result,success:['撤离成功','胜利'].includes(result),excluded:failure.has(result),time:Date.now(),duration:round(s.time),
+    Object.assign(r,{result,success:['撤离成功','胜利'].includes(result),excluded:failure.has(result),time:Date.now(),duration:round(round(s.time*1000)/1000),elapsedMs:round(s.time*1000),
       used:s.skill?.used||0,points:s.score||0,...extra});
     if(s.team)Object.assign(r,{score:s.team.score.slice(),assists:s.team.me.assists,deaths:s.team.me.deaths});
     if(s.mode==='classic')r.waves=r.success?5:max(0,s.wave-1);

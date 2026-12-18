@@ -1,4 +1,5 @@
 """Check 3.5 gameplay, navigation and two full advance campaigns offline."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from sys import argv
@@ -18,7 +19,7 @@ with sync_playwright() as pw:
       window.seedCampaign=n=>{seed=n};
       Math.random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296
     }""")
-    t.set_content((root / 'Skybreak.html').read_text())
+    t.set_content((root / 'Skybreak.html').read_text());enter8(t)
     js = t.evaluate
     t.click('[data-do=mode-classic]')
     t.click('#deploy')

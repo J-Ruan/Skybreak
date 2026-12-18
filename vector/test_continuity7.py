@@ -1,4 +1,5 @@
 """Local file load, insured favorite through capacity overflow, reimport and retry."""
+from enter8 import enter8
 from test_bundle import root,which,sync_playwright
 from zipfile import ZipFile
 from tempfile import TemporaryDirectory
@@ -19,13 +20,13 @@ with sync_playwright() as pw, TemporaryDirectory() as temp:
  t.on('pageerror',lambda e:errors.append(e.stack))
  t.add_init_script("const raf=requestAnimationFrame.bind(window);requestAnimationFrame=f=>f.name==='loop'?0:raf(f)")
  try:
-  t.goto(url)
+  t.goto(url);enter8(t)
  except Exception as e:
   if 'ERR_BLOCKED_BY_ADMINISTRATOR' not in str(e):raise
   print('LIMIT Chromium policy blocks file://, supplying exact extracted bytes via offline route instead')
   url='https://extracted.test/Skybreak.html'
   t.route(url,lambda r:r.fulfill(body=html.read_bytes(),content_type='text/html; charset=utf-8'))
-  t.goto(url)
+  t.goto(url);enter8(t)
  assert js("manifest.refresh()")
  assert js("manifest.data.book.xp===0&&!manifest.memory")
  print('PASS unpacked offline ZIP identical',url.split(':')[0],html.stat().st_size,flush=True)
@@ -89,7 +90,7 @@ with sync_playwright() as pw, TemporaryDirectory() as temp:
   manifest.checkpoint([]);return ['PASS retry, insured body, pending, re-import, detachment and identity',pid]
  }""",json.dumps(sample)),flush=True)
  for i in range(2):
-  t.reload();assert js('manifest.refresh()')
+  t.reload();enter8(t);assert js('manifest.refresh()')
   data=js('manifest.data')
   assert data['last']['reason']=='中断放弃' and data['stats'][0]['uses']==3 and data['book']['serial']==2
   assert data['book']['reports'][0]['xp']==0

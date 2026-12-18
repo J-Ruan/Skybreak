@@ -1,4 +1,5 @@
 """Real lobby, offline. Select through the roster. Freeze only the clock for photos."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from sys import argv
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
    requestAnimationFrame=f=>f.name==='loop'&&document.querySelector('#front.live')?0:next(f)
  })()""")
  js=page.evaluate
- page.goto(url)
+ page.goto(url);enter8(page)
  page.wait_for_selector('#front.live')
  def snap(name):
   if '--capture' in argv:page.screenshot(path=folder/(name+'.jpg'),quality=96)

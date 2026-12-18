@@ -1,4 +1,5 @@
 """Unlocked fixture confined to this fresh browser. Real wardrobe, camera, audio and depot UI."""
+from enter8 import enter8
 from test_bundle import root,which,sync_playwright
 from sys import argv
 with sync_playwright() as pw:
@@ -13,7 +14,7 @@ with sync_playwright() as pw:
  t=c.new_page();errors=[]
  t.on('pageerror',lambda e:errors.append(e.stack))
  js=t.evaluate
- t.goto(url)
+ t.goto(url);enter8(t)
  def snap(name):
   if '--capture' in argv:t.screenshot(path=root/'phase7'/(name+'.jpg'),quality=94)
  def trigger(action):

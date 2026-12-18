@@ -1,4 +1,5 @@
 """Single renderer startup, frame timings and real Web Audio buffer playback."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from statistics import median
@@ -23,7 +24,7 @@ with sync_playwright() as pw:
   },true)
  })()""")
  js=t.evaluate
- t.goto(url,wait_until='domcontentloaded')
+ t.goto(url,wait_until='domcontentloaded');enter8(t)
  t.click('[data-base=roles]')
  t.wait_for_function("front.classList.contains('gallery')")
  print('DOM, trusted click, visible response (ms)',js('[baseDOM,first6,performance.now()]'),flush=True)

@@ -1,4 +1,5 @@
 """WebGL unavailable, synthetic storage faults, market cycles and full warehouse."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright
@@ -20,7 +21,7 @@ with sync_playwright() as pw:
     return kind.startsWith('webgl')?null:get.call(this,kind,...args)
    }
  }""".join(['(',')()']))
- t.goto(url)
+ t.goto(url);enter8(t)
  t.wait_for_function("document.querySelector('#dock').innerText.includes('3D 不可用')")
  t.click('#storageLink');t.click('[data-stock=journal]')
  with t.expect_download() as download:t.click('[data-stock=download]')
@@ -30,7 +31,7 @@ with sync_playwright() as pw:
  c.add_init_script("const frame6=requestAnimationFrame.bind(window);requestAnimationFrame=f=>f.name==='loop'?0:frame6(f)")
  t=c.new_page()
  js=t.evaluate
- t.goto(url)
+ t.goto(url);enter8(t)
  assert js("manifest.refresh()")
  try:
   old=check_output(['git','show','421f845:vector/Skybreak.html'],cwd=root)
@@ -95,7 +96,7 @@ with sync_playwright() as pw:
    return manifest.data.inbox.length===1&&manifest.data.stock.length===60
  }""")
  print('PASS voluntary drop exclusion, full warehouse overflow')
- t.reload()
+ t.reload();enter8(t)
  assert js("async()=>await manifest.refresh()&&manifest.data.inbox[0].key==='metal'")
  print('PASS pending item persisted across reload')
  b.close()

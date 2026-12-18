@@ -9,7 +9,7 @@ const clockText=n=>floor(max(0,ceil(n))/60)+':'+String(max(0,ceil(n))%60).padSta
 const signed=n=>n>0?'+'+n:String(n);
 const modeGuide='<p><b>港区基地</b>　拖动角色旋转，滚轮或双指缩放。也可用方向键。点枪进工坊，点防具进仓库。干员页可试用能力。撤离按 U 或点能力键，部署类再按一次确认，Esc 或取消键撤销。竞技、经典和标准试射无能力。</p><p><b>仓库与市场</b>　按编号认领实物，双击装备，选择两格合堆。工坊只存方案，仓库中补齐才装到自有枪。借用物与应急弹不可售。正式死亡、超时返还投保枪身或剩余防具。手填种子只做复试。换文件前到仓库的账单页导出备份。</p><p><b>黑潮撤离</b>　M 查看本局路线，L 使用终端，长按 F 搜箱。背包中借 / 获 / 自有代表来源。选中单件收藏或配件存入安全箱。进入绿圈按 F 或点接应，站立或蹲伏坚持 8 秒，可开火。离圈或被隔断要重新启动。刷新视为放弃。</p><p><b>团队竞技</b>　先取 40 分。青色菱形标记友方，按住 Tab 看战报，阵亡按 B 切换下次配置。无友伤，保护开枪即消失。</p><p><b>训练靶场</b>　B 试装，Tab 看命中报告。可调距离、防具和遮挡，保存样本后换装对照。保存蓝图须手动点选。</p>';
 function syncMode(){
-  if(!$('#modes').children.length)$('#modes').innerHTML='<strong>行动选择　 /　 06</strong>'+Object.entries(modeList).map(([k,[title,desc]],i)=>
+  if(!$('#modes').children.length)$('#modes').innerHTML='<strong>行动选择　 /　 '+String(VERSION_NUMBER).padStart(2,'0')+'</strong>'+Object.entries(modeList).map(([k,[title,desc]],i)=>
     '<button data-do="mode-'+k+'"><i></i><span><b>'+title+'</b><small>'+desc+'</small></span></button>').join('');
   for(const b of $$('#modes button'))b.setAttribute('aria-pressed',b.dataset.do==='mode-'+menuMode);
   $('#start b').textContent=modeList[menuMode][2];

@@ -1,4 +1,5 @@
 """Isolated test 5 snapshot, atomic quotes, contention and migration."""
+from enter8 import enter8
 import json
 from pathlib import Path
 from shutil import which
@@ -13,10 +14,10 @@ with sync_playwright() as pw:
  c.add_init_script('const nextFrame=requestAnimationFrame.bind(window);requestAnimationFrame=f=>f.name==="loop"?0:nextFrame(f)')
  t=c.new_page()
  js=t.evaluate
- t.goto(url)
+ t.goto(url);enter8(t)
  def seed(snapshot=old):
   js("""s=>{localStorage.clear();localStorage.setItem('skybreak.manifest.1',JSON.stringify(s))}""",snapshot)
-  t.reload()
+  t.reload();enter8(t)
   assert js('manifest.refresh()')
   return js('manifest.data')
  d=seed()
@@ -32,7 +33,7 @@ with sync_playwright() as pw:
  big={**old,'stock':[dict(old['stock'][2],pid='v'+str(i)) for i in range(68)],'flight':dict(id='a',before=10000,stake=0,safe=[old['stock'][3]])}
  d=seed(big)
  assert len(d['inbox'])==9 and not d['flight'] and d['last']['reason']=='中断放弃'
- t.reload()
+ t.reload();enter8(t)
  assert js("manifest.refresh()") and js("manifest.data.inbox.length") == 9
  assert js("""async()=>{
    const d=manifest.data;
@@ -44,7 +45,7 @@ with sync_playwright() as pw:
  print('PASS legacy interruption, overflow, expansion and claim')
  seed({**old,'stock':[dict(old['stock'][0],mods={}),old['stock'][3]]})
  u=c.new_page()
- u.goto(url)
+ u.goto(url);enter8(u)
  assert u.evaluate("manifest.refresh()")
  for page in [t,u]:page.evaluate("window.sale=quoteDeal({op:'sell',pid:manifest.data.stock[1].pid})")
  assert js('confirmDeal(sale).then(d=>d.coins)')==13000
@@ -77,7 +78,7 @@ with sync_playwright() as pw:
    if(manifest.data.returns.length!==1)return false;
    manifest.recover();manifest.recover();home();return true
  }""")
- t.reload()
+ t.reload();enter8(t)
  assert js("""async()=>{
    await manifest.refresh();const d=manifest.data,w=d.stock.filter(o=>o.mods);
    if(w.length!==1||w[0].rounds||w[0].mods.sight||d.coins!==11000||d.stock.length!==3)return false;
@@ -100,7 +101,7 @@ with sync_playwright() as pw:
   }""",point)
   t.wait_for_function("panel==='error'")
   for _ in range(2):
-   t.reload()
+   t.reload();enter8(t)
    assert js("manifest.refresh()")
    assert js("manifest.data.stock")==old['stock'] and js("manifest.data.coins===10000&&!manifest.data.flight&&!manifest.data.stats[0].runs")
   print('PASS loading failure',point,'2 reloads')

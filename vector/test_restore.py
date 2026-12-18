@@ -1,4 +1,5 @@
 """Offline migration helper, UI confirmations, claim race and dual weapon round trip."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright
@@ -24,7 +25,7 @@ with sync_playwright() as pw:
   with t.expect_download() as result:t.click(btn)
   return result.value.path().read_bytes()
  assert download('#export')==old
- t.goto(game)
+ t.goto(game);enter8(t)
  js('depot.open()')
  def click(k):t.click('[data-stock="'+k+'"]')
  def upload(blob):
@@ -58,7 +59,7 @@ with sync_playwright() as pw:
   await confirmDeal(q);await pay6({op:'sort'});
   return quoteDeal({op:'fill',slot:1}).delta===0&&manifest.data.kit[0]===ids[0]
  }""")
- u=c.new_page();u.goto(game)
+ u=c.new_page();u.goto(game);enter8(u)
  assert u.evaluate('manifest.refresh()')
  for page in [u,t]:page.evaluate("window.q6=quoteDeal({op:'policy',pid:manifest.data.kit[0]})")
  js('confirmDeal(q6)')
@@ -81,7 +82,7 @@ with sync_playwright() as pw:
   p.hp=0;tick(.01);if(manifest.data.last.reason!=='阵亡')throw Error('death');
   home()}""")
  assert u.evaluate('manifest.refresh()')
- t.reload()
+ t.reload();enter8(t)
  assert js("manifest.refresh()")
  assert js("""ids=>{
   const {stock}=manifest.data,a=stock.find(o=>o.pid===ids[0]),b=stock.find(o=>o.pid===ids[1]);
@@ -107,7 +108,7 @@ with sync_playwright() as pw:
   }
   return G.safe.length===3&&manifest.data.flight.safe.length===3
  }""")
- t.reload()
+ t.reload();enter8(t)
  assert js("manifest.refresh()")
  assert js("manifest.data.last.reason==='中断放弃'&&manifest.data.stock.length===6&&manifest.data.safeSize===3")
  print('PASS invalid quantities, third safe slot and interrupted recovery')

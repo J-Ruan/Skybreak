@@ -157,7 +157,7 @@ const dossier=(()=>{
   function render(keep=false){
     const d=db(),b=book(),prev=keep?$('.paper7')?.scrollTop||0:0;
     const body=[()=>overview(d,b),()=>stories(b),()=>daily(b),()=>feats(b),()=>armory(b),()=>crew(d,b),()=>history(b),()=>storage(d,b)][tab]();
-    sheet('archive','', '<section class="files7"><header>'+badge(b.gear.badge)+'<div><small>SKYBREAK　/　07</small><strong>云港档案</strong></div><span>Lv.'+career.level(b.xp)+'　'+b.xp+' XP　◈ '+money(d.coins)+'</span>'+actionBtn('close','返回基地 ×')+'</header>'+
+    sheet('archive','', '<section class="files7"><header>'+badge(b.gear.badge)+'<div><small>SKYBREAK　/　0VERSION_NUMBER</small><strong>云港档案</strong></div><span>Lv.'+career.level(b.xp)+'　'+b.xp+' XP　◈ '+money(d.coins)+'</span>'+actionBtn('close','返回基地 ×')+'</header>'+
       '<nav>'+nav.map((name,i)=>actionBtn('tab:'+i,name,i===tab)).join('')+'</nav><div class="paper7">'+body+'</div>'+
       (confirm?'<div class="filequote">'+tile('确认购买',confirm.label,'<p>'+txt(confirm.lines.join(' · '))+'</p>'+actionBtn('cancel','取消')+actionBtn('buy','支付 '+(-confirm.delta),true))+'</div>':'')+
       '<footer><span>'+txt(note||(career.day()<b.daily.key?'本地时间回拨 · 已冻结新日刷新':manifest.status()))+'</span>'+actionBtn('claim:all','全部领取　'+career.prizes(b).length,true)+'</footer></section>');

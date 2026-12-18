@@ -1,4 +1,5 @@
 """Persistent browser origin, offline routed HTML and mocked failures."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright
@@ -15,7 +16,7 @@ with sync_playwright() as pw:
         page=context.new_page()
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('request',lambda e:errors.append(e.url[:60]) if e.url!=url else None)
-        page.goto(url)
+        page.goto(url);enter8(page)
         return page
     t=fresh()
     js=t.evaluate
@@ -102,13 +103,13 @@ with sync_playwright() as pw:
       Storage.prototype.setItem=save;if(storeSmall())return false;
       return manifest.data.flight.safe.length===1
     }""")
-    t.reload()
+    t.reload();enter8(t)
     js("outfit()")
     assert js("manifest.data.last.reason==='中断放弃'&&manifest.data.stock.some(o=>o.key==='file')")
     js("manifest.free();localStorage.setItem('skybreak.manifest.3','{!')")
-    t.reload()
+    t.reload();enter8(t)
     assert js("async()=>await manifest.acquire()&&manifest.status().includes('损坏')&&localStorage.getItem('skybreak.manifest.3')==='{!'")
-    t.reload()
+    t.reload();enter8(t)
     assert js("""async()=>{
       Object.defineProperty(window,'localStorage',{get(){throw Error()}});
       if(!await manifest.acquire())return false;

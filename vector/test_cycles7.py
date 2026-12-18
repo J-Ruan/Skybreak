@@ -1,4 +1,5 @@
 """20 recorded raids through dossier, warehouse and report on one live renderer."""
+from enter8 import enter8
 from test_bundle import root,sync_playwright,which
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=which('chromium'))
@@ -26,7 +27,7 @@ with sync_playwright() as pw:
   };
   window.gauges7=()=>[regs.size,voices,started]
  })()""")
- t.goto(url)
+ t.goto(url);enter8(t)
  js=t.evaluate
  js("""async()=>{
    await manifest.refresh();

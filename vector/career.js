@@ -79,9 +79,9 @@ const career=(()=>{
       papers:b.secret.docs.length,lab:+b.secret.lab,vault:+b.secret.vault});
     if(!r)return;
     for(const [key,value] of Object.entries({heads:r.heads,streak:r.streak,assist:r.assists,
-      wave:+(r.mode==='classic'&&r.tactical&&r.success),search:r.boxes.length,bestRun:b.chain}))
+      wave:+(r.mode==='classic'&&r.tactical&&r.success),search:r.mode==='raid'?r.boxes.length:0,bestRun:b.chain}))
       q[key]=max(q[key]||0,value);
-    for(const [key,value] of Object.entries({boxes:r.boxes.length,haul:r.haul,wins:+(r.mode==='raid'&&r.success),team:+(r.mode==='team'&&r.success)}))
+    for(const [key,value] of Object.entries({boxes:r.mode==='raid'?r.boxes.length:0,haul:r.haul,wins:+(r.mode==='raid'&&r.success),team:+(r.mode==='team'&&r.success)}))
       q[key]=(q[key]||0)+value
   }
   function addXP(b,n){b.xp=min(threshold(30),b.xp+n)}
@@ -102,7 +102,7 @@ const career=(()=>{
         const a=b.crew[r.operator];r.agentXP=20+20*(+r.success)+5*min(2,r.used);
         a.xp=min(600,a.xp+r.agentXP);if(r.success)a.wins++;
         if(r.challenge){
-          if(r.success&&r.boxes.length>=3&&r.duration<=180){
+          if(r.success&&r.boxes.length>=3&&(r.elapsedMs??r.duration*1000)<=180000){
             b.awards.sprint=1;r.changes.push('挑战航线 · 限时达成，解锁称号')
           }else r.changes.push('挑战航线 · 需 180 秒内搜三箱并撤离')
         }
@@ -151,7 +151,7 @@ const career=(()=>{
       if(done.length===3)list.push({id:'d'+a.key+'-all',name:'全勤',coins:100})
     }
     for(const [id,,,mode,n,key,name] of feats)if(b.awards[key]>=n)list.push({id:'a-'+id,name});
-    return list.filter(o=>!b.claims[o.id])
+    return [...new Map(list.filter(o=>!b.claims[o.id]).map(o=>[o.id,o])).values()]
   }
   function claim(d,id){
     const b=d.book;
@@ -159,6 +159,7 @@ const career=(()=>{
     const due=prizes(b).filter(o=>o.id===id||id==='all');
     if(!due.length)throw Error('已领取或条件未满足');
     for(const v of due){
+      if(b.claims[v.id])throw Error('重复的领取编号');
       b.claims[v.id]=true;addXP(b,v.xp||0);d.coins+=v.coins||0;
       manifest.log(d,'领取 '+v.name+(v.xp?' +'+v.xp+' XP':''),1,v.coins||0,v.id)
     }

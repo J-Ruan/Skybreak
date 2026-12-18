@@ -1,4 +1,5 @@
 """Cross-tab Web Locks, cold recovery, quota and readback fault injection.
+from enter8 import enter8
 Only isolated Chromium storage. The synthetic samples contain no user data."""
 from test_bundle import root,which,sync_playwright
 import json
@@ -12,7 +13,7 @@ with sync_playwright() as pw:
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
  js=t.evaluate
- t.goto(url)
+ t.goto(url);enter8(t)
  v2=json.loads((root/'phase7/test6.json').read_text())
  def seed(raw,k=3):
   js("""([x,k])=>{localStorage.clear();localStorage.setItem('skybreak.manifest.'+k,x);
@@ -20,7 +21,7 @@ with sync_playwright() as pw:
    localStorage.setItem('skybreak.workshop',JSON.stringify({version:1,plans:{'3-1':{sight:'dot'}},active:{3:{sight:'x4'}},auto:true}));
    localStorage.setItem('skybreak.team',JSON.stringify({result:'胜利',score:[30,15],kills:18,assists:3,deaths:8}))
   }""",[raw,k])
-  t.reload()
+  t.reload();enter8(t)
   return js("manifest.refresh()")
  for raw in ['{xxx','{"version":4,"schemaVersion":4}','{"version":3,"rev":-1}']:
   assert not seed(raw)
@@ -36,7 +37,7 @@ with sync_playwright() as pw:
  assert d['stock']==full['stock'] and d['last']['reason']=='中断放弃' and d['book']['xp']==0
  assert d['settings']['gearBest']==[234,221,0] and d['team']['kills']==18 and d['workshop']['active']['3']['sight']=='x4'
  js("localStorage.setItem('skybreak.workshop','{}');localStorage.setItem('skybreak.v1','{}');localStorage.removeItem('skybreak.team')")
- t.reload();assert js("manifest.refresh()");assert json.loads(js('manifest.backup()'))==d
+ t.reload();enter8(t);assert js("manifest.refresh()");assert json.loads(js('manifest.backup()'))==d
  print('PASS V2 full 120 + 3 pending + 1 safe, 90→120 fixture, legacy settings and workshop and team, interrupt exactly once')
  assert seed(json.dumps(v2),2)
  print(js("""async()=>{
@@ -65,7 +66,7 @@ with sync_playwright() as pw:
    check(JSON.parse(previous).book.story===0,'prior');
    return ['PASS invalid imports, quota on claim and import, prior preserved',corrupt.length]
  }"""),flush=True)
- other=c.new_page();other.goto(url)
+ other=c.new_page();other.goto(url);enter8(other)
  assert other.evaluate("manifest.refresh()")
  # Concurrent attempts against the same revision, with the old lock explicitly held first.
  assert js("manifest.acquire()")
@@ -123,9 +124,9 @@ with sync_playwright() as pw:
    manifest.check(d);const bytes=archive.size(archive.pack(d));guard7(bytes<1048576,'space');
    return ['PASS mixed',1000,grants,d.book.xp,d.coins,d.book.serial,d.history.length,d.book.reports.length,'bytes',bytes,'ms mean/max/total',sum/1000,slow,performance.now()-t]
  }"""),flush=True)
- t.reload();assert js('manifest.refresh()') and js('manifest.data.book.serial===1002')
+ t.reload();enter8(t);assert js('manifest.refresh()') and js('manifest.data.book.serial===1002')
  js("localStorage.setItem(manifest.key,'{broken')")
- t.reload();assert not js('manifest.refresh()')
+ t.reload();enter8(t);assert not js('manifest.refresh()')
  assert js("""async()=>{
    const d=manifest.check(JSON.parse(localStorage.getItem(manifest.priorKey)));
    await manifest.restore(d,manifest.data.rev);

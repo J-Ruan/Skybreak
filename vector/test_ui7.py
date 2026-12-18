@@ -1,4 +1,5 @@
 """Real UI, touch emulation and same-origin upgrade on the exact uploaded HTML."""
+from enter8 import enter8
 from test_bundle import root,which,sync_playwright
 from sys import argv
 from subprocess import check_output
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
  t.tap('.tile');snap('before')
  old=js("manifest.data.stock")
  src=(root/'Skybreak.html').read_bytes()
- t.reload();js('depot.open()')
+ t.reload();enter8(t);js('depot.open()')
  t.tap('.tile');snap('after')
  assert js("manifest.data.stock")==old
  t.tap('[data-stock=close]')

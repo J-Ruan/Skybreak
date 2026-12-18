@@ -1,4 +1,5 @@
 """Repeated mode transitions on one renderer and regular touch controls."""
+from enter8 import enter8
 from test_bundle import bundle,root
 from sys import argv
 from playwright.sync_api import sync_playwright
@@ -68,7 +69,7 @@ with sync_playwright() as pw:
         errors=[]
         t.on('pageerror',lambda e:errors.append(str(e)))
         t.on('request',lambda e:errors.append(e.url[:80]))
-        t.set_content((root/'Skybreak.html').read_text())
+        t.set_content((root/'Skybreak.html').read_text());enter8(t)
         js=t.evaluate
         js("()=>{const f=requestAnimationFrame.bind(window);requestAnimationFrame=fn=>fn.name==='loop'?0:f(fn)}")
         if '--capture' in argv:t.screenshot(path=str(root/'phase5'/('touch'+str(w)+'.jpg')),quality=93)

@@ -1,4 +1,5 @@
 """Controlled failures and task protection. Use only disposable browser profiles."""
+from enter8 import enter8
 from playwright.sync_api import sync_playwright
 from shutil import which
 from pathlib import Path
@@ -13,7 +14,7 @@ with sync_playwright() as pw:
  c.route(url,lambda r:r.fulfill(content_type='text/html; charset=utf-8',body=(root/'Skybreak.html').read_bytes()))
  t=c.new_page()
  js=t.evaluate
- t.goto(url)
+ t.goto(url);enter8(t)
  js("""async()=>{
    requestAnimationFrame=()=>{};build();live=true;
    if(!await manifest.acquire())throw Error('lease');
@@ -34,7 +35,7 @@ with sync_playwright() as pw:
   prepare=async()=>{throw Error('injected')};modeAction('launchRaid')
  }""")
  t.wait_for_function("panel==='error'")
- t.reload()
+ t.reload();enter8(t)
  js("outfit()")
  print('reopen',js("manifest.data.stock.map(o=>o.rounds||o.key)"),flush=True)
  assert js("manifest.data.stock.some(o=>o.rounds===17)")== (not before)

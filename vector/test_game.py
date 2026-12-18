@@ -1,4 +1,5 @@
 """Run after build.py with Playwright and Chromium installed. No network needed."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from zipfile import ZipFile
@@ -16,7 +17,7 @@ with sync_playwright() as pw:
     page.on('request', lambda request: errors.append(request.url[:80]))
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('console', lambda event: errors.append(event.text[:500]) if event.type == 'error' else None)
-    page.set_content(html.decode())
+    page.set_content(html.decode());enter8(page)
     page.evaluate('document.fonts.ready')
     page.click('[data-do=mode-classic]')
     page.click('[data-do=arcade]')

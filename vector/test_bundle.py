@@ -1,4 +1,5 @@
 """Offline harness. A separate clock lets tests drive the 10 ms simulation."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from contextlib import contextmanager
@@ -30,7 +31,7 @@ def bundle():
             return start.apply(this,args)
           }
         }""")
-        page.set_content((root/'Skybreak.html').read_text())
+        page.set_content((root/'Skybreak.html').read_text());enter8(page)
         page.evaluate("""()=>{
           const frame=requestAnimationFrame.bind(window);
           requestAnimationFrame=fn=>fn.name==='loop'?0:frame(fn);

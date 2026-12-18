@@ -1,0 +1,7 @@
+{"case": "startup-old", "observed": {"start": "选择出发装备", "button": false, "base": false, "label": "行动选择　 /　 05\n黑潮撤离\n10 分钟"}}
+{"case": "startup-seven", "observed": {"start": "选择出发装备", "button": true, "base": true, "label": "行动选择　 /　 08\n黑潮撤离\n10 分钟"}}
+{"case": "dailyPrevious", "observed": {"accepted": false, "error": "book.previous.until 数据异常"}}
+{"case": "classicSearch", "observed": {"mode": "classic", "boxes": ["L9", "L4", "L3", "Z0", "Z1"], "eligible": "raid", "available": [], "cumulative": 0}}
+{"case": "challenge", "observed": [{"time": 179.99, "shown": 180, "earned": true}, {"time": 180, "shown": 180, "earned": true}, {"time": 180.01, "shown": 180, "earned": false}, {"time": 180.49, "shown": 180, "earned": false}, {"time": 180.51, "shown": 181, "earned": false}]}
+{"case":"classic20","observed":"PASS raid-only and invalid dates"}
+{"case": "pageErrors", "observed": []}

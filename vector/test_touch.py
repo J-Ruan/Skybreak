@@ -1,4 +1,5 @@
 """Offline touch emulation. Use the actual buttons and check their hit targets."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright
@@ -11,7 +12,7 @@ with sync_playwright() as pw:
         errors = []
         t.on('pageerror', lambda e: errors.append(str(e)))
         t.on('console', lambda e: errors.append(e.text[:300]) if e.type == 'error' else None)
-        t.set_content(html)
+        t.set_content(html);enter8(t)
         js = t.evaluate
         js('document.fonts.ready')
         assert js("""()=>{

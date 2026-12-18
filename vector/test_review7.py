@@ -1,4 +1,5 @@
 """Run from the baseline vector/ directory. Only a new offline test profile is used."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright
@@ -17,7 +18,7 @@ with sync_playwright() as pw:
     errors=[]
     t.on('pageerror',lambda e:errors.append(str(e)))
     js=t.evaluate
-    t.goto(url)
+    t.goto(url);enter8(t)
     assert js("manifest.refresh()")
     log('preview',js("""()=>{
         const results={};
@@ -61,7 +62,7 @@ with sync_playwright() as pw:
         const saved=manifest.checkpoint([]);
         return {used,saved,localUses:s.skill.used,stats:manifest.data.stats[0]}
     }"""))
-    t.reload()
+    t.reload();enter8(t)
     assert js('manifest.refresh()')
     log('afterReload', js("({reason:manifest.data.last.reason,stats:manifest.data.stats[0],flight:!!manifest.data.flight})"))
     log('pageErrors',errors)

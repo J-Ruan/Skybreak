@@ -1,4 +1,5 @@
 """Local offline render and input harness. Profiles and selected gear are disposable."""
+from enter8 import enter8
 from pathlib import Path
 from shutil import which
 from zipfile import ZipFile
@@ -31,7 +32,7 @@ with sync_playwright() as pw:
   t.on('request',lambda request:errors.append(request.url[:120]) if request.url!=url else None)
   t.on('pageerror',lambda e:errors.append(e.stack))
   t.on('console',lambda e:errors.append(e.text[:400]) if e.type=='error' else None)
-  t.goto(url)
+  t.goto(url);enter8(t)
   t.wait_for_function("front.classList.contains('live')")
   print('offline',width,height,t.evaluate('[ready6,performance.now(),display.info.render.calls]'),flush=True)
   return t

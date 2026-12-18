@@ -1,4 +1,5 @@
 """UI, deterministic formal draw, real 10 ms controls and collision, cross-origin restore."""
+from enter8 import enter8
 from test_bundle import root,which,sync_playwright
 from sys import argv
 import json
@@ -24,7 +25,7 @@ with sync_playwright() as pw:
   c.route(url,lambda r:r.fulfill(content_type='text/html; charset=utf-8',body=(root/'Skybreak.html').read_bytes()))
   t=c.new_page();t.on('pageerror',lambda e:errors.append(str(e)))
   t.on('console',lambda e: print(e.text[:180]) if e.type=='warning' and not 'WebGL' in e.text and 'deprecated' not in e.text else None)
-  t.set_default_timeout(12000);t.goto(url)
+  t.set_default_timeout(12000);t.goto(url);enter8(t)
   return t
  t=page('old')
  def js(*args):return t.evaluate(*args)
@@ -44,7 +45,7 @@ with sync_playwright() as pw:
   print(goal,d['result'],d['time'],d['hp'],d['at'],d['msg'],flush=True)
   return d
  js("s=>localStorage.setItem('skybreak.manifest.2',s)",blob)
- t.reload();load()
+ t.reload();enter8(t);load()
  print('migration',js('[manifest.status(),manifest.data.rev,pref.quality]'),errors,flush=True)
  assert js("manifest.data.migrated&&manifest.data.capacity===90&&manifest.data.safeSize===3&&manifest.data.book.xp===0")
  assert js("localStorage.getItem('skybreak.manifest.2.backup')")==blob
@@ -107,7 +108,7 @@ with sync_playwright() as pw:
  assert gun['mods']['sight']['favorite'] and gun['mods']['sight']['pid']==old['stock'][0]['mods']['sight']['pid']
  assert js("manifest.data.stock.find(o=>o.pid==='dc0ceeb996fa1b8eea0215eab0e39cca').favorite")
  print('saved',[(o['pid'],o.get('rounds')) for o in expected['stock'] if o['key']=='w3'],len(data))
- t.reload();assert js("manifest.refresh()") and js("manifest.data")==expected
+ t.reload();enter8(t);assert js("manifest.refresh()") and js("manifest.data")==expected
  t.context.close()
  t=page('new');js("depot.open()")
  def upload():
@@ -120,7 +121,7 @@ with sync_playwright() as pw:
  if js("!!document.querySelector('[data-stock=replace]')"):do('replace','stock')
  wait("manifest.data.book.story===1")
  for _ in range(2):
-  t.reload();assert js('manifest.refresh()')
+  t.reload();enter8(t);assert js('manifest.refresh()')
   got=js('manifest.data');expected['rev']=got['rev'];assert got==expected
  js('lobby.update()');do('archive','base');do('d7:tab:1')
  assert not t.locator('[data-do="d7:claim:c1"]').count()

@@ -391,4 +391,40 @@ for(let i=0;i<26;i++){
 window.onresize=()=>{
   if($('#rack').open)locker.request();else resize()
 };
-resize();sync();lobby.update();requestAnimationFrame(loop)
+// First open only. Keep the underlying hub inert through the fade and debounce.
+function showCover(){
+  const gate=document.createElement('section');
+  gate.id='introGate';gate.setAttribute('aria-label','破空行动');
+  gate.innerHTML='<div class="welcome"><button id="enterGame"><span>'+icon('play')+'进入游戏</span></button></div><small>SKYBREAK　 /　 云港行动</small>';
+  const art=$('#cover').cloneNode(false);
+  art.removeAttribute('id');
+  gate.prepend(art);
+  gate.querySelector('.welcome').prepend($('#navigation h1').cloneNode(true));
+  if(!pref.reduced)gate.append($('.specks').cloneNode(true));
+  else gate.style.transition='none';
+  document.body.append(gate);
+  front.inert=true;
+  const button=$('#enterGame');
+  let entering=false;
+  const key=e=>{
+    e.stopImmediatePropagation();
+    if(e.code==='Enter'||e.code==='NumpadEnter'||e.code==='Space'){
+      e.preventDefault();
+      if(!e.repeat&&!entering)button.click()
+    }
+  };
+  window.addEventListener('keydown',key,true);
+  button.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(entering)return;
+    entering=true;
+    button.disabled=true;
+    gate.classList.add('leaving');
+    requestAnimationFrame(loop);
+    setTimeout(()=>{
+      window.removeEventListener('keydown',key,true);
+      gate.remove();front.inert=false
+    },450)
+  },{once:true})
+}
+resize();sync();lobby.update();showCover()

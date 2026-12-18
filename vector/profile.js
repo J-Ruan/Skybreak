@@ -57,10 +57,19 @@ const archive=(()=>{
       const a=b.arms[k];return a&&int(a.xp,900)&&int(a.kills)&&Number.isFinite(a.damage)&&a.damage>=0
     }),'book.arms');
     ok(Array.isArray(b.previous)&&b.previous.length<=2&&Array.isArray(b.pins)&&b.pins.length<=2&&b.pins.every(i=>int(i,7)),'book.previous');
+    const dates=new Set();
     for(const a of [b.daily,...b.previous]){
+      const stamp=Date.UTC(floor(a.key/10000),floor(a.key/100)%100-1,a.key%100);
+      ok(!dates.has(a.key)&&Number.isFinite(stamp)&&+new Date(stamp).toISOString().slice(0,10).replaceAll('-','')===a.key,'book.daily.date');
+      dates.add(a.key);
       ok(int(a.key,99991231)&&a.key>=19700101&&a.items?.length===3&&new Set(a.items.map(o=>o.id)).size===3&&career.weapons.slice(0,14).includes(a.gun),'book.daily');
       ok(a.items.every(o=>int(o.id,7)&&int(o.n,career.tasks[o.id][2])),'book.daily.items');
-      if(a!==b.daily)ok(a.key<b.daily.key&&int(a.until,9e15),'book.previous.until')
+      if(a===b.daily)ok(a.until===undefined,'book.daily.until');
+      else{
+        // V3 stored the following local midnight + 24h. Allow original UTC offsets after migration.
+        const offset=(stamp+172800000-a.until)/900000;
+        ok(a.key<b.daily.key&&int(a.until,9e15)&&Number.isInteger(offset)&&offset>=-48&&offset<=56,'book.previous.until')
+      }
     }
     const sec=b.secret;
     ok(typeof sec.vault==='boolean'&&typeof sec.lab==='boolean'&&Array.isArray(sec.docs)&&sec.docs.every(k=>[1,2,3].includes(k))&&new Set(sec.docs).size===sec.docs.length&&(!sec.docs.length||sec.vault)&&(!sec.lab||sec.docs.length===3),'book.secret');
@@ -93,6 +102,7 @@ const archive=(()=>{
     for(const r of b.reports){
       const tag='book.reports.'+r.serial;
       ok(typeof r.id==='string'&&int(r.time,9e15)&&int(r.operator,7)&&['阵亡','撤离成功','超时','胜利','战败','平局','放弃','中断放弃'].includes(r.result),tag);
+      if(r.elapsedMs!=null)ok(int(r.elapsedMs)&&round(r.elapsedMs/1000)===r.duration,tag+'.duration');
       ok(r.boxes.length<=500&&new Set(r.boxes).size===r.boxes.length&&r.boxes.every(v=>typeof v==='string')&&r.changes.every(v=>typeof v==='string'),tag+'.sources');
       ok(int(r.hits,r.shots)&&int(r.heads,r.kills)&&int(r.xp,350)&&[r.shots,r.kills,r.streak,r.assists,r.deaths,r.far,r.haul,r.used,r.beforeXP,r.afterXP,r.waves].every(v=>int(v)),tag+'.stats');
       ok([r.hurt,r.damage].every(v=>Number.isFinite(v)&&v>=0)&&(!r.excluded?int(r.base,200)&&int(r.goal,150):r.xp===0),tag+'.xp');

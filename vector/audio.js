@@ -324,7 +324,7 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     if (!ctx) {
-      ctx = new AC();
+      try { ctx = new AC() } catch { return }
       master = ctx.createDynamicsCompressor();
       master.knee.value = 10;
       master.threshold.value = -12;

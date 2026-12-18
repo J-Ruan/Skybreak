@@ -1,4 +1,28 @@
-# SKYBREAK · 破空行动测试6 · 港区基地
+# 《破空行动测试7》 · 云港档案
+
+**[下载离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-7-review/vector/Skybreak.html)　[源码 ZIP](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-test-7-review.zip)　[SHA-256](vector/phase7/SHA256SUMS)
+
+[保留旧档和换机](vector/phase7/SAVES.md) · [计分与奖励](vector/phase7/RULES.md) · [实机截图与测试记录](vector/phase7/TESTS.md) · [近景对照](vector/phase7/portrait/) · [开发说明](vector/HANDOFF.md) · [返回测试 6](https://github.com/J-Ruan/test1/tree/skybreak-test-6-review)
+
+从测试 6 最新验收版继续。解压后打开 **Skybreak.html**，使用支持 WebGL 的现代浏览器。游戏、字库、音频与模型均内置。单机离线运行，旧版本仍可在下方下载。
+
+**已经有存档？** 先在旧版仓库备份并关闭旧版。用原浏览器、同一用户配置和原路径打开新版可自动迁移。不同路径可能隔离记录。测试 6 导出的资产文件缺少旧设置、工坊和团队成绩，想保留全部内容请先看[迁移步骤](vector/phase7/SAVES.md)。
+
+## 五分钟看见第一次成长
+
+1. 在「基地 → 档案 → 主线」接取「失联运输机」。选白鸮或其他干员，点「整备」。第一次可以免费包出发。**让种子栏保持空白**，手填种子只会复试。
+2. 按 M 选主线导航，沿路线到港区卸货点，靠近 HX-17 按住 F 约 1.2 秒。背包里应出现「记录仪」。触屏可按住交互键。
+3. 到常开撤离点，进入绿圈按 F 后守住 8 秒。战报会列出本局 XP、开过的箱子、物资与保费。被击败可重试本章。
+4. 打开档案，领取「回声」和 100 XP，佩戴徽章。返回基地看名牌，再打开「港口核心」。想快速检查换机，可从「档案 → 存档」导出整档，在另一个浏览器的空白档中预览并恢复。
+
+![取回 HX-17 记录仪时的第一人称实机画面](vector/phase7/hx17.jpg)
+
+六章主线以外，可做每日任务、找地下密室、练 14 把主武器与八位干员，或在离线 5 对 5 中升段。等级奖励只开放外观、动作、可用游戏币补齐的预设和新挑战。所有费用均为本机游戏币。
+
+---
+
+
+## 历史版本 · 破空行动测试6 · 港区基地
 
 **[下载测试 6 离线 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-test-6-review/vector/Skybreak.html)　[源码](vector/)　[八人实机近景和复测](vector/phase6/portrait/)
 

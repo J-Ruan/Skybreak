@@ -11,7 +11,14 @@ def webp(name):
 version=9
 html=read('page.html').replace('VERSION_NUMBER',str(version)).replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css')+'\n'+read('equipment.css')+'\n'+read('modes.css')+'\n'+read('base.css')+'\n'+read('dossier.css')+'\n'+read('battle9.css'))
 scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','radiance','surfaces','effects','operators','wardrobe','portraits','infantry','armor','hound','carrier','gunship','impacts','roadpaint','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','formats','career','profile','sortie','ledger','missions','depot','raid','arena','range','modes','depot-ui','dossier','hangar','abilities','lobby','climate','breakables','fleet','portui','neighborhood','atlas9','terminal9','operation','defuse','islands9','royale','radio9','controls']
-html=html.replace('<!--CODE-->','\n'.join('<script>\n'+read(n+'.js').replace('VERSION_NUMBER',str(version))+'\n</script>' for n in scripts))
+# Three r160 generates UUIDs through Math.random. Give Three a lexical
+# Math scope so new decoration can allocate IDs without moving gameplay RNG.
+def code(n):
+    src=read(n+'.js').replace('VERSION_NUMBER',str(version))
+    if n=='three.min':
+        return 'const rendererMath=Object.create(Math);\n((Math)=>{\n'+src+'\n})(rendererMath);'
+    return src
+html=html.replace('<!--CODE-->','\n'.join('<script>\n'+code(n)+'\n</script>' for n in scripts))
 html=html.replace('/*COMMS*/',','.join("'"+b64encode((folder/'comms'/f'{i}.pcm').read_bytes()).decode()+"'" for i in range(17)))
 textures={f.stem:data(f.read_bytes(),'image/webp') for f in sorted((folder/'cast').glob('*.webp'))}
 html=html.replace('/*CAST_ATLAS*/',json.dumps(textures)).replace('/*CAST_LAYOUT*/',read('cast/layout.json')).replace('/*CAST_DATA*/',b64encode((folder/'cast/faces.buf').read_bytes()).decode())

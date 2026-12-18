@@ -373,29 +373,31 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     }
   }
   // Recessed flanges and a pressure line along each existing pump.
-  for(const k of [-1,1])for(const j of [-1,1]){
-    const x=40+k*5,z=-70+j*5;
-    pipe(x,4.65,z,1.04,.29,navy,1,12);
-    pipe(x,4.871,z,.43,.24,fire,1,10);
-    for(let n=0;n<8;n++){
-      const a=n*PI/4;
-      pipe(x+.87*sin(a),4.817,z+.87*cos(a),.084,.125,amber,1,6)
+  sceneryObjects(()=>{
+    for(const k of [-1,1])for(const j of [-1,1]){
+      const x=40+k*5,z=-70+j*5;
+      pipe(x,4.65,z,1.04,.29,navy,1,12);
+      pipe(x,4.871,z,.43,.24,fire,1,10);
+      for(let n=0;n<8;n++){
+        const a=n*PI/4;
+        pipe(x+.87*sin(a),4.817,z+.87*cos(a),.084,.125,amber,1,6)
+      }
+      for(const s of [-1,1]){
+        const a=x+1.21*s;
+        pipe(a,2.88,z,.104,2.84,s===j?red:cyan,1,8);
+        box(a,4.34,z,.46,.16,.18,steel);
+        for(const y of [1.63,3.88])pipe(a,y,z,.18,.17,navy,1,8)
+      }
+      // Handwheel faces the central aisle, within the pedestal footprint.
+      for(let n=0;n<10;n++){
+        const a=n*tau/10;
+        box(x-1.46*k,2.52+.43*cos(a),z+.43*sin(a),.105,.09,.299,red,turn(a,new V(1,0,0)))
+      }
+      box(x-1.46*k,2.52,z,.083,.81,.08,red);
+      box(x-1.46*k,2.52,z,.083,.08,.81,red);
+      box(x-1.31*k,2.52,z,.45,.19,.19,amber)
     }
-    for(const s of [-1,1]){
-      const a=x+1.21*s;
-      pipe(a,2.88,z,.104,2.84,s===j?red:cyan,1,8);
-      box(a,4.34,z,.46,.16,.18,steel);
-      for(const y of [1.63,3.88])pipe(a,y,z,.18,.17,navy,1,8)
-    }
-    // Handwheel faces the central aisle, within the pedestal footprint.
-    for(let n=0;n<10;n++){
-      const a=n*tau/10;
-      box(x-1.46*k,2.52+.43*cos(a),z+.43*sin(a),.105,.09,.299,red,turn(a,new V(1,0,0)))
-    }
-    box(x-1.46*k,2.52,z,.083,.81,.08,red);
-    box(x-1.46*k,2.52,z,.083,.08,.81,red);
-    box(x-1.31*k,2.52,z,.45,.19,.19,amber)
-  }
+  });
   // Steam and return mains at truss height, mounted on the press line.
   for(const k of [-1,1]){
     for(let j=0;j<3;j++){

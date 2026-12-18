@@ -1,3 +1,12 @@
+// Only Three sees this stream. New visual resources must never advance
+// the patrol, audio or weapon random sequence. Synchronous constructors only.
+let artSerial=0;
+function sceneryObjects(create){
+  const previous=rendererMath.random;
+  rendererMath.random=()=>portRand(0x77f2b10a,artSerial++);
+  try{return create()}finally{rendererMath.random=previous}
+}
+
 // Partition the original ground at the exact wall axes. Each cell carries
 // flat room metadata. Shared edges have identical positions, no overlay.
 function roomSurface(w){
@@ -224,10 +233,10 @@ function outerRidges(w){
     for(let i=0;i<=steps;i++){
       const t=i%steps,a=t*tau/steps+1.61*j,c=cos(a),s=sin(a);
       const amp=.46+.225*sin(5*a+2*j)+.135*cos(13*a-j)+.18*portRand(722+j,t);
-      const h=13+amp*(53+49*j);
+      const h=8+amp*(37+46*j);
       for(let l=0;l<4;l++){
-        const r=(322+24*j+6.5*l+4*portRand(816+j,t+l))/max(abs(c),abs(s));
-        coords.push(r*c,[-5,.29*h,.62*h,h][l],r*s);
+        const r=(322+21*j+(9.2+3*j)*l+6*portRand(816+j,t+l))/max(abs(c),abs(s));
+        coords.push(r*c,[-5,.22*h,.56*h,h][l],r*s);
         const shade=.62+.28*portRand(552+j,t+l)+.22*l;
         colors.push((.18+.044*j)*shade,(.27+.035*j)*shade,(.245+.062*j)*shade);
         const k=offset+4*i+l;
@@ -247,13 +256,13 @@ function outerRidges(w){
       void main(){
         float d=distance(p,cameraPosition);
         vec3 haze=mix(vec3(.57,.68,.74),vec3(.12,.195,.27),night);
-        float veil=clamp(.07+smoothstep(35.,508.,d)*.83+seaFog*.75-.0014*p.y,.08,.96);
-        vec2 uv=vec2(p.x+.73*p.z,p.y);
-        vec3 grain=texture2D(wearB,uv*vec2(.023,.013)).rgb;
+        float veil=clamp(.08+smoothstep(24.,498.,d)*.84+seaFog*.75-.00062*p.y,.08,.96);
+        vec2 uv=vec2(p.x+.73*p.z-.36*p.y,p.y+.16*p.x-.21*p.z);
+        vec3 grain=texture2D(wearB,uv*vec2(.018,.033)).rgb;
         float scree=texture2D(dust,uv*.066).r;
-        float crest=smoothstep(55.,126.,p.y+18.*grain.b+7.*scree);
+        float crest=smoothstep(66.,127.,p.y+27.*grain.b+12.*scree);
         vec3 rock=mix(shade,vec3(.71,.732,.72),crest*.73);
-        rock*=.41+1.09*grain.b+.58*scree;
+        rock*=.49+.85*grain.b+.51*scree;
         gl_FragColor=vec4(mix(grade(rock),haze+flash*.21,veil),1.);
       }`
   }));

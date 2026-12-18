@@ -1,0 +1,15 @@
+migration ['已迁移 · 旧档已备份', 3, 'auto'] []
+PASS practice x1
+seed [0, False, '9ab7643862c03cfed34469cc764d51e1', 17, 1]
+first ['pouch', 'Start0']
+story  2.23 100 {'x': -2.03311773527814, 'y': 0, 'z': 9.314948589218307} 行动开始，C 雷达站开放
+device [1, 'HX-17 记录仪已装袋 · 前往接应区', 'play', [None, 'black', None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None]]
+near pouch 11.99 100 {'x': 0.36221089786186117, 'y': 0, 'z': -20.38070835130444} HX-17 记录仪已装袋 · 前往接应区
+search [['Start0', 'Z13'], 'Z13']
+gold  36 19 {'x': -5.488196772108857e-22, 'y': 0, 'z': -61.66205933296792} 受击中断
+search [['Start0', 'Z13'], None]
+Traceback (most recent call last):
+  File "/tmp/qa15/vector/test_story7.py", line 84, in <module>
+    assert result['result']=='pouch'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

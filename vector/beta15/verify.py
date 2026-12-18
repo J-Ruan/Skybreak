@@ -9,7 +9,7 @@ old='fronts runs profile7 port extraction hangar voyage cycles7 portraits team g
 new='review8 entry8 climate8 drive8 damage8 vehicle8 journey8 forecast8 transfer8 cycles8 perf8'.split()
 extra='descent9 file9 account9 lines9 tyres9 rounds9 mist9 save9 places9 field9 cycles9 mobile9 perf9 surfaces9 end9 routes9'.split()
 beta=["residency_b1","matrix_b1","compat_b1","render_b1","perf_b1"]
-added=['floor_b15','reflection_b15','scenery_b15','climate_b15','upgrade_b15','perf_b15']
+added=['floor_b15','reflection_b15','scenery_b15','climate_b15','upgrade_b15','stream_b15','perf_b15']
 perf=['perf_b1','perf_b15']
 all_suites=old+new+extra+beta+added
 def package():

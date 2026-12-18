@@ -468,7 +468,7 @@ function city(scene){
 
   const stream=buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch});
   installFixtures();indexPort();resetPort();
-  lit.plates=dockPlates();
+  lit.plates=sceneryObjects(dockPlates);
   lit.addDeck(deck,portPaint());
   const traffic=makeAirTraffic(scene);
   const update=(time,eye)=>{

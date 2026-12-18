@@ -85,9 +85,9 @@ function makeVFX(){
   }
   // One retained stream for the active vehicle. Wheel spray is tied to
   // simulation time and speed, and never participates in the hit system.
-  const points=new Float32Array(4*12*6),g=new T.BufferGeometry();
+  const points=new Float32Array(4*12*6),g=sceneryObjects(()=>new T.BufferGeometry());
   g.setAttribute('position',new T.BufferAttribute(points,3).setUsage(T.DynamicDrawUsage));
-  const mist=new T.LineSegments(g,new T.LineBasicMaterial({transparent:true,depthWrite:false,color:0xc6e3ec}));
+  const mist=sceneryObjects(()=>new T.LineSegments(g,new T.LineBasicMaterial({transparent:true,depthWrite:false,color:0xc6e3ec})));
   mist.frustumCulled=false;mist.name='tyre-spray';
   function spray(c){
     const v=s.driver;

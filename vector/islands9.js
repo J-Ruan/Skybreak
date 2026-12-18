@@ -121,7 +121,7 @@ function islands9(w){
     if(i!==0)w.parts.push([2,u,v-12])
   }
   for(const x of [35,70])for(const z of [-189,-155])hut(x,z,x===35?0x466769:bone,z===-189);
-  furnish(w);
+  sceneryObjects(()=>furnish(w));
   // Slipway and hull cradles.
   for(let i=-2;i<=2;i++){
     solid(-211+i*7,87,1,16,1.34,steel);
@@ -143,7 +143,7 @@ function islands9(w){
       box(x+k*1.75,19,170,.1,1.88,3.51,clay)
     }
     box(x,1.54,171.77,1.58,3.06,.13,steel);
-    sign(x,3.58,171.775,'WT  0'+([-52,-10,46].indexOf(x)+1)+'   /   690 V','#955433',3.07);
+    sceneryObjects(()=>sign(x,3.58,171.775,'WT  0'+([-52,-10,46].indexOf(x)+1)+'   /   690 V','#955433',3.07));
     const fan=portArt.batch('blade9',b=>{
       for(let i=0;i<3;i++){
         const a=tau*i/3;
@@ -201,17 +201,19 @@ function islands9(w){
     if(i%4===0){solid(x,z,3.2,2.8,h*.34,null);boulders.push([x,z,h]);continue}
     solid(x,z,.58,.58,h*.6,null,0,{pine:true});woods.push([x,z,h])
   }
-  const stone=own(new T.IcosahedronGeometry(1,1));
-  const rocks=own(new T.InstancedMesh(stone,own(new T.MeshLambertMaterial({flatShading:true})),boulders.length*2));
-  boulders.forEach(([x,z,h],i)=>{
-    for(let j=0;j<2;j++){
-      const v=new V(1.96-.95*j,h*(.259-.114*j),1.89-.65*j);
-      const m=new T.Matrix4().makeRotationY(i+j).scale(v).setPosition(x+.95*j*cos(i),h*(.122-.06*j),z+.93*j*sin(i));
-      rocks.setMatrixAt(2*i+j,m);
-      rocks.setColorAt(2*i+j,new T.Color(j?0x706851:0x696662).multiplyScalar(.72+.48*portRand(5,i)))
-    }
+  sceneryObjects(()=>{
+    const stone=own(new T.IcosahedronGeometry(1,1));
+    const rocks=own(new T.InstancedMesh(stone,own(new T.MeshLambertMaterial({flatShading:true})),boulders.length*2));
+    boulders.forEach(([x,z,h],i)=>{
+      for(let j=0;j<2;j++){
+        const v=new V(1.96-.95*j,h*(.259-.114*j),1.89-.65*j);
+        const m=new T.Matrix4().makeRotationY(i+j).scale(v).setPosition(x+.95*j*cos(i),h*(.122-.06*j),z+.93*j*sin(i));
+        rocks.setMatrixAt(2*i+j,m);
+        rocks.setColorAt(2*i+j,new T.Color(j?0x706851:0x696662).multiplyScalar(.72+.48*portRand(5,i)))
+      }
+    });
+    scene.add(rocks);
   });
-  scene.add(rocks);
   function forest(geometry,color,k,q){
     const o=new T.InstancedMesh(own(geometry),own(new T.MeshStandardMaterial({color,flatShading:true})),woods.length);
     woods.forEach(([x,z,h],i)=>{
@@ -258,7 +260,7 @@ function islands9(w){
     brush.setColorAt(i,new T.Color().setScalar(.58+.56*r))
   });
   scene.add(brush);own(brush);
-  w.verge=grassBanks(w);outerRidges(w);
+  w.verge=sceneryObjects(()=>grassBanks(w));outerRidges(w);
 
   // Keep wind-farm growth below a crouching sightline.
   for(let i=0;i<380;i++){

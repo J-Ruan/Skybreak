@@ -26,6 +26,36 @@ with bundle() as t:
     }
     return [count,maxError]
   }""",i),flush=True)
+ print('grips',js("""()=>{
+    let variants=0,samples=0,maxSlip=0,maxStep=0;
+    for(let i=0;i<8;i++)for(let j=0;j<15;j++){
+      const grips=['',...Object.keys(parts).filter(k=>parts[k].slot==='grip'&&compatible(j,k))];
+      for(const grip of grips){
+        const actor=room6.show(i,j,grip?{grip}:{}),h=actor.userData.hold;
+        const wrap=!!grip||j===14;
+        check(actor.getObjectByName('cradle').visible===!wrap&&actor.getObjectByName('grasp').visible===wrap,'hand pose');
+        const ankle=actor.getObjectByName('ankle.L');
+        let start;
+        variants++;
+        for(let f=0;f<=16;f++){
+          actor.userData.update(f*.57,0,0,1,0,{inspect:f<=8?f/8:0,depart:f>8?(f-8)/8:0});
+          actor.updateMatrixWorld(true);
+          const pos=ankle.getWorldPosition(new V());
+          start||=pos;
+          maxStep=max(maxStep,pos.distanceTo(start));
+          for(const [side,point] of [['.L',h.left],['.R',h.right]]){
+            const target=actor.getObjectByName('stock').localToWorld(point.clone()),actual=actor.getObjectByName('wrist'+side).getWorldPosition(new V());
+            const error=actual.distanceTo(target);
+            maxSlip=max(maxSlip,error);
+            check(error<.012,'grip '+[i,j,grip,f,side,error]);
+            samples++
+          }
+        }
+      }
+    }
+    check(maxStep<.01,'foot slide '+maxStep);
+    return {variants,samples,maxSlip,maxStep}
+ }"""),flush=True)
  for i in range(8):
   print('exercise',i,js("""async i=>{
    await confirmDeal(quoteDeal({op:'operator',id:i}));

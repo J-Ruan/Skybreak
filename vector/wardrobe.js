@@ -1,0 +1,353 @@
+// Close-range flight kit. All dimensions in metres relative to the IK joints.
+// The pattern follows the bone, including under the reflection camera.
+function fitUniform(root,id,batch,part,mat){
+  mat.fragmentShader=`
+    uniform sampler2D wear;
+    varying vec3 N,P,U;
+    varying vec4 F;
+    varying float shadow;
+    void main(){
+      vec3 v=normalize(cameraPosition-P),n=normalize(N);
+      vec3 key=normalize(vec3(-.62,.82,.76)),sun=normalize(vec3(-.72,.49,-.89));
+      vec3 cool=normalize(vec3(.8,.58,-.36));
+      float keyLight=max(0.,dot(n,key)),rim=max(0.,dot(n,sun)),fill=max(0.,dot(n,cool));
+      float edge=pow(clamp(1.-dot(n,v),0.,1.),3.);
+      float gloss=clamp(F.w,0.,1.);
+      vec2 p=U.xy+U.z*vec2(.738,-.64);
+      vec3 grit=texture2D(wear,p*2.5).rgb;
+      float span=fwidth(p.x)+fwidth(p.y);
+      float textile=cos(3300.*(p.x+p.y))*cos(2260.*(p.y-p.x))*(1.-smoothstep(.0003,.002,span));
+      vec3 surface=F.rgb*(.86+.32*grit.r+.13*textile*(1.-gloss));
+      if(F.w<.01){
+        float pigment=texture2D(wear,p*.11).r+.26*texture2D(wear,p*.39).g;
+        surface*=.77+.1*grit.g+.21*smoothstep(.49,.56,pigment)+.17*smoothstep(.71,.77,pigment);
+      }
+      vec3 warm=vec3(1.,.6,.31),blue=vec3(.38,.76,1.);
+      vec3 bounce=vec3(.37,.445,.53)*(.9+.52*n.y);
+      vec3 c=surface*(bounce+vec3(1.,.92,.8)*keyLight*.89+1.96*warm*rim+.85*blue*fill);
+      float shine=14.+124.*gloss;
+      vec3 reflected=reflect(-v,n);
+      c+=vec3(.95,.88,.78)*pow(max(dot(key,reflected),0.),shine)*(.027+.49*gloss);
+      c+=(warm*pow(max(dot(sun,reflected),0.),shine)+blue*pow(max(dot(cool,reflected),0.),shine))*(.13+.73*gloss);
+      c+=edge*(blue*(.055+.19*fill)+warm*rim*.61)*(.37+gloss);
+      c+=grit.b*gloss*vec3(.18);
+      c*=shadow*(.52+.48*shadow);
+      if(F.w>1.5)c=F.rgb*1.32;
+      gl_FragColor=vec4(c,1.);
+      #include <colorspace_fragment>
+    }`;
+  const [base,rig,trim]=[
+    [0x46504a,0x857156,0xe88933],[0x374d5a,0x273542,0x57b4be],
+    [0x415659,0xc8c9bb,0xdc4431],[0x414955,0x465969,0x849bbe],
+    [0x695247,0x493f38,0xc94022],[0x222733,0x1c202c,0x80559f],
+    [0x50575a,0x816044,0xecaa37],[0x464a3d,0x72735a,0xadb477]
+  ][id],slim=[1,2,5].includes(id),heavy=id===3||id===4;
+  const fabric=[base,0],vest=[rig,.04],tape=[rig,.16],accent=[trim,.29],
+    dark=[0x171c20,.19],thread=[0xaca28b,.07],leather=[0x312e2b,.24],
+    lining=[0x262b2b,.05],alloy=[0x7a8180,.81],bolt=[0x343b3e,.63],light=[0x98ffff,1.9];
+  const kit=new Map(),lod=[];
+  tailor(id,(name,build)=>kit.set(name,build));
+  const add=(name,f)=>{
+    const joint=root.getObjectByName(name);
+    const near=batch(tools=>{f(tools);kit.get(name)?.(tools)});
+    part(joint,near);
+    if(near.userData.far)lod.push([joint.children.at(-1),near,near.userData.far])
+  };
+  root.userData.setClose=close=>{
+    for(const [mesh,near,far] of lod)mesh.geometry=close?near:far
+  };
+  const sides=[-1,1];
+  // Cut on the bias. Diagonal compression ridges break up the section
+  // profile, tapering back to the seam at each end of a sleeve.
+  function drape(loft,color,rows,amount=.07,step=.053,seed=id,shape=.87){
+    const rings=[];
+    for(let j=1;j<rows.length;j++){
+      const a=rows[j-1],b=rows[j],n=Math.ceil((b[0]-a[0])/.007);
+      for(let i=0;i<n;i++)rings.push([0,1,2,3,4].map(q=>(a[q]||0)*(1-i/n)+(b[q]||0)*i/n))
+    }
+    rings.push(rows.at(-1));
+    loft(color,rings,shape,32,0,(a,y,j)=>{
+      const b=y*6.283/step+seed,warp=Math.sin(2*a+seed+b*.14)*2.16+Math.cos(3*a-b*.063);
+      const crease=Math.sin(b+warp),slack=.6+.4*Math.sin(a*3+b*.22);
+      return amount*.7*Math.min(1,j*.23,(rings.length-1-j)*.23)*
+        (.51*Math.sin(a*5+Math.sin(b*.19))+.24*Math.sin(9*a+warp)+slack*(.62*crease-.83*Math.pow(.5-.5*crease,5)))
+    })
+  }
+  add('head',({cyl,pad,box,loft,local,hose})=>{
+    // High-cut shell, front shoe, side accessory rails and keeper cord.
+    if(id===0||heavy){
+      const size=heavy?.12:.114;
+      local(0,.012,-.013,-.104,0,0,()=>{
+        loft(dark,[[.003,size-.011,.132],[.02,size,.146],[.025,size,.145]],.92,48);
+        loft(vest,[[.016,size,.145],[.032,size+.002,.147],[.062,size-.005,.137],[.088,size-.018,.12],
+          [.112,.078,.092],[.13,.051,.062],[.136,.016,.026],[.137,.003,.004]],.98,52);
+        loft(bolt,[[.015,size+.001,.146],[.019,size+.003,.148],[.022,size+.001,.147]],.92,48);
+        for(const k of sides){
+          const x=k*size;
+          box(dark,x,.041,-.012,.018,.034,.156,.008);
+          for(let j=0;j<12;j++)box(bolt,x+k*.01,.041,.046-j*.011,.008,.023,.007,.002);
+          for(const z of [.05,-.07])cyl(alloy,x+k*.014,.041,z,.005,.004,'x');
+          hose(dark,.003,[k*.026,.051,.143],[k*.073,.051,.119],[k*.104,.053,.076],[x,.051,.05]);
+          hose(tape,.005,[k*.03,.025,.144],[k*.038,.096,.111],[k*.04,.128,.047],[k*.036,.13,-.052],[k*.032,.094,-.111],[k*.031,.034,-.141]);
+          for(let i=0;i<3;i++)box(accent,k*.067,.037-i*.006,.127,.023,.003,.004);
+          cyl(bolt,x+.006*k,.042,-.016,.019,.036,'x',24);
+          cyl(accent,x+.023*k,.042,-.016,.013,.004,'x',24)
+        }
+        local(0,.055,.141,-.35,0,0,()=>{
+          box(dark,0,0,0,.065,.071,.019,.009);box(bolt,0,.002,.011,.051,.063,.013,.006);
+          box(dark,0,0,.018,.03,.043,.006);box(alloy,0,-.011,.023,.03,.005,.006);
+          for(const k of sides)for(const l of sides)cyl(alloy,k*.021,l*.023,.019,.0028,.003);
+          for(let i=0;i<4;i++)box(bolt,0,.004+i*.004,.022,.023,.002,.003)
+        });
+        box(dark,0,.041,-.141,.11,.051,.029,.01);
+        for(let i=0;i<6;i++)box(tape,0,.06-i*.007,-.156,.081,.004,.004)
+      })
+    }
+    const headband=!heavy&&id!==0&&id!==5;
+    if(headband){
+      const r=id===2?.117:.097,h=id===7?.147:id===6?.143:.138;
+      for(const z of [-.041,-.016]){
+        const path=Array.from({length:13},(_,i)=>[r*Math.cos(i*Math.PI/12),.009+(h-.009)*Math.sin(i*Math.PI/12),z]);
+        hose(lining,.008,...path);
+        hose(bolt,.003,...path.map(([x,y,z])=>[x*1.06,y*1.05,z]))
+      }
+    }
+    for(const k of sides){
+      if(id===5&&k===-1)continue;
+      const x=k*(id===2?.115:.097);
+      local(x,-.019,-.015,.12,0,0,()=>{
+        pad(lining,0,0,0,.02,.059,.047);
+        box(dark,.009*k,0,0,.031,.091,.079,.016);
+        cyl(vest,.024*k,0,0,.039,.022,'x',24);
+        cyl(bolt,.036*k,0,0,.031,.008,'x',24);
+        cyl(dark,.041*k,0,0,.025,.006,'x',24);
+        for(let i=-2;i<=2;i++)box(i===2?accent:bolt,.045*k,i*.007,0,.004,.003,.038);
+        for(const s of sides){
+          hose(alloy,.002,[.013*k,.057,0],[.023*k,.042,.028*s],[.03*k,.007,.035*s]);
+          cyl(alloy,.03*k,.006,.034*s,.005,.009,'x')
+        }
+        if(id===0||heavy)hose(lining,.009,[0,0,.023],[-k*.022,-.049,.062],[-k*.048,-.091,.093],[-k*.098,-.127,.111])
+      })
+    }
+    if(id===0||id===4)pad(lining,0,-.129,.086,.042,.013,.027);
+    if(id!==3){
+      const k=id===2||id===7?-1:1;
+      hose(bolt,.0038,[.123*k,-.05,0],[.109*k,-.071,.053],[.077*k,-.084,.107],[.039*k,-.085,.136]);
+      local(.035*k,-.084,.134,0,k*.39,0,()=>{
+        pad(lining,0,0,0,.021,.011,.012);
+        for(let j=-2;j<=2;j++)box(bolt,j*.005,0,.011,.002,.012,.002)
+      })
+    }
+    if(id===3){
+      loft(dark,[[-.145,.033,.034,0,.073],[-.131,.064,.055,0,.073],[-.092,.085,.06,0,.079],[-.049,.075,.054,0,.08],[-.018,.026,.031,0,.096]],.74,28);
+      for(const k of sides)local(.058*k,-.082,.114,0,k*.7,0,()=>{
+        for(const [z,r,l,m] of [[0,.038,.019,bolt],[.015,.031,.018,vest],[.026,.027,.009,dark],[.033,.019,.006,bolt]])
+          cyl(m,0,0,z,r,l,'z',24);
+        for(let i=-2;i<=2;i++)box(dark,0,i*.005,.037,.023,.003,.003)
+      });
+      for(let j=0;j<7;j++)box(bolt,0,-.06-j*.008,.14,.062,.004,.011)
+    }
+    if(id===7){
+      box(bolt,.076,.012,.073,.013,.014,.134);
+      box(bolt,.065,.008,.136,.042,.013,.021);
+      for(const [z,r,d,m] of [[.116,.025,.014,lining],[.139,.029,.038,vest],[.158,.031,.012,bolt],[.167,.026,.01,dark],[.173,.022,.002,[0x154953,.92]]])
+        cyl(m,.036,0,z,r,d,'z',32);
+      cyl(light,.03,.006,.174,.003,.001)
+    }
+    if(id===6){
+      for(const k of sides)local(k*.045,.073,.099,-.58,k*.29,0,()=>{
+        box(dark,0,0,0,.087,.067,.026,.012);
+        box(accent,0,0,.014,.086,.064,.011,.006);
+        box([0x4e3320,.91],0,0,.019,.077,.054,.011,.005);
+        hose(dark,.011,[k*.039,0,0],[k*.057,-.019,-.023],[k*.074,-.053,-.068])
+      })
+    }
+  });
+  // Shoulder straps and webbing continue across the flanks onto the frame.
+  const width=slim?.185:heavy?.233:.212;
+  function pouch({box,hose,cyl},m,w,h){
+    const t=w*.47;
+    box(lining,0,.011,0,w*.87,h,.046,.01);
+    box(m,0,0,.006,w,h,.066,.012);
+    box(tape,0,h*.32,.035,w*1.02,h*.37,.018,.007);
+    box(lining,0,h*.19,.046,w*.26,h*.3,.006,.002);
+    cyl(bolt,0,h*.12,.05,.005,.005);
+    hose(lining,.0016,[-t,h*.27,.043],[-t,.157*h,.044],[0,h*.14,.044],[t,h*.157,.044],[t,h*.27,.043]);
+    for(let j=0;j<2;j++)box(tape,0,-h*(.14+j*.214),.039,w,.016,.006,.002)
+  }
+  add('chest',tools=>{
+    const {box,pad,hose,cyl,local,loft}=tools;
+    drape(loft,fabric,[[-.3,.147,.114],[-.245,width*.88,.121],[-.179,width*.81,.12],[-.117,width*.89,.132],[.029,width,.146],
+      [.166,width*1.06,.145],[.228,width*1.09,.137],[.267,width,.116],[.304,.132,.099],[.327,.105,.09]],.054,.061);
+    const scarf=id===7||id===5;
+    drape(loft,scarf?fabric:lining,[[.236,.12,.109,0,.016],[.281,.145,.133,0,.012],[.309,.138,.128,0,.014],
+      [.332,.11,.105,0,.011],[.347,.103,.095,0,.012],[scarf?.391:.36,.102,.088,0,.011]],.086,.036,id,.97);
+    for(let i=0;i<3;i++){
+      const r=.136-.009*i;
+      local(0,.29+.02*i,.011,-.108,.04,.113*Math.cos(i*3),()=>{
+        loft(i%2?lining:fabric,[[-.016,r-.013,r-.02],[.001,r,r-.01],[.012,r-.005,r-.016],[.015,r-.012,r-.026]],.94,40,.021)
+      })
+    }
+    loft(lining,[[-.194,width*.91,.151],[-.16,width+.003,.17],[.103,width+.004,.166],[.192,width-.02,.155],[.25,.152,.144]],.48,32);
+    loft(vest,[[-.174,width-.018,.174],[-.159,width,.184],[.065,width,.184],[.127,width-.014,.183],[.228,.153,.175],[.24,.143,.17]],.34,36);
+    box(lining,0,.062,.174,.268,.36,.036,.024);
+    box(vest,0,.065,.186,.261,.348,.024,.011);
+    for(let row=0;row<7;row++){
+      const y=.209-row*.042;
+      box(tape,0,y,.199,.251,.024,.005,.002);
+      for(let j=-3;j<=3;j++)box(lining,j*.036,y,.202,.002,.023,.002)
+    }
+    for(const k of sides){
+      const x=k*.157;
+      hose(vest,.036,[x,.078,.142],[x,.189,.151],[x,.265,.106],[x,.291,.016],[x,.274,-.081],[x,.19,-.205]);
+      hose(tape,.014,[x,.12,.177],[x,.195,.178],[x,.274,.115],[x,.317,.019],[x,.294,-.086],[x,.212,-.205]);
+      local(x,.202,.18,-.37,0,k*.08,()=>{
+        box(dark,0,0,0,.072,.111,.019,.006);
+        box(vest,0,.007,.009,.06,.108,.008,.004);
+        box(lining,0,.003,.015,.042,.108,.006);
+        box(bolt,0,-.006,.022,.053,.045,.015,.006);
+        box(dark,0,-.006,.031,.036,.037,.004);
+        box(accent,0,.004,.035,.03,.009,.004);
+        for(let j=0;j<3;j++)box(tape,0,.025+j*.012,.021,.048,.008,.006);
+        for(const s of sides)cyl(alloy,.022*s,-.006,.031,.003,.003)
+      });
+      for(let j=0;j<4;j++)box(tape,k*width,.062-j*.059,-.009,.016,.029,.26,.007);
+      local(k*(width+.017),-.033,.018,0,k*1.32,0,()=>pouch(tools,vest,.103,.171));
+      // Communications lead, over-shoulder cable guide and press-to-talk switch.
+      if(k===-1){
+        hose(dark,.005,[x,.014,.188],[x-.033,.096,.195],[x-.018,.236,.175],[x-.02,.311,.061],[x-.015,.275,-.086]);
+        box(dark,x,.093,.196,.072,.091,.052,.012);
+        box(bolt,x,.096,.22,.058,.079,.012,.004);
+        for(let j=0;j<6;j++)box(dark,x,.073+.008*j,.227,.046,.004,.005);
+        cyl(accent,x+.019,.126,.229,.004,.003)
+      }else{
+        box(vest,x,.062,.19,.061,.11,.037,.008);
+        for(const s of sides){
+          cyl(dark,x+.012*s,.083,.212,.01,.107,'y');
+          cyl(id===2?[0xc92d20,.23]:accent,x+.012*s,.132,.212,.011,.011,'y')
+        }
+        box(lining,x,.062,.217,.06,.028,.014,.004)
+      }
+    }
+    for(let i=-1;i<=1;i++)local(.098*i,-.067,.207,0,.1*i,0,()=>pouch(tools,vest,.092,.174));
+    box(lining,0,.184,.205,.212,.066,.008,.003)
+  });
+  const tapeMap=canvasMap(512,128,c=>{
+    c.fillStyle='#151c21';c.fillRect(0,0,512,128);
+    c.strokeStyle='#66665b';c.setLineDash([5,6]);c.lineWidth=3;c.strokeRect(6,6,500,116);
+    c.fillStyle='#'+trim.toString(16).padStart(6,'0');c.fillRect(17,17,100,94);
+    c.textAlign='center';c.font='68px Russo, sans-serif';c.fillStyle='#141a1a';c.fillText('0'+(id+1),67,89,87);
+    c.fillStyle='#efe6cb';c.font='60px Russo, sans-serif';
+    c.fillText(['THUNDER','GHOST','MEDIC','BASTION','VOLCANO','NIGHT','MECH','FALCON'][id],310,85,328);
+    c.fillStyle='#0003';for(let y=0;y<128;y+=4)c.fillRect(0,y,512,2)
+  });
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(.203,.054),new THREE.MeshStandardMaterial({map:tapeMap,roughness:.82}));
+  sign.position.set(0,.184,.211);root.getObjectByName('chest').add(sign);
+
+  add('pelvis',tools=>{
+    const {box,cyl,local,loft}=tools;
+    drape(loft,fabric,[[-.123,.119,.074],[-.066,width,.121],[.037,width,.14],[.094,width-.018,.126]],.04);
+    loft(lining,[[.005,width+.009,.155,0,.019],[.076,width+.009,.155,0,.019]],.53,32);
+    box(bolt,0,.037,.179,.115,.063,.026,.009);
+    box(dark,0,.037,.194,.091,.046,.008,.005);
+    box(alloy,0,.036,.199,.038,.012,.004);
+    for(const k of sides){
+      box(vest,k*.103,.04,.161,.033,.086,.031,.008);
+      local(k*(width+.005),.004,.063,0,k*1.21,0,()=>pouch(tools,lining,.093,.127));
+      local(k*.111,.016,-.141,0,k*3.33,0,()=>pouch(tools,vest,.151,.131))
+    }
+  });
+  for(const k of sides){
+    const side=k===1?'.L':'.R';
+    const r=slim?.079:heavy?.099:.091;
+    add('shoulder'+side,({loft,box,hose,local})=>{
+      drape(loft,fabric,[[-.371,.057,.05],[-.321,r*.74,r*.75],[-.266,r*.8,r*.81],[-.213,r*.94,r*.92],
+        [-.155,r,r],[-.061,r*1.03,r*1.08],[.001,r*1.04,r],[.05,r*.91,r*.85],[.079,r*.62,r*.55],[.09,.011,.012]],.069,.062,k+id);
+      hose(tape,.003,[k*.032,.081,0],[k*.039,.045,.074],[k*.035,-.116,r],[k*.033,-.225,r*.84],[.021*k,-.308,r*.72]);
+      local(k*r*.89,-.198,0,0,k*1.55,0,()=>{
+        box(fabric,0,0,0,.125,.143,.033,.014);
+        box(tape,0,.043,.018,.117,.046,.009,.004);
+        box(lining,0,-.019,.017,.082,.059,.007);
+        if(id===2){
+          box(accent,0,-.019,.022,.039,.013,.003);
+          box(accent,0,-.019,.022,.013,.039,.003)
+        }else for(let j=0;j<2;j++)for(const s of sides)local(.013*s,-.01-j*.015,.021,0,0,-s*.43,()=>box(accent,0,0,0,.031,.008,.004))
+      })
+    });
+    add('elbow'+side,({loft,pad,box,cyl})=>{
+      const c=r*.83;
+      drape(loft,fabric,[[-.335,.05,.05],[-.295,.055,.054],[-.26,.06,.057],[-.212,c*.86,c*.9],
+        [-.136,c,c],[-.06,c*1.06,c],[.001,c*.97,c*.95],[.041,.053,.053],[.065,.012,.012]],.076,.05,2*k+id);
+      pad(lining,0,-.02,-.048,.067,.095,.042);
+      pad(bolt,0,-.016,-.072,.055,.079,.027);
+      cyl(lining,0,-.306,0,.055,.061,'y',24);cyl(tape,0,-.298,0,.056,.032,'y',24);
+      box(dark,k*.052,-.299,0,.018,.041,.051,.005);
+      if(k>0){
+        cyl(bolt,.062,-.3,0,.029,.013,'x',24);
+        cyl(dark,.07,-.3,0,.024,.006,'x',24);
+        for(let i=0;i<3;i++)box(i===0?accent:alloy,.074,-.309+.009*i,0,.003,.003,.022-.004*i)
+      }
+    });
+    // A long gun without a vertical grip rests across the palm. The other
+    // pose wraps the fingers under a forward grip or the pistol grip.
+    for(const rest of k>0?[true,false]:[false]){
+      add('wrist'+side,({pad,box,hose,local})=>{
+        pad(lining,.01*k,0,-.004,.048,.047,.052);
+        pad(leather,.016*k,.011,.029,.032,.056,.061);
+        if(rest)pad(dark,-.025,-.006,.036,.048,.027,.055);
+        for(let j=0;j<4;j++){
+          const y=.048-j*.025,z=.003+j*.024;
+          const finger=rest?
+            [[.026,-.003,z],[.013,.023,z],[-.004,.048,z],[-.034,.051,z]]:
+            [[k*.029,y,.054],[k*.018,y,.079],[-k*.009,y,.089],[-k*.046,y,.078],[-k*.052,y,.056]];
+          if(!rest&&j===0&&k<0)finger.splice(1,4,[-.026,.054,.079],[-.016,.058,.113],[-.008,.054,.139]);
+          hose(lining,j===3?.011:.012,...finger);
+          pad(dark,...finger.at(-1),.012,.011,.012);
+          pad(tape,...finger[0],.015,.014,.015);
+          pad(leather,...finger[1],.013,.013,.013)
+        }
+        const thumb=rest?[[-.019,-.004,-.008],[-.057,.011,.001],[-.07,.042,.024],[-.068,.061,.046]]:
+          [[0,.035,0],[-.035*k,.041,.011],[-.065*k,.03,.036],[-.059*k,.021,.063]];
+        hose(leather,.016,...thumb);pad(lining,...thumb.at(-1),.016,.016,.016);
+        local(.044*k,.005,.022,0,k*1.57,0,()=>{
+          box(lining,0,0,0,.069,.083,.017,.008);
+          for(let j=0;j<3;j++)box(j===2?vest:leather,0,.023-j*.023,.008,.053,.019,.008,.004)
+        })
+      });
+      if(k>0)root.getObjectByName('wrist.L').children.at(-1).name=rest?'cradle':'grasp'
+    }
+    add('hip'+side,tools=>{
+      const {local,loft,hose,cyl}=tools,w=slim?.099:.11;
+      drape(loft,fabric,[[-.539,.056,.061],[-.477,.079,.08],[-.389,.088,.087],[-.325,.092,.093],
+        [-.179,w,w+.003],[-.087,w+.004,w+.016],[.003,w,w],[.053,w*.79,w*.74]],.066,.078,3*k+id);
+      hose(tape,.003,[k*.052,-.063,.109],[k*.045,-.262,.089],[k*.047,-.37,.076],[k*.036,-.461,.07]);
+      for(const [y,t] of [[-.154,w+.006],[-.302,.102]])cyl(lining,0,y,0,t,.035,'y',28);
+      local(k*w,-.234,.009,0,k*1.32,0,()=>pouch(tools,vest,.143,.186))
+    });
+    add('knee'+side,({box,cyl,loft,pad})=>{
+      drape(loft,fabric,[[-.413,.059,.059],[-.338,.074,.074],[-.278,.075,.08,0,-.012],[-.208,.083,.082,0,-.015],
+        [-.147,.079,.081],[-.077,.076,.078],[.006,.081,.076],[.04,.064,.071],[.062,.05,.058]],.071,.056,5*k+id);
+      pad(lining,0,-.016,.054,.084,.124,.06);
+      for(const y of [-.101,.031])cyl(lining,0,y,0,.082,.032,'y',28);
+      loft(bolt,[[-.117,.034,.016,0,.087],[-.084,.066,.028,0,.086],[-.038,.075,.036,0,.085],
+        [.027,.067,.039,0,.079],[.064,.042,.022,0,.073],[.07,.035,.016,0,.071]],.58,24);
+      for(let j=0;j<3;j++)box(dark,0,-.036-j*.017,.121-j*.002,.083-j*.009,.006,.007,.003);
+      for(const s of sides)for(let j=0;j<2;j++)cyl(alloy,.054*s,.017-.086*j,.106,.004,.01)
+    });
+    add('ankle'+side,({box,loft,hose,cyl})=>{
+      loft(dark,[[-.107,.074,.15,0,.056],[-.1,.081,.163,0,.059],[-.077,.08,.162,0,.06],[-.068,.079,.16,0,.061]],.5,28);
+      for(let j=0;j<11;j++)box(lining,0,-.111,-.083+j*.028,.136,.016,.016,.004);
+      loft(leather,[[-.078,.079,.161,0,.061],[-.052,.078,.158,0,.058],[-.027,.076,.145,0,.052],
+        [-.009,.073,.118,0,.027],[.031,.069,.089,0,.003],[.084,.069,.081],[.138,.07,.073],[.158,.068,.069]],.7,28);
+      cyl(lining,0,.132,0,.077,.038,'y',26);
+      for(const s of sides){
+        hose(lining,.004,[s*.075,-.069,.123],[s*.062,-.023,.072],[s*.042,.052,.062],[s*.046,.116,.059]);
+        for(let j=0;j<6;j++){
+          const y=-.031+.022*j,z=.077+.056*Math.exp(-j*.61);
+          cyl(bolt,s*.036,y,z-.006,.006,.02);
+          hose(tape,.003,[s*.036,y,z],[0,y+.01,z+.007],[-s*.036,y+.021,.077+.056*Math.exp(-(j+1)*.61)])
+        }
+      }
+    })
+  }
+}

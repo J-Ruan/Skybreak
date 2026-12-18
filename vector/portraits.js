@@ -1,0 +1,188 @@
+// The same lighting rig reaches the skin, cornea, hair cards and flight gear.
+// All positions are local to the animated head bone. Only the eyelids and
+// lashes use blend shapes. The two eyes have separate pivots and converge.
+const portraits=(()=>{
+  const T=THREE,atlas=/*CAST_ATLAS*/,layout=/*CAST_LAYOUT*/;
+  let source='/*CAST_DATA*/',buffer;
+  const maps=new Map(),loader=new T.TextureLoader(),pending=new Set();
+  const ready=()=>Promise.all(pending);
+  function preload(i){for(const [key] of layout[i])texture(key)}
+  function texture(id){
+    if(!maps.has(id)){
+      let t;
+      const p=new Promise((ok,fail)=>{t=loader.load(atlas[id],ok,undefined,fail)});
+      pending.add(p);p.then(()=>pending.delete(p),()=>pending.delete(p));
+      t.colorSpace=T.SRGBColorSpace;
+      t.anisotropy=4;maps.set(id,t)
+    }
+    return maps.get(id)
+  }
+  const looks=[
+    [0xeac6a8,0xe1b68d,.65,0],[0xffe4d1,0xcc9960,0,1],
+    [0xffeadb,0x997379,0,0],[0xe2c1af,0xffefcd,.89,0],
+    [0xfac5ac,0xcaad98,.55,0],[0xffdfd5,0x8b7582,0,2],
+    [0xf8ccaf,0xe3986b,.37,0],[0xe0bf9e,0xfffffe,.82,3]
+  ];
+  function skinShader(shader){
+    const {beard,paint}=this.userData;
+    shader.uniforms.beard={value:beard};shader.uniforms.paint={value:paint};
+    shader.vertexShader='varying vec3 castPos;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\ncastPos=position;');
+    shader.fragmentShader=`
+      varying vec3 castPos;
+      uniform float beard,paint;
+      float scatter(vec2 p){vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+      float band(float d,float w){return 1.-smoothstep(w*.62,w,abs(d));}
+    `+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec3 pt=castPos*100.;
+      float u=abs(pt.x),h=pt.y,f=pt.z;
+      float grit=scatter(floor((pt.xy+pt.z*vec2(.38,-.39))*16.));
+      float detail=1.-smoothstep(.045,.17,fwidth(castPos.y)*100.);
+      float front=smoothstep(-1.,8.,f);
+      vec3 skin=diffuseColor.rgb;
+      if(vMapUv.x<.027) skin=vec3(.21,.099,.065)*vColor.rgb;
+      float lip=(1.-smoothstep(.52,1.1,length(vec2((h+7.54+.033*u*u)/1.47,u/3.7))))*front;
+      float jaw=smoothstep(6.1,10.5,-h+.52*u+grit*.54)*smoothstep(1.5,4.,f);
+      float mustache=band(h+5.93+.24*u,1.24)*front*band(u,3.8);
+      float shadowBeard=beard*max(jaw,mustache)*(1.-lip);
+      skin*=mix(vec3(1.),vec3(.19,.23,.27),clamp(shadowBeard*(1.+(grit-.5)*.49*detail),0.,1.));
+      skin*=mix(vec3(1.),vec3(.94,.61,.63),lip*.74);
+      // Lip furrows, fine folds below the eyes and nasolabial creases.
+      float fold=band(h+1.48-.095*pow(abs(u-3.4),2.),.115)*band(u-3.98,1.82);
+      float naso=band(u-3.42+.54*(h+6.3),.245)*band(h+6.3,2.19);
+      skin*=1.-front*(.096*fold+.083*naso+.051*lip*cos(pt.x*24.+h)*detail);
+      if(beard>.6){
+        float scar=band(pt.x-5.1+.26*h+grit*.042,.094)*band(h-1.23,2.19);
+        skin*=mix(vec3(1.),vec3(1.35,.94,.98),scar*front);
+      }
+      float eyes=band(h+.08,1.89)*band(u-3.6,2.8)*front;
+      skin*=mix(vec3(1.),vec3(.68,.61,.62),eyes);
+      float stripe=0.;
+      if(paint==1.)stripe=band(h+2.04-.25*(u-4.),.45)*band(u-5.,2.2);
+      if(paint==2.)stripe=band(h+1.54-.3*(u-4.),1.32)*smoothstep(1.5,3.4,u);
+      if(paint==3.)stripe=band(h+2.85-.42*pt.x,1.48)+band(h+5.-.42*pt.x,.37);
+      skin*=mix(vec3(1.),vec3(.078,.123,.144),clamp(stripe*front*(.86+grit*.18),0.,1.));
+      float spots=smoothstep(.956,1.,grit)*band(h+2.6,2.15)*band(u-4.2,3.)*detail;
+      diffuseColor.rgb=skin*(1.-.31*spots+.105*(grit-.5)*detail);
+    `).replace('#include <opaque_fragment>',`
+      outgoingLight+=vec3(.093,.023,.014)*diffuseColor.rgb*(1.-max(dot(normal,normalize(vViewPosition)),0.));
+      #include <opaque_fragment>
+    `)
+  }
+  function cornea(shader){
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec3 windowLight=normalize(normalize(vViewPosition)+normalize(vec3(-.37,.41,1.)));
+      float wet=pow(max(0.,dot(windowLight,normal)),430.);
+      vec2 center=vMapUv.x<.5?vec2(.294,.29):vec2(.705,.706);
+      float beacon=1.-smoothstep(.002,.009,length(vMapUv-center-vec2(-.015,.018)));
+      wet+=.69*beacon;
+      float iris=1.-smoothstep(.18,.56,diffuseColor.g);
+      outgoingLight=outgoingLight*mix(vec3(.91,.94,.96),vec3(.77,.65,.64),iris)+vec3(1.,.92,.88)*wet*1.85;
+      #include <opaque_fragment>
+    `)
+  }
+  function fibers(shader){
+    // Longitudinal highlights narrow along the fibre direction.
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      float strand=vMapUv.x+.003*cos(24.*vMapUv.y+vMapUv.x*12.);
+      float tuft=.052*cos(482.*strand)+.038*sin(828.*strand);
+      float fine=(.138*cos(1964.*strand)+.097*sin(3168.*strand))*(1.-smoothstep(.0005,.004,fwidth(strand)));
+      diffuseColor.rgb*=1.+tuft+fine;
+    `).replace('#include <opaque_fragment>',`
+      outgoingLight*=1.+.33*tuft+.34*fine;
+      #include <opaque_fragment>
+    `)
+  }
+  // A second, deliberately small expression target drives the brow and
+  // cheek together. Use head space so seam vertices get the same motion.
+  function expression(g){
+    const p=g.attributes.position,d=new Float32Array(3*p.count);
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i)*100,y=p.getY(i)*100,z=p.getZ(i)*100;
+      if(z<=3)continue;
+      const u=Math.abs(x),influence=Math.min(1,(z-3)/3);
+      const raise=Math.exp(-(((u-3.3)/2.65)**2+((y-1.4)/1.12)**2));
+      const cheek=Math.exp(-(((u-3.7)/2.31)**2+((y+6.5)/2.6)**2));
+      d[3*i+1]=influence*(.0026*raise*(x<0?.64:1)+.0013*cheek);
+      d[3*i+2]=influence*.0006*raise
+    }
+    g.morphTargetsRelative=true;
+    (g.morphAttributes.position||=[]).push(new T.BufferAttribute(d,3))
+  }
+  function create(parent,id){
+    if(!buffer){
+      buffer=Uint8Array.from(atob(source),c=>c.charCodeAt(0)).buffer;source=''
+    }
+    const [tint,hair,beard,paint]=looks[id],eyes=[],lids=[],brows=[];let tail;
+    layout[id].forEach(([key,n,count,pos,uv,ix,blink,ao],j)=>{
+      const g=new T.BufferGeometry();
+      const skin=j===0,eye=j===1||j===2,fiber=j>2;
+      const attr=(a,k=3,normalized=false)=>new T.BufferAttribute(a,k,normalized);
+      g.setIndex(attr(new Uint16Array(buffer,ix,count),1));
+      g.setAttribute('position',attr(Float32Array.from(new Int16Array(buffer,pos,3*n),x=>x/48000)));
+      g.setAttribute('uv',attr(new Uint16Array(buffer,uv,n*2),2,true));
+      if(ao!==-1){
+        const data=new Uint8Array(buffer,ao,n),rgb=new Float32Array(n*3);
+        for(let k=0;k<n;k++){
+          const a=data[k]/255;
+          rgb.set([a**1.2,a**1.63,a**1.82],k*3)
+        }
+        g.setAttribute('color',attr(rgb))
+      }
+      if(blink!==-1){
+        g.morphTargetsRelative=true;
+        g.morphAttributes.position=[attr(Float32Array.from(new Int8Array(buffer,blink,3*n),v=>v/5200))]
+      }
+      if(j===3||j===4){
+        const p=g.attributes.position;
+        for(let i=0;i<n;i++){
+          const x=Math.abs(p.getX(i)),y=p.getY(i);
+          if(j===3)p.setY(i,.73*y+.27*(.007+.18*x));
+          else if(y<-.004)p.setY(i,-.004+(y+.004)*.45)
+        }
+      }
+      if(skin||j===3)expression(g);
+      if(key==='ponytail01'){
+        const p=g.attributes.position,d=new Float32Array(3*n);
+        for(let i=0;i<n;i++){
+          const weight=Math.max(0,-p.getY(i)-.036);
+          if(p.getZ(i)<-.112)d[3*i]=weight*weight*.33
+        }
+        g.morphTargetsRelative=true;g.morphAttributes.position=[attr(d)]
+      }
+      g.computeVertexNormals();
+      const mat=new T.MeshStandardMaterial({
+        map:texture(key),roughness:eye?.19:skin?.55:.65,metalness:0,
+        color:skin?tint:eye?key==='eye_brown'?0xdad9d6:0xc5bcac:j===4?0xffffff:j===3?0xf8decc:hair,
+        vertexColors:skin,side:fiber?T.DoubleSide:T.FrontSide,
+        transparent:j===3||j===4,opacity:j===4?.54:j===3?.92:1,depthWrite:!fiber||j===5,alphaTest:fiber?j===5?.45:.04:0,envMapIntensity:eye?.64:skin?.17:.28
+      });
+      if(skin){mat.onBeforeCompile=skinShader;mat.userData={beard,paint}}
+      const mesh=new T.Mesh(g,mat);parent.add(mesh);mesh.name=key;
+      if(j===5)mat.onBeforeCompile=fibers;
+      if(key==='ponytail01')tail=mesh;
+      if(skin||j===3)brows.push(mesh);
+      if(eye){
+        g.computeBoundingBox();g.boundingBox.getCenter(mesh.position);
+        g.translate(-mesh.position.x,-mesh.position.y,-mesh.position.z);
+        mat.onBeforeCompile=cornea;
+        mesh.position.z+=.001;
+        eyes.push(mesh)
+      }
+      if(blink!==-1)lids.push(mesh)
+    });
+    return (t,a,m)=>{
+      const beat=(t+id*.43)%(3.62+id*.093);
+      const close=beat<.078?beat/.078:1-(beat-.078)/.115;
+      for(const lid of lids)lid.morphTargetInfluences[0]=Math.max(0,close);
+      const lift=.19+.13*Math.sin(t*1.3+id)+.52*a+.22*Math.max(0,close);
+      for(const brow of brows)brow.morphTargetInfluences[brow.morphTargetInfluences.length-1]=lift;
+      if(tail)tail.morphTargetInfluences[0]=.34*Math.sin(2.3*t)+.29*Math.sin(t*.7)-a*.4;
+      const gaze=.054*Math.tanh(6*Math.sin(t*1.29+id))+.019*Math.sin(t*2.36);
+      for(const [k,eye] of eyes.entries())eye.rotation.set(.119+.104*a+.021*Math.sin(t*1.1+id),gaze+(k?1:-1)*.021-.041*m,0)
+    }
+  }
+  return {create,maps,preload,ready,pending}
+})();

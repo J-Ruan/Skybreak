@@ -1,0 +1,16 @@
+SKYBREAK • Original operator portraits
+The heads use CC0 MakeHuman human base geometry (hm08), morph targets and
+eyes by the MakeHuman team, including Manuel Bastioni, Data Collection AB,
+Joel Palmius and Jonas Hauquier. MakeHuman system skin, iris, brow, eyelash
+and hair data are public-domain CC0 assets. Hair, brows and lashes are
+fitted to the new head coordinates. Individual mixtures, equipment, facial
+shading and animation are specific to SKYBREAK. No portrait of a real
+person is used.
+
+Source mesh and morphs
+https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data
+System asset list
+https://github.com/makehumancommunity/makehuman-static-website/blob/c80cd4e19a723cb0cbfa947db2f9e490efa06be8/content/Assets/AssetPacks/makehuman_system_assets.md
+CC0 asset conversions and credits (only data from web/assets, no code)
+https://github.com/ffunch/vrm-avatar-maker/blob/1435345c66da752e0e7a3b6cbae2c09bb1766c98/ASSETS.md
+https://creativecommons.org/publicdomain/zero/1.0/

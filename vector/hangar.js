@@ -195,10 +195,10 @@ function makeHangar(){
     }
     if(!equipment.has(index)){
       const stripes=[];
-      for(const [bone,y,z] of [['head',.152,.234],['chest',.221,.224]]){
+      for(const [bone,y,z] of [['chest',.141,.21],['chest',.124,.21]]){
         for(let i=0;i<5;i++){
           const m=new T.Mesh(cube,new T.MeshStandardMaterial({color:0xffae57}));
-          m.position.set(-.092+i*.038,y,z);m.scale.set(.021,.057,.016);actor.getObjectByName(bone).add(m);stripes.push(m)
+          m.position.set(-.092+i*.038,y,z);m.scale.set(.026,.009,.006);actor.getObjectByName(bone).add(m);stripes.push(m)
         }
       }
       equipment.set(index,stripes)
@@ -210,10 +210,15 @@ function makeHangar(){
     return actor
   }
   function paint(t,yaw,zoom,inspect,depart){
-    const ratio=W/H,portrait=ratio<.9;
+    const ratio=W/H,portrait=ratio<.9,focus=clamp((zoom-1)/.76);
+    zoom=min(1,zoom);
     cam.zoom=1;cam.clearViewOffset();cam.aspect=ratio;cam.fov=portrait?38:31;
     cam.position.set(0,1.22+.33*zoom,(portrait?5.94:5.58)-zoom*(portrait?2.48:2.57));
-    cam.lookAt(0,(portrait?.8:1.035)+.46*zoom,0);cam.updateProjectionMatrix();
+    const distance=cam.position.z;
+    cam.position.z=mix(distance,portrait?1.53:1.035,focus);
+    cam.position.y=mix(cam.position.y,1.84,focus);
+    cam.lookAt(0,mix((portrait?.825:1.073)+.46*zoom,portrait?1.714:1.768,focus),0);cam.updateProjectionMatrix();
+    actor.userData.setClose(zoom>.48);
     actor.rotation.y=yaw;actor.userData.update(t,0,0,1,0,{inspect,depart});
     actor.updateMatrixWorld(true);
     // Keep the barrel and stock inside the gap between the two UI panels.
@@ -221,10 +226,12 @@ function makeHangar(){
     const project=z=>point.set(0,0,z).applyMatrix4(actor.userData.hold.copy.matrixWorld).project(cam).x*.5;
     const a=project(bounds.min.z),b=project(bounds.max.z);
     const left=portrait?-.45:-.21,right=portrait?.435:.151;
-    const scale=max(1,Math.abs(a-b)/(right-left));
-    const shift=clamp(0,max(a,b)/scale-right,min(a,b)/scale-left);
+    const full=1-clamp((zoom+focus*.76-.65)/.42);
+    const scale=mix(1,max(1,Math.abs(a-b)/(right-left)),full);
+    const shift=full*clamp(0,max(a,b)/scale-right,min(a,b)/scale-left);
     if(scale>1)cam.zoom=1/scale;
-    if(scale>1||shift)cam.setViewOffset(W,H,W*shift,0,W,H);
+    const offset=shift-(portrait?.157*focus:0);
+    if(scale>1||offset)cam.setViewOffset(W,H,W*offset,0,W,H);
     ['ankle.R','ankle.L'].forEach((s,i)=>{actor.getObjectByName(s).getWorldPosition(point);contacts[i].position.set(point.x,.021,point.z+.047)});
     haze.material.opacity=.44+.042*sin(t*.5);
     const glossy=pref.quality==='high'||pref.quality==='ultra'||!low&&pref.quality==='auto';

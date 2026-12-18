@@ -156,7 +156,8 @@
  #identity small{font-size:.76em;letter-spacing:.04em}
  #identity p{font-size:10px}
  #identity h4{font-size:1em}#loadCard{display:none}
- #pose{bottom:30%;left:77%}
+ #pose{bottom:30%;left:auto;right:2%;transform:none}
+ #front.gallery #pose{bottom:calc(28.2dvh + 3em)}
  #pose button{padding:0 .4em}
  #sortie{width:93%;top:auto;bottom:6%;transform:none;gap:.31em}
  #sortie #modes{grid-template-columns:1fr 1fr;gap:3px}

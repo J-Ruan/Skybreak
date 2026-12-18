@@ -1,6 +1,6 @@
 from pathlib import Path
 from base64 import b64encode
-import subprocess,zipfile
+import json,subprocess,zipfile
 folder=Path(__file__).resolve().parent
 def read(f):
     return (folder/f).read_text()
@@ -9,9 +9,11 @@ def data(b,kind):
 def webp(name):
     return data(subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/(name+'.png')),'-c:v','libwebp','-quality','93' if name in ('cover','sky') else '86','-f','webp','-']),'image/webp')
 html=read('page.html').replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css')+'\n'+read('equipment.css')+'\n'+read('modes.css')+'\n'+read('base.css'))
-scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','operators','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','ledger','depot','raid','arena','range','modes','depot-ui','hangar','abilities','lobby','controls']
+scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','operators','wardrobe','portraits','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','ledger','depot','raid','arena','range','modes','depot-ui','hangar','abilities','lobby','controls']
 html=html.replace('<!--CODE-->','\n'.join('<script>\n'+read(n+'.js')+'\n</script>' for n in scripts))
 html=html.replace('/*COMMS*/',','.join("'"+b64encode((folder/'comms'/f'{i}.pcm').read_bytes()).decode()+"'" for i in range(9)))
+textures={f.stem:data(f.read_bytes(),'image/webp') for f in sorted((folder/'cast').glob('*.webp'))}
+html=html.replace('/*CAST_ATLAS*/',json.dumps(textures)).replace('/*CAST_LAYOUT*/',read('cast/layout.json')).replace('/*CAST_DATA*/',b64encode((folder/'cast/faces.buf').read_bytes()).decode())
 for i,f in enumerate(['harbor/vista.jpg','art5/red.webp','art5/range.webp','rebuild/relay.jpg']):
     tile=(folder/f).read_bytes() if f.endswith('.webp') else subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/f),'-vf','scale=380:-2','-c:v','libwebp','-quality','86','-f','webp','-'])
     html=html.replace('MODE'+str(i)+'_URI',data(tile,'image/webp'))
@@ -19,7 +21,7 @@ html=html.replace('ITEMS_URI',data((folder/'items.webp').read_bytes(),'image/web
 html=html.replace('FONT_URI',data((folder/'russo.ttf').read_bytes(),'font/ttf'))
 for f in ['cover','sky','grit','hull']:
     html=html.replace(f.upper()+'_URI',webp(f))
-for f in ['THREE-LICENSE.txt','russo-license.txt']:
+for f in ['THREE-LICENSE.txt','russo-license.txt','cast/NOTICE.txt']:
     html+='\n<!--\n'+read(f)+'\n-->'
 output=folder/'Skybreak.html'
 output.write_text(html)

@@ -12,7 +12,7 @@
     wire=[0x85bcc4,.6],beacon=[0x3fe5ff,1.7];
   let resource;
   function batch(build){
-    const xyz=[],index=[],normal=[],material=[],shade=[],p=V(),n=V(),c=new T.Color();
+    const xyz=[],index=[],detail=[],normal=[],material=[],shade=[],p=V(),n=V(),c=new T.Color();
     let frame=M();
     function local(x,y,z,rx,ry,rz,draw){
       const prev=frame;
@@ -33,13 +33,13 @@
     const ball=new T.SphereGeometry(1,12,8),block=new T.BoxGeometry();
     function pad(m,x,y,z,a,b,d){mesh(ball,m,x,y,z,a,b,d)}
     // Loft horizontal cross sections. The exponent controls squareness.
-    function loft(m,profiles,k=.85,count=16,wrinkle=0){
+    function loft(m,profiles,k=.85,count=16,wrinkle=0,pleat=null){
       const pos=[],idx=[],pow=x=>Math.sign(x)*abs(x)**k;
       for(let j=0;j<profiles.length;j++){
         const [y,w,d,x=0,z=0]=profiles[j];
         for(let i=0;i<count;i++){
           const a=2*PI*i/count,b=j*1.347,fold=sin(a*3+b)+.5*cos(a*6-b*1.4);
-          const factor=1+wrinkle*fold;
+          const factor=1+wrinkle*fold+(pleat?pleat(a,y,j):0);
           pos.push(x+w*pow(sin(a))*factor,y+wrinkle*.107*cos(a*2+b),z+d*pow(cos(a))*factor);
           const q=j*count+i,r=j*count+(i+1)%count;
           if(j)idx.push(q-count,r-count,q,q,r-count,r);
@@ -48,6 +48,23 @@
             if(j===profiles.length-1)idx.push(j*count,q,r)
           }
         }
+      }
+      // Skip alternate cloth rings only at full length. The near and far
+      // index buffers share all positions, lighting and surface normals.
+      if(pleat){
+        const coarse=[],start=xyz.length/3;
+        for(let j=0;j<profiles.length-1;j+=2){
+          const a=start+j*count,b=start+Math.min(j+2,profiles.length-1)*count;
+          for(let i=0;i<count;i+=2){
+            const k=(i+2)%count;
+            coarse.push(a+i,a+k,b+i,b+i,a+k,b+k);
+            if(i&&i<count-2){
+              if(!j)coarse.push(a,a+k,a+i);
+              if(j>=profiles.length-3)coarse.push(b,b+i,b+k)
+            }
+          }
+        }
+        detail.push([index.length,idx.length,coarse])
       }
       const geo=new T.BufferGeometry();
       geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
@@ -107,7 +124,17 @@
     const g=new T.BufferGeometry();
     for(const [key,items,len] of [['position',xyz,3],['normal',normal,3],['finish',material,4],['ao',shade,1]])
       g.setAttribute(key,new T.Float32BufferAttribute(items,len));
-    g.setIndex(index);g.computeBoundingSphere();return g
+    g.setIndex(index);g.computeBoundingSphere();
+    if(detail.length){
+      const far=new T.BufferGeometry();let cursor=0,ix=[];
+      for(const [at,n,replacement] of detail){
+        ix=ix.concat(index.slice(cursor,at),replacement);cursor=at+n
+      }
+      far.setIndex(ix.concat(index.slice(cursor)));
+      far.attributes={...g.attributes};far.boundingSphere=g.boundingSphere;
+      g.userData.far=far
+    }
+    return g
   }
   function torso({local,loft,box,cyl,hose,pad},role){
     // Canted tactical vest and angled cut plate. The shoulder pocket is
@@ -649,8 +676,8 @@
     const pelvis=bone('pelvis',root),spine=bone('spine',pelvis),chest=bone('chest',spine,0,.266,.042);
     const head=bone('head',chest),gun=bone('stock',chest),mag=bone('magazine',gun);
     const muzzle=bone('muzzle',gun,0,.009,sniper?1.43:heavy?1.21:1.012);
-    part(pelvis,resource.hips);
-    part(chest,rig.torso);part(head,rig.helmet);
+    if(operator<0)part(pelvis,resource.hips);
+    if(operator<0){part(chest,rig.torso);part(head,rig.helmet)}
     part(gun,rig.carbine);part(mag,rig.magazine);
     const shield=role==='shield'?bone('riot shield',chest):null;
     if(shield)part(shield,rig.shield);
@@ -660,19 +687,19 @@
       const hip=bone('hip'+side,pelvis,.114*k,0,0);
       const knee=bone('knee'+side,hip,0,-.5,0);
       const ankle=bone('ankle'+side,knee,0,-.486,0);
-      part(hip,resource.thigh,k);part(knee,resource.shin);part(ankle,resource.boot);
+      if(operator<0){part(hip,resource.thigh,k);part(knee,resource.shin);part(ankle,resource.boot)}
       legs.push({hip,knee,ankle,k});
       const shoulder=bone('shoulder'+side,chest,(heavy?.28:.254)*k,.223,-.009+.062*k);
       const elbow=bone('elbow'+side,shoulder,0,-.347,0);
       const wrist=bone('wrist'+side,elbow,0,-.361,0);
-      part(shoulder,rig.upperArm,k);part(elbow,rig.lowerArm,k);part(wrist,resource.palm,k);
+      if(operator<0){part(shoulder,rig.upperArm,k);part(elbow,rig.lowerArm,k);part(wrist,resource.palm,k)}
       arms.push({shoulder,elbow,wrist,k})
     }
     const baseGun=gun.children.find(n=>n.isMesh);
-    let carry=null;
+    let carry=null,animateFace;
     if(operator>=0){
-      mat.fragmentShader=mat.fragmentShader.replace('c*=shadow*shadow;','c*=shadow*(.52+.75*shadow); c+=.44*grain*max(0.,dot(n,normalize(vec3(-.3,.6,1.))));');
-      tailor(root,operator,batch,part);
+      fitUniform(root,operator,batch,part,mat);
+      animateFace=portraits.create(head,operator);
       baseGun.visible=mag.visible=false;
       const cloth=mat.uniforms.roleTint.value;
       cloth.setHex([0xd9c3ab,0x73aed3,0xeeffff,0x91a2be,0xda7856,0x253044,0xfbc97c,0xdedfa0][operator]);
@@ -683,6 +710,9 @@
         const z=id===14?.06:.016;
         copy.rotation.set(0,PI,0);copy.position.set(0,0,z);copy.scale.setScalar(size);gun.add(copy);
         carry={copy,id,cfg,right:V(-.018,-.187*size,z-.054*size),left:V(.03,-(cfg.grip?.209:id===14?.213:.119)*size,z+size*support)};
+        const wrap=!!cfg.grip||id===14;
+        root.getObjectByName('cradle').visible=!wrap;
+        root.getObjectByName('grasp').visible=wrap;
         root.userData.hold=carry
       }
     }
@@ -746,8 +776,9 @@
       const walk=gait*(1-fall);
       const bob=((.022+.016*run)*cos(2*cycle)-.039)*walk;
       const sway=sin(cycle)*walk;
-      const x=.032*sway+.064*fall;
-      const y=-.268+bob-.454*crouch-.817*fall;
+      const weight=carry?.019*sin(t*.81+operator):0;
+      const x=.032*sway+.064*fall+weight;
+      const y=-.268+(carry?.032:0)+bob-.454*crouch-.817*fall;
       const z=-.048-.246*crouch-.382*fall;
       pelvis.position.set(x,y,z);
       // Leg IK: feet stay on the deck while the pelvis sinks behind cover.
@@ -759,7 +790,7 @@
         const d=clamp(Math.hypot(dy,dz),.016,.9859);
         const bend=Math.acos(clamp((d*d+.25-.486*.486)/d,-1,1)),tilt=Math.atan2(dz,dy);
         const shin=Math.acos(clamp((d*d+.486*.486-.25)/(.972*d),-1,1));
-        hip.rotation.set(-tilt-bend,0,k*(.074+.091*crouch+.17*fall),'ZXY');
+        hip.rotation.set(-tilt-bend,0,k*((carry?.126:.074)+.091*crouch+.17*fall)-weight/dy,'ZXY');
         knee.rotation.set(bend+shin,0,0);
         q2.copy(hip.quaternion).multiply(knee.quaternion).invert();
         q.setFromEuler(axisEuler.set(.9*lift-1.24*fall,k*.14,k*.31*fall));
@@ -788,14 +819,18 @@
       mag.rotation.set(-.29*detach,0,.25*detach);
       if(carry){
         const a=state.inspect||0,m=state.depart||0,w=sin(t*.93+operator),v=sin(t*1.94+operator);
-        spine.rotation.y=-.16+.064*w-.125*a;
+        const look=[.12,.26,.14,.10,.15,.21,.19,.08][operator]*sin(t*.69+operator);
+        spine.rotation.y=-.16+.047*w-.125*a;
         spine.rotation.z=.033*w-.043*m;
-        chest.position.y+=v*.007;
-        head.position.set(-.018,.508,.044);
-        head.rotation.set(.034+.031*v+.31*a,.193+.205*sin(t*.69+operator)+.077*w,-.05+.051*a);
+        chest.position.y+=v*.004;
+        chest.rotation.x=.044+.014*w-.041*a;
+        chest.rotation.z=-.045+.01*w+.041*a;
+        head.position.set(-.013,.478+.003*v,.042);
+        head.rotation.set(-.026+.018*v+.314*a,.185+look+.035*w-.085*a,-.005+.033*a+.024*w);
+        animateFace(t,a,m);
         const small=carry.id===14;
-        gun.position.set(small?-.073:-.104,.155+.011*v+.129*a+.08*m,small?.485:.365+.008*w+.034*a);
-        gun.rotation.set(.48-.29*a-.35*m,small?.56:1.46-.24*m+.037*w,-.265+.23*a-.022*v,'ZXY');
+        gun.position.set(small?-.073:-.106,.085+.011*v+.177*a+.121*m,small?.485:.356+.007*w+.036*a);
+        gun.rotation.set(.49-.28*a-.35*m,small?.56:1.4-.24*m+.037*w,-.258+.25*a-.022*v,'ZXY');
         lens.visible=false
       }else{
         const g=state.player&&guns[state.player.weapon];

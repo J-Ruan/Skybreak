@@ -8,7 +8,7 @@ const lobby=(()=>{
   rail.append($('#tools'),$('.secondary'));
   for(const b of $$('.secondary button')){b.title=b.textContent;b.setAttribute('aria-label',b.textContent)}
   const pane=document.createElement('div');pane.id='sortie';front.append(pane);pane.append($('#modes'),$('#deploy'),$('.rules'),$('#level'),$('#start'),$('.best'));
-  front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('reset','复位')+'</div><footer id="dock"></footer>');
+  front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
   let pinch=0,cool=0,flightFence;
@@ -42,7 +42,7 @@ const lobby=(()=>{
       refresh=false;manifest.refresh().then(ok=>{ready=true;note=ok?'':'清单占用 · 在仓库刷新';update()})
     }
     if(!initial&&now>390){
-      initial=true;
+      initial=true;portraits.preload(manifest.data.operator);
       prepare().catch(()=>{error='3D 不可用 · 仍可在仓库备份';update()})
     }
     if(!live||error||now-last<(pref.reduced?100:low?65:16))return;
@@ -57,6 +57,7 @@ const lobby=(()=>{
       const d=manifest.data,{list,id,cfg}=selected();
       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
       hangar.show(d.operator,id,cfg,list);
+      if(portraits.pending.size)return;
       const speed=pref.reduced?1:1-exp(-10*dt);
       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
@@ -67,7 +68,7 @@ const lobby=(()=>{
     }catch(e){console.warn(e);error='机库渲染中止 · 请刷新';update()}
   }
   function roster(active){
-    gallery=active;depth=active&&!pref.reduced?.6:0;target=-.13;update()
+    gallery=active;depth=active&&!pref.reduced?1.45:0;target=-.13;update()
   }
   async function actionBase(k){
     if(state!=='menu')return;
@@ -86,11 +87,12 @@ const lobby=(()=>{
     else if(k==='drill'){roster(false);start('range',{id,cfg,training:true})}
     else if(k==='turn'){target+=1.571;Sound.cue('land')}
     else if(k==='inspect'){inspect=2.4;Sound.cue('switch')}
-    else if(k==='reset'){target=-.13;depth=gallery?.6:0}
+    else if(k==='portrait'){depth=depth>1.56?(gallery&&!pref.reduced?1.45:0):1.76;target=-.23;inspect=0}
+    else if(k==='reset'){target=-.13;depth=gallery&&!pref.reduced?1.45:0}
     else if(k==='motion'){pref.reduced=!pref.reduced;save();update()}
     else if(k==='report'){
       const a=manifest.data.last;
-      sheet('summary','港区基地　/　06','<p>黑潮撤离可使用实物，按 U 或点能力键。市场只用本地币。先到仓库的账单页导出快照。按方向键旋转和缩放，点枪进入工坊，点防具整备。</p>'+
+      sheet('summary','港区基地　/　06','<p>黑潮撤离可使用实物，按 U 或点能力键。市场只用本地币。先到仓库的账单页导出快照。选「近看」查看干员，按方向键旋转和缩放，点枪进入工坊，点防具整备。</p>'+
         (a?'<p>'+a.reason+'　'+signed(a.net)+'<br>带回旧物 '+(+a.old||0)+'　新物 '+(+a.found||0)+'　奖励 '+(+a.bonus||0)+'<br>折损 '+(+a.spent||0)+'　遗失 '+(+a.lost||0)+'　保费 '+(+a.fee||0)+'<br>保险返还 '+(+a.claims?.length||0)+' 件</p>':'')+btn('receive','仓库 / 备份',true)+btn('menu','返回'))
     }
   }
@@ -102,7 +104,7 @@ const lobby=(()=>{
     const p=pointers.get(e.pointerId);if(!p)return;
     if(pointers.size>1){
       const [a,b]=[...pointers.values()],d=hypot(a[0]-b[0],a[1]-b[1]);
-      if(pinch)depth=clamp(depth+(d-pinch)*.006,-.15,1);pinch=d
+      if(pinch)depth=clamp(depth+(d-pinch)*.006,-.15,1.76);pinch=d
     }else if(abs(e.clientX-p[0])>2||turned){turned=true;target+=(e.clientX-p[0])*.012}
     p[0]=e.clientX;p[1]=e.clientY
   };
@@ -111,12 +113,12 @@ const lobby=(()=>{
     const k=hangar.pick(e.clientX,e.clientY);if(k)actionBase(k)
   };
   area.onpointercancel=()=>pointers.clear();
-  area.onwheel=e=>{e.preventDefault();depth=clamp(depth-e.deltaY*.001,-.15,1)};
+  area.onwheel=e=>{e.preventDefault();depth=clamp(depth-e.deltaY*.001,-.15,1.76)};
   window.addEventListener('keydown',e=>{
     if(state!=='menu'||modal.open||$('#rack').open)return;
     if(e.code==='Escape')roster(false);
     if(['ArrowLeft','ArrowRight'].includes(e.code))target+=e.code==='ArrowLeft'?-.17:.17;
-    if(['ArrowUp','ArrowDown'].includes(e.code))depth=clamp(depth+(e.code==='ArrowUp'?.09:-.09),-.15,1)
+    if(['ArrowUp','ArrowDown'].includes(e.code))depth=clamp(depth+(e.code==='ArrowUp'?.09:-.09),-.15,1.76)
   });
   window.addEventListener('storage',e=>{if(e.key==='skybreak.manifest.2')refresh=true});
   async function depart(mode,opts){

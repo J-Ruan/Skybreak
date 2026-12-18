@@ -40,10 +40,11 @@ with sync_playwright() as pw:
  t=load(raw,1600,900)
  js=t.evaluate
  js("""()=>{
-   window.shot6=(yaw=-.08,z=0,id=null,cfg=null)=>{
+   window.shot6=async (yaw=-.08,z=0,id=null,cfg=null)=>{
     const d=manifest.data,list=kitOf(d),o=list.find(o=>o.mods);
     const g=id??(o?def(o).gun:primaryGun());
     lobby.update();lobby.view.show(d.operator,g,cfg||(o?configOf(o):bench.read(g)),list);
+    if(portraits.pending.size)await portraits.ready();
     lobby.view.paint(2.54,yaw,z,0,0)
    };
    window.frame6=()=>{

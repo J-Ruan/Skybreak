@@ -4,11 +4,11 @@
 
 解压后，用支持 WebGL2 的浏览器打开 Skybreak.html。点击橙色「进入游戏」或按 Enter、空格进入基地。运行无需服务器或联网。换版本前建议先导出档案。浏览器可能按文件路径隔离存档，换路径后可在档案中预览并恢复。
 
-这一版修复群岛高画质镜面反馈循环和首层草地穿入房间的问题。新增住宅、机电维护与仓储陈设，精修桥岸、路肩和远山，调整港区地面、作业区细节与雨夜照明。保留六种模式、战术规则与成长。软件渲染和真实设备的表现需分开评估。
+这一版修复群岛高画质镜面反馈循环和首层草地穿入房间的问题。新增住宅、机电维护与仓储陈设，精修桥岸、路肩和远山，调整港区地面、作业区细节与雨夜照明。保留六种模式、战术规则与成长。流畅档通过建议预算。高画质港区和室内暴雨两项中位耗时超出建议值。测试环境为软件渲染，实体 GPU、手机及直接打开本地文件尚未验证。
 
-当前为评审构建。回归、实录及性能计时正在进行。
+[评审报告](beta15/REPORT.md)　[逐项清单](beta15/checklist.csv)　[回归记录](beta15/RESULTS.md)　[性能与未达项](beta15/PERF.md)　[校验值](beta15/SHA256SUMS)　[下一轮交接](beta15/NEXT.md)
 
-[下载 32 组原图滑杆对照](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/review.zip) · [逐图说明与晴雨走查](beta15/VISUAL.md)
+[下载 32 组原图滑杆对照](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/beta15/review.zip) · [逐图说明与晴雨走查](beta15/VISUAL.md) · [集镇出入](beta15/town.mp4) · [过桥转向](beta15/bridge.mp4) · [港区雨夜](beta15/port.mp4) · [跳伞到风场](beta15/wind.mp4)
 
 ![悬桥集镇首层 · 左 Beta 1，右 Beta 1.5](beta15/pairs/extra-high-09-workshop.jpg)
 

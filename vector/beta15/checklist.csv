@@ -1,0 +1,60 @@
+﻿任务组,检查项,环境与画质,版本与构建,结果,证据路径,备注
+A · P0　先处理群岛水面反射错误,在 `vector/` 设置环境变量 `KIT` 指向交接包的绝对路径。运行下面的冷启动用例，再按 09 至 16 顺序连续切图。使用新输出目录，复现旧版失败。`--diagnose` 保留图片及错误，结束时仍返回非零。,Chromium 156 / SwiftShader / 高,ac77596,复现成功,logs/cold-before.log logs/extra-high-before.log,冷启动与巡图都在 12 重现 1282，两次 draw 错误已留档
+A · P0　先处理群岛水面反射错误,"核对 `surfaces.js` 的 `lighting(scene)` 闭包、`reflection(camera,world)` 与 `shadowPass()`。`atlas9.js` 切换新场景，原闭包仍引用港区。群岛反射时隐藏了群岛地面与水面，实际却提交了港区场景，港区地面又采样正在写入的反射纹理。优先明确传入当前渲染场景，同步审查投影通道的场景、投影层和对象可见性。",Chromium 156 / SwiftShader / 三档,5b856f8,通过,../engine.js ../surfaces.js logs/core/reflection_b15.log,反射、投影均使用当前活动场景
+A · P0　先处理群岛水面反射错误,仅在目标通道排除采样当前目标的物体。用 `try/finally` 恢复原渲染目标、覆盖材质、天空位置和对象原有可见性。不得靠关掉反射、清空错误队列或屏蔽检查过关。,Chromium 156 / SwiftShader / 高及超清,5b856f8,通过,logs/core/reflection_b15.log ../test_reflection_b15.py,包括嵌套目标、预先隐藏的水面与异常恢复
+A · P0　先处理群岛水面反射错误,在 `test_reflection_b15.py` 增加冷启动、跨场景返回、08/12/14 三个机位和过桥转向。流畅档保持轻量近似，高档和超清逐帧检查 GL 错误为零，画面中应反射当前地图。检查进出反射启用边界时的跳变。把复现、修复和测试独立提交。,Chromium 156 / SwiftShader / 流畅/高/超清,5b856f8,通过,logs/cold-after.log logs/core/reflection_b15.log logs/core/culling_b15.log bridge.mp4,流畅近似。高档和超清保留镜像。复现、修复、专项分别提交
+B · P0　地坪、室内陈设和可交互边界,"复现 09 号机位。`islands9.js` 的 `hut(x,z,t,upper)` 在悬桥集镇 (76, −123) 建房。站在 (76, 0, −119)，眼高 1.72，偏航 −0.72，俯仰 −0.08。检查柜台下方、门槛及左右墙角。`atlas9.js` 的地表遮罩目前用红通道标屋顶、绿通道标道路。`radiance.js` 的 `atlasFinish` 仍会对室内地面叠加苔草、泥土等室外细节。",Chromium 156 / SwiftShader / 双档,ac77596,复现成功,before/extra-high/09-workshop.jpg logs/floor-before.log,旧接收面无室内属性，柜下仍有草地
+B · P0　地坪、室内陈设和可交互边界,"先在 `test_floor_b15.py` 检查所有同类建筑的可走室内区域。对上述首层取室内点 (76, −119)、室外点 (76, −114) 和门槛两侧。修复前记录失效样本，修复后室内采样指定地坪，暴雨无室外泥水层，室外仍受天气影响。避免只查颜色。",Chromium 156 / SwiftShader / 流畅,ac77596 → 5b856f8,通过,logs/floor-before.log logs/core/floor_b15.log,12 栋首层和额外采点，室内湿度和镜面均为 0
+B · P0　地坪、室内陈设和可交互边界,由建筑生成函数登记真实室内轮廓与用途，在 `atlas9.js` 生成专用地坪遮罩或等价数据，再由 `radiance.js` 区分混凝土、耐磨地砖或木地板。屋檐、桥下及外廊不能直接归类为室内。防止低分辨率遮罩在门边渗色、重复平面闪动和上下层误用材质。,Chromium 156 / SwiftShader / 双档,5b856f8,通过,../neighborhood.js ../atlas9.js ../radiance.js walk/views.json,原地表按房间轮廓切分，二楼继续使用实体走板
+B · P0　地坪、室内陈设和可交互边界,用现有柜体、墙面、顶棚、货架承载陈设。至少形成三类可识别空间，例如集镇住宅的鞋柜与门垫、风电维护间的工具墙与电控箱、干船坞仓库的货号与吊装标识。补上灯具、门套、窗台、踢脚和接缝。重复房型保持统一尺度，改变用途、维修痕迹和小件组合。门口、楼梯和物资箱保留净空。,Chromium 156 / SwiftShader / 晴/雨,5b856f8,通过,walk/home-2.jpg walk/service-2.jpg walk/cargo-2.jpg,住宅、维护、仓储三种用途
+B · P0　地坪、室内陈设和可交互边界,用 07、09、11、15 和至少两间非指定房屋做昼雨对照。拍摄室外开门、走入、蹲瞄、上楼、从另一侧离开的连续画面。实体墙上的假窗改成封板、百叶或明确不透明结构。`python test_compat_b1.py` 的七条射线应维持结果，固定夹具群岛碰撞条目仍为 1656。提交地坪与室内专项。,Chromium 156 / SwiftShader / 双档及晴雨,5b856f8,通过,VISUAL.md town.mp4 logs/core/compat_b1.log,7 射线保持，碰撞数 1656，额外房间和外梯均有画面
+C · P0 / P1　群岛从空地变成有用途的区域,在 `islands9.js`、`atlas9.js`、`radiance.js` 分别处理近景草簇、道路边缘与远景轮廓。独立的确定性种子控制装饰，不改变掉落、圈形或 AI 随机序列。相同种子重复进图时位置稳定。,Chromium 156 / SwiftShader / 固定种子,ac77596 → 5b856f8,通过,logs/core/scenery_b15.log logs/core/stream_b15.log,同种子复访并跨版本检查地形数据和守卫随机序列
+C · P0 / P1　群岛从空地变成有用途的区域,重点走查四段。公路两侧让路肩、土层、碎石和稀疏草带逐渐过渡。风电场加入底座、维护标记与作业痕迹。集镇背街区分门廊、屋檐、排水、墙基和配电设施。双桥岸线增加浅水颜色、岩石疏密、局部波纹和桥墩附近的水流变化。,Chromium 156 / SwiftShader / 双档,5b856f8,通过,VISUAL.md bank.mp4 wind.mp4,公路、风场、背街和浅水实景
+C · P0 / P1　群岛从空地变成有用途的区域,远处山体拆分主峰、次峰与坡脚，按距离拉开雾层。保留原可玩区域高度、桥面与浅滩边界。树木增加高矮、树冠和林缘空隙变化，低矮植被遵守原有通道和掩体边界。不要让静止或蹲伏敌人被纯装饰草丛单向遮住。,Chromium 156 / SwiftShader / 双档,5b856f8,通过（抽查）,logs/core/scenery_b15.log walk/coast-2.jpg cover.mp4,山体在场外，近草低于 0.28 米。未逐点验证全部伏击视线
+C · P0 / P1　群岛从空地变成有用途的区域,用分区合批、实例化、距离分级和渐变控制切换。新资源接入 `atlas9.js` 的 `own()/close()`。在 `test_scenery_b15.py` 比较重复进入后的装饰位置、碰撞、固定种子掉落和路由。复拍 07–12、14、15，另录一次跳伞远眺、驾车经过林缘与风机、下车近看的过程。提交群岛改动。,Chromium 156 / SwiftShader / 流畅/高,5b856f8,通过,logs/core/culling_b15.log logs/core/residency_b1.log wind.mp4,视锥实例筛选、桥面还原、分区和退出资源复核
+D · P0　港区先测成本，再做分区美术,在 `surfaces.js` 的 `addDeck()/skin()/reflection()`、`world.js`、`districts.js` 的 `buildDistricts()` 和 `engine.js` 的 `render(dt)` 分别记录地面、建筑、阴影、反射与透明效果耗时。先测干地与雨地采样差异。用临时开关判断瓶颈，最终比较用完整游戏。避免给每件小道具增加独立绘制。,Chromium 156 / SwiftShader / 晴/暴雨,ac77596,已测,logs/profile-old.log profile.py PERF.md,开发期开关隔离，高档噪声大，未纳入正式性能统计
+D · P0　港区先测成本，再做分区美术,做三个可辨认的区域。货运区强调集装箱编号、掉漆、轮迹和系缆设施。厂房通过管线、阀门、检修口、机组和设备铭牌表达生产流程。维修区围绕工具板、排水、油渍和安全标识布置。锈蚀集中于接缝、底边和雨水路径。保持原视线、物资提示和撤离标记可读。,Chromium 156 / SwiftShader / 双档,5b856f8,通过,walk/containers-0.jpg walk/pump-0.jpg walk/tools-0.jpg,箱号、机组、地下维修实景
+D · P0　港区先测成本，再做分区美术,在 01–04、13 及港区正式撤离路线检查近、中、远景。至少一段实录包含步行、蹲瞄、交火、破坏与车辆穿行。复测 `python test_damage8.py`、`python test_tyres9.py`、`python test_routes9.py`。20 条开局路线全通，围栏破坏前后射线正确。提交港区画面与性能记录。,Chromium 156 / SwiftShader / 流畅/高,5b856f8,通过,port.mp4 extract.mp4 logs/core/routes9.log logs/core/damage8.log logs/core/tyres9.log,20 条开局路线及 A↔B，原版剧情另测正式撤离
+E · P1 / P2　昼夜和雨天,在 `climate.js` 的 `paint()/rain()`、`surfaces.js`、`radiance.js` 与 `effects.js` 沿用原模拟时间。暖色窗灯、路灯落地光和车灯应有明确光源，限制过亮灯带。夜间先让箱体暗面与背景分离，避免全屏提亮。暴雨可见局部积水、雨滴涟漪与轮胎水花，屋内不下雨。保留天气对视距、听觉和制动的原判定。,Chromium 156 / SwiftShader / 晴/暴雨/夜雷,5b856f8,通过,logs/core/climate_b15.log pairs/core-high-04-night.jpg bank.mp4,雨棚、闪电恢复、车灯和轮胎飞溅
+E · P1 / P2　昼夜和雨天,复测晴、暴雨、夜雷，检查进出厂房、闪电后恢复、第一和第三人称驾驶。用同一角色与相机分别录下掩体前后可见性。风吹草簇、飘尘等可选效果排最后，预算超支优先降低这些效果。提交天气与分档改动。,Chromium 156 / SwiftShader / 晴/暴雨/夜雷,5b856f8,通过（抽查）,logs/core/climate_b15.log cover.mp4 port.mp4,实弹及固定守卫分开录制。实现微风，未增加全图飘尘
+性能预算与证据,以 `test_perf_b1.py` 为参照另建 `test_perf_b15.py`。原脚本旧版为 `08654d3`。新脚本默认比较 `ac77596` 与候选版，另跑测试 9 对候选版港区，避免以已经超支的版本为唯一参照。复核对照 HTML 哈希。每版预热 60 帧后采样 300 帧，先后顺序轮换，固定实体数、时间、相机、天气、画质、抗锯齿和实际缓冲尺寸。港区及异常值重复三轮，保留每轮，按各轮变化率的中位数判定，标明单轮超支。,Chromium 156 / SwiftShader / 640 × 360,ac77596 → 5b856f8,已测,../test_perf_b15.py logs/timing/perf_b15.log,60 帧预热和 300 帧配对，港区双锚点
+性能预算与证据,**建议预算**　港区流畅档相对测试 9 的中位帧耗增幅 ≤5%、P95 增幅 ≤10%，高档分别 ≤15%、≤20%。相对 Beta 1，港区流畅档中位耗时争取降低 5% 以上。其他场景相对 Beta 1 的流畅档建议上限 +5% / +10%，高档 +10% / +15%。单独报告修正群岛反射的真实成本。偏离目标时说明取舍，记录未达项。,Chromium 156 / SwiftShader / 流畅/高,ac77596 → 5b856f8,15 组达到，2 组超出，2 组观察,PERF.md logs/timing/perf_b15.log,港区流畅通过。高档港区和室内暴雨的中位帧耗分别超出 1.70 和 0.84 个百分点
+性能预算与证据,出具两档各七场景的中位数、P95、最慢帧、绘制调用、三角形、纹理和内存。覆盖港区步行、32 人雨夜驾驶、售票厅交火、16/32 人离机和终圈。补测桥面高档、室内雨天与连续切图。实际 GPU 或手机缺测需明示，不能用软件渲染推断真机通过。,Chromium 156 / SwiftShader / 流畅/高,ac77596 → 5b856f8,软件实测,PERF.md logs/core/residency_b1.log,14 组常规、新旧港区、雨天室内和镜面增量。实体显卡及手机未测
+构建、回归和发布,新增 `beta15/verify.py`，沿用 `beta1/verify.py` 中的 65 组历史及 5 组 Beta 1 专项，补充本轮地坪、反射、场景和性能脚本。新验证器读取 `beta15/SHA256SUMS`。旧验证器会先校验旧版哈希，勿覆盖历史清单。旧脚本可能写入 `beta1/cover.jpg` 或实景图，只在隔离副本运行，保留原始证据。首轮失败与复跑分列，跳过和空日志不计通过。,Chromium 156 / SwiftShader / 分批,5b856f8,78 组脚本通过,verify.py RESULTS.md logs/core/status.tsv logs/timing/status.tsv,历史清单不变。开发失败和最后构建分列
+构建、回归和发布,运行 `python test_residency_b1.py` 复核 120 次切图，检查场景退出后几何、纹理、着色器数量是否趋稳。验证入口、六种玩法、双指触控、桌面、档案救援、从 Beta 1 导出的匿名存档与结算幂等。检查横竖屏、降档恢复和低档启动后切高档。保留现有标线断言即可。,Chromium 156 / SwiftShader / 横竖/模拟触控,5b856f8,通过,logs/core/residency_b1.log logs/core/entry8.log logs/core/mobile9.log logs/core/upgrade_b15.log,120 次带渲染的切图，模拟时间降档恢复，匿名档案与结算
+构建、回归和发布,在 `page.html`、`controls.js` 等显示处更新 Beta 1.5 标签。内部协议数字和存档版本保持兼容。下列 `beta15/` 路径为本轮新交付内容。,Chromium 156 / SwiftShader / 全部,5b856f8,通过,../page.html ../controls.js ../build.py,Beta 1.5 显示名，内部版本 9
+构建、回归和发布,在干净副本重建并比较 SHA-256。断网浏览器路由与直接打开本地文件分开记录，管理策略拦截 `file://` 时标明未验证。保留一份完整源码、独立 HTML 和 ZIP。,Chromium 156 / SwiftShader / 断网/本地,5b856f8,部分验证,logs/core/file9.log logs/file-local.log SHA256SUMS logs/rebuild.log,断网路由通过。管理策略阻止 file 协议，未验证直接打开
+构建、回归和发布,提交 `beta15/REPORT.md`、`PERF.md`、`NEXT.md`、逐项清单、32 组图、原始测试日志和至少三段带 HUD 连续录像。重点拍集镇出入、群岛过桥和港区雨夜。注明摆位、固定时钟、画质、录制帧率和机器。回报提交、下载、已知问题和剩余工作。,Chromium 156 / SwiftShader / 双档/实录,5b856f8,已交付,REPORT.md NEXT.md PERF.md VISUAL.md logs/check-video.log,32 对、30 张补拍与 7 段连续录像
+构建、回归和发布,经授权上传 `skybreak-beta-1-5-review` 或平台指定评审分支，在该分支 README 顶部提供游戏、源码、报告和 Beta 1 回退入口。保留旧下载，不强推，不覆盖主分支。通过后再接 Beta 2。,Git,5b856f8,已交付,../../README.md ../README.md,只推评审分支，保留回退入口
+同机位对照,01-east,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-01-east.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,02-west,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-02-west.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,03-rain,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-03-rain.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,04-night,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-04-night.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,05-hall,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-05-hall.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,06-b,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-06-b.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,07-town,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-07-town.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,08-bridge,high,ac77596 → 5b856f8,条件匹配且复看,pairs/core-high-08-bridge.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,01-east,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-01-east.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,02-west,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-02-west.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,03-rain,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-03-rain.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,04-night,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-04-night.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,05-hall,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-05-hall.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,06-b,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-06-b.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,07-town,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-07-town.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,08-bridge,low,ac77596 → 5b856f8,条件匹配且复看,pairs/core-low-08-bridge.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,09-workshop,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-09-workshop.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,10-road,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-10-road.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,11-fan,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-11-fan.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,12-bridge,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-12-bridge.jpg,旧版两帧 1282，修复后零错误
+同机位对照,13-port,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-13-port.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,14-shore,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-14-shore.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,15-town,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-15-town.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,16-hall,high,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-high-16-hall.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,09-workshop,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-09-workshop.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,10-road,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-10-road.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,11-fan,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-11-fan.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,12-bridge,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-12-bridge.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,13-port,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-13-port.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,14-shore,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-14-shore.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,15-town,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-15-town.jpg,同机重拍，观察结果见 VISUAL.md
+同机位对照,16-hall,low,ac77596 → 5b856f8,条件匹配且复看,pairs/extra-low-16-hall.jpg,同机重拍，观察结果见 VISUAL.md

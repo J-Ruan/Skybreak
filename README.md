@@ -1,3 +1,15 @@
+# 破空行动 · Beta 1 第一轮优化任务书
+
+**[下载交接包 ZIP（2.15 MiB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Beta1-Kit.zip)**　[在线阅读任务书](handoff/Skybreak-Beta1-Handoff.md)　[复制给 Codex 的提示词](handoff/Skybreak-Beta1-Start.txt)
+
+本轮聚焦光影、材质、环境细节与移动时的画面稳定性。保留原版「进入游戏」封面、六种模式和离线存档。开发请从 [测试 9 源码 `08654d3`](https://github.com/J-Ruan/test1/tree/08654d30ce49a6be4084cf73af757104eebd2af1/vector) 接手。下方旧阶段资料仅供追溯。
+
+解压后打开 `Skybreak-Review-9.html` 查看八个实拍机位。包内附同机位复拍脚本、白线与性能复核记录、验收表。Beta 1 目前为开发任务书，以下下载的是测试 9 游戏。
+
+[下载测试 9 游戏 ZIP](https://github.com/J-Ruan/test1/raw/08654d30ce49a6be4084cf73af757104eebd2af1/vector/Skybreak.zip)　[测试 9 说明、截图与实录](https://github.com/J-Ruan/test1/tree/skybreak-test-9-review#readme)
+
+---
+
 ## 破空行动 · 第九阶段开发交接
 
 **[下载第九阶段交接包（ZIP，1.77 MB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Phase9-Kit.zip)**　[在线阅读任务书与测试 8 修改意见](handoff/Skybreak-Phase9-Handoff.md)　[白线闪烁测试曲线](handoff/Skybreak-Phase9-Lines.svg)

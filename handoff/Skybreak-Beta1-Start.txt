@@ -1,0 +1,5 @@
+请在已连接的 GitHub 仓库 J-Ruan/test1 完成《破空行动》Beta 1 第一轮画面与渲染优化。先读取 main 的 handoff/Skybreak-Beta1-Handoff.md 和 handoff/Skybreak-Beta1-Kit.zip，任务书是本轮实施与验收依据。无需此前聊天。
+
+特别注意，main 存放交接资料，游戏从 skybreak-test-9-review 的 08654d30ce49a6be4084cf73af757104eebd2af1 及其有效后续提交接手。在 skybreak-beta-1-review 或平台分配的工作分支开发，先验证祖先和发布包。保留原「进入游戏」封面、六模式、存档和离线单文件。取消第十阶段，本轮集中优化光影、材质、天气、环境、标线稳定性、后期与性能。不要提前改枪械、AI 或规则。
+
+先简述实施顺序再开始开发，按任务书逐项实现。用包内 qa/capture.py 在同机同档重拍新旧版，补充运动实录和性能数据。分开报告通过、失败、未测及原因。按授权在评审分支提交源码、游戏 ZIP/HTML、证据和 README 下载入口，报告可复核的提交与链接，保留历史版本。

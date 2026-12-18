@@ -78,6 +78,8 @@ function city(scene){
     const g=new T.BufferGeometry();
     for(const [key,a] of [['position',pos],['normal',norm],['color',colors]])g.setAttribute(key,new T.Float32BufferAttribute(a,3));
     g.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));g.setIndex(index);const mesh=new T.Mesh(g,material);parent.add(mesh);
+    // Architectural shells first, skyline last. Preserve all silhouette ranges.
+    if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh
   }
   const box=(x,y,z,w,h,d,c,r)=>part(cube,x,y,z,w,h,d,c,r);
@@ -385,7 +387,7 @@ function city(scene){
       for(let i=-1;i<=1;i++)lamp(x+i*.108,h+.25,z+j*.326,.054,.123,.014,0xffcb36)
     }
   }
-  bake();
+  bake().renderOrder=-2;
   casting=false;
   for(const l of lamps)box(...l);bake(scene,glow);
   // Beyond the southern rail: cable runs and paired mooring bitts.
@@ -462,6 +464,7 @@ function city(scene){
 
   const stream=buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch});
   installFixtures();indexPort();resetPort();
+  lit.plates=dockPlates();
   lit.addDeck(deck,portPaint());
   const traffic=makeAirTraffic(scene);
   const update=(time,eye)=>{

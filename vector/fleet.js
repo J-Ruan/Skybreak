@@ -103,6 +103,11 @@ const fleet=(()=>{
      b(0,.665,d+.022,.493,.12,.021,0x11181d);
      const n=v.skin<.5?7:5;
      for(let i=0;i<n;i++)b(i*.054-.165,.664,d+.037,.023,.075,.01,i<2?0xe8a333:0xb7e6dd)
+     // Reflective chevrons and cargo bed tie-downs, in the existing batch.
+     for(const side of [-1,1]){
+       for(let j=0;j<3;j++)b(side*(.365+j*.096),.686,d+.043,.04,.114,.024,j%2?iron:0xffbf42,0,0,side*.39);
+       if(k)for(let j=0;j<4;j++)b(side*.744,1.071,.79+.325*j,.116,.045,.121,trim)
+     }
    });g.add(tagPlate);
    v.screen=batch(tag+'window',b=>b(0,(h+1)/2,-.643,2*w-.33,h-1.15,.034,0x7da3b2,.185),pane);
    g.add(v.screen);

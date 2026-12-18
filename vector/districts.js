@@ -185,6 +185,14 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     box(x,-2.7,-40,1.7,.59,1.85,slate);
     for(let j of [-1,1])emit(x+j*.58,-3.37,-41.78,.35,.14,.06,amber)
   }
+  // B1 maintenance line. Keep the stair runs and locker approaches clear.
+  for(const x of [-34,-28,-22]){
+    box(x,-2.95,-38.14,3.1,.12,.29,amber);
+    box(x,-1.13,-38.16,3.26,.15,.36,navy);
+    emit(x,-1.22,-38.26,2.92,.052,.16,0xffdda1);
+    for(const side of [-1,1])box(x+side*1.49,-2.01,-38.11,.087,1.8,.21,grey);
+    for(let i=0;i<14;i++)box(x-1.36+i*.209,-3.988,-38.54,.14,.019,.31,slate)
+  }
   gate(-14,-4,-42,true,true,4);gate(18,-4,-42,true,false);
   for(let x of [-44,-8,32])sign(x,-2,-45.93,3.75,1.1,x===-44?'B1  /  P':'B1  /  11','#133144','#fff');
   ammo(-44,-4,-42);ammo(7,-4,-42);
@@ -364,6 +372,30 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
       for(let n=0;n<6;n++)pipe(x,1.64+n*.56,z,1.24,.14,n===4?yellow:steel)
     }
   }
+  // Recessed flanges and a pressure line along each existing pump.
+  for(const k of [-1,1])for(const j of [-1,1]){
+    const x=40+k*5,z=-70+j*5;
+    pipe(x,4.65,z,1.04,.29,navy,1,12);
+    pipe(x,4.871,z,.43,.24,fire,1,10);
+    for(let n=0;n<8;n++){
+      const a=n*PI/4;
+      pipe(x+.87*sin(a),4.817,z+.87*cos(a),.084,.125,amber,1,6)
+    }
+    for(const s of [-1,1]){
+      const a=x+1.21*s;
+      pipe(a,2.88,z,.104,2.84,s===j?red:cyan,1,8);
+      box(a,4.34,z,.46,.16,.18,steel);
+      for(const y of [1.63,3.88])pipe(a,y,z,.18,.17,navy,1,8)
+    }
+    // Handwheel faces the central aisle, within the pedestal footprint.
+    for(let n=0;n<10;n++){
+      const a=n*tau/10;
+      box(x-1.46*k,2.52+.43*cos(a),z+.43*sin(a),.105,.09,.299,red,turn(a,new V(1,0,0)))
+    }
+    box(x-1.46*k,2.52,z,.083,.81,.08,red);
+    box(x-1.46*k,2.52,z,.083,.08,.81,red);
+    box(x-1.31*k,2.52,z,.45,.19,.19,amber)
+  }
   // Steam and return mains at truss height, mounted on the press line.
   for(const k of [-1,1]){
     for(let j=0;j<3;j++){
@@ -385,6 +417,10 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     for(let k of [-1,1]){
       for(let j=0;j<8;j++)box(40,4+j*.31,-70+k*10.73,20,.16,.19,navy);
       for(let j=0;j<5;j++)emit(40+k*11.63,6.87,-78+j*4,.1,.8,3,0xffe0a6)
+    }
+    for(const k of [-1,1]){
+      for(let i=0;i<7;i++)box(40+k*(3.65+i*.995),4.52,-80.535,.59,.35,.083,amber,turn(.49));
+      for(let j=0;j<3;j++)box(40+k*6.8,5.24+.31*j,-80.47,6.72,.156,.141,j?grey:fire)
     }
     // Maintenance catwalks and crane cable guards.
     for(let j of [-1,1]){
@@ -512,6 +548,14 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     for(let j=-1;j<=1;j++){
       const x=-40+k*(7+j*2),z=j*10,h=3+(k===j?3:0);
       solid(x,0,z,5,h,7,j?fire:navy);
+      for(const s of [-1,1]){
+        box(x, .21,z+3.53*s,4.82,.19,.079,0x773d28);
+        box(x, h-.08,z+3.51*s,5.04,.16,.18,slate);
+        for(let i=0;i<5;i++){
+          const a=x-2.22+1.084*i;
+          box(a,h-.24,z+3.594*s,.46,.167,.048,i%2?amber:pearl)
+        }
+      }
       detail(()=>{
         for(let n=0;n<16;n++)box(x,h/2,z-3.34+n*.44,5.16,h-.3,.08,steel);
         for(let v of [-1,1])for(let u of [-2,-1,1,2])box(x+u,h/2,z+v*3.56,.1,h-.2,.13,grey)
@@ -520,6 +564,12 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     crate(-40+k*2,k*5,3,2,1.33,grey)
   }
   ammo(-40,0,-8);
+  // Task lights on the ribs point down into the inspection lane.
+  for(const z of [-10,0,10]){
+    const x=-40+(7+z*.2)+2.5;
+    box(x,2.77,z,1.13,.13,.37,slate);
+    emit(x+.52,2.68,z,.31,.075,.33,0xffdea2)
+  }
   group(42,0);
   gantry(14,42,14);
   for(let i=0;i<36;i++){
@@ -592,6 +642,21 @@ function portPaint(){
     }
     for(let z of [-120,-87,-56,-23])for(let x=-60;x<60;x+=4){
       a.fillStyle='#d3d7d2';a.fillRect(x,z,2,.15)
+    }
+    // Tyre tracks, oil in the service apron and grating at the loading doors.
+    for(const [x,z] of [[-40,0],[40,-105],[40,10],[-24,4]]){
+      for(const s of [-1,1]){
+        a.fillStyle='#13191853';a.fillRect(x+s*.867-.14,z-12,.28,23);
+        for(let i=0;i<61;i++)a.fillRect(x+s*.86-.19,z-11+i*.348,.38,.086)
+      }
+      const stain=a.createRadialGradient(x,z,0,x,z,2.4);
+      stain.addColorStop(0,'#101514a6');stain.addColorStop(1,'#19223000');
+      a.fillStyle=stain;a.fillRect(x-2.4,z-2.4,4.8,4.8)
+    }
+    for(const x of [-40,40]){
+      const z=x>0?-97:16;
+      a.fillStyle='#202931';a.fillRect(x-4,z,8,.69);
+      a.fillStyle='#90938d';for(let i=0;i<40;i++)a.fillRect(x-4+i*.2,z,.074,.69)
     }
     for(const b of walls){
       if(b.h<=0||b.dynamic||b.floor)continue;

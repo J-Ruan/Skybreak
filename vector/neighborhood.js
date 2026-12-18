@@ -240,3 +240,47 @@ function outerRidges(w){
   }));
   scene.add(new T.Mesh(g,m))
 }
+
+// Painted plates for stationary assets in the port. Reuse one sheet and
+// one draw, including the tools hung above the covered service benches.
+function dockPlates(){
+  return plaqueBatch(o=>o,(cell,panel)=>{
+    for(let i=0;i<16;i++)cell(i,c=>{
+      const service=i>=12,works=i>=6&&i<12;
+      c.fillStyle=service?'#23404a':works?'#893c22':'#1b3340';c.fillRect(0,0,512,256);
+      c.fillStyle='#dfab45';c.fillRect(0,0,512,14);c.fillRect(0,235,512,21);
+      c.fillStyle='#f1e7ca';
+      c.font='bold 48px sans-serif';
+      c.fillText(service?'B1    /    SERVICE':works?'PUMP   /   09':'SKB    •    CARGO',24,76,460);
+      if(service){
+        for(let j=0;j<11;j++){
+          const x=38+j*44;
+          c.strokeStyle='#e3daca';c.lineWidth=9;c.beginPath();c.arc(x,124,13,-.71,4.01);c.stroke();
+          c.fillRect(x-4,132,8,79-j*3);c.fillStyle='#d59336';c.fillRect(x-9,168,18,41-j*2);c.fillStyle='#bdc6be'
+        }
+      }else{
+        c.font='bold 83px monospace';c.fillText(works?'V - 0'+(i-5):'T'+(13+i)+' 0'+(71+i),18,178,463);
+        for(let j=0;j<73;j++)c.fillRect(24+j*6,194,1+portRand(6841,j+i)*4,22)
+      }
+      for(let j=0;j<880;j++){
+        c.fillStyle=j%3?'#77361174':'#24363880';
+        const h=portRand(801,j);
+        c.fillRect(portRand(393,j)*512,255-h*h*257,portRand(513,j)*9,1+portRand(331,j)*4)
+      }
+    });
+    for(const k of [-1,1])for(let j=-1;j<=1;j++){
+      const x=-40+k*(7+j*2),z=j*10,id=(k>0?3:0)+j+1;
+      for(const s of [-1,1])panel(id,x,1.94,z+s*3.552,1.76,.88,s>0?0:PI);
+      panel(id,x-k*2.61,2.02,z,2.7,1.35,-k*PI/2)
+    }
+    for(const j of [-1,1])for(const k of [-1,1]){
+      const x=40+k*5,z=-70+j*5;
+      for(const s of [-1,1]){
+        panel(6+(k>0?2:0)+(j>0?1:0),x,.753,z+s*1.682,1.84,.92,s>0?0:PI);
+        panel(10+(j>0?1:0),x+s*1.712,.753,z,1.84,.92,s*PI/2)
+      }
+    }
+    for(const [i,x] of [-34,-28,-22].entries())panel(12+i,x,-1.93,-38.067,2.78,1.39,PI);
+    for(const [i,x] of [32,48].entries())panel(i+4,x,1.97,-98.69,3.85,1.925)
+  })
+}

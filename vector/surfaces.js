@@ -113,7 +113,7 @@ function lighting(scene){
           vec3 r=reflect(view,n);
           float facing=clamp(-dot(view,n),0.,1.);
           float isSun=max(0.,dot(n,sun));
-          float rim=pow(1.-facing,3.);
+          float rim=1.-facing;rim*=rim*rim;
           float peak=max(dot(r,sun),0.);
           vec3 c=sqrt(C);
           float grain=texture2D(hull,tex).r;
@@ -121,7 +121,12 @@ function lighting(scene){
           grain+=clamp((grain-.5)*.13,-.037,.037)*(1.-smoothstep(4.,18.,dist));
           vec3 shade=vec3(.47,.595,.69)+n.y*.23;
           vec3 warm=mix(vec3(1.,.67,.33),vec3(1.,.87,.68),noon);
-          float dustMask=texture2D(dust,tex*1.39).r;
+          #ifdef ECONOMY
+            vec3 weathering=texture2D(wearB,tex*1.83).rgb;
+            float dustMask=weathering.r*.81;
+          #else
+            float dustMask=texture2D(dust,tex*1.39).r;
+          #endif
           float dirt=clamp(.67+dustMask*.77,.56,1.26);
           #ifdef DISTANT
             c*=.35+grain*.79;
@@ -130,7 +135,9 @@ function lighting(scene){
             float seams=smoothstep(.27,.48,grain);
             float split=smoothstep(.68,.87,grain)*smoothstep(.43,.57,dustMask);
             c=mix(c,vec3(.68,.67,.63),.56*split);
-            vec3 weathering=texture2D(wearB,tex*1.83).rgb;
+            #ifndef ECONOMY
+              vec3 weathering=texture2D(wearB,tex*1.83).rgb;
+            #endif
             bool wood=C.r>1.8*C.g&&C.g>1.75*C.b&&C.r<.32;
             float run=smoothstep(.59,.82,weathering.b);
             float erode=run*smoothstep(.38,.61,dustMask);
@@ -141,6 +148,7 @@ function lighting(scene){
             peak*=wood?.66:1.-.12*erode;
             c*=.71+.29*smoothstep(.01,.76,wp.y);
           #endif
+          #ifndef DISTANT
           // Fixed light strips form local pools on dry interior surfaces.
           vec2 rel=abs(wp.xz-vec2(40.,-70.));
           bool foundry=rel.x<11.99&&rel.y<10.99&&wp.y<8.8;
@@ -159,10 +167,14 @@ function lighting(scene){
             shade+=gridPower*vec3(.19,.31,.39)*(.52+lamp);
             isSun=.0;peak=.0;
           }
+          #endif
           isSun*=1.-.91*max(cloud,night);peak*=1.-cloud*.45;
           c*=dirt*(shade+warm*isSun*.92);
           c+=mix(vec3(.12,.15,.19),vec3(.31,.4,.49),clamp(r.y+.3,0.,1.))*(.16+rim*.42)*grain;
-          c+=warm*(pow(peak,16.)*.4+pow(peak,78.)*1.7)*grain*dirt;
+          float p2=peak*peak;
+          float p8=p2*p2;p8*=p8;
+          float p16=p8*p8,p32=p16*p16;
+          c+=warm*(p16*.4+p32*p32*p8*p2*p2*p2*1.7)*grain*dirt;
           c+=warm*pow(max(dot(sun,view),0.),46.)*.14;
           vec3 extra=vec3(0.);
           #ifdef DISTANT
@@ -178,6 +190,16 @@ function lighting(scene){
     })
   }
   const metal=skin(false),facade=skin(true);
+  // Low tier: retain world-space wear, material type, lighting and fog.
+  // Specialize the expensive specular and secondary texture paths.
+  function specialize(fast){
+    for(const mat of [metal,facade,floor?.material]){
+      if(!mat||!!mat.defines.ECONOMY===fast)continue;
+      if(fast)mat.defines.ECONOMY=1;
+      else delete mat.defines.ECONOMY;
+      mat.needsUpdate=true
+    }
+  }
   const reflectCam=new T.PerspectiveCamera();
   const buffer=new T.WebGLRenderTarget(8,8,{depthBuffer:true});
   // Rasterize moving silhouettes along the sunset axis in deck coordinates.
@@ -256,18 +278,21 @@ function lighting(scene){
         float edgeDist=max(abs(q.x),abs(q.y))-27.;
         vec2 footprint=max(fwidth(q),vec2(.0001));
         float seam=clamp(fwidth(edgeDist)*.65,.015,.36);
-        if((abs(q.y+33.)<5. && min(abs(q.x),abs(abs(q.x)-40.))<2.) ||
-           (abs(q.y+51.)<5. && min(abs(q.x),abs(q.x+40.))<2.) ||
-           (abs(q.y+59.)<5. && abs(q.x+50.)<2.)) discard;
-        // Compute gradients in uniform flow, before deck cutouts and the UV seam.
+        // Compute gradients in uniform flow, before the UV seam.
         vec3 base;
         if(edgeDist<-seam)base=textureGrad(paint,uvDeck,dx,dy).rgb;
         else if(edgeDist>seam)base=textureGrad(cityMap,tex,cx,cy).rgb;
         else base=mix(textureGrad(paint,uvDeck,dx,dy).rgb,textureGrad(cityMap,tex,cx,cy).rgb,smoothstep(-seam,seam,edgeDist));
         vec3 wear=texture2D(wearB,q*.223).rgb;
+        #ifdef ECONOMY
+        float mid=wear.r*.81;
+        float broad=texture2D(dust,vec2(q.x+.52*q.y,q.y-.52*q.x)*.049).r;
+        float fine=wear.b*.86;
+        #else
         float mid=texture2D(dust,q*.157).r;
         float broad=texture2D(dust,vec2(q.x+.52*q.y,q.y-.52*q.x)*.049).r;
         float fine=texture2D(dust,q*.76).r;
+        #endif
         float wet=smoothstep(.27,.51,broad*.85+mid*.48-.11*fine);
         bool shed=abs(q.y+70.)<11.99&&abs(q.x-40.)<12. || min(abs(q.y+104.),abs(q.y+138.))<10.&&min(abs(q.x+40.),abs(q.x))<12.;
         if(shed)wet=.0;
@@ -293,7 +318,11 @@ function lighting(scene){
         }else{
           // A rough dry deck has no sharp sky lobe.
           ref=mix(vec3(.47,.57,.67),vec3(.18,.39,.56),clamp(reflected.y,0.,1.));
+          #ifdef ECONOMY
+          ref=mix(ref,vec3(.44,.52,.6),film*cloud);
+          #else
           if(film>.04)ref=atmosphere(normalize(reflected+vec3(shift.x,shift.y,0.)));
+          #endif
         }
         float gloss=dot(sun,normalize(reflected+vec3(shift.x,shift.y,0.)));
         float spec=pow(max(0.,gloss),37.)*.29+pow(max(0.,gloss),340.)*1.3;
@@ -327,7 +356,26 @@ function lighting(scene){
         gl_FragColor=vec4(air(grade(color)+lampGlow(ray,d)+reflectedLamp,ray,d),1.);
       }`
     });
-    floor=new T.Mesh(new T.PlaneGeometry(120,186),mat);
+    // Six static stair shafts used to force discard in the shader over
+    // the whole screen. Match the original cutouts with real edges so
+    // opaque props and architecture can reject hidden fragments early.
+    const shafts=[[-40,-33],[0,-33],[40,-33],[-40,-51],[0,-51],[-50,-59]];
+    const xs=[...new Set([-60,60,...shafts.flatMap(([x])=>[x-2,x+2])])].sort((a,b)=>a-b);
+    const zs=[...new Set([-160,26,...shafts.flatMap(([,z])=>[z-5,z+5])])].sort((a,b)=>a-b);
+    const pos=[],uv=[],idx=[];
+    for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
+      const x=.5*(xs[i]+xs[i-1]),z=.5*(zs[j]+zs[j-1]);
+      if(shafts.some(([a,b])=>abs(x-a)<2&&abs(z-b)<5))continue;
+      const k=pos.length/3;
+      for(const b of [zs[j-1],zs[j]])for(const a of [xs[i-1],xs[i]]){
+        pos.push(a,-b-67,0);uv.push(.5+a/120,(26-b)/186)
+      }
+      idx.push(k,k+2,k+1,k+1,k+2,k+3)
+    }
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);
+    floor=new T.Mesh(g,mat);floor.renderOrder=1;
     floor.position.z=-67;floor.rotation.x=-PI*.5;scene.add(floor)
   }
   function reflection(active,camera,world=null){
@@ -359,6 +407,7 @@ function lighting(scene){
     }
   }
   function quality(){
+    specialize(pref.quality==='low'||(pref.quality==='auto'&&low));
     const ceiling=display.capabilities.getMaxAnisotropy()||1;
     const target=min(ceiling,pref.quality==='ultra'?8:pref.quality==='high'?4:low?1:4);
     for(const t of [grit,hull,uniforms.wearB.value]){

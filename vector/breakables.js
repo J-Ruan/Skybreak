@@ -158,7 +158,13 @@ const portDamage=(()=>{
           b(r*w*.33,h/2,0,.058,h+.02,d+.12,steel8);
           for(const y of [.12,h-.12])b(r*w*.33,y,0,.034,.034,d+.135,edge8)
         }
-        b(0,h*.54,0,w*1.13,.109,d+.04,0x855435,0,0,.46)
+        b(0,h*.54,0,w*1.13,.109,d+.04,0x855435,0,0,.46);
+        // Shipping stencils are children of the destructible solid.
+        for(const s of [-1,1]){
+          b(0,h*.758,s*(d*.5+.023),.64,.216,.047,0xc9b183);
+          for(let n=0;n<9;n++)b(-.23+.056*n,h*.764,s*(d*.5+.052),n%3?.014:.038,.124,.017,slate);
+          for(const j of [-1,1])b(j*w*.27,h*.32,s*(d*.5+.015),.146,.18,.048,0xefce76,0,0,.78)
+        }
       }else if(k===2){
         for(let i=0;i<15;i++)b((i-7)*w/15,h/2,0,w/15-.014,h,.076,i%2?0x42727a:0x365862);
         for(let y of [.23,1.18,h-.095])b(0,y,0,w,.135,.162,edge8);

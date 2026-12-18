@@ -4823,14 +4823,14 @@ function atlasFinish(lit,wide,base,cover){
       float roof=maskB.r;
       vec3 pool=vec3(.0);
       #ifdef ISLAND
-        vec2 local=q-room.xy;
-        vec2 tile=local/(room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.));
-        if(room.z<1.5)tile.x+=.42*floor(tile.y);
         vec2 footprint=max(fwidth(q),vec2(.0001));
-        vec2 spacing=room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.);
-        vec2 grout=1.-smoothstep(vec2(.0),footprint+.004,abs(fract(tile+.5)-.5)*spacing);
-        grout*=min(vec2(1.),.014/footprint);
         if(room.z>.5){
+          vec2 local=q-room.xy;
+          vec2 tile=local/(room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.));
+          if(room.z<1.5)tile.x+=.42*floor(tile.y);
+          vec2 spacing=room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.);
+          vec2 grout=1.-smoothstep(vec2(.0),footprint+.004,abs(fract(tile+.5)-.5)*spacing);
+          grout*=min(vec2(1.),.014/footprint);
           // This branch replaces the terrain layer, also beneath the worktops.
           roof=1.;
           vec2 a=abs(local);
@@ -19351,7 +19351,7 @@ function plaqueBatch(own,draw){
   const mesh=new T.Mesh(g,material);scene.add(mesh);return mesh
 }
 function furnish(w){
-  const {box}=w,ink=0x233c43,ivory=0xe0d3b9,oak=0x81462e,amber=0xf4ac35;
+  const ink=0x233c43,ivory=0xe0d3b9,oak=0x81462e,amber=0xf4ac35;
   w.plates=plaqueBatch(w.own,(cell,panel)=>{
     for(let i=0;i<12;i++)cell(i,c=>{
       const kind=w.rooms[i].kind;
@@ -19385,6 +19385,13 @@ function furnish(w){
       for(let j=0;j<12;j++){c.save();c.translate(45*j,210);c.rotate(.53);c.fillRect(0,0,22,65);c.restore()}
     });
     for(const [i,{x,z,kind,upper}] of w.rooms.entries()){
+      const detail=[];
+      const box=(...part)=>{
+        const [,y,,a,h,d]=part;
+        // Keep silhouette changes in the permanent structural batch.
+        if(y>3.6||Math.max(a,d,h)>4.5)w.box(...part);else detail.push(part)
+      };
+      w.rooms[i].fittings=detail;
       const trim=kind===1?oak:kind===2?0x1e6972:0x994a28;
       panel(i,x+3.82,2.33,z-6.252,1.78,.89,PI);
       panel(i,x-2.19,2.03,z+6.268,1.19,.595);
@@ -19612,6 +19619,35 @@ function dockPlates(){
   })
 }
 
+
+// Opaque instance batches can span the entire island. Compact visible
+// transforms before upload. A reflection uses a second frustum so retain
+// the full set by the channel. Casters are separate layer-1 objects.
+function compactLandscape(batch,radius){
+  const n=batch.count,base=batch.instanceMatrix.array.slice(),colors=batch.instanceColor.array.slice();
+  const bounds=new T.Sphere(new V(),radius);
+  const dst=batch.instanceMatrix.array,rgb=batch.instanceColor.array;
+  batch.frustumCulled=false;
+  batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  batch.instanceColor.setUsage(T.DynamicDrawUsage);
+  const previous=new Int32Array(n).fill(-1);
+  return (frustum,water)=>{
+    let k=0,changed=false;
+    for(let i=0;i<n;i++){
+      bounds.center.fromArray(base,i*16+12);
+      if(!water&&!frustum.intersectsSphere(bounds))continue;
+      if(previous[k]!==i){
+        previous[k]=i;changed=true;
+        for(let j=0;j<16;j++)dst[16*k+j]=base[16*i+j];
+        for(let j=0;j<3;j++)rgb[3*k+j]=colors[3*i+j]
+      }
+      k++
+    }
+    batch.count=k;
+    if(changed)batch.instanceMatrix.needsUpdate=batch.instanceColor.needsUpdate=true
+  }
+}
+
 </script>
 <script>
 // Each deployment owns one spatial index. Layout, collision, radar and routing
@@ -19780,6 +19816,15 @@ function atlas9(m){
   w.cover=cover;
   const ground=new T.Mesh(own(wide?roomSurface(w):new T.PlaneGeometry(edge*2,edge*2)),mat);
   w.ground=ground;ground.rotation.x=-PI/2;scene.add(ground);
+  if(wide)sceneryObjects(()=>{
+    for(const r of w.rooms){
+      const name='house-details';
+      const fixtures=portArt.batch(name,emit=>{for(const a of r.fittings)emit(...a)},finish.paint);
+      portArt.forget(name);own(fixtures.geometry);scene.add(fixtures);
+      r.fittings=null;r.fixtures=fixtures;fixtures.renderOrder=-1
+    }
+    ground.renderOrder=2
+  });
   const lines=roadPaint('route9',paint);own(lines.geometry);own(lines.material);scene.add(lines);
   // Keep collision/navigation complete. Upload a sector only on first approach
   // or sight, including airborne and spectator views. Rotated boxes fit inside
@@ -19797,12 +19842,25 @@ function atlas9(m){
   chunks.clear();
   w.nav=routes9(w);
   function draw(){
+    if(wide||pending.length)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    if(wide){
+      const eye=camera.position;
+      const water=pref.quality!=='low'&&abs(eye.x-180)<66&&eye.y<23;
+      for(const fn of w.compact)fn(frustum,water);
+      // The small fittings have no tactical volume. Keep them through
+      // zoom, and use hysteresis at the transition to the building shell.
+      const zoom=max(1,67/camera.fov);
+      for(const r of w.rooms){
+        const dist=hypot(eye.x-r.x,eye.y-2,eye.z-r.z);
+        r.fixtures.visible=dist<zoom*(r.fixtures.visible?120:108)
+      }
+    }
     if(pending.length){
-      frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
       for(let i=pending.length-1;i>=0;i--){
         const {key,data,bounds}=pending[i];
         if(bounds.distanceToPoint(camera.position)>55&&!frustum.intersectsBox(bounds))continue;
         const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)});
+        if(wide)mesh.renderOrder=-2;
         mesh.material=finish.paint;mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
       }
     }
@@ -20740,14 +20798,14 @@ function islands9(w){
         rocks.setColorAt(2*i+j,new T.Color(j?0x706851:0x696662).multiplyScalar(.72+.48*portRand(5,i)))
       }
     });
-    scene.add(rocks);
+    scene.add(rocks);w.compact=[compactLandscape(rocks,3.1)];
   });
   function forest(geometry,color,k,q){
     const o=new T.InstancedMesh(own(geometry),own(new T.MeshStandardMaterial({color,flatShading:true})),woods.length);
     woods.forEach(([x,z,h],i)=>{
       o.setMatrixAt(i,new T.Matrix4().makeScale(k*h,h*q,k*h).setPosition(x,h*(k>.1?.72:.25),z));
       o.setColorAt(i,new T.Color().setScalar(.63+.6*portRand(163,i)))
-    });scene.add(o);own(o)
+    });scene.add(o);own(o);w.compact.push(compactLandscape(o,3.4))
   }
   forest(new T.CylinderGeometry(.31,.5,1,5),0x644734,.092,.55);
   // Several intersecting, independently rotated boughs per tree, one draw call.
@@ -20787,7 +20845,7 @@ function islands9(w){
     brush.setMatrixAt(i,tm.makeRotationY(i).scale(size.set(.29+r*.53,.07+.21*r,.33+r*.42)).setPosition(x+.3*cos(i),.025,z+.43*sin(i)));
     brush.setColorAt(i,new T.Color().setScalar(.58+.56*r))
   });
-  scene.add(brush);own(brush);
+  scene.add(brush);w.compact.push(compactLandscape(brush,1.1),compactLandscape(canopy,10));
   w.verge=sceneryObjects(()=>grassBanks(w));outerRidges(w);
 
   // Keep wind-farm growth below a crouching sightline.

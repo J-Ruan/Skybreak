@@ -212,14 +212,14 @@ function islands9(w){
         rocks.setColorAt(2*i+j,new T.Color(j?0x706851:0x696662).multiplyScalar(.72+.48*portRand(5,i)))
       }
     });
-    scene.add(rocks);
+    scene.add(rocks);w.compact=[compactLandscape(rocks,3.1)];
   });
   function forest(geometry,color,k,q){
     const o=new T.InstancedMesh(own(geometry),own(new T.MeshStandardMaterial({color,flatShading:true})),woods.length);
     woods.forEach(([x,z,h],i)=>{
       o.setMatrixAt(i,new T.Matrix4().makeScale(k*h,h*q,k*h).setPosition(x,h*(k>.1?.72:.25),z));
       o.setColorAt(i,new T.Color().setScalar(.63+.6*portRand(163,i)))
-    });scene.add(o);own(o)
+    });scene.add(o);own(o);w.compact.push(compactLandscape(o,3.4))
   }
   forest(new T.CylinderGeometry(.31,.5,1,5),0x644734,.092,.55);
   // Several intersecting, independently rotated boughs per tree, one draw call.
@@ -259,7 +259,7 @@ function islands9(w){
     brush.setMatrixAt(i,tm.makeRotationY(i).scale(size.set(.29+r*.53,.07+.21*r,.33+r*.42)).setPosition(x+.3*cos(i),.025,z+.43*sin(i)));
     brush.setColorAt(i,new T.Color().setScalar(.58+.56*r))
   });
-  scene.add(brush);own(brush);
+  scene.add(brush);w.compact.push(compactLandscape(brush,1.1),compactLandscape(canopy,10));
   w.verge=sceneryObjects(()=>grassBanks(w));outerRidges(w);
 
   // Keep wind-farm growth below a crouching sightline.

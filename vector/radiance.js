@@ -141,14 +141,14 @@ function atlasFinish(lit,wide,base,cover){
       float roof=maskB.r;
       vec3 pool=vec3(.0);
       #ifdef ISLAND
-        vec2 local=q-room.xy;
-        vec2 tile=local/(room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.));
-        if(room.z<1.5)tile.x+=.42*floor(tile.y);
         vec2 footprint=max(fwidth(q),vec2(.0001));
-        vec2 spacing=room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.);
-        vec2 grout=1.-smoothstep(vec2(.0),footprint+.004,abs(fract(tile+.5)-.5)*spacing);
-        grout*=min(vec2(1.),.014/footprint);
         if(room.z>.5){
+          vec2 local=q-room.xy;
+          vec2 tile=local/(room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.));
+          if(room.z<1.5)tile.x+=.42*floor(tile.y);
+          vec2 spacing=room.z<1.5?vec2(1.85,.209):room.z<2.5?vec2(.62):vec2(3.);
+          vec2 grout=1.-smoothstep(vec2(.0),footprint+.004,abs(fract(tile+.5)-.5)*spacing);
+          grout*=min(vec2(1.),.014/footprint);
           // This branch replaces the terrain layer, also beneath the worktops.
           roof=1.;
           vec2 a=abs(local);

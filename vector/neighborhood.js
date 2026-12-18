@@ -52,7 +52,7 @@ function plaqueBatch(own,draw){
   const mesh=new T.Mesh(g,material);scene.add(mesh);return mesh
 }
 function furnish(w){
-  const {box}=w,ink=0x233c43,ivory=0xe0d3b9,oak=0x81462e,amber=0xf4ac35;
+  const ink=0x233c43,ivory=0xe0d3b9,oak=0x81462e,amber=0xf4ac35;
   w.plates=plaqueBatch(w.own,(cell,panel)=>{
     for(let i=0;i<12;i++)cell(i,c=>{
       const kind=w.rooms[i].kind;
@@ -86,6 +86,13 @@ function furnish(w){
       for(let j=0;j<12;j++){c.save();c.translate(45*j,210);c.rotate(.53);c.fillRect(0,0,22,65);c.restore()}
     });
     for(const [i,{x,z,kind,upper}] of w.rooms.entries()){
+      const detail=[];
+      const box=(...part)=>{
+        const [,y,,a,h,d]=part;
+        // Keep silhouette changes in the permanent structural batch.
+        if(y>3.6||Math.max(a,d,h)>4.5)w.box(...part);else detail.push(part)
+      };
+      w.rooms[i].fittings=detail;
       const trim=kind===1?oak:kind===2?0x1e6972:0x994a28;
       panel(i,x+3.82,2.33,z-6.252,1.78,.89,PI);
       panel(i,x-2.19,2.03,z+6.268,1.19,.595);
@@ -311,4 +318,33 @@ function dockPlates(){
     for(const [i,x] of [-34,-28,-22].entries())panel(12+i,x,-1.93,-38.067,2.78,1.39,PI);
     for(const [i,x] of [32,48].entries())panel(i+4,x,1.97,-98.69,3.85,1.925)
   })
+}
+
+
+// Opaque instance batches can span the entire island. Compact visible
+// transforms before upload. A reflection uses a second frustum so retain
+// the full set by the channel. Casters are separate layer-1 objects.
+function compactLandscape(batch,radius){
+  const n=batch.count,base=batch.instanceMatrix.array.slice(),colors=batch.instanceColor.array.slice();
+  const bounds=new T.Sphere(new V(),radius);
+  const dst=batch.instanceMatrix.array,rgb=batch.instanceColor.array;
+  batch.frustumCulled=false;
+  batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  batch.instanceColor.setUsage(T.DynamicDrawUsage);
+  const previous=new Int32Array(n).fill(-1);
+  return (frustum,water)=>{
+    let k=0,changed=false;
+    for(let i=0;i<n;i++){
+      bounds.center.fromArray(base,i*16+12);
+      if(!water&&!frustum.intersectsSphere(bounds))continue;
+      if(previous[k]!==i){
+        previous[k]=i;changed=true;
+        for(let j=0;j<16;j++)dst[16*k+j]=base[16*i+j];
+        for(let j=0;j<3;j++)rgb[3*k+j]=colors[3*i+j]
+      }
+      k++
+    }
+    batch.count=k;
+    if(changed)batch.instanceMatrix.needsUpdate=batch.instanceColor.needsUpdate=true
+  }
 }

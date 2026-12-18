@@ -164,6 +164,15 @@ function atlas9(m){
   w.cover=cover;
   const ground=new T.Mesh(own(wide?roomSurface(w):new T.PlaneGeometry(edge*2,edge*2)),mat);
   w.ground=ground;ground.rotation.x=-PI/2;scene.add(ground);
+  if(wide)sceneryObjects(()=>{
+    for(const r of w.rooms){
+      const name='house-details';
+      const fixtures=portArt.batch(name,emit=>{for(const a of r.fittings)emit(...a)},finish.paint);
+      portArt.forget(name);own(fixtures.geometry);scene.add(fixtures);
+      r.fittings=null;r.fixtures=fixtures;fixtures.renderOrder=-1
+    }
+    ground.renderOrder=2
+  });
   const lines=roadPaint('route9',paint);own(lines.geometry);own(lines.material);scene.add(lines);
   // Keep collision/navigation complete. Upload a sector only on first approach
   // or sight, including airborne and spectator views. Rotated boxes fit inside
@@ -181,12 +190,25 @@ function atlas9(m){
   chunks.clear();
   w.nav=routes9(w);
   function draw(){
+    if(wide||pending.length)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    if(wide){
+      const eye=camera.position;
+      const water=pref.quality!=='low'&&abs(eye.x-180)<66&&eye.y<23;
+      for(const fn of w.compact)fn(frustum,water);
+      // The small fittings have no tactical volume. Keep them through
+      // zoom, and use hysteresis at the transition to the building shell.
+      const zoom=max(1,67/camera.fov);
+      for(const r of w.rooms){
+        const dist=hypot(eye.x-r.x,eye.y-2,eye.z-r.z);
+        r.fixtures.visible=dist<zoom*(r.fixtures.visible?120:108)
+      }
+    }
     if(pending.length){
-      frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
       for(let i=pending.length-1;i>=0;i--){
         const {key,data,bounds}=pending[i];
         if(bounds.distanceToPoint(camera.position)>55&&!frustum.intersectsBox(bounds))continue;
         const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)});
+        if(wide)mesh.renderOrder=-2;
         mesh.material=finish.paint;mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
       }
     }

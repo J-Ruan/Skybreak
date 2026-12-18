@@ -139,9 +139,15 @@ async function start(mode='classic',opts={}){
   lock();
   try{
     await prepare();
-    resetGame(mode,opts);render(.016);proceed()
+    // Until the first complete frame exists, stock remains the sole owner.
+    // The simulation receives a detached preview under the same writer lease.
+    resetGame(mode,opts);render(.016);
+    if(mode==='raid'&&!opts.practice&&!manifest.begin(opts.load.map(o=>o.pid),opts.id))throw Error('出发写入失败');
+    proceed()
   }catch(err){
-    console.error(err);state='menu';unlock();openScreen('error')
+    console.warn(err);state='menu';unlock();resetInput();
+    if(mode==='raid'){if(live&&s.raid)leaveField();manifest.free()}
+    openScreen('error')
   }finally{syncMode()}
 }
 function fullscreen(){

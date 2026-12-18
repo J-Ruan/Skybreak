@@ -19,7 +19,7 @@ function stockRaid(b){
   }else{
     if(b.id===r.priority){
       if(b.type==='locker')b.type='vault';b.name='金库 · 加密航单';
-      b.items.push(makeItem('file'),makeItem('w3',1,{sight:'x4',muzzle:'brake',magazine:'combo'}))
+      b.items.push(Object.assign(makeItem('file'),{sealed:true}),makeItem('w3',1,{sight:'x4',muzzle:'brake',magazine:'combo'}))
     }
     if(b.id===contracts[r.contract][4]){
       b.name='任务 · '+contracts[r.contract][0];b.items.push(taskItem(contracts[r.contract][3]))
@@ -151,15 +151,19 @@ function raidEndStep(dt){
 function settleRaid(reason){
   const r=s.raid;
   if(!r.receipt){
-    const success=reason==='撤离成功',whole=collectAssets(carried());
+    const success=reason==='撤离成功';
+    const whole=collectAssets(carried().map(o=>success&&o.sealed?{...o,sealed:false}:o));
     const kept=success?whole:collectAssets(G.safe);
     const bonus=success&&hasTask()?makeItem(contracts[r.contract][2]):null;
     const items=kept.items.slice();if(bonus)items.push(bonus);
     r.receipt={items,reason,stats:{old:kept.old,found:kept.found,bonus:bonus?def(bonus).value:0,loan:whole.loans,
-      spent:max(0,manifest.data.flight.stake-whole.old),lost:whole.old+whole.found-kept.old-kept.found,
+      spent:max(0,(r.practice?estimate(r.load):manifest.data.flight.stake)-whole.old),lost:whole.old+whole.found-kept.old-kept.found,
       exit:success?r.holding.name:'未离场',elapsed:s.time,zone:sectorAt(p.pos).name}}
   }
   const {items,stats}=r.receipt;r.ends=true;
+  if(r.practice){
+    finishPanel('复试 · '+reason,'<p>航次 '+r.seed+' · '+clockText(s.time)+' · '+stats.exit+' · 击败 '+s.kills+' 人</p><p>本次为训练副本，未扣除保费，物品和结果不写入正式资产。</p>'+cardsOf(items)+btn('outfit','重新整备',true)+btn('menu','返回基地'));return
+  }
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
@@ -205,7 +209,7 @@ function modeHUD(ui){
   const {c,b,head,vertical,w,box,text}=ui,r=s.raid,[a,d]=r.pads;
   const up=vertical?head+12:head,size=vertical?112:150;
   box(c-size,up,size*2,54,'#061722e6');
-  text('撤离   '+clockText(r.left)+'   '+a.name,c,up+15,17,r.left<60?'#ff8356':'#66ffdb','center',true);
+  text((r.practice?'复试   ':'撤离   ')+clockText(r.left)+'   '+a.name,c,up+15,17,r.left<60?'#ff8356':'#66ffdb','center',true);
   text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
   if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
   if(r.near&&range(p.pos,r.near.pos)<=3){

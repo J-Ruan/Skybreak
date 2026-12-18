@@ -74,11 +74,11 @@ const manifest=(()=>{
     })
   }
   function free(){if(held){held=false;release?.();release=null;releasing=lockTask}}
-  function begin(ids){
+  function begin(ids,id=uniqueId()){
     if(db.flight)return false;
     const load=db.stock.filter(o=>ids.includes(o.pid));
     if(load.length!==ids.length)return false;
-    const f={id:uniqueId(),before:estimate(db.stock),stake:estimate(load),safe:[]};
+    const f={id,before:estimate(db.stock),stake:estimate(load),safe:[]};
     return save({...db,stock:db.stock.filter(o=>!ids.includes(o.pid)),flight:f})?{id:f.id,load:structuredClone(load)}:false
   }
   function checkpoint(items){
@@ -100,7 +100,7 @@ const manifest=(()=>{
 function uniqueId(){return Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,'0')).join('')}
 const estimate=items=>items.reduce((v,o)=>v+itemCost(o,'value'),0);
 const smallAsset=o=>!!o&&o.n===1&&o.owner!=='loan'&&!o.task&&['trade','mod'].includes(def(o).kind);
-const combineItems=(a,b)=>a.key===b.key&&a.owner===b.owner&&!a.task&&!b.task;
+const combineItems=(a,b)=>a.key===b.key&&a.owner===b.owner&&!a.task&&!b.task&&!a.sealed&&!b.sealed;
 const sourceName=o=>({loan:'借',find:'获',old:'自有'}[o.owner]||'');
 function markItem(o,owner){
   o.owner=owner;o.pid=uniqueId();
@@ -109,6 +109,7 @@ function markItem(o,owner){
 }
 function persistItem(o){
   const v={key:o.key,n:o.n,pid:o.pid,owner:'old'};
+  if(o.sealed)v.sealed=true;
   if(def(o).max)v.hp=o.hp;
   if(o.mods)Object.assign(v,{rounds:o.rounds,chamber:o.chamber,style:o.style,rapid:o.rapid,light:o.light,
     mods:Object.fromEntries(Object.entries(o.mods).map(([k,m])=>[k,persistItem(m)]))});
@@ -179,6 +180,6 @@ function storeSmall(index=-1){
     if(index<0||r?.list!==G.bag||!smallAsset(r.item))return '仅限单件非借用、非任务配件或收藏品';
     safe[index]=r.item;bag[r.k]=null
   }
-  if(!manifest.checkpoint(safe))return '保存失败 · 转移已取消，请释放本地空间';
+  if(!s.raid.practice&&!manifest.checkpoint(safe))return '保存失败 · 转移已取消，请释放本地空间';
   G.bag=bag;G.safe=safe;refreshGear();return ''
 }

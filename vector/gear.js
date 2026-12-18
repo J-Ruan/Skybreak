@@ -108,7 +108,7 @@ function makeItem(key,n=1,config={}){
 function itemCost(o,measure='kg'){
   if(!o)return 0;
   const d=def(o);
-  let sum=d[measure]*o.n;
+  let sum=(measure==='value'&&o.sealed?420:d[measure])*o.n;
   if(d.max&&measure==='value')sum=round(sum*(.18+.82*o.hp/d.max));
   if(o.mods)sum+=catalog[caliber(d.gun)][measure]*(o.rounds-(o.aidAmmo||0))+Object.values(o.mods).reduce((v,m)=>v+itemCost(m,measure),0);
   return sum
@@ -277,6 +277,7 @@ function repairTarget(){
     .sort((a,b)=>a.hp/def(a).max-b.hp/def(b).max)[0]
 }
 function needMed(o){
+  if(o?.task)return '行动专件已封存，请带出交付';
   if(!o||def(o).kind!=='med')return '没有合适的用品';
   if(o.key==='repair')return repairTarget()?'':'头盔和防弹衣无需维修';
   if(o.key==='drink')return p.stamina<99||G.med?.uid===o.uid?'':'体力已满';
@@ -293,7 +294,7 @@ function cancelUse(why='已取消'){
 }
 function quickMed(){
   if(G.med)return cancelUse();
-  const o=['wrap','aid','case','repair','drink'].map(k=>G.bag.find(a=>a?.key===k)).find(a=>!needMed(a));
+  const o=['wrap','aid','case','repair','drink'].map(k=>G.bag.find(a=>a?.key===k&&!a.task)).find(a=>!needMed(a));
   const msg=beginUse(o);if(msg)notice(msg)
 }
 function useTick(dt){

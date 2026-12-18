@@ -67,21 +67,25 @@ async function outfit(){
   selection=[];viewAsset=-1;showStock()
 }
 function rememberSeed(){if($('#seed'))seedText=$('#seed').value.replace(/\D/g,'').slice(0,9)}
+const shortId=o=>'#'+o.pid.slice(-8);
+function itemLabel(o){
+  return def(o).name+' '+shortId(o)+' ×'+o.n+(o.mods?' · '+o.rounds+' 发 · '+(Object.values(o.mods).map(m=>def(m).name).join('/')||'原厂')+(o.chamber?' · 待上膛':''):def(o).max?' · 耐久 '+o.hp+'/'+def(o).max:'')+' · 估值 '+itemCost(o,'value')
+}
 function showStock(note=''){
-  const {stock,last}=manifest.data,item=stock[viewAsset];
+  const {stock,last}=manifest.data,item=stock.find(o=>o.pid===viewAsset);
   const chosen=stock.filter(o=>selection.includes(o.pid)),w=chosen.find(o=>o.mods);
   const info=contracts[contract];
   sheet('outfit','黑潮撤离　/　出发清单','<div class="briefing"><section><h4>01　选择行动　·　可选</h4><div class="tabs">'+contracts.map(([name],i)=>btn('job'+i,name,i===contract)).join('')+'</div>'+
     '<p>'+info[1]+'。成功额外获得'+catalog[info[2]].name+'（'+catalog[info[2]].value+'）。</p>'+
-    '<label>航次种子 <input id="seed" inputmode="numeric" maxlength="9" placeholder="留空随机" value="'+seedText+'"></label>'+
+    '<label>复试种子 <input id="seed" inputmode="numeric" maxlength="9" placeholder="留空为正式局" value="'+seedText+'"></label><p>手输种子仅复试，不影响正式资产。未解密航单失败保底 420，正式撤出估值 4,200。</p>'+
     '<h4>02　免费借用　/　'+guns[primaryGun()].name+' + K9</h4><p>七处起点随机部署，10 分钟内从绿圈离开。普通口可直接走，金库有守卫。借用物及出发箱物品不计收益。</p>'+
     '<p>安全箱两格，仅限单件非借用、非任务收藏或配件。阵亡、超时、刷新、放弃仅保留安全箱与未带入物。</p><small>'+manifest.status()+'</small>'+
     '<p class="warn">'+note+'</p>'+btn('launchRaid',chosen.length?'确认带入 '+chosen.length+' 件 · 出发':'免费包出发',true)+btn('menu','返回主菜单')+'</section>'+
     '<section><h4>带出清单　'+stock.length+' 件　/　估值 '+estimate(stock)+'</h4>'+
     (last?'<p>上次'+last.reason+'　净变化 '+signed(last.net)+'</p>':'')+
-    '<p>点实物选择带入，再点放回。最多 1 枪、每部位 1 件防具和 13 叠物资，含借用包限重 40 kg。</p>'+
+    '<p>点实物查看，再单独选择带入或放回。最多 1 枪、每部位 1 件防具和 13 叠物资，含借用包限重 40 kg。</p>'+
     (w?'<p>手持 '+def(w).name+'　'+w.rounds+' 发　'+Object.values(w.mods).map(m=>def(m).name).join(' · ')+'</p>':'')+
-    (item?'<p>'+def(item).name+'　'+itemCost(item).toFixed(2)+' kg · 估值 '+itemCost(item,'value')+(item.mods?' · '+Object.values(item.mods).map(m=>def(m).name).join('/'):'')+'</p><div class="tabs">'+btn('discardAsset','永久丢弃')+(item.mods?btn('trial','试用副本'): '')+'</div>':'')+
+    (item?'<p>'+shortId(item)+' '+def(item).name+'　'+itemCost(item).toFixed(2)+' kg · 估值 '+itemCost(item,'value')+(item.mods?' · '+Object.values(item.mods).map(m=>def(m).name).join('/'):'')+'</p><div class="tabs">'+btn('toggleLoad',selection.includes(item.pid)?'放回':'选择带入',true)+btn('discardAsset','永久丢弃')+(item.mods?btn('trial','试用副本'): '')+'</div>':'')+
     (stock.length?cardsOf(stock,true):'<p>暂无带出物。第一次可以先到附近的补给箱，把合金组件放进安全箱。</p>')+'</section></div>')
 }
 function launchRaid(){
@@ -95,7 +99,7 @@ function launchRaid(){
   if(caliber(i)!=='light')kit.push(sample('light',24));
   for(const k of ['h1','v1'])if(!worn.some(o=>def(o).kind===catalog[k].kind))kit.push(sample(k));
   if([...kit,...load].reduce((a,o)=>a+itemCost(o),0)>40.00001)return showStock('超过 40 kg，请放回部分物资');
-  const run=manifest.begin(selection);if(!run)return showStock('写入失败，未部署，请检查本地存储');
+  const run={id:uniqueId(),load:structuredClone(load),practice:seedText!==''};
   start('raid',{...run,contract,seed:seedText===''?crypto.getRandomValues(new Uint32Array(1))[0]%1000000000:+seedText})
 }
 function raidMap(){
@@ -120,15 +124,17 @@ function modeAction(k){
     if(k==='launchRaid'){launchRaid();return true}
     if(k.startsWith('job')){contract=+k.slice(3);showStock();return true}
     if(k.startsWith('look')){
-      viewAsset=+k.slice(4);const id=manifest.data.stock[viewAsset].pid;
-      selection=selection.includes(id)?selection.filter(a=>a!==id):[...selection,id];showStock();return true
+      viewAsset=manifest.data.stock[+k.slice(4)]?.pid;showStock();return true
     }
-    const o=manifest.data.stock[viewAsset];
+    const o=manifest.data.stock.find(o=>o.pid===viewAsset);
+    if(k==='toggleLoad'&&o){
+      selection=selection.includes(o.pid)?selection.filter(a=>a!==o.pid):[...selection,o.pid];showStock();return true
+    }
     if(k==='trial'&&o){manifest.free();start('range',{id:def(o).gun,cfg:configOf(o),trial:true});return true}
-    if(k==='discardAsset'){sheet('discard','永久丢弃 '+def(o).name+'？',btn('erase','确认丢弃')+btn('cancelErase','取消',true));return true}
+    if(k==='discardAsset'){sheet('discard','永久丢弃 '+itemLabel(o)+'？',btn('erase','确认丢弃')+btn('cancelErase','取消',true));return true}
   }
   if(k==='erase'||k==='cancelErase'){
-    if(k==='erase'&&!manifest.discard(manifest.data.stock[viewAsset].pid)){showStock('写入失败');return true}
+    if(k==='erase'&&!manifest.discard(viewAsset)){showStock('写入失败');return true}
     selection=selection.filter(id=>manifest.data.stock.some(o=>o.pid===id));viewAsset=-1;showStock();return true
   }
   if(s.raid){

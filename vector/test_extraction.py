@@ -74,11 +74,12 @@ with bundle() as t:
     receipt=escape()
     assert receipt['found']>=8020
     print('prize',receipt,flush=True)
-    js("()=>{modeAction('outfit');modeAction('look'+manifest.data.stock.findIndex(o=>o.key==='w3'));$('#seed').value=4}")
+    js("()=>{modeAction('outfit');modeAction('look'+manifest.data.stock.findIndex(o=>o.key==='w3'));modeAction('toggleLoad');window.rollSeed=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=a=>{if(a.length===1){a[0]=4;return a}return rollSeed(a)}}")
     snap('rearm')
     js("modeAction('launchRaid')")
     t.wait_for_function("state==='play'")
     assert js("activeGun().owner==='old'&&wield().cfg.sight==='x4'&&s.raid.seed===4")
+    js("crypto.getRandomValues=rollSeed")
     pilot('near')
     assert pick(['metal'])
     js("""()=>{openPack();$('.gridBag .cell:has([data-item=metal])').click();$('[data-bag=secure]').click()}""")

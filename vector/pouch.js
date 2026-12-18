@@ -75,7 +75,7 @@ function transact(from,to,commit=false){
 }
 function splitCell(key){
   const r=cellRef(key),o=r?.item,free=G.bag.indexOf(null);
-  if(!canEdit()||!o||r.list!==G.bag||o.n<2||free<0)return '无法拆分 · 需要空格与至少两件';
+  if(!canEdit()||!o||r.list!==G.bag||o.task||o.sealed||o.n<2||free<0)return '无法拆分 · 需要空格与至少两件';
   const n=floor(o.n/2);G.bag[free]=makeItem(o.key,n);if(s.raid)G.bag[free].owner=o.owner;o.n-=n;return ''
 }
 function tidy(){
@@ -94,6 +94,8 @@ function unload(o){
 const suits=o=>def(o).kind==='ammo'?hands.some(k=>G.slots[k]&&caliber(def(G.slots[k]).gun)===o.key):
   o.key in parts?compatible(p.mode,o.key):true;
 function desc(o){
+  if(o.task)return '封存专件 · 保持随身，成功带出兑现行动奖励';
+  if(o.sealed)return '未解密航单 · 基础估值 420，正式撤出后解密至 4,200';
   const d=def(o);
   if(o.aidAmmo)return 'K9 临时弹 ×'+o.aidAmmo+' · 不计价 · 换弹清除';
   if(o.mods)return catalog[caliber(d.gun)].name+' · '+o.rounds+' / '+derive(d.gun,configOf(o),totalBoost()).mag+(o.chamber?' · 待上膛':'')+' · '+Object.keys(o.mods).length+' 件改装';
@@ -144,7 +146,7 @@ function paintPack(message=''){
     if(!r.mount&&['head','body','plate'].includes(d.kind))buttons.push(actBtn('e'+d.kind,'穿戴 / 替换','bright'));
     if(!r.bin){
       if(s.raid&&smallAsset(o))buttons.push(actBtn('secure','放入安全箱','bright'));
-      if(d.kind==='med')buttons.push(actBtn('use','使用','bright'));
+      if(d.kind==='med'&&!o.task)buttons.push(actBtn('use','使用','bright'));
       if(d.kind==='mod')buttons.push(actBtn('fit','装到手持枪','bright'));
       if(o.n>1)buttons.push(actBtn('split','拆半'));
       if(o.mods)buttons.push(actBtn('unload','取出弹药'));

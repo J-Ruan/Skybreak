@@ -128,7 +128,7 @@ function resetLab(){
   G.slots={main:makeItem('w'+l.id,1,cfg),second:null,side:null,head:null,body:null,plate:null};G.bag.fill(null);
   G.active='main';refreshGear();activeGun().rounds=G.stats.mag;refreshGear();initLoadout();movementInit();resetAmmo();
   p.pos.set(0,0,10);p.eye.set(0,1.72,10);p.vel.set(0,0,0);
-  Object.assign(p,{yaw:0,pitch:-Math.atan(.44/l.distance),aim:0,delay:0,reload:0,swap:0,kick:0,zoom:false,ground:true,returnPitch:0});
+  Object.assign(p,{heat:0,chain:0,burst:0,finger:0,shot:false,cycle:0,returnYaw:0,land:0,move:0,turn:0,lift:0,yaw:0,pitch:-Math.atan(.44/l.distance),aim:0,delay:0,reload:0,swap:0,kick:0,zoom:false,ground:true,returnPitch:0});
   Object.assign(l,{start:s.time,shots:0,hits:0,pellets:0,total:0,parts:{},marks:[],last:null,ready:0,missed:0,tagged:false,
     exposed:0,next:s.time+.8,first:null,reaction:null,ttk:null,reload:0,loading:null,finished:false});
   s.bullets=s.hits=s.damage=s.tags=s.marker=s.penTime=0;

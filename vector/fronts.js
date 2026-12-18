@@ -236,7 +236,7 @@ function frontTick(dt){
     }
     if(f.activated&&f.event&&!f.eventDone&&f.elapsed>5&&s.spawn<s.queue.length)frontEvent();
     if(!f.done&&s.wave!==3){
-      const exposed=captureState().ok;
+      const exposed=!s.driver&&captureState().ok;
       f.progress=clamp(f.progress+(exposed?dt/1.65:-dt*.14));
       if(f.progress===1)captureFront()
     }

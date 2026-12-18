@@ -116,6 +116,7 @@ const abilityKit=(()=>{
     return true
   }
   function activate(){
+    if(s.driver||s.board)return;
     const a=s.skill;
     if(state!=='play'||pouch.open)return;
     const fail=why=>{notice(why);Sound.cue('empty');return false};

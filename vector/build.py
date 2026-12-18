@@ -10,7 +10,7 @@ def webp(name):
     return data(subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/(name+'.png')),'-c:v','libwebp','-quality','93' if name in ('cover','sky') else '86','-f','webp','-']),'image/webp')
 version=8
 html=read('page.html').replace('VERSION_NUMBER',str(version)).replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css')+'\n'+read('equipment.css')+'\n'+read('modes.css')+'\n'+read('base.css')+'\n'+read('dossier.css'))
-scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','operators','wardrobe','portraits','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','career','profile','sortie','ledger','missions','depot','raid','arena','range','modes','depot-ui','dossier','hangar','abilities','lobby','controls']
+scripts=['three.min','audio','arsenal','marksman','assault','belts','compact','optics','fittings','viewmodel','drones','traffic','surfaces','effects','operators','wardrobe','portraits','infantry','armor','hound','carrier','gunship','impacts','world','harbor','fronts','streets','districts','routes','ground','movement','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','career','profile','sortie','ledger','missions','depot','raid','arena','range','modes','depot-ui','dossier','hangar','abilities','lobby','climate','breakables','fleet','portui','controls']
 html=html.replace('<!--CODE-->','\n'.join('<script>\n'+read(n+'.js').replace('VERSION_NUMBER',str(version))+'\n</script>' for n in scripts))
 html=html.replace('/*COMMS*/',','.join("'"+b64encode((folder/'comms'/f'{i}.pcm').read_bytes()).decode()+"'" for i in range(17)))
 textures={f.stem:data(f.read_bytes(),'image/webp') for f in sorted((folder/'cast').glob('*.webp'))}
@@ -27,5 +27,6 @@ for f in ['THREE-LICENSE.txt','russo-license.txt','cast/NOTICE.txt']:
 output=folder/'Skybreak.html'
 output.write_text(html)
 with zipfile.ZipFile(folder/'Skybreak.zip','w',zipfile.ZIP_DEFLATED) as z:
-    z.write(output,output.name)
+    # A fixed DOS timestamp keeps browser artifacts byte-identical on rebuild.
+    z.writestr(zipfile.ZipInfo(output.name,(2026,1,1,0,0,0)),output.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
 print(output,output.stat().st_size)

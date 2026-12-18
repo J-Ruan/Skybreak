@@ -15,6 +15,7 @@ function axis(){
   return [x/len,y/len]
 }
 function movementNoise(radius){
+  if(radius<18&&!climate.roof(p.eye))radius*=1-.3*(s.climate?.rain||0);
   p.noiseRadius=max(p.noiseRadius,radius);
   groundNoise(p.pos,radius)
 }

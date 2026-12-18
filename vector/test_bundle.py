@@ -31,7 +31,7 @@ def bundle():
             return start.apply(this,args)
           }
         }""")
-        page.set_content((root/'Skybreak.html').read_text());enter8(page)
+        page.set_content((root/'Skybreak.html').read_text())
         page.evaluate("""()=>{
           const frame=requestAnimationFrame.bind(window);
           requestAnimationFrame=fn=>fn.name==='loop'?0:frame(fn);
@@ -42,6 +42,7 @@ def bundle():
             p.pitch=0;walk(.01)
           }
         }""")
+        enter8(page)
         yield page
         browser.close()
     assert not errors,errors

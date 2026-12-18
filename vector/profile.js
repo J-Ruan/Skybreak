@@ -102,6 +102,15 @@ const archive=(()=>{
     for(const r of b.reports){
       const tag='book.reports.'+r.serial;
       ok(typeof r.id==='string'&&int(r.time,9e15)&&int(r.operator,7)&&['阵亡','撤离成功','超时','胜利','战败','平局','放弃','中断放弃'].includes(r.result),tag);
+      if(Object.hasOwn(r,'port')){
+        const q=r.port,sum=a=>a.reduce((x,y)=>x+y,0);
+        const counts=(a,n,limit)=>Array.isArray(a)&&a.length===n&&a.every(v=>int(v,limit));
+        ok(q&&Object.keys(q).length===7&&int(q.boards,50000)&&Number.isFinite(q.metres)&&q.metres>=0&&q.metres<=1e6&&int(q.damage,10000)&&
+           (q.boards||!q.metres&&!q.damage)&&counts(q.breaks,5,128)&&counts(q.sources,4,128)&&counts(q.kills,3,100000)&&
+           sum(q.breaks)===sum(q.sources)&&sum(q.kills)===r.kills,tag+'.port');
+        ok(Array.isArray(q.weather)&&q.weather.length>=1&&q.weather.length<=12&&q.weather.every((a,i)=>
+           Array.isArray(a)&&a.length===2&&int(a[0],10)&&int(a[1],r.elapsedMs)&&(!i||a[1]>=q.weather[i-1][1])),tag+'.weather')
+      }
       if(r.elapsedMs!=null)ok(int(r.elapsedMs)&&round(r.elapsedMs/1000)===r.duration,tag+'.duration');
       ok(r.boxes.length<=500&&new Set(r.boxes).size===r.boxes.length&&r.boxes.every(v=>typeof v==='string')&&r.changes.every(v=>typeof v==='string'),tag+'.sources');
       ok(int(r.hits,r.shots)&&int(r.heads,r.kills)&&int(r.xp,350)&&[r.shots,r.kills,r.streak,r.assists,r.deaths,r.far,r.haul,r.used,r.beforeXP,r.afterXP,r.waves].every(v=>int(v)),tag+'.stats');
@@ -111,7 +120,7 @@ const archive=(()=>{
       if(r.mode==='raid')ok([r.net,r.total,r.walletChange,r.fee].every(Number.isSafeInteger)&&r.total===r.net+r.walletChange,tag+'.total')
     }
     ok(!d.active||!d.flight&&['team','classic'].includes(d.active.mode)&&typeof d.active.id==='string','active');
-    ok(p&&['low','auto','high','ultra'].includes(p.quality)&&int(p.difficulty,2)&&Object.hasOwn(career.modes,p.lastMode)&&
+    ok(p&&(p.flash===undefined||['weak','off','strong'].includes(p.flash))&&['low','auto','high','ultra'].includes(p.quality)&&int(p.difficulty,2)&&Object.hasOwn(career.modes,p.lastMode)&&
        (p.primary==null||int(+p.primary,13))&&[p.fx,p.music,p.sensitivity].every(n=>Number.isFinite(n)&&n>=0&&n<=2.5)&&
        [p.tactical,p.advance,p.reduced,p.assist,p.shake,p.mute].every(v=>typeof v==='boolean')&&
        [p.bests,p.gearBest,p.tacticalBest].every(a=>a?.length===3&&a.every(n=>int(n))),'settings');

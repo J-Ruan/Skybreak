@@ -48,7 +48,7 @@ function indexBox(b,area=b){
         if(!bins.get(id).includes(b))bins.get(id).push(b)
       }
 }
-const overlaps=(b,o,r)=>abs(o.x-b.x)<b.w+r&&abs(o.z-b.z)<b.d+r;
+const overlaps=(b,o,r)=>b.car?fleet.overlapsCar(b,o,r):abs(o.x-b.x)<b.w+r&&abs(o.z-b.z)<b.d+r;
 const indoors=o=>o.y<-.3||rooms.some(b=>overlaps(b,o,0)&&o.y<b.h-.02);
 function ceiling(o,r,y=o.y){
   let top=Infinity;
@@ -97,7 +97,7 @@ function tickPort(dt){
     const low=b.y+(b.door?f*2.8:0),top=b.y+(b.door?2.8:f*1.38);
     const jam=(o,r,y,h)=>overlaps(b,o,r)&&y<top+.04&&y+h>low-.02;
     if((b.door?!b.goal:b.goal)&&(
-      jam(p.pos,.43,p.pos.y,p.height)||jam(p.eye,.15,p.eye.y-.14,.28)||
+      fleet.touches({...b,lo:low,h:top})||jam(p.pos,.43,p.pos.y,p.height)||jam(p.eye,.15,p.eye.y-.14,.28)||
       (p.mantle&&overlaps(b,p.mantle.end,.48))||
       enemies.some(e=>jam(e.pos,e.ai?.radius||e.r,e.base??e.pos.y-e.r,e.ai?2.2:e.r*2))||
       devices.some(d=>jam(d.obj.position,.1,d.obj.position.y-.1,.2)))){

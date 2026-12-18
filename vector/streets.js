@@ -23,7 +23,7 @@ function advanceCargo(dt){
   if(cargo.goal===cargo.f)return;
   const f=cargo.f+clamp(cargo.goal-cargo.f,-dt*.38,dt*.38);
   const next={...cargo,z:-72.1+4.2*f};
-  if(overlaps(next,p.pos,.46)&&p.pos.y<2.3||
+  if(fleet.touches(next)||overlaps(next,p.pos,.46)&&p.pos.y<2.3||
      enemies.some(e=>overlaps(next,e.pos,e.ai?.radius||e.r)&&e.pos.y<2.8)||
      devices.some(d=>overlaps(next,d.obj.position,.14)&&d.obj.position.y<2.3)){
     if(!cargo.wait)radio('吊机安全停机 · 请让开轨道');

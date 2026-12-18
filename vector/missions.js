@@ -131,7 +131,7 @@ const missions=(()=>{
   }
   function escort(m,dt){
     const at=m.cart.pos;
-    m.wait=at.distanceTo(p.pos)>9;
+    m.wait=at.distanceTo(p.pos)>9||!!s.driver;
     m.cool=(m.cool||0)-dt;
     if(m.cool<=0){
       const e=enemies.find(v=>v.hp>0&&v.type===4&&range(v.pos,at)<21&&lineOfFire(v.pos,at));
@@ -158,6 +158,7 @@ const missions=(()=>{
     }
     const v=dest.sub(at).normalize();
     if(!lineOfFire(at,at.clone().addScaledVector(v,min(dist,.63)))){
+      if(!m.stuck)notice('护送车等待 · 请移开障碍');
       m.wait=true;m.stuck=(m.stuck||0)+dt;
       if(m.stuck>1){
         const nav=groundAI.graph(.48),path=nav.search(clearSpot(at),m.nodes.find(o=>o.check).pos);
@@ -173,7 +174,7 @@ const missions=(()=>{
     if(!m.active||p.hp<=0)return;
     if(m.chapter===5)return escort(m,dt);
     if(m.chapter===2){
-      m.wait=!closeTo(m.objects[0],4);
+      m.wait=!!s.driver||!closeTo(m.objects[0],4);
       if(m.wait)return;
       m.download=min(12,m.download+dt);
       if(m.download>=12-1e-6){

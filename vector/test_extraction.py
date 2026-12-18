@@ -74,7 +74,7 @@ with bundle() as t:
     receipt=escape()
     assert receipt['found']>=8020
     print('prize',receipt,flush=True)
-    js("()=>{modeAction('outfit');modeAction('look'+manifest.data.stock.findIndex(o=>o.key==='w3'));modeAction('toggleLoad');window.rollSeed=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=a=>{if(a.length===1){a[0]=4;return a}return rollSeed(a)}}")
+    js("()=>{window.rollSeed=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=a=>{if(a.length===1){a[0]=4;return a}return rollSeed(a)};modeAction('outfit');modeAction('look'+manifest.data.stock.findIndex(o=>o.key==='w3'));modeAction('toggleLoad');}")
     snap('rearm')
     js("modeAction('launchRaid')")
     t.wait_for_function("state==='play'")

@@ -47,8 +47,8 @@ const groundAI=(()=>{
     b.memory=point.clone();
     if(source==='sound'&&range(e.pos,point)>2.5){
       const uncertainty=min(2.35,.093*range(e.pos,point));
-      b.memory.x+=(random()*2-1)*uncertainty;
-      b.memory.z+=(random()*2-1)*uncertainty
+      b.memory.x+=sin(e.age+e.phase)*uncertainty;
+      b.memory.z+=cos(e.age+e.phase)*uncertainty
     }
 
     b.source=source;e.alert=max(e.alert,source==='sound'?.57:.82)
@@ -56,7 +56,10 @@ const groundAI=(()=>{
   function noise(point,radius){
     if(radius<=0||s.team||s.lab)return;
     for(const e of enemies){
-      if(e.type<4||e.type>6||e.ai?.visible||range(e.pos,point)>radius)continue;
+      if(e.ai?.visible||range(e.pos,point)>radius)continue;
+      if(e.type<4||e.type>6){
+        e.track=point.clone();e.track.x+=sin(e.phase+e.age)*2;e.track.z+=cos(e.phase+e.age)*2;e.seenAt=e.age;continue
+      }
       const d=range(e.pos,point);
       if(d<=radius*.58||clearLine(e.pos,point))alert(e,point,'sound')
     }
@@ -70,7 +73,7 @@ const groundAI=(()=>{
   function observe(e,b){
     const from=eyes(e,b),now=e.age,d=range(e.pos,p.eye);
     const angle=abs(wrap(bearing(from,p.eye)-e.facing-e.lookYaw));
-    b.visible=(d<2.7||angle<1.09+.47*e.alert)&&d<(e.role==='sniper'?51:40)*(e.type!==4&&hasRole(5)?(jammed(e.pos)?.18:.75):1)*(unpowered()&&indoors(from)?.58:1)&&clearLine(from,p.eye);
+    b.visible=(d<2.7||angle<1.09+.47*e.alert)&&d<climate.sight(from,p.eye,e.role==='sniper'?51:40)*(e.type!==4&&hasRole(5)?(jammed(e.pos)?.18:.75):1)*(unpowered()&&indoors(from)?.58:1)&&fleet.visible(from);
     if(!b.visible){
       // A side peek can run into a shipping container. Pull the head back
       // instead of continually breaking and restarting the same sight line.
@@ -259,7 +262,7 @@ const groundAI=(()=>{
        abs(wrap(bearing(e.pos,memory)-e.facing))>.34){
       e.charge=max(0,e.charge-t*4);b.burst=0;b.lock=null;return
     }
-    if(!clearLine(e.pos,memory)){
+    if(!clearLine(e.pos,memory)&&!(s.driver&&fleet.visible(e.pos))){
       e.charge=0;b.burst=0;b.lock=null;return
     }
     if(!b.burst){
@@ -320,6 +323,6 @@ const groundAI=(()=>{
       b.mode==='investigate'?(b.source==='sound'?'侦听':b.source==='radio'?'支援':'搜索'):
       e.crouch>.5?'隐蔽':'警戒'
   }
-  return {init,traverse,update,noise,loadouts,graph,alert,invalidate:()=>builds.clear()}
+  return {observe,init,traverse,update,noise,loadouts,graph,alert,invalidate:()=>builds.clear()}
 })();
 const groundNoise=groundAI.noise,groundThink=groundAI.update;

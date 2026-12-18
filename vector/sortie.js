@@ -6,7 +6,7 @@ const sortie=(()=>{
     const b=manifest.data.book,id=s.raid?.id||uniqueId();
     const chapter=b.track===6?s.mode==='classic'&&s.tactical?6:0:s.raid&&!s.raid.practice?b.track:0;
     s.run={id,mode:s.mode,tactical:s.tactical,difficulty:s.level,operator:manifest.data.operator,chapter,
-      challenge:!!s.raid&&b.challenge&&!s.raid.practice,day:max(b.daily.key,career.day()),practice:!!(s.lab||s.raid?.practice),boxes:[],kills:0,damage:0,heads:0,
+      challenge:!!s.raid&&b.challenge&&!s.raid.practice,day:max(b.daily.key,career.day()),port:{weather:[],boards:0,metres:0,damage:0,breaks:[0,0,0,0,0],sources:[0,0,0,0],kills:[0,0,0]},practice:!!(s.lab||s.raid?.practice),boxes:[],kills:0,damage:0,heads:0,
       assists:0,deaths:0,shots:0,hits:0,guns:{},chain:0,streak:0,far:0,hurt:0,death:'',waves:0,points:0,route:[],used:0,haul:0};
     s.freeze=null;s.nextTrace=0
   }
@@ -21,7 +21,7 @@ const sortie=(()=>{
     const r=s.run;if(!r)return;
     shot.origin=p.eye.clone();shot.runId=r.id;r.shots++;gun(r,shot.mode).shots++
   }
-  function hit(e,damage,kill,head,shot){
+  function hit(e,damage,kill,head,shot,source){
     const r=s.run;
     if(!r||s.freeze||damage<=0||shot&&shot.runId!==r.id)return;
     if(shot){
@@ -30,6 +30,7 @@ const sortie=(()=>{
     }
     r.damage+=damage;
     if(kill){
+      r.port.kills[source==='ram'?1:source==='blast'?2:0]++;
       r.kills++;r.heads+=+!!head;r.streak=max(r.streak,++r.chain);r.far=max(r.far,round((shot?.origin||p.pos).distanceTo(e.pos)));
       if(e.type===3)r.boss=true;
       if(e.elite)r.commander=true;
@@ -68,6 +69,7 @@ const sortie=(()=>{
     if(s.mode==='classic')r.waves=r.success?5:max(0,s.wave-1);
     if(result==='阵亡'||result==='战败'&&!s.team){r.deaths=1;if(!r.death)r.death='坠落或环境伤害'}
     if(r.practice)r.excluded=true;
+    r.port.metres=round(r.port.metres*10)/10;
     missions.finish(r);
     return s.freeze=r
   }

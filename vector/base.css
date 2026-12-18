@@ -211,3 +211,22 @@
  #introGate small{width:100%;left:0;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){#introGate{transition:none}#introGate .specks{display:none}}
+.portBrief{padding:10px 12px;margin:9px 0;border-left:3px solid #57e2d1;background:linear-gradient(116deg,#1f4658,#10242e);display:grid;gap:4px}
+.portBrief b{color:#edfcff;font-size:16px}.portBrief span,.portBrief small{font-size:12px;color:#91d7e4}
+#trialSky[hidden],#road [hidden],body.driving #touch,body.driving #ability,body.driving #abortAbility{display:none!important}
+#road{position:absolute;inset:0;pointer-events:none}
+#roadSign{position:absolute;top:7%;right:max(2%,63px);min-width:90px;text-align:center;padding:6px 12px;background:#061a26d9;color:#d1eff7;border-left:2px solid #53f3db;font:600 13px/1.6 sans-serif}
+.driving #roadSign{top:auto;bottom:6%;right:50%;transform:translateX(50%);width:min(395px,94vw);font-size:15px}
+#roadSign i{display:block;height:3px;margin-top:4px;background:#f39537}
+#road button{position:absolute;pointer-events:auto;touch-action:none;width:60px;height:60px;background:#112734c4;color:white;border:1px solid #ccf6ff88;border-radius:50%;font:bold 14px sans-serif}
+#road button.pressed{background:#147d8e}
+#roadControls,body:not(.touch) #ride8{display:none}
+body.touch.driving #roadControls{display:block}
+#road #ride8{left:50%;transform:translateX(-50%);bottom:23%;width:105px;height:46px;border-radius:6px;background:#d75417}
+#road #yard8{right:18%;top:15%;width:93px;height:37px;border-radius:3px;color:#66fae5}
+#road [data-car=left]{left:4%;bottom:10%}#road [data-car=right]{left:calc(4% + 70px);bottom:10%}
+#road [data-car=forward]{right:4%;bottom:10%;background:#bf5417ce}#road [data-car=back]{right:calc(4% + 70px);bottom:10%}
+#road [data-car=hand]{right:4%;bottom:calc(10% + 70px)}
+#road [data-car=lights]{left:4%;bottom:calc(10% + 70px)}#road [data-car=cam]{left:calc(4% + 70px);bottom:calc(10% + 70px)}
+@media(max-width:880px){#roadSign{top:16%;right:3%;font-size:11px;padding:4px 7px}.driving #roadSign{font-size:12px;width:37vw}.portBrief b{font-size:13px}}
+@media(orientation:portrait){#roadSign{top:18%;right:2%}.driving #roadSign{bottom:32%;width:90vw}#road #ride8{bottom:25%}#road #yard8{right:4%;top:21%}}

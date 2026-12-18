@@ -1,6 +1,6 @@
 """Cross-tab Web Locks, cold recovery, quota and readback fault injection.
-from enter8 import enter8
 Only isolated Chromium storage. The synthetic samples contain no user data."""
+from enter8 import enter8
 from test_bundle import root,which,sync_playwright
 import json
 with sync_playwright() as pw:

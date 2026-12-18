@@ -23,14 +23,23 @@ const dossier=(()=>{
     face.insertAdjacentHTML('beforeend','<section class="next7">'+actionBtn('fold',(fold?'▸ ':'▾ ')+(b.track?'追踪':'下一步')+'　'+(career.stories[i-1]?.[0]||'领取成就'))+
       (fold?'':'<p>'+(i<=6?career.stories[i-1][1]:'云港恢复通航。')+'</p>'+actionBtn('open:1','条件')+actionBtn(i<=6?'start:'+i:'open:3',i<=6?'整备出发 ›':'去查看',true))+'</section>')
   }
+  function portLog(r){
+    const q=r.port;if(!q)return '<p>天气、驾驶及现场破坏 · 未记录</p>';
+    const names=q.weather.map(a=>climate.names[a[0]]);
+    const detail=(labels,counts)=>labels.map((n,i)=>n+' '+counts[i]).join('　');
+    return '<details><summary>'+names[0]+(names.length>1?' → '+names.at(-1):'')+'　驾驶 '+q.metres+' m　破坏 '+q.breaks.reduce((a,b)=>a+b,0)+' 处</summary>'+
+      '<p>'+names.map((a,i)=>clockText(q.weather[i][1]/1000)+' '+a).join('　')+'<br>上车 '+q.boards+' 次　车损 '+q.damage+
+      '<br>'+detail(portDamage.labels,q.breaks)+'<br>'+detail(['射击','撞击','连锁','环境'],q.sources)+
+      '<br>击败　'+detail(['直接','车撞','爆裂'],q.kills)+'</p></details>'
+  }
   function summary(r){
     if(!r)return '';
-    if(r.practice)return '<p class="warn">练习不计成长 · 不扣费，不改变任务与战绩</p>';
+    if(r.practice)return portLog(r)+'<p class="warn">练习不计成长 · 不扣费，不改变任务与战绩</p>';
     const b=book();
     return '<section class="d7summary"><b>'+txt([b.gear.badge,b.gear.title].filter(Boolean).join(' · '))+'</b>　'+
       (r.excluded?'放弃或中断 · 不计成长':'基础 '+r.base+' + 目标 '+r.goal+' = '+r.xp+' XP　/　上限 350')+
       '<p>'+txt([r.failure,...(r.changes||[])].filter(Boolean).join('　')||'本局没有任务变化')+'</p>'+
-      (r.serial?actionBtn('read:'+r.serial,'查看战报 ›'):'')+'</section>'
+      portLog(r)+(r.serial?actionBtn('read:'+r.serial,'查看战报 ›'):'')+'</section>'
   }
   function grant(id,b,label){
     if(b.claims[id])return '<em>已领</em>';
@@ -120,17 +129,17 @@ const dossier=(()=>{
       let data='',points='',pen='M';
       for(const a of r.route){
         if(a[1]!==f){pen='M';continue}
-        if(a[3])points+='<circle cx="'+x(a)+'" cy="'+z(a)+'" r="3.4" fill="'+(a[3]===1?'#ffb038':'#ff445b')+'" fill-opacity=".64"/>';
+        if(a[3])points+='<circle cx="'+x(a)+'" cy="'+z(a)+'" r="3.4" fill="'+(['','#ffb038','#ff445b','#7eff61','#88baff','#ff91ed','#f6f7b7'][a[3]]||'#fff')+'" fill-opacity=".64"/>';
         else{data+=pen+x(a)+' '+z(a)+' ';pen='L'}
       }
       return '<div class="chart7"><small>'+deckName(f*4)+'</small><svg viewBox="0 0 120 '+(t?120:186)+'"><path fill="none" stroke="#4af1e0" stroke-width="1.4" d="'+data+'"/>'+points+'</svg></div>'
-    }).join('')+'<p>青线 · 路线　橙点 · 击败　红点 · 阵亡　上方为北</p>'
+    }).join('')+'<p>青线 · 路线　橙点 · 击败　红点 · 阵亡　绿 / 蓝 · 上下车　粉 · 天气　浅黄 · 破坏　上方为北</p>'
   }
   function report(r){
     const use=Object.entries(r.guns).map(([k,a])=>'<p>'+guns[career.weapons.indexOf(k)].name+'　'+round(100*a.shots/max(1,r.shots))+'% 射击　'+a.kills+' 淘汰　+'+(a.xp||0)+' 熟练</p>').join('');
     const grade=r.excluded?'':r.xp>=280?'S':r.xp>=180?'A':r.xp>=100?'B':'C';
     const income=r.mode==='raid'?'<p>物资 '+signed(r.net)+'　钱包 '+signed(r.walletChange)+'（含保费 '+r.fee+'）　综合 '+signed(r.total)+'</p>'+(r.ledger?.old!=null?'<p>旧装备 '+r.ledger.old+' · 新物 '+r.ledger.found+' · 委托 '+r.ledger.bonus+' · 消耗折损 '+r.ledger.spent+' · 遗失 '+r.ledger.lost+' · 借用收回 '+r.ledger.loan+'</p>':''):'';
-    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
+    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
       '<p>结算前后 XP　'+r.beforeXP+' → '+r.afterXP+'</p>'+
       (r.mode==='team'?'<p>评级 '+signed(r.ratingChange)+' · 胜 +20 / 平 +5 / 负 −5</p>':'')+
       (r.mode==='classic'&&r.result!=='中断放弃'?'<p>'+(r.tactical?'战术':'街机')+' · '+dims[r.difficulty]+' · '+r.waves+' 波</p>':'')+

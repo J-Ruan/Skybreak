@@ -4,7 +4,7 @@ function lighting(scene){
   const axis=new V(-.58,.44,-.81).normalize();
   const sun=new T.DirectionalLight(0xffd49f,3.35);
   sun.position.copy(axis);
-  scene.add(sun,new T.HemisphereLight(0xc0dfff,0x655957,1.45));
+  const hemi=new T.HemisphereLight(0xc0dfff,0x655957,1.45);scene.add(sun,hemi);
   scene.fog=new T.FogExp2(0x9baab2,.009);
   function texture(id,mirror=false){
     const t=new T.Texture(document.getElementById(id));
@@ -18,15 +18,29 @@ function lighting(scene){
   const filter=new T.PMREMGenerator(display);
   scene.environment=filter.fromEquirectangular(env).texture;
   filter.dispose();env.dispose();
-  const uniforms={lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
+  const uniforms={beam8:{value:new T.Vector4()},service8:{value:new V()},frontWeather:{value:new T.Vector4(0,0,0,0)},rainFilm:{value:0},noon:{value:0},cabin:{value:0},lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
   const common=`
     uniform vec3 sun;
     uniform sampler2D pano,hull,dust;
-    uniform float clock,gridPower;
+    uniform float clock,gridPower,rainFilm,noon,cabin;
+    uniform vec4 frontWeather,beam8;
+    uniform vec3 service8;
+    #define cloud frontWeather.x
+    #define seaFog frontWeather.y
+    #define night frontWeather.z
+    #define flash frontWeather.w
     uniform vec3 lampAxis;
     vec3 lampGlow(vec3 ray,float dist){
       float spot=dot(normalize(ray),lampAxis);
       return vec3(.87,.93,1.)*(.39*smoothstep(.947,.99,spot)+.29*smoothstep(.987,.998,spot))/(1.+.013*dist*dist);
+    }
+    vec3 localLight(vec3 p){
+      vec2 rel=p.xz-beam8.xy;
+      float along=dot(rel,beam8.zw),across=abs(dot(rel,vec2(-beam8.w,beam8.z)));
+      float r=length(vec2(across,p.y-.88+.072*along));
+      float spot=smoothstep(.02,.55,along)*(1.-smoothstep(12.,23.,along))*(1.-smoothstep(.3+.11*along,1.4+.36*max(0.,along),r));
+      vec3 lamp=p-service8;
+      return vec3(1.,.77,.43)*(.8*spot/(1.+.009*along*along)+2.7/(1.+dot(lamp,lamp)));
     }
     varying vec3 wp;
     varying vec2 tex;
@@ -36,7 +50,7 @@ function lighting(scene){
       float a=abs(phi);
       // Map the visible front panorama rectilinearly in azimuth, continue
       // around the back through the cool cloud bank rather than repeat the sun.
-      float u=.513+phi*.258;
+      float u=.513+phi*.258+.007*cloud*sin(clock*.06);
       float v=.35+.593*asin(clamp(dir.y,-1.,1.));
       vec3 front=texture2D(pano,vec2(u,v)).rgb;
       if(a>1.45){
@@ -44,16 +58,20 @@ function lighting(scene){
         vec3 reverse=texture2D(pano,vec2(backU,v)).rgb;
         front=mix(front,reverse,smoothstep(1.45,1.98,a));
       }
-      return mix(front,vec3(.062,.145,.191),smoothstep(.80,.97,dir.y));
+      front=mix(front,vec3(.062,.145,.191),smoothstep(.80,.97,dir.y));
+      front=mix(front,vec3(.48,.73,.91)*(.57+front.b*.7),noon*.76);
+      return mix(front,vec3(.51,.62,.69)*(.68+.45*front.g),cloud*.86);
     }
     vec3 air(vec3 rgb,vec3 ray,float distanceToEye){
       float l=pow(max(dot(sun,ray),0.),8.);
       vec3 haze=mix(vec3(.54,.64,.69),vec3(1.,.69,.39),l);
       float d=max(0.,distanceToEye-7.);
-      return mix(rgb,haze,1.-exp(-d*(.0035+.000035*d)));
+      haze=mix(mix(haze,vec3(.60,.69,.74),cloud),vec3(.137,.213,.30),night)+flash*.27;
+      return mix(rgb,haze,1.-exp(-d*(.0035+.000035*d)-seaFog*seaFog*.003*d*d));
     }
     vec3 grade(vec3 rgb){
-      return max(rgb*.98+vec3(-.008,.006,.012),vec3(.0));
+      rgb=mix(rgb,vec3(dot(rgb,vec3(.25,.60,.15)))*vec3(.86,.98,1.12),cloud*.46);
+      return max(rgb*mix(vec3(.98),vec3(.20,.34,.49),night)+vec3(-.008,.006,.012)+flash*(rgb*.6+.08),vec3(.0));
     }
   `;
   const sky=new T.Mesh(new T.SphereGeometry(376,42,20),new T.ShaderMaterial({
@@ -65,8 +83,8 @@ function lighting(scene){
       vec3 dir=normalize(wp);
       vec3 c=atmosphere(dir);
       float glare=dot(dir,sun);
-      c+=vec3(1.,.62,.28)*(.24*pow(max(glare,0.),32.)+.57*pow(max(glare,0.),550.));
-      gl_FragColor=vec4(grade(c),1.);
+      c+=(1.-max(cloud,night))*vec3(1.,.62,.28)*(.24*pow(max(glare,0.),32.)+.57*pow(max(glare,0.),550.));
+      gl_FragColor=vec4(mix(grade(c),mix(vec3(.60,.69,.74),vec3(.137,.213,.30),night)+flash*.27,seaFog*(1.-.64*abs(dir.y))),1.);
     }`
   }));
   sky.renderOrder=5;scene.add(sky);
@@ -127,11 +145,21 @@ function lighting(scene){
             shade+=gridPower*vec3(.19,.31,.39)*(.52+lamp);
             isSun=.0;peak=.0;
           }
+          isSun*=1.-.91*max(cloud,night);peak*=1.-cloud*.45;
           c*=dirt*(shade+warm*isSun*.92);
           c+=mix(vec3(.12,.15,.19),vec3(.31,.4,.49),clamp(r.y+.3,0.,1.))*(.16+rim*.42)*grain;
           c+=warm*(pow(peak,16.)*.4+pow(peak,78.)*1.7)*grain*dirt;
           c+=warm*pow(max(dot(sun,view),0.),46.)*.14;
-          gl_FragColor=vec4(air(grade(c+lampGlow(view,dist)),view,dist),1.);
+          vec3 extra=vec3(0.);
+          #ifdef DISTANT
+            vec2 win=vec2(wp.x+wp.z,wp.y)*vec2(.46,.32);
+            vec2 a=abs(fract(win)-.5);
+            float on8=step(.78,fract(33.69*sin(dot(floor(win),vec2(7.65,32.89)))));
+            extra+=vec3(1.,.71,.36)*step(.5,wp.y)*on8*night*gridPower*step(a.x,.24)*step(a.y,.148);
+          #else
+            extra+=localLight(wp)*(.31+.49*c);
+          #endif
+          gl_FragColor=vec4(air(grade(c)+lampGlow(view,dist)+extra,view,dist),1.);
         }`
     })
   }
@@ -204,6 +232,8 @@ function lighting(scene){
         float broad=texture2D(dust,vec2(q.x+.52*q.y,q.y-.52*q.x)*.049).r;
         float fine=texture2D(dust,q*.76).r;
         float wet=smoothstep(.27,.51,broad*.85+mid*.48-.11*fine);
+        bool shed=abs(q.y+70.)<11.99&&abs(q.x-40.)<12. || min(abs(q.y+104.),abs(q.y+138.))<10.&&min(abs(q.x+40.),abs(q.x))<12.;
+        if(!shed)wet=mix(wet,clamp(.38+wet+.32*mid,0.,1.),rainFilm);
         float flecks=(mid-.39)*1.2+(fine-.42)*.71;
         float light=clamp(dot(base,vec3(.41,.39,.2))*1.9-.19,.1,1.);
         vec3 albedo=base*(.71+flecks*.68+.42*broad);
@@ -225,16 +255,21 @@ function lighting(scene){
         float fresnel=(.12+.74*angle*angle)*(.3+wet*.64);
         vec3 color=albedo*mix(vec3(.49,.62,.74),vec3(.74,.78,.79),light)*(.94-.22*wet);
         color=mix(color,ref,fresnel*(.57+.38*light));
-        color+=vec3(1.,.64,.26)*spec*light*(.16+.69*wet+flecks*.27);
+        color+=(1.-max(night,cloud))*vec3(1.,.64,.26)*spec*light*(.16+.69*wet+flecks*.27);
         color*=.89+mid*.23;
         if(moving&&max(abs(q.x-center.x),abs(q.y-center.y))<26.9){
           vec2 uv=.5+(q-center)/54.;
           vec2 off=vec2(.00064,.00036)*(1.+.53*min(2.,d*.05));
           float shadow=(texture2D(projected,uv+off).r+texture2D(projected,uv-off).r
             +texture2D(projected,uv+vec2(-off.y,off.x)).r+texture2D(projected,uv+vec2(off.y,-off.x)).r)*.25;
-          color*=mix(vec3(1.),vec3(.42,.53,.67),shadow*light);
+          color*=mix(vec3(1.),vec3(.42,.53,.67),shadow*light*(1.-.82*max(night,cloud)));
         }
-        gl_FragColor=vec4(air(grade(color+lampGlow(ray,d)),ray,d),1.);
+        vec3 reflectedLamp=localLight(wp)*(.45+.6*wet);
+        float line8=abs(abs(q.x)-8.45);
+        float runway8=exp(-1.08*line8*line8)*smoothstep(-24.,-11.,q.y)*(1.-smoothstep(15.,21.,q.y));
+        vec3 guide8=mix(vec3(.04,.31,.38),vec3(.57,.19,.043),step(0.,q.x));
+        reflectedLamp+=runway8*guide8*night*(.16+wet*.45)*smoothstep(.12,.63,mid);
+        gl_FragColor=vec4(air(grade(color)+lampGlow(ray,d)+reflectedLamp,ray,d),1.);
       }`
     });
     floor=new T.Mesh(new T.PlaneGeometry(120,186),mat);
@@ -259,5 +294,5 @@ function lighting(scene){
     display.setRenderTarget(buffer);display.clear();display.render(scene,reflectCam);display.setRenderTarget(null);
     floor.visible=true;sky.position.copy(camera.position)
   }
-  return {sky,metal,facade,axis,addDeck,reflection,uniforms}
+  return {sun,hemi,sky,metal,facade,axis,addDeck,reflection,uniforms}
 }

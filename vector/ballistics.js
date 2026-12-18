@@ -193,6 +193,11 @@ function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){
     if(ignored===b||b.off)continue;
+    if(b.car){
+      const h=fleet.ray(b,origin,dir,distance);
+      if(h){distance=h.distance;exit=h.exit;normal=h.normal;wall=b}
+      continue
+    }
     const ax=(b.x-b.w-origin.x)*ix,bx=(b.x+b.w-origin.x)*ix;
     const ay=(b.lo-origin.y)*iy,by=(b.h-origin.y)*iy;
     const az=(b.z-b.d-origin.z)*iz,bz=(b.z+b.d-origin.z)*iz;
@@ -203,7 +208,7 @@ function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||
     wall=b;distance=near;exit=far
   }
   if(fast)return min(length,distance);
-  return normal?{normal,wall,distance,exit,kind:wall.dynamic?'armor':wall.floor&&wall.h===0&&!indoors(origin)?'deck':wall.material||'steel'}:null
+  return normal?{normal,wall,distance,exit,kind:wall.part||wall.car?wall.material:wall.dynamic?'armor':wall.floor&&wall.h===0&&!indoors(origin)?'deck':wall.material||'steel'}:null
 }
 function traceBody(f,dir,limit){
   let distance=limit,target=null,zone='',mul=1;
@@ -289,9 +294,10 @@ function rounds(dt){
       if(!f.shot.hit){s.hits++;f.shot.hit=true}
       if(!f.shot.tag&&crit){s.tags++;f.shot.tag=true;if(zone==='head')s.headshots++}
     }else if(cover){
+      portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,'player');
       if(s.lab)labWall(f,cover,end);
       if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82);
-      if(cover.kind==='wood'&&!f.ignored&&cover.exit-d<.66){
+      if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;
         f.pos.copy(end).addScaledVector(dir,.004);continue
       }

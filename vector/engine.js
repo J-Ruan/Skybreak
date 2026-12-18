@@ -144,10 +144,12 @@ function resetGame(mode='classic',opts={}){
     resetAmmo();p.safe=1.5;
     if(s.raid){abilityKit.init();beginRaid()}
     if(s.team)beginTeam();
-    if(s.lab)beginLab();
+    if(s.lab){beginLab();if(s.lab.yard)portUI.place()}
     walk(.001)
   }
-  missions.start()
+  missions.start();
+  portDamage.reset();fleet.reset(opts.seed||0);
+  climate.reset(opts.seed||0,s.raid?.practice||s.lab?opts.weather:undefined)
 }
 function notice(txt,t=1.65){s.msg=txt;s.msgT=t}
 function nextWave(){
@@ -213,6 +215,7 @@ function pushOut(o,r,foot,height=1.9,step=false){
   for(const b of nearby(o)){
     if(b.off||foot>=b.h-.002||foot+height<=b.lo+.001||
        step&&(b.step||b.floor)&&b.h<=foot+.26)continue;
+    if(b.car){fleet.push(b,o,r);continue}
     const dx=o.x-b.x,dz=o.z-b.z,u=b.w+r-abs(dx),v=b.d+r-abs(dz);
     if(u>0&&v>0){
       if(u<v)o.x+=dx>0?u:-u;else o.z+=dz>0?v:-v
@@ -241,7 +244,7 @@ function storm(){
   }
   notice('风暴释放 · 清除能量弹',1.1)
 }
-function strike(e,base,critical,ultimate=false,bullets=null){
+function strike(e,base,critical,ultimate=false,bullets=null,source=null){
   if(e.hp<=0)return;
   if(s.team)return teamHit(e,attackOf(s.team.me,'近战'),base,'胸部');
   if(s.lab)return;
@@ -256,7 +259,12 @@ function strike(e,base,critical,ultimate=false,bullets=null){
       const [shot,n,head]=bullets[i],q=min(left,i===bullets.length-1?left:n);
       left-=q;sortie.hit(e,q,!left&&e.hp<=value,head,shot)
     }
-  }else sortie.hit(e,left,e.hp<=value,critical);
+  }else if(source!=='world')sortie.hit(e,left,e.hp<=value,critical,null,source);
+  if(source==='world'){
+    e.hp-=value;
+    if(e.hp<=0){if(s.tactical)enemyLoot(e);enemies.splice(enemies.indexOf(e),1);retire(e)}
+    return
+  }
   s.damage+=min(e.hp,value);e.hp-=value;e.flash=.13;
   s.marker=.17;s.crit=critical;s.fatal=e.hp<=0;
   const n=pointText(e.pos,value,critical?'#ffed73':'#fff');
@@ -412,7 +420,7 @@ function opponents(dt){
       }
     }
     const r=e.r,t=e.age+e.phase;
-    const seen=(!e.order||range(e.pos,p.pos)<49)&&clearLine(e.pos,p.eye);
+    const seen=range(e.pos,p.pos)<climate.sight(e.pos,p.eye,e.order?49:67)&&fleet.visible(e.pos);
     const intercept=e.order&&!seen&&!boss&&!e.guard&&remaining()<=3;
     if(seen){e.track=p.eye.clone();e.seenAt=e.age}
     else if(intercept){
@@ -460,6 +468,10 @@ function opponents(dt){
     a.life-=dt;
     const impact=freeRay(a.pos,a.vel.clone().normalize(),dt*a.vel.length());
     const blocked=impact<dt*a.vel.length();
+    if(blocked){
+      const h=materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length());
+      if(h)portDamage.impact(h.wall,a.damage,a.pos.clone().addScaledVector(a.vel,impact/a.vel.length()),'enemy')
+    }
     if(blocked&&s.skill?.box&&materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length())?.wall===s.skill.box)abilityKit.damage(a.damage);
     a.pos.addScaledVector(a.vel,blocked?impact/a.vel.length():dt);
     const upper=a.pos.y>p.pos.y+p.height*.56;
@@ -501,19 +513,21 @@ function tick(dt){
   for(let k of ['callTime','marker','banner','comboT','msgT'])s[k]=max(0,s[k]-dt);
   for(let k of ['safe','dashCD','dash','pulse','delay','pain','heal'])p[k]=max(0,p[k]-dt);
   p.hurtAgo+=dt;
-  if(s.tactical)useTick(dt);
+  climate.step(dt);fleet.tick(dt);portDamage.tick();
+  if(s.tactical&&!s.driver&&!s.board)useTick(dt);
   if(!s.tactical&&p.hurtAgo>4.2&&p.shield<p.limit)p.shield=min(p.limit,p.shield+15*dt);
-  if(!s.lab)tickPort(dt);
+  if(!s.lab||s.lab.yard)tickPort(dt);
   if(s.mode==='classic')frontTick(dt);
   if(s.raid)raidTick(dt);
   if(s.mission)missions.tick(dt);
-  if(s.lab)labTick(dt);
+  if(s.lab&&!s.lab.yard)labTick(dt);
   if(!s.team?.me.dead){
-    tickMagazine(dt);if(s.skill)abilityKit.update(dt);walk(dt);aimHelp(dt);updateHandling(dt);
+    if(s.skill)abilityKit.update(dt);
+    if(!s.driver&&!s.board){tickMagazine(dt);walk(dt);aimHelp(dt);updateHandling(dt)}
     if(!s.team&&!s.lab)fieldTick(dt)
   }
   if(pouch.open){if(s.raid)raidEndStep(dt);return}
-  if(!s.team?.me.dead)trigger(dt,carry);rounds(dt);impacts.tick(dt);
+  if(!s.team?.me.dead&&!s.driver&&!s.board)trigger(dt,carry);rounds(dt);impacts.tick(dt);
   p.shot=false;updateEffects(dt);
   if(s.team)return teamTick(dt);
   if(s.lab)return;
@@ -604,9 +618,12 @@ function render(dt){
   camera.fov=damp(camera.fov,fov,13,dt);camera.updateProjectionMatrix();
   camera.position.copy(p.eye);
   camera.rotation.set(p.pitch+p.swayY,-p.yaw-p.swayX,-p.lean*.15+v*(-p.side*.014+sin(s.time*48)*p.pain*.035),'YXZ');
-  camera.updateMatrixWorld();
-  if(!s.lab){
-    drawLoot();drawFront();environment(s.time,p.eye);vfx.atmosphere(s.time);
+  fleet.view();camera.updateMatrixWorld();
+  if(!s.lab||s.lab.yard){
+    fleet.draw();portDamage.draw();
+
+    if(!s.lab){drawLoot();drawFront()}
+    environment(s.time,camera.position);climate.paint();vfx.atmosphere(s.time);
     if(s.raid)drawPads();if(s.mission)missions.draw()
   }
   for(let q of packs){
@@ -656,7 +673,7 @@ function render(dt){
     sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:p.lean,land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
     shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
-  if(!s.lab)environment.reflection(camera);
-  display.clear();display.render(scene,camera);display.clearDepth();if(!s.team?.me.dead)display.render(rig.scene,rig.camera);
-  drawHUD()
+  if(!s.lab||s.lab.yard)environment.reflection(camera);
+  display.clear();display.render(scene,camera);display.clearDepth();if(!s.team?.me.dead&&!s.driver)display.render(rig.scene,rig.camera);
+  drawHUD();portUI.draw()
 }

@@ -455,6 +455,6 @@ function city(scene){
     const beam=lit.uniforms.lampAxis.value;
     if(G.arcade&&railOn()==='lamp')beam.copy(forward());else beam.set(0,0,0)
   };
-  update.reflection=lit.reflection;
+  update.reflection=lit.reflection;update.lit=lit;
   return update
 }

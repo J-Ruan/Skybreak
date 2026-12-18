@@ -123,6 +123,7 @@ function raidTick(dt){
   }
 }
 function reception(dt){
+  if(s.driver||s.board)return false;
   const r=s.raid;
   const q=r.holding||r.pads.find(a=>range(a.pos,p.pos)<=3&&abs(a.pos.y-p.pos.y)<1.8);
   r.near=q;
@@ -208,6 +209,7 @@ function drawPads(){
 }
 function modeHUD(ui){
   if(s.team)return teamHUD(ui);
+  if(s.lab?.yard)return;
   if(s.lab)return labHUD(ui);
   const {c,b,head,vertical,w,box,text}=ui,r=s.raid,[a,d]=r.pads;
   const up=vertical?head+12:head,size=vertical?112:150;

@@ -46,7 +46,7 @@ function accessible(item,limit=2.54){
 }
 function fieldTick(dt){
   s.penTime=max(0,s.penTime-dt);s.marked=max(0,s.marked-dt);s.shatter=max(0,s.shatter-dt);
-  if(s.tactical)lootTick(dt);
+  if(s.tactical&&!s.driver&&!s.board)lootTick(dt);
   for(let i=devices.length-1;i>=0;i--){
     const q=devices[i],o=q.obj.position;q.age+=dt;
     q.velocity.y-=dt*15;
@@ -63,6 +63,7 @@ function fieldTick(dt){
     if(q.age<q.fuse)continue;
     if(q.kind==='grenade'){
       Sound.cue('grenade',pan(o));nova(o,0xff8122,2,.33);splinters(o,0xff9821,27,10);
+      portDamage.blast(o,4,68,'enemy',0);
       const d=o.distanceTo(p.eye);
       if(d<5.6&&lineOfFire(o,p.eye))hurt(42*(1-d/6),o,'爆炸')
     }else{
@@ -104,6 +105,7 @@ function deployEnemyDevice(e,kind,goal){
   Sound.cue('throw',pan(e.pos))
 }
 function clearLine(from,to){
+  if(!s.team&&!s.lab&&s.climate?.visibility<.999 && range(from,to)>climate.sight(from,to,55))return false;
   if(!lineOfFire(from,to))return false;
   if(!clouds.length)return true;
   const dir=to.clone().sub(from),l=dir.lengthSq()||1;

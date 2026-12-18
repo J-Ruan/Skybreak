@@ -24,12 +24,15 @@ with sync_playwright() as pw:
   },true)
  })()""")
  js=t.evaluate
- t.goto(url,wait_until='domcontentloaded');enter8(t)
+ t.goto(url,wait_until='domcontentloaded')
+ print('interactive cover',js("performance.now()"),flush=True)
+ js("document.addEventListener('click',()=>window.entry8=performance.now(),{capture:true,once:true})")
+ enter8(t)
  t.click('[data-base=roles]')
  t.wait_for_function("front.classList.contains('gallery')")
  print('DOM, trusted click, visible response (ms)',js('[baseDOM,first6,performance.now()]'),flush=True)
  t.wait_for_function("front.classList.contains('live')")
- print('first live bay (ms)',js('performance.now()'),flush=True)
+ print('entry to live bay (ms)',js('performance.now()-entry8'),flush=True)
  t.click('#navigation [data-base=base]')
  js("""()=>{
     window.measure6=(i)=>{

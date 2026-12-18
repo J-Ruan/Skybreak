@@ -5,8 +5,9 @@ function portGraph(radius){
   const columns=new Map();
   function column(x,z){
     const id=x+256*z,old=columns.get(id);
-    if(old&&(!old.moving||old.version===navVersion))return old;
-    const cells=[];columns.set(id,cells);
+    const revision=portIndex.revisions.get(cellId(x,z))||0;
+    if(old&&old.local===revision&&(!old.moving||old.version===navVersion))return old;
+    const cells=[];columns.set(id,cells);cells.local=revision;
     if(abs(x)>edge-r||z<north+r||z>south-r)return cells;
     if(tank&&rooms.some(b=>overlaps(b,{x,z},r)))return cells;
     const o={x,z},blocks=nearby(o).filter(b=>overlaps(b,o,r));

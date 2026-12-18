@@ -320,6 +320,42 @@
     src.start();
     return {level:vol.gain, freq:band.frequency};
   }
+  let rain8,tyre,motor,rev;
+  const clips=new Set();
+  function weather(id,level=.45,rate=1){
+    if(!ctx||!fxLevel||clips.size>=9||!bank[id])return;
+    const clip=note(space[6],id,ctx.currentTime,level,rate);
+    clips.add(clip);clip.onended=()=>clips.delete(clip)
+  }
+  function quiet(){
+    for(const a of clips)a.stop();
+    clips.clear();
+    if(rain8)for(const level of [rain8.level,tyre.level,rev])glide(level,0,.025)
+  }
+  function soundscape(){
+    rain8=breeze(3500,.44,1.35);tyre=breeze(478,.72,1.67);
+    const vol=gain(fx,0);rev=vol.gain;
+    motor=ctx.createOscillator();motor.type='sawtooth';
+    motor.connect(filter(vol,'lowpass',240));motor.start();
+    let rumble=0;
+    make('thunder',2.9,t=>exp(-1.33*t)*((rumble=rumble*.956+random()*.22)+.24*sin(tau*46*t+sin(32*t))));
+    make('glass',.58,t=>exp(-9*t)*(random()*.49+.3*sin(t*15311)+.28*sin(t*9911))+exp(-5*t)*sin(t*22324)*.19);
+    make('shunt',.35,t=>exp(-17*t)*(.7*random()+sin(400*t+sin(t*240))));
+    make('rattle',.26,t=>exp(-24*t)*(.64*random()+.4*sin(t*4190)));
+    make('wood8',.23,t=>exp(-28*t)*(sin(t*825)+.72*random()))
+  }
+  function mixPort(playing){
+    const w=playing&&s.climate,car=playing&&s.driver;
+    const duck=s.callTime>0||s.msgT>0?.48:1;
+    const speed=car?abs(car.speed):0;
+    const metal=car?.kind===1||w&&w.indoor>.5;
+    glide(rain8.freq,metal?702:1100+2700*(1-w.indoor||0),.22);
+    glide(rain8.level,w?duck*w.rain*(.24-.16*w.indoor):0,.09);
+    glide(tyre.freq,w?550+1300*w.wet*(1-w.indoor):400);
+    glide(tyre.level,car?duck*speed*(.007+.013*w.wet+abs(car.slip)*.009):0);
+    glide(rev,car&&car.hp?duck*(.064+.006*speed):0,.08);
+    glide(motor.frequency,car?(car.kind?32:44)+6*speed+12*abs(car.throttle):38,.093)
+  }
   function unlock() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -355,7 +391,7 @@
       delay.delayTime.value = step*3;
       wide.connect(delay);
       delay.connect(filter(gain(right,.24),'lowpass',2900));
-      instruments(); effects();
+      instruments(); effects();soundscape();
       wind = breeze(485,.63,1);
       rush = breeze(718,.87,.763);
       danger = gain(fx,0);
@@ -438,7 +474,7 @@
     hold=unit(held);
   }
   function tick(dt, playing, wave, move, run, health) {
-    if (!ctx) return;
+    if (!ctx) return;mixPort(playing);
     const now = ctx.currentTime;
     const w = max(1,min(5,floor(wave||1))), v = unit(move || 0);
     if (active !== !!playing || previousWave!==w) {
@@ -634,5 +670,5 @@
       case 'lose': shot('blast',.27,.61);chime([65,64,60,57,50],.192,.154);break;
     }
   }
-  window.Sound = {hush,speak,unlock,set,tick,cue,exertion};
+  window.Sound = {quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
 })();

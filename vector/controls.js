@@ -52,7 +52,8 @@ function openScreen(id){
     const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
     words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效');
     words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
-    for(let [k,v] of [['reduced','低动态大厅'],['mute','全部静音'],['shake','镜头晃动'],['assist','触屏与键盘辅助瞄准']]){
+    words+='<label class="row">闪电强度<select data-opt="flash">'+['weak','off','strong'].map((k,i)=>'<option value="'+k+'" '+(k===pref.flash?'selected':'')+'>'+['弱闪','关闭','标准'][i]+'</option>').join('')+'</select></label>';
+    for(let [k,v] of [['reduced','低动态大厅'],['mute','全部静音'],['shake','镜头晃动与车辆悬挂'],['assist','触屏与键盘辅助瞄准']]){
       words+='<label class="row">'+v+'<input type="checkbox" data-opt="'+k+'" '+(pref[k]?'checked':'')+'></label>'
     }
     words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('back','完成',true)
@@ -128,7 +129,7 @@ function back(){
     if(returnTo==='pause')openScreen('pause');else home()
   }else if(panel==='error')home()
 }
-function pause(){if(state==='play')openScreen('pause')}
+function pause(){if(state==='play'){Sound.quiet();resetInput();openScreen('pause')}}
 let preparing;
 async function prepare(){
   if(live)return;
@@ -239,6 +240,17 @@ window.onkeydown=e=>{
   if(state!=='play')return;
   e.preventDefault();
   if(e.repeat)return;
+  if(code==='KeyO'&&(s.driver||fleet.closest())){fleet.action('ride');return}
+  if(s.lab?.yard&&code==='KeyB'){portUI.yard();return}
+  if(s.driver){
+    if(['KeyW','KeyS','KeyA','KeyD'].includes(code))input[keys[code]]=true;
+    if(code==='Space')input.hand=true;
+    if(code==='KeyT')fleet.action('cam');
+    if(code==='KeyN')fleet.action('lights');
+    if(code==='KeyP'||code==='Escape')pause();
+    if(code==='KeyM'&&s.raid)openScreen('chart');
+    return
+  }
   if((s.team||s.lab)&&['KeyB','Tab','KeyM','KeyK','KeyL','KeyX'].includes(code)){
     if(['KeyB','Tab','KeyM'].includes(code))modePanel(code);return
   }
@@ -268,12 +280,13 @@ window.onkeydown=e=>{
   if(hotkeys.includes(code))s.tactical?selectSlot(hands[hotkeys.indexOf(code)]):swap(hotkeys.indexOf(code));
   if(code==='KeyP'||code==='Escape')pause()
 };
-window.onkeyup=e=>{if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
+window.onkeyup=e=>{if(e.code==='Space')input.hand=false;if(e.code==='KeyO')input.board=false;if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
 window.onblur=pause;document.onvisibilitychange=()=>{if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
 cv.oncontextmenu=e=>e.preventDefault();
-cv.onwheel=e=>{if(state==='play')cycleSlot(e.deltaY<0?-1:1)};
+cv.onwheel=e=>{if(state==='play'&&!s.driver)cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){
   const sens=pref.sensitivity*(mobile?2.55/min(H,W):.00228)*(1-(wield().lens?.81:.4)*p.aim);
+  if(s.driver)return fleet.look(x*sens,y*sens);
   p.yaw+=x*sens;p.pitch=clamp(p.pitch-y*sens,-1.35,1.4);
   p.turn=clamp(p.turn+x*sens*4,-1,1);p.lift=clamp(p.lift+y*sens*4,-1,1)
 }
@@ -298,7 +311,7 @@ function pointer(el,down,move,up){
   }
 }
 function stormButton(e){
-  if(s.lab||s.team)return false;
+  if(s.lab||s.team||s.driver)return false;
   const v=W<H,sc=clamp(min(W/1370,H/789),v?.75:.63,1.75);
   return hypot(e.clientX-W/2,e.clientY-H+(v?119:69)*sc)<36*sc
 }
@@ -313,7 +326,7 @@ pointer(cv,e=>{
   if(!locked&&!draggedStorm)look(x,y,e.pointerType==='touch')
 },()=>{draggedStorm=false});
 cv.onmousedown=e=>{
-  if(state!=='play'||e.sourceCapabilities?.firesTouchEvents)return;
+  if(state!=='play'||s.driver||e.sourceCapabilities?.firesTouchEvents)return;
   if(e.button===0){input.fire=true;p.shot=true}
   if(e.button===2)input.aim=true
 };
@@ -389,6 +402,7 @@ for(let i=0;i<26;i++){
   $('.specks').appendChild(mote)
 }
 window.onresize=()=>{
+  if(s.driver)resetInput();
   if($('#rack').open)locker.request();else resize()
 };
 // First open only. Keep the underlying hub inert through the fade and debounce.

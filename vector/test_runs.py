@@ -21,11 +21,12 @@ with sync_playwright() as pw:
       Math.random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
       crypto.getRandomValues=a=>{a[0]=window.lootSeed;return a}
     }""")
-    t.set_content((root / "Skybreak.html").read_text());enter8(t)
+    t.set_content((root / "Skybreak.html").read_text())
     js("""()=>{
       requestAnimationFrame=()=>{};build();live=true;
       pref.tactical=pref.advance=true;pref.primary=13;pref.difficulty=1
     }""")
+    enter8(t)
     passed = 0
     for index in range(7):
         seed = 4700 + index

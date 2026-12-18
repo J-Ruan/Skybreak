@@ -1,4 +1,5 @@
 function radarContact(e){
+  if(!s.team&&!s.lab&&s.climate?.visibility<.999&&range(p.eye,e.pos)>climate.sight(p.eye,e.pos,62))return false;
   if(s.raid||s.team||s.lab)return !e.hidden&&(e.player?.side===0||s.raid?.scan>0&&range(p.pos,e.pos)<42||clearLine(p.eye,e.pos));
   return town.scan||!s.tactical||e.reveal>0||e.type===3||
     (s.spawn===s.queue.length&&enemies.length<=1)||clearLine(p.eye,e.pos);}
@@ -43,10 +44,10 @@ function drawHUD(){
   }
   // Narrow lens ghosts stay attached to the world-space sun direction.
   if(!low||pref.quality==='high'||pref.quality==='ultra'){
-    const sun=new V(-.58,.44,-.81).normalize();
+    const sun=environment.lit.axis;
     const [x,y,back]=project(p.eye.clone().addScaledVector(sun,275));
     if(!back&&x>0&&y>0&&x<w&&y<h&&freeRay(p.eye,sun,44)>43){
-      const strength=clamp(min(x,w-x,y,h-y)/130);
+      const strength=clamp(min(x,w-x,y,h-y)/130)*(1-max(s.climate?.cloud||0,s.climate?.night||0));
       a.save();a.globalCompositeOperation='lighter';
       for(let [offset,r,col,alpha] of [[0,123,'#ffb375',.12],[1.43,27,'#a6e5ef',.042],[1.67,49,'#6eddfa',.035],[1.82,14,'#ffd783',.045]]){
         const u=mix(x,c,offset),v=mix(y,b,offset);
@@ -134,7 +135,12 @@ function drawHUD(){
   ring(0,0,rad*.54,'#c4edff39',1);ring(0,0,rad-1,'#f4fbffa0',2);
   a.beginPath();a.moveTo(0,0);a.arc(0,0,rad,-2.29,-.85);a.fillStyle='#afeeff22';a.fill();
   a.rotate(-p.yaw);const meters=rad/32;
+  for(const v of fleet.cars){
+    const x=(v.x-p.pos.x)*meters,z=(v.z-p.pos.z)*meters;
+    ring(x,z,5,v.hp?'#53facb':'#767d84',2);text('V',x,z,9,white)
+  }
   for(const k of walls){
+    if(k.car||k.part&&k.off)continue;
     if(k.floor||k.step||k.locker||k.starter!==undefined||k===relayBox&&k.off||abs(k.x-p.pos.x)>32+k.w||abs(k.z-p.pos.z)>32+k.d)continue;
     const occupied=!k.off&&k.h>p.pos.y+.05&&k.lo<p.pos.y+p.height;
     if(k.dynamic?abs(k.y-p.pos.y)>1.8:!occupied)continue;
@@ -197,6 +203,7 @@ function drawHUD(){
   }
   if(s.comboT&&s.combo>1)text('×'+s.combo+' 连破',vertical?w-25:xp-16,vertical?129:head+69,20,'#ffdf89','right',true,true);
   }
+  if(s.driver){a.restore();return}
   // Health, shield and energy.
   const y=h-31;
   a.save();a.translate(23,y);if(vertical)a.scale(.8,.8);

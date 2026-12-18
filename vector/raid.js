@@ -168,8 +168,8 @@ function settleRaid(reason){
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
-  finishPanel(reason,'<div class="balance">'+signed(last.net)+' <small>净变化</small></div>'+
-    rows([['实扣保费 / 待返还',last.fee+' / '+last.claims.length],['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
+  finishPanel(reason,'<div class="balance">'+signed(last.total)+' <small>综合变化</small></div>'+
+    rows([['物资变化',signed(last.net)],['钱包变化（含保费）',signed(last.walletChange)],['实扣保费 / 待返还',last.fee+' / '+last.claims.length],['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
       ['原装消耗、折损或丢弃 / 结局遗失',last.spent+' / '+last.lost],['借用收回（不计入）',last.loan],
       [last.zone+' · '+clockText(s.time),last.exit],['伤害 / 淘汰',s.damage+' / '+s.kills],['拾取 / 丢下（件，弹按发）',G.counts.inUnits+' / '+G.counts.outUnits]])+
     '<p>'+manifest.status()+'</p>'+cardsOf(items)+btn('receive','入库 · 去仓库')+btn('outfit','查看清单 · 再部署',true)+btn('menu','返回主菜单'))

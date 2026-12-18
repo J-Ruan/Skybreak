@@ -39,6 +39,10 @@ const manifest=(()=>{
       if(!Array.isArray(kit)||!Array.isArray(insured)||!Array.isArray(stats)||!Array.isArray(plans)||
         history.some(h=>typeof h.label!=='string'||typeof h.id!=='string'||!valid(h.coins)||!valid(h.epoch)||!valid(h.n)||!Number.isSafeInteger(h.delta))||
         Object.entries(sold).some(([k,q])=>!Object.hasOwn(catalog,k)||q>2))throw Error('交易记录损坏');
+      stats.forEach(({runs,wins,uses},i)=>{
+        if(wins>runs)throw Error('stats['+i+'].wins 超过出击数');
+        if(uses>runs*(i===4?1:2))throw Error('stats['+i+'].uses 超过本版本技能次数上限')
+      });
       record.inbox.forEach(item);record.returns.forEach(item);
       if(record.order&&(!Array.isArray(record.order)||record.order.some(x=>typeof x!=='string')))throw Error('入库顺序损坏');
       if(new Set(kit).size!==kit.length||kit.some(id=>!stock.some(o=>o.pid===id&&!o.locked))||
@@ -53,6 +57,7 @@ const manifest=(()=>{
     if(f){
       if(typeof f.id!=='string'||!valid(f.before)||!valid(f.stake)||!Array.isArray(f.safe)||f.safe.length>(old?2:record.safeSize))throw Error('在途异常');
       if(!old&&(!valid(f.fee)||!Array.isArray(f.policies)||!valid(f.operator)||f.operator>=8||f.policies.some(x=>typeof x.policy!=='string'||!valid(x.fee)||!Object.hasOwn(catalog,x.key))))throw Error('保单异常');
+      if(f.used!=null&&(!valid(f.used)||f.used>(f.operator===4?1:2)))throw Error('flight.used 异常');
       f.safe.forEach(o=>{if(!smallAsset(o))throw Error('安全箱异常');item(o)})
     }
     return record
@@ -145,7 +150,7 @@ const manifest=(()=>{
     const policies=load.filter(o=>db.insured.includes(o.pid)).map(o=>({pid:o.pid,key:o.key,policy:uniqueId(),fee:premium(o)}));
     const fee=policies.reduce((v,o)=>v+o.fee,0);
     if(fee>db.coins)return false;
-    const f={id,before:value(db),stake:estimate(load),safe:[],policies,fee,operator:db.operator};
+    const f={id,before:value(db),stake:estimate(load),used:0,safe:[],policies,fee,operator:db.operator};
     const d=structuredClone(db);
     d.stock=d.stock.filter(o=>!ids.includes(o.pid));d.flight=f;d.coins-=fee;d.recent=planOf(load);
     d.kit=[];d.insured=[];d.stats[d.operator].runs++;
@@ -154,7 +159,7 @@ const manifest=(()=>{
   }
   function checkpoint(items){
     if(!db.flight||db.flight.id!==s.raid.id)return false;
-    return save({...db,flight:{...db.flight,safe:items.filter(Boolean).map(persistItem)}})
+    return save({...db,flight:{...db.flight,used:max(db.flight.used||0,s.skill?.used||0),safe:items.filter(Boolean).map(persistItem)}})
   }
   function settle(id,items,reason,stats={}){
     if(db.last?.id===id)return db.last;
@@ -162,7 +167,8 @@ const manifest=(()=>{
     const d=structuredClone(db),f=d.flight;
     d.flight=null;reserve(d,items.map(persistItem));
     if(reason==='撤离成功')d.stats[f.operator].wins++;
-    if(s.raid?.id===id)d.stats[f.operator].uses+=s.skill?.used||0;
+    const used=max(f.used||0,s.raid?.id===id?s.skill?.used||0:0);
+    d.stats[f.operator].uses+=used;
     if(reason==='撤离成功'||reason==='阵亡'||reason==='超时'){d.epoch++;d.sold={}}
     const claims=[];
     if((reason==='阵亡'||reason==='超时')&&s.raid?.id===id){
@@ -175,7 +181,7 @@ const manifest=(()=>{
       }
     }
     const last={...stats,id,reason,before:f.before,stake:f.stake,after:value(d),fee:f.fee,claims,
-      net:value(d)-f.before,safe:estimate(f.safe),carried:estimate(items)};
+      used,walletChange:-f.fee,total:value(d)-f.before-f.fee,net:value(d)-f.before,safe:estimate(f.safe),carried:estimate(items)};
     d.last=last;return save(d)?last:null
   }
   // This is only called after obtaining a new lock. An old held flight is never auto-closed.
@@ -222,6 +228,7 @@ function markItem(o,owner){
 }
 function persistItem(o){
   const v={key:o.key,n:o.n,pid:o.pid,owner:'old'};
+  if(o.favorite)v.favorite=true;
   if(o.sealed)v.sealed=true;
   if(def(o).max)v.hp=o.hp;
   if(o.mods)Object.assign(v,{rounds:o.rounds,chamber:o.chamber,style:o.style,rapid:o.rapid,light:o.light,

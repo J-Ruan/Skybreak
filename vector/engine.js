@@ -681,8 +681,7 @@ function render(dt){
     shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
   if(!s.lab||s.lab.yard)environment.lit.contacts.sync();
   else climate.paint();
-  if(s.match)environment.reflection(camera,s.match.world);
-  else if(!s.lab||s.lab.yard)environment.reflection(camera);
+  if(s.match||!s.lab||s.lab.yard)environment.reflection(scene,camera,s.match?.world);
   display.clear();display.render(scene,camera);display.clearDepth();if(!s.team?.me.dead&&!s.driver&&!s.match?.me.dead&&!s.match?.me.air)display.render(rig.scene,rig.camera);
 
   drawHUD();portUI.draw()

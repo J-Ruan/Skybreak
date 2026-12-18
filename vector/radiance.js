@@ -165,7 +165,7 @@ function strait(lit){
         gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
       }`,
     fragmentShader:lit.common+`
-      uniform sampler2D reflection;uniform vec2 viewSize;uniform bool useMirror;
+      uniform sampler2D reflection;uniform vec2 viewSize;uniform bool useMirror;uniform float mirrorWeight;
       void main(){
         vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;
         vec2 q=wp.xz;
@@ -180,7 +180,7 @@ function strait(lit){
         vec3 sky=mix(vec3(.54,.67,.73),atmosphere(r),.64);
         if(useMirror){
           vec2 uv=gl_FragCoord.xy/viewSize;
-          sky=mix(sky,texture2D(reflection,clamp(vec2(uv.x,1.-uv.y)+currents*.094,.002,.998)).rgb,.73);
+          sky=mix(sky,texture2D(reflection,clamp(vec2(uv.x,1.-uv.y)+currents*.094,.002,.998)).rgb,.73*mirrorWeight);
         }
         float glint=pow(max(0.,dot(r,sun)),85.);
         float shoal=1.-smoothstep(.25,3.,edge+currents.y);

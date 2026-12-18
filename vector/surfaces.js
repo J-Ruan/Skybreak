@@ -204,7 +204,20 @@ function lighting(scene){
       }`,
     fragmentShader:'void main(){gl_FragColor=vec4(1.);}'
   });
-  function shadowPass(){
+  // The lights travel between scenes. Their construction scene stays parked.
+  // Restore the caller's bindings even if compiling/drawing a child throws.
+  function offscreen(active,target,eye,override=null){
+    const previous=display.getRenderTarget(),face=display.getActiveCubeFace(),level=display.getActiveMipmapLevel();
+    const saved=active.overrideMaterial;
+    try{
+      active.overrideMaterial=override;
+      display.setRenderTarget(target);display.clear();display.render(active,eye)
+    }finally{
+      active.overrideMaterial=saved;
+      display.setRenderTarget(previous,face,level)
+    }
+  }
+  function shadowPass(active){
     const enabled=pref.quality==='high'||pref.quality==='ultra'||(!low&&pref.quality==='auto');
     deckUniforms.moving.value=enabled;
     if(!enabled)return;
@@ -214,12 +227,10 @@ function lighting(scene){
     const step=54/n;
     mask.uniforms.center.value.set(round(p.eye.x/step)*step,round(p.eye.z/step)*step);
     caster.position.set(p.eye.x,70,p.eye.z);caster.updateMatrixWorld();
-    display.setRenderTarget(shadowTex);display.clear();
-    scene.overrideMaterial=mask;display.render(scene,caster);scene.overrideMaterial=null;
-    display.setRenderTarget(null)
+    offscreen(active,shadowTex,caster,mask)
   }
   let floor;
-  const deckUniforms={...uniforms,center:mask.uniforms.center,cityMap:{value:null},projected:{value:shadowTex.texture},moving:{value:false},paint:{value:null},reflection:{value:buffer.texture},viewSize:{value:new T.Vector2()},useMirror:{value:false}};
+  const deckUniforms={...uniforms,center:mask.uniforms.center,cityMap:{value:null},projected:{value:shadowTex.texture},moving:{value:false},paint:{value:null},reflection:{value:buffer.texture},viewSize:{value:new T.Vector2()},useMirror:{value:false},mirrorWeight:{value:0}};
   function addDeck(deck,paint){
     paint.colorSpace=T.NoColorSpace;paint.anisotropy=low?2:8;deckUniforms.cityMap.value=paint;
     deck.colorSpace=T.NoColorSpace;deck.anisotropy=low?2:8;
@@ -319,24 +330,33 @@ function lighting(scene){
     floor=new T.Mesh(new T.PlaneGeometry(120,186),mat);
     floor.position.z=-67;floor.rotation.x=-PI*.5;scene.add(floor)
   }
-  function reflection(camera,world=null){
-    shadowPass();
+  function reflection(active,camera,world=null){
+    shadowPass(active);
     const w=display.domElement.width,h=display.domElement.height;
     const factor=world ? .26 : pref.quality==='ultra'?.56:.36;
     const enable=pref.quality==='ultra'||pref.quality==='high'||(pref.quality==='auto'&&!low&&density>.84&&!touch());
     deckUniforms.viewSize.value.set(w,h);
-    deckUniforms.useMirror.value=enable&&(!world||world.wide&&abs(camera.position.x-180)<65&&camera.position.y<22);
+    const fade=world?(world.wide?smooth(clamp((65-abs(camera.position.x-180))/11))*smooth(clamp((22-camera.position.y)/5)):0):1;
+    deckUniforms.mirrorWeight.value=enable?fade:0;
+    deckUniforms.useMirror.value=enable&&fade>0;
     if(!deckUniforms.useMirror.value)return;
     const ratio=min(factor,1500/w,1100/h);
     buffer.setSize(Math.ceil(w*ratio),Math.ceil(h*ratio));
     reflectCam.copy(camera);
-    reflectCam.position.y*=-1;
+    reflectCam.position.y=2*(world?world.water[0].position.y:0)-camera.position.y;
     reflectCam.rotation.x*=-1;reflectCam.rotation.z*=-1;
     reflectCam.updateMatrixWorld();
-    sky.position.copy(reflectCam.position);
-    if(world){world.ground.visible=false;for(const v of world.water)v.visible=false}else floor.visible=false;
-    display.setRenderTarget(buffer);display.clear();display.render(scene,reflectCam);display.setRenderTarget(null);
-    if(world){world.ground.visible=true;for(const v of world.water)v.visible=true}else floor.visible=true;sky.position.copy(camera.position)
+    // Only the port deck or island sea samples this attachment.
+    const readers=world?world.water:[floor],visible=readers.map(o=>o.visible);
+    const position=sky.position.clone();
+    try{
+      sky.position.copy(reflectCam.position);
+      for(const o of readers)o.visible=false;
+      offscreen(active,buffer,reflectCam)
+    }finally{
+      readers.forEach((o,i)=>o.visible=visible[i]);
+      sky.position.copy(position)
+    }
   }
   function quality(){
     const ceiling=display.capabilities.getMaxAnisotropy()||1;

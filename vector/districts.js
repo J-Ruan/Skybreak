@@ -527,8 +527,7 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     box(43+9*sin(a),.022,9*cos(a),1.47,.035,.31,ice,turn(a,new V(0,1,0)));
     emit(43+10*sin(a),.07,10*cos(a),.24,.08,.24,amber)
   }
-  for(let x of [41,45])box(x,.018,0,.79,.03,7,pearl);
-  box(43,.018,0,4,.03,.86,pearl);
+  // The painted H is integrated on the deck, including the crossbar.
   for(let k of [-1,1])block(43+k*9,6);
   // Lighting standards along the truck lanes. The joint sits outside the
   // carriageway. Close details disappear together with the lamp assembly.

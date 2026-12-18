@@ -16,7 +16,7 @@ function contactBatch(){
         gl_FragColor=vec4(.018,.035,.063,edge.z*(1.-smoothstep(.35,1.,d)));
       }`
   }));
-  mesh.frustumCulled=false;mesh.renderOrder=1;mesh.name='dynamic-contact';
+  mesh.frustumCulled=false;mesh.renderOrder=-2;mesh.name='dynamic-contact';
   let i;
   function stamp(owner,x,y,z,w,d,a,c=1,sn=0){
     const dist=hypot(x-camera.position.x,z-camera.position.z);
@@ -40,7 +40,7 @@ function contactBatch(){
         stamp(v,a.x,v.y,a.z,.37,.55,.86,v.c,v.sn)
       }
     }
-    for(const o of portDamage.list)if(!o.box.off&&o.group.visible)
+    for(const o of portDamage.list)if(o.type!==0&&!o.box.off&&o.group.visible)
       stamp(o,o.x,0,o.z,o.width*.72+.23,o.depth*.7+.41,.67);
     if(s.match)for(const d of s.match.world.doors)if(!d.b.off)stamp(d,d.b.x,0,d.b.z,1.96,.53,.68);
     mesh.visible=i>0;geo.setDrawRange(0,i/6);attr.needsUpdate=true

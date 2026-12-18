@@ -239,6 +239,7 @@ function lighting(scene){
         vec2 uvDeck=.5+vec2(q.x,-q.y)/54.;
         vec2 dx=dFdx(uvDeck),dy=dFdy(uvDeck),cx=dFdx(tex),cy=dFdy(tex);
         float edgeDist=max(abs(q.x),abs(q.y))-27.;
+        vec2 footprint=max(fwidth(q),vec2(.0001));
         float seam=clamp(fwidth(edgeDist)*.65,.015,.36);
         if((abs(q.y+33.)<5. && min(abs(q.x),abs(abs(q.x)-40.))<2.) ||
            (abs(q.y+51.)<5. && min(abs(q.x),abs(q.x+40.))<2.) ||
@@ -296,6 +297,13 @@ function lighting(scene){
             +texture2D(projected,uv+vec2(-off.y,off.x)).r+texture2D(projected,uv+vec2(off.y,-off.x)).r)*.25;
           color*=mix(vec3(1.),vec3(.42,.53,.67),shadow*light*(1.-.82*max(night,cloud))*(1.-smoothstep(23.,26.8,max(abs(q.x-center.x),abs(q.y-center.y)))));
         }
+        // One union, not three intersecting coplanar solids. Pixel-filter
+        // paint independently from the raised traffic studs above it.
+        vec2 pad=abs(q-vec2(43.,0.));
+        vec2 upright=clamp(.5+(vec2(.395,3.5)-vec2(abs(pad.x-2.),pad.y))/footprint,0.,1.);
+        vec2 crossbar=clamp(.5+(vec2(2.,.43)-pad)/footprint,0.,1.);
+        float ink=max(upright.x*upright.y,crossbar.x*crossbar.y);
+        color=mix(color,vec3(.77,.79,.77)*(.92+.19*mid-.24*film),ink);
         vec3 reflectedLamp=localLight(wp)*(.45+.6*wet);
         float line8=abs(abs(q.x)-8.45);
         float runway8=exp(-1.08*line8*line8)*smoothstep(-24.,-11.,q.y)*(1.-smoothstep(15.,21.,q.y));

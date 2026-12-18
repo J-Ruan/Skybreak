@@ -1,0 +1,4 @@
+7 walk times [263, 257, 229, 174, 194, 183, 287, 168, 205, 186, 290, 248, 303] median 229 p95 303 calls triangles geo textures extra audio nodes chars bytes [155, 238280, 132, 20, 0, 2046, 2046]
+8 walk times [443, 450, 577, 464, 562, 647, 769, 427, 420, 356, 304, 265, 200] median 443 p95 769 calls triangles geo textures extra audio nodes chars bytes [188, 249288, 152, 20, 9, 2046, 2046]
+8 wet night, chase, lights, smoke and debris times [300, 301, 255, 270, 279, 257, 291, 295, 671, 280, 264, 285, 248] median 280 p95 671 calls triangles geo textures extra audio nodes chars bytes [123, 166674, 178, 25, 9, 2046, 2046]
+matched delta % 93.45

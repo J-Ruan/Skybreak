@@ -2,7 +2,7 @@
 
 **[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.zip)**　[下载离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.html)　[源码](https://github.com/J-Ruan/test1/tree/skybreak-beta-2-review/vector)　[文件校验](vector/fin/SHA256SUMS)
 
-解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。保留原存档与六种模式。在线预览不支持运行时，请下载到本机再打开。
+解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。保留原存档与六种模式。GitHub 文件预览不运行游戏。
 
 这次重做了掌背、虎口、指节和护具。换弯匣时手指先张开，再沿弹匣弧度合拢。机枪换弹改为托底。大厅 17 句改用离线合成普通话，去掉原来的电台滤波。[五组新旧试听](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/compare.wav) 每组先旧后新，另有 [新版全部台词](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/after.m4a)。
 
@@ -20,7 +20,11 @@
 | --- | --- |
 | ![原岩石](vector/fin/rock/before-87.jpg) | ![修订岩石](vector/fin/rock/after-87.jpg) |
 
-87 号岩石的原弹道停点不变，正面指定射线的可见面误差从 1.209 米收至 0.85 毫米。高画质室内只剔除墙后不可见的部分静态物件。**正式性能对照与专项回归仍在复验。** 下方首次评审成绩只适用于旧包。
+87 号岩石的原弹道停点不变，正面指定射线的可见面误差从 1.209 米收至 0.85 毫米。高画质室内只剔除墙后不可见的部分静态物件。在同机软件渲染测试中，中位帧耗较修订前下降 **9.88%**，相对 Beta 1 的增幅为 **2.20%**，通过原 10% 预算。16 项专项回归均通过。个人设备帧率和本机双击仍待实测。
+
+[完整报告与验收表](vector/fin/REPORT.md) · [逐枪对照](vector/fin/VISUAL.md) · [性能与资源](vector/fin/STATS.md) · [原始计时](vector/fin/logs/timing.log) · [复验与交接](vector/fin/REPRO.md)
+
+下方首次评审成绩只适用于旧包。
 
 ---
 

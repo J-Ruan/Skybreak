@@ -1,0 +1,3 @@
+PASS v8 import [('dc0ceeb996fa1b8eea0215eab0e39cca', 17, True, None, True), ('5034537183b9a2920b386466a15e96b6', 30, None, True, False)]
+['PASS two tabs, 100 results, retry, first receipt replay, recover once', {'royale-mist': {'runs': 50, 'wins': 0, 'kills': 4, 'score': 0, 'damage': 450, 'streak': 0}, 'defuse-gate': {'runs': 50, 'wins': 0, 'kills': 5, 'score': 0, 'damage': 600, 'streak': 0}}, 26266]
+PASS fresh browser

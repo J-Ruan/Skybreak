@@ -768,7 +768,6 @@
       elbow.quaternion.copy(shoulder.quaternion).invert().multiply(q);
       wrist.quaternion.copy(q).invert().multiply(gun.quaternion);
       if(k>0)wrist.rotation.z-=pull*.32;
-      if(field&&k>0&&!shield?.visible)wrist.rotation.x+=(field.info.id===0?-.42:.29)*pull
     }
     let last=-1,prev=0,energy=0,gait=0,gaitPhase=0,ammo;
     const cloth=mat.uniforms.roleTint.value,original=cloth.clone();
@@ -807,6 +806,7 @@
       const reload=dead?0:clamp(u?.stats&&u.reload?1-(u.reload-s.time)/u.stats.load:state.reload||0);
       const lower=extend(reload/.21)*(1-extend((reload-.69)/.3));
       const pull=extend((reload-.03)/.19)*(1-extend((reload-.58)/.25));
+      const detach=extend((reload-.22)/.16)*(1-extend((reload-.42)/.18));
 
       const walk=gait*(1-fall);
       const bob=((.022+.016*run)*cos(2*cycle)-.039)*walk;
@@ -873,15 +873,11 @@
         lens.visible=false
       }else if(field){
         const distance=state.pos&&camera?state.pos.distanceTo(camera.position)*(camera.fov/67):0;
-        field.update(state,distance,reload,energy,dt,dead);
+        field.update(state,distance,reload,pull,detach,energy,dt,dead);
         // Shoulder contact first. Bring the fore-end inward only when a
         // long stock, a bank or a reload would exceed the forearm span.
         if(!shield?.visible){
           const small=field.info.id===14;
-          if(field.info.id===0){
-            gun.position.y-=.118*lower;
-            gun.position.z+=.071*lower
-          }
           gun.position.z+=small?.077:0;
           gun.position.x+=small?.062:0;
           const shoulder=arms[1].shoulder.position;

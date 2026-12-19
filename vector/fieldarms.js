@@ -137,7 +137,7 @@ const fieldArms=(()=>{
     const feed=mag.children[0],info={tier:-1,id:-1,progress:0,right:new T.Vector3(),left:new T.Vector3()};
     const pickup=new T.Vector3(),empty={},ramp=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x));
     let model,config,stroke=0;
-    function update(state,dist,progress,energy,dt,dead){
+    function update(state,dist,progress,pull,detach,energy,dt,dead){
       const u=state.player,id=guns[u?.weapon]?u.weapon:roles[role];
       const cfg=u?.stats?.cfg||state.gun?.cfg||empty;
       const tier=dist>(info.tier===2?20:24)?2:dist>(info.tier>0?6.5:8.5)?1:0;
@@ -152,13 +152,11 @@ const fieldArms=(()=>{
       }
       const {trig,fore,well,top,belt,grip}=model;
       const t=info.progress=dead?0:progress;
-      const grasp=ramp(t/.192)*ramp((.84-t)/.207);
-      const away=ramp((t-.19)/.165)*ramp((.62-t)/.174);
-      const hinge=belt?ramp(t/.165)*ramp((.782-t)/.151):0;
-      const pivot=id===6||id===2;
-      mag.position.set((id===13?.129:0)+away*(belt?.113:.063),top?.131*away:-(belt?.138:.162)*away,well+(top?-.212:.017)*away);
-      mag.rotation.set((pivot?-.52:top?.091:-.163)*away,.064*away,.142*away);
-      if(belt){motion.position.set(0,.063,well+.107);motion.rotation.x=hinge}
+      // Beta 1.5 detach stroke, relative to the fitted magazine well.
+      // The P90 feeds from above, so it clears the receiver upwards.
+      mag.position.set((id===13?.129:0)+.036*detach,(top?.308:-.308)*detach,well+.039*detach);
+      mag.rotation.set(-.29*detach,0,.25*detach);
+      if(belt)motion.position.set(0,.063,well+.107);
       else{
         stroke=dead||t>0?0:energy===1?.58:Math.max(0,stroke-dt);
         const bolt=id===10?ramp((.57-stroke)/.14)*ramp(stroke/.16):0;
@@ -171,7 +169,7 @@ const fieldArms=(()=>{
       if(id===10)info.right.lerp(pickup.set(-.079,-.024,motion.position.z),motion.rotation.z);
       info.left.set(.037,grip||id===1?-.099:id===14?-.113:-.064,fore-.018);
       pickup.set(belt?.112:id===7?.117:.038,(top?.092:id===10?-.121:id===8?-.243:-.171)*mag.scale.y,0);
-      info.left.lerp(pickup.applyQuaternion(mag.quaternion).add(mag.position),grasp)
+      info.left.lerp(pickup.applyQuaternion(mag.quaternion).add(mag.position),pull)
     }
     return {info,update}
   }

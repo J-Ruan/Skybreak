@@ -1,12 +1,24 @@
-# 破空行动 Beta 2 · 收尾修订版
+# 破空行动 Beta 2 · 经典换弹
 
-**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.zip)**　[下载离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.html)　[源码](https://github.com/J-Ruan/test1/tree/skybreak-beta-2-review/vector)　[文件校验](fin/SHA256SUMS)
+**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.zip)**　[下载离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.html)　[源码](https://github.com/J-Ruan/test1/tree/skybreak-beta-2-review/vector)　[校验与复验](rollback/README.md)
+
+解压 ZIP 或直接下载 HTML，用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。在训练靶场打几发，按 R 试换弹。
+
+14 把主武器和 K9 恢复 Beta 1.5 的简单取匣、装匣和空仓上膛动作。持枪和换弹共用原版手套。保留 Beta 2 枪械外观、配件、普通话大厅语音、室内渲染和岩石修正。六种模式、换弹时长、弹药规则和存档格式不变。
+
+---
+
+## 破空行动 Beta 2 · 收尾修订版归档（3b5ff03）
+
+本节的手套、录像和验收数据均对应回退前的版本。
+
+**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/Skybreak.zip)**　[下载离线单文件 HTML](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/Skybreak.html)　[源码](https://github.com/J-Ruan/test1/tree/3b5ff033a76db7648e5a9b443634c8991467f115/vector)　[文件校验](fin/SHA256SUMS)
 
 解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。保留原存档与六种模式。GitHub 文件预览不运行游戏。
 
-这次重做了掌背、虎口、指节和护具。换弯匣时手指先张开，再沿弹匣弧度合拢。机枪换弹改为托底。大厅 17 句改用离线合成普通话，去掉原来的电台滤波。[五组新旧试听](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/compare.wav) 每组先旧后新，另有 [新版全部台词](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/after.m4a)。
+这次重做了掌背、虎口、指节和护具。换弯匣时手指先张开，再沿弹匣弧度合拢。机枪换弹改为托底。大厅 17 句改用离线合成普通话，去掉原来的电台滤波。[五组新旧试听](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/fin/media/compare.wav) 每组先旧后新，另有 [新版全部台词](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/fin/media/after.m4a)。
 
-**[下载离线审片包](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/review.zip)**　[换弹双画面](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/reload.mp4) · [87 号岩石侧移](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/87.mp4) · [室内暴雨转身](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/room.mp4)
+**[下载离线审片包](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/fin/review.zip)**　[换弹双画面](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/fin/media/reload.mp4) · [87 号岩石侧移](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/fin/media/87.mp4) · [室内暴雨转身](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/fin/media/room.mp4)
 
 解压审片包后打开 review.html。左侧为首次评审版，右侧为修订版。可逐帧播放、切换枪械和姿势，也可试听大厅对白。
 
@@ -14,7 +26,7 @@
 | --- | --- |
 | ![原版](fin/media/before-high/02-dry-out.jpg) | ![新手套](fin/media/after-high/02-dry-out.jpg) |
 
-[AKM 连续实录](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/film/02.mp4) · [87 号岩石和弹道复测](fin/logs/rock.log) · [双门可见性检查](fin/logs/aperture.log) · [手部接触数据](fin/logs/after-contact.log)
+[AKM 连续实录](https://github.com/J-Ruan/test1/raw/3b5ff033a76db7648e5a9b443634c8991467f115/vector/fin/media/film/02.mp4) · [87 号岩石和弹道复测](fin/logs/rock.log) · [双门可见性检查](fin/logs/aperture.log) · [手部接触数据](fin/logs/after-contact.log)
 
 | 旧版 Beta 2 | 本次修订 |
 | --- | --- |

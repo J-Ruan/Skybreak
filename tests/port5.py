@@ -12,13 +12,14 @@ with rig((640,360)) as (t,js,_):
     return {seed,drop,zones:sectors.length,contract:r.contract,local:r.local.id,priority:r.priority,exit:r.pads[0].name,gate:r.pads[1].need.id,alt:r.pads[1].name}
  })""")
  # Reuse the original navigation pilot. Track real steps, local spotting and station controls.
- code=Path('src/test_raid_walk.js').read_text().replace("goal==='goal'&&r.eliteDown","goal==='goal'&&r.eliteDown").replace("if(ok&&stop)", "if(ok&&station){activateStation();break} if(ok&&stop)").replace('tick(.01);',"""const at=p.pos.clone();tick(.01);log5.meters+=range(at,p.pos);
+ code=Path('src/test_raid_walk.js').read_text().replace("goal==='goal'&&r.eliteDown","goal==='goal'&&r.eliteDown").replace("if(ok&&stop)", "if(ok&&station){activateStation();break} if(ok&&stop)").replace("let q=goal===","let q=goal==='manual'?town.target:goal===").replace("if(ok&&stop)","if(goal==='manual'&&(ok||r.eliteDown))break; if(ok&&stop)").replace('tick(.01);',"""const at=p.pos.clone();tick(.01);log5.meters+=range(at,p.pos);
     for(const e of enemies)if(e.ai?.visible&&!seen5.has(e)){seen5.add(e);log5.spotted++}
     if(i%100===0)log5.steps.push([+s.time.toFixed(2),...p.pos.toArray().map(x=>+x.toFixed(2)),p.hp,s.bullets,G.kg,G.tier,r.navigate,town.guide?.label,r.holding?.i]);""")
  js("void (window.pilot5="+code+")")
  for job,seed in enumerate([2,3,1]):
   for via in [False,True]:
    for heavy in [False,True]:
+    if '--retry' in sys.argv and (job!=2 or not via or not heavy):continue
     choice=[job,seed,via,heavy]
     row=js("""([contract,seed,via,heavy])=>{
      const load=heavy?[mint('v5',1),mint('h3',1),mint('light',162),mint('case',2),mint('metal',4),mint('metal',4)]:[];
@@ -31,7 +32,7 @@ with rig((640,360)) as (t,js,_):
      function leg(goal){
       if(r.ends||state!=='play')return;
       const res=pilot5({goal,jog:true,heal:true,fire:true,limit:108});
-      log.legs.push(res);
+      log.legs.push(structuredClone(res));
       if(panel==='pouch'){
        const v=G.focus;
        for(const o of [...v.items].sort((x,y)=>Number(!!y.task)-Number(!!x.task))){
@@ -44,6 +45,13 @@ with rig((640,360)) as (t,js,_):
      }
      if(via)leg('near');
      if(!hasTask())leg('goal');
+     if(contract===2&&!hasTask()&&!r.ends){
+      for(const [x,z] of [[34,-97],[46,-111],[39,-96],[49,-102]]){
+       if(r.eliteDown||r.ends)break;
+       town.target={pos:point9(x,z),name:'基地搜索'};leg('manual')
+      }
+      if(!r.ends)leg('goal')
+     }
      if(via){leg('alt');if(town[b.need.id])leg('alt')}
      else leg('normal');
      log.stats=r.receipt?.stats;log.exit=r.receipt?.reason;log.hp=p.hp;log.ammo=p.ammo[p.mode];log.end=G.kg;

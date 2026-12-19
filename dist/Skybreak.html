@@ -19511,7 +19511,7 @@ const portDamage=(()=>{
     if(b.part)hit(b.part,n,'shot',actor);
     if(b.car)fleet.hurtCar(b.car,n,at,b.glass,actor)
   }
-  return {impact,list,events,labels,reset,clear,hit,tick,draw,record,blast,lit}
+  return {impact,list,obstacles:boxes,events,labels,reset,clear,hit,tick,draw,record,blast,lit}
 })();
 
 </script>
@@ -20760,7 +20760,8 @@ function routes9(w){
     if(navVersion===stamp&&(!s.driver||stampTime===s.time))return;
     stampTime=s.time;stamp=navVersion;mask.set(solid);
     for(const b of mobile)cover(b,mask);
-    for(const a of portDamage.list)cover(a.box,mask);
+    // Glass can shatter while its frame and sill still block a walker.
+    for(const b of portDamage.obstacles)cover(b,mask);
     for(const v of fleet.cars)cover(v.boxes[0],mask)
   }
   let stampTime;

@@ -7,6 +7,9 @@ with rig((640,360)) as (t,js,_):
  code=Path('tests/survive5.js').read_text()
  for n in [16,32]:
   for i,seed in enumerate([41,43,73,79,219,1001,1002,1003]):
+   if '--retry' in sys.argv:
+    seed=1004+i
+    if i not in ([0,7] if n==16 else [0,1,2,4,6]):continue
    for deep in [False,True]:
     start=time.time()
     row=js(code,[i,n,deep,seed,deep or '--all' in sys.argv])

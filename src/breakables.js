@@ -322,5 +322,5 @@ const portDamage=(()=>{
     if(b.part)hit(b.part,n,'shot',actor);
     if(b.car)fleet.hurtCar(b.car,n,at,b.glass,actor)
   }
-  return {impact,list,events,labels,reset,clear,hit,tick,draw,record,blast,lit}
+  return {impact,list,obstacles:boxes,events,labels,reset,clear,hit,tick,draw,record,blast,lit}
 })();

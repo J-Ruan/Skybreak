@@ -261,7 +261,8 @@ function routes9(w){
     if(navVersion===stamp&&(!s.driver||stampTime===s.time))return;
     stampTime=s.time;stamp=navVersion;mask.set(solid);
     for(const b of mobile)cover(b,mask);
-    for(const a of portDamage.list)cover(a.box,mask);
+    // Glass can shatter while its frame and sill still block a walker.
+    for(const b of portDamage.obstacles)cover(b,mask);
     for(const v of fleet.cars)cover(v.boxes[0],mask)
   }
   let stampTime;

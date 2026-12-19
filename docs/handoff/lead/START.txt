@@ -2,8 +2,8 @@
 
 请先读最新 main 上的 AGENTS.md 和项目负责人交接书
 https://github.com/J-Ruan/test1/blob/main/docs/handoff/lead/README.md
-再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/reports/beta-3-closeout.md 和 docs/handoff/beta-4/ 下的任务书、TESTS.md、checklist.csv。开发目录里的 START.txt 供执行者使用。
+再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/reports/beta-3-closeout.md、docs/reports/beta-4-lead/README.md 和 docs/handoff/beta-5/ 下的任务书、FIXES.md、TESTS.md、checklist.csv。开发目录里的 START.txt 供执行者使用。
 
-接任先做只读核查。发第四轮任务时正式版为 Beta 2，review 为 2e6f6ef，包含 Beta 3 修订 1afca10。负责人复核 57 项通过，B3-22 失败，B3-57 待补验。所有者已要求将第三轮收尾与 Beta 4 战术 AI 合并到同一任务书，勿重复派发。先查 GitHub 最新 main、develop、review、Release、实际包哈希和新增报告。若无法联网标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
+接任先做只读核查。发第五轮任务时正式版为 Beta 2，review 为 db843c7，游戏修订 ddffd41。第四轮独立复核 64 项通过、3 项失败、3 项待补验，另有满包半堆缺陷。第五轮任务已包含四项收尾和地图玩法，勿重复派发。先查 GitHub 最新 main、develop、review、Release、实际包哈希和新增报告。若无法联网标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
 
 报告正式版、候选变化、实际验证范围、未测风险、能否通过和下一步三项建议。附提交与证据链接，区分亲测、开发方报告和推断。保留原“进入游戏”封面、离线单 HTML、旧档与单机方向，不做第十阶段联网。仅接任时不改游戏、不推送或发布。后续按我的具体请求继续。

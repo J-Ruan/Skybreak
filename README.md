@@ -1,8 +1,14 @@
 # 破空行动 · SKYBREAK
 
-**Beta 4 · 战术 AI　评审试玩**
+**Beta 5 · 地图与玩法　评审试玩**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [评审报告](docs/reports/beta-4/README.md) · [前后录像](docs/reports/beta-4/FILM.md) · [逐项验收](docs/reports/beta-4/checklist.csv)
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [三分钟指引和实测](docs/reports/beta-5/README.md)
+
+解压后打开 Skybreak.html，进入大逃杀练习。M 查看地标和起步点，空格离机，F 快取，B 选择保留主枪。黑潮撤离可在地图比较直取与补给路线。
+
+**Beta 4 · 战术 AI　历史评审**
+
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/db843c7e35faf0baba6c2f1ec8efecb7c388d06a/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/db843c7e35faf0baba6c2f1ec8efecb7c388d06a/dist/Skybreak.html) · [校验值](docs/handoff/beta-5/baseline/game.sha256) · [评审报告](docs/reports/beta-4/README.md) · [前后录像](docs/reports/beta-4/FILM.md) · [逐项验收](docs/reports/beta-4/checklist.csv)
 
 解压后直接打开 Skybreak.html。点击「进入游戏」→ 爆破模式 → 练习。B 购买或跳过整备，4 / 5 集合，6 固守，7 跟随。G 交接装置，长按 F 部署或解除。留意计分板下方的小队提示，阵亡后按空格切换观战。
 

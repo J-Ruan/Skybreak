@@ -59,8 +59,8 @@ function furnish(w){
       c.fillStyle=['','#246063','#32506a','#934129'][kind];c.fillRect(0,0,512,256);
       c.fillStyle='#efc16a';c.fillRect(0,212,512,14);c.fillRect(26,30,9,152);
       c.font='bold 114px sans-serif';c.fillStyle='#fff9de';c.fillText(String(i+1).padStart(2,'0'),54,150);
-      c.font='bold 58px sans-serif';c.fillText(['','HOME','M / E','CARGO'][kind],244,113,238);
-      c.font='bold 29px sans-serif';c.fillText(['','RESIDENCE','SERVICE','DRY STORE'][kind],247,161)
+      c.font='bold 58px sans-serif';c.fillText(districts5[i][0],244,113,238);
+      c.font='bold 29px sans-serif';c.fillText(w.rooms[i].upper?'L1 / L2    ↑':'L1    /    EXIT',247,161)
     });
     cell(12,c=>{
       c.fillStyle='#643c2a';c.fillRect(0,0,512,256);c.fillStyle='#f0dfba';c.fillRect(12,12,488,232);

@@ -112,7 +112,7 @@ function launchRaid(){
 }
 function raidMap(){
   const r=s.raid,[a,b]=r.pads;
-  return '<div class="routeList">'+(s.mission?.chapter?btn('go-story','主线 · '+career.stories[s.mission.chapter-1][0]):'')+btn('go-normal',a.name+' · 常开',true)+btn('go-alt',b.name+' · '+(town[b.need.id]?'已解锁':b.need.name))+
+  return raidPlan5()+'<div class="routeList">'+(s.mission?.chapter?btn('go-story','主线 · '+career.stories[s.mission.chapter-1][0]):'')+btn('go-normal',a.name+' · 常开',true)+btn('go-alt',b.name+' · '+(town[b.need.id]?'已解锁':b.need.name))+
     btn('go-goal',contracts[r.contract][0]+' · '+(hasTask()?'带出兑现':sectorAt(r.goal.pos).name+' '+deckName(r.goal.pos.y)))+
     btn('go-near','医药 / 弹 · '+deckName(r.local.floor))+btn('go-gold','航单 / 改装枪 · '+sectorAt(r.gold.pos).name+' '+deckName(r.gold.floor))+'</div>'
 }

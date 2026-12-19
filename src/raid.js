@@ -81,16 +81,47 @@ function padReason(q){
   if(!lineOfFire(p.eye,q.pos.clone().add(new V(0,1,0))))return '通道被遮挡';
   return ''
 }
-function raidGuide(){
-  const r=s.raid,[a,b]=r.pads;
-  let q=({normal:a,alt:b.need&&!town[b.need.id]?b.need:b,goal:hasTask()?a:r.goal,gold:r.gold,near:r.local})[r.navigate];
-  if(r.navigate==='story')q=missions.objective()||a;
-  if(r.navigate==='manual')q=town.target;
-  if(r.navigate==='goal'&&!hasTask()){
-    // Follow the actual dropped evidence, including a discard after pickup.
-    const bin=sites.find(b=>b.items?.some(o=>o.task&&!o.evidence));
-    if(bin)q={pos:bin.pos,floor:bin.floor,name:contracts[r.contract][0]}
+// Recompute from the carried evidence (or its real drop), current facilities
+// and the two assigned exits. Never expose a moving commander's coordinates.
+function itinerary5(key){
+  const r=s.raid,[a,b]=r.pads,station=town[b.need.id]?[]:[b.need];
+  const bin=!hasTask()&&sites.find(v=>v.items?.some(o=>o.task&&!o.evidence));
+  const goal=bin?{pos:bin.pos,floor:bin.floor,name:contracts[r.contract][0]}:r.goal;
+  const mission=hasTask()?[]:[goal];
+  const local=!r.local.open&&bin?.id!==r.local.id&&!hasTask()?[r.local]:[];
+  const gold=r.gold.open?[]:[r.gold];
+  return ({normal:[a],alt:[...station,b],goal:[...mission,a],gold:gold.length?gold:[a],
+    near:r.local.open?[...mission,a]:[r.local],resupply:[...local,...mission,...station,b],
+    valuable:[...mission,...gold,a],off:[],manual:[town.target],story:[missions.objective()||a]})[key]||[]
+}
+function raidPlan5(){
+  const nav=groundAI.graph(.48),r=s.raid,[a,b]=r.pads,paths=new Map();
+  function estimate(key){
+    let from=nav.nearest(p.pos,p.pos.y,8,true),cost=0;
+    for(const q of itinerary5(key)){
+      const to=nav.nearest(q.pos,q.floor??q.pos.y,14,true);
+      if(!from||!to)return '待定位';
+      let routes=paths.get(from);if(!routes)paths.set(from,routes=new Map());
+      if(!routes.has(to))routes.set(to,nav.search(from,to));
+      const path=routes.get(to);
+      if(!path.length&&from!==to)return '检查通路';
+      for(let i=1;i<path.length;i++)cost+=path[i].distanceTo(path[i-1]);
+      from=to
+    }
+    const seconds=ceil(cost/(4.5*G.drag))+8;
+    return round(cost)+' m / '+seconds+' s'+(seconds>r.left?' · 超时风险':'')
   }
+  const option=(id,title)=>btn('go-'+id,title+'　'+estimate(id),r.navigate===id);
+  return '<div class="routeList">'+option('goal','直取 → '+a.name)+
+    option('resupply',(itinerary5('resupply')[0]===r.local?'补给 → ':'')+'合约 → '+(town[b.need.id]?'':b.need.name+' → ')+b.name)+
+    (r.gold.open?'':option('valuable','合约 → 航单 → 常开口'))+btn('go-off','关闭引导')+
+    '</div><p>'+G.kg.toFixed(1)+' / 40 kg　移速 '+round(100*G.drag)+'%　空格 '+G.bag.filter(o=>!o).length+
+    (G.tier>=2?'　重装，建议放弃航单':'')+'　估时含接应 8 秒，不含搜索与战斗。'+
+    (hasTask()?'已持任务物资，撤出兑现。':'留一格给任务物资。')+'</p>'
+}
+function raidGuide(){
+  const r=s.raid,q=itinerary5(r.navigate)[0];
+  town.target=null;
   if(q){
     const pos=q.pos.clone();if(q.floor!=null)pos.y=q.floor;
     town.target={pos,name:(q===r.local?'就近补给':q.name)+' '+deckName(pos.y)}
@@ -134,7 +165,7 @@ function reception(dt){
   }
   if(!r.holding&&input.use){
     input.use=false;
-    if(why){notice(why);return true}
+    if(why){notice(why+(q.need&&!town[q.need.id]?' · M 改走 '+r.pads[0].name:''));return true}
     r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒')
   }
   if(r.holding){
@@ -218,7 +249,7 @@ function modeHUD(ui){
   text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
   if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
   if(r.near&&range(p.pos,r.near.pos)<=3){
-    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  保持圈内':padReason(r.near)||'F  /  接应撤离  ·  8 秒';
+    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  保持圈内':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||'F  /  接应撤离  ·  8 秒';
     box(c-129,b-139,258,37,'#041823ee');text(line,c,b-120,16,'#76ffdc','center',true);
     box(c-128,b-103,256*r.progress/8,4,'#53efbf')
   }

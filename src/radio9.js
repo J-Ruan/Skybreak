@@ -2,7 +2,7 @@ function brief9(){
   const wide=menuMode==='royale',fmt=formats[menuMode];
   sheet('brief9',fmt.name+'　 /　'+fmt.place,
     '<h4>OFFLINE　 ·　 '+(wide?'最后一人　/　单人自由混战':'断讯行动　/　5 对 5')+'</h4>'+
-    (wide?'<p>M 看航线、标点。空格离机，用 WASD 或摇杆调整滑翔方向，自动开伞。按 F 搜集或交换武器，B 管理随身物资，K 治疗。长按 O 上车，T 切换视角。圈外持续受伤。</p>':
+    (wide?'<p>M 看航线、标点。空格离机，用 WASD 或摇杆调整滑翔方向，自动开伞。F 快取，G 切换近箱。B 选箱、保留主枪或主动换枪，橙架武器、蓝柜护甲、红柜救护、绿箱补弹，K 治疗。长按 O 上车，T 切换视角。圈外持续受伤。</p>':
     '<p>4 局后换边，先到 5 分获胜。4 比 4 时再各攻一次。B 购买，G 放下干扰器，F 拾取。在标线内长按 F 部署 3 秒或靠近装置长按 5 秒解除。按住期间保持静止。</p><p>Z 仍为卧倒。数字 4 / 5 集合 A / B，6 固守，7 跟随。阵亡后按空格切换队友。</p>')+
     '<p>仅用局内装备。正式比赛正常结束计入档案，练习与填写种子的比赛不计成长。</p><div class="l9">'+
     fmt.people.map(n=>btn('deploy9-'+n,'正式 · '+n+' 人',true)).join('')+'</div><hr><div class="l9"><input id="seed9" maxlength="9" inputmode="numeric" placeholder="复试种子（可选）">'+
@@ -21,6 +21,12 @@ function action9(k){
   if(k.startsWith('order9-')){m.command(+k.slice(7));proceed();return true}
   if(k==='skip9'){m.skip();proceed();return true}
   if(k==='zoom9'){m.zoom=m.zoom===2?1:2;map9(m);return true}
+  if(k.startsWith('select9-')){
+    const q=m.options[+k.slice(8)];
+    if(q){m.chosen=m.near=q;bag9(m)}
+    return true
+  }
+  if(k==='keep9'||k==='swap9'){m.take(m.me,m.near,k==='keep9'?'keep':'swap');m.check=0;proceed();return true}
   if(k==='pack'){key9('KeyB');return true}
   if(k.startsWith('drop9-')){m.discard(+k.slice(6));bag9(m);return true}
   return false
@@ -43,6 +49,7 @@ function key9(code){
     if(keys[code])input[keys[code]]=true;
     return true
   }
+  if(m.wide&&code==='KeyG'){m.cycle();return true}
   if(!m.wide){
     if(code==='KeyG'){m.drop(m.me);return true}
     if(/^Digit[4567]$/.test(code)){m.command(+code.at(-1)-4);return true}
@@ -73,6 +80,8 @@ function shop9(m,msg=''){
 function bag9(m){
   const local=o=>def(o).name+(o.mods?' · '+o.rounds+' 发 '+Object.values(o.mods).map(q=>def(q).name).join(' '):o.hp!=null?' '+o.hp+' 耐久':' ×'+o.n);
   sheet('load9','随身装备 · '+G.kg.toFixed(1)+' / 40 kg',
+    (m.near&&!s.driver&&m.near.items.length?'<div class="l9">'+m.options.map((q,i)=>btn('select9-'+i,q.kind+' '+range(q.pos,p.pos).toFixed(1)+'m',q===m.near)).join('')+
+     '</div><p>'+m.near.items.map(local).join('　')+'</p><div class="l9">'+btn('keep9','保留主枪 · 取补给',true)+btn('swap9','换枪并取补给')+'</div>':'')+
     '<p>'+Object.values(G.slots).filter(Boolean).map(local).join('　')+'</p><h4>点选丢在脚边　·　K 治疗　/　F 拾取</h4><div id="arms9">'+G.bag.map((o,i)=>o?'<button data-do="drop9-'+i+'">'+itemPicture(o.key)+local(o)+'</button>':'').join('')+'</div>'+btn('continue','返回',true))
 }
 function results9(r){
@@ -123,7 +132,10 @@ function plot9(a,m,left,top,size,full=false){
     w.pads.forEach((q,i)=>name(i?'B':'A',q.x,q.z,'#ffb04a'));
     if(m.armed||m.attack===0&&m.live&&!b.owner)dot(b.pos,22*f,'#ffc366')
   }
-  if(full)for(const [title,x,z,risk] of w.poi)name(title+(risk?' · '+risk:''),x,z-10*f,risk==='高'?'#ffc383':'#e1faff');
+  if(full)for(const [i,[title,x,z,risk]] of w.poi.entries()){
+    name(title+(risk?' · '+risk:''),x,z-10*f,risk==='高'?'#ffc383':'#e1faff');
+    if(m.wide){name(districts5[i][1],x,z+13*f,'#9aede3');dot(w.rooms[i].entry,6*f,'#ffbb67')}
+  }
   if(m.pin)dot(m.pin,18*f,'#ff7d2d');
   for(const u of m.players)if(!u.dead&&(u===user||u.side===user.side))dot(u.pos,(full?8:19)*f,u===user?'#fff':'#52e9ed');
   a.translate(user.pos.x,user.pos.z);a.rotate(user.id?PI-user.actor.facing:p.yaw);a.fillStyle='#fff';

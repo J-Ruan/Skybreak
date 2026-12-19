@@ -114,11 +114,11 @@ function islands9(w){
     hut(u,v,i%2?clay:0x4b7777,[1,2,7].includes(i),[2,1,3,2,3,1,2,2][i]);
     sign(u,3.02,v+6.83,'0'+(i+1)+'　/　'+name,'#124354',7);
     for(const k of [-1,1]){
-      crate(x+16*k,v+5,1.6,k===1?clay:steel,3.8);
-      w.parts.push([1,u+k*6,v-9],[4,u+k*12,v+1])
+      crate(u+16*k,v+5,1.6,k===1?clay:steel,3.8);
+      w.parts.push([1,u+k*9,v-10],[4,u+k*12,v+1])
     }
     w.parts.push([3,u+9,v+7],[0,u-10,v-6]);
-    if(i!==0)w.parts.push([2,u,v-12])
+    if(i!==0)w.parts.push([2,u+12,v-12])
   }
   for(const x of [35,70])for(const z of [-189,-155])hut(x,z,x===35?0x466769:bone,z===-189);
   sceneryObjects(()=>furnish(w));
@@ -196,7 +196,7 @@ function islands9(w){
   for(let i=0;i<1600;i++){
     const x=portRand(420,i)*618-309,z=portRand(541,i)*618-309;
     if(x>141&&x<218||w.paths.some(([a,b,d,e])=>abs(x-a)<d/2+2&&abs(z-b)<e/2+2))continue;
-    if(w.poi.some(([,a,b])=>hypot(x-a,z-b)<36)||nearby({x,z}).some(b=>overlaps(b,{x,z},1)))continue;
+    if(w.rooms.some(r=>abs(r.x-x)<18&&abs(r.z-z)<20)||w.poi.some(([,a,b])=>hypot(x-a,z-b)<36)||nearby({x,z}).some(b=>overlaps(b,{x,z},1)))continue;
     const h=3+portRand(632,i)*8;
     if(i%4===0){solid(x,z,3.2,2.8,h*.34,null);boulders.push([x,z,h]);continue}
     solid(x,z,.58,.58,h*.6,null,0,{pine:true});woods.push([x,z,h])

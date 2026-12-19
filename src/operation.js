@@ -291,9 +291,9 @@ function think9(m,u,dt){
         if(q&&!lineOfFire(q.clone().add(new V(0,1.3,0)),aim.clone().add(new V(0,1.3,0)))){goal=q;break}
       }
     }
-    if(!goal||range(u.pos,goal)<.32)u.path=[];
+    if(!goal||range(u.pos,goal)<.32&&abs(u.pos.y-goal.y)<1)u.path=[];
     else if(!u.path.length||!u.goal||range(u.goal,goal)>1.3||u.pathRev!==navVersion){
-      u.goal=goal.clone();u.path=nav.path(u.pos,goal);u.pathRev=navVersion;
+      u.goal=goal.clone();u.path=m.wide?islandRoute5(m.world,u.pos,goal):nav.path(u.pos,goal);u.pathRev=navVersion;
       m.audit?.('path',u,goal.x,goal.z,u.path.length,navVersion);
       if(!u.path.length){u.blockedUntil=s.time+1;m.reassign=true}
     }
@@ -306,7 +306,11 @@ function think9(m,u,dt){
     const length=range(u.pos,waypoint),distance=min(length,dt*(u.urgent?5.52:4.48)*(u.drag||1));
     const before=u.pos.clone();
     if(length)u.pos.lerp(waypoint,distance/length);
-    pushOut(u.pos,.4,u.pos.y);
+    if(m.wide){
+      u.pos.y=before.y;
+      pushOut(u.pos,.4,before.y,1.9,true);
+      u.pos.y=floorHeight(u.pos,.4,before.y,true)
+    }else pushOut(u.pos,.4,u.pos.y);
     if(range(u.pos,waypoint)<.08)u.path.shift();
     if(range(before,u.pos)<.012&&length>.2){
       u.path=[];u.plan=s.time+.23;

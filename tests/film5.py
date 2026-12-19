@@ -77,5 +77,6 @@ for tag,source in [('before',old),('after',root/'Skybreak.html')]:
     js("window.record5=[]")
     code=Path('tests/survive5.js').read_text().replace('m.step(.01);frames++;','m.step(.01);frames++;if(frames%20===0&&s.time>result.jump+12&&record5.length<99)record5.push(read5());')
     data[name]=js(code,args)
+    if name=='loss':js('()=>{for(let i=0;i<5;i++){step4(20);record5.push(read5())}}')
     for frame in js('record5'):save(name,frame)
     write()

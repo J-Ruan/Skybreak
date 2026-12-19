@@ -1,6 +1,10 @@
-# Beta 5 · 首个试玩包 B
+# Beta 5 · 地图与玩法评审
 
-[下载 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [首包指纹](preview/SHA256SUMS) · [第四轮独立修订 38ea32a](fix/README.md)
+当前游戏 [5f68415](https://github.com/J-Ruan/test1/commit/5f68415cd54069e070599b441463516150e84c15) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [双档原始数据](data/summary.json) · [回下载校验](remote.txt)
+
+## 首个试玩包 1b66c28
+
+[下载 ZIP](https://github.com/J-Ruan/test1/raw/1b66c28807457691c71dc68acba957914d4d5fb5/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/1b66c28807457691c71dc68acba957914d4d5fb5/dist/Skybreak.html) · [首包指纹](preview/SHA256SUMS) · [第四轮独立修订 38ea32a](fix/README.md)
 
 **三分钟路线**　点击「进入游戏」。大逃杀练习输入 73，M 看集镇橙点，飞机靠近时按空格。西南枪架 F 快取，向东至卷门，F 打开，穿屋取医疗和护甲。从北门离开，沿西梯上二层或绕东侧去北桥。B 可保留主枪，G 切近箱。另试西南林间营地的治疗线。黑潮撤离选银线救援、输入 3，M 比较直取与补给转条件站。医院拿标记任务品，常开口 F 后守住八秒。
 

@@ -2,7 +2,7 @@
 
 **Beta 5 · 地图与玩法　评审试玩**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [三分钟指引和实测](docs/reports/beta-5/README.md)
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [前后对照](docs/reports/beta-5/film/comparison.mp4) · [连续实录](docs/reports/beta-5/film/action.mp4) · [三分钟指引和实测](docs/reports/beta-5/README.md)
 
 解压后打开 Skybreak.html，进入大逃杀练习。M 查看地标和起步点，空格离机，F 快取，B 选择保留主枪。黑潮撤离可在地图比较直取与补给路线。
 

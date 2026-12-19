@@ -1,0 +1,25 @@
+2 AKM hip 30 False 0
+2 AKM ads 30 False 0
+2 AKM partial 0 False 0.3651
+2 AKM dry-out 0 False 0.361
+2 AKM dry-seat 30 True 0.653
+2 AKM dry-end 30 True 0.841
+0 P90 hip 50 False 0
+0 P90 ads 50 False 0
+0 P90 partial 0 False 0.3627
+0 P90 dry-out 0 False 0.3617
+0 P90 dry-seat 50 True 0.651
+0 P90 dry-end 50 True 0.8403
+4 M249 hip 75 False 0
+4 M249 ads 75 False 0
+4 M249 partial 0 False 0.3605
+4 M249 dry-out 0 False 0.3619
+4 M249 dry-seat 75 True 0.651
+4 M249 dry-end 75 True 0.8401
+10 M24 hip 5 False 0
+10 M24 ads 5 False 0
+10 M24 partial 0 False 0.3609
+10 M24 dry-out 0 False 0.3624
+10 M24 dry-seat 5 True 0.6501
+10 M24 dry-end 5 True 0.8431
+PASS 24 0e515fb84a0b87fd9444f5298a34107d64b81486df960860b0b64a2c6cbbe471

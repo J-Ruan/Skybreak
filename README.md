@@ -2,7 +2,7 @@
 
 **Beta 4 · 战术 AI　评审试玩**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [评审报告](docs/reports/beta-4/README.md) · [前后录像](docs/reports/beta-4/FILM.md)
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [评审报告](docs/reports/beta-4/README.md) · [前后录像](docs/reports/beta-4/FILM.md) · [逐项验收](docs/reports/beta-4/checklist.csv)
 
 解压后直接打开 Skybreak.html。点击「进入游戏」→ 爆破模式 → 练习。B 购买或跳过整备，4 / 5 集合，6 固守，7 跟随。G 交接装置，长按 F 部署或解除。留意计分板下方的小队提示，阵亡后按空格切换观战。
 

@@ -1,10 +1,12 @@
 # 验收与已知问题
 
+[Beta 4 评审候选](beta-4/README.md) · [70 项逐项表](beta-4/checklist.csv) · [审片](beta-4/FILM.md) · [性能](beta-4/PERF.md)
+
 [Beta 3 负责人复核与 Beta 4 实测基线](beta-3-closeout.md) · [原始交接抽查](beta-3-lead-check.md) · [当前开发任务](../handoff/beta-4/README.md)
 
 ## Beta 2 经典换弹版 · 正式版验收记录
 
-[当前下载](../../dist/Skybreak.zip) · [校验值](../../dist/SHA256SUMS) · [15 枪录像与帧号表](https://github.com/J-Ruan/test1/tree/skybreak-beta-2/vector/rollback) · [测试说明](../development/README.md)
+[正式版下载](https://github.com/J-Ruan/test1/raw/a1d74a64bac1d8fd0fb953415a2632a68c6d565a/dist/Skybreak.zip) · [校验值](https://github.com/J-Ruan/test1/blob/a1d74a64bac1d8fd0fb953415a2632a68c6d565a/dist/SHA256SUMS) · [15 枪录像与帧号表](https://github.com/J-Ruan/test1/tree/skybreak-beta-2/vector/rollback) · [测试说明](../development/README.md)
 
 本次迁移没有修改玩法。重建后的 HTML 为 12,119,142 字节，ZIP 为 7,908,206 字节，均与整理前的经典换弹版逐字节一致。
 

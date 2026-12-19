@@ -1,10 +1,9 @@
 """Scripted active practice matches and synthetic touch recordings."""
-import json,sys,hashlib
+import json,sys,hashlib,subprocess
 from pathlib import Path
 from rig8 import rig,root
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
-rows={'html':hashlib.sha256((root/'Skybreak.html').read_bytes()).hexdigest(),'matches':[],'inputs':[]}
-with rig((640,360),touch=True) as (t,js,_):
+def play_four(js,rows,log):
  js(Path(__file__).with_name('fixtures4.js').read_text())
  for seed,site in [(41,0),(73,1),(43,0),(79,1)]:
   # Full unaltered match. Fixed route instructions use own position and public objective only.
@@ -44,7 +43,28 @@ with rig((640,360),touch=True) as (t,js,_):
   print(seed,site,row['first'],row['score'],len(row['ticks']),flush=True)
   assert row['before']==row['after']
   rows['matches'].append(row)
-  (out/'active.json').write_text(json.dumps(rows,ensure_ascii=False))
+  log.write_text(json.dumps(rows,ensure_ascii=False))
+
+# Additional paired test only. Set the same random stream before the page
+# captures Math.random. Keep the original runs and the touch test independent.
+if '--paired' in sys.argv:
+ old=out/'before.html'
+ old.write_bytes(subprocess.check_output(['git','show','a8a1c56:dist/Skybreak.html']))
+ pair={}
+ for side,path in [('before',old),('after',root/'Skybreak.html')]:
+  with rig((640,360),source=path,touch=True,auto=False) as (t,js,_):
+   t.add_init_script('let rng4=41;Math.random=()=>((rng4=Math.imul(1664525,rng4)+1013904223>>>0)/4294967296)')
+   t.reload();t.keyboard.press('Enter');t.wait_for_selector('#introGate',state='detached')
+   js("async()=>{await manifest.refresh();pref.quality='low';await prepare();resize()}")
+   pair[side]={'html':hashlib.sha256(path.read_bytes()).hexdigest(),'matches':[]}
+   play_four(js,pair[side],out/(side+'.json'))
+ assert pair['before']['matches']==pair['after']['matches']
+ print('PASS four paired matches including recorded route, score, economy, commands and interactions')
+ sys.exit(0)
+
+rows={'html':hashlib.sha256((root/'Skybreak.html').read_bytes()).hexdigest(),'matches':[],'inputs':[]}
+with rig((640,360),touch=True) as (t,js,_):
+ play_four(js,rows,out/'active.json')
  js('closeModal();state="play";document.body.classList.add("touch")')
  cdp=t.context.new_cdp_session(t)
  for site,(w,h) in enumerate([(844,390),(390,844)]):

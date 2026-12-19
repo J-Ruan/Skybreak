@@ -1,0 +1,18 @@
+https://github.com/J-Ruan/test1/raw/687d89f06c3ccf7dc7de9a5607f5d9941538fab9/dist/Skybreak.html
+ae4f46ae5f4f18f435fe5d2adf84313d144367de820e06bdf6b135807d6b758b  test-output/download-687d89f06c3ccf7dc7de9a5607f5d9941538fab9/Skybreak.html
+https://github.com/J-Ruan/test1/raw/687d89f06c3ccf7dc7de9a5607f5d9941538fab9/dist/Skybreak.zip
+7a75d6c0809d969e908376109cfd0fd25cac3ef58d7e83ac23ac6790755371b4  test-output/download-687d89f06c3ccf7dc7de9a5607f5d9941538fab9/Skybreak.zip
+https://github.com/J-Ruan/test1/raw/687d89f06c3ccf7dc7de9a5607f5d9941538fab9/docs/reports/beta-4/film/comparison.mp4
+6a7f06bb22ecdd01000fa160969bfe0d50de3cdc2e9483a72071c4eb8c803020  test-output/download-687d89f06c3ccf7dc7de9a5607f5d9941538fab9/comparison.mp4
+https://github.com/J-Ruan/test1/raw/687d89f06c3ccf7dc7de9a5607f5d9941538fab9/docs/reports/beta-4/film/situations.mp4
+e13fd23cd091a0095addab3697eb9f316764a3d9f1dc1b0f6e97176cf646dbca  test-output/download-687d89f06c3ccf7dc7de9a5607f5d9941538fab9/situations.mp4
+https://github.com/J-Ruan/test1/raw/687d89f06c3ccf7dc7de9a5607f5d9941538fab9/docs/reports/beta-4/film/reload.mp4
+952c86e3a7d9bb5916444aa77f96d4dc2b4995da93ce6817518bb45f7effc977  test-output/download-687d89f06c3ccf7dc7de9a5607f5d9941538fab9/reload.mp4
+https://github.com/J-Ruan/test1/raw/687d89f06c3ccf7dc7de9a5607f5d9941538fab9/docs/reports/beta-4/film/touch844.mp4
+cc576a6afaa2adfa3459b0733e0cf8c858fc8876f9456287f36d0df97dd7113e  test-output/download-687d89f06c3ccf7dc7de9a5607f5d9941538fab9/touch844.mp4
+https://github.com/J-Ruan/test1/raw/687d89f06c3ccf7dc7de9a5607f5d9941538fab9/docs/reports/beta-4/film/touch390.mp4
+2c0e5b487ce43a614dcfdec5ef3494a9920b89431141d1bd72a2db29ce5391f7  test-output/download-687d89f06c3ccf7dc7de9a5607f5d9941538fab9/touch390.mp4
+byte comparison passed
+a1d74a64bac1d8fd0fb953415a2632a68c6d565a	refs/heads/develop
+a1d74a64bac1d8fd0fb953415a2632a68c6d565a	refs/heads/main
+687d89f06c3ccf7dc7de9a5607f5d9941538fab9	refs/heads/review

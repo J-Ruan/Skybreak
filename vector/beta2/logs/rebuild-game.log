@@ -1,0 +1,51 @@
+/tmp/final2/vector/Skybreak.html 10450004
+Skybreak.html: OK
+Skybreak.zip: OK
+PASS HTML, ZIP and extracted bytes
+HTML SHA256 0e515fb84a0b87fd9444f5298a34107d64b81486df960860b0b64a2c6cbbe471
+PASS default loadout
+PASS sprint
+PASS slide
+PASS prone
+PASS lean
+PASS shoulder and inspect
+PASS melee cancels inspect
+PASS mantle starts
+PASS mantle onto concrete
+PASS resupply
+PASS trigger 1
+PASS trigger 2
+PASS trigger 0
+PASS magazine removed
+PASS mid-reload swap
+PASS insert before bolt
+PASS bolt persists across swaps
+PASS bolt released
+PASS scope hold
+PASS MG3
+PASS pause
+PASS resume
+PASS shield stops front
+PASS head exposed
+PASS wood penetration
+PASS concrete stops shot
+PASS smoke blocks sight
+PASS grenade detonates
+PASS carrier deploys
+PASS 14 weapons
+PASS arcade
+PASS arcade shortcut 1
+PASS arcade shortcut 2
+PASS arcade shortcut 3
+PASS arcade shortcut 4
+PASS arcade shortcut 5
+PASS arcade shortcut 6
+PASS arcade shortcut 7
+PASS arcade shortcut 8
+PASS arcade shortcut 9
+PASS arcade shortcut 0
+PASS arcade shortcut -
+PASS arcade shortcut =
+PASS arcade shortcut [
+PASS arcade shortcut ]
+Offline bundle verified

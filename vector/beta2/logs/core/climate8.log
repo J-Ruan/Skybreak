@@ -1,0 +1,5 @@
+['PASS independent quality streams incl enemies and loot', [[[0, 0]], [[1, 0]], [[2, 0]], [[3, 0]], [[4, 0]], [[5, 0]], [[6, 0]], [[7, 0]], [[8, 0]], [[9, 0]], [[10, 0]], [[0, 0], [1, 24000], [2, 48000]], [[3, 0], [4, 24000], [5, 48000]], [[7, 0], [8, 24000], [6, 48000]]]]
+['PASS roof, B1, threshold, flash cooldown, delayed thunder', [[[-40, 1.72, -104], True], [[0, 5.72, -104], True], [[0, 9.72, -104], False], [[-44, -2.28, -44], True], [[26, 1.72, -70], False], [[30, 1.72, -70], True]]]
+['PASS id metres sight shots lost-ms', [[0, 10, True, 2, 130], [0, 25, True, 2, 70], [0, 45, False, 0, 0], [2, 10, True, 2, 110], [2, 25, True, 2, 40], [2, 45, False, 0, 0], [9, 10, True, 2, 70], [9, 25, False, 0, 0], [9, 45, False, 0, 0]]]
+['PASS power loss, rain node limit, mute', 12, 9]
+PASS paused clock

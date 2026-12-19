@@ -14,7 +14,7 @@ d641b72 11 147 {'sight': 'dot', 'muzzle': 'brake', 'grip': 'vertical', 'rail': '
 d641b72 12 147 {'sight': 'dot', 'muzzle': 'brake', 'grip': 'vertical', 'rail': 'laser'} e84b704a309689d3bf8faf879f54e0d8f8487e650f22b729b59c88aa0a3b80af
 d641b72 13 147 {'sight': 'dot', 'muzzle': 'brake', 'grip': 'vertical', 'rail': 'laser'} b062579e984b2dcc3c8c39dce82c034ba3f6d50ff841b4a71e43b84e717a9b57
 d641b72 14 152 {'sight': 'dot', 'muzzle': 'brake', 'magazine': 'combo', 'rail': 'laser'} 5dc7dd0dd17ed534d3504df5838a2866a83664717bc998aa3ef919d64ae4a2ed
-candidate 637a1f9be1220748870ca549308da1446cee4f421df9765201830f599832d106
+candidate 0e515fb84a0b87fd9444f5298a34107d64b81486df960860b0b64a2c6cbbe471
 candidate 0 147 {'sight': 'dot', 'muzzle': 'brake', 'rail': 'laser'} c882e3b63d782091fd628aeb2d0d9cf10d1d8519080133af7040ecf6898b8e71
 candidate 1 147 {'sight': 'dot', 'muzzle': 'brake', 'magazine': 'combo', 'rail': 'laser'} bbfa401c0e0c9e9bf61199f2b201f5ae104853799886c33e9ae382efba9b8937
 candidate 2 147 {'sight': 'dot', 'muzzle': 'brake', 'grip': 'vertical', 'magazine': 'combo', 'rail': 'laser'} 7cffbb34c20b5609dbaa7cb32faf1ac1710243c916c43a7506f779db14698999

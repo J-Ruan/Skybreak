@@ -1,0 +1,100 @@
+PASS initial objective 0
+PASS initial objective 1
+PASS initial objective 2
+PASS initial objective 3
+PASS initial objective 4
+PASS initial objective 5
+PASS initial objective 6
+PASS bridge -20,4,-88 [-20, 4, -87.87574431079553]
+PASS bridge -20,8,-104 [-20, 8, -103.8581804144753]
+PASS bridge -30,8,-104 [-29.871616231962577, 8, -103.99817926672289]
+PASS bridge -15,8,-104 [-15.13185695590468, 8, -103.99998385674135]
+PASS bridge -15,8,-111 [-15.002481938030995, 8, -110.86823898546494]
+PASS bridge -9,8,-111 [-9.118211587152294, 8, -110.99740512694353]
+PASS bridge -9,8,-112.8 [-9.010732117725105, 8, -112.63634717328182]
+PASS bridge -5,8,-112.8 [-5.147598048768052, 8, -112.79397744920628]
+PASS bridge 8,4,-85 [8, 4, -84.84018037983411]
+PASS bridge 48,4,-85 [47.85186661711885, 4, -84.99940813447536]
+PASS bridge 48,0,-98 [47.99856791950418, 0, -97.87431668890241]
+PASS bridge 39,0,-98 [39.16238477011569, 0, -97.9977319662681]
+PASS rooftop AI path 31
+PASS freight AI path
+PASS reachable power
+PASS reachable scan
+PASS reachable med
+PASS reachable supply
+PASS reachable jam
+PASS reachable crane
+PASS reachable tunnel
+PASS reachable flak
+PASS target -4,0,-1 [-4, 0, -1]
+PASS target -40,0,-1 [-40, 0, -1]
+PASS target -39,-4,-42 [-39, -4, -42]
+PASS target -39,0,-72 [-39, 0, -72]
+PASS target 1,0,-69 [1, 0, -69]
+PASS target 40,0,-69 [40, 0, -69]
+PASS target 37,0,-43 [37, 0, -43]
+PASS target -40,0,-100 [-40, 0, -100]
+PASS target 0,0,-101 [0, 0, -101]
+PASS target 40,0,-105 [40, 0, -105]
+PASS target 12,0,-133 [12, 0, -133]
+PASS target 25,0,-137 [25, 0, -138]
+PASS isolated cell excluded -43,-4,-37 [-43, -4, -39]
+PASS isolated cell excluded -36,-4,-47 [-37, -4, -45]
+PASS isolated cell excluded -47,0,-108 [-47, 0, -106]
+PASS isolated cell excluded 44,9,-77 [44, 4, -85]
+PASS operate med [-37, 0, -103]
+PASS medical repair
+PASS cooldown
+PASS operate supply [37, 0, -110]
+PASS all magazines and reserves
+PASS operate tunnel [-6, -4, -43]
+PASS two physical shutters
+PASS gunshot ping
+PASS lost contact sweep
+PASS stale contact expires
+PASS last target lock
+PASS operate scan [5, 0, -140]
+PASS radar coverage
+PASS operate jam [3, 0, -107]
+PASS reinforcement jam
+PASS operate power [35, 0, -40]
+PASS grid power down
+PASS remote relay shutdown
+PASS operate flak [47, 0, 5]
+PASS flak damage
+PASS event 空侦
+PASS event 断电
+PASS event 增援
+PASS event 伏击
+PASS grid recovery
+PASS operate crane [36, 0, -68]
+PASS cargo blocks initial lane
+PASS cargo interlock 0.37240000000000073
+PASS cargo clearance
+PASS operate crane [36, 0, -68]
+PASS reverse loaded crane
+PASS relay hit by projectiles 8
+PASS dwell required
+PASS capture recedes outside
+PASS capture from inside
+PASS floor-aware directions
+PASS intercept outside -40,0,-104
+PASS aircraft closes on street -40,0,-104
+PASS walk to air firing lane -40,0,-104 [-40, 0, -89.26024061347393]
+PASS intercept outside 40,0,-69
+PASS aircraft closes on street 40,0,-69
+PASS walk to air firing lane 40,0,-69 [37.97900092524868, 0, -54.28428105394344]
+PASS intercept outside -39,-4,-42
+PASS aircraft closes on street -39,-4,-42
+PASS walk to air firing lane -39,-4,-42 [-40.06196404949118, 0, -24.250526366010188]
+ADVANCE True {'time': 17.05, 'ammo': 49, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 1, 'panel': 'upgrade', 'guards': False, 'age': 1705, 'first': 11, 'captures': 1, 'site': {'x': -40, 'y': 0, 'z': -1}, 'event': '', 'hits': 12, 'wall': 0, 'hp': 100, 'kills': 6, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -39.942345132001336, 'y': 0, 'z': -0.776004715409838}, 'route': [], 'targets': []}
+ADVANCE True {'time': 42.15, 'ammo': 15, 'reserve': 113, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 2, 'panel': 'upgrade', 'guards': False, 'age': 2510, 'first': 252, 'captures': 2, 'site': {'x': -39, 'y': 0, 'z': -72}, 'event': '增援', 'hits': 29, 'wall': 0, 'hp': 100, 'kills': 15, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -38.978778013319726, 'y': 0, 'z': -71.7920088472731}, 'route': [], 'targets': []}
+ADVANCE True {'time': 63.71, 'ammo': 23, 'reserve': 64, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 3, 'panel': 'upgrade', 'guards': False, 'age': 2156, 'first': 43, 'captures': 3, 'site': {'x': 1, 'y': 0, 'z': -69}, 'event': '伏击', 'hits': 65, 'wall': 0, 'hp': 100, 'kills': 26, 'relayHP': 0, 'shotsAtRelay': 6, 'remaining': 0, 'at': {'x': -12.546889305086312, 'y': 0, 'z': -67.00000028224761}, 'route': [], 'targets': []}
+ADVANCE True {'time': 92.54, 'ammo': 53, 'reserve': 3, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 4, 'panel': 'upgrade', 'guards': False, 'age': 2883, 'first': 11, 'captures': 4, 'site': {'x': -40, 'y': 0, 'z': -100}, 'event': '伏击', 'hits': 99, 'wall': 0, 'hp': 96, 'kills': 41, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -28.66104897960633, 'y': 0, 'z': -87.99978720462919}, 'route': [], 'targets': []}
+ADVANCE True {'time': 116.02, 'ammo': 36, 'reserve': 0, 'counts': {'search': 0, 'heal': 0, 'absorbed': 8, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 5, 'panel': 'victory', 'guards': True, 'age': 2348, 'first': 279, 'captures': 4, 'site': {'x': 12, 'y': 0, 'z': -133}, 'event': '', 'hits': 149, 'wall': 6.355284939992973e-199, 'hp': 84, 'kills': 47, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -12.306797857504467, 'y': 0, 'z': -127.72738052330367}, 'route': [], 'targets': []}
+ADVANCE False {'time': 12.92, 'ammo': 53, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 1, 'panel': 'upgrade', 'guards': False, 'age': 1292, 'first': 11, 'captures': 1, 'site': {'x': -40, 'y': 0, 'z': -1}, 'event': '', 'hits': 13, 'wall': 0, 'hp': 100, 'kills': 6, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -43.06965612046148, 'y': 0, 'z': 4.977746037975176}, 'route': [], 'targets': []}
+ADVANCE False {'time': 25.29, 'ammo': 67, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 2, 'panel': 'upgrade', 'guards': False, 'age': 1237, 'first': 253, 'captures': 2, 'site': {'x': -39, 'y': -4, 'z': -42}, 'event': '增援', 'hits': 23, 'wall': 0, 'hp': 100, 'kills': 15, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': -39.000000000018765, 'y': -4, 'z': -39.466005051089766}, 'route': [], 'targets': []}
+ADVANCE False {'time': 40.59, 'ammo': 21, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 3, 'panel': 'upgrade', 'guards': False, 'age': 1530, 'first': 11, 'captures': 3, 'site': {'x': 1, 'y': 0, 'z': -69}, 'event': '伏击', 'hits': 45, 'wall': 0, 'hp': 100, 'kills': 26, 'relayHP': 0, 'shotsAtRelay': 5, 'remaining': 0, 'at': {'x': -13.169320704326346, 'y': 0, 'z': -66.00000000561855}, 'route': [], 'targets': []}
+ADVANCE False {'time': 62.96, 'ammo': 34, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 4, 'panel': 'upgrade', 'guards': False, 'age': 2237, 'first': 64, 'captures': 4, 'site': {'x': 40, 'y': 0, 'z': -105}, 'event': '空侦', 'hits': 73, 'wall': 0, 'hp': 100, 'kills': 41, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': 8.22454516972368, 'y': 0, 'z': -93.0000008881588}, 'route': [], 'targets': []}
+ADVANCE False {'time': 76.88, 'ammo': 43, 'reserve': 75, 'counts': {'search': 0, 'heal': 0, 'absorbed': 0, 'drop': 0, 'pick': 0, 'cache': 0, 'station': 0, 'repair': 0, 'backup': 0, 'inUnits': 0, 'outUnits': 0}, 'wave': 5, 'panel': 'victory', 'guards': True, 'age': 1392, 'first': 152, 'captures': 4, 'site': {'x': 25, 'y': 0, 'z': -137}, 'event': '', 'hits': 106, 'wall': 0, 'hp': 100, 'kills': 47, 'relayHP': 0, 'shotsAtRelay': 0, 'remaining': 0, 'at': {'x': 11.785999334182028, 'y': 0, 'z': -119.08173340253992}, 'route': [], 'targets': []}

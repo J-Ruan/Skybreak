@@ -1,3 +1,25 @@
+# 破空行动 Beta 2
+
+**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.zip)**　[下载单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.html)　[查阅源码](https://github.com/J-Ruan/test1/tree/skybreak-beta-2-review/vector)　[Beta 1.5 回退包](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/Skybreak.zip)
+
+下载 ZIP 并解压，在支持 WebGL2 的浏览器中打开 Skybreak.html。点击橙色「进入游戏」或按 Enter、空格进入基地。游戏不需要服务器或联网。换版本前先导出档案，浏览器可能会按本地路径隔离存档。
+
+这次评审覆盖群岛岩石遮挡、14 把主武器与 K9、第一人称双手、八名干员服装，以及实战敌友的持枪、换弹和距离分级。保留原来的封面、六模式、枪械数值和存档。87 号位可见岩脊与停弹深度仍有差距。验证环境使用 SwiftShader，实体显卡、手机与断网双击尚未验证。
+
+[AKM 实录](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/media/film/02.mp4) · [P90](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/media/film/00.mp4) · [M249](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/media/film/04.mp4) · [M24](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/media/film/10.mp4) · [团队竞技跟拍](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/media/team.mp4) · [双人换弹](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/media/duo.mp4) · [近中远往返](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/media/distance.mp4)
+
+| AKM 换弹 · Beta 1.5 | 同一机位 · Beta 2 |
+| --- | --- |
+| ![原版](beta2/media/before-high/02-dry-out.jpg) | ![候选](beta2/media/after-high/02-dry-out.jpg) |
+
+[包校验值](beta2/SHA256SUMS) · [四枪双档图](beta2/media) · [回归日志](beta2/logs/core)
+
+当前提交提供评审游戏和原始录像。同机性能测试与审片包归档仍在进行。请在 vector 目录运行 `python beta2/verify.py --package` 核验游戏。
+
+---
+
+## 历史版本与下载
+
 # 破空行动 Beta 1.5
 
 **[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/Skybreak.zip)**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-5-review/vector/Skybreak.html)　[完整源码](https://github.com/J-Ruan/test1/archive/refs/heads/skybreak-beta-1-5-review.zip)　[Beta 1 回退包](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-1-review/vector/Skybreak.zip)

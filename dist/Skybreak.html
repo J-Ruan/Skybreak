@@ -12634,7 +12634,7 @@ function shoot(carry=0){
   const shot={mode,gun,damage:p.damage,hit:false,tag:false};
   sortie.fire(shot);
   if(s.match)shot.attack=attackOf(s.match.me);
-  if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time}
+  if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time;s.team.me.noisyAt=p.pos.clone()}
   if(s.lab)labShot(shot,out);
   for(let j=0;j<gun.pellets;j++){
     const a=rot+j*2.4,r=cone*(gun.pellets===1?sqrt(random()):sqrt(j/9));
@@ -16951,7 +16951,7 @@ function teamSpawn(u,force=false){
   const t=s.team,{point,best}=chooseBirth(u);
   if(!point||!force&&best< -28&&u.wait> -1.5)return;
   const at=point.clone(),id=u.next,cfg=u.mod?bench.read(id):{};
-  Object.assign(u,{dead:false,life:u.life+1,shield:best< -28?2.6:1.65,weapon:id,cfg,credits:new Map(),sound:-99,wait:0});
+  Object.assign(u,{dead:false,life:u.life+1,shield:best< -28?2.6:1.65,weapon:id,cfg,credits:new Map(),sound:-99,noisyAt:null,wait:0});
   const yaw=u.side?-PI/2:PI/2;
   if(u===t.me){
     resetInput();movementInit();initLoadout();
@@ -17017,7 +17017,7 @@ function teamHit(e,attack,value,zone,shot=null,contact=null){
     weapon:k?guns[attack.weapon].name:'环境',source:attack?.source||'坠落',assists};
   if(assists.includes(0))sortie.progress();
   t.events.push(event);t.feed.push(event);if(t.feed.length>4)t.feed.shift();
-  t.danger.push({pos:e.pos.clone(),time:s.time});if(t.danger.length>12)t.danger.shift();
+  t.danger.push({pos:e.pos.clone(),time:s.time,side:u.side});if(t.danger.length>12)t.danger.shift();
   if(u.id){
     enemies.splice(enemies.indexOf(e),1);e.fall=0;e.roll=.17;fallen.push(e)
   }else{resetInput();t.death=event;p.reload=p.swap=p.melee=p.inspect=0}
@@ -17040,10 +17040,34 @@ function fireBot(e,target){
     const vel=axis.clone().add(new V(random()-.5,random()-.5,random()-.5).multiplyScalar(spread)).normalize().multiplyScalar(weaponSpec[id].speed);
     flights.push({pos:origin.clone(),out:origin,vel,d:0,power:1,shot,tracer:i===0,assist:false})
   }
-  u.shield=0;u.sound=s.time;e.ammo--;e.delay=60/g.rpm;
+  u.shield=0;u.sound=s.time;u.noisyAt=e.pos.clone();e.ammo--;e.delay=60/g.rpm;
   if(!(e.delay>0))e.delay=60/dialRPM(g);
   if(e.ammo%5===0)e.delay+=.27;
   if(range(e.pos,p.pos)<36)Sound.cue('enemyRifle',pan(e.pos))
+}
+function supportLane(e,b,side){
+  const team=s.team.players,u=e.player;
+  const friends=team.filter(v=>v!==u&&!v.dead&&v.side===u.side);
+  const buddy=friends.find(v=>(v.id?v.actor.reload:p.reload)&&range(e.pos,v.actor.pos)<14);
+  const danger=s.team.danger.findLast(q=>q.side===u.side&&s.time-q.time<3&&range(e.pos,q.pos)<16);
+  const contact=b.memory||buddy?.actor.ai?.memory||danger?.pos;
+  b.support=buddy?.id??null;
+  b.intent=e.reload?'cover':buddy?'support':b.visible?'engage':contact?'search':'advance';
+  if(!contact&&!buddy)return null;
+  const center=buddy?.actor.pos||contact;
+  const crowded=friends.some(v=>range(v.actor.ai?.post||v.actor.pos,center)<3);
+  if(!buddy&&!crowded&&!danger)return contact;
+  // Score just a few nearby offsets, then route once to the chosen side.
+  let goal,high=-Infinity;
+  for(const k of [1,-1,2,-2]){
+    const q=b.nav.nearest(point9(center.x+side*(buddy?3:-4),center.z+3*k),0,3);
+    if(!q||abs(q.x)>38||abs(q.z)>21)continue;
+    const score=(contact&&clearLine(q.clone().add(new V(0,1.2,0)),contact)?3:0)-
+      .2*range(e.pos,q)-(danger&&range(danger.pos,q)<4?5:0)-
+      7*friends.some(v=>range(q,v.actor.ai?.post||v.actor.pos)<2.8);
+    if(score>high){high=score;goal=q}
+  }
+  return goal||center
 }
 function teamThink(e,dt){
   const t=s.team,u=e.player,b=e.ai;
@@ -17054,41 +17078,47 @@ function teamThink(e,dt){
     for(const v of t.players){
       if(v.dead||v.side===u.side)continue;
       const q=v.actor,d=range(e.pos,q.pos);
+      if(v.noisyAt&&s.time-v.sound<.26&&range(e.pos,v.noisyAt)<22){
+        e.memory=point9(round(v.noisyAt.x/4)*4,round(v.noisyAt.z/4)*4,1.2);e.expire=v.sound+2;e.source='sound'
+      }
       if(d>44||d>=dist)continue;
-      if(d<22&&s.time-v.sound<.26){e.memory=q.pos.clone();e.expire=s.time+2}
-      if(clearLine(e.pos,q.pos)){chosen=q;dist=d}
+      if((d<6||(q.pos.x-e.pos.x)*sin(e.facing)+(q.pos.z-e.pos.z)*cos(e.facing)>d*.1)&&clearLine(e.pos,q.pos)){chosen=q;dist=d}
     }
     if(chosen!==e.target)e.delay=max(e.delay,[.6,.39,.26][s.level]);
+    if(e.target!==chosen)b.plan=0;
     e.target=chosen;b.visible=!!chosen;
     if(chosen){
-      e.memory=chosen.pos.clone();e.expire=s.time+3;
+      e.source='sight';e.memory=chosen.pos.clone();e.expire=s.time+3;
       for(const f of enemies)if(f!==e&&!f.target&&f.player.side===u.side&&range(e.pos,f.pos)<12){
-        f.memory=e.memory.clone();f.expire=s.time+1.6
+        f.source='squad';f.memory=e.memory.clone();f.expire=s.time+1.6
       }
     }
     b.memory=s.time<e.expire?e.memory:null
   }
-  if(e.target?.player.dead)e.target=null;
+  if(e.target&&(e.target.player.dead||e.target.player.actor!==e.target||!clearLine(e.pos,e.target.pos))){
+    e.target=null;b.visible=false;b.plan=0
+  }
+  if(s.time>=e.expire&&e.memory){b.memory=e.memory=null;b.plan=0}
   if(e.reload){
     e.reload+=dt/e.gun.load;
     if(e.reload>=1){e.ammo=min(e.gun.mag,e.spare);e.spare-=e.ammo;e.reload=0}
   }else if(!e.ammo){
-    if(e.spare)e.reload=.001;
+    if(e.spare){e.reload=.001;b.plan=0}
     else if(u.weapon!==14){u.weapon=14;e.gun=derive(14);e.ammo=12;e.spare=24;e.delay=.42}
     else if(e.target&&range(e.pos,e.target.pos)<2&&e.delay<=0&&clearLine(e.pos,e.target.pos))teamHit(e.target,attackOf(u,'近战'),132,'胸部')
   }
   if(b.plan<=0||b.version!==navVersion){
     b.plan=.68+u.id*.019;b.version=navVersion;
     const side=u.side?-1:1;
-    const goal=b.memory||new V(side*(e.leg%2?24:0),0,[-15,-8,0,9,17][u.lane]);
+    const goal=b.post=supportLane(e,b,side)||new V(side*(e.leg%2?24:0),0,[-15,-8,0,9,17][u.lane]);
     if(!b.memory&&range(e.pos,goal)<3){e.leg++;if(e.leg%2===0)u.lane=(u.lane+2)%5}
     const nav=b.nav,from=nav.nearest(e.pos,e.base,5);
     if(e.reload&&b.memory)b.route=nav.search(from,from,(v,cost)=>cost+(clearLine(v.clone().add(new V(0,1.2,0)),b.memory)?14:0));
-    else if(e.target&&e.ammo&&range(e.pos,e.target.pos)<30)b.route=[];
+    else if(e.target&&e.ammo&&range(e.pos,e.target.pos)<30&&b.support==null&&
+      !t.players.some(v=>v!==u&&!v.dead&&v.side===u.side&&range(v.actor.pos,e.pos)<1.4))b.route=[];
     else b.route=nav.search(from,nav.nearest(goal,0,6)).slice(1)
   }
-  if(e.target&&e.target.player.actor!==e.target)e.target=null;
-  const look=e.target?.pos||b.route[0]||b.memory;
+  const look=b.memory||b.route[0];
   if(look)e.facing=atan2(look.x-e.pos.x,look.z-e.pos.z);
   e.alert=e.target?1:.44;
   if(e.target&&!e.reload&&e.delay<=0&&e.ammo)fireBot(e,e.target);
@@ -20944,7 +20974,7 @@ function begin9(mode,opts){
     me.hp=p.hp;e.hp=p.hp;e.pos.copy(p.pos).lerp(p.eye,.70);e.base=p.pos.y;e.facing=-p.yaw
   }
   function noise(o,r){
-    if(!me.dead&&(s.driver||range(o,p.pos)<1.5))sound9(m,me,o,r,s.driver?'engine':r>15?'shot':'step')
+    if(!me.dead&&range(o,p.pos)<(s.driver?4:1.5))sound9(m,me,o,r,s.driver?'engine':r>15?'shot':'step')
   }
   function hit(u,k,power,zone,shot,why,origin,contact){
     if(!u||m.ends||!m.live||u.dead||u.air||k&&k.side===u.side||shot&&shot.attack.life!==k?.life)return;
@@ -21128,7 +21158,7 @@ function think9(m,u,dt){
   const e=u.actor,nav=m.world.nav,rand=()=>m.rnd(++u.roll,9457+u.id*787);
   const proximity=range(p.pos,u.pos);
   // Only audiovisual LOD uses camera distance. Idle survival bots use their own alert state.
-  u.lod=!m.wide||u.focus||u.expire>s.time?0:u.urgent?1:2;
+  u.lod=!m.wide||u.focus||u.expire>s.time?0:u.urgent||u.hp<65?1:2;
   e.flash=max(0,e.flash-dt);e.age+=dt;
   sense9(m,u,rand);
   const target=u.focus,aim=u.expire>s.time?u.memory:null,g=u.stats;
@@ -21159,10 +21189,10 @@ function think9(m,u,dt){
       u.lastFire=s.time;sound9(m,u,u.pos,g.noise,'shot');if(proximity<38)Sound.cue('enemyRifle',pan(e.pos))
     }
   }
-  if(s.time>=u.plan||u.version!==navVersion){
+  if(s.time>=u.plan||u.version!==navVersion&&(!m.wide||s.time>=u.replan)){
     u.plan=s.time+[.55,.87,1.54][u.lod]+rand()*.22;u.replan=s.time+.64;u.version=navVersion;
     let goal=m.goal(u,rand);
-    if(target&&aim&&!u.urgent&&u.mag&&range(aim,u.pos)<26&&!u.hold){
+    if(target&&aim&&!u.urgent&&(!m.wide||u.intent!=='shelter')&&u.mag&&range(aim,u.pos)<26&&!u.hold){
       // Hold an established firing lane. Continue to cover if the lane is occupied.
       const crowded=!m.wide&&m.players.some(v=>v!==u&&!v.dead&&v.side===u.side&&range(u.pos,v.pos)<1.25);
       if(!crowded)goal=null
@@ -22079,16 +22109,44 @@ function royale9(m){
     const next=m.next||circle,away=range(next,u.pos)-next.r;
     const outside=range(circle,u.pos)>circle.r;
     const med=u.bag.findIndex(o=>o&&['case','aid','wrap'].includes(o.key)&&u.hp<def(o).limit);
-    const delay=(med<0?16:7)+rnd(u.id,189)*26;
-    u.urgent=outside||away>0&&(m.phase!=='wait'||away/4+delay>m.deadline-s.time);
-    if(!u.urgent&&u.hp<68&&med>=0&&!u.focus&&!u.heal){u.heal=s.time+def(u.bag[med]).seconds;u.healing=med}
-    if(u.heal)return null;
+    // Estimate the walk to safety using the same graph that movement follows.
+    // Cache the crossing, including impossible approaches, until it is stale.
+    const threat=u.memory&&s.time<u.expire&&range(u.pos,u.memory)<32;
+    const remaining=m.deadline-s.time;
+    if(away>0&&(u.zoneStage!==m.stage||u.zoneRev!==navVersion&&s.time>u.checkRoute-3||s.time>=u.checkRoute)){
+      const q=point9(next.x,next.z).lerp(u.pos,max(0,next.r-4)/(next.r+away));
+      const path=nav.path(u.pos,q);
+      u.zoneEta=routeTime9(u.pos,path,4.48*(u.drag||1));
+      u.checkRoute=s.time+5+rand()*2;u.zoneStage=m.stage;u.zoneRev=navVersion
+    }
+    const travel=away>0?max(away/4.48,u.zoneEta||0):0;
+    const window=m.phase==='wait'?remaining-travel:away>0?0:Infinity;
+    u.urgent=outside||away>0&&window<(threat?12:7);
+    if(u.heal&&(u.focus||u.urgent&&u.heal-s.time>window))u.heal=0;
+    if(!u.urgent&&u.hp<68&&med>=0&&!threat&&!u.heal&&
+       (away<=0||window>def(u.bag[med]).seconds+4)){
+      u.heal=s.time+def(u.bag[med]).seconds;u.healing=med
+    }
+    if(u.heal){u.intent='heal';return null}
     if(!u.urgent){
+      if(threat){
+        u.intent=u.focus?'fight':'search';
+        if(u.hp<45||u.reload){
+          for(let i=0;i<6;i++){
+            const q=nav.nearest(point9(u.pos.x+rand()*16-8,u.pos.z+rand()*16-8));
+            if(q&&range(q,circle)<circle.r&&!lineOfFire(q.clone().add(new V(0,1.2,0)),u.memory.clone().add(new V(0,1.2,0)))){
+              u.intent='shelter';return q
+            }
+          }
+        }
+        return u.memory
+      }
+      u.intent='patrol';
       let best=null,cost=Infinity;
       if(!u.slots.main||!u.slots.body||u.mag+u.stock<10||u.hp<55&&med<0||!u.searched){
         for(const q of sites){
           if(q.banned===u||!q.items.length)continue;
-          const d=range(q.pos,u.pos);if(d>cost||d>175)continue;
+          const d=range(q.pos,u.pos);if(d>cost||d>175||away>0&&d/2.24+4>window)continue;
           if(!q.items.some(o=>def(o).kind==='gun'&&def(o).gun!==14&&(!u.slots.main||!u.stock)||o.key===caliber(u.weapon)||o.key==='aid'&&med<0||def(o).kind==='body'&&!u.slots.body))continue;
           best=q;cost=d
         }
@@ -22113,6 +22171,7 @@ function royale9(m){
       }
       u.camp=pick;u.campStage=m.stage;u.campUntil=s.time+10+rand()*18;return pick
     }
+    u.intent='rotate';
     if(u.rotateStage===m.stage&&u.rotate&&range(u.pos,u.rotate)>5)return u.rotate;
     const a=atan2(u.pos.z-next.z,u.pos.x-next.x)+(rand()-.5)*.46,d=next.r*(.45+.4*rand());
     u.rotateStage=m.stage;u.rotate=point9(next.x+cos(a)*d,next.z+sin(a)*d);
@@ -22128,7 +22187,6 @@ function royale9(m){
         u.heal=0
       }
     }
-    if(s.driver)for(const u of players)if(u.id&&!u.dead&&range(p.pos,u.pos)<min(72,18+abs(s.driver.speed)*3)){u.memory=p.pos.clone();u.expire=s.time+2}
     updateZone(dt);
     for(const [i,time] of (m.n===16?[87,195]:[114,272]).entries())if(s.time>=time&&drops.length===i){
       const pos=nav.nearest(m.next,1);drops.push({pos,eta:s.time+15});announce('公共空投 · 15 秒后抵达')

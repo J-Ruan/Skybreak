@@ -192,16 +192,44 @@ function royale9(m){
     const next=m.next||circle,away=range(next,u.pos)-next.r;
     const outside=range(circle,u.pos)>circle.r;
     const med=u.bag.findIndex(o=>o&&['case','aid','wrap'].includes(o.key)&&u.hp<def(o).limit);
-    const delay=(med<0?16:7)+rnd(u.id,189)*26;
-    u.urgent=outside||away>0&&(m.phase!=='wait'||away/4+delay>m.deadline-s.time);
-    if(!u.urgent&&u.hp<68&&med>=0&&!u.focus&&!u.heal){u.heal=s.time+def(u.bag[med]).seconds;u.healing=med}
-    if(u.heal)return null;
+    // Estimate the walk to safety using the same graph that movement follows.
+    // Cache the crossing, including impossible approaches, until it is stale.
+    const threat=u.memory&&s.time<u.expire&&range(u.pos,u.memory)<32;
+    const remaining=m.deadline-s.time;
+    if(away>0&&(u.zoneStage!==m.stage||u.zoneRev!==navVersion&&s.time>u.checkRoute-3||s.time>=u.checkRoute)){
+      const q=point9(next.x,next.z).lerp(u.pos,max(0,next.r-4)/(next.r+away));
+      const path=nav.path(u.pos,q);
+      u.zoneEta=routeTime9(u.pos,path,4.48*(u.drag||1));
+      u.checkRoute=s.time+5+rand()*2;u.zoneStage=m.stage;u.zoneRev=navVersion
+    }
+    const travel=away>0?max(away/4.48,u.zoneEta||0):0;
+    const window=m.phase==='wait'?remaining-travel:away>0?0:Infinity;
+    u.urgent=outside||away>0&&window<(threat?12:7);
+    if(u.heal&&(u.focus||u.urgent&&u.heal-s.time>window))u.heal=0;
+    if(!u.urgent&&u.hp<68&&med>=0&&!threat&&!u.heal&&
+       (away<=0||window>def(u.bag[med]).seconds+4)){
+      u.heal=s.time+def(u.bag[med]).seconds;u.healing=med
+    }
+    if(u.heal){u.intent='heal';return null}
     if(!u.urgent){
+      if(threat){
+        u.intent=u.focus?'fight':'search';
+        if(u.hp<45||u.reload){
+          for(let i=0;i<6;i++){
+            const q=nav.nearest(point9(u.pos.x+rand()*16-8,u.pos.z+rand()*16-8));
+            if(q&&range(q,circle)<circle.r&&!lineOfFire(q.clone().add(new V(0,1.2,0)),u.memory.clone().add(new V(0,1.2,0)))){
+              u.intent='shelter';return q
+            }
+          }
+        }
+        return u.memory
+      }
+      u.intent='patrol';
       let best=null,cost=Infinity;
       if(!u.slots.main||!u.slots.body||u.mag+u.stock<10||u.hp<55&&med<0||!u.searched){
         for(const q of sites){
           if(q.banned===u||!q.items.length)continue;
-          const d=range(q.pos,u.pos);if(d>cost||d>175)continue;
+          const d=range(q.pos,u.pos);if(d>cost||d>175||away>0&&d/2.24+4>window)continue;
           if(!q.items.some(o=>def(o).kind==='gun'&&def(o).gun!==14&&(!u.slots.main||!u.stock)||o.key===caliber(u.weapon)||o.key==='aid'&&med<0||def(o).kind==='body'&&!u.slots.body))continue;
           best=q;cost=d
         }
@@ -226,6 +254,7 @@ function royale9(m){
       }
       u.camp=pick;u.campStage=m.stage;u.campUntil=s.time+10+rand()*18;return pick
     }
+    u.intent='rotate';
     if(u.rotateStage===m.stage&&u.rotate&&range(u.pos,u.rotate)>5)return u.rotate;
     const a=atan2(u.pos.z-next.z,u.pos.x-next.x)+(rand()-.5)*.46,d=next.r*(.45+.4*rand());
     u.rotateStage=m.stage;u.rotate=point9(next.x+cos(a)*d,next.z+sin(a)*d);
@@ -241,7 +270,6 @@ function royale9(m){
         u.heal=0
       }
     }
-    if(s.driver)for(const u of players)if(u.id&&!u.dead&&range(p.pos,u.pos)<min(72,18+abs(s.driver.speed)*3)){u.memory=p.pos.clone();u.expire=s.time+2}
     updateZone(dt);
     for(const [i,time] of (m.n===16?[87,195]:[114,272]).entries())if(s.time>=time&&drops.length===i){
       const pos=nav.nearest(m.next,1);drops.push({pos,eta:s.time+15});announce('公共空投 · 15 秒后抵达')

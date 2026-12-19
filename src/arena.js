@@ -55,7 +55,7 @@ function teamSpawn(u,force=false){
   const t=s.team,{point,best}=chooseBirth(u);
   if(!point||!force&&best< -28&&u.wait> -1.5)return;
   const at=point.clone(),id=u.next,cfg=u.mod?bench.read(id):{};
-  Object.assign(u,{dead:false,life:u.life+1,shield:best< -28?2.6:1.65,weapon:id,cfg,credits:new Map(),sound:-99,wait:0});
+  Object.assign(u,{dead:false,life:u.life+1,shield:best< -28?2.6:1.65,weapon:id,cfg,credits:new Map(),sound:-99,noisyAt:null,wait:0});
   const yaw=u.side?-PI/2:PI/2;
   if(u===t.me){
     resetInput();movementInit();initLoadout();
@@ -121,7 +121,7 @@ function teamHit(e,attack,value,zone,shot=null,contact=null){
     weapon:k?guns[attack.weapon].name:'环境',source:attack?.source||'坠落',assists};
   if(assists.includes(0))sortie.progress();
   t.events.push(event);t.feed.push(event);if(t.feed.length>4)t.feed.shift();
-  t.danger.push({pos:e.pos.clone(),time:s.time});if(t.danger.length>12)t.danger.shift();
+  t.danger.push({pos:e.pos.clone(),time:s.time,side:u.side});if(t.danger.length>12)t.danger.shift();
   if(u.id){
     enemies.splice(enemies.indexOf(e),1);e.fall=0;e.roll=.17;fallen.push(e)
   }else{resetInput();t.death=event;p.reload=p.swap=p.melee=p.inspect=0}
@@ -144,10 +144,34 @@ function fireBot(e,target){
     const vel=axis.clone().add(new V(random()-.5,random()-.5,random()-.5).multiplyScalar(spread)).normalize().multiplyScalar(weaponSpec[id].speed);
     flights.push({pos:origin.clone(),out:origin,vel,d:0,power:1,shot,tracer:i===0,assist:false})
   }
-  u.shield=0;u.sound=s.time;e.ammo--;e.delay=60/g.rpm;
+  u.shield=0;u.sound=s.time;u.noisyAt=e.pos.clone();e.ammo--;e.delay=60/g.rpm;
   if(!(e.delay>0))e.delay=60/dialRPM(g);
   if(e.ammo%5===0)e.delay+=.27;
   if(range(e.pos,p.pos)<36)Sound.cue('enemyRifle',pan(e.pos))
+}
+function supportLane(e,b,side){
+  const team=s.team.players,u=e.player;
+  const friends=team.filter(v=>v!==u&&!v.dead&&v.side===u.side);
+  const buddy=friends.find(v=>(v.id?v.actor.reload:p.reload)&&range(e.pos,v.actor.pos)<14);
+  const danger=s.team.danger.findLast(q=>q.side===u.side&&s.time-q.time<3&&range(e.pos,q.pos)<16);
+  const contact=b.memory||buddy?.actor.ai?.memory||danger?.pos;
+  b.support=buddy?.id??null;
+  b.intent=e.reload?'cover':buddy?'support':b.visible?'engage':contact?'search':'advance';
+  if(!contact&&!buddy)return null;
+  const center=buddy?.actor.pos||contact;
+  const crowded=friends.some(v=>range(v.actor.ai?.post||v.actor.pos,center)<3);
+  if(!buddy&&!crowded&&!danger)return contact;
+  // Score just a few nearby offsets, then route once to the chosen side.
+  let goal,high=-Infinity;
+  for(const k of [1,-1,2,-2]){
+    const q=b.nav.nearest(point9(center.x+side*(buddy?3:-4),center.z+3*k),0,3);
+    if(!q||abs(q.x)>38||abs(q.z)>21)continue;
+    const score=(contact&&clearLine(q.clone().add(new V(0,1.2,0)),contact)?3:0)-
+      .2*range(e.pos,q)-(danger&&range(danger.pos,q)<4?5:0)-
+      7*friends.some(v=>range(q,v.actor.ai?.post||v.actor.pos)<2.8);
+    if(score>high){high=score;goal=q}
+  }
+  return goal||center
 }
 function teamThink(e,dt){
   const t=s.team,u=e.player,b=e.ai;
@@ -158,41 +182,47 @@ function teamThink(e,dt){
     for(const v of t.players){
       if(v.dead||v.side===u.side)continue;
       const q=v.actor,d=range(e.pos,q.pos);
+      if(v.noisyAt&&s.time-v.sound<.26&&range(e.pos,v.noisyAt)<22){
+        e.memory=point9(round(v.noisyAt.x/4)*4,round(v.noisyAt.z/4)*4,1.2);e.expire=v.sound+2;e.source='sound'
+      }
       if(d>44||d>=dist)continue;
-      if(d<22&&s.time-v.sound<.26){e.memory=q.pos.clone();e.expire=s.time+2}
-      if(clearLine(e.pos,q.pos)){chosen=q;dist=d}
+      if((d<6||(q.pos.x-e.pos.x)*sin(e.facing)+(q.pos.z-e.pos.z)*cos(e.facing)>d*.1)&&clearLine(e.pos,q.pos)){chosen=q;dist=d}
     }
     if(chosen!==e.target)e.delay=max(e.delay,[.6,.39,.26][s.level]);
+    if(e.target!==chosen)b.plan=0;
     e.target=chosen;b.visible=!!chosen;
     if(chosen){
-      e.memory=chosen.pos.clone();e.expire=s.time+3;
+      e.source='sight';e.memory=chosen.pos.clone();e.expire=s.time+3;
       for(const f of enemies)if(f!==e&&!f.target&&f.player.side===u.side&&range(e.pos,f.pos)<12){
-        f.memory=e.memory.clone();f.expire=s.time+1.6
+        f.source='squad';f.memory=e.memory.clone();f.expire=s.time+1.6
       }
     }
     b.memory=s.time<e.expire?e.memory:null
   }
-  if(e.target?.player.dead)e.target=null;
+  if(e.target&&(e.target.player.dead||e.target.player.actor!==e.target||!clearLine(e.pos,e.target.pos))){
+    e.target=null;b.visible=false;b.plan=0
+  }
+  if(s.time>=e.expire&&e.memory){b.memory=e.memory=null;b.plan=0}
   if(e.reload){
     e.reload+=dt/e.gun.load;
     if(e.reload>=1){e.ammo=min(e.gun.mag,e.spare);e.spare-=e.ammo;e.reload=0}
   }else if(!e.ammo){
-    if(e.spare)e.reload=.001;
+    if(e.spare){e.reload=.001;b.plan=0}
     else if(u.weapon!==14){u.weapon=14;e.gun=derive(14);e.ammo=12;e.spare=24;e.delay=.42}
     else if(e.target&&range(e.pos,e.target.pos)<2&&e.delay<=0&&clearLine(e.pos,e.target.pos))teamHit(e.target,attackOf(u,'近战'),132,'胸部')
   }
   if(b.plan<=0||b.version!==navVersion){
     b.plan=.68+u.id*.019;b.version=navVersion;
     const side=u.side?-1:1;
-    const goal=b.memory||new V(side*(e.leg%2?24:0),0,[-15,-8,0,9,17][u.lane]);
+    const goal=b.post=supportLane(e,b,side)||new V(side*(e.leg%2?24:0),0,[-15,-8,0,9,17][u.lane]);
     if(!b.memory&&range(e.pos,goal)<3){e.leg++;if(e.leg%2===0)u.lane=(u.lane+2)%5}
     const nav=b.nav,from=nav.nearest(e.pos,e.base,5);
     if(e.reload&&b.memory)b.route=nav.search(from,from,(v,cost)=>cost+(clearLine(v.clone().add(new V(0,1.2,0)),b.memory)?14:0));
-    else if(e.target&&e.ammo&&range(e.pos,e.target.pos)<30)b.route=[];
+    else if(e.target&&e.ammo&&range(e.pos,e.target.pos)<30&&b.support==null&&
+      !t.players.some(v=>v!==u&&!v.dead&&v.side===u.side&&range(v.actor.pos,e.pos)<1.4))b.route=[];
     else b.route=nav.search(from,nav.nearest(goal,0,6)).slice(1)
   }
-  if(e.target&&e.target.player.actor!==e.target)e.target=null;
-  const look=e.target?.pos||b.route[0]||b.memory;
+  const look=b.memory||b.route[0];
   if(look)e.facing=atan2(look.x-e.pos.x,look.z-e.pos.z);
   e.alert=e.target?1:.44;
   if(e.target&&!e.reload&&e.delay<=0&&e.ammo)fireBot(e,e.target);

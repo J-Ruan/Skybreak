@@ -48,7 +48,7 @@ function begin9(mode,opts){
     me.hp=p.hp;e.hp=p.hp;e.pos.copy(p.pos).lerp(p.eye,.70);e.base=p.pos.y;e.facing=-p.yaw
   }
   function noise(o,r){
-    if(!me.dead&&(s.driver||range(o,p.pos)<1.5))sound9(m,me,o,r,s.driver?'engine':r>15?'shot':'step')
+    if(!me.dead&&range(o,p.pos)<(s.driver?4:1.5))sound9(m,me,o,r,s.driver?'engine':r>15?'shot':'step')
   }
   function hit(u,k,power,zone,shot,why,origin,contact){
     if(!u||m.ends||!m.live||u.dead||u.air||k&&k.side===u.side||shot&&shot.attack.life!==k?.life)return;
@@ -232,7 +232,7 @@ function think9(m,u,dt){
   const e=u.actor,nav=m.world.nav,rand=()=>m.rnd(++u.roll,9457+u.id*787);
   const proximity=range(p.pos,u.pos);
   // Only audiovisual LOD uses camera distance. Idle survival bots use their own alert state.
-  u.lod=!m.wide||u.focus||u.expire>s.time?0:u.urgent?1:2;
+  u.lod=!m.wide||u.focus||u.expire>s.time?0:u.urgent||u.hp<65?1:2;
   e.flash=max(0,e.flash-dt);e.age+=dt;
   sense9(m,u,rand);
   const target=u.focus,aim=u.expire>s.time?u.memory:null,g=u.stats;
@@ -263,10 +263,10 @@ function think9(m,u,dt){
       u.lastFire=s.time;sound9(m,u,u.pos,g.noise,'shot');if(proximity<38)Sound.cue('enemyRifle',pan(e.pos))
     }
   }
-  if(s.time>=u.plan||u.version!==navVersion){
+  if(s.time>=u.plan||u.version!==navVersion&&(!m.wide||s.time>=u.replan)){
     u.plan=s.time+[.55,.87,1.54][u.lod]+rand()*.22;u.replan=s.time+.64;u.version=navVersion;
     let goal=m.goal(u,rand);
-    if(target&&aim&&!u.urgent&&u.mag&&range(aim,u.pos)<26&&!u.hold){
+    if(target&&aim&&!u.urgent&&(!m.wide||u.intent!=='shelter')&&u.mag&&range(aim,u.pos)<26&&!u.hold){
       // Hold an established firing lane. Continue to cover if the lane is occupied.
       const crowded=!m.wide&&m.players.some(v=>v!==u&&!v.dead&&v.side===u.side&&range(u.pos,v.pos)<1.25);
       if(!crowded)goal=null

@@ -176,7 +176,7 @@ function shoot(carry=0){
   const shot={mode,gun,damage:p.damage,hit:false,tag:false};
   sortie.fire(shot);
   if(s.match)shot.attack=attackOf(s.match.me);
-  if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time}
+  if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time;s.team.me.noisyAt=p.pos.clone()}
   if(s.lab)labShot(shot,out);
   for(let j=0;j<gun.pellets;j++){
     const a=rot+j*2.4,r=cone*(gun.pellets===1?sqrt(random()):sqrt(j/9));

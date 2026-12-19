@@ -2,8 +2,8 @@
 
 请先读最新 main 上的 AGENTS.md 和项目负责人交接书
 https://github.com/J-Ruan/test1/blob/main/docs/handoff/lead/README.md
-再读 docs/development/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/handoff/beta-3/README.md 和 checklist.csv。第三轮目录下的 START.txt 属于开发执行者。
+再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/reports/beta-3-closeout.md 和 docs/handoff/beta-4/ 下的任务书、TESTS.md、checklist.csv。开发目录里的 START.txt 供执行者使用。
 
-第一项工作是只读接管。核对 GitHub 最新 main、develop、review、正式 Release、候选包哈希和新增报告。交接时正式版为 Beta 2 经典换弹版，Beta 3 已有 1b2bd7e 首包及 1afca10 修订。若远端已更新，以实际提交为准。无法联网就标明本地基线和未知项。先核对已有证据，必要时在独立副本做针对性复测，保护未提交的工作。
+接任先做只读核查。发第四轮任务时正式版为 Beta 2，review 为 2e6f6ef，包含 Beta 3 修订 1afca10。负责人复核 57 项通过，B3-22 失败，B3-57 待补验。所有者已要求将第三轮收尾与 Beta 4 战术 AI 合并到同一任务书，勿重复派发。先查 GitHub 最新 main、develop、review、Release、实际包哈希和新增报告。若无法联网标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
 
-请先向我报告正式版、候选版、交接后变化、你实际验证过的内容、未验风险、能否通过或进入下一轮，以及最值得先做的三件事。附提交与证据链接，区分亲测、开发方报告和推断。保留原「进入游戏」封面、离线单 HTML、旧档与单机方向，不做第十阶段联网。此次接任不改游戏、不重复派发第三轮、不自动开始下一轮、不推送或发布。后续按我的具体请求继续。
+报告正式版、候选变化、实际验证范围、未测风险、能否通过和下一步三项建议。附提交与证据链接，区分亲测、开发方报告和推断。保留原“进入游戏”封面、离线单 HTML、旧档与单机方向，不做第十阶段联网。仅接任时不改游戏、不推送或发布。后续按我的具体请求继续。

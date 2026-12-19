@@ -1,4 +1,8 @@
-# Beta 2 经典换弹版 · 验收记录
+# 验收与已知问题
+
+[Beta 3 负责人复核与 Beta 4 实测基线](beta-3-closeout.md) · [原始交接抽查](beta-3-lead-check.md) · [当前开发任务](../handoff/beta-4/README.md)
+
+## Beta 2 经典换弹版 · 正式版验收记录
 
 [当前下载](../../dist/Skybreak.zip) · [校验值](../../dist/SHA256SUMS) · [15 枪录像与帧号表](https://github.com/J-Ruan/test1/tree/skybreak-beta-2/vector/rollback) · [测试说明](../development/README.md)
 

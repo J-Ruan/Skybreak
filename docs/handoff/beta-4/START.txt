@@ -1,0 +1,12 @@
+请在 J-Ruan/test1 直接执行《破空行动 Beta 4 · 战术 AI 与 Beta 3 收尾修订》。先完整阅读 main 上的 AGENTS.md、docs/development/README.md、docs/reports/beta-3-closeout.md 和 docs/handoff/beta-4/ 下的 README.md、TESTS.md、checklist.csv。
+
+任务书 https://github.com/J-Ruan/test1/blob/main/docs/handoff/beta-4/README.md
+交接包 https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta4-Kit.zip
+
+重要！游戏从最新 review 接手。发任务时 review 为 2e6f6efdd6e4961a6f7fffb7e0f381059376fa1f，游戏修订为 1afca10。main 和 develop 的游戏仍是 Beta 2。先取远端，保护已有工作，在包含候选的独立工作分支合入 develop 的任务资料，核对游戏哈希。若有新提交先查差异。不要从旧版、历史 vector 目录或测试 9 工作树重做。
+
+先按 TESTS.md 复跑五组靶场、96 个受控回防局面和八场整局。修复 B3-22 护甲完全吸收被误算作脱靶的问题，区分发、弹丸、接触点、有效、吸收和脱靶。五组损血不变。单独提交修订和证据，再在同一分支继续完成 Beta 4，不要停下等待中间版本发布。
+
+以爆破为重点完成真实感知、记忆与搜索、回防时限判断、掩护分工、执行者接替、部署后应变和玩家指令。补团队竞技支援及大逃杀生存决策。不能通过透视、改枪械和伤害、改时限、减人、降画质或特判测试数据改善结果。保留原“进入游戏”、离线单 HTML、六模式、3D 基地、干员、装备、经典换弹、经济与旧档。
+
+先给可试玩候选，继续完成全部开发、修复和回归。实测数据、受控样本和未测项分开报告。重点补上轮 B3-57 真机、本地直开和十人交火性能，有设备就测，缺设备如实记录。按逐项表留证，提交至 review 供我验收。提供固定提交、HTML、ZIP、前后录像、报告、验收表与下载校验结果。不要修改远端 main 或 develop，不要强推、移动历史标签或发布正式 Release。

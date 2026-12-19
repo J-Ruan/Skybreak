@@ -12,20 +12,20 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
-## 开发交接 · Beta 3 射击反馈
+## 开发交接 · Beta 4 战术 AI 与 Beta 3 收尾
 
-[**第三轮任务书**](docs/handoff/beta-3/README.md)　·　[开发执行提示词](docs/handoff/beta-3/START.txt)　·　[下载开发交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta3-Kit.zip)
+[**第四轮任务书**](docs/handoff/beta-4/README.md)　·　[开发执行提示词](docs/handoff/beta-4/START.txt)　·　[70 项验收表](docs/handoff/beta-4/checklist.csv)　·　[下载开发交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta4-Kit.zip)
 
-第三轮聚焦急停、开镜、回正、命中材质与受击方向。当前正式版本仍为上方的 Beta 2 经典换弹版。
+先修正靶场全吸收误报，再完善爆破回防、掩护与接替，同时改善团队竞技和大逃杀的 AI。开发从包含 Beta 3 修订的 `review` 接手，详见[负责人复核和实测基线](docs/reports/beta-3-closeout.md)。正式下载仍为 Beta 2。
 
 ## 项目负责人交接
 
-[**负责人交接书**](docs/handoff/lead/README.md)　·　[新负责人启动提示词](docs/handoff/lead/START.txt)　·　[下载负责人交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Lead-Kit.zip)
+[**负责人交接书**](docs/handoff/lead/README.md)　·　[新负责人启动提示词](docs/handoff/lead/START.txt)　·　[负责人初次交接快照](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Lead-Kit.zip)
 
-接任时先核对评审分支和[独立复核记录](docs/reports/beta-3-lead-check.md)，确认已有交付与待验项目。
+接任时先核对评审分支和[最新复核记录](docs/reports/beta-3-closeout.md)，区分已交付候选、待验项目和当前开发任务。
 
 ## 项目导航
 
 [构建和测试](docs/development/README.md)　·　[开发交接](docs/handoff/README.md)　·　[验收与已知问题](docs/reports/README.md)　·　[第三方许可](LICENSE.md)
 
-`main` 对应上方下载。开发从 `develop` 开始，候选版本放在 `review`。旧版任务书、视频和报告已按版本归档。
+`main` 对应上方下载。常规开发从 `develop` 开始，本轮接续 `review` 中的候选。旧版任务书、视频和报告已按版本归档。

@@ -19,7 +19,7 @@ function defuse9(m){
     b(0,.49,0,.36,.03,.21,0x15f8ff);b(0,.28,.277,.31,.13,.02,0x008590)
   });
   const beacon=new T.PointLight(0xff8833,0,5);device.add(beacon);scene.add(device);
-  Object.assign(m,{round:0,score:[0,0],history:[],plant:0,disarm:0,goal,death,rules,buy,command,drop:release,skip,art,
+  Object.assign(m,{round:0,score:[0,0],history:[],plant:0,disarm:0,coordinate,goal,death,rules,buy,command,drop:release,skip,art,
     fallback:u=>m.gun(u,14),report:()=>({map:'gate',n:10,score:m.score,plant:m.plant,disarm:m.disarm,rounds:m.history})});
   const first=floor(m.rnd(44,854)*2);
   const alive=side=>players.filter(u=>!u.dead&&u.side===side);
@@ -28,7 +28,7 @@ function defuse9(m){
   function roundStart(){
     m.round++;
     const r=m.round;
-    m.attack=first^(r>=5&&r<=8||r===10?1:0);m.plan=+(m.rnd(318+r,772)>.5);m.order=null;
+    m.attack=first^(r>=5&&r<=8||r===10?1:0);m.plan=+(m.rnd(318+r,772)>.5);m.order=null;m.radio=null;m.radioAt=0;m.reassign=true;
     m.observe=0;m.phase='buy';m.live=false;m.deadline=s.time+15;m.start=s.time;m.feed=[];m.door=null;
     clearObjects();flights.length=m.bodies.length=0;impacts.clear();
     for(const d of w.doors)d.b.off=false;
@@ -62,58 +62,160 @@ function defuse9(m){
     m.order={id:i,pos:me.pos.clone(),time:s.time};
     if(i<2&&!m.attack&&!m.armed)m.plan=i;
     for(const u of alive(0))u.plan=0;
-    announce(['集合 A','集合 B','原地防守','跟我来'][i])
+    m.radioAt=0;
+    call(null,(m.armed||m.bomb.state==='drop'?'目标优先，暂缓':'已收到 · ')+['集合 A','集合 B','原地防守','跟我来'][i]);
+    m.audit?.('order',me,i)
   }
   function skip(){
     if(m.phase==='buy'&&m.practice)m.deadline=s.time
   }
-  function cancel(){
+  function cancel(reason){
     const b=m.bomb;
     if(!b.task)return;
+    const u=b.task.u;
+    m.audit?.('cancel',u,reason);
+    if(reason==='threat')u.taskDelay=s.time+.65;
+    m.reassign=true;
     b.task.u.hold=0;b.task=null;b.state=m.armed?'armed':'carry';
     Sound.cue('alert')
   }
   function release(u){
     const b=m.bomb;
     if(b.owner!==u||!m.live||m.armed)return;
-    cancel();b.owner=null;b.state='drop';b.pos.copy(w.nav.nearest(u.pos));b.lock=u;b.at=s.time;
+    cancel('drop');b.lead=null;m.reassign=true;b.owner=null;b.state='drop';b.pos.copy(w.nav.nearest(u.pos));b.lock=u;b.at=s.time;
     notice('干扰器已落地 · 靠近按 F');Sound.cue('ping')
+  }
+  // Allocate a route once per handoff or map change. Reconsider a risky route
+  // at a much slower cadence than movement, with hysteresis for the incumbent.
+  function call(u,text){
+    if(u?.side||s.time<m.radioAt||m.radio?.text===text&&s.time<m.radio.until+2)return;
+    m.radio={name:u?.name||'小队',text,until:s.time+2};m.radioAt=s.time+1.25
+  }
+  function assign(u,job){
+    if(u.assignment===job)return;
+    u.assignment=job;u.plan=0;u.path=[];u.watch=u.cover=null;
+    m.audit?.('role',u,job)
+  }
+  function approach(u,at){
+    const path=w.nav.path(u.pos,at),last=path.at(-1);
+    if(!last||last.distanceTo(at)>=1.95)return Infinity;
+    return routeTime9(u.pos,path,5.52,1.75)
+  }
+  function coordinate(){
+    const b=m.bomb,at=m.armed||b.state==='drop';
+    if(!at)return;
+    const now=s.time,left=m.deadline-now,side=m.armed?1-m.attack:m.attack;
+    const old=b.lead,changed=m.reassign||b.rev!==navVersion||old?.dead||b.task&&b.task.u!==old;
+    if(!changed&&now<b.next)return;
+    b.rev=navVersion;b.next=now+.55;m.reassign=false;
+    const team=alive(side),need=m.armed?5:3;
+    let chosen=b.task?.u,score=Infinity;
+    if(!chosen){
+      for(const u of team){
+        if(!u.id||u===b.lock&&now-b.at<=.9)continue;
+        const eta=u.eta=approach(u,b.pos);
+        const risk=(!!u.focus)*.65+(u.hp<40?.45:0)+(u.reload?.35:0);
+        const cost=eta+(eta+need>=left?8:risk)+(now<u.blockedUntil?6:0)+(now<u.taskDelay?3:0);
+        const value=cost-(u===old?1.55:0);
+        if(changed||!old)m.audit?.('route',u,eta,cost,left);
+        if(value<score){score=value;chosen=u}
+      }
+    }
+    if(old!==chosen){
+      if(old&&old.blockedUntil>now)call(old,'路线受阻，换人');
+      b.lead=chosen;
+      if(chosen){
+        m.audit?.('handoff',chosen,old?.id,chosen.eta,left);
+        if(chosen.id)call(chosen,old?'我来接替':m.armed?'我去解除，掩护入口':'我去取回装置')
+      }
+    }
+    let slot=0;
+    for(const u of team)if(u.id){
+      assign(u,u===chosen?(m.armed?'disarm':'recover'):'guard'+slot++);
+      if(changed)u.plan=0
+    }
+    if(chosen===me&&team.length>1)call(team.find(v=>v.id),'你来操作，我掩护')
+  }
+  // Choose a firing lane near the objective, with space for the next responder.
+  function post(u,center,slot,dir){
+    const key=[navVersion,round(center.x),round(center.z),slot,dir].join('/');
+    if(u.cover?.key===key&&s.time>=u.blockedUntil){u.watch=u.cover.watch;return u.cover.pos}
+    const side=slot%2?1:-1,depth=slot<2?1:-1;
+    const watch=point9(center.x+side*(slot<2?6:15),center.z+dir*(slot<2?16:5));
+    let pos,best=-Infinity;
+    for(const [dx,dz] of [[5,3],[4,1],[6,-2],[3,5],[7,4],[4,-4]]){
+      const v=w.nav.nearest(point9(center.x+side*dx,center.z+dir*depth*dz));
+      if(!v||range(center,v)<3.25)continue;
+      const eye=v.clone();eye.y+=1.22;
+      const score=2*lineOfFire(eye,watch.clone().add(new V(0,1.2,0)))+
+        2*lineOfFire(eye,center.clone().add(new V(0,1,0)))+
+        nearby(v).some(b=>!b.off&&b.h>1&&!b.floor&&overlaps(b,v,2.1))-
+        5*players.some(x=>x!==u&&!x.dead&&x.side===u.side&&range(x.cover?.pos||x.pos,v)<2.4)-
+        .08*range(u.pos,v);
+      if(score>best){best=score;pos=v}
+    }
+    u.watch=watch;u.cover={key,watch,pos:pos||w.nav.nearest(watch)};
+    return u.cover.pos
   }
   function death(u){
     const b=m.bomb;
-    if(b.task?.u===u)cancel();
-    release(u);
+    if(b.task?.u===u)cancel('death');
+    if(!u.id)m.order=null;
+    release(u);m.reassign=true;
     for(const v of players)v.plan=0
   }
   function goal(u,rand){
-    const b=m.bomb,off=u.side===m.attack;
+    const b=m.bomb,off=u.side===m.attack,left=m.deadline-s.time;
     const order=!u.side&&!me.dead&&s.time-m.order?.time<11?m.order:null;
-    u.urgent=false;
+    const clue=u.memory&&u.expire>s.time?u.memory:null;
+    u.urgent=false;u.watch=null;
     if(m.armed){
-      if(!off){
-        // One responder works on the device. Others watch their approach.
-        const first=b.task?.u||defenders().filter(v=>v.id).sort((a,c)=>range(a.pos,b.pos)-range(c.pos,b.pos))[0];
-        if(first===u||m.deadline-s.time<11){u.urgent=true;return b.pos}
-        if(u.memory&&u.expire>s.time)return u.memory;
-        return point9(b.pos.x+4*(u.role%2?1:-1),b.pos.z+2-u.role)
+      if(!off&&b.lead===u){
+        const slack=left-5-(u.eta||0);
+        u.urgent=slack<.85||!u.focus||range(u.pos,clue)>18;
+        if(slack<=0&&!u.late){u.late=true;m.audit?.('late',u,left,u.eta)}
+        return b.pos
       }
-      return u.memory&&u.expire>s.time?u.memory:point9(b.pos.x+(u.role-2)*2,b.pos.z+(off?1:-1)*(u.role%2?4:7))
+      if(off&&u.alertUntil>s.time&&u.checkSignal){
+        assign(u,'check');u.watch=b.pos;
+        return b.pos
+      }
+      const slot=off?u.role:parseInt(u.assignment?.slice(5))||0;
+      if(off)assign(u,'defend'+slot);
+      if(clue&&!u.focus&&range(clue,b.pos)<13&&range(clue,b.pos)>3&&slot<2)return clue;
+      return post(u,b.pos,slot,off?-1:1)
     }
-    if(off&&b.state==='drop'){u.urgent=true;return b.pos}
-    if(order?.id>=2&&m.deadline-s.time>26&&u!==b.owner)return order.id===3?me.pos:order.pos;
+    if(off&&b.state==='drop'){
+      if(b.lead===u){u.urgent=true;return b.pos}
+      return post(u,b.pos,parseInt(u.assignment?.slice(5))||0,-1)
+    }
     const t=off?m.plan:order?.id<2?order.id:u.role%2;
     if(off&&b.owner===u){
-      u.urgent=m.deadline-s.time<28;
-      if(!u.urgent&&s.time-m.go<6&&u.role===1)return point9(t?35:-36,17);
+      assign(u,'plant');
+      u.urgent=left<10||!u.focus;
       return w.pads[t]
     }
-    if(u.memory&&u.expire>s.time)return u.memory;
-    if(!off&&u.role===2&&s.time-m.go<19)return point9(3,2);
-    if(!off&&u.role!==2&&s.time-m.go<17)return point9(w.pads[t].x+(u.role>1?4:-4),-9);
-    if(off&&u.role===4&&s.time-m.go<11)return point9(t?49:-49,7);
-    if(off&&b.owner===me&&!order&&u.role===1&&s.time-m.go<17)return me.pos;
-    const v=w.pads[t],dir=off?1:-1;
-    return point9(v.x+(u.role-2)*2.5,v.z+dir*(u.role%2?4:7)+rand()*2)
+    if(order?.id>=2&&left>26){
+      assign(u,'order'+order.id);
+      return post(u,order.id===3?me.pos:order.pos,u.role-1,off?-1:1)
+    }
+    assign(u,off?'escort'+t:'screen'+t);
+    if(clue&&!u.focus)return clue;
+    if(!order&&!off&&u.role===2&&s.time-m.go<19)return point9(3,2);
+    if(!order&&off&&u.role===4&&s.time-m.go<11)return point9(t?49:-49,7);
+    return post(u,w.pads[t],u.role,off?-1:1)
+  }
+  // Eligibility is mechanical. Willingness depends only on observed danger,
+  // support, the operator's condition and the remaining uninterrupted window.
+  function willing(u,dt,continuing){
+    const left=m.deadline-s.time+dt,need=m.armed?5:3;
+    if(continuing&&left<=need+.35)return true;
+    if(left<=need+1e-8)return false;
+    if(!continuing&&(u.lastFire===s.time||s.time<u.taskDelay&&left>need+.2))return false;
+    if(!u.focus||left<=need+.35)return true;
+    const covered=players.some(v=>v!==u&&v.side===u.side&&!v.dead&&v.focus&&v.mag&&!v.reload&&range(v.pos,u.pos)<11);
+    if(continuing)return covered&&u.hp>=50||m.bomb.task.end-s.time<1.15;
+    return covered&&u.hp>=60&&range(u.pos,u.memory)>16
   }
   function allowed(u){
     const b=m.bomb;
@@ -139,6 +241,11 @@ function defuse9(m){
       return
     }
     const a=attackers(),d=defenders();
+    if(m.armed&&(m.reassign||b.rev!==navVersion))coordinate();
+    if(m.order&&(me.dead||s.time-m.order.time>=11)){
+      m.order=null;call(null,'指令结束，恢复分工');
+      for(const v of players)if(!v.side)v.plan=0
+    }
     if(b.owner===me&&s.time-m.go>9&&s.time-m.go<10&&range(me.pos,w.starts[0][0])<4)notice('G 交接干扰器 · 队友将接替部署');
     if(!m.armed&&s.time-m.go>=21&&!m.switched&&b.owner?.id&&site(b.owner.pos)<0&&b.owner.focus){
       m.plan^=1;m.switched=true
@@ -147,17 +254,31 @@ function defuse9(m){
       if(abs(b.pos.x)>edge||abs(b.pos.z)>south||abs(b.pos.y)>5||!Number.isFinite(b.pos.lengthSq())){
         b.pos.copy(w.nav.nearest(a[0]?.pos||w.pads[0]));notice('干扰器已找回')
       }
-      for(const u of a)if(u.pos.distanceTo(b.pos)<1.95&&(u.id||input.use)&&(b.lock!==u||s.time-b.at>.9)){
-        b.owner=u;b.state='carry';u.plan=0;m.used=!u.id;Sound.cue('ping');break
+      for(const u of a)if(u.pos.distanceTo(b.pos)<1.95&&(u.id?u===b.lead:input.use)&&(b.lock!==u||s.time-b.at>.9)){
+        b.owner=u;b.state='carry';b.lead=null;for(const v of a)v.plan=0;m.used=!u.id;Sound.cue('ping');break
       }
     }
-    if(b.task&&(!allowed(b.task.u)||b.task.origin.distanceTo(b.task.u.pos)>.58))cancel();
+    const manual=allowed(me);
+    if(b.task){
+      const u=b.task.u;
+      if(!allowed(u)||b.task.origin.distanceTo(u.pos)>.58)cancel('invalid');
+      else if(u.id&&manual)cancel('player');
+      else if(u.id&&!willing(u,dt,true))cancel('threat')
+    }
     if(!b.task){
-      const u=(m.armed?d:a).find(allowed);
-      if(u){
+      const u=manual?me:m.armed?b.lead:b.owner;
+      if(u&&allowed(u)&&(!u.id||willing(u,dt,false))){
         b.state=m.armed?'disarm':'plant';u.hold=1;
         b.task={u,origin:u.pos.clone(),start:s.time-dt,end:s.time-dt+(m.armed?5:3)};
-        if(!u.id||range(u.pos,p.pos)<14)Sound.cue('shield')
+        m.audit?.('start',u,b.task.end,m.deadline);m.reassign=true;
+        if(!u.id||range(u.pos,p.pos)<14)Sound.cue('shield');
+        let closest;
+        if(m.armed)for(const v of a)if(v.id&&range(v.pos,b.pos)<14){
+          v.checkSignal=false;
+          if(!closest||range(v.pos,b.pos)<range(closest.pos,b.pos))closest=v;
+          v.alertUntil=s.time+4;v.plan=0;m.audit?.('device sound',v)
+        }
+        if(closest)closest.checkSignal=true
       }
     }
     m.used||=b.task?.u===me;
@@ -168,7 +289,7 @@ function defuse9(m){
       const u=b.task.u;
       if(!u.id)m.plant++;
       b.pos.copy(u.pos);b.site=site(u.pos);m.deadline=b.task.end+35;m.armed=true;m.beep=s.time;m.phase='signal';
-      u.hold=0;b.task=null;b.owner=null;b.state='armed';
+      u.hold=0;b.task=null;b.owner=b.lead=null;b.state='armed';m.reassign=true;
       for(const v of players)v.plan=0;
       announce('信号已部署 · '+(b.site?'B':'A')+' 站');return
     }
@@ -180,6 +301,9 @@ function defuse9(m){
       u.loss=u.side===win?0:u.loss+1;u.cash=min(8000,u.cash+bonus);u.hold=0
     }
     m.history.push([m.attack,win,why,round(s.time-m.go),me.budget,me.cash]);m.switched=false;
+    m.audit?.('verdict',null,why);
+    m.radio=m.order=null;b.lead=null;
+    for(const v of players)v.pulse=v.memory=v.focus=v.assignment=null;
     b.state='done';b.task=b.owner=null;flights.length=0;
     notice((win?'本回合失利':'本回合胜利')+' · '+reasons9[why],5);
     Sound.cue(win?'alert':'shield')

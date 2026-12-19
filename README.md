@@ -1,8 +1,14 @@
 # 破空行动 · SKYBREAK
 
-**Beta 3 射击反馈 · 评审试玩**
+**Beta 4 · 战术 AI　评审试玩**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [验收报告](docs/reports/beta-3/README.md) · [AKM 录像](https://github.com/J-Ruan/test1/raw/refs/heads/review/docs/reports/beta-3/film/akm.mp4) · [三枪与受击录像](https://github.com/J-Ruan/test1/raw/refs/heads/review/docs/reports/beta-3/film/arsenal.mp4) · [同输入审片](docs/reports/beta-3/GALLERY.md)
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [评审进度](docs/reports/beta-4/README.md)
+
+解压后直接打开 Skybreak.html。点击「进入游戏」→ 爆破模式 → 练习。B 购买或跳过整备，4 / 5 集合，6 固守，7 跟随。G 交接装置，长按 F 部署或解除。留意计分板下方的小队提示，阵亡后按空格切换观战。
+
+**Beta 3 射击反馈 · 历史评审**
+
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/2e6f6efdd6e4961a6f7fffb7e0f381059376fa1f/dist/Skybreak.zip) · [离线单文件 HTML](https://github.com/J-Ruan/test1/raw/2e6f6efdd6e4961a6f7fffb7e0f381059376fa1f/dist/Skybreak.html) · [校验值](docs/handoff/beta-4/baseline/game.sha256) · [验收报告](docs/reports/beta-3/README.md) · [AKM 录像](https://github.com/J-Ruan/test1/raw/2e6f6efdd6e4961a6f7fffb7e0f381059376fa1f/docs/reports/beta-3/film/akm.mp4) · [三枪与受击录像](https://github.com/J-Ruan/test1/raw/2e6f6efdd6e4961a6f7fffb7e0f381059376fa1f/docs/reports/beta-3/film/arsenal.mp4) · [同输入审片](docs/reports/beta-3/GALLERY.md)
 
 解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。保留旧文件和存档备份。此分支供评审，正式版下载见下方。
 

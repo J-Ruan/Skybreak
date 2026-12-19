@@ -26,7 +26,8 @@ function begin9(mode,opts){
   function life(u,at,yaw,primary=null){
     u.pos.copy(at);
     Object.assign(u,{life:u.life+1,dead:false,hp:100,air:false,heal:0,sense:0,plan:0,path:[],memory:null,expire:0,until:0,focus:null,
-      loud:-5,sound:0,fireAt:s.time+.4,hold:0,kg:0,bag:Array(18).fill(null),slots:{head:null,body:null,plate:null,main:null,side:null,second:null}});
+      loud:-5,sound:0,pulse:null,source:null,scan:null,reportAt:0,assignment:null,watch:null,
+      alertUntil:0,late:false,blocked:0,blockedUntil:0,roleGoal:null,taskDelay:0,lastFire:-1,cover:null,checkRoute:0,goal:null,lod:0,fireAt:s.time+.4,hold:0,kg:0,bag:Array(18).fill(null),slots:{head:null,body:null,plate:null,main:null,side:null,second:null}});
     if(u.id){
       spawn('r',at.clone().add(new V(0,1.22,0)));
       u.actor=enemies.at(-1);Object.assign(u.actor,{hp:100,max:100,player:u,facing:PI-yaw,phase:u.id*2.3,stride:0,lean:0,alert:.4})
@@ -47,7 +48,7 @@ function begin9(mode,opts){
     me.hp=p.hp;e.hp=p.hp;e.pos.copy(p.pos).lerp(p.eye,.70);e.base=p.pos.y;e.facing=-p.yaw
   }
   function noise(o,r){
-    if(!me.dead&&range(o,p.pos)<1.5){me.loud=s.time;me.sound=r}
+    if(!me.dead&&(s.driver||range(o,p.pos)<1.5))sound9(m,me,o,r,s.driver?'engine':r>15?'shot':'step')
   }
   function hit(u,k,power,zone,shot,why,origin,contact){
     if(!u||m.ends||!m.live||u.dead||u.air||k&&k.side===u.side||shot&&shot.attack.life!==k?.life)return;
@@ -76,7 +77,7 @@ function begin9(mode,opts){
       if(!pure){cancelUse();Sound.cue('damage')}
     }
     if(u.hp)return;
-    u.dead=true;u.deaths++;u.time=s.time;u.reason=cause;e.hidden=true;
+    m.audit?.('death',u,cause,k?.id);u.dead=true;u.deaths++;u.time=s.time;u.reason=cause;e.hidden=true;
     if(!u.id){
       p.aim=0;p.pitch=0;s.run.deaths++;resetInput();G.med=null;
       if(s.driver){s.driver.speed=0;fleet.leave();s.driver=null;document.body.classList.remove('driving')}
@@ -118,6 +119,7 @@ function begin9(mode,opts){
     p.shot=false;
     if(m.live){
       if((brain+=dt)>=.05-1e-7){
+        m.coordinate?.();
         for(const u of players)if(u.id&&!u.dead&&!u.air)think9(m,u,brain);
         brain=0
       }
@@ -160,40 +162,82 @@ function begin9(mode,opts){
   }
 }
 
+// Clues contain observations only. Sound is placed on a coarse grid at emission,
+// never reconstructed from a moving actor when a listener next thinks.
+function sound9(m,u,o,r,kind){
+  u.loud=s.time;u.sound=r;
+  u.pulse={at:s.time,pos:point9(round(o.x/4)*4,round(o.z/4)*4),r,kind}
+}
+function clue9(m,u,pos,source,confidence,ttl,when=s.time){
+  if(source!=='sight'&&u.expire>s.time&&u.confidence*(u.expire-s.time)/u.ttl>confidence)return;
+  const changed=u.source!==source||!u.memory||range(u.memory,pos)>3;
+  u.memory=pos.clone();u.source=source;u.confidence=confidence;u.ttl=ttl;
+  u.confirmed=when;u.expire=when+ttl;
+  if(changed){
+    u.plan=0;
+    m.audit?.('clue',u,source,confidence,when,u.expire)
+  }
+}
+function sight9(m,u,v){
+  const eye=u.actor.pos,dest=v===m.me&&s.driver?p.eye:v.actor.pos;
+  if(v.dead||v.air||range(eye,dest)>climate.sight(eye,dest,m.wide?72:66))return false;
+  const dir=dest.clone().sub(eye),len=dir.length();
+  return freeRay(eye,dir.normalize(),len,v===m.me?s.driver:null)>=len-.04
+}
+function sense9(m,u,rand){
+  const e=u.actor,old=u.focus;
+  if(old&&!sight9(m,u,old)){
+    u.focus=null;u.plan=0;m.audit?.('lost',u)
+  }
+  if(u.memory&&u.expire<=s.time){
+    m.audit?.('expire',u,u.source);
+    u.source=u.memory=null;u.plan=0
+  }
+  if(s.time<u.sense)return;
+  const last=u.scan??-1;u.scan=s.time;
+  u.sense=s.time+[.135,.28,.54][u.lod]+rand()*.044;
+  let dist=Infinity,target;
+  for(const v of m.players){
+    if(v.side===u.side)continue;
+    const a=v.pulse;
+    if(a&&a.at>last&&s.time-a.at<.34&&range(a.pos,u.pos)<a.r*(1-s.climate.rain*.4))
+      clue9(m,u,a.pos,a.kind,.46,2.5,a.at);
+    if(v.dead||v.air)continue;
+    const x=v.pos.x-u.pos.x,z=v.pos.z-u.pos.z,d=sqrt(x*x+z*z);
+    if(d>=dist||d>104||d>=6&&x*sin(e.facing)+z*cos(e.facing)<=d*.18)continue;
+    if(sight9(m,u,v)){target=v;dist=d}
+  }
+  if(target){
+    if(target!==u.focus){
+      u.fireAt=max(u.fireAt,s.time+.21+rand()*.25);
+      m.audit?.('acquire',u,target.id,u.fireAt)
+    }
+    clue9(m,u,target.pos,'sight',1,2.45);
+    u.height=target===m.me?p.eye.y-p.pos.y-.42:1.22;
+    if(!m.wide&&(!u.reportAt||s.time>=u.reportAt)){
+      u.reportAt=s.time+.58;
+      for(const v of m.players)if(v.id&&!v.dead&&v!==u&&v.side===u.side&&!v.focus)
+        clue9(m,v,u.memory,'squad',.72,1.8)
+    }
+  }
+  u.focus=target
+}
+function routeTime9(from,path,speed,reach=0){
+  if(!path.length)return Infinity;
+  let d=0;
+  for(const q of path){d+=range(from,q);from=q}
+  return max(0,d-reach)/speed
+}
 function think9(m,u,dt){
   const e=u.actor,nav=m.world.nav,rand=()=>m.rnd(++u.roll,9457+u.id*787);
   const proximity=range(p.pos,u.pos);
-  if(!m.wide||proximity<60)u.lod=0;
-  else if(proximity>155)u.lod=2;
-  else if(proximity>75&&proximity<136||u.lod==null)u.lod=1;
+  // Only audiovisual LOD uses camera distance. Idle survival bots use their own alert state.
+  u.lod=!m.wide||u.focus||u.expire>s.time?0:u.urgent?1:2;
   e.flash=max(0,e.flash-dt);e.age+=dt;
-  if(s.time>=u.sense){
-    u.sense=s.time+[.135,.28,.54][u.lod]+rand()*.044;
-    let dist=Infinity,target;
-    for(const v of m.players){
-      if(v.dead||v.air||v.side===u.side)continue;
-      const x=v.pos.x-u.pos.x,z=v.pos.z-u.pos.z,d=sqrt(x*x+z*z);
-      if(d>104||d>=dist)continue;
-      const heard=s.time-v.loud<.34&&d<v.sound*(1-s.climate.rain*.4);
-      if(heard){u.memory=v.pos.clone();u.expire=s.time+2.5}
-      const aware=heard||d<6||x*sin(e.facing)+z*cos(e.facing)>d*.18||u.expire>s.time&&range(u.memory,v.pos)<6;
-      if(!aware||d>climate.sight(e.pos,v.actor.pos,m.wide?72:66))continue;
-      const dest=v===m.me&&s.driver?p.eye:v.actor.pos;
-      const dir=dest.clone().sub(e.pos),len=dir.length();
-      if(freeRay(e.pos,dir.normalize(),len,v===m.me?s.driver:null)<len-.04)continue;
-      target=v;dist=d
-    }
-    if(target){
-      if(target!==u.focus)u.fireAt=max(u.fireAt,s.time+.21+rand()*.25);
-      u.memory=target.pos.clone();u.expire=s.time+2.45;
-      if(!m.wide)for(const v of m.players)if(v!==u&&v.side===u.side&&!v.focus){v.memory=u.memory.clone();v.expire=s.time+1.8}
-    }
-    u.focus=target
-  }
-  if(u.focus?.dead)u.focus=null;
+  sense9(m,u,rand);
   const target=u.focus,aim=u.expire>s.time?u.memory:null,g=u.stats;
   if(!u.mag&&u.stock){
-    if(!u.reload)u.reload=s.time+g.load;
+    if(!u.reload){u.reload=s.time+g.load;u.plan=0}
     if(u.reload<=s.time){
       u.mag=min(g.mag,u.stock);u.stock-=u.mag;u.reload=0;
       if(m.wide){
@@ -206,7 +250,7 @@ function think9(m,u,dt){
   if(!u.mag&&!u.stock&&u.weapon!==14)m.fallback(u);
   if(target&&aim&&!u.hold&&!u.heal&&s.time>=u.fireAt&&u.mag){
     const origin=e.pos.clone(),delta=aim.clone().sub(origin);
-    delta.y+=target===m.me?p.eye.y-p.pos.y-.42:1.22;
+    delta.y+=u.height;
     const d=delta.length(),axis=delta.normalize();
     if(freeRay(origin,axis,d,target===m.me?s.driver:null)>=d-.1){
       const shot={mode:u.weapon,gun:g,attack:attackOf(u),damage:1};
@@ -216,27 +260,33 @@ function think9(m,u,dt){
         flights.push({pos:origin.clone(),out:origin,vel,d:0,power:1,shot,tracer:i===0&&proximity<80,assist:false})
       }
       u.mag--;if(m.wide)(u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;u.fireAt=s.time+max(.13,60/(g.rpm||dialRPM(g)))+(u.mag%4?0:.31);e.flash=.11;
-      u.loud=s.time;u.sound=g.noise;if(proximity<38)Sound.cue('enemyRifle',pan(e.pos))
+      u.lastFire=s.time;sound9(m,u,u.pos,g.noise,'shot');if(proximity<38)Sound.cue('enemyRifle',pan(e.pos))
     }
   }
-  if(s.time>=u.plan||u.version!==navVersion&&s.time>=u.replan){
+  if(s.time>=u.plan||u.version!==navVersion){
     u.plan=s.time+[.55,.87,1.54][u.lod]+rand()*.22;u.replan=s.time+.64;u.version=navVersion;
     let goal=m.goal(u,rand);
-    if(target&&aim&&!u.urgent&&u.mag&&range(aim,u.pos)<26&&!u.hold)goal=null;
+    if(target&&aim&&!u.urgent&&u.mag&&range(aim,u.pos)<26&&!u.hold){
+      // Hold an established firing lane. Continue to cover if the lane is occupied.
+      const crowded=!m.wide&&m.players.some(v=>v!==u&&!v.dead&&v.side===u.side&&range(u.pos,v.pos)<1.25);
+      if(!crowded)goal=null
+    }
     if(aim&&u.reload&&!u.urgent){
       for(let i=0;i<6;i++){
         const q=nav.nearest(point9(u.pos.x+rand()*12-6,u.pos.z+rand()*12-6));
         if(q&&!lineOfFire(q.clone().add(new V(0,1.3,0)),aim.clone().add(new V(0,1.3,0)))){goal=q;break}
       }
     }
-    if(!goal)u.path=[];
+    if(!goal||range(u.pos,goal)<.32)u.path=[];
     else if(!u.path.length||!u.goal||range(u.goal,goal)>1.3||u.pathRev!==navVersion){
-      u.goal=goal.clone();u.path=nav.path(u.pos,goal);u.pathRev=navVersion
+      u.goal=goal.clone();u.path=nav.path(u.pos,goal);u.pathRev=navVersion;
+      m.audit?.('path',u,goal.x,goal.z,u.path.length,navVersion);
+      if(!u.path.length){u.blockedUntil=s.time+1;m.reassign=true}
     }
   }
-  const waypoint=u.path[0],look=aim||waypoint;
+  const waypoint=u.path[0],look=aim||waypoint||u.watch;
   if(look)e.facing=atan2(look.x-u.pos.x,look.z-u.pos.z);
-  if(!aim&&!waypoint)e.facing=m.wide?e.phase+s.time*.36:m.armed?atan2(m.bomb.pos.x-u.pos.x,m.bomb.pos.z-u.pos.z):m.attack===u.side?PI:0;
+  if(!look)e.facing=m.wide?e.phase+s.time*.36:m.armed?atan2(m.bomb.pos.x-u.pos.x,m.bomb.pos.z-u.pos.z):m.attack===u.side?PI:0;
   e.alert=target?1:.4;
   if(waypoint&&!u.hold&&!u.heal){
     const length=range(u.pos,waypoint),distance=min(length,dt*(u.urgent?5.52:4.48)*(u.drag||1));
@@ -244,9 +294,15 @@ function think9(m,u,dt){
     if(length)u.pos.lerp(waypoint,distance/length);
     pushOut(u.pos,.4,u.pos.y);
     if(range(u.pos,waypoint)<.08)u.path.shift();
-    if(range(before,u.pos)<.012&&length>.2){u.path=[];u.plan=s.time+.23}
+    if(range(before,u.pos)<.012&&length>.2){
+      u.path=[];u.plan=s.time+.23;
+      if(++u.blocked>=2){
+        u.blockedUntil=s.time+1.2;m.reassign=true;
+        m.audit?.('blocked',u,navVersion);u.blocked=0
+      }
+    }else u.blocked=0
     e.stride+=distance*2.33;
-    if(u.loud<s.time-.4){u.loud=s.time;u.sound=13}
+    if(u.loud<s.time-.4){sound9(m,u,u.pos,13,'step')}
   }
   e.ammo=u.mag;e.reload=u.reload?clamp(1-(u.reload-s.time)/u.stats.load):0;
   e.base=u.pos.y;e.pos.copy(u.pos);e.pos.y+=1.22

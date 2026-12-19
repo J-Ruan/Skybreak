@@ -160,6 +160,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     for(const u of ally)if(!u.dead&&u.id&&u.id!==m.observe)mark(u.actor.pos.clone().add(new V(0,1.1,0)),(u===q.owner?'◎ ':'◆ ')+u.name,blue);
     for(const [i,v] of map.pads.entries())mark(v.clone().add(new V(0,2,0)),(i?'B':'A')+' · '+round(range(v,camera.position))+'m',amber);
     if(m.armed||q.state==='drop'&&!m.attack)mark(q.pos.clone().add(new V(0,.77,0)),'◎ 干扰器',amber);
+    if(m.radio?.until>s.time)badge(m.radio.name+' · '+m.radio.text,c,96,blue,small?13:15);
     if(phase==='buy')hint='B　购买 / 指令　·　'+(me===q.owner?'你携带干扰器':'免费 K9 + 轻甲');
     else if(phase==='brief')hint=s.msg;
     else if(q.owner===me)hint=map.pads.some(v=>abs(v.x-p.pos.x)<4.54&&abs(v.z-p.pos.z)<4.48)?'长按 F · 保持静止部署':'携带干扰器　·　G 交给队友';

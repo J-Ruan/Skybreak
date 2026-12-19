@@ -26,9 +26,15 @@
 
 ## 开发交接 · Beta 3 射击反馈
 
-[**第三轮任务书**](docs/handoff/beta-3/README.md)　·　[接手提示词](docs/handoff/beta-3/START.txt)　·　[下载开发交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta3-Kit.zip)
+[**第三轮任务书**](docs/handoff/beta-3/README.md)　·　[开发执行提示词](docs/handoff/beta-3/START.txt)　·　[下载开发交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta3-Kit.zip)
 
-第三轮聚焦急停、开镜、回正、命中材质与受击方向。当前可玩版本仍为上方的 Beta 2 经典换弹版。
+第三轮聚焦急停、开镜、回正、命中材质与受击方向。当前正式版本仍为上方的 Beta 2 经典换弹版。
+
+## 项目负责人交接
+
+[**负责人交接书**](docs/handoff/lead/README.md)　·　[新负责人启动提示词](docs/handoff/lead/START.txt)　·　[下载负责人交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Lead-Kit.zip)
+
+接任时先核对评审分支和[独立复核记录](docs/reports/beta-3-lead-check.md)，确认已有交付与待验项目。
 
 ## 项目导航
 

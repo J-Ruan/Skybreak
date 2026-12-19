@@ -2,7 +2,7 @@
 
 **Beta 3 射击反馈 · 评审试玩**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [测试进度](docs/reports/beta-3/README.md)
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [验收报告](docs/reports/beta-3/README.md) · [AKM 录像](https://github.com/J-Ruan/test1/raw/refs/heads/review/docs/reports/beta-3/film/akm.mp4) · [三枪与受击录像](https://github.com/J-Ruan/test1/raw/refs/heads/review/docs/reports/beta-3/film/arsenal.mp4) · [同输入审片](docs/reports/beta-3/GALLERY.md)
 
 解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。保留旧文件和存档备份。此分支供评审，正式版下载见下方。
 

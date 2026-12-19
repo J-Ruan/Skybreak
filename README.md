@@ -1,3 +1,17 @@
+# 破空行动 · Beta 2 第二轮优化任务书
+
+**[下载 Beta 2 交接包 ZIP（4.64 MiB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Beta2-Kit.zip)**　[在线阅读任务书](handoff/Skybreak-Beta2-Handoff.md)　[复制给 Codex 的提示词](handoff/Skybreak-Beta2-Start.txt)
+
+本轮先修复雾脊群岛的岩石挡弹与穿弹，再用 AKM、P90、M249、M24 验收第一人称手部和换弹动作，随后覆盖全部 14 把主武器、K9、八名干员和实战敌友。保留原「进入游戏」首屏、六种模式、枪械数值与离线存档。
+
+开发从 [Beta 1.5 源码 `d641b72`](https://github.com/J-Ruan/test1/tree/d641b7247828a8c7834f0b44cebdcfe50d960e12/vector) 接手。解压交接包后打开 `review.html` 可切换六个动作阶段并查看岩石对照。包内另附复拍与复现脚本、原始日志及逐项验收表。
+
+**当前可玩版本为 Beta 1.5**　[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/d641b7247828a8c7834f0b44cebdcfe50d960e12/vector/Skybreak.zip)　[实机与评审报告](https://github.com/J-Ruan/test1/blob/d641b7247828a8c7834f0b44cebdcfe50d960e12/vector/beta15/REPORT.md)
+
+---
+
+## 往期任务书与版本记录
+
 # 破空行动 · Beta 1.5 环境美术专项
 
 **[下载 Beta 1.5 交接包 ZIP（13.07 MiB）](https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Beta1.5-Kit.zip)**　[在线阅读任务书](handoff/Skybreak-Beta1.5-Handoff.md)　[复制给 Codex 的提示词](handoff/Skybreak-Beta1.5-Start.txt)

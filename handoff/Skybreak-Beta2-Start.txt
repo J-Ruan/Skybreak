@@ -1,0 +1,10 @@
+请直接接手并完成 J-Ruan/test1 的《破空行动》Beta 2 第二轮优化，做到可下载、可复验的评审版本。先完整阅读任务书，下载并解压交接包。
+
+任务书 https://github.com/J-Ruan/test1/blob/main/handoff/Skybreak-Beta2-Handoff.md
+交接包 https://github.com/J-Ruan/test1/raw/refs/heads/main/handoff/Skybreak-Beta2-Kit.zip
+
+如果网页下载受限，用 git fetch origin main，再用 git show FETCH_HEAD:handoff/Skybreak-Beta2-Kit.zip 导出到仓库外。main 只用于取资料。请获取 skybreak-beta-1-5-review 的完整历史，从 d641b7247828a8c7834f0b44cebdcfe50d960e12 的 vector/ 接手，在 skybreak-beta-2-review 分支工作，先验证原包。保留已有后续修复，不强推、不覆盖 main 和历史评审分支。
+
+先复现并修复群岛岩石挡弹和穿弹，再做 AKM、P90、M249、M24 四把样枪。对照原图及实机录像自检通过后，继续完成全部 14 把主武器和 K9、第一人称双手、八名干员和实战人形敌友的持枪与动作。按任务书分段提交，不要只写计划、只交样枪或只改军械库。保留原「进入游戏」页面、六模式、枪械数值、弹药时点、命中判定、旧存档与离线单 HTML，不做联网。
+
+构建并验证 HTML 与 ZIP，跑回归和同机性能对照。把源码、前后对照、连续实机视频、逐项验收表、报告与 README 入口推到评审分支并核验。回复提交号和可直接打开的下载及审片链接。注明失败、超预算、未测设备与剩余问题，真实区分模拟和实测。

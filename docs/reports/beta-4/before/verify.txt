@@ -1,0 +1,94 @@
++ python tests/verify.py
+PASS release hashes and offline archive
++ git merge --no-edit origin/develop
+Auto-merging README.md
+Merge made by the 'ort' strategy.
+ README.md                                  |   12 +-
+ docs/handoff/README.md                     |   14 +-
+ docs/handoff/Skybreak-Beta4-Kit.zip        |  Bin 0 -> 167544 bytes
+ docs/handoff/beta-4/README.md              |  117 +
+ docs/handoff/beta-4/SHA256SUMS             |   14 +
+ docs/handoff/beta-4/START.txt              |   12 +
+ docs/handoff/beta-4/TESTS.md               |  116 +
+ docs/handoff/beta-4/baseline/game.sha256   |    2 +
+ docs/handoff/beta-4/baseline/range-tab.jpg |  Bin 0 -> 136688 bytes
+ docs/handoff/beta-4/baseline/range.json    |  200 +
+ docs/handoff/beta-4/baseline/retake.json   | 8648 ++++++++++++++++++++++++++++
+ docs/handoff/beta-4/baseline/review.txt    |    1 +
+ docs/handoff/beta-4/baseline/rounds.json   | 1076 ++++
+ docs/handoff/beta-4/checklist.csv          |   71 +
+ docs/handoff/beta-4/range_check.py         |   94 +
+ docs/handoff/beta-4/retake.py              |  104 +
+ docs/handoff/beta-4/rounds.py              |   68 +
+ docs/handoff/beta-4/summarize.py           |   70 +
+ docs/handoff/lead/README.md                |   12 +-
+ docs/handoff/lead/START.txt                |    6 +-
+ docs/reports/README.md                     |    6 +-
+ docs/reports/beta-3-closeout.md            |   27 +
+ 22 files changed, 10652 insertions(+), 18 deletions(-)
+ create mode 100644 docs/handoff/Skybreak-Beta4-Kit.zip
+ create mode 100644 docs/handoff/beta-4/README.md
+ create mode 100644 docs/handoff/beta-4/SHA256SUMS
+ create mode 100644 docs/handoff/beta-4/START.txt
+ create mode 100644 docs/handoff/beta-4/TESTS.md
+ create mode 100644 docs/handoff/beta-4/baseline/game.sha256
+ create mode 100644 docs/handoff/beta-4/baseline/range-tab.jpg
+ create mode 100644 docs/handoff/beta-4/baseline/range.json
+ create mode 100644 docs/handoff/beta-4/baseline/retake.json
+ create mode 100644 docs/handoff/beta-4/baseline/review.txt
+ create mode 100644 docs/handoff/beta-4/baseline/rounds.json
+ create mode 100644 docs/handoff/beta-4/checklist.csv
+ create mode 100644 docs/handoff/beta-4/range_check.py
+ create mode 100644 docs/handoff/beta-4/retake.py
+ create mode 100644 docs/handoff/beta-4/rounds.py
+ create mode 100644 docs/handoff/beta-4/summarize.py
+ create mode 100644 docs/reports/beta-3-closeout.md
++ git diff --exit-code origin/review HEAD -- src assets build.py dist tests
++ cd dist
++ sha256sum -c ../docs/handoff/beta-4/baseline/game.sha256
+Skybreak.html: OK
+Skybreak.zip: OK
++ cd docs/handoff/beta-4
++ sha256sum -c SHA256SUMS
+README.md: OK
+START.txt: OK
+TESTS.md: OK
+baseline/game.sha256: OK
+baseline/range-tab.jpg: OK
+baseline/range.json: OK
+baseline/retake.json: OK
+baseline/review.txt: OK
+baseline/rounds.json: OK
+checklist.csv: OK
+range_check.py: OK
+retake.py: OK
+rounds.py: OK
+summarize.py: OK
++ unzip -t docs/handoff/Skybreak-Beta4-Kit.zip
+Archive:  docs/handoff/Skybreak-Beta4-Kit.zip
+    testing: README.md                OK
+    testing: START.txt                OK
+    testing: TESTS.md                 OK
+    testing: baseline/game.sha256     OK
+    testing: baseline/range-tab.jpg   OK
+    testing: baseline/range.json      OK
+    testing: baseline/retake.json     OK
+    testing: baseline/review.txt      OK
+    testing: baseline/rounds.json     OK
+    testing: checklist.csv            OK
+    testing: range_check.py           OK
+    testing: retake.py                OK
+    testing: rounds.py                OK
+    testing: summarize.py             OK
+    testing: SHA256SUMS               OK
+No errors detected in compressed data of docs/handoff/Skybreak-Beta4-Kit.zip.
++ git log -4 --oneline
+4d9b672 Merge remote-tracking branch 'origin/develop' into feature/beta4-tactics
+a1d74a6 破空行动 · 合并 Beta 3 靶场收尾与 Beta 4 战术 AI 任务书，附 70 项验收及实测基线
+2e6f6ef Recheck six modes on the revised build and verify low cover sight, pickup and HUD parity
+b98bf4e Merge commit 'e12e505' into feature/beta3-feedback
++ chromium --version
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
++ sha256sum dist/Skybreak.html dist/Skybreak.zip
+b0faba4d803ce741fde014b9e9e0cd08d35b6a5e77237365377ee452d2113772  dist/Skybreak.html
+5695dd237599247dc7729362c5860270bd15ac57b2dd860e0b3adcef3139d324  dist/Skybreak.zip

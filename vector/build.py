@@ -19,7 +19,7 @@ def code(n):
         return 'const rendererMath=Object.create(Math);\n((Math)=>{\n'+src+'\n})(rendererMath);'
     return src
 html=html.replace('<!--CODE-->','\n'.join('<script>\n'+code(n)+'\n</script>' for n in scripts))
-html=html.replace('/*COMMS*/',','.join("'"+b64encode((folder/'comms'/f'{i}.pcm').read_bytes()).decode()+"'" for i in range(17)))
+html=html.replace('/*COMMS*/',','.join("'"+b64encode((folder/'comms'/f'{i}.s16').read_bytes()).decode()+"'" for i in range(17)))
 textures={f.stem:data(f.read_bytes(),'image/webp') for f in sorted((folder/'cast').glob('*.webp'))}
 html=html.replace('/*CAST_ATLAS*/',json.dumps(textures)).replace('/*CAST_LAYOUT*/',read('cast/layout.json')).replace('/*CAST_DATA*/',b64encode((folder/'cast/faces.buf').read_bytes()).decode())
 for i,f in enumerate(['harbor/vista.jpg','art5/red.webp','art5/range.webp','rebuild/relay.jpg','art9/gate.webp','art9/mist.webp']):

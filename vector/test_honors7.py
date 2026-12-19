@@ -41,7 +41,7 @@ with sync_playwright() as pw:
  for i in range(8):
   js("lines7.length=0")
   trigger('listen:'+str(i))
-  duration=(root/'comms'/f'{i+9}.pcm').stat().st_size/12000
+  duration=(root/'comms'/f'{i+9}.s16').stat().st_size/(2*24000)
   assert js("lines7.some(n=>Math.abs(n-"+str(duration)+")<.002)"),(i,js('lines7'))
  for k in ['voice','pose','mark']:write(k+':2')
  trigger('tab:4');trigger('gun:3')

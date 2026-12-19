@@ -225,9 +225,12 @@ function grassBanks(w){
     g.boundingSphere=bounds.expandByScalar(.5).getBoundingSphere(new T.Sphere());
     o.name='verge';scene.add(o);sectors.push({o,bounds})
   }
-  return function update(){
+  return function update(aperture){
     const reach=uniforms.reach.value=pref.quality==='ultra'?64:pref.quality==='high'?51:35;
-    for(const {o,bounds} of sectors)o.visible=bounds.distanceToPoint(camera.position)<reach+12
+    for(const {o,bounds} of sectors){
+      const b=o.geometry.boundingSphere;
+      o.visible=bounds.distanceToPoint(camera.position)<reach+12&&(!aperture||aperture(b.center.x,b.center.z,b.radius+1))
+    }
   }
 }
 
@@ -321,6 +324,26 @@ function dockPlates(){
 }
 
 
+// A ground-floor shell is opaque from y=0 to the concrete slab. Side
+// shutters are solid. Both doorways stay open for visibility, including
+// closed doors. Work entirely with expanded bounds, never a centre ray.
+function roomAperture(room,eye){
+  const x=eye.x-room.x,z=eye.z-room.z;
+  function through(sign,half,dx,dz,r){
+    // A plane from the eye to each jamb. The support function of an
+    // axis-aligned square of radius r is r*(|normal.x|+|normal.z|).
+    const far=sign*dz,L=6-sign*z;
+    if(far+r<5.72)return false;
+    const left=-half-x,right=half-x,u=dx-x,v=far-sign*z;
+    return L*u-left*v>=-r*(L+abs(left)) && L*u-right*v<=r*(L+abs(right))
+  }
+  return (cx,cz,r)=>{
+    const dx=cx-room.x,dz=cz-room.z;
+    if(abs(dx)<=8.45+r&&abs(dz)<=6.45+r)return true;
+    return through(1,1.51,dx,dz,r)||through(-1,2.66,dx,dz,r)
+  }
+}
+
 // Opaque instance batches can span the entire island. Compact visible
 // transforms before upload. A reflection uses a second frustum so retain
 // the full set by the channel. Casters are separate layer-1 objects.
@@ -332,11 +355,12 @@ function compactLandscape(batch,radius){
   batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
   batch.instanceColor.setUsage(T.DynamicDrawUsage);
   const previous=new Int32Array(n).fill(-1);
-  return (frustum,water)=>{
+  return (frustum,water,aperture)=>{
     let k=0,changed=false;
     for(let i=0;i<n;i++){
       bounds.center.fromArray(base,i*16+12);
       if(!water&&!frustum.intersectsSphere(bounds))continue;
+      if(aperture&&!aperture(bounds.center.x,bounds.center.z,radius))continue;
       if(previous[k]!==i){
         previous[k]=i;changed=true;
         for(let j=0;j<16;j++)dst[16*k+j]=base[16*i+j];

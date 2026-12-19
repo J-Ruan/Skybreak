@@ -189,18 +189,28 @@ function atlas9(m){
   }
   chunks.clear();
   w.nav=routes9(w);
+  const sectors=[];
   function draw(){
+    let aperture=null;
     if(wide||pending.length)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     if(wide){
       const eye=camera.position;
       const water=pref.quality!=='low'&&abs(eye.x-180)<66&&eye.y<23;
-      for(const fn of w.compact)fn(frustum,water);
+      // MSAA on the dense island has an appreciable cost even for hidden
+      // samples. Keep the original frustum for mirrors, upper floors,
+      // thresholds, and the lightweight non-MSAA path.
+      if(!water&&pref.quality!=='low'&&eye.y>.18&&eye.y<3.27){
+        const room=w.rooms.find(r=>abs(eye.x-r.x)<7.42&&abs(eye.z-r.z)<5.46);
+        if(room)aperture=roomAperture(room,eye)
+      }
+      for(const fn of w.compact)fn(frustum,water,aperture);
       // The small fittings have no tactical volume. Keep them through
       // zoom, and use hysteresis at the transition to the building shell.
       const zoom=max(1,67/camera.fov);
       for(const r of w.rooms){
         const dist=hypot(eye.x-r.x,eye.y-2,eye.z-r.z);
-        r.fixtures.visible=dist<zoom*(r.fixtures.visible?120:108)
+        r.inRange=dist<zoom*(r.inRange!==false?120:108);
+        r.fixtures.visible=r.inRange&&(!aperture||aperture(r.x,r.z,10))
       }
     }
     if(pending.length){
@@ -208,13 +218,21 @@ function atlas9(m){
         const {key,data,bounds}=pending[i];
         if(bounds.distanceToPoint(camera.position)>55&&!frustum.intersectsBox(bounds))continue;
         const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)});
-        if(wide)mesh.renderOrder=-2;
+        if(wide){
+          mesh.renderOrder=-2;
+          mesh.geometry.computeBoundingBox();
+          sectors.push({mesh,box:mesh.geometry.boundingBox})
+        }
         mesh.material=finish.paint;mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
       }
     }
     lit.sky.position.copy(camera.position);lit.uniforms.clock.value=s.time;climate.paint();fleet.draw();portDamage.draw();
     for(const d of doors)d.mesh.position.y=d.b.off?3:0;
-    w.verge?.();
+    for(const {mesh,box} of sectors){
+      const {min:a,max:b}=box;
+      mesh.visible=!aperture||aperture((a.x+b.x)/2,(a.z+b.z)/2,max(b.x-a.x,b.z-a.z)*.5);
+    }
+    w.verge?.(aperture);
     for(const o of rotors)if(range(camera.position,o.position)<170)o.rotation.z=s.time*.69;
 
   }

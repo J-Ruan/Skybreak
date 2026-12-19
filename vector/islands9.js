@@ -212,7 +212,7 @@ function islands9(w){
         const m=new T.Matrix4().makeRotationY((i+j)%2*PI)
           .scale(new V(1.6,height*(top-base),1.4)).setPosition(x-.00012,height*(top+base)*.5,z-.00012);
         rocks.setMatrixAt(2*i+j,m);
-        rocks.setColorAt(2*i+j,new T.Color(j?0x898580:0x767570).multiplyScalar(.72+.48*portRand(5,i)))
+        rocks.setColorAt(2*i+j,new T.Color(j?0xa4a09c:0x898882).multiplyScalar(.72+.48*portRand(5,i)))
       }
     });
     scene.add(rocks);w.compact=[compactLandscape(rocks,3.1)];
@@ -262,7 +262,11 @@ function islands9(w){
     brush.setMatrixAt(i,tm.makeRotationY(i).scale(size.set(.29+r*.53,.07+.21*r,.33+r*.42)).setPosition(x+.3*cos(i),.025,z+.43*sin(i)));
     brush.setColorAt(i,new T.Color().setScalar(.58+.56*r))
   });
-  scene.add(brush);w.compact.push(compactLandscape(brush,1.1),compactLandscape(canopy,10));
+  scene.add(brush);
+  // Keep alpha-tested needles in identical instance slots. Repacking
+  // their overlapping planes can change MSAA coverage at a leaf edge.
+  const foliage=compactLandscape(canopy,10);
+  w.compact.push(compactLandscape(brush,1.1),(frustum,water)=>foliage(frustum,water));
   w.verge=sceneryObjects(()=>grassBanks(w));outerRidges(w);
 
   // Keep wind-farm growth below a crouching sightline.
@@ -311,17 +315,39 @@ function basalt(own){
   g.computeVertexNormals();
   const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
   const ctx=canvas.getContext('2d');
-  ctx.fillStyle='#ece8dc';ctx.fillRect(0,0,256,256);
-  for(let j=0;j<4800;j++){
-    const x=portRand(321,j)*256,y=portRand(322,j)*256;
-    ctx.fillStyle=j%3?'#2c23182e':'#fffce853';
-    ctx.fillRect(x,y,1+portRand(323,j)*4,1+portRand(325,j)*2)
+  // Tileable fracture field. Two scales of warped stone cells, light on
+  // one lip of each fault, oxide on the bed seams, fine feldspar flecks.
+  // Bake once into the existing map; the fragment shader stays unchanged.
+  const N=256,data=ctx.createImageData(N,N);
+  function noise(x,y,n){
+    const u=Math.floor(x),v=Math.floor(y);
+    const at=(a,b)=>portRand(64+n,(a+n)%n+n*((b+n)%n));
+    const fx=x-u,fy=y-v,X=fx*fx*(3-2*fx),Y=fy*fy*(3-2*fy);
+    return (at(u,v)*(1-X)+at(u+1,v)*X)*(1-Y)+(at(u,v+1)*(1-X)+at(u+1,v+1)*X)*Y
   }
-  for(let i=0;i<18;i++){
-    ctx.beginPath();
-    for(let j=0;j<=32;j++)ctx.lineTo(j*8,256*portRand(48,i)+6*sin(j*.45+i)+4*portRand(i,j));
-    ctx.lineWidth=i%4===1?4:1;ctx.strokeStyle=i%4===1?'#33291920':'#2c231843';ctx.stroke()
+  const field=new Float32Array(N*N),tone=field.slice(),rust=field.slice();
+  for(let p=0;p<N*N;p++){
+    const x=p%N/N,y=Math.floor(p/N)/N;
+    const n=noise(x*6,y*6,6),f=noise(x*32,y*32,32),grit=portRand(574,p);
+    const X=x*4+.38*n+.092*f+.024*grit,Y=y*7+.55*n+.13*f+.04*grit;
+    let near=10,second=10,shade=0;
+    for(let j=Math.floor(Y)-1;j<=Math.floor(Y)+1;j++)for(let i=Math.floor(X)-1;i<=Math.floor(X)+1;i++){
+      const k=(i+4)%4+4*((j+7)%7),a=i+portRand(32,k)-X,b=j+portRand(89,k)-Y;
+      const d=a*a+b*b;
+      if(d<near){second=near;near=d;shade=portRand(123,k)}
+      else second=min(d,second)
+    }
+    const ridge=min(1,(second-near)*9),layer=abs(sin(Y*PI));
+    field[p]=grit*.12+f*.24+n*.41+shade*.15+ridge*.4+min(1,layer*3)*.17;
+    tone[p]=145+shade*34+grit*21+n*28+f*32-(1-ridge)*73;
+    rust[p]=max(0,.46-layer)*48+max(0,n-.68)*68
   }
+  for(let p=0;p<N*N;p++){
+    const i=p*4,slope=field[(p+N*N-N)%field.length]-field[p]+.5*(field[p%N?p-1:p+N-1]-field[p]);
+    const c=tone[p]+104*slope;
+    data.data.set([c+rust[p],c+2,c+6-rust[p],255],i)
+  }
+  ctx.putImageData(data,0,0);
   const map=own(new T.CanvasTexture(canvas));map.wrapS=map.wrapT=T.RepeatWrapping;
   return [g,own(new T.MeshLambertMaterial({map,vertexColors:true}))]
 }

@@ -1,5 +1,9 @@
 # 验收、任务与已知问题
 
+## Beta 5 · 地图与玩法
+
+[试玩与测试](beta-5/README.md) · [审片](beta-5/FILM.md) · [地标图](beta-5/MAP.md) · [黑潮港](beta-5/PORT.md) · [第四轮四项修订](beta-5/TACTICS.md)
+
 ## 最新负责人评审 · Beta 4 与第五轮交接
 
 [独立复核](beta-4-lead/README.md) · [70 项判定](beta-4-lead/checklist.csv) · [四项修改意见](../handoff/beta-5/FIXES.md) · [第五轮任务书](../handoff/beta-5/README.md) · [发给开发会话](../handoff/beta-5/START.txt)

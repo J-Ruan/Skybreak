@@ -2,6 +2,12 @@
 
 当前游戏 [5f68415](https://github.com/J-Ruan/test1/commit/5f68415cd54069e070599b441463516150e84c15) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [双档原始数据](data/summary.json) · [回下载校验](remote.txt)
 
+[固定 ZIP](https://github.com/J-Ruan/test1/raw/5f68415cd54069e070599b441463516150e84c15/dist/Skybreak.zip) · [固定 HTML](https://github.com/J-Ruan/test1/raw/5f68415cd54069e070599b441463516150e84c15/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/5f68415cd54069e070599b441463516150e84c15/src)
+
+[四项修订与实测](TACTICS.md) · [八地标与路线](MAP.md) · [连续输入逐局记录](RUNS.md) · [黑潮港三合约](PORT.md) · [室内外晴雨原图](views) · [离线回归](data/review)
+
+第一批证据已回读。性能和补充验证在进行，验收结论随后补齐。
+
 ## 首个试玩包 1b66c28
 
 [下载 ZIP](https://github.com/J-Ruan/test1/raw/1b66c28807457691c71dc68acba957914d4d5fb5/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/1b66c28807457691c71dc68acba957914d4d5fb5/dist/Skybreak.html) · [首包指纹](preview/SHA256SUMS) · [第四轮独立修订 38ea32a](fix/README.md)

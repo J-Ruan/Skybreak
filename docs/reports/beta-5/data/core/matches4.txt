@@ -1,0 +1,5 @@
+PASS solo
+PASS team
+PASS classic
+PASS raid
+PASS cleanup

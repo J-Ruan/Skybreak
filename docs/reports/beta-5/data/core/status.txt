@@ -1,0 +1,12 @@
+boundary 0
+sidearm 0
+range 0
+retake 0
+rounds 0
+comparison 0
+shooting 0
+grid 0
+active 0
+rules4 0
+edge4 0
+matches4 0

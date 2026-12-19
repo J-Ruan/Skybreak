@@ -2,6 +2,14 @@
 
 当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。新任务从 `develop` 开始，先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
+## 本轮任务 · Beta 3 射击反馈
+
+[任务书](beta-3/README.md) · [给 Codex 的提示词](beta-3/START.txt) · [59 项验收表](beta-3/checklist.csv) · [靶场采样](beta-3/probe.py) · [基线数据](beta-3/baseline.json) · [交接包 ZIP](Skybreak-Beta3-Kit.zip)
+
+先复现方向误报和普通靶护甲反馈，再做四把样枪和其余武器。交接包只含任务资料，游戏从仓库根目录的 `dist/` 读取。
+
+## 历史交接
+
 下方是已归档的任务说明，保留当时的范围与判断。旧提交号可查[新旧对照表](../changelog/commits.tsv)。历史交接包和任务书内的路径、分支及验收步骤只对应原阶段，不能覆盖上方当前基线。
 
 [浏览完整交接资料](https://github.com/J-Ruan/test1/tree/skybreak-handoff-beta-2/handoff)

@@ -12,6 +12,12 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
+## 开发交接 · Beta 3 射击反馈
+
+[**第三轮任务书**](docs/handoff/beta-3/README.md)　·　[接手提示词](docs/handoff/beta-3/START.txt)　·　[下载开发交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta3-Kit.zip)
+
+第三轮聚焦急停、开镜、回正、命中材质与受击方向。当前可玩版本仍为上方的 Beta 2 经典换弹版。
+
 ## 项目导航
 
 [构建和测试](docs/development/README.md)　·　[开发交接](docs/handoff/README.md)　·　[验收与已知问题](docs/reports/README.md)　·　[第三方许可](LICENSE.md)

@@ -164,7 +164,7 @@ function shoot(carry=0){
   if(s.tactical&&activeGun().aidAmmo)activeGun().aidAmmo--;
   if(s.raid&&activeGun().lots?.length&&!--activeGun().lots[0].n)activeGun().lots.shift();
   p.ammo[mode]--;p.kick=1;s.bullets++;
-  s.lastDischarge={mode,time:s.time};
+  s.lastDischarge={mode,time:s.time,rapid:p.rapid};
   const fast=mode===13&&p.rapid;
   p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);
   if(s.tactical)refreshGear();Sound.cue('gun'+mode);groundNoise(p.pos,gun.noise);

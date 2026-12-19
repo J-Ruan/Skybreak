@@ -1,5 +1,17 @@
 # 破空行动 · SKYBREAK
 
+**Beta 3 射击反馈 · 评审试玩**
+
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.zip) · [离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/review/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [测试进度](docs/reports/beta-3/README.md)
+
+解压后用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。保留旧文件和存档备份。此分支供评审，正式版下载见下方。
+
+**试枪路线**　进入训练靶场，选 AKM 横移点射，再松键等准星收拢。琥珀短线表示剩余自动回正，越靠近中心，剩余回正越小。按 Tab 对照移动与停稳两组的首发偏移和弹着。可隐藏伤害数字，切换薄木板、钢板和防具靶。
+
+白叉确认命中，金色折角表示弱点。蓝盾表示护甲吸收，橙色裂盾表示破甲，红叉带端帽表示击杀。斜杠圆圈表示枪口受阻、空仓或动作限制。受击红弧跟随视角转动，坠落和圈外扣血只给非定向警示。
+
+## 正式版下载
+
 **Beta 2　经典换弹版**　｜　单机第一人称射击　｜　离线 HTML
 
 [**下载游戏 ZIP**](https://github.com/J-Ruan/test1/raw/refs/heads/main/dist/Skybreak.zip)　·　[单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/main/dist/Skybreak.html)　·　[15 把枪换弹录像](https://github.com/J-Ruan/test1/raw/refs/tags/skybreak-beta-2/vector/rollback/range/reload.mp4)　·　[历史版本](docs/changelog/README.md)

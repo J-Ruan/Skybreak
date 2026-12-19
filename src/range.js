@@ -138,7 +138,7 @@ function resetLab(){
   G.active='main';refreshGear();activeGun().rounds=G.stats.mag;refreshGear();initLoadout();movementInit();resetAmmo();
   p.pos.set(0,0,10);p.eye.set(0,1.72,10);p.vel.set(0,0,0);
   Object.assign(p,{heat:0,chain:0,burst:0,finger:0,shot:false,cycle:0,returnYaw:0,land:0,move:0,turn:0,lift:0,yaw:0,pitch:-Math.atan(.44/l.distance),aim:0,delay:0,reload:0,swap:0,kick:0,zoom:false,ground:true,returnPitch:0});
-  Object.assign(l,{start:s.time,shots:0,hits:0,pellets:0,total:0,parts:{},marks:[],last:null,ready:0,missed:0,tagged:false,
+  Object.assign(l,{start:s.time,shots:0,hits:0,pellets:0,total:0,parts:{},marks:[],groups:new Map(),last:null,ready:0,missed:0,tagged:false,
     exposed:0,next:s.time+.8,first:null,reaction:null,ttk:null,reload:0,loading:null,finished:false});
   s.bullets=s.hits=s.damage=s.tags=s.marker=s.penTime=0;
   const {screen,barrier}=labWorld;
@@ -183,6 +183,13 @@ function labTick(dt){
 function labShot(shot,out){
   const l=s.lab;if(l.finished)return;
   l.shots++;l.first??=s.time;
+  // Capture the firing state, not the player's later position when the round arrives.
+  const movement=!p.ground?'空中':p.move>.1||hypot(p.vel.x,p.vel.z)>.15?'移动':'停稳';
+  const key=movement+' · '+(p.aim>=.95?'开镜':p.aim>.1?'过渡':'腰射')+
+    (shot.mode===13?' · '+dialRPM(wield())+' RPM':'')+(l.noAssist||!pref.assist?'':' · 辅助开');
+  if(!l.groups.has(key))l.groups.set(key,{key,shots:0,hits:0,points:[],first:[],pellets:0});
+  const batch=shot.batch=l.groups.get(key);
+  shot.ordinal=++batch.shots;
   for(const target of enemies)if(!target.hidden)target.first??=s.time;
   shot.muzzle=out.clone();shot.stamp=s.time;
   if(l.exposed&&l.reaction==null&&!enemies[0].hidden)l.reaction=round((s.time-l.exposed)*1000)
@@ -197,6 +204,13 @@ function labHit(f,hit,end,power){
   const raw=round(power*hit.mul*(hit.zone==='head'?(shot.mode===10?2.52:1.86):hit.zone==='core'?1.86:1));
   const result=player?armorDamage(e.gear,power,zone):{raw,damage:raw,absorbed:0};
   const loss=min(e.hp,result.damage);e.hp-=loss;
+  if(shot.batch&&loss>0){
+    const batch=shot.batch,xy=[end.x-e.pos.x,end.y-e.pos.y];
+    if(!shot.scored){batch.hits++;shot.scored=true}
+    if(shot.ordinal===1)batch.first.push(xy);
+    batch.points.push(xy);batch.pellets++;
+    if(batch.points.length>80)batch.points.shift()
+  }
   if(!shot.hit){shot.hit=true;l.hits++;s.hits++}
   l.tagged=true;l.pellets++;l.total+=loss;l.parts[zone]=(l.parts[zone]||0)+1;
   if(f.power<1)s.penTime=.42;
@@ -222,15 +236,28 @@ function labHit(f,hit,end,power){
 const labRate=l=>round(l.hits*100/max(1,l.shots))+'%';
 function labRecord(){
   const l=s.lab;
-  return {name:guns[l.id].name+' · '+(Object.values(l.cfg).map(k=>parts[k].name).join(' / ')||'原厂'),mag:wield().mag,
+  const armor=l.type===3?' 盔/衣/板 '+[l.helmet,l.vest,l.plate].join('/'):'';
+  const conditions=lanes[l.type]+armor+' · '+['无遮挡','薄木板','钢板'][l.cover];
+  return {conditions,groups:Array.from(l.groups.values(),q=>({...q,first:q.first.slice(),points:q.points.slice()})),name:guns[l.id].name+' · '+(Object.values(l.cfg).map(k=>parts[k].name).join(' / ')||'原厂'),mag:wield().mag,
     distance:l.distance,shots:l.shots,hits:l.hits,rate:labRate(l),pellets:l.pellets,avg:(l.total/max(1,l.hits)).toFixed(1),
     ttk:l.ttk==null?'未击倒':l.ttk+' ms',reload:l.reload?l.reload+' s':'待换弹',marks:l.marks.slice(),zones:Object.entries(l.parts).map(([k,n])=>k+' '+n).join('　')}
 }
+function groupingCard(q){
+  const n=q.first.length;
+  const mean=i=>q.first.reduce((sum,v)=>sum+v[i],0)/n;
+  const delta=n?(hypot(mean(0),mean(1))*100).toFixed(1)+' cm':'未命中';
+  const color=q.key.startsWith('停稳')?'#61ece0':'#ffb164';
+  const points=q.points.map(([x,y])=>'<circle cx="'+(60+50*x)+'" cy="'+(60-50*y)+'" r="2.8" fill="'+color+'"/>').join('');
+  return '<div class="comparison"><svg viewBox="0 0 120 120" aria-label="靶心半径一米">'+
+    '<path d="M0 60H120M60 0V120" stroke="#416377"/><circle cx="60" cy="60" r="50" fill="none" stroke="#547282"/>'+
+    '<circle cx="60" cy="60" r="25" fill="none" stroke="#547282"/>'+points+'</svg>'+
+    '<div><b style="color:'+color+'">'+q.key+'</b><br>有效 '+q.hits+' / 开火 '+q.shots+' 发　脱靶 '+(q.shots-q.hits)+' 发<br>首发偏移 '+delta+'　实中 '+q.pellets+' 点</div></div>'
+}
 function sampleCard(v){
-  return '<div class="sample"><svg viewBox="0 0 120 120" aria-label="靶面弹着"><path d="M60 0V120M0 60H120" stroke="#4f8497"/>'+
+  return '<h4>'+v.conditions+'</h4><div class="sample"><svg viewBox="0 0 120 120" aria-label="靶面弹着"><path d="M60 0V120M0 60H120" stroke="#4f8497"/>'+
     [15,31,48].map(r=>'<circle cx="60" cy="60" r="'+r+'" stroke="#54818a"/>').join('')+
     v.marks.map(([x,y])=>'<circle cx="'+(60+x*53)+'" cy="'+(60-y*53)+'" r="2.1" style="fill:#ff8244"/>').join('')+
-    '</svg><div><b>'+v.name+'</b><p>'+v.distance+' m　容量 '+v.mag+'　换弹 '+v.reload+'<br>命中 '+v.hits+' / '+v.shots+' 发　'+v.rate+'　'+v.pellets+' 丸<br>命中发均伤 '+v.avg+'　'+v.ttk+'<br>'+v.zones+'</p></div></div>'
+    '</svg><div><b>'+v.name+'</b><p>'+v.distance+' m　容量 '+v.mag+'　换弹 '+v.reload+'<br>命中 '+v.hits+' / '+v.shots+' 发　'+v.rate+'　'+v.pellets+' 丸<br>命中发均伤 '+v.avg+'　'+v.ttk+'<br>'+v.zones+'</p></div></div>'+v.groups.map(groupingCard).join('')
 }
 function labPanel(edit=false,msg=''){
   const l=s.lab;l.edit=edit;
@@ -246,13 +273,13 @@ function labPanel(edit=false,msg=''){
       '<div class="tabs">'+btn('part-','卸下')+Object.values(parts).filter(m=>m.slot===l.slot&&compatible(l.id,m.key)).map(m=>btn('part-'+m.key,m.name,l.cfg[l.slot]===m.key)).join('')+'</div><p>'+
       (Object.values(l.cfg).map(k=>parts[k].name).join(' · ')||'原厂')+'</p><div class="tabs">'+btn('labStock','原厂')+btn('labDraft','入场配置')+
       (l.id===14?'':[1,2,3].map(i=>btn('labSave'+i,'存方案 '+i)).join(''))+'</div>':
-      report+'<div class="tabs">'+btn('labSample','保留对照 · 最多两组')+btn('labClear','清除对照')+'</div>')+
+      report+'<div class="tabs">'+btn('labSample','保留对照 · 最多两组')+btn('labClear','清除对照')+btn('labNumbers',l.cleanHUD?'显示伤害数字':'隐藏伤害数字')+'</div>')+
     '</section><section><h4>靶道设置　/　变更将复位耐久</h4>'+
     tabs('distance',distances.map(n=>n+' m'),distances.indexOf(l.distance))+tabs('target',lanes,l.type)+
     '<div class="tabs">'+btn('labHelmet','头盔 '+l.helmet)+btn('labVest','防弹衣 '+l.vest)+btn('labPlate','甲板 '+l.plate)+'</div>'+
     '<h4>遮挡与操作</h4>'+tabs('cover',['无遮挡','薄木板','钢板'],l.cover)+
     '<div class="tabs">'+btn('labReload',l.infinite?'免换弹':'无限备弹')+btn('labFill','补满')+btn('labAssist',l.noAssist||!pref.assist?'辅助关':'辅助开')+'</div>'+
-    '<p>人体靶按对敌倍率，防具靶按玩家受击结算。狙击弹可穿双靶。弹着按靶体中心投影，保留最近 160 个命中。</p>'+
+    '<p>人体靶按对敌倍率，防具靶按玩家受击结算。狙击弹可穿双靶。总图保留最近 160 个命中。</p><p>横移开火，再松键等准星收束后开火。停稳要求落地、水平速度 ≤ 0.15 m/s 且移动系数 ≤ 10%。分图外圈半径 1 m，显示最近 80 个有效命中点。首发偏移取该组第一发实中点的平均位置到靶心的距离。未中不画点。</p>'+
     '<h4>开始练习</h4>'+tabs('drill',['自由试射','弹出 30s','跟枪 30s'],l.drill)+
     '<p>首发反应 '+(l.reaction==null?'—':l.reaction+' ms')+'　漏靶 '+l.missed+'　脱靶 '+(l.shots-l.hits)+' 发</p></section></div>')
 }
@@ -270,6 +297,7 @@ function labAction(k){
   const n=+k.at(-1);
   if(k==='labTab'){labPanel(!l.edit);return true}
   if(k==='labSample'){if(!l.shots){labPanel(false,'开火后可保存本轮');return true}l.samples.unshift(labRecord());l.samples.length=min(2,l.samples.length);labPanel();return true}
+  if(k==='labNumbers'){l.cleanHUD=!l.cleanHUD;labPanel();return true}
   if(k==='labClear'){l.samples=[];labPanel();return true}
   if(k.startsWith('socket-')){l.slot=k.slice(7);labPanel(true);return true}
   if(k.startsWith('labSave')){labPanel(true,bench.save(l.id,l.cfg,n)?'已保存至方案 '+n:'仅本次有效');return true}
@@ -295,14 +323,14 @@ function labAction(k){
   return true
 }
 function labHUD({c,b,head,vertical,text,box}){
-  const l=s.lab,q=l.last;
+  const l=s.lab,q=l.cleanHUD?null:l.last;
   box(c-140,head,280,48,'#041a29ec');
   text(lanes[l.type]+'  /  '+l.distance+' m　'+(l.drill?clockText(30-s.time+l.start):'自由试射'),c,head+14,17,'#68f4eb','center',true);
   text('命中 '+l.hits+' / '+l.shots+' 发　'+labRate(l)+'　'+l.pellets+' 丸',c,head+35,14,'#fff','center',true);
   const y=vertical?head+110:head+68;
   box(16,y,266,q?104:58,'#071724da');
   text('B 试装　Tab 报告　'+(l.type===3?'模拟玩家':'对敌目标'),26,y+15,14,'#ffcc94','left',true);
-  text(q?q.zone+'　枪口 '+q.distance.toFixed(2)+' m　剩余 '+q.hp:'待命中　/　'+(l.infinite?'免换弹':'无限备弹'),26,y+39,15,'#fff','left',true);
+  text(l.cleanHUD?'已隐藏伤害数字':q?q.zone+'　枪口 '+q.distance.toFixed(2)+' m　剩余 '+q.hp:'待命中　/　'+(l.infinite?'免换弹':'无限备弹'),26,y+39,15,'#fff','left',true);
   if(q){
     text('原伤 '+q.raw+'　吸收 '+q.absorbed+'　扣血 '+q.loss,26,y+63,15,'#64ffe3','left',true);
     text('盔衣板 '+q.armor+'　'+(l.ttk==null?'未击倒':l.ttk+' ms'),26,y+86,14,'#fff','left',true)

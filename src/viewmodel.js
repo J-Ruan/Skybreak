@@ -532,16 +532,23 @@ window.createRig = function createRig(){
   let run=0,offset=0,impact=0,slip=0,show=0,bash=0;
   // Opposing impulses form a damped spring with an analytic solution.
   // Variable step length (including low-FPS touch devices) is intentional.
-  function spring(dt,weight,fire,strength,mode){
-    const compact=mode===0,rifle=mode===2,belt=mode===4,bolt=mode===10;
-    const w=(compact?54:rifle?44:belt?32:bolt?36:39)/weight;
-    const loss=w*(compact?.89:rifle?.66:belt?.83:bolt?.62:.73),k=Math.exp(-loss*dt);
+  // Local oscillator frequency, damping ratio, carrier impulse and immediate lift.
+  // Index 15 is MG3 high rate. No camera, time-of-fire or projectile inputs.
+  const motion=[
+    [54,.89,.67,.43],[45,.81,.86,.58],[44,.66,.84,.76],[41,.79,.91,.56],
+    [32,.83,1.22,.41],[48,.73,.79,.62],[40,.69,.94,.67],[33,.7,1.21,.63],
+    [49,.97,.6,.49],[30,.76,1.35,.58],[36,.62,.82,.85],[35,.72,1.18,.48],
+    [33,.79,1.3,.44],[37,.76,1.09,.5],[34,.68,.71,.9],[43,.88,1.06,.46]
+  ];
+  function spring(dt,weight,fire,strength,mode,rapid){
+    const [frequency,damping,drive,snap]=motion[mode===13&&rapid?15:mode];
+    const w=frequency/weight,loss=w*damping,k=Math.exp(-loss*dt);
     const c=cos(w*dt),s=sin(w*dt),b=(velocity+loss*recoil)/w;
     const y=k*(c*recoil+s*b);
     velocity=k*w*(c*b-s*recoil)-loss*y;recoil=y;
     if(fire){
-      velocity+=w*(compact?.67:rifle?.84:belt?1.22:bolt?.82:.94)*strength;
-      recoil+=strength*(compact?.43:rifle?.76:belt?.41:bolt?.85:.58);
+      velocity+=w*drive*strength;
+      recoil+=strength*snap;
       bias=(rnd()-.5)*strength
     }
   }
@@ -611,8 +618,10 @@ window.createRig = function createRig(){
     const handle=manual&&(!discharge||discharge.mode===mode)?envelope(cycle,.108,.204,.613,.716):0;
     if(manual&&fired)pendingCase=true;
     const fireScale=(.59+min(.98,gun.kick*31))*(1+heat*.13);
-    spring(dt,mass,fired,fireScale,mode);
-    const jump=clamp(kick)*fireScale*.27+recoil;
+    spring(dt,mass,fired,fireScale,mode,discharge?.rapid);
+    const stroke=clamp(kick);
+    const travel=heavy?stroke*(2-stroke):pistol?stroke**2:scope?Math.sqrt(stroke):stroke;
+    const jump=travel*fireScale*.27+recoil;
     const hip=1-aim;
     const hustle=run*(1-charge)*(1-review)*(1-bash)*(1-slip)*(1-leap);
     const close=wall*(1-charge)*(1-bash)*(1-leap)*(1-review);

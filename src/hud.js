@@ -135,7 +135,7 @@ function drawHUD(){
     }
     if(e.charge>.15){ring(x,y,12+max(14,y-top)*.98,'#ff2d525c',2,e.charge)}
   }
-  for(const n of numbers){
+  if(!s.lab?.cleanHUD)for(const n of numbers){
     const [x,y,back]=project(n.pos);if(back||lens&&hypot(x-c,y-b)>min(w,h)*.41)continue;
     a.globalAlpha=clamp(n.life*6);text(n.text,x+n.x+36,y-24-88*(.56-n.life),n.color===white?18:23,n.color,'center',false,true)
   }

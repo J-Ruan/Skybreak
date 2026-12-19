@@ -1,4 +1,10 @@
-# 验收与已知问题
+# 验收、任务与已知问题
+
+## 最新负责人评审 · Beta 4 与第五轮交接
+
+[独立复核](beta-4-lead/README.md) · [70 项判定](beta-4-lead/checklist.csv) · [四项修改意见](../handoff/beta-5/FIXES.md) · [第五轮任务书](../handoff/beta-5/README.md) · [发给开发会话](../handoff/beta-5/START.txt)
+
+## 第四轮交接存档
 
 [Beta 4 评审候选](beta-4/README.md) · [70 项逐项表](beta-4/checklist.csv) · [审片](beta-4/FILM.md) · [性能](beta-4/PERF.md)
 

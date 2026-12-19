@@ -4,7 +4,10 @@ from pathlib import Path
 import sys,statistics,json,hashlib
 base,trial,out=map(Path,sys.argv[1:4])
 out.mkdir(parents=True)
-modes=sys.argv[4:] or ['range','team','defuse','royale']
+args=sys.argv[4:]
+extra='--supplement' in args
+if extra:args.remove('--supplement')
+modes=args or ['range','team','defuse','royale','opening']
 def run(path,mode):
  with rig((480,270),source=path,auto=False) as (page,js,_):
   page.add_init_script("let rng=41;Math.random=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296);")
@@ -12,10 +15,10 @@ def run(path,mode):
   meta=js("""async mode=>{
    pref.mute=true;pref.quality='low';pref.shake=pref.assist=false;
    await manifest.refresh();await prepare();resize();front.hidden=true;overlay.hidden=false;state='play';
-   resetGame(mode,{id:4,cfg:{},mod:false,practice:true,n:mode==='royale'?32:10,seed:41});
+   resetGame(mode==='opening'?'team':mode,{id:4,cfg:{},mod:false,practice:true,n:mode==='royale'?32:10,seed:41});
    const m=s.match,t=s.team,roster=m?.players||t?.players;
    if(s.lab)s.lab.infinite=true;
-   if(t)advance8(400);
+   if(t&&mode!=='opening')advance8(400);
    if(m&&!m.wide){
     m.skip();m.step(.01);
     const b=m.bomb,pad=m.world.pads[0];
@@ -28,7 +31,15 @@ def run(path,mode):
       if(!u.id){p.eye.copy(at);p.eye.y+=1.72;p.yaw=attack?0:PI}
     }
    }
-   if(m?.wide){m.jump(m.me);advance8(1500)}
+   // All 32 are active from the first measured frame, including distant planners.
+   // Inject starts only. No changes to inventory, damage, behaviour or circle.
+   if(m?.wide){
+     for(const u of roster){
+       const q=m.world.nav.nearest(u.id?u.land:point9(-70,-45),1);
+       u.air=0;u.actor.hidden=false;u.pos.copy(q);u.actor.pos.copy(q);u.actor.pos.y+=1.22;u.actor.base=q.y
+     }
+     p.eye.copy(p.pos);p.eye.y+=1.72;p.pitch=-.04;p.ground=true
+   }
    let ai=0,paths=0,shots=0;
    function timed(fn){return function(...args){const a=performance.now(),r=fn.apply(this,args);ai+=performance.now()-a;return r}}
    if(m){think9=timed(think9);if(m.coordinate)m.coordinate=timed(m.coordinate)}
@@ -63,7 +74,7 @@ def run(path,mode):
   print(mode,path.name,meta['median'],meta['p95'],meta['ai'],meta['paths'],rows[-1][8:13],flush=True)
   return meta
 for mode in modes:
- for i in range(3):
+ for i in range(int(extra),3):
   pair={}
   order=[('before',base),('after',trial)]
   for k,p in (order[::-1] if i==1 else order):

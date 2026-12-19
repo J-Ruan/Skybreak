@@ -9735,7 +9735,37 @@ function canvasMap(w,h,fn){
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
 }
 let walls=[];
+// Large static port batches span both sides of the player. Cull small runs
+// of complete triangles without reordering surfaces or splitting draws.
+function portIndexFilter(g){
+  const dst=g.index.array,src=dst.slice(),step=108;
+  const xyz=g.attributes.position,pt=new V(),boxes=[];
+  for(let i=0;i<src.length;i+=step){
+    const box=new T.Box3(),end=min(i+step,src.length);
+    for(let j=i;j<end;j++)box.expandByPoint(pt.fromBufferAttribute(xyz,src[j]));
+    boxes.push(box.expandByScalar(.05))
+  }
+  g.index.setUsage(T.DynamicDrawUsage);
+  const shown=new Uint8Array(boxes.length).fill(1);
+  return frustum=>{
+    let changed=false;
+    for(let i=0;i<boxes.length;i++){
+      const keep=(!frustum||frustum.intersectsBox(boxes[i]))?1:0;
+      if(keep!==shown[i]){changed=true;shown[i]=keep}
+    }
+    if(!changed)return;
+    let count=0;
+    for(let i=0;i<shown.length;i++){
+      if(!shown[i])continue;
+      const last=min((i+1)*step,src.length);
+      for(let j=i*step;j<last;j++)dst[count++]=src[j]
+    }
+    g.setDrawRange(0,count);
+    g.index.needsUpdate=true
+  }
+}
 function city(scene){
+  const clip=new T.Frustum(),vp=new T.Matrix4(),filters=[];
   let seed=9981;
   const rand=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
   const pick=a=>a[floor(rand()*a.length)];
@@ -9804,6 +9834,8 @@ function city(scene){
     const g=new T.BufferGeometry();
     for(const [key,a] of [['position',pos],['normal',norm],['color',colors]])g.setAttribute(key,new T.Float32BufferAttribute(a,3));
     g.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));g.setIndex(index);const mesh=new T.Mesh(g,material);parent.add(mesh);
+    // Direct children only. Moving fixtures and local transforms are excluded.
+    if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g));
     // Architectural shells first, skyline last. Preserve all silhouette ranges.
     if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh
@@ -10198,6 +10230,10 @@ function city(scene){
   lit.addDeck(deck,portPaint());
   const traffic=makeAirTraffic(scene);
   const update=(time,eye)=>{
+    // Secondary views need the original full lists. Restore them on a tier change.
+    const mainOnly=pref.quality==='low'||(pref.quality==='auto'&&low);
+    if(mainOnly)clip.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    for(const filter of filters)filter(mainOnly?clip:null);
     lit.sky.position.copy(eye);rotor.rotation.z=-time*.052;
     stream(eye);traffic(time);lit.uniforms.clock.value=time;
     lit.uniforms.gridPower.value=unpowered()?.09:1;

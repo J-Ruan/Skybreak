@@ -1,10 +1,14 @@
 # 破空行动 Beta 2 · 经典换弹
 
-**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.zip)**　[下载离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.html)　[源码](https://github.com/J-Ruan/test1/tree/skybreak-beta-2-review/vector)　[校验与复验](vector/rollback/README.md)
+**[下载游戏 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.zip)**　[下载离线单文件 HTML](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/Skybreak.html)　[15 把枪换弹实录 · 49.8 秒](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/rollback/range/reload.mp4)　[源码](https://github.com/J-Ruan/test1/tree/skybreak-beta-2-review/vector)　[校验与复验](vector/rollback/README.md)
 
 解压 ZIP 或直接下载 HTML，用支持 WebGL2 的浏览器打开 Skybreak.html，点击橙色「进入游戏」。在训练靶场打几发，按 R 试换弹。
 
 14 把主武器和 K9 恢复 Beta 1.5 的简单取匣、装匣和空仓上膛动作。持枪和换弹共用原版手套。保留 Beta 2 枪械外观、配件、普通话大厅语音、室内渲染和岩石修正。六种模式、换弹时长、弹药规则和存档格式不变。
+
+| AKM 取匣 | M249 取匣 | K9 取匣 |
+| --- | --- | --- |
+| ![AKM](vector/rollback/range/02-reload.jpg) | ![M249](vector/rollback/range/04-reload.jpg) | ![K9](vector/rollback/range/14-reload.jpg) |
 
 ---
 

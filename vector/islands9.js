@@ -202,12 +202,15 @@ function islands9(w){
     solid(x,z,.58,.58,h*.6,null,0,{pine:true});woods.push([x,z,h])
   }
   sceneryObjects(()=>{
-    const stone=own(new T.IcosahedronGeometry(1,1));
-    const rocks=own(new T.InstancedMesh(stone,own(new T.MeshLambertMaterial({flatShading:true})),boulders.length*2));
+    const [stone,basaltMat]=basalt(own);
+    const rocks=own(new T.InstancedMesh(stone,basaltMat,boulders.length*2));
     boulders.forEach(([x,z,h],i)=>{
       for(let j=0;j<2;j++){
-        const v=new V(1.96-.95*j,h*(.259-.114*j),1.89-.65*j);
-        const m=new T.Matrix4().makeRotationY(i+j).scale(v).setPosition(x+.95*j*cos(i),h*(.122-.06*j),z+.93*j*sin(i));
+        const height=h*.34,split=.37+.28*portRand(374,i);
+        const base=j?split-.038:-.01,top=j?1:split;
+        // Preserve the slab query's half-open boundary at float32 map scale.
+        const m=new T.Matrix4().makeRotationY((i+j)%2*PI)
+          .scale(new V(1.6,height*(top-base),1.4)).setPosition(x-.00012,height*(top+base)*.5,z-.00012);
         rocks.setMatrixAt(2*i+j,m);
         rocks.setColorAt(2*i+j,new T.Color(j?0x706851:0x696662).multiplyScalar(.72+.48*portRand(5,i)))
       }
@@ -267,4 +270,55 @@ function islands9(w){
     const x=portRand(13,i)*90-50,z=portRand(17,i)*19+160;
     for(let j=0;j<3;j++)box(x,.117,z,.071,.17+j*.079,.092,0x969453,0,i,j*.54-.5)
   }
+}
+
+// Jointed basalt. Two overlapping beds per collider. Each side keeps a
+// vertical arris at the support plane, even where neighbouring facets erode.
+function basalt(own){
+  const pos=[],cols=[],uv=[],g=own(new T.BufferGeometry());
+  const rings=[[-.5,.52],[-.31,.84],[.24,.99],[.5,1.16]].map(([y,light],level)=>{
+    const points=[];
+    for(let side=0;side<4;side++){
+      const a=side*PI/2;
+      for(let k=0;k<4;k++){
+        const r=portRand(381+level,side*4+k),u=[-.8+r*.14,-.4+r*.23,.08+r*.34,.69+r*.17][k];
+        const v=k===2?1:1-r*(level===3?.108:.071);
+        points.push([v*cos(a)-u*sin(a),y+(level===1||level===2?(r-.5)*.27:0),
+          v*sin(a)+u*cos(a),light*(.79+.26*r)])
+      }
+    }
+    return points
+  });
+  function face(a,b,c,roof=false){
+    for(const [x,y,z,l] of [a,b,c]){
+      pos.push(x,y,z);cols.push(l,l*.995,l*.96);
+      uv.push(roof?x*.5:(x-z)*.39,roof?z*.5:y*.56+.08*x+.036*z)
+    }
+  }
+  for(let i=0;i<16;i++){
+    const j=(i+1)%16;
+    for(let t=1;t<4;t++){
+      const a=rings[t-1],b=rings[t];
+      face(a[i],b[i],a[j]);face(a[j],b[i],b[j])
+    }
+    face(rings[3][i],[.07,.5,-.19,1.13],rings[3][j],true)
+  }
+  for(const [key,values,n] of [['position',pos,3],['color',cols,3],['uv',uv,2]])
+    g.setAttribute(key,new T.Float32BufferAttribute(values,n));
+  g.computeVertexNormals();
+  const canvas=document.createElement('canvas');canvas.width=canvas.height=256;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#ece8dc';ctx.fillRect(0,0,256,256);
+  for(let j=0;j<4800;j++){
+    const x=portRand(321,j)*256,y=portRand(322,j)*256;
+    ctx.fillStyle=j%3?'#2c23182e':'#fffce853';
+    ctx.fillRect(x,y,1+portRand(323,j)*4,1+portRand(325,j)*2)
+  }
+  for(let i=0;i<18;i++){
+    ctx.beginPath();
+    for(let j=0;j<=32;j++)ctx.lineTo(j*8,256*portRand(48,i)+6*sin(j*.45+i)+4*portRand(i,j));
+    ctx.lineWidth=i%4===1?4:1;ctx.strokeStyle=i%4===1?'#33291920':'#2c231843';ctx.stroke()
+  }
+  const map=own(new T.CanvasTexture(canvas));map.wrapS=map.wrapT=T.RepeatWrapping;
+  return [g,own(new T.MeshLambertMaterial({map,vertexColors:true}))]
 }

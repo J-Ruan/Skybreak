@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>破空行动 Beta 2 · 实机审片</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1014;color:#e6edf4;font:15px/1.58 system-ui,sans-serif}
+main{max-width:1700px;margin:auto;padding:2vw}
+header,nav,.bar,aside{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between;border-bottom:1px solid #3e4b54;padding:0 0 16px}
+small{font:700 12px/1.5 monospace;letter-spacing:.18em;color:#ff974f}
+h1{font-size:clamp(1.45em,3vw,2.35em);line-height:1.15;letter-spacing:.02em;margin:7px 0}
+em{font:600 .65em monospace;color:#f7a055}
+button,select{cursor:pointer;background:#18212a;color:inherit;border:1px solid #34424d;padding:9px 14px;font:inherit;border-radius:4px}
+input[type=range]{flex:1;min-width:120px;accent-color:#ff873c}
+button[aria-pressed=true]{background:#f68436;color:#0f1317;border-color:#f68436;font-weight:700}
+button:hover,select:hover{border-color:#f9b37f}
+button:focus-visible,select:focus-visible{outline:3px solid #92edff}
+nav{margin:19px 0}
+.bar{background:#11191f;padding:12px;border:1px solid #2b363e}
+.bar label{font-size:13px;color:#aebdca;margin:0 4px}
+select{max-width:100%;padding:7px}
+#frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(540px,100%),1fr));gap:12px;margin:20px 0}
+figure{margin:0;min-width:0;background:#131d24}
+figcaption{padding:9px 14px;color:#c4d2db;font-weight:600}
+figure:last-child figcaption{border-left:3px solid #ff873c;color:white}
+img,video{display:block;width:100%;height:auto;background:#0b0f14;aspect-ratio:16/9;object-fit:contain}
+#detail{color:#b4c0ca;max-width:80ch;margin:14px 0}
+aside{justify-content:space-between;color:#91a4b1;font-size:13px;margin:1em 0}
+#counter{font:600 14px monospace;color:#96ddec}
+@media(max-width:600px){main{padding:15px}button,select{padding:6px 9px;font-size:13px}.bar{padding:8px}}
+</style>
+<main>
+<header><div><small>SKYBREAK　 /　 FIELD REVIEW</small><h1>破空行动　<em>BETA 2</em></h1></div><div>离线审片室　·　Chromium / SwiftShader</div></header>
+<nav id="tabs" aria-label="审片类别"></nav>
+<div class="bar" id="options"></div>
+<div id="frames"></div>
+<div id="transport"></div>
+<aside><button id="prev">← 上一组</button><span id="counter"></span><button id="next">下一组 →</button></aside>
+<p id="detail"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const names='P90 AUG AKM SCAR-L M249 ARX ACE32 AA12 Uzi AMR M24 M338 PKM MG3 K9'.split(' '),ids=[2,0,4,10];
+const roles='雷霆 幽灵 白鸮 堡垒 火山 夜刃 机械师 猎鹰'.split(' ');
+const code=i=>String(i).padStart(2,'0');
+const quality={low:'流畅',high:'高画质'};
+const samples=Object.fromEntries(ids.map(i=>[i,names[i]]));
+const motion={hip:'腰射',ads:'开镜',partial:'部分换弹','dry-out':'空仓 · 拆出','dry-seat':'空仓 · 装入','dry-end':'空仓 · 上膛'};
+const poses={hip:'腰射',ads:'开镜',shot:'开火',cycle:'复进或栓动',partial:'部分换弹',empty:'空仓换弹',rack:'上膛',inspect:'检视',kit:'改装检视'};
+const pair=(a,b)=>[['Beta 1.5',a],['Beta 2',b]];
+const pages=[
+ ['四枪对照',[['枪型',samples],['姿势',motion],['画质',quality]],([i,p,q])=>pair(...['before','after'].map(t=>'media/'+t+'-'+q+'/'+code(i)+'-'+p+'.jpg')),
+ '交接包靶场脚本，种子 41，同一机位和姿势。点击查看原图。左、右依次为原版和候选版，窄屏上下排列。'],
+ ['连续实录',[['枪型',samples]],([i])=>pair('media/old-film/'+code(i)+'.mp4','media/film/'+code(i)+'.mp4'),
+ '键鼠自动输入。画面与游戏原声按同一个模拟时钟采集，按原速播放。短弹匣起拍，含打空、部分换弹、中断和切回。同步播放时听候选版原声。也可用各视频的独立控件。录制速度不能用来推算设备帧率。'],
+ ['全枪检视',[['武器',names],['动作',poses]],([i,p])=>[['第一人称　·　'+names[i],'media/gallery/'+code(i)+'-'+p+'.jpg'],['第三人称　·　团队竞技','media/people/'+code(i)+(['partial','empty'].includes(p)?'-load.jpg':'-field.jpg')]],
+ '左侧为靶场固定状态，右侧为团队竞技布置的近景。选择换弹时，右侧切至第三人称拆匣姿态。其余姿态、切枪、探身、贴墙和改装瞄准见仓库全表。K9 通过副武器槽进入。'],
+ ['干员',[['身份',roles],['景别',{near:'近景',full:'全身'}]],([i,p])=>pair(...['old-people','people'].map(t=>'media/'+t+'/'+code(i)+'-'+p+'.jpg')),
+ '同一干员、枪械、光源和转台角度。玩家干员在机库展示，战场敌友沿用各自兵种。'],
+ ['战场人物',[['片段',{team:'敌友交火',duo:'敌友换弹近景',distance:'跨档换弹'}]],([i])=>[['实机 · '+(i==='team'?'敌友同屏':i==='duo'?'双人换弹 · 受控':'同一角色远近变化'),'media/'+i+'.mp4']],
+ '使用游戏内模型和渲染器。交火片段从布置后的出生点开始，由原有 AI 控制角色，摄像机跟随友军。双人换弹和跨档片段用脚本控制相机、角色和换弹进度。这三段为无声机位测试。'],
+ ['岩石',[['点位',{47:'47',229:'229',259:'259',87:'87'}]],([i])=>pair('rock/before-'+i+'.jpg','rock/after-'+i+'.jpg'),
+ '种子 41，镜头朝 −Z，眼高 1.72 米。47、229、259 的中心射线畅通，87 的中心有岩面。命中日志和四向扫描见报告。'],
+ ['性能机位',[['场景',{port:'港区',room:'室内暴雨',bridge:'桥面',range:'靶场',hall:'多人交火',lobby:'大厅'}],['画质',quality]],([i,q])=>pair(...[0,1].map(j=>'timing-photos/d641b72-'+i+'-'+q+'-'+j+'.jpg')),
+ '配对计时第一轮的同一模拟帧。画布 640 × 360，固定种子、人数、相机轨迹和画质设置。']
+];
+let tab=0,selects=[];
+function el(type,text){const node=document.createElement(type);if(text)node.textContent=text;return node}
+function show(){
+ const [,options,get,detail]=pages[tab],values=selects.map(s=>s.value);
+ for(const v of document.querySelectorAll('video'))v.pause();
+ $('frames').replaceChildren();$('transport').replaceChildren();
+ for(const [title,path] of get(values)){
+  const f=el('figure');f.append(el('figcaption',title));
+  if(path.endsWith('.mp4')){
+   const v=el('video');v.src=path;v.controls=true;v.preload='metadata';v.playsInline=true;f.append(v)
+  }else{
+   const link=el('a'),img=el('img');img.alt=title;link.href=img.src=path;link.target='_blank';link.append(img);f.append(link)
+  }
+  $('frames').append(f)
+ }
+ const clips=[...$('frames').querySelectorAll('video')];
+ if(clips.length){
+  const v=clips.at(-1),row=el('div'),label=el('span','0.00 s'),slider=el('input');
+  row.className='bar';
+  slider.type='range';slider.step=.01;slider.min=slider.max=slider.value=0;
+  slider.setAttribute('aria-label','同步拖动时间');
+  const pause=()=>clips.forEach(x=>x.pause());
+  const seek=t=>clips.forEach(x=>x.currentTime=Math.max(0,Math.min(t,x.duration||0)));
+  const button=(name,action)=>{const b=el('button',name);b.onclick=action;row.append(b)};
+  v.onloadedmetadata=()=>slider.max=v.duration;
+  v.ontimeupdate=()=>{
+   slider.value=v.currentTime;
+   label.textContent=v.currentTime.toFixed(2)+' s';
+   if(!v.paused&&clips.length===2&&!clips[0].paused&&Math.abs(clips[0].currentTime-v.currentTime)>.11)clips[0].currentTime=v.currentTime
+  };
+  slider.oninput=()=>{pause();seek(+slider.value)};
+  for(const [title,rate] of [['同步播放',1],['慢放 × 0.25',.25]])button(title,()=>{
+   seek(v.ended?0:v.currentTime);
+   clips.forEach(x=>{x.muted=x!==v;x.playbackRate=rate;x.play().catch(pause)})
+  });
+  button('暂停',pause);
+  for(const step of [-1,1])button(step<0?'前一帧':'后一帧',()=>{pause();seek(v.currentTime+step*(clips.length===2?.05:.08))});
+  row.append(slider,label);$('transport').append(row)
+ }
+ const s=selects[Math.min(1,selects.length-1)];
+ $('counter').textContent=code(s.selectedIndex+1)+' / '+code(s.length);
+ $('detail').textContent=detail
+}
+function openTab(k){
+ tab=k;selects=[];$('options').replaceChildren();
+ Array.from($('tabs').children).forEach((node,i)=>node.setAttribute('aria-pressed',i===tab));
+ for(const [title,items] of pages[tab][1]){
+  const s=el('select');s.setAttribute('aria-label',title);
+  for(const [key,name] of Object.entries(items))s.add(new Option(name,key));
+  if(items===samples)s.value='2';
+  s.onchange=show;selects.push(s);$('options').append(el('label',title),s)
+ }
+ show()
+}
+pages.forEach(([name],k)=>{const b=el('button',name);b.onclick=()=>openTab(k);$('tabs').append(b)});
+function step(d){const s=selects[Math.min(1,selects.length-1)];s.selectedIndex=(s.selectedIndex+d+s.length)%s.length;show()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);openTab(0)
+</script>
+</html>

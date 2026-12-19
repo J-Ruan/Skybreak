@@ -1,0 +1,584 @@
+{
+  "sha256": "637a1f9be1220748870ca549308da1446cee4f421df9765201830f599832d106",
+  "quality": "low",
+  "seed": 41,
+  "views": [
+    {
+      "id": 2,
+      "name": "AKM",
+      "pose": "hip",
+      "mode": 2,
+      "ammo": 30,
+      "mag": 30,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0,
+      "time": 0.6000000000000003,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "02-hip.jpg",
+      "sha256": "996fa3db2e8dfe10facf58d6b6b2ae6f3d76a0d0876f08c4ad897446f83c380a"
+    },
+    {
+      "id": 2,
+      "name": "AKM",
+      "pose": "ads",
+      "mode": 2,
+      "ammo": 30,
+      "mag": 30,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0.9999810515117961,
+      "time": 1.300000000000001,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 58.6445035650399,
+      "size": [
+        960,
+        540
+      ],
+      "file": "02-ads.jpg",
+      "sha256": "36cb74d337dd0977ed33ec710ab2cccefe796b269deec54605aa04da326818b4"
+    },
+    {
+      "id": 2,
+      "name": "AKM",
+      "pose": "partial",
+      "mode": 2,
+      "ammo": 0,
+      "mag": 30,
+      "chamber": false,
+      "reload": 0.36510256410256386,
+      "aim": 0,
+      "time": 2.6099999999999883,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "02-partial.jpg",
+      "sha256": "7f8225d80fb2ed2c740bf1b3f63138f7167dc1e911dd3754f86c1f7a868db12e"
+    },
+    {
+      "id": 2,
+      "name": "AKM",
+      "pose": "dry-out",
+      "mode": 2,
+      "ammo": 0,
+      "mag": 30,
+      "chamber": false,
+      "reload": 0.36100000000000027,
+      "aim": 0,
+      "time": 4.109999999999957,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "02-dry-out.jpg",
+      "sha256": "7a73b948009a4ec42047fc80587f41b204f0842a000b369234b77b6ed9eb2441"
+    },
+    {
+      "id": 2,
+      "name": "AKM",
+      "pose": "dry-seat",
+      "mode": 2,
+      "ammo": 30,
+      "mag": 30,
+      "chamber": true,
+      "reload": 0.6530000000000005,
+      "aim": 0,
+      "time": 4.839999999999941,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "02-dry-seat.jpg",
+      "sha256": "081c6e7079976b7c353dce66194295aa71b27b18e1997681ace9e85fa5ffe2b9"
+    },
+    {
+      "id": 2,
+      "name": "AKM",
+      "pose": "dry-end",
+      "mode": 2,
+      "ammo": 30,
+      "mag": 30,
+      "chamber": true,
+      "reload": 0.8410000000000006,
+      "aim": 0,
+      "time": 5.309999999999931,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "02-dry-end.jpg",
+      "sha256": "2caaa6cbd8c99654f48103f2b96a1ef508fbb8ebc55aa949ce826123241ae20a"
+    },
+    {
+      "id": 0,
+      "name": "P90",
+      "pose": "hip",
+      "mode": 0,
+      "ammo": 50,
+      "mag": 50,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0,
+      "time": 7.4099999999998865,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "00-hip.jpg",
+      "sha256": "75f29504cc57689e0c5d0bb74021445ec8ff11390eaefa827122439f5b85031b"
+    },
+    {
+      "id": 0,
+      "name": "P90",
+      "pose": "ads",
+      "mode": 0,
+      "ammo": 50,
+      "mag": 50,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0.9999977916298738,
+      "time": 8.109999999999872,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 57.25175763879133,
+      "size": [
+        960,
+        540
+      ],
+      "file": "00-ads.jpg",
+      "sha256": "f14076be35e9431f952ede978bfad81868f6d0448bbdbae00e10d34b05c997f2"
+    },
+    {
+      "id": 0,
+      "name": "P90",
+      "pose": "partial",
+      "mode": 0,
+      "ammo": 0,
+      "mag": 50,
+      "chamber": false,
+      "reload": 0.3627216117216116,
+      "aim": 0,
+      "time": 9.499999999999842,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "00-partial.jpg",
+      "sha256": "e878ac1287586773e947e0d3bfac9013d4a36da1fa9c36d613d6f7576e961e23"
+    },
+    {
+      "id": 0,
+      "name": "P90",
+      "pose": "dry-out",
+      "mode": 0,
+      "ammo": 0,
+      "mag": 50,
+      "chamber": false,
+      "reload": 0.36171428571428493,
+      "aim": 0,
+      "time": 11.109999999999808,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "00-dry-out.jpg",
+      "sha256": "529904f7eb02aac4641fef26dac39984edce569b5a2df40b09be01bb4846ecd0"
+    },
+    {
+      "id": 0,
+      "name": "P90",
+      "pose": "dry-seat",
+      "mode": 0,
+      "ammo": 50,
+      "mag": 50,
+      "chamber": true,
+      "reload": 0.6509999999999982,
+      "aim": 0,
+      "time": 11.91999999999979,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "00-dry-seat.jpg",
+      "sha256": "55fd574f7f13c04725b20c7c68b1faefb133ea84d9b95b0fbb099b939928fada"
+    },
+    {
+      "id": 0,
+      "name": "P90",
+      "pose": "dry-end",
+      "mode": 0,
+      "ammo": 50,
+      "mag": 50,
+      "chamber": true,
+      "reload": 0.8402857142857119,
+      "aim": 0,
+      "time": 12.449999999999779,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "00-dry-end.jpg",
+      "sha256": "d4f4264541747c46a8eb38d6dadd32b66fbcdc4114c5fb106a9e2f80dad8efa8"
+    },
+    {
+      "id": 4,
+      "name": "M249",
+      "pose": "hip",
+      "mode": 4,
+      "ammo": 75,
+      "mag": 75,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0,
+      "time": 14.549999999999734,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "04-hip.jpg",
+      "sha256": "0331f9982f58fd1efc0b13c8625068af74094d01e9f43120cc683fdb2a811cd1"
+    },
+    {
+      "id": 4,
+      "name": "M249",
+      "pose": "ads",
+      "mode": 4,
+      "ammo": 75,
+      "mag": 75,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0.9997934253035557,
+      "time": 15.24999999999972,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 56.78964270594032,
+      "size": [
+        960,
+        540
+      ],
+      "file": "04-ads.jpg",
+      "sha256": "d18ef63301a99f88c2ca374655c41e4333e3c40f4f171a3525010e7a67dfc6df"
+    },
+    {
+      "id": 4,
+      "name": "M249",
+      "pose": "partial",
+      "mode": 4,
+      "ammo": 0,
+      "mag": 75,
+      "chamber": false,
+      "reload": 0.3605317725752511,
+      "aim": 0,
+      "time": 17.13999999999988,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "04-partial.jpg",
+      "sha256": "d257263d559f88a4883c41f35db0a3a5721ea131abb7b8bbea22ce3654168a33"
+    },
+    {
+      "id": 4,
+      "name": "M249",
+      "pose": "dry-out",
+      "mode": 4,
+      "ammo": 0,
+      "mag": 75,
+      "chamber": false,
+      "reload": 0.36186956521739,
+      "aim": 0,
+      "time": 19.400000000000233,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "04-dry-out.jpg",
+      "sha256": "646279a13b1e82a6f73ff986a3481e03cee24a0d67c5690655d146f123df5fa6"
+    },
+    {
+      "id": 4,
+      "name": "M249",
+      "pose": "dry-seat",
+      "mode": 4,
+      "ammo": 75,
+      "mag": 75,
+      "chamber": true,
+      "reload": 0.650999999999997,
+      "aim": 0,
+      "time": 20.73000000000044,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "04-dry-seat.jpg",
+      "sha256": "8a58e8f0f532a79b87d17f78ef7de942a0f7cbe2fcb84c473908177a640761d8"
+    },
+    {
+      "id": 4,
+      "name": "M249",
+      "pose": "dry-end",
+      "mode": 4,
+      "ammo": 75,
+      "mag": 75,
+      "chamber": true,
+      "reload": 0.8401304347826046,
+      "aim": 0,
+      "time": 21.600000000000577,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "04-dry-end.jpg",
+      "sha256": "d59505b07e2306ca4ddf3211a059f33cfb708fc2494517993c20be093997e2c1"
+    },
+    {
+      "id": 10,
+      "name": "M24",
+      "pose": "hip",
+      "mode": 10,
+      "ammo": 5,
+      "mag": 5,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0,
+      "time": 23.700000000000905,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "10-hip.jpg",
+      "sha256": "c9e1c85f6a9e3037e8baae4ac37d8464bcd5bdc5efe748cd9ff921dbbb706d19"
+    },
+    {
+      "id": 10,
+      "name": "M24",
+      "pose": "ads",
+      "mode": 10,
+      "ammo": 5,
+      "mag": 5,
+      "chamber": false,
+      "reload": 0,
+      "aim": 0.9999458937798411,
+      "time": 24.400000000001015,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 43.3269257709126,
+      "size": [
+        960,
+        540
+      ],
+      "file": "10-ads.jpg",
+      "sha256": "c6a0ea93636bdd79e7b12babd8e55953b97567c229db8701d190555fc80af967"
+    },
+    {
+      "id": 10,
+      "name": "M24",
+      "pose": "partial",
+      "mode": 10,
+      "ammo": 0,
+      "mag": 5,
+      "chamber": false,
+      "reload": 0.36087404408456975,
+      "aim": 0,
+      "time": 25.800000000001234,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "10-partial.jpg",
+      "sha256": "27245ef730995e7fa7e889fde4901f2dc330870b4cefc2881d41cb2be1fcad7a"
+    },
+    {
+      "id": 10,
+      "name": "M24",
+      "pose": "dry-out",
+      "mode": 10,
+      "ammo": 0,
+      "mag": 5,
+      "chamber": false,
+      "reload": 0.36240350877193045,
+      "aim": 0,
+      "time": 27.43000000000149,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "10-dry-out.jpg",
+      "sha256": "364be9e94268f3abeca8f434f0d88e1fa1f124406e4f5c7ed60d811ae56fe068"
+    },
+    {
+      "id": 10,
+      "name": "M24",
+      "pose": "dry-seat",
+      "mode": 10,
+      "ammo": 5,
+      "mag": 5,
+      "chamber": true,
+      "reload": 0.6501228070175453,
+      "aim": 0,
+      "time": 28.250000000001616,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "10-dry-seat.jpg",
+      "sha256": "f0561054d8476c71e6495cdce2c896ce55b87b3d2416e0e4642aeb4cf2287e55"
+    },
+    {
+      "id": 10,
+      "name": "M24",
+      "pose": "dry-end",
+      "mode": 10,
+      "ammo": 5,
+      "mag": 5,
+      "chamber": true,
+      "reload": 0.8431052631578968,
+      "aim": 0,
+      "time": 28.800000000001702,
+      "eye": [
+        0,
+        1.72,
+        10
+      ],
+      "fov": 67,
+      "size": [
+        960,
+        540
+      ],
+      "file": "10-dry-end.jpg",
+      "sha256": "856d9e274cc6a2bba648c9fc80637ce2546cd7859bbb985e289cb7a95a60c138"
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36"
+}

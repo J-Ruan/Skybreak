@@ -50,7 +50,7 @@ def samples():
  print('PASS dual-quality metadata, paired motion and original cue sequences')
 def audit():
  samples()
- for tag in ['team','distance']:movie(media/(tag+'.mp4'))
+ for tag in ['team','distance','duo']:movie(media/(tag+'.mp4'))
  for i in range(15):
   a,b=[gzip.decompress((here/'logs'/'states'/f'{key}-{i:02d}.json.gz').read_bytes()) for key in ['d641b72','candidate']]
   assert a==b and len(a)>10000

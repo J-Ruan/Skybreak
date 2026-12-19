@@ -86,7 +86,12 @@ init="""async()=>{
  window.volley2=(i,mods)=>{
    resetInput();resetGame('range',{seed:41,practice:true,id:i,cfg:{}});
    Object.assign(s.lab,{id:i,cfg:mods?{sight:'dot',muzzle:'brake',grip:'vertical',magazine:'combo'}:{},distance:10,drill:0,infinite:false});
-   resetLab();input.aim=true;advance8(60);window.seed2=1567;
+   if(i===14){
+     const cfg=bench.clean(14,s.lab.cfg);s.lab.id=2;s.lab.cfg={};resetLab();
+     G.slots.side=makeItem('w14',1,cfg);selectSlot('side');advance8(60);
+     if(G.active!=='side'||p.mode!==14)throw Error('side')
+   }else resetLab();
+   input.aim=true;advance8(60);window.seed2=1567;
    const data=[];
    for(const speed of (i===13?[0,1]:[0])){
      if(speed)burstMode();

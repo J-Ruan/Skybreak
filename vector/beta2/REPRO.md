@@ -32,6 +32,7 @@ OLD="$D/base/vector"
 python beta2/rock.py "$D/rock"
 python beta2/states.py "$D/states"
 python beta2/articulation.py
+python beta2/cursors.py
 python beta2/upgrade.py
 python beta2/weather.py "$D/weather"
 python beta2/modes.py
@@ -49,6 +50,7 @@ python beta2/field.py "$D"
 python -u beta2/verify.py --jobs 2 --out "$D/core" core
 python -u beta2/perf.py > "$D/timing.log"
 python beta2/stats.py "$D/timing.log"
+python -u beta2/draws.py > "$D/draws.log"
 ```
 
 计时独占机器运行。拍摄脚本不同时运行。可用 `python beta2/perf.py --case d641b72 --high bridge` 单独复查。带 `--probe` 的短测试只作调试。计时截图写至当前目录 timing-photos。正式归档时将其复制到 beta2/timing-photos，并在整理媒体后用 `python beta2/pack_review.py` 构建离线包。归档版清单已固定，个人重采数据单独保存。

@@ -73,7 +73,19 @@ def audit():
   for path in z.namelist():assert z.read(path)==(here/path).read_bytes()
  with (here/'checklist.csv').open(encoding='utf-8-sig') as f:
   checks=list(csv.reader(f))[1:]
- assert len(checks)>=246 and all(row[3] in ('通过','失败','未测','不适用') and row[6] for row in checks)
+ assert len(checks)==246 and all(row[3] in ('通过','失败','未测','不适用') and row[6] for row in checks)
+ for row in checks:
+  for path in row[6].split(' | '):assert (here/path).is_file(),path
+ results=(here/'logs/core/status.tsv').read_text().splitlines()
+ assert len(results)==len(set(results))==76
+ for result in results:
+  key,code,status=result.split()
+  assert code=='0' and status=='PASS' and (here/'logs/core'/(key+'.log')).stat().st_size>0,key
+ assert release in (here/'logs/core.log').read_text()
+ assert len(list((here/'timing-photos').glob('*.jpg')))==28
+ assert len(list((here/'media/stage').glob('*.jpg')))==44
+ assert len(list((here/'media/weather').glob('*.jpg')))==12
+ assert 'PASS review navigation' in (here/'logs/player.log').read_text()
  subprocess.run([sys.executable,here/'stats.py',here/'logs'/'timing.log'],check=True,stdout=subprocess.DEVNULL)
  print('PASS release evidence',release)
 if __name__=='__main__':audit()

@@ -7,11 +7,16 @@ here=Path(__file__).resolve().parent
 names=dict(port='港区前行',room='室内暴雨',bridge='桥面',range='靶场开镜',hall='售票厅交火',lobby='大厅近景')
 groups=defaultdict(dict)
 release=(here/'SHA256SUMS').read_text().split()[0]
+refs={'d641b72':'f49b620a6a5885a3e663a23fca2488024c3b332b9b18e56fc1c053c6df2a009f',
+      'ac77596':'7e52bc6b0f713db0fcc0d5301113341be50afc41b537c538145a2a3f02c5d121',
+      '08654d3':'c8f0c43b297dfc3f298287332914eacde57357e7856730fb00518ff41cc45f95'}
+expected={('d641b72',q,tag) for q in ('low','high') for tag in names}
+expected.update([('ac77596','high','room'),('08654d3','high','port')])
 for path in map(Path,[s for s in sys.argv[1:] if s!='--partial']):
  for line in path.read_text().splitlines():
   if line.startswith('COMPARE '):
    _,ref,old,new=line.split()
-   assert new==release
+   assert new==release and old==refs[ref]
   if not line.startswith('DATA '):continue
   _,q,tag,k,raw=line.split(' ',4)
   a,b=json.loads(raw)
@@ -35,7 +40,7 @@ def evaluate(key):
  passed=all(v<=b for v,b in zip(rates,budget))
  return before,after,rates,budget,passed
 if __name__=='__main__':
- if '--partial' not in sys.argv:assert len(groups)==14
+ if '--partial' not in sys.argv:assert set(groups)==expected,expected^set(groups)
  labels=lambda key:[key[0],names[key[2]],'流畅' if key[1]=='low' else '高']
  def row(*values):print('| '+' | '.join(map(str,values))+' |')
  def heading(*labels):

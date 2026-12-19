@@ -12,9 +12,11 @@
 | --- | --- |
 | ![原版](vector/beta2/media/before-high/02-dry-out.jpg) | ![候选](vector/beta2/media/after-high/02-dry-out.jpg) |
 
-[包校验值](vector/beta2/SHA256SUMS) · [四枪双档图](vector/beta2/media) · [回归日志](vector/beta2/logs/core)
+**[下载离线审片室](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/beta2/review.zip)** · [逐枪、逐人对照](vector/beta2/VISUAL.md) · [完整评审报告](vector/beta2/REPORT.md) · [246 项验收表](vector/beta2/checklist.csv) · [回归记录](vector/beta2/RESULTS.md) · [同机性能和预算](vector/beta2/PERF.md) · [复验命令](vector/beta2/REPRO.md) · [包校验值](vector/beta2/SHA256SUMS) · [交接](vector/beta2/NEXT.md)
 
-当前提交提供评审游戏和原始录像。同机性能测试与审片包归档仍在进行。请在 vector 目录运行 `python beta2/verify.py --package` 核验游戏。
+审片包解压后打开 review.html，可同步播放、慢放和逐帧对照。四枪使用浏览器键鼠输入，画面与原声按同一模拟时钟采集。人物演示含布置机位的 AI 交火和受控动作。完整历史克隆后，在 vector 目录运行 `python beta2/verify.py` 核验包与证据。
+
+本轮按**条件评审**交付。76 项继承回归通过，12 组相对 Beta 1.5 的建议性能预算全部通过。历史对照中，港区高画质通过，室内暴雨高画质相对 Beta 1 中位帧耗增加 12.37%，超出 10% 目标。托管浏览器拦截 file 协议，解压后离线内存加载通过。
 
 ---
 

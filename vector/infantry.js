@@ -662,7 +662,7 @@
   function reduced(geometry,tier){
     const entry=reductions.get(geometry);
     if(!entry||!tier)return geometry;
-    return entry[tier]||=batch(entry.draw,tier)
+    return entry[tier]||=sceneryObjects(()=>batch(entry.draw,tier))
   }
   function uniform(draw){
     const g=batch(draw);reductions.set(g,{draw});return g

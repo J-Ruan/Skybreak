@@ -3,8 +3,20 @@
 window.createRig = function createRig(){
   const T=THREE, {sin,cos,PI,min,max,abs,pow}=Math, tau=PI*2;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,16/9,.145,6);
+  // Remember which new nodes used the art stream at construction.
+  // Object3D.clone also allocates UUIDs, even for shared geometry.
+  const visualNodes=new WeakSet();
+  function remember(o){
+    if(rendererMath.random!==Math.random)visualNodes.add(o);
+    return o
+  }
+  function copyPart(src){
+    const copy=visualNodes.has(src)?sceneryObjects(()=>src.clone(false)):src.clone(false);
+    for(const child of src.children)copy.add(copyPart(child));
+    return copy
+  }
   function group(parent,x=0,y=0,z=0){
-    const g=new T.Group();parent.add(g);g.position.set(x,y,z);return g
+    const g=remember(new T.Group());parent.add(g);g.position.set(x,y,z);return g
   }
   const carrier=group(scene),root=group(carrier),unit=group(root),hand=group(root);
   const light=new T.Color(0x22deff),hot=new T.Color(0xff6a1a);
@@ -14,7 +26,7 @@ window.createRig = function createRig(){
   const bounce=new T.PointLight(0x20dfff,.012,.32,1.8);
   scene.add(hemi,sun,rim);bounce.position.set(0,.172,-.025);unit.add(bounce);
   function mesh(parent,geo,material,x=0,y=0,z=0){
-    const obj=new T.Mesh(geo,material);obj.position.set(x,y,z);parent.add(obj);return obj
+    const obj=remember(new T.Mesh(geo,material));obj.position.set(x,y,z);parent.add(obj);return obj
   }
   function canvas(w,h){
     const image=document.createElement('canvas');image.width=w;image.height=h;
@@ -753,7 +765,7 @@ window.createRig = function createRig(){
   function carryModel(id,cfg){
     const arm=weapon(id),previous=arm.key?JSON.parse(arm.key):{};
     const {g,mag,action,feed}=customize(id,cfg);
-    const copy=g.clone();copy.visible=true;
+    const copy=copyPart(g);copy.visible=true;
     const at=n=>copy.children[g.children.indexOf(n)];
     if(at(mag)){at(mag).position.set(0,0,0);at(mag).rotation.set(0,0,0)}
     if(arm.stack)at(mag).children[mag.children.indexOf(arm.stack)].visible=true;
@@ -770,7 +782,7 @@ window.createRig = function createRig(){
     if(arm.skin||previous.skin)for(const n of arm.body){
       if(!n.geometry.attributes.finish)continue;
       n.coats||=new Map();
-      if(!n.coats.has(arm.skin))n.coats.set(arm.skin,n.geometry.clone());
+      if(!n.coats.has(arm.skin))n.coats.set(arm.skin,visualNodes.has(n)?sceneryObjects(()=>n.geometry.clone()):n.geometry.clone());
       at(n).geometry=n.coats.get(arm.skin)
     }
     copy.traverse(o=>{if(o.material===lite)o.material=metal});

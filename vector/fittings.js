@@ -95,7 +95,8 @@ function buildFitting(id,arm,key,t){
       const v=bounds.getCenter(new V()),size=bounds.getSize(new V()),top=id===0;
       const y=top?.074:bounds.min.y;
       if(top){
-        for(const sign of [-1,1])box(sign*.089,y,.323,.012,.068,.09,ink);
+        box(-.089,y,.323,.012,.068,.09,ink);
+        sceneryObjects(()=>box(.089,y,.323,.012,.068,.09,ink));
         box(0,.102,.327,.18,.01,.067,orange);
         finish();return obj
       }

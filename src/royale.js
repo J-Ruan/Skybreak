@@ -94,16 +94,16 @@ function royale9(m){
       if(slot){
         const prev=a[slot];
         if(prev&&(slot==='side'||d.max&&prev.hp>=o.hp||slot==='main'&&(weapon||u.id&&u.mag+u.stock>10))||
-          burden('kg',bag,a)-itemCost(prev)+itemCost(o)>40){spare.push(o);continue}
+          burden('kg',bag,a)-itemCost(prev)+itemCost(o)>40.00001){spare.push(o);continue}
         if(prev)spare.push(prev);a[slot]=o;
         if(slot==='main'){weapon=true;if(!u.id)G.active='main';u.reload=0}
       }else{
-        if(burden('kg',bag,a)+itemCost(o)>40||!applyBag(bag,o)){spare.push(o);continue}
+        if(burden('kg',bag,a)+itemCost(o)>40.00001||!applyBag(bag,o)){spare.push(o);continue}
       }
       got++
     }
+    if(!got){if(!u.id)notice('背包已满、超重或装备未提升');return false}
     q.items=spare;describe(q);q.mesh.visible=!!spare.length;
-    if(!got){if(!u.id)notice('没有可装入或更好的装备');return false}
     pack(u);
     if(!u.id){notice('拾取 '+got+' 件　·　'+G.kg.toFixed(1)+' kg');Sound.cue('ping')}
     return true

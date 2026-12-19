@@ -262,7 +262,19 @@ function defuse9(m){
     if(b.task){
       const u=b.task.u;
       if(!allowed(u)||b.task.origin.distanceTo(u.pos)>.58)cancel('invalid');
-      else if(u.id&&manual)cancel('player');
+      else if(u.id&&manual){
+        // Progress begins at the start of the input tick. The original
+        // operator owns a legal completion, including this very tick.
+        if(b.task.end<m.deadline-1e-8&&
+          (b.task.end<=s.time+1e-8||s.time-dt+(m.armed?5:3)>=m.deadline-1e-8)){
+          m.used=true;
+          if(!b.task.warned){
+            b.task.warned=true;
+            m.radio={name:'小队',text:'队友解除中 · 接管时间不足',until:s.time+1.6};
+            m.radioAt=s.time+1.25;m.audit?.('protected',u,b.task.end,m.deadline)
+          }
+        }else cancel('player')
+      }
       else if(u.id&&!willing(u,dt,true))cancel('threat')
     }
     if(!b.task){
@@ -303,6 +315,7 @@ function defuse9(m){
     m.history.push([m.attack,win,why,round(s.time-m.go),me.budget,me.cash]);m.switched=false;
     m.audit?.('verdict',null,why);
     m.radio=m.order=null;b.lead=null;
+    m.sounds.length=0;
     for(const v of players)v.pulse=v.memory=v.focus=v.assignment=null;
     b.state='done';b.task=b.owner=null;flights.length=0;
     notice((win?'本回合失利':'本回合胜利')+' · '+reasons9[why],5);

@@ -121,6 +121,9 @@ const reserveOf=(key,bag=G.bag)=>bag.reduce((n,o)=>n+(o?.key===key?o.n:0),0);
 const totalBoost=()=>s.boosts.filter(n=>n===2).length;
 function refreshGear(){
   if(!s.tactical)return;
+  if(s.match?.wide&&!s.match.me.dead){
+    s.match.me.bag=G.bag;s.match.me.slots=G.slots
+  }
   const w=activeGun();
   p.mode=def(w).gun;p.rapid=w.rapid;
   G.stats=derive(p.mode,configOf(w),totalBoost());
@@ -131,16 +134,21 @@ function refreshGear(){
 }
 const wield=()=>s.tactical?G.stats:G.arcade[p.mode];
 function applyBag(bag,incoming){
+  // Do not mutate any partially filled stacks until the remainder fits.
+  const staged=[];
   let n=incoming.n;
   for(let i=0;i<bag.length&&n;i++){
     const o=bag[i];
     if(!o||!combineItems(o,incoming)||o.n===def(o).stack)continue;
     const amount=min(n,def(o).stack-o.n);
-    bag[i]={...o,n:o.n+amount};n-=amount
+    staged.push([i,{...o,n:o.n+amount}]);n-=amount
   }
-  if(!n)return true;
-  const i=bag.indexOf(null);if(i<0)return false;
-  bag[i]=n===incoming.n?incoming:{...incoming,n};return true
+  if(n){
+    const i=bag.indexOf(null);if(i<0)return false;
+    bag[i]=n===incoming.n?incoming:{...incoming,n}
+  }
+  for(const [i,o] of staged)bag[i]=o;
+  return true
 }
 function stow(o){
   const copy=G.bag.slice();

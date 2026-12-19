@@ -4,7 +4,7 @@ function begin9(mode,opts){
   const seed=opts.seed??crypto.getRandomValues(new Uint32Array(1))[0];
   const players=Array.from({length:n},(_,id)=>({id,name:teamNames[id]||'猎手 '+(id+1),life:0,side:wide?id:+(id>=5),
     pos:id?new V():p.pos,kills:0,damage:0,loss:0,deaths:0,dead:true,roll:0}));
-  const me=players[0],m=s.match={format,wide,n,seed,players,me,practice:!!opts.practice||opts.seed!=null,feed:[],events:[],bodies:[],observe:0,
+  const me=players[0],m=s.match={format,wide,n,seed,players,me,practice:!!opts.practice||opts.seed!=null,feed:[],events:[],bodies:[],observe:0,sounds:[],soundSerial:0,
     life,hit,tick,step,draw,noise,close,finish,follow,gun,alive:()=>players.filter(u=>!u.dead),rnd:(i,k=0)=>portRand(Math.imul(seed,0x9e3779b9)^Math.imul(k,0x85ebca6b),i)};
   s.level=1;s.total=0;s.advance=false;s.registered=false;
   sortie.init(opts);initLoadout();movementInit();initGear();
@@ -26,7 +26,7 @@ function begin9(mode,opts){
   function life(u,at,yaw,primary=null){
     u.pos.copy(at);
     Object.assign(u,{life:u.life+1,dead:false,hp:100,air:false,heal:0,sense:0,plan:0,path:[],memory:null,expire:0,until:0,focus:null,
-      loud:-5,sound:0,pulse:null,source:null,scan:null,reportAt:0,assignment:null,watch:null,
+      loud:-5,sound:0,heard:m.soundSerial,pulse:null,source:null,scan:null,reportAt:0,assignment:null,watch:null,
       alertUntil:0,late:false,blocked:0,blockedUntil:0,roleGoal:null,taskDelay:0,lastFire:-1,cover:null,checkRoute:0,goal:null,lod:0,fireAt:s.time+.4,hold:0,kg:0,bag:Array(18).fill(null),slots:{head:null,body:null,plate:null,main:null,side:null,second:null}});
     if(u.id){
       spawn('r',at.clone().add(new V(0,1.22,0)));
@@ -158,7 +158,7 @@ function begin9(mode,opts){
     finishPanel(format.name+' · '+result,results9(saved)+(saved.practice?'<p>练习 · 不计入档案</p>':dossier.summary(saved))+btn('menu','返回基地',true))
   }
   function close(){
-    m.world?.close();document.body.classList.remove('battle9');$('#commands9')?.remove();$('#roadSign').hidden=true
+    m.sounds.length=0;m.world?.close();document.body.classList.remove('battle9');$('#commands9')?.remove();$('#roadSign').hidden=true
   }
 }
 
@@ -166,7 +166,10 @@ function begin9(mode,opts){
 // never reconstructed from a moving actor when a listener next thinks.
 function sound9(m,u,o,r,kind){
   u.loud=s.time;u.sound=r;
-  u.pulse={at:s.time,pos:point9(round(o.x/4)*4,round(o.z/4)*4),r,kind}
+  u.pulse={id:++m.soundSerial,actor:u.id,life:u.life,at:s.time,pos:point9(round(o.x/4)*4,round(o.z/4)*4),r,kind};
+  m.sounds.push(u.pulse);
+  // Retain one slow (540 + 44 ms) scan plus one 50 ms brain tick.
+  while(m.sounds.length>128||s.time-m.sounds[0].at>.66)m.sounds.shift()
 }
 function clue9(m,u,pos,source,confidence,ttl,when=s.time){
   if(source!=='sight'&&u.expire>s.time&&u.confidence*(u.expire-s.time)/u.ttl>confidence)return;
@@ -194,14 +197,23 @@ function sense9(m,u,rand){
     u.source=u.memory=null;u.plan=0
   }
   if(s.time<u.sense)return;
-  const last=u.scan??-1;u.scan=s.time;
+  u.scan=s.time;
   u.sense=s.time+[.135,.28,.54][u.lod]+rand()*.044;
   let dist=Infinity,target;
+  if(u.heard!==m.soundSerial){
+    for(const a of m.sounds){
+      if(a.id<=u.heard||s.time-a.at>.66)continue;
+      const v=m.players[a.actor];
+      if(v.side===u.side||v.life!==a.life||v.dead)continue;
+      if(range(a.pos,u.pos)<a.r*(1-s.climate.rain*.4)){
+        m.audit?.('heard',u,a.id,a.kind,a.pos.toArray(),a.at);
+        clue9(m,u,a.pos,a.kind,.46,2.5,a.at)
+      }
+    }
+    u.heard=m.soundSerial
+  }
   for(const v of m.players){
     if(v.side===u.side)continue;
-    const a=v.pulse;
-    if(a&&a.at>last&&s.time-a.at<.34&&range(a.pos,u.pos)<a.r*(1-s.climate.rain*.4))
-      clue9(m,u,a.pos,a.kind,.46,2.5,a.at);
     if(v.dead||v.air)continue;
     const x=v.pos.x-u.pos.x,z=v.pos.z-u.pos.z,d=sqrt(x*x+z*z);
     if(d>=dist||d>104||d>=6&&x*sin(e.facing)+z*cos(e.facing)<=d*.18)continue;
@@ -235,8 +247,9 @@ function think9(m,u,dt){
   u.lod=!m.wide||u.focus||u.expire>s.time?0:u.urgent||u.hp<65?1:2;
   e.flash=max(0,e.flash-dt);e.age+=dt;
   sense9(m,u,rand);
-  const target=u.focus,aim=u.expire>s.time?u.memory:null,g=u.stats;
+  const target=u.focus,aim=u.expire>s.time?u.memory:null;
   if(!u.mag&&u.stock){
+    const g=u.stats;
     if(!u.reload){u.reload=s.time+g.load;u.plan=0}
     if(u.reload<=s.time){
       u.mag=min(g.mag,u.stock);u.stock-=u.mag;u.reload=0;
@@ -248,6 +261,7 @@ function think9(m,u,dt){
     }
   }
   if(!u.mag&&!u.stock&&u.weapon!==14)m.fallback(u);
+  const g=u.stats; // after fallback, snapshot exactly the weapon being debited
   if(target&&aim&&!u.hold&&!u.heal&&s.time>=u.fireAt&&u.mag){
     const origin=e.pos.clone(),delta=aim.clone().sub(origin);
     delta.y+=u.height;

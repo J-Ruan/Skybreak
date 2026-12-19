@@ -6,13 +6,21 @@
 
 这次重做了掌背、虎口、指节和护具。换弯匣时手指先张开，再沿弹匣弧度合拢。机枪换弹改为托底。大厅 17 句改用离线合成普通话，去掉原来的电台滤波。[五组新旧试听](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/compare.wav) 每组先旧后新，另有 [新版全部台词](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/after.m4a)。
 
+**[下载离线审片包](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/review.zip)**　[换弹双画面](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/reload.mp4) · [87 号岩石侧移](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/87.mp4) · [室内暴雨转身](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/room.mp4)
+
+解压审片包后打开 review.html。左侧为首次评审版，右侧为修订版。可逐帧播放、切换枪械和姿势，也可试听大厅对白。
+
+| AKM 空仓换弹 · 首次评审 | 本次修订 |
+| --- | --- |
+| ![原版](fin/media/before-high/02-dry-out.jpg) | ![新手套](fin/media/after-high/02-dry-out.jpg) |
+
 [AKM 连续实录](https://github.com/J-Ruan/test1/raw/refs/heads/skybreak-beta-2-review/vector/fin/media/film/02.mp4) · [87 号岩石和弹道复测](fin/logs/rock.log) · [双门可见性检查](fin/logs/aperture.log) · [手部接触数据](fin/logs/after-contact.log)
 
 | 旧版 Beta 2 | 本次修订 |
 | --- | --- |
 | ![原岩石](fin/rock/before-87.jpg) | ![修订岩石](fin/rock/after-87.jpg) |
 
-87 号岩石的原弹道停点不变，正面指定射线的可见面误差从 1.209 米收至 0.85 毫米。高画质室内只剔除墙后不可见的部分静态物件。**本页先行提供试玩，正式性能对照、其他枪械视频与回归结果仍在复验。** 下方首次评审成绩只适用于旧包。
+87 号岩石的原弹道停点不变，正面指定射线的可见面误差从 1.209 米收至 0.85 毫米。高画质室内只剔除墙后不可见的部分静态物件。**正式性能对照与专项回归仍在复验。** 下方首次评审成绩只适用于旧包。
 
 ---
 

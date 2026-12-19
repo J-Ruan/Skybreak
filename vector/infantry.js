@@ -11,7 +11,7 @@
   const crimson=[0xab1822,.07],wine=[0x671622,.15],gold=[0xffbf51,.68],guard=[0x444e60,.46],
     wire=[0x85bcc4,.6],beacon=[0x3fe5ff,1.7];
   let resource;
-  function batch(build){
+  function batch(build,tier=0){
     const xyz=[],index=[],detail=[],normal=[],material=[],shade=[],p=V(),n=V(),c=new T.Color();
     let frame=M();
     function local(x,y,z,rx,ry,rz,draw){
@@ -30,10 +30,11 @@
       }
       for(const k of geom.index.array)index.push(k+start)
     }
-    const ball=new T.SphereGeometry(1,12,8),block=new T.BoxGeometry();
+    const ball=new T.SphereGeometry(1,tier?8:12,tier===2?4:tier?6:8),block=new T.BoxGeometry();
     function pad(m,x,y,z,a,b,d){mesh(ball,m,x,y,z,a,b,d)}
     // Loft horizontal cross sections. The exponent controls squareness.
     function loft(m,profiles,k=.85,count=16,wrinkle=0,pleat=null){
+      if(tier)count=Math.min(count,tier===1?10:6);
       const pos=[],idx=[],pow=x=>Math.sign(x)*abs(x)**k;
       for(let j=0;j<profiles.length;j++){
         const [y,w,d,x=0,z=0]=profiles[j];
@@ -71,19 +72,22 @@
       mesh(geo,m)
     }
     function box(m,x,y,z,w,h,d,b=0){
-      if(!b){mesh(block,m,x,y,z,w,h,d);return}
+      if(tier&&Math.max(w,h,d)<(tier===2?.076:.036))return;
+      if(!b||tier){mesh(block,m,x,y,z,w,h,d);return}
       const a=w/2,t=h/2,l=d/2;
       b=min(a*.84,t*.84,l*.84,b);
       loft(m,[[y-t,a-b,l-b,x,z],[y-t+b,a,l,x,z],[y+t-b,a,l,x,z],[y+t,a-b,l-b,x,z]],.27,12)
     }
     function cyl(m,x,y,z,r,len,axis='z',n=12){
-      const g=new T.CylinderGeometry(r,r,len,n);
+      if(tier&&r<(tier===2?.032:.015)&&len<.084)return;
+      const g=new T.CylinderGeometry(r,r,len,tier?6:n);
       if(axis==='z')g.rotateX(PI/2);
       if(axis==='x')g.rotateZ(PI/2);
       mesh(g,m,x,y,z)
     }
     function hose(m,r,...pts){
-      mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>V(...a))),pts.length*3,r,6),m)
+      if(tier&&r<(tier===2?.021:.01))return;
+      mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>V(...a))),pts.length*(tier?1:3),r,tier?4:6),m)
     }
     function along(a,b,draw){
       const v=V(...b).sub(V(...a)),len=v.length(),prev=frame;
@@ -483,7 +487,11 @@
       pad(body,-.043,.044-.028*i,.045,.047,.018,.054);
       box(rubber,.044,.045-.028*i,.023,.046,.017,.058,.005)
     }
-    pad(body,-.025,.057,-.053,.039,.029,.063)
+    pad(body,-.025,.057,-.053,.039,.029,.063);
+    sceneryObjects(()=>{
+      box(ash,.058,.004,-.011,.026,.093,.064,.008);
+      for(let j=0;j<3;j++)box(iron,.072,.035-j*.032,.008,.013,.023,.045,.004)
+    })
   }
   function carbine({box,pad,cyl,hose,local},role){
     box(rubber,0,-.018,.111,.084,.107,.255,.015);
@@ -595,7 +603,7 @@
     }
     const grain=new T.DataTexture(data,256,256);
     grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.generateMipmaps=true;grain.minFilter=T.LinearMipMapLinearFilter;grain.magFilter=T.LinearFilter;grain.needsUpdate=true;
-    return {hips:batch(hipGear),palm:batch(palm),thigh:batch(thigh),shin:batch(shin),boot:batch(boot),grain}
+    return {hips:uniform(hipGear),palm:uniform(palm),thigh:uniform(thigh),shin:uniform(shin),boot:uniform(boot),grain}
   }
   function armor(grain,role){
     const tint={commander:0x9c9191,engineer:0xffd596,shield:0xb9d3e7,scout:0x98d7e6,sniper:0xd4e58b,medic:0xc9ffff,heavy:0xf9d1bb};
@@ -638,7 +646,8 @@
           vec3 c=grain*(vec3(.57,.68,.83)+n.y*.42+warm*top*1.52);
           c+=mix(vec3(.17,.27,.34),warm*.46,top)*edge*(.18+metal)*(.39+.93*tex.r);
           c+=warm*pow(spec,6.+57.*metal)*(.042+.86*metal);
-          c*=shadow*shadow;
+          c*=shadow*(.67+.33*shadow);
+          c+=edge*vec3(.035,.051,.063)*(.52+metal);
           c+=vec3(1.,.26,.1)*flash*.59;
           if(F.w>1.5)c=F.rgb*(1.48+warning*3.);
           c=mix(c,vec3(.36,.43,.49),1.-exp(-.00014*dist*dist));
@@ -647,14 +656,25 @@
         }`
     })
   }
+  // A tier is shared between every instance of the same uniform. Keep
+  // the complete skeleton at every distance, downsample only its surfaces.
+  const reductions=new WeakMap();
+  function reduced(geometry,tier){
+    const entry=reductions.get(geometry);
+    if(!entry||!tier)return geometry;
+    return entry[tier]||=batch(entry.draw,tier)
+  }
+  function uniform(draw){
+    const g=batch(draw);reductions.set(g,{draw});return g
+  }
   const kits=new Map(),clamp=(v,a=0,b=1)=>min(b,max(a,v));
   const extend=v=>{v=clamp(v);return v*v*(3-2*v)};
   function loadout(role){
     if(!kits.has(role)){
       const result={};
       for(const build of [torso,helmet,carbine,magazine,upperArm,lowerArm])
-        result[build.name]=batch(tools=>build(tools,role));
-      if(role==='shield')result.shield=batch(riotShield);
+        result[build.name]=uniform(tools=>build(tools,role));
+      if(role==='shield')result.shield=uniform(riotShield);
       kits.set(role,result)
     }
     return kits.get(role)
@@ -669,8 +689,10 @@
     const bone=(name,parent,x=0,y=0,z=0)=>{
       const j=new T.Bone();j.name=name;parent.add(j);j.position.set(x,y,z);return j
     };
+    const garment=[];
     function part(parent,shape,side=1){
-      const m=new T.Mesh(shape,mat);parent.add(m);m.scale.x=side
+      const m=new T.Mesh(shape,mat);parent.add(m);m.scale.x=side;
+      if(operator<0&&shape!==rig.carbine&&shape!==rig.magazine)garment.push([m,shape])
     }
     const heavy=role==='heavy',sniper=role==='sniper';
     const pelvis=bone('pelvis',root),spine=bone('spine',pelvis),chest=bone('chest',spine,0,.266,.042);
@@ -696,6 +718,10 @@
       arms.push({shoulder,elbow,wrist,k})
     }
     const baseGun=gun.children.find(n=>n.isMesh);
+    const field=operator<0?sceneryObjects(()=>fieldArms.attach(T,batch,role,gun,mag,muzzle,baseGun,mat,tier=>{
+      for(const [mesh,shape] of garment)mesh.geometry=reduced(shape,tier)
+    })):null;
+    if(field)root.userData.field=field.info;
     let carry=null,animateFace;
     if(operator>=0){
       fitUniform(root,operator,batch,part,mat);
@@ -725,6 +751,7 @@
     function reach(arm,pull,run){
       const {shoulder,elbow,wrist,k}=arm;
       if(carry)target.copy(k<0?carry.right:carry.left);
+      else if(field)target.copy(k<0?field.info.right:field.info.left);
       else if(k<0)target.set(-.023,-.087,.232);
       else target.set(.023+(.021+mag.position.x)*pull,-.066+(mag.position.y-.028)*pull,.59+(mag.position.z-.59)*pull);
       target.applyQuaternion(gun.quaternion).add(gun.position);
@@ -740,7 +767,8 @@
       q.setFromUnitVectors(down,dir.multiplyScalar(d).sub(bend).normalize());
       elbow.quaternion.copy(shoulder.quaternion).invert().multiply(q);
       wrist.quaternion.copy(q).invert().multiply(gun.quaternion);
-      if(k>0)wrist.rotation.z-=pull*.32
+      if(k>0)wrist.rotation.z-=pull*.32;
+      if(field&&k>0&&!shield?.visible)wrist.rotation.x+=(field.info.id===0?-.42:.29)*pull
     }
     let last=-1,prev=0,energy=0,gait=0,gaitPhase=0,ammo;
     const cloth=mat.uniforms.roleTint.value,original=cloth.clone();
@@ -759,20 +787,27 @@
       }
       const recycle=t<last||stride<gaitPhase;
       if(recycle){energy=0;prev=0;gait=0}
-      const dt=min(.12,max(.001,t-last)),shot=!recycle&&(state.ammo!==undefined?state.ammo<ammo:charge<prev&&prev>.75);
+      const changed=state.player&&field&&state.player.weapon!==field.info.id;
+      const dt=min(.12,max(.001,t-last)),shot=!recycle&&!changed&&!state.reload&&(state.ammo!==undefined?state.ammo<ammo:charge<prev&&prev>.75);
+      if(changed)energy=0;
       ammo=state.ammo;
       last=t;prev=charge;energy=shot?1:max(0,energy-12*dt);
-      const cycle=3.52*stride;
+      // The operation controller stores 2.33 stride units per metre.
+      const metres=state.player?.stats?stride/2.33:stride;
+      const cycle=3.52*metres;
       gait+=(clamp((stride-gaitPhase)/dt*.37)-gait)*min(1,dt*10);
       gaitPhase=stride;
       const death=clamp(state.fall||0),fall=extend((death-.09)/.91);
       const crouch=clamp(state.crouch||0)*(1-fall);
       const lean=clamp(state.lean||0,-1,1)*(1-fall),aim=clamp(state.aimPitch||0,-.86,.97);
       const ready=clamp(state.alert??1),run=(state.sprint?1:0)*gait*(1-fall);
-      const reload=clamp(state.reload||0);
+      const dead=hp<=0||death>0||state.player?.dead;
+      if(dead)energy=0;
+      const u=state.player;
+      const reload=dead?0:clamp(u?.stats&&u.reload?1-(u.reload-s.time)/u.stats.load:state.reload||0);
       const lower=extend(reload/.21)*(1-extend((reload-.69)/.3));
       const pull=extend((reload-.03)/.19)*(1-extend((reload-.58)/.25));
-      const detach=extend((reload-.22)/.16)*(1-extend((reload-.42)/.18));
+
       const walk=gait*(1-fall);
       const bob=((.022+.016*run)*cos(2*cycle)-.039)*walk;
       const sway=sin(cycle)*walk;
@@ -815,8 +850,7 @@
         shield.rotation.set(-.05-.063*fall-.144*crouch,.032+.29*sin(Math.PI*lowered),-.064*lean+.244*fall);
         if(shield.visible){gun.position.x-=.18;gun.position.y+=.056;gun.rotation.y=.058+.042*lower}
       }
-      mag.position.set(.036*detach,-.056-.308*detach,.371+.039*detach);
-      mag.rotation.set(-.29*detach,0,.25*detach);
+
       if(carry){
         const a=state.inspect||0,m=state.depart||0,w=sin(t*.93+operator),v=sin(t*1.94+operator);
         const look=[.12,.26,.14,.10,.15,.21,.19,.08][operator]*sin(t*.69+operator);
@@ -837,10 +871,24 @@
           head.rotation.y-=tilt*.62;head.rotation.z-=tilt*.42
         }
         lens.visible=false
-      }else{
-        const g=state.player&&guns[state.player.weapon];
-        baseGun.scale.z=!g?1:g.scope?1.32:g.heavy?1.16:g.kind==='冲锋枪'?.76:1;
-        mag.scale.set(g?.heavy?2.3:1,g?.heavy?1.3:1,g?.heavy?1.6:1)
+      }else if(field){
+        const distance=state.pos&&camera?state.pos.distanceTo(camera.position)*(camera.fov/67):0;
+        field.update(state,distance,reload,energy,dt,dead);
+        // Shoulder contact first. Bring the fore-end inward only when a
+        // long stock, a bank or a reload would exceed the forearm span.
+        if(!shield?.visible){
+          const small=field.info.id===14;
+          if(field.info.id===0){
+            gun.position.y-=.118*lower;
+            gun.position.z+=.071*lower
+          }
+          gun.position.z+=small?.077:0;
+          gun.position.x+=small?.062:0;
+          const shoulder=arms[1].shoulder.position;
+          dir.copy(field.info.left).applyQuaternion(gun.quaternion).add(gun.position).sub(shoulder);
+          const reach=dir.length();
+          if(reach>.697)gun.position.addScaledVector(dir,(.697-reach)/reach)
+        }
       }
       for(const arm of arms)reach(arm,pull,run);
       lens.scale.set(.39+charge*.37,.136+charge*.32,1);lens.material.opacity=(.46+.48*charge)*(1-fall);

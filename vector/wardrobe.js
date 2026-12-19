@@ -24,13 +24,19 @@ function fitUniform(root,id,batch,part,mat){
       }
       vec3 warm=vec3(1.,.6,.31),blue=vec3(.38,.76,1.);
       vec3 bounce=vec3(.37,.445,.53)*(.9+.52*n.y);
+      // Softer cloth sheen at grazing angles, a tighter secondary highlight
+      // on the face shield, the radio housings and anodised latches.
+      float weave=1.-smoothstep(.04,.37,gloss);
+      surface*=1.+.078*weave*(grit.g-.55);
       vec3 c=surface*(bounce+vec3(1.,.92,.8)*keyLight*.89+1.96*warm*rim+.85*blue*fill);
       float shine=14.+124.*gloss;
       vec3 reflected=reflect(-v,n);
       c+=vec3(.95,.88,.78)*pow(max(dot(key,reflected),0.),shine)*(.027+.49*gloss);
       c+=(warm*pow(max(dot(sun,reflected),0.),shine)+blue*pow(max(dot(cool,reflected),0.),shine))*(.13+.73*gloss);
       c+=edge*(blue*(.055+.19*fill)+warm*rim*.61)*(.37+gloss);
-      c+=grit.b*gloss*vec3(.18);
+      c+=surface*weave*.32*edge*(.58+fill);
+      c+=vec3(.83,.91,1.)*gloss*gloss*.38*pow(max(reflected.y,0.),54.);
+      c+=grit.b*gloss*vec3(.12);
       c*=shadow*(.52+.48*shadow);
       if(F.w>1.5)c=F.rgb*1.32;
       gl_FragColor=vec4(c,1.);
@@ -49,7 +55,10 @@ function fitUniform(root,id,batch,part,mat){
   tailor(id,(name,build)=>kit.set(name,build));
   const add=(name,f)=>{
     const joint=root.getObjectByName(name);
-    const near=batch(tools=>{f(tools);kit.get(name)?.(tools)});
+    const near=batch(tools=>{
+      f(tools);kit.get(name)?.(tools);
+      sceneryObjects(()=>finishGarment(name,tools))
+    });
     part(joint,near);
     if(near.userData.far)lod.push([joint.children.at(-1),near,near.userData.far])
   };
@@ -57,12 +66,93 @@ function fitUniform(root,id,batch,part,mat){
     for(const [mesh,near,far] of lod)mesh.geometry=close?near:far
   };
   const sides=[-1,1];
+  // Stitch the extras into the same batches and keep faces and ability
+  // equipment intact. Reinforcement shapes follow the individual pattern.
+  function finishGarment(name,{local,loft,box,cyl,hose}){
+    const k=name.endsWith('.L')?1:-1;
+    const steel=[0x697378,.66],binding=[0x242728,.11];
+    if(name==='head'){
+      for(const side of sides){
+        if(id===5&&side<0)continue;
+        const span=id===2?.115:.097;
+        local(side*span,-.019,-.015,.12,0,0,()=>{
+          cyl(binding,side*.022,0,0,.048,.013,'x',18);
+          cyl(steel,side*.03,0,0,.042,.004,'x',18);
+          for(const h of [-1,1])cyl(alloy,.035*side,.029*h,.026,.004,.008,'x',8);
+          hose(tape,.005,[.018*side,.049,-.004],[.04*side,.038,-.017],[.041*side,.029,-.026])
+        });
+        if(id===0||heavy){
+          const x=(heavy?.122:.116)*side;
+          hose(lining,.007,[x,.026,.021],[x*.96,.021,.066],[x*.73,.023,.103],[x*.36,.024,.128]);
+          local(.064*side,.034,.111,-.07,side*.56,0,()=>{
+            box(bolt,0,0,0,.041,.033,.017,.006);
+            box(accent,0,.004,.011,.032,.009,.005);
+            for(const a of sides)cyl(alloy,.011*a,-.006,.011,.003,.007,'z',8)
+          })
+        }
+        if(id===6)local(side*.045,.073,.099,-.58,side*.29,0,()=>{
+          box([0xde9840,.89],0,.019,.026,.064,.004,.003);
+          for(const d of sides)cyl(alloy,d*.036,-.017,.024,.003,.005)
+        })
+      }
+      if(id===7)cyl(bolt,.036,0,.164,.033,.006,'z',20);
+      if(id===3)for(const a of sides)cyl(steel,a*.033,-.106,.135,.006,.009)
+    }
+    if(name==='chest'){
+      // Strap binding, release tabs, overlapping fasteners and ID tape.
+      for(const side of sides){
+        const x=side*.157;
+        local(x,.20,.182,-.37,0,side*.08,()=>{
+          for(const sign of sides){
+            box(thread,.031*sign,.007,.012,.002,.103,.002);
+            box(steel,.025*sign,-.005,.03,.007,.042,.009,.002)
+          }
+          box(tape,0,-.036,.026,.046,.021,.013,.003);
+          box(accent,0,-.038,.034,.028,.006,.003)
+        });
+        hose(vest,.011,[x,.112,.194],[x+.036*side,.21,.156],[x+.025*side,.295,.067],[x,.311,-.02]);
+        for(let j=0;j<3;j++)box(tape,side*.082,.109-j*.032,.21,.075,.015,.006)
+      }
+      const x=[.04,-.079,.063,-.058,.053,-.073,.059,-.055][id];
+      local(x,.121,.213,.01,0,heavy?-.05:.074,()=>{
+        box(binding,0,0,0,.069,.039,.012,.004);
+        for(let j=0;j<3;j++)box(j===0?accent:steel,-.012+j*.008,.009-j*.009,.007,.034,.004,.003)
+      })
+    }
+    if(name.startsWith('shoulder')){
+      const r=slim?.08:heavy?.102:.092;
+      local(k*r*.47,.007,.012,0,k*.36,k*-.22,()=>{
+        loft(lining,[[-.109,r*.76,r*.91],[-.063,r*.84,r*1.12],[.021,r*.87,r],[.072,r*.61,r*.79],[.087,r*.17,r*.22]],.81,12);
+        loft(heavy?steel:vest,[[-.074,r*.83,r*1.15],[-.031,r*.87,r*1.16],[.044,r*.79,r*.98],[.078,r*.58,r*.71],[.093,r*.13,r*.29]],.81,14);
+        for(const sign of sides)cyl(alloy,.043*sign,-.046,r*1.04,.006,.013,'z',8);
+        box(binding,0,-.033,r*1.15,.061,.032,.011,.004);
+        for(let j=0;j<1+id%3;j++)box(accent,0,-.025-.008*j,r*1.21,.041,.005,.005)
+      })
+    }
+    if(name.startsWith('wrist')){
+      for(let j=0;j<3;j++)box(bolt,.056*k,.023-j*.023,.048,.012,.014,.024,.003);
+      box(tape,k*.053,-.011,-.006,.009,.043,.021,.004)
+    }
+    if(name.startsWith('knee')){
+      for(const side of sides){
+        box(binding,.058*side,-.027,.103,.024,.082,.017,.006);
+        box(tape,.057*side,-.036,.115,.014,.039,.006)
+      }
+      box(vest,0,.025,.118,.066,.019,.008,.003);
+      box(accent,0,.026,.123,.037,.005,.003)
+    }
+    if(name.startsWith('ankle')){
+      for(const side of sides)for(let i=0;i<6;i++)local(side*.063,-.096,-.055+.041*i,0,.31*side,0,()=>box(binding,0,0,0,.04,.033,.025));
+      box(dark,0,-.056,.203,.095,.031,.033,.008);
+      box(vest,0,-.08,.22,.074,.008,.005)
+    }
+  }
   // Cut on the bias. Diagonal compression ridges break up the section
   // profile, tapering back to the seam at each end of a sleeve.
   function drape(loft,color,rows,amount=.07,step=.053,seed=id,shape=.87){
     const rings=[];
     for(let j=1;j<rows.length;j++){
-      const a=rows[j-1],b=rows[j],n=Math.ceil((b[0]-a[0])/.007);
+      const a=rows[j-1],b=rows[j],n=Math.ceil((b[0]-a[0])/.009);
       for(let i=0;i<n;i++)rings.push([0,1,2,3,4].map(q=>(a[q]||0)*(1-i/n)+(b[q]||0)*i/n))
     }
     rings.push(rows.at(-1));

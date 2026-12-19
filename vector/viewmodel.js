@@ -341,9 +341,10 @@ window.createRig = function createRig(){
   unit.add(hand);
   function gloves(parent,left){
     let add,pipe,finish;
-    const ball=new T.SphereGeometry(1,13,9);
+    const ball=new T.SphereGeometry(1,10,7);
     const pad=(p,r,c,rot)=>add(ball,...p,c,rot,r);
     function sweep(points,radii,c,n=18,k=12,wrinkle=0){
+      if(k>=18){k=Math.ceil(k*.83);n=Math.ceil(n*.87)}
       const path=new T.CatmullRomCurve3(points.map(p=>V(...p))),shape=new T.TubeGeometry(path,n,1,k);
       const p=shape.attributes.position;
       for(let i=0;i<=n;i++){

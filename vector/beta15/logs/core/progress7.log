@@ -1,4 +1,0 @@
-['PASS 164/33 XP, 350 cap, 14 + K9, 8 crew, 18 feats, all ranks', 26100, {'wins': 3, 'loss': 1, 'draw': 1}]
-['PASS all daily templates, midnight, yesterday, clock rollback, skip days', [2, 0, 4, 5, 3, 1, 6, 7]]
-['PASS same build movement, spread, damage, armor and respawn, assists, pellets, lethal shot and simultaneous death, shop', 5138]
-['PASS zero shot mode finalizers', [['classic', '胜利', 115, 0], ['classic', '战败', 60, 0], ['team', '胜利', 60, 20], ['team', '平局', 20, 5], ['team', '战败', 0, -5]]]

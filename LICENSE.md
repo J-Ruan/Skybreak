@@ -1,0 +1,10 @@
+# 素材与代码许可
+
+这里列出随《破空行动》分发的第三方文件及其许可。仓库尚未为原创部分另行指定开源许可。
+
+- [Three.js](assets/THREE-LICENSE.txt) 用于 3D 渲染。
+- [Russo One](assets/russo-license.txt) 用于游戏字体。
+- [人物模型与贴图](assets/cast/NOTICE.txt) 包含 MakeHuman 的 CC0 素材及来源。
+- [大厅语音](assets/comms/README.md) 使用 Kokoro 模型离线生成。[许可文本](assets/comms/KOKORO-LICENSE.txt) 随素材保留。
+
+各文件按其原许可使用。仓库整理没有更改原有授权范围。

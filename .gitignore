@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+test-output/
+.DS_Store
+Thumbs.db
+.env
+*.bundle
+*.log
+*.mp4
+*.zip
+!dist/Skybreak.zip

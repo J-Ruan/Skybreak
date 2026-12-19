@@ -1,9 +1,0 @@
-0 middleage_asian_male short04 bounds [-0.119 -0.19  -0.135] [0.119 0.125 0.123] 150720
-1 young_caucasian_female ponytail01 bounds [-0.114 -0.191 -0.105] [0.114 0.125 0.13 ] 347684
-2 young_asian_female bob02 bounds [-0.132 -0.193 -0.108] [0.132 0.125 0.119] 503932
-3 middleage_caucasian_male short04 bounds [-0.147 -0.186 -0.128] [0.147 0.125 0.129] 631640
-4 young_african_male short04 bounds [-0.102 -0.183 -0.125] [0.102 0.125 0.124] 758304
-5 young_asian_female short03 bounds [-0.135 -0.198 -0.11 ] [0.135 0.125 0.124] 903956
-6 young_caucasian_male short02 bounds [-0.114 -0.178 -0.12 ] [0.114 0.125 0.124] 996200
-7 middleage_asian_male short01 bounds [-0.139 -0.181 -0.125] [0.139 0.125 0.123] 1101788
-PASS independent rebake, identical 19 WebP maps, buffer and layout

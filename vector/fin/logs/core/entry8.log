@@ -1,7 +1,0 @@
-PASS 1366 768 Enter cover ms 3891.3000000044703 entry to live ms 7795.20000000298
-PASS 390 844 tap cover ms 2848.6999999955297 entry to live ms 5568.4000000059605
-PASS 844 390 double cover ms 3228.89999999851 entry to live ms 7161.89999999851
-PASS 1600 900 Space cover ms 3372.6999999955297 entry to live ms 11116
-['PASS duplicate real previous day & quota failure', 2]
-['PASS double tab, retry, restore x2', 10100, 150]
-PASS in-flight recovery after entry only, two reloads

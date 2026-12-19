@@ -1,0 +1,21 @@
+# Beta 2 经典换弹版 · 验收记录
+
+[当前下载](../../dist/Skybreak.zip) · [校验值](../../dist/SHA256SUMS) · [15 枪录像与帧号表](https://github.com/J-Ruan/test1/tree/skybreak-beta-2/vector/rollback) · [测试说明](../development/README.md)
+
+本次迁移没有修改玩法。重建后的 HTML 为 12,119,142 字节，ZIP 为 7,908,206 字节，均与整理前的经典换弹版逐字节一致。
+
+## 版本区别
+
+| 版本 | 对应证据 |
+| --- | --- |
+| 最新经典换弹 | [经典动作、弹药和录像记录](https://github.com/J-Ruan/test1/blob/skybreak-beta-2/vector/rollback/README.md) |
+| 回退前修订版 | [原手套与雨景测量](https://github.com/J-Ruan/test1/blob/skybreak-beta-2/vector/fin/REPORT.md) |
+| 首次评审版 | [首次评审的场景性能](https://github.com/J-Ruan/test1/blob/skybreak-beta-2/vector/beta2/PERF.md) |
+
+归档报告中可能保留原分支名及旧链接。下载经典版请使用当前首页，旧版请从[历史版本](../changelog/README.md)进入。
+
+## 已知问题
+
+- 经典动作沿用旧手套。按已适配手套节点的弹匣轮廓检查，20,852 个采样姿势中有 16,355 个发生几何相交。此数不能直接折算为可见穿模率。建议首先对照 M249 和 P90。
+- 群岛四处重点样例的视线与弹道判定已一致，岩石轮廓仍较方正。
+- 暂无当前经典换弹版在真实手机及独立显卡上的完整性能数据。固定时钟录像不能推算设备帧率。

@@ -1,9 +1,0 @@
-entry FAIL
-daily FAIL
-classic FAIL
-limit FAIL
-Traceback (most recent call last):
-  File "/workspace/test1/vector/phase8/check_review.py", line 7, in <module>
-    assert data['startup-seven']['button'] and not data['dailyPrevious']['accepted'] and not data['classicSearch']['cumulative'] and all(x['earned']==(x['time']<=180) for x in data['challenge'])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

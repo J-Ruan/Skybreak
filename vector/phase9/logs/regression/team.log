@@ -1,4 +1,0 @@
-PASS idle [38, 40] [0, 3, 0, 85.2300000000067]
-PASS active [40, 39] [11, 0, 1, 85.0400000000066]
-PASS timed win, overtime draw, wipe, protected, assist, delayed, friendly
-PASS scoreboard live, paused clock, friendly ray

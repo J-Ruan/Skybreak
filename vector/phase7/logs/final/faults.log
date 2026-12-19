@@ -1,3 +1,0 @@
-view 0
-reopen [17, 30, 'v3', 'file']
-PASS cold retry, sealed case, normal case, cancel, drop and recover

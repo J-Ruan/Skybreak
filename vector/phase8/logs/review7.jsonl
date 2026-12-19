@@ -1,6 +1,0 @@
-{"case": "startup-old", "observed": {"start": "选择出发装备", "button": false, "base": false, "label": "行动选择　 /　 05\n黑潮撤离\n10 分钟"}}
-{"case": "startup-seven", "observed": {"start": "选择出发装备", "button": false, "base": true, "label": "行动选择　 /　 06\n黑潮撤离\n10 分钟"}}
-{"case": "dailyPrevious", "observed": {"accepted": true, "count": 8, "unique": 4, "coins": 200, "xp": 300}}
-{"case": "classicSearch", "observed": {"mode": "classic", "boxes": ["L9", "L4", "L3", "Z0", "Z1"], "eligible": "raid", "available": ["a-walk"], "cumulative": 5}}
-{"case": "challenge", "observed": [{"time": 180, "shown": 180, "earned": true}, {"time": 180.49, "shown": 180, "earned": true}, {"time": 180.51, "shown": 181, "earned": false}]}
-{"case": "pageErrors", "observed": []}

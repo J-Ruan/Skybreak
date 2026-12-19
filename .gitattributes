@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+assets/russo-license.txt -text -whitespace
+assets/cast/*.buf binary
+assets/comms/*.s16 binary
+dist/*.html binary
+dist/*.zip binary
+dist/SHA256SUMS text eol=lf

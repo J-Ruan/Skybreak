@@ -1,6 +1,0 @@
-{"case": "preview", "observed": {"impossibleWins": "rejected", "impossibleUses": "rejected", "unknownOperator": "rejected", "negativeCoins": "rejected", "duplicatePID": "rejected"}}
-{"case": "insuredReturn", "observed": {"name": "SCAR-L", "samePID": true, "favorite": [true, true], "wallet": [8158, 7918], "fee": 240, "net": 0, "total": -240, "walletChange": -240, "inventory": [1630, 1630], "sameReceiptStable": true}}
-{"case": "abilityBeforeReload", "observed": {"used": true, "saved": true, "localUses": 1, "stats": {"runs": 2, "wins": 1, "uses": 0}}}
-{"case": "afterReload", "observed": {"reason": "中断放弃", "stats": {"runs": 2, "wins": 1, "uses": 1}, "flight": false}}
-{"case": "pageErrors", "observed": []}
-PASS review 6

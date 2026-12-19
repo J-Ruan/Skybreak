@@ -1,4 +1,0 @@
-LIMIT Chromium policy blocks file://, supplying exact extracted bytes via offline route instead
-PASS unpacked offline ZIP identical https 10450004
-['PASS retry, insured body, pending, re-import, detachment and identity', 'dc0ceeb996fa1b8eea0215eab0e39cca']
-PASS twice reloaded, one checkpoint, no growth, no external requests

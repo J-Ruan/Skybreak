@@ -78,7 +78,7 @@ function shop9(m,msg=''){
     (m.practice&&phase==='buy'?btn('skip9','跳过整备'):'')+btn('continue','返回战场',true)+'</div><p>战术面板暂停本地时钟　·　G 交接干扰器　/　长按 F 互动</p>')
 }
 function bag9(m){
-  const local=o=>def(o).name+(o.mods?' · '+o.rounds+' 发 '+Object.values(o.mods).map(q=>def(q).name).join(' '):o.hp!=null?' '+o.hp+' 耐久':' ×'+o.n);
+  const local=o=>def(o).name+(o.mods?' · '+o.rounds+' 发 '+def({key:caliber(def(o).gun)}).name+' · '+guns[def(o).gun].kind+' '+itemCost(o).toFixed(1)+' kg '+Object.values(o.mods).map(q=>def(q).name).join(' '):o.hp!=null?' '+o.hp+' 耐久':' ×'+o.n);
   sheet('load9','随身装备 · '+G.kg.toFixed(1)+' / 40 kg',
     (m.near&&!s.driver&&m.near.items.length?'<div class="l9">'+m.options.map((q,i)=>btn('select9-'+i,q.kind+' '+range(q.pos,p.pos).toFixed(1)+'m',q===m.near)).join('')+
      '</div><p>'+m.near.items.map(local).join('　')+'</p><div class="l9">'+btn('keep9','保留主枪 · 取补给',true)+btn('swap9','换枪并取补给')+'</div>':'')+
@@ -205,7 +205,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   if(me.dead){
     const v=m.follow();
     hint='观战 '+(v?.name||'等待')+'　空格切换　'+(wide?'#'+me.rank+' · Enter 结算':'下一回合重新出场')
-  }else if(m.door&&!m.used)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门';
+  }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门';
   if(hint)badge(hint,c,h*.69,amber,small?14:17);
   if(s.msgT&&s.msg!==hint&&!s.driver)badge(s.msg,c,vertical?h*.31:143);
   if(!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');

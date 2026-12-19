@@ -85,14 +85,15 @@ function padReason(q){
 // and the two assigned exits. Never expose a moving commander's coordinates.
 function itinerary5(key){
   const r=s.raid,[a,b]=r.pads,station=town[b.need.id]?[]:[b.need];
-  const bin=!hasTask()&&sites.find(v=>v.items?.some(o=>o.task&&!o.evidence));
+  const held=hasTask(),bin=!held&&sites.find(v=>v.items?.some(o=>o.task&&!o.evidence));
   const goal=bin?{pos:bin.pos,floor:bin.floor,name:contracts[r.contract][0]}:r.goal;
-  const mission=hasTask()?[]:[goal];
-  const local=!r.local.open&&bin?.id!==r.local.id&&!hasTask()?[r.local]:[];
+  const mission=held?[]:[goal];
+  const local=!r.local.open&&bin?.id!==r.local.id&&!held?[r.local]:[];
   const gold=r.gold.open?[]:[r.gold];
+  if(key==='story')return [missions.objective()||a];
   return ({normal:[a],alt:[...station,b],goal:[...mission,a],gold:gold.length?gold:[a],
     near:r.local.open?[...mission,a]:[r.local],resupply:[...local,...mission,...station,b],
-    valuable:[...mission,...gold,a],off:[],manual:[town.target],story:[missions.objective()||a]})[key]||[]
+    valuable:[...mission,...gold,a],off:[],manual:[town.target]})[key]||[]
 }
 function raidPlan5(){
   const nav=groundAI.graph(.48),r=s.raid,[a,b]=r.pads,paths=new Map();

@@ -292,7 +292,7 @@ function think9(m,u,dt){
       }
     }
     if(!goal||range(u.pos,goal)<.32&&abs(u.pos.y-goal.y)<1)u.path=[];
-    else if(!u.path.length||!u.goal||range(u.goal,goal)>1.3||u.pathRev!==navVersion){
+    else if(!u.path.length||!u.goal||range(u.goal,goal)>1.3||abs(u.goal.y-goal.y)>1.3||u.pathRev!==navVersion){
       u.goal=goal.clone();u.path=m.wide?islandRoute5(m.world,u.pos,goal):nav.path(u.pos,goal);u.pathRev=navVersion;
       m.audit?.('path',u,goal.x,goal.z,u.path.length,navVersion);
       if(!u.path.length){u.blockedUntil=s.time+1;m.reassign=true}

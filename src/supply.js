@@ -22,7 +22,7 @@ function distribute5(m,place){
     const high=zone>=0&&w.poi[zone][3]==='高',inside=slot===2||slot===3;
     const items=[],add=(...a)=>items.push(makeItem(...a));
     const arms=zone<0?[0,1,2,3,5,6,7,8]:districts5[zone][slot===0?2:3];
-    const gun=pick(arms,2),type=caliber(gun),supply=()=>add(type,min(catalog[type].stack,ceil(guns[gun].mag*(.55+roll(4)*.8))));
+    const gun=pick(slot===1?districts5[zone][2]:arms,2),type=caliber(gun),supply=()=>add(type,min(catalog[type].stack,ceil(guns[gun].mag*(.55+roll(4)*.8))));
     const protect=()=>add('v'+(high&&inside?3+floor(roll(7)*3):1+floor(roll(7)*(zone===5?2:3))));
     switch(role){
       case '枪架':
@@ -48,7 +48,7 @@ function distribute5(m,place){
       r.entry=open(point9(x-11,z+9));
       if(!r.entry)throw Error('blocked entry '+i);
       put(i,i,0,r.entry,'枪架');
-      put(i,i,1,open(point9(x+11,z-4))||open(point9(x+12,z+10)),rnd(i,28701)<.55?'弹带箱':'救护柜')
+      put(i,i,1,open(point9(x+11,z-4))||open(point9(x+12,z+10)),rnd(i,28701)<.36?'枪架':rnd(i,28702)<.55?'弹带箱':'救护柜')
     }
     put(i,zone,2,point9(x+2,z-2.4),['枪架','救护柜','工装柜','枪架','救护柜','救护柜','工装柜','救护柜','救护柜','弹带箱','工装柜','枪架'][i]);
     if(upper)put(i,zone,3,point9(x+4,z+1.8,4),i===1||i===8?'工装柜':'枪架')
@@ -57,6 +57,7 @@ function distribute5(m,place){
     let pos;
     for(let k=0;!pos&&k<128;k++){
       const j=i*128+k;
+      if(!k&&i<3){pos=open(point9(...[[130,-94],[-214,160],[18,136]][i]));continue}
       pos=open(point9(rnd(j,228)*578-289,rnd(j,911)*578-289))
     }
     if(!pos)throw Error('no clear field site');
@@ -101,8 +102,15 @@ function landing5(m,u,plane,open){
     const busy=h<75&&risk==='高'?1:0;
     const score=h/310+riskCost*.3+busy*.26+2.9*rnd(u.id,791+i);
     if(score>=cost||h>261)continue;
-    const r=w.rooms[i],dest=open(point9(r.x-18+36*rnd(u.id,i+811),r.z+17+9*rnd(u.id,i+891)));
+    const r=w.rooms[i],angle=tau*rnd(u.id,i+811);
+    const spread=20+24*rnd(u.id,i+891);
+    const dest=open(point9(r.x+spread*cos(angle),r.z+spread*sin(angle)));
     if(dest&&ceiling(dest,1)===Infinity){cost=score;best=dest}
+  }
+  // Some soloists follow the road grid, away from a projected hot drop.
+  if(rnd(u.id,4901)<.24){
+    const x=[-245,-68,105,234][floor(rnd(u.id,4902)*4)],v=open(point9(x,180*rnd(u.id,4903)-90));
+    if(v)return v
   }
   return best||open(point9(-68,0))
 }
@@ -118,7 +126,10 @@ function islandRoute5(w,a,b){
     if(d<6.5)route.push(point9(x,z+6.5,4));
     return route
   };
-  if(ra&&rb===ra&&a.y>=4&&b.y>=4&&a.x>ra.x+2&&b.x>ra.x+2)return [b.clone()];
+  if(ra&&rb===ra&&a.x>ra.x+2&&b.x>ra.x+2){
+    const head=a.z>ra.z+6.5&&b.z<ra.z+6.5?[point9(ra.x+5,ra.z+6.5,4)]:[];
+    return [...head,b.clone()]
+  }
   const head=ra?link(ra,a).reverse():[],tail=rb?link(rb,b):[];
   const ground=w.nav.path(head.at(-1)||a,tail[0]||b);
   return ground.length?[...head,...ground,...tail,...(rb?[b.clone()]:[])]:[]

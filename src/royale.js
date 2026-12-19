@@ -53,7 +53,7 @@ function royale9(m){
   function cache(pos,items,kind='补给',id){
     const at=id?pos:kind==='遗物'||kind==='丢弃'?pos.clone():nav.nearest(pos);
     const color=kind==='空投'?0xf4521c:kind==='遗物'?0x40392d:0x146e70;
-    const mesh=id?cabinet5(kind,0):portArt.batch('cargo9'+kind,b=>{
+    const mesh=id?sceneryObjects(()=>cabinet5(kind,0)):portArt.batch('cargo9'+kind,b=>{
       b(0,.26,0,1.16,.5,.72,color);b(0,.54,0,1.21,.07,.74,0x202b30);
       for(const k of [-1,1])b(k*.39,.29,0,.07,.58,.78,0xd7ab53);
       b(0,.32,.376,.42,.14,.02,0xf5e7b6)
@@ -73,15 +73,19 @@ function royale9(m){
     if(!q.id)return;
     const state=q.items.length?1:2;
     if(q.state===state)return;
-    q.state=state;q.mesh.geometry=cabinet5(q.kind,state).geometry
+    q.state=state;q.mesh.geometry=sceneryObjects(()=>cabinet5(q.kind,state).geometry)
   }
   function describe(q){
     const old=G.slots.main,g=q.items.find(o=>def(o).kind==='gun'&&o.key!=='w14');
-    const keep=g&&old&&(q.returned===g||m.keep);
+    const keep=g&&old&&(q.returned===g);
     const lead=q.state?'余物':q.kind;
+    const blocked=q.items.length&&q.items.every(o=>{
+      const d=def(o),prev=d.kind==='gun'?old:d.max?G.slots[d.kind]:null;
+      return G.kg+itemCost(o)-itemCost(prev)>40.00001
+    })?' · 超重':q.items.length&&q.items.every(o=>!o.mods&&!def(o).max&&!applyBag(G.bag.slice(),o))?' · 已满':'';
     q.label=lead+' · '+(g?(old?(keep?'留 '+def(old).name+' / 跳过 ':def(old).name+' → '):'')+def(g).name+' '+g.rounds+'+'+
       (reserveOf(caliber(def(g).gun),q.items)+reserveOf(caliber(def(g).gun))):q.items.slice(0,2).map(o=>def(o).name+(def(o).max?' '+o.hp:' ×'+o.n)).join(' / '))+
-      (m.options?.length>1?' · G 切换':old&&g?' · B 选择':'')
+      (m.options?.length>1?' · G 切换':old&&g?' · B 选择':'')+blocked
   }
   function nearbyLoot(){
     const facing=q=>{const x=q.pos.x-p.pos.x,z=q.pos.z-p.pos.z;return (x*sin(p.yaw)-z*cos(p.yaw))/max(.01,hypot(x,z))};
@@ -108,14 +112,16 @@ function royale9(m){
     return q.items.length&&range(u.pos,q.pos)<2.9&&abs(q.pos.y-u.pos.y)<1.4&&lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.64,0)))
   }
   function take(u,q,policy){
-    if(!q||u.air||u.dead||!reachable(u,q)||!u.id&&(s.driver||!canEdit()))return false;
+    if(!q||u.air||u.dead||!reachable(u,q)||!u.id&&(s.driver||s.board||!canEdit()))return false;
     const spare=[],a=u.slots,bag=u.bag;let got=0,weapon=false;
     for(const o of q.items){
       const d=def(o),slot=d.kind==='gun'?d.gun===14?'side':'main':d.max?d.kind:null;
       if(slot){
         const prev=a[slot];
-        if(!u.id&&prev&&slot==='main'&&policy!=='swap'&&(policy==='keep'||m.keep||q.returned===o)){spare.push(o);continue}
-        if(prev&&(slot==='side'||d.max&&prev.hp>=o.hp||slot==='main'&&(weapon||u.id&&u.mag+u.stock>10))||
+        if(!u.id&&prev&&slot==='main'&&policy!=='swap'&&(policy==='keep'||q.returned===o)){
+          spare.push(o);continue
+        }
+        if(prev&&(slot==='side'||d.max&&prev.hp>=o.hp||slot==='main'&&(weapon||u.id&&u.weapon!==14&&u.mag+u.stock>10))||
           burden('kg',bag,a)-itemCost(prev)+itemCost(o)>40.00001){spare.push(o);continue}
         if(prev){spare.push(prev);if(!u.id&&slot==='main')q.returned=prev}a[slot]=o;
         if(slot==='main'){weapon=true;if(!u.id)G.active='main';u.reload=0}
@@ -130,7 +136,7 @@ function royale9(m){
     }
     q.items=spare;inspect(q);q.mesh.visible=!!q.id||!!spare.length;
     pack(u);
-    if(!u.id){describe(q);notice('拾取 '+got+' 件　·　'+G.kg.toFixed(1)+' kg');Sound.cue('ping')}
+    if(!u.id){m.chosen=null;describe(q);notice('拾取 '+got+' 件　·　'+G.kg.toFixed(1)+' kg');Sound.cue('ping')}
     return true
   }
   function discard(i){
@@ -223,7 +229,7 @@ function royale9(m){
     const remaining=m.deadline-s.time;
     if(away>0&&(u.zoneStage!==m.stage||u.zoneRev!==navVersion&&s.time>u.checkRoute-3||s.time>=u.checkRoute)){
       const q=point9(next.x,next.z).lerp(u.pos,max(0,next.r-4)/(next.r+away));
-      const path=nav.path(u.pos,q);
+      const path=islandRoute5(w,u.pos,q);
       u.zoneEta=routeTime9(u.pos,path,4.48*(u.drag||1));
       u.checkRoute=s.time+5+rand()*2;u.zoneStage=m.stage;u.zoneRev=navVersion
     }
@@ -231,6 +237,9 @@ function royale9(m){
     const window=m.phase==='wait'?remaining-travel:away>0?0:Infinity;
     u.urgent=outside||away>0&&window<(threat?12:7);
     if(u.heal&&(u.focus||u.urgent&&u.heal-s.time>window))u.heal=0;
+    if(u.seek&&(threat||u.urgent)){
+      m.audit?.('interrupt',u,u.seek.id,u.urgent?'zone':'contact');u.seek=null
+    }
     if(!u.urgent&&u.hp<68&&med>=0&&!threat&&!u.heal&&
        (away<=0||window>def(u.bag[med]).seconds+4)){
       u.heal=s.time+def(u.bag[med]).seconds;u.healing=med
@@ -250,7 +259,7 @@ function royale9(m){
         return u.memory
       }
       u.intent='patrol';
-      const armed=u.slots.main&&u.mag+u.stock>=10;
+      const armed=u.weapon!==14&&u.slots.main&&u.mag+u.stock>=10;
       const medKit=u.bag.some(o=>o&&def(o).kind==='med');
       if(!armed||!u.slots.body||!medKit||!u.searched){
         let best=null,cost=Infinity;
@@ -258,13 +267,20 @@ function royale9(m){
           // Locations and job signs are public. Discards and remains are not.
           const d=range(q.pos,u.pos);
           if(d>175||away>0&&d/2.24+4>window||(u.visits.get(q)||0)>s.time)continue;
-          if(!q.id&&q.kind!=='空投'&&(d>22||!lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.52,0)))))continue;
+          if(!q.id&&q.kind!=='空投'){
+            const dx=q.pos.x-u.pos.x,dz=q.pos.z-u.pos.z;
+            if(d>22||d>3&&dx*sin(u.actor.facing)+dz*cos(u.actor.facing)<=d*.18||
+               !lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.52,0))))continue
+          }
           const preferred=!armed?q.kind==='枪架'||q.kind==='空投':!u.slots.body?q.kind==='工装柜':q.kind==='救护柜';
           const score=d+(preferred?0:armed?14:38)+(q.level===2?7:0)-(q===u.seek?11:0);
           if(score<cost||score===cost&&q.id<best.id){best=q;cost=score}
         }
         if(best){
-          if(best!==u.seek){u.seek=best;u.searchUntil=s.time+11+range(u.pos,best.pos)/2.5;m.audit?.('seek',u,best.id,best.kind)}
+          if(best!==u.seek){
+            u.seek=best;u.searchUntil=s.time+11+range(u.pos,best.pos)/2.5;
+            m.audit?.('seek',u,best.id,best.kind)
+          }
           if(range(u.pos,best.pos)<2.88&&abs(best.pos.y-u.pos.y)<1.4&&lineOfFire(u.actor.pos,best.pos.clone().add(new V(0,.64,0)))){
             const got=take(u,best);u.visits.set(best,s.time+90);u.seek=null;u.searched=true;
             m.audit?.('inspect',u,best.id,got,best.items.length);return null
@@ -273,6 +289,7 @@ function royale9(m){
           else {u.intent='loot';return best.pos}
         }
       }
+      u.seek=null;
       if(u.memory&&u.expire>s.time)return u.memory;
       if(m.stage<0)return point9(u.land.x+rand()*30-15,u.land.z+rand()*30-15);
       // Hold cover between rotations rather than leading everyone to one point.
@@ -316,7 +333,8 @@ function royale9(m){
       for(const u of players)if(u.id&&!u.dead&&range(d.pos,u.pos)<112)u.searched=false
     }
     m.used=false;
-    if(!me.dead&&!me.air&&!s.driver&&!s.board){
+    if(me.dead||me.air||s.driver||s.board){m.near=m.chosen=null;m.check=0}
+    else {
       if(!m.check||s.time>=m.check||input.use&&!m.held){
         m.check=s.time+.13;nearbyLoot()
       }

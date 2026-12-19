@@ -109,9 +109,9 @@ with rig((844,390),touch=True) as (t,js,_):
    G.bag.fill(null);G.bag[0]=makeItem('light',177);q.items=[makeItem('light',24),makeItem('aid')];
    for(let i=1;i<18;i++)G.bag[i]=makeItem('dot');
    G.bag[1]=makeItem('aid');refreshGear();check4(m.take(u,q)&&q.items.length===1&&stock5().total===201,'mixed');rows.push(stock5());
-   for(const n of [155,156,157]){
+   for(const n of [155,156,157,142]){
      G.bag.fill(null);for(let i=0;i<7;i++)G.bag[i]=makeItem('metal',4);
-     G.bag[7]=makeItem('case',2);G.bag[8]=makeItem('light',n);refreshGear();
+     G.bag[7]=makeItem('case',2);G.bag[8]=makeItem('light',n);if(n===142)G.bag[9]=makeItem('rifle',10);refreshGear();
      const before=G.kg;q.items=[makeItem('light')];
      const result=m.take(u,q);check4(result===(before+.012<=40.00001),'weight');
      rows.push({before,result,kg:G.kg})

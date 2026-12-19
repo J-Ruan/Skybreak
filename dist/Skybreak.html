@@ -16797,14 +16797,15 @@ function padReason(q){
 // and the two assigned exits. Never expose a moving commander's coordinates.
 function itinerary5(key){
   const r=s.raid,[a,b]=r.pads,station=town[b.need.id]?[]:[b.need];
-  const bin=!hasTask()&&sites.find(v=>v.items?.some(o=>o.task&&!o.evidence));
+  const held=hasTask(),bin=!held&&sites.find(v=>v.items?.some(o=>o.task&&!o.evidence));
   const goal=bin?{pos:bin.pos,floor:bin.floor,name:contracts[r.contract][0]}:r.goal;
-  const mission=hasTask()?[]:[goal];
-  const local=!r.local.open&&bin?.id!==r.local.id&&!hasTask()?[r.local]:[];
+  const mission=held?[]:[goal];
+  const local=!r.local.open&&bin?.id!==r.local.id&&!held?[r.local]:[];
   const gold=r.gold.open?[]:[r.gold];
+  if(key==='story')return [missions.objective()||a];
   return ({normal:[a],alt:[...station,b],goal:[...mission,a],gold:gold.length?gold:[a],
     near:r.local.open?[...mission,a]:[r.local],resupply:[...local,...mission,...station,b],
-    valuable:[...mission,...gold,a],off:[],manual:[town.target],story:[missions.objective()||a]})[key]||[]
+    valuable:[...mission,...gold,a],off:[],manual:[town.target]})[key]||[]
 }
 function raidPlan5(){
   const nav=groundAI.graph(.48),r=s.raid,[a,b]=r.pads,paths=new Map();
@@ -21293,7 +21294,7 @@ function think9(m,u,dt){
       }
     }
     if(!goal||range(u.pos,goal)<.32&&abs(u.pos.y-goal.y)<1)u.path=[];
-    else if(!u.path.length||!u.goal||range(u.goal,goal)>1.3||u.pathRev!==navVersion){
+    else if(!u.path.length||!u.goal||range(u.goal,goal)>1.3||abs(u.goal.y-goal.y)>1.3||u.pathRev!==navVersion){
       u.goal=goal.clone();u.path=m.wide?islandRoute5(m.world,u.pos,goal):nav.path(u.pos,goal);u.pathRev=navVersion;
       m.audit?.('path',u,goal.x,goal.z,u.path.length,navVersion);
       if(!u.path.length){u.blockedUntil=s.time+1;m.reassign=true}
@@ -21859,10 +21860,12 @@ function islands9(w){
     }
   }
   for(let i=0;i<12;i++)box(266+cos(i*tau/12)*2.51,37,36+sin(i*tau/12)*2.51,.2,4,.2,steel);
+  services5(w);
   const woods=[],boulders=[];
   for(let i=0;i<1600;i++){
     const x=portRand(420,i)*618-309,z=portRand(541,i)*618-309;
     if(x>141&&x<218||w.paths.some(([a,b,d,e])=>abs(x-a)<d/2+2&&abs(z-b)<e/2+2))continue;
+    if((x>88&&x<149&&z> -128&&z< -86)||(x> -222&&x< -174&&z>125&&z<188)||(x>10&&x<58&&z>73&&z<165))continue;
     if(w.rooms.some(r=>abs(r.x-x)<18&&abs(r.z-z)<20)||w.poi.some(([,a,b])=>hypot(x-a,z-b)<36)||nearby({x,z}).some(b=>overlaps(b,{x,z},1)))continue;
     const h=3+portRand(632,i)*8;
     if(i%4===0){solid(x,z,3.2,2.8,h*.34,null);boulders.push([x,z,h]);continue}
@@ -22019,6 +22022,73 @@ function basalt(own){
   return [g,own(new T.MeshLambertMaterial({map,vertexColors:true}))]
 }
 
+// Maintenance galleries sit off the drivable lane. Breaks between sections
+// allow flanking. The physical cores also mask visibility and navigation.
+function services5(w){
+  const {solid,box,parts}=w,iron=0x344650,ochre=0xe5a23c,white=0xe1debb;
+  function gallery(x,z,length,along,color){
+    const at=(u,v,y,a,d,h,c)=>box(x+(along?v:u),y,z+(along?u:v),along?d:a,h,along?a:d,c);
+    solid(x,z,along?1.18:length,along?length:1.18,2.46,color);
+    at(0,0,.23,length+.06,1.26,.46,iron);at(0,0,2.43,length+.08,1.28,.12,white);
+    for(const k of [-1,1]){
+      at(0,k*.61,1.88,length,.068,.17,ochre);
+      for(let j=0;j<length;j+=2.5)at(j-length*.5+.22,k*.62,1.42,.14,.12,1.96,iron)
+    }
+  }
+  for(const x of [118,134.5])gallery(x,-102,15,false,0x4e7377);
+  for(const z of [141,157,173])gallery(-205,z,14.5,true,0x904f35);
+  for(const z of [91,110,134,153])gallery(28,z,17,true,0x596854);
+  for(const k of [-1,1]){
+    for(const [x,d] of [[162,1],[181,-1],[198,1]])gallery(x,k*110+d*4.62,5,false,0x536370);
+    // Signal beacons and chevrons at the inspection bay.
+    solid(-217,-66+7*k,6,.64,1.24,iron);
+    for(let i=0;i<7;i++)box(-219.3+i*.78,1,-66+7*k,.36,.54,.68,ochre,0,0,.36)
+  }
+  // Non-structural details stay attached to existing geometry.
+  for(const [i,r] of w.rooms.entries()){
+    const {x,z,upper,fittings}=r;
+    if(upper){
+      for(const k of [-1,1]){
+        box(x+5*k,4.04,z+6.52*k,3.8,.054,.25,ochre);
+        for(const y of [4.3,4.62])box(x, y,z+6.24*k,1.18,.15,.12,ochre)
+      }
+    }
+    const trim=[0x477790,0xac4d39,0xd49039,0xd3ab49,0x438986,0xb64b32,0xe39736,0xe8812c][i%8];
+    const add=(u,y,v,a,h,d,c)=>fittings.push([x+u,y,z+v,a,h,d,c]);
+    for(const side of [-1,1]){
+      add(7.66*side,.54,3.84,.09,.8,3.37,trim);
+      for(let j=0;j<5;j++)add(7.6*side,.29+j*.081,2.9+j*.11,.035,.042,1.6-j*.22,iron)
+    }
+    if([1,4,5,8].includes(i)){
+      add(-7.61,2.1,3.8,.18,1.28,1.65,trim);
+      add(-7.5,2.1,3.8,.06,.84,.22,white);add(-7.5,2.1,3.8,.055,.22,.84,white);
+      for(let j=0;j<4;j++)add(-7.53,1.22,2.66+j*.2,.18,.22,.14,white)
+    }else{
+      add(-7.63,2.27,3.8,.22,1.43,2.1,iron);
+      for(let j=0;j<5;j++){
+        add(-7.49,2.71-j*.216,3.71,.1,.13,1.46,trim);
+        add(-7.4,2.71-j*.216,4.32,.08,.064,.08,white)
+      }
+    }
+  }
+  // Canvas triage station, rope cabinet and salt-pump inlet.
+  for(const k of [-1,1]){
+    for(const j of [-1,1])solid(-166+3*j,183+2.6*k,.18,.18,3.1,iron);
+    box(-166,3.26,183+k*1.45,7.15,.16,3.25,0x687544,k*.21);
+    box(259+k*.43,2.22,64.72,.12,1.41,.08,iron);
+    solid(50+2*k,56,1.2,2.15,1.72,iron);
+    box(50+2*k,1.84,56,1.1,.28,1.78,0xad593c)
+  }
+  box(-166,1.43,185.57,1.52,1.52,.08,0xa94838);box(-166,2.41,185.57,.1,1.14,.08,iron);
+  box(-166,1.43,185.63,1.32,.3,.09,white);box(-166,1.43,185.64,.3,1.26,.09,white);
+  for(let i=0;i<12;i++){
+    const a=tau*i/12;
+    box(259+.65*sin(a),2.14+.65*cos(a),64.67,.39,.23,.22,i%3?0xe77627:white,0,0,-a)
+  }
+  for(let j=0;j<5;j++)box(-153,7.2+j*.36,-173, .21,.17,10,iron);
+  parts.push([1,124,-96],[1,-211,152],[1,21,110]);
+}
+
 </script>
 <script>
 // Public signs and fixed approaches. Loot is sampled separately for each address.
@@ -22045,7 +22115,7 @@ function distribute5(m,place){
     const high=zone>=0&&w.poi[zone][3]==='高',inside=slot===2||slot===3;
     const items=[],add=(...a)=>items.push(makeItem(...a));
     const arms=zone<0?[0,1,2,3,5,6,7,8]:districts5[zone][slot===0?2:3];
-    const gun=pick(arms,2),type=caliber(gun),supply=()=>add(type,min(catalog[type].stack,ceil(guns[gun].mag*(.55+roll(4)*.8))));
+    const gun=pick(slot===1?districts5[zone][2]:arms,2),type=caliber(gun),supply=()=>add(type,min(catalog[type].stack,ceil(guns[gun].mag*(.55+roll(4)*.8))));
     const protect=()=>add('v'+(high&&inside?3+floor(roll(7)*3):1+floor(roll(7)*(zone===5?2:3))));
     switch(role){
       case '枪架':
@@ -22071,7 +22141,7 @@ function distribute5(m,place){
       r.entry=open(point9(x-11,z+9));
       if(!r.entry)throw Error('blocked entry '+i);
       put(i,i,0,r.entry,'枪架');
-      put(i,i,1,open(point9(x+11,z-4))||open(point9(x+12,z+10)),rnd(i,28701)<.55?'弹带箱':'救护柜')
+      put(i,i,1,open(point9(x+11,z-4))||open(point9(x+12,z+10)),rnd(i,28701)<.36?'枪架':rnd(i,28702)<.55?'弹带箱':'救护柜')
     }
     put(i,zone,2,point9(x+2,z-2.4),['枪架','救护柜','工装柜','枪架','救护柜','救护柜','工装柜','救护柜','救护柜','弹带箱','工装柜','枪架'][i]);
     if(upper)put(i,zone,3,point9(x+4,z+1.8,4),i===1||i===8?'工装柜':'枪架')
@@ -22080,6 +22150,7 @@ function distribute5(m,place){
     let pos;
     for(let k=0;!pos&&k<128;k++){
       const j=i*128+k;
+      if(!k&&i<3){pos=open(point9(...[[130,-94],[-214,160],[18,136]][i]));continue}
       pos=open(point9(rnd(j,228)*578-289,rnd(j,911)*578-289))
     }
     if(!pos)throw Error('no clear field site');
@@ -22124,8 +22195,15 @@ function landing5(m,u,plane,open){
     const busy=h<75&&risk==='高'?1:0;
     const score=h/310+riskCost*.3+busy*.26+2.9*rnd(u.id,791+i);
     if(score>=cost||h>261)continue;
-    const r=w.rooms[i],dest=open(point9(r.x-18+36*rnd(u.id,i+811),r.z+17+9*rnd(u.id,i+891)));
+    const r=w.rooms[i],angle=tau*rnd(u.id,i+811);
+    const spread=20+24*rnd(u.id,i+891);
+    const dest=open(point9(r.x+spread*cos(angle),r.z+spread*sin(angle)));
     if(dest&&ceiling(dest,1)===Infinity){cost=score;best=dest}
+  }
+  // Some soloists follow the road grid, away from a projected hot drop.
+  if(rnd(u.id,4901)<.24){
+    const x=[-245,-68,105,234][floor(rnd(u.id,4902)*4)],v=open(point9(x,180*rnd(u.id,4903)-90));
+    if(v)return v
   }
   return best||open(point9(-68,0))
 }
@@ -22141,7 +22219,10 @@ function islandRoute5(w,a,b){
     if(d<6.5)route.push(point9(x,z+6.5,4));
     return route
   };
-  if(ra&&rb===ra&&a.y>=4&&b.y>=4&&a.x>ra.x+2&&b.x>ra.x+2)return [b.clone()];
+  if(ra&&rb===ra&&a.x>ra.x+2&&b.x>ra.x+2){
+    const head=a.z>ra.z+6.5&&b.z<ra.z+6.5?[point9(ra.x+5,ra.z+6.5,4)]:[];
+    return [...head,b.clone()]
+  }
   const head=ra?link(ra,a).reverse():[],tail=rb?link(rb,b):[];
   const ground=w.nav.path(head.at(-1)||a,tail[0]||b);
   return ground.length?[...head,...ground,...tail,...(rb?[b.clone()]:[])]:[]
@@ -22204,7 +22285,7 @@ function royale9(m){
   function cache(pos,items,kind='补给',id){
     const at=id?pos:kind==='遗物'||kind==='丢弃'?pos.clone():nav.nearest(pos);
     const color=kind==='空投'?0xf4521c:kind==='遗物'?0x40392d:0x146e70;
-    const mesh=id?cabinet5(kind,0):portArt.batch('cargo9'+kind,b=>{
+    const mesh=id?sceneryObjects(()=>cabinet5(kind,0)):portArt.batch('cargo9'+kind,b=>{
       b(0,.26,0,1.16,.5,.72,color);b(0,.54,0,1.21,.07,.74,0x202b30);
       for(const k of [-1,1])b(k*.39,.29,0,.07,.58,.78,0xd7ab53);
       b(0,.32,.376,.42,.14,.02,0xf5e7b6)
@@ -22224,15 +22305,19 @@ function royale9(m){
     if(!q.id)return;
     const state=q.items.length?1:2;
     if(q.state===state)return;
-    q.state=state;q.mesh.geometry=cabinet5(q.kind,state).geometry
+    q.state=state;q.mesh.geometry=sceneryObjects(()=>cabinet5(q.kind,state).geometry)
   }
   function describe(q){
     const old=G.slots.main,g=q.items.find(o=>def(o).kind==='gun'&&o.key!=='w14');
-    const keep=g&&old&&(q.returned===g||m.keep);
+    const keep=g&&old&&(q.returned===g);
     const lead=q.state?'余物':q.kind;
+    const blocked=q.items.length&&q.items.every(o=>{
+      const d=def(o),prev=d.kind==='gun'?old:d.max?G.slots[d.kind]:null;
+      return G.kg+itemCost(o)-itemCost(prev)>40.00001
+    })?' · 超重':q.items.length&&q.items.every(o=>!o.mods&&!def(o).max&&!applyBag(G.bag.slice(),o))?' · 已满':'';
     q.label=lead+' · '+(g?(old?(keep?'留 '+def(old).name+' / 跳过 ':def(old).name+' → '):'')+def(g).name+' '+g.rounds+'+'+
       (reserveOf(caliber(def(g).gun),q.items)+reserveOf(caliber(def(g).gun))):q.items.slice(0,2).map(o=>def(o).name+(def(o).max?' '+o.hp:' ×'+o.n)).join(' / '))+
-      (m.options?.length>1?' · G 切换':old&&g?' · B 选择':'')
+      (m.options?.length>1?' · G 切换':old&&g?' · B 选择':'')+blocked
   }
   function nearbyLoot(){
     const facing=q=>{const x=q.pos.x-p.pos.x,z=q.pos.z-p.pos.z;return (x*sin(p.yaw)-z*cos(p.yaw))/max(.01,hypot(x,z))};
@@ -22259,14 +22344,16 @@ function royale9(m){
     return q.items.length&&range(u.pos,q.pos)<2.9&&abs(q.pos.y-u.pos.y)<1.4&&lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.64,0)))
   }
   function take(u,q,policy){
-    if(!q||u.air||u.dead||!reachable(u,q)||!u.id&&(s.driver||!canEdit()))return false;
+    if(!q||u.air||u.dead||!reachable(u,q)||!u.id&&(s.driver||s.board||!canEdit()))return false;
     const spare=[],a=u.slots,bag=u.bag;let got=0,weapon=false;
     for(const o of q.items){
       const d=def(o),slot=d.kind==='gun'?d.gun===14?'side':'main':d.max?d.kind:null;
       if(slot){
         const prev=a[slot];
-        if(!u.id&&prev&&slot==='main'&&policy!=='swap'&&(policy==='keep'||m.keep||q.returned===o)){spare.push(o);continue}
-        if(prev&&(slot==='side'||d.max&&prev.hp>=o.hp||slot==='main'&&(weapon||u.id&&u.mag+u.stock>10))||
+        if(!u.id&&prev&&slot==='main'&&policy!=='swap'&&(policy==='keep'||q.returned===o)){
+          spare.push(o);continue
+        }
+        if(prev&&(slot==='side'||d.max&&prev.hp>=o.hp||slot==='main'&&(weapon||u.id&&u.weapon!==14&&u.mag+u.stock>10))||
           burden('kg',bag,a)-itemCost(prev)+itemCost(o)>40.00001){spare.push(o);continue}
         if(prev){spare.push(prev);if(!u.id&&slot==='main')q.returned=prev}a[slot]=o;
         if(slot==='main'){weapon=true;if(!u.id)G.active='main';u.reload=0}
@@ -22281,7 +22368,7 @@ function royale9(m){
     }
     q.items=spare;inspect(q);q.mesh.visible=!!q.id||!!spare.length;
     pack(u);
-    if(!u.id){describe(q);notice('拾取 '+got+' 件　·　'+G.kg.toFixed(1)+' kg');Sound.cue('ping')}
+    if(!u.id){m.chosen=null;describe(q);notice('拾取 '+got+' 件　·　'+G.kg.toFixed(1)+' kg');Sound.cue('ping')}
     return true
   }
   function discard(i){
@@ -22374,7 +22461,7 @@ function royale9(m){
     const remaining=m.deadline-s.time;
     if(away>0&&(u.zoneStage!==m.stage||u.zoneRev!==navVersion&&s.time>u.checkRoute-3||s.time>=u.checkRoute)){
       const q=point9(next.x,next.z).lerp(u.pos,max(0,next.r-4)/(next.r+away));
-      const path=nav.path(u.pos,q);
+      const path=islandRoute5(w,u.pos,q);
       u.zoneEta=routeTime9(u.pos,path,4.48*(u.drag||1));
       u.checkRoute=s.time+5+rand()*2;u.zoneStage=m.stage;u.zoneRev=navVersion
     }
@@ -22382,6 +22469,9 @@ function royale9(m){
     const window=m.phase==='wait'?remaining-travel:away>0?0:Infinity;
     u.urgent=outside||away>0&&window<(threat?12:7);
     if(u.heal&&(u.focus||u.urgent&&u.heal-s.time>window))u.heal=0;
+    if(u.seek&&(threat||u.urgent)){
+      m.audit?.('interrupt',u,u.seek.id,u.urgent?'zone':'contact');u.seek=null
+    }
     if(!u.urgent&&u.hp<68&&med>=0&&!threat&&!u.heal&&
        (away<=0||window>def(u.bag[med]).seconds+4)){
       u.heal=s.time+def(u.bag[med]).seconds;u.healing=med
@@ -22401,7 +22491,7 @@ function royale9(m){
         return u.memory
       }
       u.intent='patrol';
-      const armed=u.slots.main&&u.mag+u.stock>=10;
+      const armed=u.weapon!==14&&u.slots.main&&u.mag+u.stock>=10;
       const medKit=u.bag.some(o=>o&&def(o).kind==='med');
       if(!armed||!u.slots.body||!medKit||!u.searched){
         let best=null,cost=Infinity;
@@ -22409,13 +22499,20 @@ function royale9(m){
           // Locations and job signs are public. Discards and remains are not.
           const d=range(q.pos,u.pos);
           if(d>175||away>0&&d/2.24+4>window||(u.visits.get(q)||0)>s.time)continue;
-          if(!q.id&&q.kind!=='空投'&&(d>22||!lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.52,0)))))continue;
+          if(!q.id&&q.kind!=='空投'){
+            const dx=q.pos.x-u.pos.x,dz=q.pos.z-u.pos.z;
+            if(d>22||d>3&&dx*sin(u.actor.facing)+dz*cos(u.actor.facing)<=d*.18||
+               !lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.52,0))))continue
+          }
           const preferred=!armed?q.kind==='枪架'||q.kind==='空投':!u.slots.body?q.kind==='工装柜':q.kind==='救护柜';
           const score=d+(preferred?0:armed?14:38)+(q.level===2?7:0)-(q===u.seek?11:0);
           if(score<cost||score===cost&&q.id<best.id){best=q;cost=score}
         }
         if(best){
-          if(best!==u.seek){u.seek=best;u.searchUntil=s.time+11+range(u.pos,best.pos)/2.5;m.audit?.('seek',u,best.id,best.kind)}
+          if(best!==u.seek){
+            u.seek=best;u.searchUntil=s.time+11+range(u.pos,best.pos)/2.5;
+            m.audit?.('seek',u,best.id,best.kind)
+          }
           if(range(u.pos,best.pos)<2.88&&abs(best.pos.y-u.pos.y)<1.4&&lineOfFire(u.actor.pos,best.pos.clone().add(new V(0,.64,0)))){
             const got=take(u,best);u.visits.set(best,s.time+90);u.seek=null;u.searched=true;
             m.audit?.('inspect',u,best.id,got,best.items.length);return null
@@ -22424,6 +22521,7 @@ function royale9(m){
           else {u.intent='loot';return best.pos}
         }
       }
+      u.seek=null;
       if(u.memory&&u.expire>s.time)return u.memory;
       if(m.stage<0)return point9(u.land.x+rand()*30-15,u.land.z+rand()*30-15);
       // Hold cover between rotations rather than leading everyone to one point.
@@ -22467,7 +22565,8 @@ function royale9(m){
       for(const u of players)if(u.id&&!u.dead&&range(d.pos,u.pos)<112)u.searched=false
     }
     m.used=false;
-    if(!me.dead&&!me.air&&!s.driver&&!s.board){
+    if(me.dead||me.air||s.driver||s.board){m.near=m.chosen=null;m.check=0}
+    else {
       if(!m.check||s.time>=m.check||input.use&&!m.held){
         m.check=s.time+.13;nearbyLoot()
       }
@@ -22581,7 +22680,7 @@ function shop9(m,msg=''){
     (m.practice&&phase==='buy'?btn('skip9','跳过整备'):'')+btn('continue','返回战场',true)+'</div><p>战术面板暂停本地时钟　·　G 交接干扰器　/　长按 F 互动</p>')
 }
 function bag9(m){
-  const local=o=>def(o).name+(o.mods?' · '+o.rounds+' 发 '+Object.values(o.mods).map(q=>def(q).name).join(' '):o.hp!=null?' '+o.hp+' 耐久':' ×'+o.n);
+  const local=o=>def(o).name+(o.mods?' · '+o.rounds+' 发 '+def({key:caliber(def(o).gun)}).name+' · '+guns[def(o).gun].kind+' '+itemCost(o).toFixed(1)+' kg '+Object.values(o.mods).map(q=>def(q).name).join(' '):o.hp!=null?' '+o.hp+' 耐久':' ×'+o.n);
   sheet('load9','随身装备 · '+G.kg.toFixed(1)+' / 40 kg',
     (m.near&&!s.driver&&m.near.items.length?'<div class="l9">'+m.options.map((q,i)=>btn('select9-'+i,q.kind+' '+range(q.pos,p.pos).toFixed(1)+'m',q===m.near)).join('')+
      '</div><p>'+m.near.items.map(local).join('　')+'</p><div class="l9">'+btn('keep9','保留主枪 · 取补给',true)+btn('swap9','换枪并取补给')+'</div>':'')+
@@ -22708,7 +22807,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   if(me.dead){
     const v=m.follow();
     hint='观战 '+(v?.name||'等待')+'　空格切换　'+(wide?'#'+me.rank+' · Enter 结算':'下一回合重新出场')
-  }else if(m.door&&!m.used)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门';
+  }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门';
   if(hint)badge(hint,c,h*.69,amber,small?14:17);
   if(s.msgT&&s.msg!==hint&&!s.driver)badge(s.msg,c,vertical?h*.31:143);
   if(!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
@@ -22907,7 +23006,7 @@ function act(key){
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
-    const data={release:"Beta 4",render:environment?.lit?.diagnostics,version:9,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
+    const data={release:"Beta 5",render:environment?.lit?.diagnostics,version:9,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
       buffer:ctx&&[ctx.drawingBufferWidth,ctx.drawingBufferHeight],depth:ctx?.getParameter(ctx.DEPTH_BITS),
       msaa:ctx?.getContextAttributes()?.antialias,eye:camera?.position.toArray(),angles:camera?.rotation.toArray(),
       fov:camera?.fov,scale:density,weather:s.climate?.id,wet:s.climate?.wet,time:s.time,seat:s.driver?.cam};

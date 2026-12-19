@@ -192,10 +192,12 @@ function islands9(w){
     }
   }
   for(let i=0;i<12;i++)box(266+cos(i*tau/12)*2.51,37,36+sin(i*tau/12)*2.51,.2,4,.2,steel);
+  services5(w);
   const woods=[],boulders=[];
   for(let i=0;i<1600;i++){
     const x=portRand(420,i)*618-309,z=portRand(541,i)*618-309;
     if(x>141&&x<218||w.paths.some(([a,b,d,e])=>abs(x-a)<d/2+2&&abs(z-b)<e/2+2))continue;
+    if((x>88&&x<149&&z> -128&&z< -86)||(x> -222&&x< -174&&z>125&&z<188)||(x>10&&x<58&&z>73&&z<165))continue;
     if(w.rooms.some(r=>abs(r.x-x)<18&&abs(r.z-z)<20)||w.poi.some(([,a,b])=>hypot(x-a,z-b)<36)||nearby({x,z}).some(b=>overlaps(b,{x,z},1)))continue;
     const h=3+portRand(632,i)*8;
     if(i%4===0){solid(x,z,3.2,2.8,h*.34,null);boulders.push([x,z,h]);continue}
@@ -350,4 +352,71 @@ function basalt(own){
   ctx.putImageData(data,0,0);
   const map=own(new T.CanvasTexture(canvas));map.wrapS=map.wrapT=T.RepeatWrapping;
   return [g,own(new T.MeshLambertMaterial({map,vertexColors:true}))]
+}
+
+// Maintenance galleries sit off the drivable lane. Breaks between sections
+// allow flanking. The physical cores also mask visibility and navigation.
+function services5(w){
+  const {solid,box,parts}=w,iron=0x344650,ochre=0xe5a23c,white=0xe1debb;
+  function gallery(x,z,length,along,color){
+    const at=(u,v,y,a,d,h,c)=>box(x+(along?v:u),y,z+(along?u:v),along?d:a,h,along?a:d,c);
+    solid(x,z,along?1.18:length,along?length:1.18,2.46,color);
+    at(0,0,.23,length+.06,1.26,.46,iron);at(0,0,2.43,length+.08,1.28,.12,white);
+    for(const k of [-1,1]){
+      at(0,k*.61,1.88,length,.068,.17,ochre);
+      for(let j=0;j<length;j+=2.5)at(j-length*.5+.22,k*.62,1.42,.14,.12,1.96,iron)
+    }
+  }
+  for(const x of [118,134.5])gallery(x,-102,15,false,0x4e7377);
+  for(const z of [141,157,173])gallery(-205,z,14.5,true,0x904f35);
+  for(const z of [91,110,134,153])gallery(28,z,17,true,0x596854);
+  for(const k of [-1,1]){
+    for(const [x,d] of [[162,1],[181,-1],[198,1]])gallery(x,k*110+d*4.62,5,false,0x536370);
+    // Signal beacons and chevrons at the inspection bay.
+    solid(-217,-66+7*k,6,.64,1.24,iron);
+    for(let i=0;i<7;i++)box(-219.3+i*.78,1,-66+7*k,.36,.54,.68,ochre,0,0,.36)
+  }
+  // Non-structural details stay attached to existing geometry.
+  for(const [i,r] of w.rooms.entries()){
+    const {x,z,upper,fittings}=r;
+    if(upper){
+      for(const k of [-1,1]){
+        box(x+5*k,4.04,z+6.52*k,3.8,.054,.25,ochre);
+        for(const y of [4.3,4.62])box(x, y,z+6.24*k,1.18,.15,.12,ochre)
+      }
+    }
+    const trim=[0x477790,0xac4d39,0xd49039,0xd3ab49,0x438986,0xb64b32,0xe39736,0xe8812c][i%8];
+    const add=(u,y,v,a,h,d,c)=>fittings.push([x+u,y,z+v,a,h,d,c]);
+    for(const side of [-1,1]){
+      add(7.66*side,.54,3.84,.09,.8,3.37,trim);
+      for(let j=0;j<5;j++)add(7.6*side,.29+j*.081,2.9+j*.11,.035,.042,1.6-j*.22,iron)
+    }
+    if([1,4,5,8].includes(i)){
+      add(-7.61,2.1,3.8,.18,1.28,1.65,trim);
+      add(-7.5,2.1,3.8,.06,.84,.22,white);add(-7.5,2.1,3.8,.055,.22,.84,white);
+      for(let j=0;j<4;j++)add(-7.53,1.22,2.66+j*.2,.18,.22,.14,white)
+    }else{
+      add(-7.63,2.27,3.8,.22,1.43,2.1,iron);
+      for(let j=0;j<5;j++){
+        add(-7.49,2.71-j*.216,3.71,.1,.13,1.46,trim);
+        add(-7.4,2.71-j*.216,4.32,.08,.064,.08,white)
+      }
+    }
+  }
+  // Canvas triage station, rope cabinet and salt-pump inlet.
+  for(const k of [-1,1]){
+    for(const j of [-1,1])solid(-166+3*j,183+2.6*k,.18,.18,3.1,iron);
+    box(-166,3.26,183+k*1.45,7.15,.16,3.25,0x687544,k*.21);
+    box(259+k*.43,2.22,64.72,.12,1.41,.08,iron);
+    solid(50+2*k,56,1.2,2.15,1.72,iron);
+    box(50+2*k,1.84,56,1.1,.28,1.78,0xad593c)
+  }
+  box(-166,1.43,185.57,1.52,1.52,.08,0xa94838);box(-166,2.41,185.57,.1,1.14,.08,iron);
+  box(-166,1.43,185.63,1.32,.3,.09,white);box(-166,1.43,185.64,.3,1.26,.09,white);
+  for(let i=0;i<12;i++){
+    const a=tau*i/12;
+    box(259+.65*sin(a),2.14+.65*cos(a),64.67,.39,.23,.22,i%3?0xe77627:white,0,0,-a)
+  }
+  for(let j=0;j<5;j++)box(-153,7.2+j*.36,-173, .21,.17,10,iron);
+  parts.push([1,124,-96],[1,-211,152],[1,21,110]);
 }

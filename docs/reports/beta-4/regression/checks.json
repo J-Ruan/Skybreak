@@ -1,0 +1,2771 @@
+{
+ "sha256": "ae4f46ae5f4f18f435fe5d2adf84313d144367de820e06bdf6b135807d6b758b",
+ "range": [
+  [
+   5,
+   0,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.11014715498070796,
+       0.08334107192015527
+      ]
+     ],
+     "first": [
+      [
+       0.11014715498070796,
+       0.08334107192015527
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.18281583344874933,
+       0.0881290975922171
+      ]
+     ],
+     "first": [
+      [
+       0.18281583344874933,
+       0.0881290975922171
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   5,
+   0,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.10182061708648352,
+       0.08257169134322617
+      ]
+     ],
+     "first": [
+      [
+       0.10182061708648352,
+       0.08257169134322617
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.18828941752093334,
+       0.08843686244753646
+      ]
+     ],
+     "first": [
+      [
+       0.18828941752093334,
+       0.08843686244753646
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   5,
+   1,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   5,
+   1,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   5,
+   3,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.10710004314675284,
+       0.09083993746545027
+      ]
+     ],
+     "first": [
+      [
+       0.10710004314675284,
+       0.09083993746545027
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.18969145288602837,
+       0.09537023252952381
+      ]
+     ],
+     "first": [
+      [
+       0.18969145288602837,
+       0.09537023252952381
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   5,
+   3,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.11419811512999581,
+       0.09401518980401558
+      ]
+     ],
+     "first": [
+      [
+       0.11419811512999581,
+       0.09401518980401558
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.1825704127493696,
+       0.09187509766440449
+      ]
+     ],
+     "first": [
+      [
+       0.1825704127493696,
+       0.09187509766440449
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   5,
+   5,
+   "M24 · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.12403409422604773,
+       0.11388398020118817
+      ],
+      [
+       0.14321540741463973,
+       -0.14052852796718818
+      ]
+     ],
+     "first": [
+      [
+       0.12403409422604773,
+       0.11388398020118817
+      ],
+      [
+       0.14321540741463973,
+       -0.14052852796718818
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.15380897873897595,
+       0.10670154822885647
+      ],
+      [
+       0.14097596966445033,
+       -0.15014729639105084
+      ]
+     ],
+     "first": [
+      [
+       0.15380897873897595,
+       0.10670154822885647
+      ],
+      [
+       0.14097596966445033,
+       -0.15014729639105084
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   5,
+   5,
+   "M24 · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.09745413213934348,
+       0.0984684614557747
+      ],
+      [
+       0.09917272993316374,
+       -0.16494846173219746
+      ]
+     ],
+     "first": [
+      [
+       0.09745413213934348,
+       0.0984684614557747
+      ],
+      [
+       0.09917272993316374,
+       -0.16494846173219746
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.1726810638712313,
+       0.0966876556883578
+      ],
+      [
+       0.1721366671675832,
+       -0.1667970624941968
+      ]
+     ],
+     "first": [
+      [
+       0.1726810638712313,
+       0.0966876556883578
+      ],
+      [
+       0.1721366671675832,
+       -0.1667970624941968
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   10,
+   0,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.09491697186783957,
+       0.07875178097450442
+      ]
+     ],
+     "first": [
+      [
+       0.09491697186783957,
+       0.07875178097450442
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.19658011157062297,
+       0.07043248361703403
+      ]
+     ],
+     "first": [
+      [
+       0.19658011157062297,
+       0.07043248361703403
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   10,
+   0,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.08674445062834879,
+       0.07088909361484741
+      ]
+     ],
+     "first": [
+      [
+       0.08674445062834879,
+       0.07088909361484741
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.20390383394636996,
+       0.06402018063848236
+      ]
+     ],
+     "first": [
+      [
+       0.20390383394636996,
+       0.06402018063848236
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   10,
+   1,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   10,
+   1,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   10,
+   3,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.12386397438504518,
+       0.05772243534119759
+      ]
+     ],
+     "first": [
+      [
+       0.12386397438504518,
+       0.05772243534119759
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.18156423345220074,
+       0.08309352254045965
+      ]
+     ],
+     "first": [
+      [
+       0.18156423345220074,
+       0.08309352254045965
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   10,
+   3,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.12337576973506484,
+       0.062166642599762234
+      ]
+     ],
+     "first": [
+      [
+       0.12337576973506484,
+       0.062166642599762234
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.1758064562161302,
+       0.08353857776121631
+      ]
+     ],
+     "first": [
+      [
+       0.1758064562161302,
+       0.08353857776121631
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   10,
+   5,
+   "M24 · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.10544879127112128,
+       0.07605922656803199
+      ],
+      [
+       0.10876634900523052,
+       -0.0586305110913139
+      ]
+     ],
+     "first": [
+      [
+       0.10544879127112128,
+       0.07605922656803199
+      ],
+      [
+       0.10876634900523052,
+       -0.0586305110913139
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.15925548539673767,
+       0.14440197574363411
+      ],
+      [
+       0.15487172484111913,
+       0.03291688904071277
+      ]
+     ],
+     "first": [
+      [
+       0.15925548539673767,
+       0.14440197574363411
+      ],
+      [
+       0.15487172484111913,
+       0.03291688904071277
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   10,
+   5,
+   "M24 · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.08180568582444049,
+       0.08780621956322876
+      ],
+      [
+       0.07774858800604342,
+       -0.042872107869274645
+      ]
+     ],
+     "first": [
+      [
+       0.08180568582444049,
+       0.08780621956322876
+      ],
+      [
+       0.07774858800604342,
+       -0.042872107869274645
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.18633498630322215,
+       0.10802139642886432
+      ],
+      [
+       0.19030142429520727,
+       -0.015501009027546031
+      ]
+     ],
+     "first": [
+      [
+       0.18633498630322215,
+       0.10802139642886432
+      ],
+      [
+       0.19030142429520727,
+       -0.015501009027546031
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   25,
+   0,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.056705346980205365,
+       0.04310247856422422
+      ]
+     ],
+     "first": [
+      [
+       0.056705346980205365,
+       0.04310247856422422
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.24101922710192653,
+       0.04782336109655838
+      ]
+     ],
+     "first": [
+      [
+       0.24101922710192653,
+       0.04782336109655838
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   25,
+   0,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.07967465329884858,
+       0.04713250530870683
+      ]
+     ],
+     "first": [
+      [
+       0.07967465329884858,
+       0.04713250530870683
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.2280961984055957,
+       0.020351220307172735
+      ]
+     ],
+     "first": [
+      [
+       0.2280961984055957,
+       0.020351220307172735
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   25,
+   1,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   25,
+   1,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   25,
+   3,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.1464708935933294,
+       0.00016567844908066398
+      ]
+     ],
+     "first": [
+      [
+       0.1464708935933294,
+       0.00016567844908066398
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.16929691357810314,
+       0.011308928574462973
+      ]
+     ],
+     "first": [
+      [
+       0.16929691357810314,
+       0.011308928574462973
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   25,
+   3,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.10785755740922967,
+       -0.01674897929159913
+      ]
+     ],
+     "first": [
+      [
+       0.10785755740922967,
+       -0.01674897929159913
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.1865765717848084,
+       0.007779386949029021
+      ]
+     ],
+     "first": [
+      [
+       0.1865765717848084,
+       0.007779386949029021
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   25,
+   5,
+   "M24 · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       -0.03193268443005411,
+       -0.05776049879301404
+      ],
+      [
+       -0.047560512295745455,
+       -0.13186027750273066
+      ]
+     ],
+     "first": [
+      [
+       -0.03193268443005411,
+       -0.05776049879301404
+      ],
+      [
+       -0.047560512295745455,
+       -0.13186027750273066
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.26360667041755376,
+       0.1261373116653246
+      ],
+      [
+       0.2745206356474488,
+       0.07560962909345847
+      ]
+     ],
+     "first": [
+      [
+       0.26360667041755376,
+       0.1261373116653246
+      ],
+      [
+       0.2745206356474488,
+       0.07560962909345847
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   25,
+   5,
+   "M24 · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.047445367614153834,
+       0.03017712737539746
+      ],
+      [
+       0.04166153076043613,
+       -0.03244797357346463
+      ]
+     ],
+     "first": [
+      [
+       0.047445367614153834,
+       0.03017712737539746
+      ],
+      [
+       0.04166153076043613,
+       -0.03244797357346463
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.2276305035484058,
+       0.12168588823982351
+      ],
+      [
+       0.23418366190222617,
+       0.07064049373309045
+      ]
+     ],
+     "first": [
+      [
+       0.2276305035484058,
+       0.12168588823982351
+      ],
+      [
+       0.23418366190222617,
+       0.07064049373309045
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   50,
+   0,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.06418729870408132,
+       -0.24326606752835067
+      ]
+     ],
+     "first": [
+      [
+       0.06418729870408132,
+       -0.24326606752835067
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.2766225141398612,
+       -0.11410347592640013
+      ]
+     ],
+     "first": [
+      [
+       0.2766225141398612,
+       -0.11410347592640013
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   50,
+   0,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.15249765785757446,
+       -0.20272525529472674
+      ]
+     ],
+     "first": [
+      [
+       0.15249765785757446,
+       -0.20272525529472674
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.2024408029370296,
+       -0.1321768987810401
+      ]
+     ],
+     "first": [
+      [
+       0.2024408029370296,
+       -0.1321768987810401
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   50,
+   1,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   50,
+   1,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   50,
+   3,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.09640190711095345,
+       -0.14364373608274628
+      ]
+     ],
+     "first": [
+      [
+       0.09640190711095345,
+       -0.14364373608274628
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.2090135064071019,
+       -0.1792074913965458
+      ]
+     ],
+     "first": [
+      [
+       0.2090135064071019,
+       -0.1792074913965458
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   50,
+   3,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.021216697876787063,
+       -0.16795484524819027
+      ]
+     ],
+     "first": [
+      [
+       0.021216697876787063,
+       -0.16795484524819027
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.2628647954159435,
+       -0.23105763765249665
+      ]
+     ],
+     "first": [
+      [
+       0.2628647954159435,
+       -0.23105763765249665
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   50,
+   5,
+   "M24 · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       -0.21585263391773504,
+       -0.019830525355488238
+      ],
+      [
+       -0.2348402462348362,
+       -0.061583355464267964
+      ]
+     ],
+     "first": [
+      [
+       -0.21585263391773504,
+       -0.019830525355488238
+      ],
+      [
+       -0.2348402462348362,
+       -0.061583355464267964
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   50,
+   5,
+   "M24 · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.06549030141994332,
+       -0.06696666547697849
+      ],
+      [
+       0.06370549484997792,
+       -0.11139174494520243
+      ]
+     ],
+     "first": [
+      [
+       0.06549030141994332,
+       -0.06696666547697849
+      ],
+      [
+       0.06370549484997792,
+       -0.11139174494520243
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.2511138155982875,
+       0.022003992059503208
+      ],
+      [
+       0.2558179448692239,
+       -0.016867012573829943
+      ]
+     ],
+     "first": [
+      [
+       0.2511138155982875,
+       0.022003992059503208
+      ],
+      [
+       0.2558179448692239,
+       -0.016867012573829943
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   100,
+   0,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.22298724067854286,
+       -1.0894734651559244
+      ]
+     ],
+     "first": [
+      [
+       0.22298724067854286,
+       -1.0894734651559244
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   100,
+   0,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.10547239588077365,
+       -1.075581911330444
+      ]
+     ],
+     "first": [
+      [
+       0.10547239588077365,
+       -1.075581911330444
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ],
+  [
+   100,
+   1,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   100,
+   1,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   100,
+   3,
+   "AKM · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       -0.07699838378287041,
+       -1.098933746074001
+      ]
+     ],
+     "first": [
+      [
+       -0.07699838378287041,
+       -1.098933746074001
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   100,
+   3,
+   "AKM · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       -0.0718469004456583,
+       -1.0313376067742523
+      ]
+     ],
+     "first": [
+      [
+       -0.0718469004456583,
+       -1.0313376067742523
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   100,
+   5,
+   "M24 · 原厂",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       -0.017186483113970683,
+       0.01903707147815581
+      ],
+      [
+       -0.02056594951423436,
+       -0.015783605711674253
+      ]
+     ],
+     "first": [
+      [
+       -0.017186483113970683,
+       0.01903707147815581
+      ],
+      [
+       -0.02056594951423436,
+       -0.015783605711674253
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 0,
+     "effective": 0,
+     "absorbed": 0,
+     "contacts": 0,
+     "points": [],
+     "first": [],
+     "pellets": 0,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 1,
+     "rate": "0%"
+    }
+   ]
+  ],
+  [
+   100,
+   5,
+   "M24 · 红点 / 补偿器",
+   [
+    {
+     "key": "移动 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 1,
+     "points": [
+      [
+       0.2261581215233936,
+       -0.34321482055499475
+      ]
+     ],
+     "first": [
+      [
+       0.2261581215233936,
+       -0.34321482055499475
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    },
+    {
+     "key": "停稳 · 开镜",
+     "shots": 1,
+     "hits": 1,
+     "effective": 1,
+     "absorbed": 0,
+     "contacts": 2,
+     "points": [
+      [
+       0.1799662988977875,
+       -0.3202395720624762
+      ],
+      [
+       0.1801620016159673,
+       -0.3655607439994615
+      ]
+     ],
+     "first": [
+      [
+       0.1799662988977875,
+       -0.3202395720624762
+      ],
+      [
+       0.1801620016159673,
+       -0.3655607439994615
+      ]
+     ],
+     "pellets": 1,
+     "firstFlying": false,
+     "pending": 0,
+     "misses": 0,
+     "rate": "100%"
+    }
+   ]
+  ]
+ ],
+ "cover": [
+  [
+   48,
+   0.13999999999999993,
+   0,
+   1
+  ],
+  [
+   23,
+   0.14999999999999994,
+   0.35999999999999993,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   null
+  ]
+ ],
+ "targets": {
+  "aa": [
+   9,
+   1,
+   19,
+   1,
+   100,
+   5,
+   1
+  ],
+  "pair": [
+   1,
+   126,
+   2
+  ],
+  "crack": {
+   "raw": 48,
+   "damage": 46,
+   "absorbed": 2,
+   "broken": true,
+   "zone": "胸部",
+   "loss": 46,
+   "distance": 9.062836277482916,
+   "hp": 54,
+   "armor": "38/0/0"
+  },
+  "weak": {
+   "raw": 199,
+   "damage": 199,
+   "absorbed": 0,
+   "zone": "头部",
+   "loss": 100,
+   "distance": 9.167373538041604,
+   "hp": 0,
+   "armor": "0/0/0"
+  }
+ },
+ "motion": [
+  [
+   "idle",
+   0,
+   0,
+   0.014,
+   10.983540134641958,
+   0,
+   "stand"
+  ],
+  [
+   "run",
+   4.733048153377348,
+   0.8616345025165539,
+   0.026821121397446326,
+   15.53476589252321,
+   0,
+   "stand"
+  ],
+  [
+   "release50",
+   1.7926511946778205,
+   0.6980419646522704,
+   0.02438686443402579,
+   14.769749358037235,
+   0,
+   "stand"
+  ],
+  [
+   "release100",
+   0.6789701269966372,
+   0.4683759629888861,
+   0.020969434329274627,
+   13.623642867985746,
+   0,
+   "stand"
+  ],
+  [
+   "release150",
+   0.2571612563127105,
+   0.28935105734719957,
+   0.01830554373332633,
+   12.665951239291902,
+   0,
+   "stand"
+  ],
+  [
+   "release200",
+   0.09740032605095618,
+   0.17103324786150137,
+   0.01654497472817914,
+   11.99916288288302,
+   0,
+   "stand"
+  ],
+  [
+   "release250",
+   0.03689056295205101,
+   0.09849869571259535,
+   0.015465660592203417,
+   11.576172408484396,
+   0,
+   "stand"
+  ],
+  [
+   "release300",
+   0.013972372476528057,
+   0.05581223775486083,
+   0.014830486097792328,
+   11.321975521756697,
+   0,
+   "stand"
+  ],
+  [
+   "release350",
+   0.005292063254133254,
+   0.031295117985770386,
+   0.014465671355628264,
+   11.174166467629593,
+   0,
+   "stand"
+  ],
+  [
+   "release400",
+   0.002004379251468863,
+   0.017426886044311935,
+   0.014259312064339362,
+   11.08996391637961,
+   0,
+   "stand"
+  ],
+  [
+   "reverse50",
+   1.2930010185751857,
+   0.576474354996823,
+   0.022577938402352726,
+   14.17408134632459,
+   0,
+   "stand"
+  ],
+  [
+   "reverse100",
+   2.7439790404695557,
+   0.5132005368589743,
+   0.021636423988461537,
+   13.8543370971891,
+   0,
+   "stand"
+  ],
+  [
+   "reverse150",
+   3.5946390443841425,
+   0.5677147678213545,
+   0.022447595745181757,
+   14.130221257544818,
+   0,
+   "stand"
+  ],
+  [
+   "reverse200",
+   4.093352623322587,
+   0.6499510348424764,
+   0.023671271398456054,
+   14.536976111469956,
+   0,
+   "stand"
+  ],
+  [
+   "reverse250",
+   4.3857317556116895,
+   0.7257556835416011,
+   0.024799244571099024,
+   14.902228379124882,
+   0,
+   "stand"
+  ],
+  [
+   "reverse300",
+   4.557143885957312,
+   0.7853403782647417,
+   0.025685864828579357,
+   15.18303204025668,
+   0,
+   "stand"
+  ],
+  [
+   "reverse350",
+   4.657637098997469,
+   0.8285835285388217,
+   0.026329322904657664,
+   15.383452877367864,
+   0,
+   "stand"
+  ],
+  [
+   "air",
+   1.2892678523146675e-05,
+   0.0003327581739701115,
+   0.046904951441628685,
+   20.589794570213396,
+   0,
+   "stand"
+  ],
+  [
+   "land",
+   3.3691469909142993e-06,
+   2.92907825330964e-07,
+   0.019600004358468433,
+   13.138749618481434,
+   0.4666666666666662,
+   "stand"
+  ],
+  [
+   "crouch",
+   2.558803202241803e-16,
+   6.883119029739936e-13,
+   0.010220034407597028,
+   9.350201770290955,
+   2.867299098219806e-06,
+   "crouch"
+  ],
+  [
+   "prone",
+   1.0836171281092508e-19,
+   5.664632852305574e-15,
+   0.007280000630197027,
+   7.963600730577955,
+   5.251641486898701e-08,
+   "prone"
+  ],
+  [
+   "sprint",
+   7.946743229603813,
+   0.9817278235437774,
+   0.02860811001433141,
+   16.071357013303558,
+   0,
+   "stand"
+  ],
+  [
+   "leanL",
+   3.6458598953525284e-07,
+   9.240623857304918e-05,
+   0.0004202388682662444,
+   4.269182406423809,
+   0,
+   "stand"
+  ],
+  [
+   "leanR",
+   1.0470824962123542e-10,
+   5.9884570566527e-07,
+   0.0004200014560097011,
+   4.283896104734744,
+   0,
+   "stand"
+  ]
+ ],
+ "cadence": [
+  [
+   30,
+   [
+    1,
+    7,
+    13,
+    19,
+    25,
+    31,
+    37
+   ],
+   [
+    7,
+    43,
+    4,
+    100,
+    [
+     [
+      0.012653357013439401,
+      0.05485721445122205
+     ],
+     [
+      0.01519373220999386,
+      0.06442888591585882
+     ],
+     [
+      0.012650450240827359,
+      0.08082838038157014
+     ],
+     [
+      0.017545043423527616,
+      0.08540127271092812
+     ]
+    ],
+    -0.04487260492092712,
+    0.018812100786466297,
+    5.6430504659105515e-06,
+    4.955678986754351e-07
+   ]
+  ],
+  [
+   60,
+   [
+    1,
+    7,
+    13,
+    19,
+    25,
+    31,
+    37
+   ],
+   [
+    7,
+    43,
+    4,
+    100,
+    [
+     [
+      0.012653357013439401,
+      0.05485721445122205
+     ],
+     [
+      0.01519373220999386,
+      0.06442888591585882
+     ],
+     [
+      0.012650450240827359,
+      0.08082838038157014
+     ],
+     [
+      0.017545043423527616,
+      0.08540127271092812
+     ]
+    ],
+    -0.04487260492092712,
+    0.018812100786466297,
+    5.6430504659105515e-06,
+    4.955678986754351e-07
+   ]
+  ],
+  [
+   120,
+   [
+    1,
+    7,
+    13,
+    19,
+    25,
+    31,
+    37
+   ],
+   [
+    7,
+    43,
+    4,
+    100,
+    [
+     [
+      0.012653357013439401,
+      0.05485721445122205
+     ],
+     [
+      0.01519373220999386,
+      0.06442888591585882
+     ],
+     [
+      0.012650450240827359,
+      0.08082838038157014
+     ],
+     [
+      0.017545043423527616,
+      0.08540127271092812
+     ]
+    ],
+    -0.04487260492092712,
+    0.018812100786466297,
+    5.6430504659105515e-06,
+    4.955678986754351e-07
+   ]
+  ]
+ ],
+ "visualSwitches": [
+  [
+   7,
+   23,
+   3,
+   100,
+   [
+    [
+     0.0005944072479517078,
+     0.18065571904538946
+    ],
+    [
+     0.04471359450357678,
+     0.12408991578995465
+    ],
+    [
+     0.04841341053900369,
+     0.1672507087910562
+    ]
+   ],
+   -0.025414444455502117,
+   0.006870203952505818,
+   6.661217687880062e-05,
+   1.561511486921756e-05
+  ],
+  [
+   7,
+   23,
+   3,
+   100,
+   [
+    [
+     0.0005944072479517078,
+     0.18065571904538946
+    ],
+    [
+     0.04471359450357678,
+     0.12408991578995465
+    ],
+    [
+     0.04841341053900369,
+     0.1672507087910562
+    ]
+   ],
+   -0.025414444455502117,
+   0.006870203952505818,
+   6.661217687880062e-05,
+   1.561511486921756e-05
+  ]
+ ],
+ "mechanism": [
+  [
+   10,
+   1,
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.05911769118655806,
+    0.2180175781250016,
+    0.43087362825788905,
+    0.6517231840492139,
+    0.8346035879629646,
+    0.9335521824631349,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.94,
+    0.9399705290491551,
+    0.8813736127172659,
+    0.7358090355596527,
+    0.5404908663947668,
+    0.33263317404105736,
+    0.14945002731697193,
+    0.028155495040962798,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  [
+   9,
+   0,
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ ],
+ "reports": "练习不计成长　/　射击报告\n继续射击\n风暴港 · 试驾\n试装\n重试 · 清痕\n能力演练\n返回菜单\n\n已保留对照\n人体靶 · 无遮挡\nAKM · 原厂\n\n10 m　容量 30　换弹 待换弹\n命中 2 / 2 发　100%\n有效 2 发　完全吸收 0 发\n命中弹丸 2　接触点 2\n命中发均伤 48.0　未击倒\n胸部 2\n\n移动 · 开镜\n开火 1 发　接触 1 发　脱靶 0 发\n有效 1 发　完全吸收 0 发\n首发偏移 12.3 cm　1 丸 / 1 点\n停稳 · 开镜\n开火 1 发　接触 1 发　脱靶 0 发\n有效 1 发　完全吸收 0 发\n首发偏移 19.5 cm　1 丸 / 1 点\n保留对照 · 最多两组\n清除对照\n显示伤害数字\n靶道设置　/　变更将复位耐久\n5 m\n10 m\n25 m\n50 m\n100 m\n人体靶\n横移靶\n弹出靶\n防具靶\n机械核心\n双重靶\n头盔 1\n防弹衣 1\n甲板 0\n遮挡与操作\n无遮挡\n薄木板\n钢板\n无限备弹\n补满\n辅助关\n\n人体靶按对敌倍率，防具靶按玩家受击结算。狙击弹可穿双靶。总图保留最近 160 个接触点。命中率按已确认发数计算，完全吸收算命中，损血才算有效。\n\n横移开火，再松键等准星收束后开火。停稳要求落地、水平速度 ≤ 0.15 m/s 且移动系数 ≤ 10%。分图外圈半径 1 m，显示最近 80 个接触点。首发偏移取该组第一发实中点的平均位置到靶心的距离。未中不画点。\n\n开始练习\n自由试射\n弹出 30s\n跟枪 30s\n\n首发反应 —　漏靶 0　脱靶 0 发",
+ "filter": [
+  [
+   true,
+   false,
+   0
+  ],
+  2
+ ]
+}

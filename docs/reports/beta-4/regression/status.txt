@@ -1,0 +1,15 @@
+directions PASS
+firecheck PASS
+feedback_checks PASS
+feedback_wall PASS
+feedback_controls PASS
+feedback_edges PASS
+feedback_gallery PASS
+test_file9 PASS
+test_entry8 PASS
+test_game PASS
+articulation PASS
+modes PASS
+test_upgrade_b15 PASS
+compare PASS
+local FAIL

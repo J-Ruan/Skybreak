@@ -1,8 +1,9 @@
 """Place paired unaltered frames under captions. No interpolation or synthetic imagery."""
 from pathlib import Path
-import subprocess,sys,shutil,json
+import subprocess,sys,shutil,json,hashlib
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 root=Path(sys.argv[2])
+game_revision=subprocess.check_output(['git','log','-1','--format=%H','--','dist/Skybreak.html'],text=True).strip()[:7]
 font='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 def encode(name,videos,cap,width=640,fps=10):
  args=[];filters=''
@@ -15,10 +16,13 @@ def encode(name,videos,cap,width=640,fps=10):
 def pair(key,names):
  base=root/key
  for side in ['before','after']:
+  commit='2e6f6ef' if side=='before' else game_revision
+  digest=hashlib.sha256(subprocess.check_output(['git','show',commit+':dist/Skybreak.html'])).hexdigest()
+  assert digest==json.loads((base/side/'index.json').read_text())['html'],commit
   shutil.copyfile(base/side/'index.json',out/(key+'-'+side+'.json'))
  for name,caption in names.items():
   encode(name,[base/k/(name+'%03d.jpg') for k in ['before','after']],
-   ['B3   /   2e6f6ef       '+caption,'B4   /   a8a1c56       '+caption])
+   ['B3   /   2e6f6ef       '+caption,f'B4   /   {game_revision}       '+caption])
 def join(name,names):
  manifest=root/(name+'.txt')
  manifest.write_text(''.join("file '"+str((out/(k+'.mp4')).resolve())+"'\n" for k in names))
@@ -28,7 +32,7 @@ if 'main' in sys.argv:
  pair('film',dict(duel='01    A 点交火    /    1 对 1',relay='02    B 点警戒    /    执行者倒下',orders='03    改令与部署    /    B 转 A',control='04    玩家接管    /    松开 F 后再按',gate='05    卷门开合    /    视线中断',team='06    团队竞技    /    换弹接应'))
  join('comparison',['duel','relay','orders','control','gate','team'])
  for k,label in [('hands','P90'),('belt','M249')]:
-  encode(k,[root/'film/after'/(k+'%03d.jpg')],['B4   /   a8a1c56     经典换弹    /    '+label])
+  encode(k,[root/'film/after'/(k+'%03d.jpg')],[f'B4   /   {game_revision}     经典换弹    /    '+label])
  join('reload',['hands','belt'])
  for w in [844,390]:
   encode('touch'+str(w),[root/'active'/('touch'+str(w)+'-%02d.jpg')],['B4    /    模拟触控    F 松手与接替'],fps='20/3')

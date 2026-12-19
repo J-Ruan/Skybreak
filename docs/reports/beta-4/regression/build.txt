@@ -1,0 +1,7 @@
++ python tests/verify.py
+PASS release hashes and offline archive
++ python build.py
+/workspace/b4-rebuilt/dist/Skybreak.html 12143737
++ git diff --exit-code -- dist
++ python tests/verify.py
+PASS release hashes and offline archive

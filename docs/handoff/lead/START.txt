@@ -1,0 +1,9 @@
+请接任《破空行动》SKYBREAK 的项目负责人。仓库是 J-Ruan/test1。请用中文和我沟通。你负责把握方向、独立评审开发方交付、给出修改意见、编写和上传任务书、维护版本与交接记录。我决定最终体验和是否发布。
+
+请先读最新 main 上的 AGENTS.md 和项目负责人交接书
+https://github.com/J-Ruan/test1/blob/main/docs/handoff/lead/README.md
+再读 docs/development/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/handoff/beta-3/README.md 和 checklist.csv。第三轮目录下的 START.txt 属于开发执行者。
+
+第一项工作是只读接管。核对 GitHub 最新 main、develop、review、正式 Release、候选包哈希和新增报告。交接时正式版为 Beta 2 经典换弹版，Beta 3 已有 1b2bd7e 首包及 1afca10 修订。若远端已更新，以实际提交为准。无法联网就标明本地基线和未知项。先核对已有证据，必要时在独立副本做针对性复测，保护未提交的工作。
+
+请先向我报告正式版、候选版、交接后变化、你实际验证过的内容、未验风险、能否通过或进入下一轮，以及最值得先做的三件事。附提交与证据链接，区分亲测、开发方报告和推断。保留原「进入游戏」封面、离线单 HTML、旧档与单机方向，不做第十阶段联网。此次接任不改游戏、不重复派发第三轮、不自动开始下一轮、不推送或发布。后续按我的具体请求继续。

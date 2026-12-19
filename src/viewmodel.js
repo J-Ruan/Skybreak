@@ -552,7 +552,7 @@ window.createRig = function createRig(){
       bias=(rnd()-.5)*strength
     }
   }
-  function update({dt=1/60,time=0,aspect=16/9,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
+  function update({dt=1/60,time=0,aspect=16/9,viewBob=0,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
     sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,discharge,bolt=false}={}){
     if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
     const gun=wield(),{g,mag,len,eyeY:sy,action,feed,stack,runner}=customize(mode,gun.cfg);
@@ -638,7 +638,7 @@ window.createRig = function createRig(){
       +.201*review+.022*sin(inspect*tau)*review-.085*windup+.211*knock;
     const z=-1.021-.36*(1-narrow)+.042*aim-.122*charge+.02*latch-.06*hustle+.04*air+.042*impact
       -.084*close-.072*leap-(.172+.317*sizeAdjustment)*review+.087*windup-.34*knock;
-    root.position.set(x*narrow*hip,y*hip-sy*aim,z+.066*jump);
+    root.position.set(x*narrow*hip,y*hip-sy*aim-.27*viewBob*hip*(1-charge),z+.066*jump);
     const pitch=.067-.13*dash+.122*charge-.46*holster-.41*offset-.07*cycleBolt
       -.092*impact+.032*air-.046*slip-.11*leap+.02*bob*hustle-.072*hustle
       +(.73-.21*sizeAdjustment)*close-.048*review+.06*rollView+.241*windup-.064*knock;

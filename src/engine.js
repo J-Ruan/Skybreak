@@ -675,7 +675,7 @@ function render(dt){
     a.mesh.visible=a.pos.distanceToSquared(p.eye)>.88;
     a.mesh.position.copy(a.pos);a.mesh.lookAt(a.pos.clone().add(a.vel))
   }
-  rig.update({dt,time:s.time,aspect:W/H,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
+  rig.update({dt,time:s.time,aspect:W/H,viewBob:(p.viewBob||0)*v,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
     sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:p.lean,land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
     discharge:s.lastDischarge,shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});

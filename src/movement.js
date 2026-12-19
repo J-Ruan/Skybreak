@@ -2,7 +2,7 @@
 // sight height, lean and gait are resolved separately for shots and AI vision.
 function movementInit(){
   Object.assign(p,{
-    stance:'stand',height:1.9,eyeLevel:1.72,lean:0,land:0,sprint:0,
+    viewBob:0,stance:'stand',height:1.9,eyeLevel:1.72,lean:0,land:0,sprint:0,
     silent:false,stamina:100,exhausted:false,breath:0,recoverIn:0,
     slide:0,vault:0,vaultMax:0,mantle:null,canVault:false,noiseRadius:0,
     step:0,foot:0,stepDistance:0,move:0,side:0,jumps:s.tactical?1:2
@@ -129,7 +129,7 @@ function playerLanding(impact){
     if(!loss)return;
     if(s.match)return s.match.hit(s.match.me,null,loss,'腿部',null,'坠落');
     cancelUse();G.hit={zone:'坠落',absorbed:0,until:s.time+1.6};p.hp=max(0,p.hp-loss);p.pain=.37;p.hurtAgo=0;
-    incoming(null,'坠落');Sound.cue('damage');notice('坠落受伤  −'+loss,.95)
+    incoming(null,'坠落',loss);Sound.cue('damage')
   }
 }
 function contact(dt,x,y,weight){
@@ -239,7 +239,10 @@ function walk(dt){
   p.height=p.eyeLevel+.18-mantle;
   const bob=sin(p.step)*p.move*(.028+.016*p.sprint)*(1-.68*p.aim);
   const breath=sin(s.time*(p.exhausted?5.5:2.3))*(p.exhausted?.015:.003)*(1-p.breath);
-  p.eye.copy(p.pos);p.eye.y+=p.height-.18+(pref.shake?bob+breath-.145*p.land:0);
+  // p.eye also drives sweeps, AI sight and interaction rays. Keep its reference
+  // height identical to the unshaken firing baseline for every display option.
+  p.viewBob=bob+breath-.145*p.land;
+  p.eye.copy(p.pos);p.eye.y+=p.height-.18;
   leanEye(dt,lean);
   for(const q of packs){
     q.cooldown=max(0,q.cooldown-dt);

@@ -4046,7 +4046,7 @@ window.createRig = function createRig(){
       bias=(rnd()-.5)*strength
     }
   }
-  function update({dt=1/60,time=0,aspect=16/9,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
+  function update({dt=1/60,time=0,aspect=16/9,viewBob=0,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
     sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,discharge,bolt=false}={}){
     if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
     const gun=wield(),{g,mag,len,eyeY:sy,action,feed,stack,runner}=customize(mode,gun.cfg);
@@ -4132,7 +4132,7 @@ window.createRig = function createRig(){
       +.201*review+.022*sin(inspect*tau)*review-.085*windup+.211*knock;
     const z=-1.021-.36*(1-narrow)+.042*aim-.122*charge+.02*latch-.06*hustle+.04*air+.042*impact
       -.084*close-.072*leap-(.172+.317*sizeAdjustment)*review+.087*windup-.34*knock;
-    root.position.set(x*narrow*hip,y*hip-sy*aim,z+.066*jump);
+    root.position.set(x*narrow*hip,y*hip-sy*aim-.27*viewBob*hip*(1-charge),z+.066*jump);
     const pitch=.067-.13*dash+.122*charge-.46*holster-.41*offset-.07*cycleBolt
       -.092*impact+.032*air-.046*slip-.11*leap+.02*bob*hustle-.072*hustle
       +(.73-.21*sizeAdjustment)*close-.048*review+.06*rollView+.241*windup-.064*knock;
@@ -12101,7 +12101,7 @@ const groundNoise=(o,r)=>s.match?s.match.noise(o,r):groundAI.noise(o,r),groundTh
 // sight height, lean and gait are resolved separately for shots and AI vision.
 function movementInit(){
   Object.assign(p,{
-    stance:'stand',height:1.9,eyeLevel:1.72,lean:0,land:0,sprint:0,
+    viewBob:0,stance:'stand',height:1.9,eyeLevel:1.72,lean:0,land:0,sprint:0,
     silent:false,stamina:100,exhausted:false,breath:0,recoverIn:0,
     slide:0,vault:0,vaultMax:0,mantle:null,canVault:false,noiseRadius:0,
     step:0,foot:0,stepDistance:0,move:0,side:0,jumps:s.tactical?1:2
@@ -12228,7 +12228,7 @@ function playerLanding(impact){
     if(!loss)return;
     if(s.match)return s.match.hit(s.match.me,null,loss,'腿部',null,'坠落');
     cancelUse();G.hit={zone:'坠落',absorbed:0,until:s.time+1.6};p.hp=max(0,p.hp-loss);p.pain=.37;p.hurtAgo=0;
-    incoming(null,'坠落');Sound.cue('damage');notice('坠落受伤  −'+loss,.95)
+    incoming(null,'坠落',loss);Sound.cue('damage')
   }
 }
 function contact(dt,x,y,weight){
@@ -12338,7 +12338,10 @@ function walk(dt){
   p.height=p.eyeLevel+.18-mantle;
   const bob=sin(p.step)*p.move*(.028+.016*p.sprint)*(1-.68*p.aim);
   const breath=sin(s.time*(p.exhausted?5.5:2.3))*(p.exhausted?.015:.003)*(1-p.breath);
-  p.eye.copy(p.pos);p.eye.y+=p.height-.18+(pref.shake?bob+breath-.145*p.land:0);
+  // p.eye also drives sweeps, AI sight and interaction rays. Keep its reference
+  // height identical to the unshaken firing baseline for every display option.
+  p.viewBob=bob+breath-.145*p.land;
+  p.eye.copy(p.pos);p.eye.y+=p.height-.18;
   leanEye(dt,lean);
   for(const q of packs){
     q.cooldown=max(0,q.cooldown-dt);
@@ -12355,12 +12358,12 @@ function clearFeedback(){
   s.bearings=[];s.warning=null;s.confirmation=null;s.marker=0;s.penTime=0;
   s.lastDischarge=null;p.pain=0
 }
-function incoming(source,category){
+function incoming(source,category,loss=0){
   if(p.hp<=0){clearFeedback();return}
   const dx=source?.x-p.pos.x,dz=p.pos.z-source?.z;
   if(!(hypot(dx,dz)>.001)){
     s.bearings.length=0;
-    s.warning={category,until:s.time+.66};return
+    s.warning={category,loss,until:s.time+.66};return
   }
   const angle=atan2(dx,dz);
   s.bearings=s.bearings.filter(q=>q.until>s.time&&cos(angle-q.angle)<.94);
@@ -12379,7 +12382,11 @@ function drawIncoming(a,c,b,text){
     a.beginPath();a.moveTo(-7,-100);a.lineTo(0,-110);a.lineTo(7,-100);
     a.fillStyle='#ffebce';a.fill();a.restore()
   }
-  if(s.warning?.until>s.time)text(s.warning.category+'  ·  受伤',c,b+125,16,'#ffac83','center',true,true)
+  if(s.warning?.until>s.time){
+    const {category,loss}=s.warning;
+    const label=loss&&!s.lab?.cleanHUD?category+'受伤  −'+loss:category+'  ·  受伤';
+    text(label,c,b+125,16,'#ffac83','center',true,true)
+  }
 }
 
 // A shot owns its receipts. Nine pellets in one actor make one mark, while a
@@ -13615,7 +13622,7 @@ function render(dt){
     a.mesh.visible=a.pos.distanceToSquared(p.eye)>.88;
     a.mesh.position.copy(a.pos);a.mesh.lookAt(a.pos.clone().add(a.vel))
   }
-  rig.update({dt,time:s.time,aspect:W/H,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
+  rig.update({dt,time:s.time,aspect:W/H,viewBob:(p.viewBob||0)*v,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
     sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:p.lean,land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
     discharge:s.lastDischarge,shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});

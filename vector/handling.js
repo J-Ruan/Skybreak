@@ -5,29 +5,41 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
   const rise=(x,m,n)=>smooth((x-m)/(n-m));
   const span=(x,m,n,o,p)=>rise(x,m,n)*(1-rise(x,o,p));
-  // Palm contact, magazine contact, action, primary grip.
+  // Palm contact, magazine action, primary grip.
   const mounts={
-    1:[[-.107,-.215,-.477],[-.116,-.324,.373],[-.203,.029,-.406]],
-    3:[[-.14,-.092,-.557],[-.11,-.302,-.184],[-.198,.019,-.237]],
-    5:[[-.133,-.113,-.508],[-.11,-.30,-.162],[-.197,.02,-.211]],
-    6:[[-.153,-.095,-.537],[-.11,-.318,-.22],[-.186,.026,-.196]],
-    7:[[-.163,-.106,-.56],[-.248,-.481,-.233],[-.209,.007,-.045],[0,-.246,.128]],
-    8:[[-.149,-.094,-.371],[-.102,-.503,.143],[-.061,.171,-.177],[0,-.223,.115]],
-    9:[[-.154,-.117,-.644],[-.13,-.289,-.116],[-.134,.011,.122],[0,-.221,.192]],
-    11:[[-.162,-.134,-.62],[-.358,-.31,-.119],[-.177,.008,.142],[0,-.253,.178]],
-    12:[[-.142,-.107,-.567],[-.167,-.332,-.13],[-.145,-.032,.17],[0,-.241,.174]],
-    13:[[-.14,-.12,-.54],[-.48,-.221,-.173],[-.146,.018,.167],[0,-.238,.174]],
-    14:[[-.137,-.245,.041],[-.119,-.38,.104],[-.097,.048,.096],[0,-.213,.096]],
-    0:[[-.134,-.158,-.386],[-.097,.148,.34],[-.173,-.02,-.427],[-.029,-.196,.076]],
-    10:[[-.125,-.097,-.514],[-.107,-.189,-.025],[.185,-.104,.068],[0,-.159,.245]],
-    4:[[-.145,-.113,-.537],[-.333,-.302,-.11],[-.144,.015,.152],[0,-.254,.188]],
-    2:[[-.135,-.092,-.516],[-.106,-.292,-.213],[-.118,.047,.079],[0,-.21,.146]]
+    1:[[-.107,-.215,-.477],[-.203,.029,-.406]],
+    3:[[-.14,-.092,-.557],[-.198,.019,-.237]],
+    5:[[-.133,-.113,-.508],[-.197,.02,-.211]],
+    6:[[-.153,-.095,-.537],[-.186,.026,-.196]],
+    7:[[-.163,-.106,-.56],[-.209,.007,-.045],[0,-.246,.128]],
+    8:[[-.149,-.094,-.371],[-.061,.171,-.177],[0,-.223,.115]],
+    9:[[-.154,-.117,-.644],[-.134,.011,.122],[0,-.221,.192]],
+    11:[[-.162,-.134,-.62],[-.177,.008,.142],[0,-.253,.178]],
+    12:[[-.142,-.107,-.567],[-.145,-.032,.17],[0,-.241,.174]],
+    13:[[-.14,-.12,-.54],[-.146,.018,.167],[0,-.238,.174]],
+    14:[[-.137,-.245,.041],[-.097,.048,.096],[0,-.213,.096]],
+    0:[[-.134,-.158,-.386],[-.173,-.02,-.427],[0,-.201,.076]],
+    10:[[-.125,-.097,-.514],[.185,-.104,.068],[0,-.159,.245]],
+    4:[[-.145,-.113,-.537],[-.144,.015,.152],[0,-.254,.188]],
+    2:[[-.135,-.092,-.516],[-.118,.047,.079],[0,-.232,.141]]
   };
+  // Seat in magazine space, rake, extra finger reach for deep carriers.
+  // Belt boxes and drums are cradled from below. Negative depth wraps a
+  // smaller grip. Positions are scaled by the actual fitted magazine.
+  const contact=[
+    [0,.067,.31,-1.571,.002],[0,-.308,.373,.158,-.005],[0,-.296,-.208,.50,-.007],
+    [0,-.305,-.187,.25,-.004],[-.144,-.377,-.134,0,.081],[0,-.304,-.165,.167,-.002],
+    [0,-.305,-.216,.49,-.008],[-.034,-.595,-.231,0,.043],[0,-.516,.14,-.065,-.026],
+    [-.024,-.298,-.118,-.074,.041],[0,-.222,-.032,0,.027],[-.155,-.408,-.134,0,.081],
+    [-.018,-.377,-.13,0,.081],[-.269,-.311,-.171,0,.07],[-.021,-.417,.112,-.18,.034]
+  ];
+  const graspRotation=new T.Quaternion(),seatAngles=new T.Euler();
   function build(id,arm){
 
-    const [support,catchPoint,control,trigger=[0,-.21,.146]]=mounts[id];
-    arm.mounts={id,support:V(...support),hold:V(...support),catchPoint:V(...catchPoint),
+    const [support,control,trigger=[0,-.232,.141]]=mounts[id];
+    arm.mounts={id,support:V(...support),hold:V(...support),
       control:V(...control),trigger:V(...trigger),sight:V(),muzzle:V(),tilt:0};
+    arm.mounts.seat=V(...contact[id]);arm.mounts.clampAngle=contact[id][3];
     const body=kit(arm.g),mag=kit(arm.mag);
     const {box,ring,bolt}=body;
     if([1,3,5,6].includes(id)){
@@ -141,10 +153,10 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
   function fit(arm,cfg){
     const h=arm.mounts;if(!h)return;
     h.sight.set(0,arm.eyeY,0);h.muzzle.set(0,.018,-arm.len-.055-(parts[cfg.muzzle]?.length||0));
-    h.hold.copy(h.support);h.tilt=h.id===1?1.39:h.id===14?.62:0;
+    h.hold.copy(h.support);h.vertical=h.id===1||!!cfg.grip;h.tilt=h.id===1?.075:0;
     if(cfg.grip){
       h.hold.set(-.096,-.208,-Math.min(.58,arm.len*.5));
-      h.tilt=1.34+(cfg.grip==='angle'?-.71:cfg.grip==='slim'?.25:0)
+      h.tilt=(cfg.grip==='angle'?-.71:cfg.grip==='slim'?.25:0)
     }
   }
   // Rotate around a point on the part without moving the contact surface.
@@ -152,7 +164,7 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
     a.set(x,y,z).multiply(o.scale);
     o.position.copy(a).sub(b.copy(a).applyQuaternion(o.quaternion))
   }
-  function pose(arm,t,dry,cycle,ammo,kick,hand,grip,digits,bolt){
+  function pose(arm,t,dry,cycle,ammo,kick,hand,grip,bolt){
     const h=arm.mounts;if(!h)return;
     const {id}=h,{mag,feed,action,runner}=arm;
     const grab=span(t,.017,.178,.637,dry?.742:.925);
@@ -161,13 +173,13 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
     const charge=dry?span(t,.644,.75,.897,.998):0;
     const pull=charge*span(t,.746,.816,.842,.875);
     const flick=span(t,.19,.27,.526,.623);
-    let turn=1.25,grasp=grab,rack=charge,coverHand=0,guide=0;
+    let grasp=grab,rack=charge,coverHand=0,guide=0;
     mag.rotation.set(0,0,0);
     mag.position.set(0,-.16*release-.19*away,.035*away);
     if(id===10){
       mag.rotation.x=-.187*away;
       mag.position.set(-.154*away,-.115*release-.179*away,.074*away);
-      grasp=span(t,.022,.174,.63,.852);rack=0;turn=.95;
+      grasp=span(t,.022,.174,.63,.852);rack=0;
       action.position.z=.246+.186*bolt.stroke;
       action.rotation.z=.915*bolt.lift
     }
@@ -194,7 +206,7 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
       coverHand=span(t,0,.064,.127,.201)+span(t,.66,.716,.786,.841);
       guide=span(t,.602,.654,.681,.714);
       rack=dry?span(t,.785,.827,.888,.999):0;
-      turn=id===13?.32:.71
+
     }
     if(id===0){
       const slide=span(t,.19,.333,.474,.62);
@@ -202,13 +214,13 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
       mag.position.set(-.164*loft,.16*loft,(.735+.525*(mag.scale.z-1))*slide);
       mag.rotation.set(.118*loft,-.095*loft,.15*loft);
       arm.stack.visible=ammo>0||t>.405||t>0&&!dry;
-      turn=-.16;
+
       // Approach from the outside to clear the optic hood and rear post.
-      hand.rotation.z=0
+
     }
     if(id===1){
       mag.position.set(-.237*away,-.191*release-.127*away,.043*away);
-      mag.rotation.x=-.088*away;turn=1.53
+      mag.rotation.x=-.088*away
     }
     if(id===3||id===5||id===9){
       const angle=id===9?-.074:id===3?.181:.106;
@@ -218,12 +230,12 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
     }
     if(id===7){
       mag.position.set(-.166*away,-.16*release-.128*away,.067*away);
-      mag.rotation.y=.226*away;turn=.26
+      mag.rotation.y=.226*away
     }
     if(id===8||id===14){
       const pistol=id===14;
       mag.position.set(-.133*away,-(pistol?.24:.14)*release-.105*away,(pistol?.051:.019)*release+.025*away);
-      mag.rotation.x=-.12*away;turn=1.42;
+      mag.rotation.x=-.12*away;
       if(pistol){
         const locked=!ammo||dry&&t>0&&t<.87;
         action.position.z=.246+.108*(locked?1:kick);
@@ -236,42 +248,83 @@ function weaponHandling({T,kit,group,steel,smoke,titan,ink,dark,brass,leather,or
       mag.position.y-=.089*release+.194*away;
       mag.position.z-=.073*away;
       mag.position.x-=.086*away;
-      turn+=.395*flick;
+
     }
     if(runner)runner.position.z=Math.max(id===1||id===8?0:.086*kick,.142*pull);
-    // The forearm aims at the elbow separately. The palm follows the
-    // component in all three axes, including the extended magazine scale.
-    d.copy(h.hold);
-    a.copy(h.catchPoint).multiply(mag.scale).applyQuaternion(mag.quaternion).add(mag.position);
+    // Express the grip as a frame in the held part's coordinates. A rotation
+    // around X follows magazine rake. The palm rolls about its long axis
+    // independently, so the wrist clears the receiver on approach.
+    const {seat,clampAngle}=h;
+    a.copy(seat).multiply(mag.scale).applyQuaternion(mag.quaternion).add(mag.position);
+    const fore=h.vertical,top=id===0,pistol=id===14,belt=!!arm.lid;
+    const cradle=belt||id===7;
+    const reach=4*grasp*(1-grasp),shift=4*rack*(1-rack);
+    const lidMove=4*coverHand*(1-coverHand);
+    const pitch=fore?h.tilt:top?-.24:pistol?-.28:-1.44;
+    const roll=fore?.065:pistol?.5:top?.26:.91;
+    if(fore)d.set(0,h.hold.y,h.hold.z);
+    else if(pistol)d.set(-.111,-.237,.006);
+    else if(top)d.set(-.019,-.171,-.388);
+    else d.set(-.021,id===8?-.091:id===9?-.121:id===10?-.124:-.081,h.hold.z);
+    if(belt&&!fore)d.z-=id===13?.09:.026;
+    // The support hand drops below the handguard, then moves in from
+    // the open side. It cannot simply interpolate through the housing.
     d.lerp(a,grasp);
-    if(arm.lid){
-      d.lerp(a.set(id===12?.191:-.218,.063,-.14),guide);
-      d.lerp(a.set(-.134,.082,.261).applyQuaternion(arm.lid.quaternion).add(arm.lid.position),coverHand)
+    d.x-=(top?.32:pistol||id===8?.212:belt?.42:id===7?.36:.218)*reach;
+    if(top){
+      d.x-=.056*reach;
+      d.x+=(a.x-d.x)*rise(grasp,.47,.91);
+      d.y+=.374*reach-.127*span(grasp,.02,.135,.19,.44);
+    }else d.y-=(cradle?.255:.094)*reach;
+    // Finish orienting before fingers settle on the walls. Multiply in
+    // magazine order so tilted magazines never shear against the palm.
+    const align=rise(grasp,0,.68);
+    hand.rotation.set(pitch,0,roll,'ZXY');
+    seatAngles.set(clampAngle,0,top?-Math.PI/2:cradle?Math.PI/2:0,'ZXY');
+    graspRotation.setFromEuler(seatAngles).premultiply(mag.quaternion);
+    hand.quaternion.slerp(graspRotation,align);
+    if(belt){
+      // Approach the lift tab from outside, along the opening lid's arc.
+      // Even a right-feed box is steadied at the near (left) belt guide.
+      const w=Math.min(1,coverHand+guide);
+      d.lerp(a.set(id===12?-.115:-.284,.152,-.141),guide);
+      d.lerp(a.set(-.151,.113,.261).applyQuaternion(arm.lid.quaternion).add(arm.lid.position),coverHand);
+      d.x-=(id===13?.405:.292)*lidMove+.261*4*guide*(1-guide);
+      // Route around the left wall before translating up the box.
+      const swing=4*w*(1-w)*grasp;
+      d.x-=(id===13?.47:.17)*swing;
+      d.y+=.218*lidMove-.43*swing+(id===13?.094*guide:0);
+      d.z-=(id===13?.18:.106)*lidMove;
+      const over=seatAngles.set(-.89+arm.lid.rotation.x*.45,0,-.68,'ZXY');
+      hand.quaternion.slerp(graspRotation.setFromEuler(over),w)
     }
-    d.lerp(a.copy(h.control).addScaledVector(b.set(0,0,.142),pull),rack);
-    const transit=4*grasp*(1-grasp)+4*rack*(1-rack);
-    d.x-=(id===1||id===8||id===14?.178:.089)*transit;
-    if(id===8)d.y+=.123*4*rack*(1-rack);
-    if(id===12)d.y-=.151*4*grasp*(1-grasp);
-    hand.rotation.set(h.tilt*(1-grasp)*(1-rack)+turn*grasp-.67*rack,.24*rack+mag.rotation.y,-.08+mag.rotation.z);
-    hand.rotation.x-=.7*coverHand;
-    if(id===0){
-      d.x-=.092*transit;d.y+=.084*transit;
-      hand.rotation.z-=1.86*grasp
-    }
-    hand.position.copy(d).sub(a.set(-.149,-.099,-.398).applyQuaternion(hand.quaternion));
-    digits.rotation.z=.26*transit-.24*grasp-.09*rack;
-    pivot(digits,-.162,-.102,-.405);
-    grip.rotation.set(0,0,0);
-    grip.position.copy(h.trigger).sub(a.set(0,-.21,.146));
+    // Touch the exposed charging control from the left. The hand clears
+    // the rear sight on the way to the slide and on its return.
+    a.copy(h.control);a.x-=pistol?.017:top?.086:.061;a.y+=pistol?.055:.014;
+    d.lerp(a.addScaledVector(b.set(0,0,.142),pull),rack);
+    d.x-=(id===8?.318:.205)*shift;
+    d.y+=(pistol||id===8?.17:.029)*shift;
+    if(belt){d.z-=(id===13?.181:.108)*shift;d.y+=(id===13?.415:.206)*shift}
+    hand.position.copy(d);
+    if(rack)hand.quaternion.slerp(graspRotation.setFromEuler(seatAngles.set(-.96,-.08,-.69,'ZXY')),rack);
+    // Hold the magazine during extraction and reseating. Fingers extend
+    // in sequence when releasing the old magazine or reaching for a catch.
+    const exchange=span(t,.337,.389,.417,.49);
+    const open=Math.min(1,1.17*reach+.78*shift+.53*lidMove+.22*exchange);
+    const spread=Math.max(open,.36*rack,.46*coverHand);
+    hand.userData.flex(spread,0,contact[id][4]*align,Math.min(1,reach*(top?1.34:1.83)),id===9?.052*align:pistol?.047*align:0);
+    grip.position.copy(h.trigger);
+    grip.rotation.set(id===10?.23:id===9?-.33:-.185,0,0);
+    let releaseRight=0;
     if(id===10){
-      // The hand follows the rotating knob, not a linear offset from the stock.
       const w=bolt.touch;
-      grip.rotation.set(-.46*w,-.31*w,w*(.28+.36*bolt.lift));
+      grip.rotation.set(.23-.55*w,-.26*w,w*(.24+.29*bolt.lift));
       a.copy(h.control).applyQuaternion(action.quaternion).add(action.position);
-      a.sub(b.set(.003,-.19,.134).applyQuaternion(grip.quaternion));
-      grip.position.lerp(a,w);grip.position.x+=.314*w*(1-w)
+      grip.position.lerp(a,w);grip.position.x+=.63*w*(1-w);
+      releaseRight=3.6*w*(1-w)
     }
+    // Straight trigger finger during reload and transfers.
+    grip.userData.flex(releaseRight,Math.max(grab,rack,coverHand)*.89,-.02);
   }
   return {build,fit,pose}
 }

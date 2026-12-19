@@ -141,6 +141,7 @@ window.createRig = function createRig(){
       if(geo.index)for(let i=0;i<geo.index.count;i++)idx.push(start+geo.index.getX(i));
       else for(let i=0;i<p.count;i++)idx.push(start+i);
     }
+    add.count=()=>batches.get(metal)?.pos.length/3||0;
     function finish(){
       for(const [material,b] of batches){
         const geo=new T.BufferGeometry();
@@ -347,12 +348,12 @@ window.createRig = function createRig(){
   }
   const flame=new T.Sprite(new T.SpriteMaterial({map:plume.map,blending:T.AdditiveBlending,transparent:true,depthWrite:false}));
   flame.scale.setScalar(.45);pulse.add(flame);
-  const joints=[];
+  const joints=[],worldElbow=V(),wristInverse=new T.Quaternion();
   // Smooth swept gloves. Vary radius along each tendon and gather cloth around the wrist.
   const digits=sceneryObjects(()=>group(hand));
   unit.add(hand);
   function gloves(parent,left){
-    let add,pipe,finish;
+    let add,pipe,finish,palm;
     const ball=new T.SphereGeometry(1,10,7);
     const pad=(p,r,c,rot)=>add(ball,...p,c,rot,r);
     function sweep(points,radii,c,n=18,k=12,wrinkle=0){
@@ -378,7 +379,7 @@ window.createRig = function createRig(){
       add(shape,0,0,0,c);
     }
     const elbow=left?V(-.69,-.406,.162):V(.40,-.395,.465);
-    const wrist=left?V(-.179,-.126,-.338):V(.097,-.178,.169);
+    const wrist=V(left?-.138:.138,-.028,.126);
     const joint=group(parent,...wrist.toArray());
     joints.push({direction:elbow.clone().sub(wrist).normalize(),left,joint});
     ({add,pipe,finish}=kit(group(joint,-wrist.x,-wrist.y,-wrist.z)));
@@ -413,74 +414,138 @@ window.createRig = function createRig(){
       sleeve(.81,.82,[.096,.098,.095],orange,2,16)
     }
     finish();
-    ({add,pipe,finish}=kit(parent));
-    if(left){
-      pad([-.153,-.119,-.394],[.083,.083,.124],leather,[.13,.47,.16]);
-      pad([-.182,-.09,-.382],[.058,.075,.111],black,[.18,.46,.04]);
-      pad([-.204,-.077,-.393],[.039,.06,.086],leather,[.34,.3,.12]);
-      // Ribbed knuckle pads follow the flexed back of the glove.
-      for(let i=0;i<4;i++){
-        const z=-.443+i*.032,y=-.064+.006*i;
-        const x=-.218-.009*sin(i*1.22);
-        pad([x,y,z],[.019,.046,.023],black,[-.22,.32,-.1]);
-        pad([x-.011,y+.007,z],[.013,.032,.017],fiber,[-.35,.32,-.14]);
-      }
-      pipe([[-.211,-.038,-.436],[-.233,-.026,-.396],[-.234,-.025,-.353],[-.217,-.046,-.32]],.002,leather);
-      // Articulated finger bed turns about the knuckles, inside the cuff.
-      sceneryObjects(()=>{
-        pad([-.139,-.114,-.353],[.068,.059,.062],leather,[0,.17,.22]);
-        pipe([[-.222,-.116,-.432],[-.23,-.107,-.397],[-.222,-.11,-.36]],.003,seam);
-        finish()
-      });
-      ({add,pipe,finish}=kit(digits));
-      for(let i=0;i<4;i++){
-        const z=-.482+i*.044,s=i===0?.011:0;
-        const path=[[-.168,-.102,z+.012],[-.139,-.072,z],[-.132,-.028+s,z-.004],[-.107,.004+s,z-.011],[-.091,.022+s,z-.009]];
-        sweep(path,[.031,.026,.026,.027,.023,.021,.018,.011],black,13,10,.047);
-        pad([-.16,-.066+s,z],[.024,.031,.021],leather,[.06,.12,-.21]);
-        pipe([[-.175,-.058+s,z-.011],[-.167,-.047+s,z],[-.174,-.058+s,z+.011]],.002,black,5,5);
-      }
-      sceneryObjects(()=>{
-        for(let i=0;i<4;i++){
-          const z=-.482+i*.044;
-          pad([-.131,-.024,z-.005],[.026,.023,.022],fiber);
-          pipe([[-.15,-.04,z-.015],[-.157,-.034,z],[-.149,-.031,z+.015]],.002,leather,4,4)
+    ({add,pipe,finish}=palm=kit(parent));
+    // The glove is built about a vertical grasp, +Y up, -Z forward.
+    // One continuous tapered shell runs from heel to metacarpals. Its
+    // flattened inner face is a contact surface, not a stack of spheres.
+    const suede=[0x74654e,.01,.83,-1],canvas=[0x675b46,.015,.89,-1],
+      hide=[0x413a30,.01,.77,-1],rubber=[0x232524,.015,.73,-1],
+      ridge=[0x3c413d,.03,.62,-1],thread=[0xad956e,.015,.91,-1];
+    const relief=fn=>sceneryObjects(fn);
+    function shell(){
+      const cross=[
+        [.161,-.134,-.023,.010,.014],[.136,-.131,-.025,.054,.063],
+        [.104,-.126,-.022,.063,.078],[.071,-.115,-.014,.058,.089],
+        [.038,-.109,-.008,.049,.096],[.004,-.108,-.006,.044,.096],
+        [-.034,-.102,-.004,.041,.092],[-.059,-.099,-.004,.037,.087],
+        [-.079,-.091,-.002,.028,.081],[-.084,-.09,-.002,.004,.069]
+      ];
+      const pos=[],idx=[],g=new T.BufferGeometry(),N=20;
+      const flat=t=>Math.sign(t)*pow(abs(t),.74);
+      for(let i=0;i<cross.length;i++){
+        const [z,x,y,w,h]=cross[i];
+        for(let j=0;j<N;j++){
+          const t=j*tau/N,u=flat(sin(t));
+          pos.push(x+w*flat(cos(t))+.009*u*u,y+h*u,z-.011*u+.011*u*u);
+          if(!i)continue;
+          const a=i*N+j,b=i*N+(j+1)%N;
+          idx.push(a,b,b-N,a,b-N,a-N)
         }
-        finish()
-      });
-      ({add,pipe,finish}=kit(parent));
-      // Support thumb wraps across the palm and rests against the upper flange.
-      const thumb=[[-.192,-.104,-.349],[-.183,-.066,-.339],[-.159,-.009,-.338],[-.144,.022,-.357],[-.125,.041,-.405],[-.098,.044,-.434]];
-      sweep(thumb,[.05,.048,.045,.039,.035,.035,.034,.028,.018,.002],leather,32,18,.037);
-      pad([-.164,.001,-.349],[.038,.034,.044],black,[.76,.18,0]);
-      pad([-.141,.041,-.383],[.029,.029,.043],black,[.4,-.31,.11]);
-      pad([-.146,.054,-.382],[.024,.018,.037],fiber,[.38,-.33,.07]);
-      pipe([[-.217,-.066,-.317],[-.202,-.023,-.316],[-.195,.001,-.336],[-.183,.024,-.353],[-.166,.041,-.394],[-.142,.046,-.417]],.0022,black,21);
-      pipe([[-.215,-.065,-.314],[-.20,-.024,-.314],[-.194,.003,-.334],[-.181,.027,-.351],[-.165,.044,-.393],[-.143,.049,-.416]],.0009,seam,20,5);
-      for(let i=0;i<3;i++){
-        const z=-.403+i*.013;
-        pipe([[-.161,.059-i*.004,z],[-.149,.071-i*.004,z],[-.13,.068-i*.004,z]],.0028,leather,6)
       }
-    }else{
-      sceneryObjects(()=>{
-        pad([.043,-.171,.191],[.063,.069,.067],leather);
-        for(let j=0;j<3;j++)pad([.12,-.203-.035*j,.136],[.033,.024,.049],fiber);
-        pipe([[.082,-.152,.212],[.105,-.192,.223],[.117,-.239,.211]],.002,seam)
-      });
-      pad([.069,-.217,.161],[.081,.116,.106],leather,[0,.43,.15]);
-      pad([.052,-.224,.195],[.082,.087,.067],black);
-      sweep([[.075,-.194,.195],[.012,-.161,.216],[-.045,-.14,.199],[-.061,-.142,.148]],
-        [.044,.046,.039,.03,.024,.012,.002],leather,18,12,.04);
-      for(let i=0;i<4;i++){
-        const y=-.164-i*.041,z=i===0?.009:.057+i*.009;
-        sweep([[.091,y,z+.067],[.054,y,z-.006],[.004,y,z-.021],[-.049,y,z-.009],[-.067,y,z+.026],[-.066,y,z+.074]],[
-          .031,.028,.023,.025,.023,.023,.021,.02,.014,.002],black,24,12,.035);
-        pad([-.056,y,z+.001],[.023,.022,.029],leather,[0,.39,0]);
-        pad([-.069,y,z+.049],[.022,.021,.032],leather);
-        pipe([[-.073,y+.011,z+.011],[-.085,y+.013,z+.024],[-.087,y+.013,z+.053]],.0015,fiber,5)
-      }
+      g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+      g.setIndex(idx);g.computeVertexNormals();add(g,0,0,0,canvas)
     }
-    finish()
+    if(left)shell();else relief(shell);
+    relief(()=>{
+      // Raised leather yoke, inset textile panel and stitched outside edge.
+      const b=palm;
+      b.box(-.153,-.012,.051,.026,.122,.101,hide,.012,[.09,-.146,-.034]);
+      b.box(-.167,-.011,.056,.008,.099,.073,rubber,.003,[.09,-.146,-.034]);
+      for(const k of [-1,1]){
+        pipe([[-.144,.062*k-.008,.123],[-.151,.064*k-.008,.058],[-.144,.071*k-.006,-.003],[-.136,.073*k,-.043]],.002,hide,12,5);
+        for(let j=0;j<7;j++)b.box(-.152+.001*j,.064*k-.009,.084-.013*j,.0024,.0024,.0078,thread,0,[.09,-.13,.11])
+      }
+      for(let j=0;j<3;j++)b.box(-.173,-.034+j*.017,.061,.005,.009,.041,j===0?orange:suede,.002,[.35,-.12,0]);
+    });
+    // Four protected knuckles, with separate saddles and unequal lengths.
+    const ys=[.061,.017,-.027,-.067];
+    for(let i=0;i<4;i++){
+      const y=ys[i],z=[-.037,-.045,-.039,-.021][i];
+      pad([-.133,y,z],[.021,.025,.041],hide,[.03,-.22,.02]);
+      relief(()=>{
+        const q=palm;
+        q.box(-.148,y,z,.024,.039,.054,rubber,.009,[-.05,-.24,0]);
+        q.box(-.161,y+.001,z,.009,.029,.037,ridge,.004,[-.05,-.24,0]);
+        for(const k of [-1,1])q.box(-.165,y,z+.009*k,.005,.024,.003,black,.001,[0,-.21,0]);
+      })
+    }
+    // All small reinforcements share one static draw.
+    if(left)relief(finish);
+    if(left)({add,pipe,finish}=kit(digits));
+    // Capture ranges in a single indexed draw. The pad, seam and fingertip
+    // move as one phalanx. No GPU buffer allocation during animation.
+    const ranges=[],count=()=>add.count();
+    for(let i=0;i<4;i++){
+      const y=ys[i],tip=[.079,.082,.079,.071][i],k=i===3?.88:1;
+      const f=left?0:i===0?.031:0,base=count();
+      const z=-.126-f+(i===3?.008:0);
+      const line=[[-.117,y,-.018],[-.104,y,-.063],[-.085,y,z+.026],
+        [-.050,y-.001,z+.002],[-.008,y-.003,z],[tip-.024,y-.009,z+.003],
+        [tip,y-.012,z+.017],[tip+.011,y-.012,z+.041],[tip+.01,y-.012,z+.058]];
+      sweep(line,[.028,.025,.023,.021,.022,.021,.02,.0188,.019,.017,.016,.011,.002].map(v=>v*k),hide,24,12,.009);
+      pad([-.077,y,z+.013],[.026,.021*k,.026],rubber,[0,.65,0]);
+      pad([-.034,y-.003,z-.013],[.029,.017*k,.011],suede,[0,-.094,0]);
+      pad([tip-.014,y-.009,z-.008],[.024,.016*k,.011],rubber,[0,-.29,0]);
+      pipe([[-.011,y-.016*k,z-.012],[-.012,y-.004,z-.019],[-.011,y+.009*k,z-.012]],.0017,black,5,5);
+      ranges.push([base,count()])
+    }
+    if(left)relief(finish);
+    if(left)({add,pipe,finish}=palm=kit(parent));
+    // The thumb passes behind the grip and opposes the index finger.
+    // Keep the web broad and the IP joint low, with a blunt nail pad.
+    const thumbStart=count();
+    sweep([[-.136,.004,.087],[-.108,.032,.103],[-.068,.039,.119],[-.028,.039,.127],
+      [.019,.041,.128],[.052,.044,.122],[.074,.049,.108],[.083,.051,.094],[.085,.05,.079]],
+      [.045,.047,.045,.041,.038,.035,.033,.032,.031,.028,.024,.016,.002],suede,25,14,.018);
+    pad([-.074,.046,.118],[.042,.039,.033],hide,[-.3,-.21,.14]);
+    pad([.028,.059,.134],[.037,.018,.024],rubber,[.28,.14,.024]);
+    pad([.082,.055,.101],[.023,.025,.024],hide,[.24,-.11,.05]);
+    const seams=()=>{
+      for(const k of [-1,1])pipe([[-.157,.031,.107],[-.115,.065,.102+k*.015],[-.061,.073,.119+k*.019],[-.02,.07,.129+k*.015]],.0019,k<0?thread:hide,14,5);
+      for(let i=0;i<3;i++)pipe([[.012+i*.014,.072,.121],[.014+i*.014,.077,.134],[.014+i*.014,.072,.149]],.0026,ridge,5,5)
+    };
+    if(left)seams();else relief(seams);
+    finish();
+    const fingers=(left?digits:parent).children.at(-1),geo=fingers.geometry;
+    if(!left)for(const part of parent.children)if(part.isMesh)part.scale.x=-1;
+    const pos=geo.attributes.position,normal=geo.attributes.normal,ref=pos.array.slice(),ns=normal.array.slice();
+    pos.setUsage(T.DynamicDrawUsage);normal.setUsage(T.DynamicDrawUsage);
+    fingers.frustumCulled=false;
+    const thumb=parent.children.at(-1).geometry.attributes;
+    const tk=thumb.position.setUsage(T.DynamicDrawUsage),tn=thumb.normal.setUsage(T.DynamicDrawUsage);
+    const home=tk.array.slice(),rest=tn.array.slice();
+    let lastOpen=-1,lastPoint=-1,lastReach,lastDepth,lastWidth;
+    parent.name=left?'Support glove':'Trigger glove';
+    parent.userData.flex=(open,point=0,depth=0,reach=0,width=0)=>{
+      if(open===lastOpen&&point===lastPoint&&depth===lastDepth&&reach===lastReach&&width===lastWidth)return;
+      lastReach=reach;lastDepth=depth;lastWidth=width;
+      // Abduct the thumb at its base before reaching across the magazine.
+      // The wrist stays in the same socket, including on a wide box.
+      const uT=cos(reach*1.08),vT=sin(reach*1.08);
+      for(let j=thumbStart*3;j<home.length;j+=3){
+        const dx=home[j]+.09,dz=home[j+2]-.105,w=min(1,max(0,(dx+.042)*11));
+        tk.array[j]=home[j]+w*(dx*(uT-1)-dz*vT+width*min(1,max(0,dx*10)));
+        tk.array[j+2]=home[j+2]+w*(dz*(uT-1)+dx*vT+depth);
+        tn.array[j]=rest[j]+w*(rest[j]*(uT-1)-rest[j+2]*vT);
+        tn.array[j+2]=rest[j+2]+w*(rest[j+2]*(uT-1)+rest[j]*vT)
+      }
+      tk.needsUpdate=tn.needsUpdate=true;
+      lastOpen=open;lastPoint=point;
+      for(let i=0;i<4;i++){
+        const [first,end]=ranges[i],pitch=open*(.48+i*.092)+(i===0?point*.61:0);
+        const u=cos(pitch),v=sin(pitch);
+        for(let j=first*3;j<end*3;j+=3){
+          const dx=ref[j]+.101,dz=ref[j+2]+.055;
+          const w=max(0,min(1,(-dz+.024)*21+max(0,dx)*8));
+          pos.array[j]=ref[j]+w*(dx*(u-1)+v*dz+width*min(1,max(0,(dx-.021)*11)));
+          pos.array[j+1]=ref[j+1]+w*open*(1.5-i)*.006;
+          pos.array[j+2]=ref[j+2]+w*(dz*(u-1)-v*dx-depth);
+          normal.array[j]=ns[j]+w*(ns[j]*(u-1)+v*ns[j+2]);
+          normal.array[j+2]=ns[j+2]+w*(ns[j+2]*(u-1)-v*ns[j])
+        }
+      }
+      pos.needsUpdate=normal.needsUpdate=true
+    }
   }
   const grip=group(unit);
   gloves(hand,true);gloves(grip,false);
@@ -694,7 +759,7 @@ window.createRig = function createRig(){
     }
     unit.position.z=.012*jump;
     pulse.position.z=-len-.055-(parts[gun.cfg.muzzle]?.length||0);
-    handling.pose(arms[mode],reload,dry,cycle,ammo,kick,hand,grip,digits,boltPose);
+    handling.pose(arms[mode],reload,dry,cycle,ammo,kick,hand,grip,boltPose);
     root.visible=!gun.lens||aim<.79;
     const localSmoke=top?.41:heavy?.94:.72;
     if(fired){
@@ -756,8 +821,18 @@ window.createRig = function createRig(){
     // Align each free elbow to a camera-space anchor while the wrist
     // remains parented to its grip. This keeps forearms below the frame.
     for(const {joint,direction,left} of joints){
-      const anchor=scratch.set((left?-.53:.59)*mirror,-.81,-.42);
+      const heavyHand=left&&arms[mode].lid;
+      const anchor=scratch.set((left?(heavyHand?-1.29:-.53):.59)*mirror,heavyHand?-1.37:-.81,heavyHand?-.71:-.42);
       joint.parent.worldToLocal(anchor);
+      if(heavyHand){
+        // Keep the sleeve outside the hanging belt carrier when reaching
+        // up to lay the first link. The elbow is behind the fore-end.
+        const guide=hand.position.y>.01?min(1,(hand.position.y-.01)*9):0;
+        const brace=max(0,min(1,(-hand.position.z-.31)*5));
+        const elbow=worldElbow.set(-1.41,-.34,-.68);
+        elbow.sub(hand.position).applyQuaternion(wristInverse.copy(hand.quaternion).invert());
+        anchor.lerp(elbow,max(guide,brace))
+      }
       joint.quaternion.setFromUnitVectors(direction,anchor.sub(joint.position).normalize());
       joint.quaternion.slerp(neutral,.1)
     }

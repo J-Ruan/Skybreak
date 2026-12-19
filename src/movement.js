@@ -129,7 +129,7 @@ function playerLanding(impact){
     if(!loss)return;
     if(s.match)return s.match.hit(s.match.me,null,loss,'腿部',null,'坠落');
     cancelUse();G.hit={zone:'坠落',absorbed:0,until:s.time+1.6};p.hp=max(0,p.hp-loss);p.pain=.37;p.hurtAgo=0;
-    Sound.cue('damage');notice('坠落受伤  −'+loss,.95)
+    incoming(null,'坠落');Sound.cue('damage');notice('坠落受伤  −'+loss,.95)
   }
 }
 function contact(dt,x,y,weight){

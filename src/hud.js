@@ -69,9 +69,7 @@ function drawHUD(){
     g.addColorStop(0,'transparent');g.addColorStop(1,p.pain?'#ff1f36':aqua);a.globalAlpha=clamp(p.pain*1.7+p.heal+p.pulse+p.dash*2);
     a.fillStyle=g;a.fillRect(-1,-1,2,2);a.restore()
   }
-  if(p.pain){
-    a.save();a.translate(c,b);a.rotate(s.attacker-p.yaw);a.beginPath();a.arc(0,0,101,-2,-1.14);a.strokeStyle=red;a.lineWidth=7;a.stroke();a.restore()
-  }
+  drawIncoming(a,c,b,text);
   // The last patrol is pinged to prevent an empty search at the end of the wave.
   const contact=radarContact;
   const lens=wield().lens&&p.aim>.79;

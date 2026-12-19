@@ -123,7 +123,7 @@ function clearObjects(){
   enemies.length=shots.length=effects.length=numbers.length=0
 }
 function resetGame(mode='classic',opts={}){
-  leaveField();
+  leaveField();clearFeedback();
   Object.assign(s,{mode,raid:mode==='raid'?(savedDrop=drop,raidContext(opts)):null,team:mode==='team'?teamContext(opts):null,
     lab:mode==='range'?labContext(opts):null,clear:0,queue:'',spawn:0,banner:0,gap:Infinity,callTime:0,front:{done:true,center:new V()}});
 
@@ -131,7 +131,7 @@ function resetGame(mode='classic',opts={}){
    yaw:0,pitch:.05,turn:0,lift:0,tilt:0,move:0,step:0,ground:true,jumps:2,air:0,
    dash:0,dashCD:0,dashTime:2.1,side:0,aim:0,zoom:false,heat:0,returnPitch:0,rapid:false,cycle:0,mode:primaryGun(),mag:guns.map(g=>g.mag),ammo:[],reload:0,swap:0,
    damage:1,leech:0,rate:1,energy:0,pulse:0,delay:0,kick:0,shot:false,safe:0,heal:0,pain:0,hurtAgo:0});
-  Object.assign(s,{tactical:mode!=='classic'||pref.tactical,time:0,score:0,wave:0,kills:0,combo:0,comboT:0,best:0,bullets:0,hits:0,tags:0,attacker:0,
+  Object.assign(s,{tactical:mode!=='classic'||pref.tactical,time:0,score:0,wave:0,kills:0,combo:0,comboT:0,best:0,bullets:0,hits:0,tags:0,
     marker:0,fatal:false,crit:false,msg:'',msgT:0,surge:0,boosts:[],level:pref.difficulty,
     hurt:[.58,1,1.36][pref.difficulty],pace:[.79,1,1.28][pref.difficulty],bonus:[.75,1,1.6][pref.difficulty]});
   if(expedition(mode))return begin9(mode,opts);
@@ -155,7 +155,7 @@ function resetGame(mode='classic',opts={}){
 }
 function notice(txt,t=1.65){s.msg=txt;s.msgT=t}
 function nextWave(){
-  fieldReset();s.callTime=0;s.wave++;s.queue=waves[s.wave-1];s.spawn=0;s.total=s.queue.length;s.gap=0;s.clear=0;s.banner=2.2;s.msgT=0;s.comboT=0;
+  fieldReset();clearFeedback();s.callTime=0;s.wave++;s.queue=waves[s.wave-1];s.spawn=0;s.total=s.queue.length;s.gap=0;s.clear=0;s.banner=2.2;s.msgT=0;s.comboT=0;
   p.cycle=p.heat=p.returnPitch=0;resetAmmo();p.swap=p.delay=p.kick=p.reload=p.pain=0;p.safe=1.5;p.zoom=false;
   if(s.tactical){G.med=null;refreshGear()}else{p.shield=p.limit;p.hp=min(100,p.hp+32)}
   p.dashCD=p.dash=0;
@@ -301,7 +301,7 @@ function strike(e,base,critical,ultimate=false,bullets=null,source=null){
   }
 }
 function hurt(value,source,zone='冲击'){
-  if(s.match)return s.match.hit(s.match.me,null,value,zone,null,'环境');
+  if(s.match)return s.match.hit(s.match.me,null,value,zone,null,'环境',source);
   if(p.safe>0||p.hp<=0)return;
   const beforeHP=p.hp;
   if(s.tactical)p.hp=max(0,p.hp-protectedDamage(value*s.hurt,zone));
@@ -312,8 +312,8 @@ function hurt(value,source,zone='冲击'){
   }
   sortie.hurtBy(beforeHP-p.hp,!p.hp,'敌方命中 · '+zone);
   p.pain=.43;p.hurtAgo=0;p.safe=.26;
-  s.attacker=atan2(source.x-p.pos.x,p.pos.z-source.z);
-  Sound.cue('damage',pan(source))
+  incoming(zone==='碰撞'?null:source,zone);
+  Sound.cue('damage',source?pan(source):0)
 }
 function pan(at){
   const dx=at.x-p.eye.x,dz=at.z-p.eye.z;

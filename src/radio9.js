@@ -138,9 +138,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   };
   const L=vertical?118:161,offset=vertical?96:15;
   if(p.aim<.65)plot9(a,m,15,offset,L);
-  if(p.pain&&!me.dead){
-    a.save();a.translate(c,b);a.rotate(s.attacker-p.yaw);a.strokeStyle='#f74d29';a.beginPath();a.arc(0,0,87,-2,-1.14);a.lineWidth=6;a.stroke();a.restore()
-  }
+  drawIncoming(a,c,b,text);
   const width=vertical?282:408;
   box(c-width/2,13,width,65,bg);box(c-width/2,13,width*.5,3,blue);box(c,13,width*.5,3,amber);
   const clock=clockText(m.deadline-s.time),ally=m.players.filter(u=>u.side===0);

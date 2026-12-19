@@ -130,7 +130,7 @@ function beginLab(){
 }
 function resetLab(){
   abilityKit.init();
-  const l=s.lab;if(!l.training)p.hp=100;
+  clearFeedback();const l=s.lab;if(!l.training)p.hp=100;
   resetInput();flights.length=0;numbers.length=0;enemies.length=0;impacts.clear();
   for(const f of effects)recycle(f.mesh);effects.length=0;
   const cfg=bench.clean(l.id,l.cfg);l.cfg=cfg;
@@ -211,7 +211,7 @@ function labHit(f,hit,end,power){
     armor:['head','body','plate'].map(k=>e.gear[k]?.hp||0).join('/')};
   l.marks.push([end.x-e.pos.x,end.y-e.pos.y]);if(l.marks.length>160)l.marks.shift();
   s.marker=.14;s.crit=['头部','核心'].includes(zone);s.fatal=!e.hp;
-  pointText(end,loss,'#fff');impacts.hit(end,new V(0,0,1),'armor',.6);
+  pointText(end,loss,'#fff');impacts.hit(end,new V(0,0,1),result.absorbed?'armor':e.type===4?'cloth':'steel',.6,false);
   Sound.cue(zone==='核心'?'critical':result.absorbed?'crack':'hit',pan(end));
   return l.type===5&&e===enemies[0]&&guns[shot.mode].scope
 }

@@ -32,7 +32,7 @@ function begin9(mode,opts){
       u.actor=enemies.at(-1);Object.assign(u.actor,{hp:100,max:100,player:u,facing:PI-yaw,phase:u.id*2.3,stride:0,lean:0,alert:.4})
     }else{
       resetInput();movementInit();initLoadout();
-      Object.assign(p,{hp:100,yaw,pitch:-.034,ground:true,aim:0,reload:0,delay:0,swap:0,kick:0,heat:0,returnPitch:0,pain:0,safe:0,turn:0,lift:0,pulse:0,heal:0,dash:0,dashCD:0,cycle:0});
+      clearFeedback();Object.assign(p,{hp:100,yaw,pitch:-.034,ground:true,aim:0,reload:0,delay:0,swap:0,kick:0,heat:0,returnPitch:0,pain:0,safe:0,turn:0,lift:0,pulse:0,heal:0,dash:0,dashCD:0,cycle:0});
       p.eye.copy(at);p.eye.y+=1.72;p.vel.set(0,0,0);
       Object.assign(G,{bag:u.bag,slots:u.slots,active:'side',hit:null,med:null,boost:0});
       u.actor={type:4,player:u,pos:new V(),hp:100};syncMe()
@@ -49,7 +49,7 @@ function begin9(mode,opts){
   function noise(o,r){
     if(!me.dead&&range(o,p.pos)<1.5){me.loud=s.time;me.sound=r}
   }
-  function hit(u,k,power,zone,shot,why){
+  function hit(u,k,power,zone,shot,why,origin){
     if(!u||m.ends||!m.live||u.dead||u.air||k&&k.side===u.side||shot&&shot.attack.life!==k?.life)return;
     const pure=why==='圈外'||why==='坠落',d=pure?power:armorDamage(u.slots,power,zone).damage;
     const n=min(u.hp,d);
@@ -66,7 +66,7 @@ function begin9(mode,opts){
     }
     if(u===me){
       p.hp=u.hp;sortie.hurtBy(n,!u.hp,(k?.name||'')+' '+cause);p.pain=pure?.12:.46;refreshGear();
-      if(k)s.attacker=atan2(k.pos.x-p.pos.x,p.pos.z-k.pos.z);
+      incoming(pure||zone==='碰撞'?null:k?.pos||origin,pure?why:zone);
       if(!pure){cancelUse();Sound.cue('damage')}
     }
     if(u.hp)return;

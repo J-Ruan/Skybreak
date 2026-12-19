@@ -59,7 +59,7 @@ function teamSpawn(u,force=false){
   const yaw=u.side?-PI/2:PI/2;
   if(u===t.me){
     resetInput();movementInit();initLoadout();
-    Object.assign(p,{hp:100,yaw,pitch:0,ground:true,aim:0,reload:0,delay:0,swap:0,kick:0,heat:0,returnPitch:0,pain:0,safe:0,turn:0,lift:0,pulse:0,heal:0,dash:0,dashCD:0,cycle:0});
+    clearFeedback();Object.assign(p,{hp:100,yaw,pitch:0,ground:true,aim:0,reload:0,delay:0,swap:0,kick:0,heat:0,returnPitch:0,pain:0,safe:0,turn:0,lift:0,pulse:0,heal:0,dash:0,dashCD:0,cycle:0});
     p.pos.copy(at);p.eye.copy(at);p.eye.y+=1.72;p.vel.set(0,0,0);
     G.bag.fill(null);G.bag[0]=makeItem(caliber(id),weaponSpec[id].reserve);
     if(caliber(id)!=='light')G.bag[1]=makeItem('light',24);
@@ -104,7 +104,7 @@ function teamHit(e,attack,value,zone,shot=null){
   if(!u.id){
     sortie.hurtBy(actual,!e.hp,k?guns[attack.weapon].name+' · '+zone:'环境');
     p.hp=e.hp;p.pain=.43;refreshGear();G.hit={zone,absorbed,broken,until:s.time+1.6};
-    if(k)s.attacker=atan2(k.actor.pos.x-p.pos.x,p.pos.z-k.actor.pos.z);
+    incoming(k?.actor?.pos,attack?.source||'环境');
     Sound.cue('damage')
   }
   if(e.hp)return;

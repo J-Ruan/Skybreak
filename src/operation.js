@@ -49,10 +49,16 @@ function begin9(mode,opts){
   function noise(o,r){
     if(!me.dead&&range(o,p.pos)<1.5){me.loud=s.time;me.sound=r}
   }
-  function hit(u,k,power,zone,shot,why,origin){
+  function hit(u,k,power,zone,shot,why,origin,contact){
     if(!u||m.ends||!m.live||u.dead||u.air||k&&k.side===u.side||shot&&shot.attack.life!==k?.life)return;
-    const pure=why==='圈外'||why==='坠落',d=pure?power:armorDamage(u.slots,power,zone).damage;
-    const n=min(u.hp,d);
+    const pure=why==='圈外'||why==='坠落';
+    const result=pure?{damage:power}:armorDamage(u.slots,power,zone);
+    const n=min(u.hp,result.damage);
+    if(k===me&&(n||result.absorbed)){
+      acknowledge(shot,u.actor,n,zone==='头部',n>0&&u.hp-n<1e-7,result,contact?.through);
+      if(contact)bodyEffect(contact,result.absorbed);
+      if(!n)Sound.cue('ricochet')
+    }
     if(!n)return;
     u.hp=max(0,u.hp-n);if(u.hp<1e-7)u.hp=0;
     const e=u.actor;e.hp=u.hp;e.flash=.12;
@@ -61,7 +67,7 @@ function begin9(mode,opts){
       k.damage+=n;
       if(!u.hp)k.kills++;
       if(!k.id){
-        sortie.hit(e,n,!u.hp,zone==='头部',shot,why);s.marker=.18;s.fatal=!u.hp;s.crit=zone==='头部';s.damage+=n;Sound.cue(e.hp?'hit':'kill')
+        sortie.hit(e,n,!u.hp,zone==='头部',shot,why);s.damage+=n;Sound.cue(!e.hp?'kill':result.broken?'crack':result.absorbed?'ricochet':'hit')
       }
     }
     if(u===me){
@@ -95,7 +101,7 @@ function begin9(mode,opts){
     if(m.ends)return;
     const carry=p.delay>0?max(0,dt-p.delay):0;
     s.time+=dt;
-    for(const k of ['marker','msgT'])s[k]=max(0,s[k]-dt);
+    for(const k of ['marker','penTime','msgT'])s[k]=max(0,s[k]-dt);
     for(const k of ['safe','dashCD','dash','pulse','delay','pain','heal'])p[k]=max(0,p[k]-dt);
     climate.step(dt);portDamage.tick();
     if(!me.dead){

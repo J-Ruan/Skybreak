@@ -88,7 +88,7 @@ function bodyRegion(hit,end){
   if(hit.target===s.team?.proxy||hit.target===s.match?.me.actor)return regionHit(end);
   return {head:'头部',chest:'胸部',body:'腹部',limb:end.y<hit.target.base+.7?'腿部':'手臂',core:'核心',shell:'外壳'}[hit.zone]
 }
-function teamHit(e,attack,value,zone,shot=null){
+function teamHit(e,attack,value,zone,shot=null,contact=null){
   const t=s.team,u=e.player,k=t.players[attack?.id];
   if(t.ends||u.dead||u.actor!==e||u.shield>0||k?.side===u.side)return;
   const {damage,absorbed,broken}=armorDamage(u.armor,value,zone);
@@ -97,8 +97,11 @@ function teamHit(e,attack,value,zone,shot=null){
     k.damage+=actual;u.credits.set(k.id,{time:s.time,n:(u.credits.get(k.id)?.n||0)+actual});
     if(!k.id){
       sortie.hit(e,actual,!e.hp,zone==='头部',shot);
-      s.marker=.17;s.fatal=!e.hp;s.crit=zone==='头部';s.damage+=actual;
-      pointText(e.pos,actual,'#fff');Sound.cue(e.hp?'hit':'kill')
+      acknowledge(shot,e,actual,zone==='头部',!e.hp,{absorbed,broken},contact?.through);
+      if(contact&&(actual||absorbed))bodyEffect(contact,absorbed);
+      s.damage+=actual;
+      const number=pointText(e.pos,actual,'#fff');if(!actual)number.text='';
+      if(actual||absorbed)Sound.cue(!e.hp?'kill':broken?'crack':absorbed?'ricochet':'hit')
     }
   }
   if(!u.id){

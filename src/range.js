@@ -188,7 +188,7 @@ function labShot(shot,out){
   if(l.exposed&&l.reaction==null&&!enemies[0].hidden)l.reaction=round((s.time-l.exposed)*1000)
 }
 function labWall(f,hit,end){
-  if(hit.kind!=='wood'&&f.tracer)Sound.cue('ricochet',pan(end))
+  if(hit.kind==='steel'&&f.tracer)Sound.cue('ricochet',pan(end))
 }
 function labHit(f,hit,end,power){
   const l=s.lab,e=hit.target,zone=bodyRegion(hit,end),shot=f.shot;
@@ -210,9 +210,13 @@ function labHit(f,hit,end,power){
   l.last={...result,zone,loss,distance:shot.muzzle.distanceTo(end),hp:e.hp,
     armor:['head','body','plate'].map(k=>e.gear[k]?.hp||0).join('/')};
   l.marks.push([end.x-e.pos.x,end.y-e.pos.y]);if(l.marks.length>160)l.marks.shift();
-  s.marker=.14;s.crit=['头部','核心'].includes(zone);s.fatal=!e.hp;
-  pointText(end,loss,'#fff');impacts.hit(end,new V(0,0,1),result.absorbed?'armor':e.type===4?'cloth':'steel',.6,false);
-  Sound.cue(zone==='核心'?'critical':result.absorbed?'crack':'hit',pan(end));
+  acknowledge(shot,e,loss,['头部','核心'].includes(zone),!e.hp,result,f.power<1);
+  const number=pointText(end,loss,'#fff');if(!loss)number.text='';
+  impacts.hit(end,new V(0,0,1),result.absorbed?'armor':e.type===4?'cloth':'steel',.6,false);
+  if(!shot.labCue||!e.hp||result.broken){
+    Sound.cue(!e.hp?'kill':result.broken?'crack':s.crit?'critical':result.absorbed?'ricochet':'hit',pan(end));
+    shot.labCue=true
+  }
   return l.type===5&&e===enemies[0]&&guns[shot.mode].scope
 }
 const labRate=l=>round(l.hits*100/max(1,l.shots))+'%';

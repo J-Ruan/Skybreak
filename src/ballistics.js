@@ -164,6 +164,7 @@ function shoot(carry=0){
   if(s.tactical&&activeGun().aidAmmo)activeGun().aidAmmo--;
   if(s.raid&&activeGun().lots?.length&&!--activeGun().lots[0].n)activeGun().lots.shift();
   p.ammo[mode]--;p.kick=1;s.bullets++;
+  s.lastDischarge={mode,time:s.time};
   const fast=mode===13&&p.rapid;
   p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);
   if(s.tactical)refreshGear();Sound.cue('gun'+mode);groundNoise(p.pos,gun.noise);
@@ -248,6 +249,9 @@ function traceBody(f,dir,limit){
   }
   return target?{target,distance,zone,mul}:null
 }
+function bodyEffect(contact,absorbed){
+  if(contact.tracer)impacts.hit(contact.end,contact.dir.clone().negate(),absorbed?'armor':'cloth',.72,false)
+}
 function rounds(dt){
   const damage=new Map();
   for(let j=flights.length-1;j>=0;j--){
@@ -273,16 +277,19 @@ function rounds(dt){
       const mult=armor&&mode===9?1.48:armor&&mode===11?1.22:1;
       if(s.team||s.lab||s.match){
         const raw=g.damage*falloff*mult*f.power;
-        if(s.match)s.match.hit(e.player,s.match.players[f.shot.attack.id],raw,bodyRegion(body,end),f.shot,'射击');
-        else if(s.team){teamHit(e,f.shot.attack,raw,bodyRegion(body,end),f.shot);if(s.team.ends)return}
+        const contact={end,dir,tracer:f.tracer,through:f.power<1};
+        if(s.match)s.match.hit(e.player,s.match.players[f.shot.attack.id],raw,bodyRegion(body,end),f.shot,'射击',null,contact);
+        else if(s.team){teamHit(e,f.shot.attack,raw,bodyRegion(body,end),f.shot,contact);if(s.team.ends)return}
         else if(labHit(f,body,end,raw)){
           f.passed=e;f.pos.copy(end).addScaledVector(dir,.02);f.power*=.6;continue
         }
         flights.splice(j,1);continue
       }
       if(e.guardHp>0&&!crit&&end.y>(e.base||0)+.43&&-dir.x*sin(e.facing)-dir.z*cos(e.facing)>.38){
+        const before=e.guardHp;
         e.guardHp=max(0,e.guardHp-round(g.damage*f.power*falloff*mult));
         if(f.tracer)impacts.hit(end,dir.clone().negate(),'armor',1);
+        acknowledge(f.shot,e,0,false,false,{absorbed:before-e.guardHp,broken:!e.guardHp});
         if(!e.guardHp){s.shatter=.85;Sound.cue('crack',pan(end));splinters(end,0xacc3cb,12,4)}
         else if(f.tracer)Sound.cue('ricochet',pan(end));
         if(!f.shot.hit){s.hits++;f.shot.hit=true}
@@ -298,19 +305,26 @@ function rounds(dt){
     }else if(cover){
       portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,s.match&&f.shot.attack.id?'bot':'player');
       if(s.lab)labWall(f,cover,end);
-      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic);
+      if(f.tracer&&!cover.wall.part&&f.d<45){
+        if(cover.kind==='wood')Sound.weather('wood8',.35,1.17);
+        else if(cover.kind==='glass')Sound.weather('glass',.28);
+        else if(cover.kind==='deck')Sound.weather('plink8',.29);
+        else if(cover.kind==='concrete')Sound.cue('impact',pan(end))
+      }
+      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic&&!cover.wall.car&&!cover.wall.off&&!cover.wall.part);
       if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;
         f.pos.copy(end).addScaledVector(dir,.004);continue
       }
-      if(f.tracer&&random()>.5)Sound.cue('ricochet',pan(end))
+      // Preserve the original random draw even if the material has its own sound.
+      if(f.tracer&&random()>.5&&!s.lab&&cover.kind==='steel')Sound.cue('ricochet',pan(end))
     }else if(f.d<(g.scope?190:120)){
       f.pos.copy(end);f.vel.y-=dt*12;continue
     }
     flights.splice(j,1)
   }
   for(const [target,hit] of damage){
-    if(hit.pierced){s.pierced++;s.penTime=.42}
+    if(hit.pierced){s.pierced++;if(!guarded(target))s.penTime=.42}
     strike(target,hit.amount/(hit.crit?1.86:1),hit.crit,false,hit.bullets)
   }
 }

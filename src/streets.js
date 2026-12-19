@@ -39,7 +39,7 @@ function deployRelay(center){
 function damageRelay(amount){
   if(relayBox.off)return;
   relayBox.hp=max(0,relayBox.hp-amount);
-  Sound.cue('hit');s.marker=.12;
+  Sound.cue('hit');acknowledge(null,relayBox,amount,false,false);
   if(!relayBox.hp){
     nova(relay.position.clone().add(new V(0,1,0)),fire,2,.34);
     Sound.cue('burst');captureFront()

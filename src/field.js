@@ -45,7 +45,7 @@ function accessible(item,limit=2.54){
   return !hit||hit.wall===item.shell
 }
 function fieldTick(dt){
-  s.penTime=max(0,s.penTime-dt);s.marked=max(0,s.marked-dt);s.shatter=max(0,s.shatter-dt);
+  s.marked=max(0,s.marked-dt);s.shatter=max(0,s.shatter-dt);
   if(s.tactical&&!s.driver&&!s.board)lootTick(dt);
   for(let i=devices.length-1;i>=0;i--){
     const q=devices[i],o=q.obj.position;q.age+=dt;

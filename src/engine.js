@@ -269,7 +269,7 @@ function strike(e,base,critical,ultimate=false,bullets=null,source=null){
     return
   }
   s.damage+=min(e.hp,value);e.hp-=value;e.flash=.13;
-  s.marker=.17;s.crit=critical;s.fatal=e.hp<=0;
+  acknowledge(bullets?.[0][0],e,value,critical,e.hp<=0);
   const n=pointText(e.pos,value,critical?'#ffed73':'#fff');
   n.pos.y+=e.r*.8;
   if(e.hp<=0){
@@ -515,7 +515,7 @@ function tick(dt){
   if(s.match)return s.match.tick(dt);
   const carry=p.delay>0?max(0,dt-p.delay):0;
   s.time+=dt;sortie.trace();
-  for(let k of ['callTime','marker','banner','comboT','msgT'])s[k]=max(0,s[k]-dt);
+  for(let k of ['callTime','marker','penTime','banner','comboT','msgT'])s[k]=max(0,s[k]-dt);
   for(let k of ['safe','dashCD','dash','pulse','delay','pain','heal'])p[k]=max(0,p[k]-dt);
   p.hurtAgo+=dt;
   climate.step(dt);fleet.tick(dt);portDamage.tick();
@@ -678,7 +678,7 @@ function render(dt){
   rig.update({dt,time:s.time,aspect:W/H,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
     sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:p.lean,land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
-    shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
+    discharge:s.lastDischarge,shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
   if(!s.lab||s.lab.yard)environment.lit.contacts.sync();
   else climate.paint();
   if(s.match||!s.lab||s.lab.yard)environment.reflection(scene,camera,s.match?.world);

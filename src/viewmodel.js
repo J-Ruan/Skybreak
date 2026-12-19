@@ -528,23 +528,25 @@ window.createRig = function createRig(){
   const scratch=V(),neutral=new T.Quaternion();
   let lastMode=-1,lastAmmo=0,previousShots=0,lastTime=-1,wasLeft=false;
   let recoil=0,velocity=0,bias=0,flareAge=1,crouched=0,prone=0;
-  let pendingCase=false;
+  let pendingCase=false,seenShot;
   let run=0,offset=0,impact=0,slip=0,show=0,bash=0;
   // Opposing impulses form a damped spring with an analytic solution.
   // Variable step length (including low-FPS touch devices) is intentional.
-  function spring(dt,weight,fire,strength){
-    const w=39/weight,loss=w*.73,k=Math.exp(-loss*dt);
+  function spring(dt,weight,fire,strength,mode){
+    const compact=mode===0,rifle=mode===2,belt=mode===4,bolt=mode===10;
+    const w=(compact?54:rifle?44:belt?32:bolt?36:39)/weight;
+    const loss=w*(compact?.89:rifle?.66:belt?.83:bolt?.62:.73),k=Math.exp(-loss*dt);
     const c=cos(w*dt),s=sin(w*dt),b=(velocity+loss*recoil)/w;
     const y=k*(c*recoil+s*b);
     velocity=k*w*(c*b-s*recoil)-loss*y;recoil=y;
     if(fire){
-      velocity+=w*.94*strength;
-      recoil+=strength*.58;
+      velocity+=w*(compact?.67:rifle?.84:belt?1.22:bolt?.82:.94)*strength;
+      recoil+=strength*(compact?.43:rifle?.76:belt?.41:bolt?.85:.58);
       bias=(rnd()-.5)*strength
     }
   }
   function update({dt=1/60,time=0,aspect=16/9,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
-    sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,bolt=false}={}){
+    sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,discharge,bolt=false}={}){
     if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
     const gun=wield(),{g,mag,len,eyeY:sy,action,feed,stack,runner}=customize(mode,gun.cfg);
     const reset=time<lastTime||lastTime<0;
@@ -559,7 +561,10 @@ window.createRig = function createRig(){
       }
     }
     dt=max(0,min(dt,.15));
-    const fired=!swap&&!changed&&!reset&&(shotCount===undefined?ammo<lastAmmo&&!reload:shotCount>previousShots);
+    const fired=!swap&&!reload&&(discharge!==undefined
+      ?discharge&&discharge!==seenShot&&mode===discharge.mode&&time-discharge.time<.12
+      :!changed&&!reset&&(shotCount===undefined?ammo<lastAmmo:shotCount>previousShots));
+    seenShot=discharge;
     previousShots=shotCount??0;lastAmmo=ammo;lastTime=time;
     const pistol=mode===14,top=mode===0,heavy=gun.heavy,manual=mode===10,scope=gun.scope;
     const narrow=min(1,aspect/1.26),mass=gun.weight;
@@ -602,11 +607,11 @@ window.createRig = function createRig(){
     const rackHand=dry?envelope(reload,.65,.753,.88,1):0;
     const pull=rackHand*envelope(reload,.757,.829,.843,.882);
     const latch=(dry?envelope(reload,.849,.87,.875,.947):0)+.56*seat;
-    const cycleBolt=manual?envelope(cycle,.18,.38,.47,.62):0;
-    const handle=manual?envelope(cycle,.108,.204,.613,.716):0;
+    const cycleBolt=manual&&(!discharge||discharge.mode===mode)?envelope(cycle,.18,.38,.47,.62):0;
+    const handle=manual&&(!discharge||discharge.mode===mode)?envelope(cycle,.108,.204,.613,.716):0;
     if(manual&&fired)pendingCase=true;
     const fireScale=(.59+min(.98,gun.kick*31))*(1+heat*.13);
-    spring(dt,mass,fired,fireScale);
+    spring(dt,mass,fired,fireScale,mode);
     const jump=clamp(kick)*fireScale*.27+recoil;
     const hip=1-aim;
     const hustle=run*(1-charge)*(1-review)*(1-bash)*(1-slip)*(1-leap);
@@ -670,7 +675,7 @@ window.createRig = function createRig(){
     // the same single pull as the slide, without a second hand motion.
     if(stack)stack.visible=ammo>0||reload>.41;
     if(runner)runner.position.z=max(mode===1||mode===8?0:.086*kick,.121*pull);
-    root.visible=!gun.lens||aim<.79;
+    root.visible=!gun.lens||aim<.56;
     const localSmoke=top?.41:heavy?.94:.72;
     if(fired){
       flareAge=0;flame.material.rotation=rnd()*tau;rays.material.rotation=(rnd()-.5)*.55;
@@ -683,7 +688,7 @@ window.createRig = function createRig(){
         q.obj.material.rotation=rnd()*tau;q.size=localSmoke;q.strength=heat
       }
     }else flareAge+=dt;
-    const glow=gun.flash*Math.exp(-flareAge*39);
+    const glow=gun.flash*Math.exp(-flareAge*(top?61:43));
     lite.uniforms.flash.value=glow;lite.uniforms.tint.value=hot;
     bounce.color.copy(hot);bounce.intensity=glow*.14;
     pulse.visible=flareAge<.056;

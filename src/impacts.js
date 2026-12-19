@@ -121,7 +121,7 @@ window.makeImpacts=function(scene){
       a.base=id>3?floorHeight(at,0):0;
       a.pos.copy(at).addScaledVector(normal,id===3?.008:id<4?.024:.065);
       a.v.set(0,0,0);a.id=id;a.tint=tint;a.scale=scale;a.ttl=a.life=life;
-      a.alpha=alpha;a.angle=random()*pi*2;a.spin=signed();a.bounced=false;
+      a.aspect=1;a.alpha=alpha;a.angle=random()*pi*2;a.spin=signed();a.bounced=false;
       return a
     }
     function tick(dt){
@@ -152,7 +152,7 @@ window.makeImpacts=function(scene){
             const theta=a.angle+age*a.spin*(id===7?11:.74);
             const x=Math.cos(theta)*size,y=Math.sin(theta)*size;
             const stretch=id===7?.3+.7*Math.abs(Math.cos(age*9)):1;
-            u.set(x*stretch,y*stretch,0);w.set(-y,x,0);
+            u.set(x*stretch*a.aspect,y*stretch*a.aspect,0);w.set(-y,x,0);
             alpha*=id===5?k*k:id===6?k**1.8:Math.min(1,k*4)
           }
         }
@@ -180,7 +180,8 @@ window.makeImpacts=function(scene){
     u.crossVectors(Math.abs(n.y)>.86?right:up,n).normalize();v.crossVectors(n,u);
     const tint=palette[material]||palette.steel;
     const id=['steel','wood','concrete','deck'].indexOf(material);
-    const metal=material==='steel'||material==='armor';
+    const armor=material==='armor',metal=material==='steel'||armor;
+    const wood=material==='wood',dust=material==='concrete';
     const glass=material==='glass',cloth=material==='cloth',wet=material==='deck';
     const scale=Math.min(1.5,Math.max(.6,Math.sqrt(strength)));
     if(stampable&&id>=0){
@@ -196,20 +197,21 @@ window.makeImpacts=function(scene){
       a.v.addScaledVector(u,Math.cos(theta)*r).addScaledVector(v,Math.sin(theta)*r)
     }
     if(!cloth){
-      flames.spawn(5,point,n,glass?cold:gold,(metal?.68:.34)*scale,.061,metal?1:.6);
-      const count=metal?9:wet?4:glass?6:0;
+      flames.spawn(5,point,n,glass||armor?cold:gold,(armor?.41:metal?.62:.26)*scale,metal?.057:.043,metal?.96:.44);
+      const count=armor?5:metal?10:wet?6:glass?4:0;
       for(let j=0;j<Math.round(count*scale);j++){
-        const a=flames.spawn(4,point,n,glass||wet?cold:random()<.45?gold:ember,(.015+random()*.022)*scale,.11+random()*.19,.92);
-        scatter(a,wet?3.4:4.1,wet?1.95:6.7)
+        const a=flames.spawn(4,point,n,glass||wet||armor?cold:random()<.45?gold:ember,(.015+random()*.022)*scale,.11+random()*.19,.92);
+        scatter(a,wet?3.4:4.1,wet?1.95:armor?3.5:6.7);if(wet)a.v.y+=2.3
       }
     }
-    const chips=glass?11:cloth?2:metal||wet?3:7;
+    const chips=glass?13:cloth?4:wood?9:metal||wet?3:7;
     for(let j=0;j<Math.round(chips*scale);j++){
       const a=fragments.spawn(7,point,n,tint,(.021+random()*.044)*scale,.2+random()*.31,glass?.74:1);
-      scatter(a,2.1,3.65)
+      a.aspect=wood?3.4:glass?1.78:cloth?.43:1;
+      scatter(a,wood?3.3:2.1,cloth?1.95:3.65)
     }
     for(let j=0;j<(metal||cloth||glass?2:4);j++){
-      const a=fog.spawn(6,point,n,tint,(.43+random()*.56)*scale,.35+random()*.47,metal||glass?.36:.52);
+      const a=fog.spawn(6,point,n,tint,(.38+random()*.48)*scale*(dust?1.48:cloth?.72:1),.24+random()*.31,metal||glass?.23:dust?.62:.44);
       scatter(a,1.45,1.55);a.v.y+=.42
     }
   }

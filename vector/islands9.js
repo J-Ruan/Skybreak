@@ -207,12 +207,12 @@ function islands9(w){
     boulders.forEach(([x,z,h],i)=>{
       for(let j=0;j<2;j++){
         const height=h*.34,split=.37+.28*portRand(374,i);
-        const base=j?split-.038:-.01,top=j?1:split;
+        const base=j?split-.107:-.01,top=j?1:split;
         // Preserve the slab query's half-open boundary at float32 map scale.
         const m=new T.Matrix4().makeRotationY((i+j)%2*PI)
           .scale(new V(1.6,height*(top-base),1.4)).setPosition(x-.00012,height*(top+base)*.5,z-.00012);
         rocks.setMatrixAt(2*i+j,m);
-        rocks.setColorAt(2*i+j,new T.Color(j?0x706851:0x696662).multiplyScalar(.72+.48*portRand(5,i)))
+        rocks.setColorAt(2*i+j,new T.Color(j?0x898580:0x767570).multiplyScalar(.72+.48*portRand(5,i)))
       }
     });
     scene.add(rocks);w.compact=[compactLandscape(rocks,3.1)];
@@ -281,9 +281,9 @@ function basalt(own){
     for(let side=0;side<4;side++){
       const a=side*PI/2;
       for(let k=0;k<4;k++){
-        const r=portRand(381+level,side*4+k),u=[-.8+r*.14,-.4+r*.23,.08+r*.34,.69+r*.17][k];
-        const v=k===2?1:1-r*(level===3?.108:.071);
-        points.push([v*cos(a)-u*sin(a),y+(level===1||level===2?(r-.5)*.27:0),
+        const r=portRand(381+level,side*4+k),u=[-.74+r*.28,-.4+r*.23,.08+r*.34,.61+r*.22][k];
+        const v=k===2?1:1-r*(level===3?.205:.122);
+        points.push([v*cos(a)-u*sin(a),y+(level===1||level===2?(r-.5)*.21:level===3&&k!==2?-.15*r:0),
           v*sin(a)+u*cos(a),light*(.79+.26*r)])
       }
     }

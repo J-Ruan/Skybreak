@@ -9,8 +9,8 @@ window.assaultModel=function(id,tools){
   const blued=[0x292a2b,.72,.4,.56],anodized=[0xae8a57,.71,.33,.54],
     green=[0x586047,.13,.55,.27],moss=[0x374137,.09,.53,.29],
     tan=[0x987545,.16,.51,.28],oxide=[0x3d4040,.68,.38,.63],
-    resin=[0x222426,.08,.47,.2],stain=[0x602819,.1,.39,.28],
-    cherry=[0xa84922,.08,.35,.32],beech=[0xc77735,.09,.38,.15];
+    resin=[0x222426,.08,.47,.2],stain=[0x602819,.1,.39,-2],
+    cherry=[0xb76232,.08,.35,-2],beech=[0xc77735,.09,.38,.15];
   // Cut a side outline from a slab with a small chamfer on both faces.
   function profile(points,w,c,x=0,b=.003,out=body){
     const s=new T.Shape();

@@ -107,17 +107,7 @@ const locker=(()=>{
     request()
   }
   function weaponPreview(id){
-    const {g,mag,action,feed}=rig.customize(id,editing?draft:origin!=='menu'&&s.tactical&&p.mode===id?configOf(activeGun()):bench.read(id));
-    const copy=g.clone();copy.visible=true;
-    const part=node=>copy.children[g.children.indexOf(node)];
-    const magazine=part(mag);
-    if(magazine){magazine.position.set(0,0,0);magazine.rotation.z=0}
-    if(action&&part(action)){part(action).position.z=.246;part(action).rotation.z=0}
-    if(feed&&magazine){
-      const belt=magazine.children[mag.children.indexOf(feed)];
-      belt.visible=true;belt.position.x=belt.position.y=0
-    }
-    return copy
+    return rig.carryModel(id,editing?draft:origin!=='menu'&&s.tactical&&p.mode===id?configOf(activeGun()):bench.read(id))
   }
   function frameModel(obj){
     // Fit visible geometry once per model. Including glow sprites in this

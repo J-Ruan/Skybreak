@@ -54,19 +54,27 @@ window.createRig = function createRig(){
     vertexColors:true,roughness:.45,metalness:.6,envMapIntensity:.60
   });
   const neon=new T.MeshBasicMaterial({color:light}),snow=new T.MeshBasicMaterial({color:0xf3ffff});
+  const timber=`
+    float laminate(vec3 p){
+      float u=p.z*15.,v=p.y*427.+p.x*158.;
+      float ring=v+4.1*sin(u*.6+p.x*13.)+2.3*sin(v*.12+u*.42);
+      return .95+.085*sin(ring)+.054*sin(ring*2.31)+.079*sin(ring*.24+u*.31);
+    }
+  `;
   // Per-vertex material properties keep steel, paint, rubber and fabric in the same draw.
   metal.onBeforeCompile=s=>{
     s.uniforms.helixFinish={value:finishMap};
     s.vertexShader='attribute vec4 finish; varying vec4 vFinish; varying vec3 vLocal;\n'+
       s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vFinish=finish; vLocal=position;');
-    s.fragmentShader='uniform sampler2D helixFinish; varying vec4 vFinish; varying vec3 vLocal;\n'+s.fragmentShader
+    s.fragmentShader=timber+'uniform sampler2D helixFinish; varying vec4 vFinish; varying vec3 vLocal;\n'+s.fragmentShader
       .replace('#include <color_fragment>',`
         #include <color_fragment>
         vec2 st=vec2(vLocal.z+vLocal.x*.71,vLocal.y-vLocal.x*.81)*2.88;
         vec3 grain=texture2D(helixFinish,st).rgb;
         vec3 dust=texture2D(helixFinish,st*.212+vec2(.12,.71)).rgb;
         float fleck=grain.r-.5, stain=dust.r-.5;
-        float weave=vFinish.z<0.?1.:0.;
+        float weave=vFinish.z<0.&&vFinish.z> -1.5?1.:0.;
+        if(vFinish.z< -1.5)diffuseColor.rgb*=laminate(vLocal);
         float scratch=(grain.g*.64+dust.g*.18)*(1.-weave);
         float chip=clamp((vFinish.z*.84+grain.g*.76+fleck*.93+stain*.65-.67)*2.,0.,.87);
         float wear=clamp(chip*.69+scratch*.42,0.,1.);
@@ -116,7 +124,7 @@ window.createRig = function createRig(){
         point.fromBufferAttribute(p,i).applyMatrix4(matrix);norm.fromBufferAttribute(n,i).applyNormalMatrix(normalMat);
         pos.push(point.x,point.y,point.z);normal.push(norm.x,norm.y,norm.z);
         rgb.push(color.r,color.g,color.b);
-        finish.push(coat[1],coat[2],coat[3]<0?-1:coat[3]*(wear?wear.getX(i):.63),1);
+        finish.push(coat[1],coat[2],coat[3]<0?coat[3]:coat[3]*(wear?wear.getX(i):.63),1);
       }
       if(geo.index)for(let i=0;i<geo.index.count;i++)idx.push(start+geo.index.getX(i));
       else for(let i=0;i<p.count;i++)idx.push(start+i);
@@ -223,14 +231,16 @@ window.createRig = function createRig(){
       finish[j]=max(.17,min(1,1.15-field[index]*2.69))
     }
   }
-  const walnut=[0x954928,.09,.39,.45],sand=[0x967853,.37,.47,.52],olive=[0x565936,.1,.73,.21];
+  const walnut=[0x954928,.09,.39,-2],sand=[0x967853,.37,.47,.52],olive=[0x565936,.1,.73,.21];
   const arms=[],panels=[];
   const tools={T,kit,mesh,group,canvas,label,unit,steel,titan,smoke,ink,dark,silver,shell,ceramic,orange,brass,black,cloth,fiber,leather,seam,walnut,sand,olive};
+  const handling=weaponHandling(tools);
   let simple=false;
   function weapon(id){
     if(arms[id])return arms[id];
     const factory=id===14?kestrel:[0,7,8].includes(id)?compactModel:guns[id].scope?precisionModel:guns[id].heavy?beltModel:assaultModel;
     const arm=factory(id,tools);
+    sceneryObjects(()=>handling.build(id,arm));
     arm.body=arm.g.children.filter(n=>n.isMesh);
     arm.factorySight=group(arm.g);arm.fittings=new Map();
     if(id!==14)attachOptic(id,{g:arm.factorySight,sy:arm.sy},tools);
@@ -279,6 +289,7 @@ window.createRig = function createRig(){
     arm.mag.scale.set(id===7&&ext?1.12:1,ext&&id!==0?1.17:1,id===0&&ext?1.12:1);
     finishBody(arm,skin);
     arm.eyeY=!cfg.sight||cfg.sight==='iron'?arm.sy:id===14?.152:[2,8,12,13].includes(id)?.247:arm.sy;
+    handling.fit(arm,cfg);
     return arm
   }
   const bloom=canvas(128,128);
@@ -325,6 +336,8 @@ window.createRig = function createRig(){
   flame.scale.setScalar(.45);pulse.add(flame);
   const joints=[];
   // Smooth swept gloves. Vary radius along each tendon and gather cloth around the wrist.
+  const digits=sceneryObjects(()=>group(hand));
+  unit.add(hand);
   function gloves(parent,left){
     let add,pipe,finish;
     const ball=new T.SphereGeometry(1,13,9);
@@ -360,7 +373,7 @@ window.createRig = function createRig(){
       sweep([forearm(t),forearm(u)],r,c,n,k,w)
     }
     if(left){
-      sleeve(-.28,.776,[.119,.122,.11,.105,.107,.106,.101,.093,.087],cloth,52,28,.103);
+      sleeve(-1.07,.776,[.119,.122,.11,.105,.107,.106,.101,.093,.087],cloth,52,28,.103);
       sleeve(.678,.795,[.096,.103,.103,.101,.095,.086],black,10,24,.028);
       sleeve(.693,.709,[.1,.106,.107,.104],leather,6,22,.018);
       sleeve(.731,.758,[.101,.104,.104,.1],fiber,5,28,.01);
@@ -381,7 +394,7 @@ window.createRig = function createRig(){
       }
       sleeve(.864,.871,[.087,.089,.087],orange,3,28);
     }else{
-      sleeve(-.6,1.04,[.113,.106,.103,.095,.089,.076],black,12,14,.05);
+      sleeve(-2.65,1.04,[.139,.129,.121,.115,.114,.112,.106,.094,.076],black,19,14,.05);
       sleeve(.67,.84,[.098,.103,.101,.09],leather,4,16,.03);
       sleeve(.81,.82,[.096,.098,.095],orange,2,16)
     }
@@ -399,6 +412,13 @@ window.createRig = function createRig(){
         pad([x-.011,y+.007,z],[.013,.032,.017],fiber,[-.35,.32,-.14]);
       }
       pipe([[-.211,-.038,-.436],[-.233,-.026,-.396],[-.234,-.025,-.353],[-.217,-.046,-.32]],.002,leather);
+      // Articulated finger bed turns about the knuckles, inside the cuff.
+      sceneryObjects(()=>{
+        pad([-.139,-.114,-.353],[.068,.059,.062],leather,[0,.17,.22]);
+        pipe([[-.222,-.116,-.432],[-.23,-.107,-.397],[-.222,-.11,-.36]],.003,seam);
+        finish()
+      });
+      ({add,pipe,finish}=kit(digits));
       for(let i=0;i<4;i++){
         const z=-.482+i*.044,s=i===0?.011:0;
         const path=[[-.168,-.102,z+.012],[-.139,-.072,z],[-.132,-.028+s,z-.004],[-.107,.004+s,z-.011],[-.091,.022+s,z-.009]];
@@ -406,6 +426,15 @@ window.createRig = function createRig(){
         pad([-.16,-.066+s,z],[.024,.031,.021],leather,[.06,.12,-.21]);
         pipe([[-.175,-.058+s,z-.011],[-.167,-.047+s,z],[-.174,-.058+s,z+.011]],.002,black,5,5);
       }
+      sceneryObjects(()=>{
+        for(let i=0;i<4;i++){
+          const z=-.482+i*.044;
+          pad([-.131,-.024,z-.005],[.026,.023,.022],fiber);
+          pipe([[-.15,-.04,z-.015],[-.157,-.034,z],[-.149,-.031,z+.015]],.002,leather,4,4)
+        }
+        finish()
+      });
+      ({add,pipe,finish}=kit(parent));
       // Support thumb wraps across the palm and rests against the upper flange.
       const thumb=[[-.192,-.104,-.349],[-.183,-.066,-.339],[-.159,-.009,-.338],[-.144,.022,-.357],[-.125,.041,-.405],[-.098,.044,-.434]];
       sweep(thumb,[.05,.048,.045,.039,.035,.035,.034,.028,.018,.002],leather,32,18,.037);
@@ -419,12 +448,17 @@ window.createRig = function createRig(){
         pipe([[-.161,.059-i*.004,z],[-.149,.071-i*.004,z],[-.13,.068-i*.004,z]],.0028,leather,6)
       }
     }else{
+      sceneryObjects(()=>{
+        pad([.043,-.171,.191],[.063,.069,.067],leather);
+        for(let j=0;j<3;j++)pad([.12,-.203-.035*j,.136],[.033,.024,.049],fiber);
+        pipe([[.082,-.152,.212],[.105,-.192,.223],[.117,-.239,.211]],.002,seam)
+      });
       pad([.069,-.217,.161],[.081,.116,.106],leather,[0,.43,.15]);
       pad([.052,-.224,.195],[.082,.087,.067],black);
       sweep([[.075,-.194,.195],[.012,-.161,.216],[-.045,-.14,.199],[-.061,-.142,.148]],
         [.044,.046,.039,.03,.024,.012,.002],leather,18,12,.04);
       for(let i=0;i<4;i++){
-        const y=-.164-i*.041,z=i===0?-.009:.057+i*.009;
+        const y=-.164-i*.041,z=i===0?.009:.057+i*.009;
         sweep([[.091,y,z+.067],[.054,y,z-.006],[.004,y,z-.021],[-.049,y,z-.009],[-.067,y,z+.026],[-.066,y,z+.074]],[
           .031,.028,.023,.025,.023,.023,.021,.02,.014,.002],black,24,12,.035);
         pad([-.056,y,z+.001],[.023,.022,.029],leather,[0,.39,0]);
@@ -464,7 +498,7 @@ window.createRig = function createRig(){
         local=position;coat=finish;
         gl_Position=projectionMatrix*positionVS;
       }`,
-    fragmentShader:`uniform sampler2D surface;
+    fragmentShader:timber+`uniform sampler2D surface;
       uniform float flash;uniform vec3 tint;
       varying vec4 coat;
       varying vec3 local,shade,highlight;
@@ -473,7 +507,8 @@ window.createRig = function createRig(){
         vec3 a=texture2D(surface,uv).rgb;
         vec3 b=texture2D(surface,uv*.212+vec2(.12,.71)).rgb;
         float chip=clamp((coat.z*.84+a.g*.76+a.r*.93+b.r*.65-1.46)*2.,0.,.87);
-        vec3 rgb=shade*(.8+.23*a.r+.17*b.r+(coat.z<0.?(a.b-.5)*.6:0.));
+        vec3 rgb=shade*(.8+.23*a.r+.17*b.r+(coat.z<0.&&coat.z> -1.5?(a.b-.5)*.6:0.));
+        if(coat.z< -1.5)rgb*=laminate(local);
         rgb=mix(rgb,vec3(.64,.61,.55),chip*.68);
         rgb+=highlight*(.77+.45*a.r);
         rgb+=tint*flash*.14;
@@ -503,7 +538,9 @@ window.createRig = function createRig(){
   const scratch=V(),neutral=new T.Quaternion();
   let lastMode=-1,lastAmmo=0,previousShots=0,lastTime=-1,wasLeft=false;
   let recoil=0,velocity=0,bias=0,flareAge=1,crouched=0,prone=0;
-  let run=0,offset=0,impact=0,wasRacking=false,slip=0,show=0,bash=0;
+  const boltPose={stroke:0,touch:0,lift:0};
+  let pendingCase=false,openLast=false;
+  let run=0,offset=0,impact=0,slip=0,show=0,bash=0;
   // Opposing impulses form a damped spring with an analytic solution.
   // Variable step length (including low-FPS touch devices) is intentional.
   function spring(dt,weight,fire,strength){
@@ -526,7 +563,7 @@ window.createRig = function createRig(){
     if(changed||reset){
       if(arms[lastMode])arms[lastMode].g.visible=false;
       lastMode=mode;lastAmmo=ammo;g.visible=true;
-      recoil=velocity=bias=0;flareAge=1;wasRacking=false;
+      recoil=velocity=bias=0;flareAge=1;pendingCase=openLast=false;
       if(reset){
         walk=run=offset=crouched=prone=slip=impact=show=bash=0;
         for(const q of [...puffPool,...shells]){q.age=1;q.obj.visible=false}
@@ -576,8 +613,21 @@ window.createRig = function createRig(){
     const rackHand=dry?envelope(reload,.65,.753,.88,1):0;
     const pull=rackHand*envelope(reload,.757,.829,.843,.882);
     const latch=(dry?envelope(reload,.849,.87,.875,.947):0)+.56*seat;
-    const cycleBolt=manual?envelope(cycle,.18,.38,.47,.62):0;
-    const handle=manual?envelope(cycle,.108,.204,.613,.716):0;
+    if(manual&&fired){
+      pendingCase=true;openLast=!ammo;
+    }
+    if(!manual||swap||!reload&&ammo&&cycle>=1)openLast=false;
+    // Empty bolt actions stay open until seating. A resumed chamber
+    // continues the existing closure stroke without replaying a shot.
+    const last=openLast&&!ammo;
+    const stroke=reload?dry?(openLast?1:ramp(reload,.743,.802))*(1-ramp(reload,.822,.872)):0:
+      ramp(cycle,.219,.354)*(last?1:1-ramp(cycle,.457,.577));
+    const liftHandle=reload?dry?(openLast?1:ramp(reload,.702,.758))*(1-ramp(reload,.872,.933)):0:
+      ramp(cycle,.118,.209)*(last?1:1-ramp(cycle,.574,.665));
+    const reachBolt=reload?dry?envelope(reload,.63,.718,.936,1):0:envelope(cycle,.028,.117,.668,.827);
+    const cycleBolt=boltPose.stroke=manual&&!swap?stroke:0;
+    const handle=boltPose.lift=manual&&!swap?liftHandle:0;
+    boltPose.touch=manual&&!swap?reachBolt:0;
     const fireScale=(.59+min(.98,gun.kick*31))*(1+heat*.13);
     spring(dt,mass,fired,fireScale);
     const jump=clamp(kick)*fireScale*.27+recoil;
@@ -598,16 +648,35 @@ window.createRig = function createRig(){
     const z=-1.021-.36*(1-narrow)+.042*aim-.122*charge+.02*latch-.06*hustle+.04*air+.042*impact
       -.084*close-.072*leap-(.172+.317*sizeAdjustment)*review+.087*windup-.34*knock;
     root.position.set(x*narrow*hip,y*hip-sy*aim,z+.066*jump);
+    if(top){
+      root.position.x-=.52*charge;
+      root.position.z-=.80*charge;
+      root.position.y+=.229*charge
+    }
+    if(manual){
+      root.position.x-=.299*boltPose.touch*hip;
+      root.position.z-=.183*boltPose.touch*hip
+    }
+    if(mode===4){
+      root.position.z-=.328*charge;
+      root.position.x-=.093*charge;
+      root.position.y+=.055*charge
+    }
+    if(mode===2)root.position.z-=.166*charge;
     const pitch=.067-.13*dash+.122*charge-.46*holster-.41*offset-.07*cycleBolt
       -.092*impact+.032*air-.046*slip-.11*leap+.02*bob*hustle-.072*hustle
       +(.73-.21*sizeAdjustment)*close-.048*review+.06*rollView+.241*windup-.064*knock;
-    const yaw=angle*narrow+.03*turn*mirror+.36*charge+.52*hustle+.041*hustle*step
+    const yaw=angle*narrow+.03*turn*mirror+(top?.62:.36)*charge+.52*hustle+.041*hustle*step
       +.12*slip-.47*leap-.204*close+(1.02-.23*sizeAdjustment)*review-.225*rollView
       -.26*windup+.58*knock;
     const roll=-.075+.016*step-.071*carry+.041*turn*mirror+(top?.7:-1.04)*charge
       +.143*dash-.09*cycleBolt-.144*lean*mirror-.32*hustle+.31*slip+.38*leap
       -.29*close-.07*pull-.05*seat-.326*review+1.13*rollView-.32*windup-.55*knock;
     root.rotation.set(pitch*hip+jump*(.048-.033*aim),yaw*hip+.026*bias*jump,(roll*hip)+.021*jump*bias);
+    if(manual){
+      root.rotation.y-=(.54+.36*charge)*boltPose.touch*hip;
+      root.rotation.z+=(.28+.83*charge)*boltPose.touch*hip
+    }
     unit.position.z=.012*jump;
     pulse.position.z=-len-.055-(parts[gun.cfg.muzzle]?.length||0);
     const reach=mode===1?.754:top?.55:mode===8?.51:heavy?.332:scope?.36:.244;
@@ -639,6 +708,8 @@ window.createRig = function createRig(){
       action.position.z=.246+max(manual?.141*cycleBolt:.09*kick,.121*pull);
       action.rotation.z=manual?.94*max(handle,rackHand):0
     }
+    digits.rotation.z=0;digits.position.set(0,0,0);
+    handling.pose(arms[mode],reload,dry,cycle,ammo,kick,hand,grip,digits,boltPose);
     root.visible=!gun.lens||aim<.79;
     const localSmoke=top?.41:heavy?.94:.72;
     if(fired){
@@ -675,7 +746,9 @@ window.createRig = function createRig(){
     }
     // The bolt-action case comes out with the manual stroke, rather than at the flash.
     const boltOpen=cycleBolt>.56;
-    if((manual?boltOpen&&!wasRacking:fired)&&!swap&&root.visible){
+    const eject=manual?pendingCase&&(boltOpen||cycle>.36&&!reload):fired;
+    if(eject||swap)pendingCase=false;
+    if(eject&&!swap&&root.visible){
       const q=shells.find(s=>s.age>.36);
       if(q){
         q.age=0;q.seed=rnd();
@@ -686,7 +759,6 @@ window.createRig = function createRig(){
         q.obj.scale.setScalar(mode===7?1.68:heavy||scope?1.24:.91)
       }
     }
-    wasRacking=boltOpen;
     for(const q of shells){
       const a=q.age;q.obj.visible=a<.37&&root.visible;
       if(q.obj.visible){
@@ -710,9 +782,16 @@ window.createRig = function createRig(){
     const {g,mag,action,feed}=customize(id,cfg);
     const copy=g.clone();copy.visible=true;
     const at=n=>copy.children[g.children.indexOf(n)];
-    if(at(mag)){at(mag).position.set(0,0,0);at(mag).rotation.z=0}
+    if(at(mag)){at(mag).position.set(0,0,0);at(mag).rotation.set(0,0,0)}
+    if(arm.stack)at(mag).children[mag.children.indexOf(arm.stack)].visible=true;
+    if(arm.runner)at(arm.runner).position.z=0;
     if(action&&at(action)){at(action).position.z=.246;at(action).rotation.z=0}
-    if(feed&&at(mag)){const belt=at(mag).children[mag.children.indexOf(feed)];belt.visible=true;belt.position.x=belt.position.y=0}
+    if(arm.lid){
+      const rest=node=>{node.position.set(0,0,0);node.rotation.set(0,0,0)};
+      rest(at(arm.lid));rest(at(arm.factorySight));
+      for(const [name,o] of arm.fittings)if(parts[name].slot==='sight')rest(at(o))
+    }
+    if(feed&&at(mag)){const belt=at(mag).children[mag.children.indexOf(feed)];belt.visible=true;belt.position.set(0,0,0);belt.rotation.set(0,0,0)}
     // Fitting visibility and magazine transforms belong to the clone. Paint
     // colours are the sole mutable vertex data. Keep a bounded copy per finish.
     if(arm.skin||previous.skin)for(const n of arm.body){

@@ -5,7 +5,10 @@ window.beltModel=function(id,tools){
   const {PI,sin,cos}=Math,half=PI/2;
   const len=saw?1.24:sig?1.47:pk?1.65:1.62,sy=saw||sig?.236:pk?.187:.177;
   const g=group(unit),mag=group(g),feed=group(mag);
-  const body=kit(g),belt=kit(mag),links=kit(feed),{box,ring,band,pipe,add,bolt}=body;
+  const body=kit(g),belt=kit(mag),links=kit(feed);
+  const lid=sceneryObjects(()=>group(g)),cover=kit(lid);
+  let writer=body,{box,ring,band,pipe,add,bolt}=writer;
+  function target(batch){writer=batch;({box,ring,band,pipe,add,bolt}=writer)}
   const X=[0,0,half],Y=[0,0,0],Z=[half,0,0];
   const fde=[0xbb9c71,.49,.47,.6],earth=[0x715844,.48,.46,.64],
     parker=[0x39413e,.59,.52,.51],blue=[0x28303b,.71,.37,.54],phos=[0x484b49,.67,.36,.65],
@@ -15,8 +18,8 @@ window.beltModel=function(id,tools){
   const sides=[-1,1],finish=sig?sand:pk?blue:saw?parker:phos;
   const stamp=saw?'M249':sig?'M338':pk?'PKM':'MG3';
   const cube=new T.BoxGeometry(1,1,1),cyl=new T.CylinderGeometry(1,1,1,12);
-  function pin(x,y,z,r,h,c,rot=X,b=body){b.add(cyl,x,y,z,c,rot,[r,h,r])}
-  function tab(x,y,z,w,h,l,c,rot,b=body){b.add(cube,x,y,z,c,rot,[w,h,l])}
+  function pin(x,y,z,r,h,c,rot=X,b=writer){b.add(cyl,x,y,z,c,rot,[r,h,r])}
+  function tab(x,y,z,w,h,l,c,rot,b=writer){b.add(cube,x,y,z,c,rot,[w,h,l])}
   function screw(x,y,z,r=.01){
     ring(x,y,z,r,.008,ink,X,12);pin(x-.0045,y,z,r*.78,.003,titan);
     tab(x-.0063,y,z,.0015,r*.21,r*1.44,dark,[z*21,0,0])
@@ -56,6 +59,7 @@ window.beltModel=function(id,tools){
   for(let i=0;i<4;i++)tab(-.133,-.076+i*.003,.23+i*.006,.002,.016,.003,smoke,[-.46,0,0]);
   bolt(-.136,-.095,.187,.008);
   plate(g,-.106,-.046,.1,.128,.029,stamp,[0,-half,0],null);
+  target(cover);
   // Hinged feed cover and rear latches.
   box(0,.043,-.016,.212,.024,.653,dark,.008);
   box(0,.065,-.012,.213,.053,.642,sig?fde:saw?smoke:blue,.016,undefined,-.15,-.09);
@@ -65,20 +69,23 @@ window.beltModel=function(id,tools){
     for(const z of [-.274,.235,.28])bolt(d*.09,.094,z,.008,'y');
     for(const z of [-.26,-.193,.125,.232])pin(d*.105,.058,z,.008,.013,sig?earth:titan)
   }
+  target(body);
   ring(0,.038,-.303,.03,.235,smoke,X,18);
   screw(-.119,.038,-.303,.017);
   box(0,.029,.303,.208,.089,.068,finish,.01,undefined,-.25);
   box(0,.029,.342,.163,.069,.031,ink,.009);
   box(0,.027,.36,.135,.045,.011,titan,.006);
   for(let i=0;i<9;i++)tab(-.056+i*.014,.027,.366,.007,.036,.002,smoke);
+  target(cover);
   box(0,.065,.302,.13,.033,.083,sig?earth:smoke,.008);
   // Mount the plate on the sloping tail, visible from behind the breech.
   box(0,.092,.305,.129,.014,.068,sig?sand:ink,.004,[.25,0,0]);
-  plate(g,0,.1004,.307,.106,.036,stamp,[-half+.25,0,0],null,sig?'#241d16':'#efefdc');
+  plate(lid,0,.1004,.307,.106,.036,stamp,[-half+.25,0,0],null,sig?'#241d16':'#efefdc');
   for(const d of sides){
     box(d*.074,.083,.304,.012,.021,.073,sig?earth:blue,.004,[.26,0,0]);
     bolt(d*.074,.095,.296,.0055,'y')
   }
+  target(body);
   // Recessed tail fasteners and twin spring clips.
   for(const d of sides){
     const x=.085*d;
@@ -268,6 +275,7 @@ window.beltModel=function(id,tools){
     belt.box(x-w/2,-.262,z,.021,.114,.137,pk?olive:leather,.007);
     plate(mag,x-w/2-.011,-.26,z,.123,.03,stamp,[0,-half,0],null)
   }
+  target(cover);
   // Top spines, elevation drums, protective wings and windage witness marks.
   if(saw||sig){
     box(0,.099,.006,.132,.021,.494,sig?earth:ink,.004);
@@ -301,6 +309,7 @@ window.beltModel=function(id,tools){
       for(let i=0;i<5;i++)bolt(d*.065,.115,.05-i*.042,.005,'y')
     }
   }
+  target(body);
   // The jacket/shroud profile changes along the barrel on each family.
   const front=-len+.318,focus=pk||mg?front:-.851;
   ring(0,.002,-(len+.215)/2,.037,len-.314,smoke,Z,20);
@@ -456,5 +465,19 @@ window.beltModel=function(id,tools){
     band(0,0,-len+.014,r,.003,steel)
   }
   body.finish();belt.finish();links.finish();
-  return {g,mag,len,sy,feed}
+  sceneryObjects(()=>{
+    // Spring tongue in the tray and the folded leader keeper at the box lip.
+    const tray=kit(g);
+    tray.box(0,.063,bz,.172,.012,.238,ink);
+    for(const d of sides){
+      tray.box(0,.072,bz+d*.082,.165,.012,.018,titan);
+      cover.box(.067*d,.037,bz,.014,.062,.166,steel);
+      cover.ring(.076*d,.017,bz,.018,.031,smoke,X,12)
+    }
+    tray.box(side*.166,.027,bz,.077,.014,.153,blue);
+    for(const z of [-.216,-.064,.083,.199])cover.box(0,.026,z,.148,.024,.032,titan);
+    cover.box(0,.018,-.129,.07,.026,.161,steel,.006);
+    tray.finish();cover.finish()
+  });
+  return {g,mag,len,sy,feed,lid}
 };

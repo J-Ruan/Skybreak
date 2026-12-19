@@ -45,7 +45,8 @@ function buildFitting(id,arm,key,t){
     }else{
       const compact=id===14,y=compact?.164:[2,8,12,13].includes(id)?.247:sy;
       const r=compact?.044:.068;
-      box(0,(y-r)/2,0,compact?.09:.124,y-r,.161,black,.008);
+      const floor=id===0?.147:0;
+      box(0,(y-r+floor)/2,0,compact?.09:.124,y-r-floor,.161,black,.008);
       box(0,y-r-.011,.003,.152,.018,.176,steel);
       const proxy=key==='holo'?3:key==='dot'?5:d.power>=6?9:1;
       attachOptic(proxy,{g:obj,sy:y},t);
@@ -92,7 +93,12 @@ function buildFitting(id,arm,key,t){
     }
     if(!bounds.isEmpty()){
       const v=bounds.getCenter(new V()),size=bounds.getSize(new V()),top=id===0;
-      const y=top?bounds.max.y:bounds.min.y;
+      const y=top?.074:bounds.min.y;
+      if(top){
+        for(const sign of [-1,1])box(sign*.089,y,.323,.012,.068,.09,ink);
+        box(0,.102,.327,.18,.01,.067,orange);
+        finish();return obj
+      }
       box(v.x,y,v.z,size.x+.012,top?.038:.048,size.z*.74,ink,.01);
       box(v.x,y+(top?.014:-.013),v.z,size.x+.017,.009,size.z*.71,orange)
     }

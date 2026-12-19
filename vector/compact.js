@@ -7,7 +7,7 @@ window.compactModel=function(id,tools){
   const parker=[0x384143,.53,.49,.58],nickel=[0xa2987b,.84,.34,.65],
     enamel=[0x242522,.37,.45,.4],oxide=[0x25272d,.76,.41,.65],
     rubber=[0x181a1a,.03,.70,.07],rust=[0x553824,.72,.48,.61];
-  let len,sy;
+  let len,sy,stack;
   // Stamped side profiles. Paired offsets let a thin highlight catch the lip.
   function plate(outline,width,paint,bevel=.004,x=0,cutouts=[]){
     function trace(path,pts){
@@ -96,15 +96,18 @@ window.compactModel=function(id,tools){
     // translucent shell. The cases sit crosswise behind the integral bridge.
     load.box(0,.058,-.052,.117,.084,.9,resin,.016);
     load.box(0,.065,-.054,.154,.027,.834,ink,.01);
-    const amber=new T.MeshBasicMaterial({color:0xb16828,transparent:true,opacity:.38,depthWrite:false});
-    load.box(0,.076,-.035,.181,.087,.903,[0xe8ac5d,0,0,0,amber],.024);
+    const amber=new T.MeshBasicMaterial({color:0xd89452,transparent:true,opacity:.29,depthWrite:false});
+    load.box(0,.074,-.035,.166,.082,.903,[0xe8ac5d,0,0,0,amber],.024);
+    stack=sceneryObjects(()=>group(mag));
+    const rounds=kit(stack);
     for(let j=0;j<25;j++){
       const z=-.438+j*.0325;
-      load.ring(-.019,.087,z,.0154,.113,j%4?brass:nickel,onX,10);
-      load.ring(-.071,.087,z,.016,.009,bakelite,onX,10);
-      load.ring(-.077,.087,z,.007,.003,brass,onX,8);
-      load.ring(.051,.087,z,.011,.036,rust,onX,9)
+      rounds.ring(-.019,.087,z,.0154,.113,j%4?brass:nickel,onX,10);
+      rounds.ring(-.071,.087,z,.016,.009,bakelite,onX,10);
+      rounds.ring(-.077,.087,z,.007,.003,brass,onX,8);
+      rounds.ring(.051,.087,z,.011,.036,rust,onX,9)
     }
+    sceneryObjects(()=>rounds.finish());
     for(const k of sides){
       load.box(k*.079,.048,-.039,.023,.014,.867,bakelite,.005);
       load.box(k*.071,.11,-.051,.014,.012,.823,bakelite,.005);
@@ -116,14 +119,14 @@ window.compactModel=function(id,tools){
     for(let j=0;j<5;j++)load.box(0,.128,.372+j*.006,.082,.004,.003,steel,.001);
     for(const k of sides){
       plate([[-.42,.004],[-.271,.004],[-.155,.087],[.087,.087],[.122,.011],[.185,.011],[.127,.134],[-.249,.134]],
-        .025,oxide,.006,k*.106,[[[-.26,.104],[-.234,.104],[-.319,.074]]]);
+        .025,oxide,.006,k*.117,[[[-.26,.104],[-.234,.104],[-.319,.074]]]);
       for(const z of [-.184,-.051,.089])bolt(k*.126,.111,z,.012);
       box(k*.115,.102,-.047,.009,.018,.209,parker,.004);
       box(k*.111,.027,-.353,.039,.05,.125,ink,.005);
       for(let i=0;i<5;i++)box(k*.136,.028,-.396+i*.022,.013,.054,.013,smoke,.003)
     }
     rail(.17,-.059,14);
-    box(0,.133,-.059,.224,.023,.395,ink,.007);
+    box(0,.141,-.059,.259,.018,.395,ink,.007);
     ring(0,.004,-.57,.062,.138,oxide);
     ring(0,.004,-.644,.052,.074,titan,undefined,12);
     ring(0,.004,-.719,.055,.124,smoke,undefined,22,.033);
@@ -296,5 +299,5 @@ window.compactModel=function(id,tools){
     stencil(g,0,.04,.415,.102,.025,'9 × 19','S  /  003277',[0,0,0]);
   }
   body.finish();load.finish();
-  return {g,mag,len,sy}
+  return {g,mag,len,sy,stack}
 };

@@ -165,13 +165,13 @@ window.createRig = function createRig(){
           idx.push(a-count,b-count,b,a-count,b,a)
         }
       };
-      const n=b<.004?1:2;
+      const n=b<.004||min(w,h,l)<.018?1:2;
       for(const side of [-1,1]){
         for(let i=0;i<=n;i++){
           const a=(side<0?i/n-1:i/n)*PI/2;
           section(side*(l*.5-b)+sin(a)*b,b*(1-cos(a)),a)
         }
-        if(side<0&&l>.125)for(let i=1;i<4;i++)section((i/4-.5)*(l-2*b),0,0)
+        if(side<0&&l>.181&&min(w,h)>.018)for(let i=1;i<4;i++)section((i/4-.5)*(l-2*b),0,0)
       }
       const end=pos.length/3-count;
       for(let j=1;j<count-1;j++)idx.push(0,j+1,j,end,end+j,end+j+1);
@@ -183,12 +183,13 @@ window.createRig = function createRig(){
     }
     const ring=(x,y,z,r,h,c,rot=[PI/2,0,0],n=28,inner=0)=>{
       const b=min(h*.29,r*.12,(r-inner)*.35,.0035),a=h*.5;
-      const profile=h<.025?[[inner,-a],[r-b,-a],[r,-a+b],[r,a-b],[r-b,a],[inner,a]]:[[inner,-a],[r-b,-a],[r-b*.25,-a+b*.25],[r,-a+b],[r,a-b],[r-b*.25,a-b*.25],[r-b,a],[inner,a]];
+      if(r<.04)n=min(n,r<.017?10:16);
+      const profile=h<.025||r<.03?[[inner,-a],[r-b,-a],[r,-a+b],[r,a-b],[r-b,a],[inner,a]]:[[inner,-a],[r-b,-a],[r-b*.25,-a+b*.25],[r,-a+b],[r,a-b],[r-b*.25,a-b*.25],[r-b,a],[inner,a]];
       if(inner)profile.push([inner,-a]);
       const g=new T.LatheGeometry(profile.map(([x,y])=>new T.Vector2(x,y)),n);
       add(g,x,y,z,c,rot)
     };
-    const band=(x,y,z,r,t,c,rot,n=28)=>add(new T.TorusGeometry(r,t,5,n),x,y,z,c,rot);
+    const band=(x,y,z,r,t,c,rot,n=28)=>add(new T.TorusGeometry(r,t,t<.004?4:5,r<.05?min(n,16):n),x,y,z,c,rot);
     const pipe=(points,r,c,n=12,k=6)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>V(...p))),n,r,k),0,0,0,c);
     function bolt(x,y,z,r=.0065,dir='x'){
       const rot=dir==='x'?[0,0,PI/2]:dir==='y'?[0,0,0]:[PI/2,0,0];
@@ -557,7 +558,7 @@ window.createRig = function createRig(){
   function update({dt=1/60,time=0,aspect=16/9,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
     sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,bolt=false}={}){
     if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
-    const gun=wield(),{g,mag,len,eyeY:sy,action,feed}=customize(mode,gun.cfg);
+    const gun=wield(),{g,len,eyeY:sy}=customize(mode,gun.cfg);
     const reset=time<lastTime||lastTime<0;
     const changed=mode!==lastMode;
     if(changed||reset){
@@ -607,8 +608,6 @@ window.createRig = function createRig(){
     // one at 62% and sends the support hand forward for the final cycle.
     const dry=empty||bolt;
     const charge=envelope(reload,0,.19,dry?.8:.65,1);
-    const grasp=envelope(reload,0,.18,.62,dry?.742:.9);
-    const drop=envelope(reload,.19,dry?.313:.36,dry?.46:.42,.62);
     const seat=envelope(reload,.58,.62,.63,.69);
     const rackHand=dry?envelope(reload,.65,.753,.88,1):0;
     const pull=rackHand*envelope(reload,.757,.829,.843,.882);
@@ -626,7 +625,7 @@ window.createRig = function createRig(){
       ramp(cycle,.118,.209)*(last?1:1-ramp(cycle,.574,.665));
     const reachBolt=reload?dry?envelope(reload,.63,.718,.936,1):0:envelope(cycle,.028,.117,.668,.827);
     const cycleBolt=boltPose.stroke=manual&&!swap?stroke:0;
-    const handle=boltPose.lift=manual&&!swap?liftHandle:0;
+    boltPose.lift=manual&&!swap?liftHandle:0;
     boltPose.touch=manual&&!swap?reachBolt:0;
     const fireScale=(.59+min(.98,gun.kick*31))*(1+heat*.13);
     spring(dt,mass,fired,fireScale);
@@ -657,12 +656,15 @@ window.createRig = function createRig(){
       root.position.x-=.299*boltPose.touch*hip;
       root.position.z-=.183*boltPose.touch*hip
     }
-    if(mode===4){
+    if(heavy){
       root.position.z-=.328*charge;
       root.position.x-=.093*charge;
       root.position.y+=.055*charge
     }
-    if(mode===2)root.position.z-=.166*charge;
+    if([1,2,3,5,6,7,8,9,14].includes(mode)){
+      root.position.z-=(mode===1?.439:mode===7||mode===8?.321:.166)*charge;
+      root.position.x-=(mode===1?.158:mode===7?.086:0)*charge
+    }
     const pitch=.067-.13*dash+.122*charge-.46*holster-.41*offset-.07*cycleBolt
       -.092*impact+.032*air-.046*slip-.11*leap+.02*bob*hustle-.072*hustle
       +(.73-.21*sizeAdjustment)*close-.048*review+.06*rollView+.241*windup-.064*knock;
@@ -679,36 +681,6 @@ window.createRig = function createRig(){
     }
     unit.position.z=.012*jump;
     pulse.position.z=-len-.055-(parts[gun.cfg.muzzle]?.length||0);
-    const reach=mode===1?.754:top?.55:mode===8?.51:heavy?.332:scope?.36:.244;
-    const retained=(dry?.49:.345)*(heavy?1.15:1);
-    mag.position.set((- .056-.087*drop)*drop,(top?.263:-retained)*drop+.011*seat,(top?.245:.03)*drop);
-    mag.rotation.z=(top?.115:-.115)*drop;
-    if(feed){
-      feed.position.y=.019*jump;feed.position.x=(mode===12?-1:1)*.017*jump;
-      feed.visible=ammo>0||reload>.41
-    }
-    grip.position.z=(scope?(manual?.107:.069):mode===8?-.079:top?-.075:0)+.155*cycleBolt;
-    grip.position.y=(manual?.058:0)+.195*handle;
-    grip.rotation.z=.43*handle;
-    hand.rotation.set(-.52*rackHand+.22*review,.07*step*hustle+.23*pull,-root.rotation.z*max(grasp,rackHand,review*.44));
-    // Hold the pick-up point fixed while the palm turns around it.
-    const wrist=scratch.set(-.15,-.099,-.37).applyQuaternion(hand.quaternion);
-    hand.position.set(-.115+grasp*(heavy?-.103:-.016)+mag.position.x-.044*rackHand,
-      -.099+grasp*(top?.167:scope?-.083:-.134)+mag.position.y+.104*rackHand,
-      -.37+reach*grasp+mag.position.z+.324*rackHand+.146*pull+.011*jump).sub(wrist);
-    if(pistol){
-      // Close the supporting palm on the grip, not the slide or muzzle.
-      grip.position.z=-.044;
-      hand.position.x+=.019*(1-grasp);
-      hand.position.y-=.102*(1-grasp)*(1-rackHand);
-      hand.position.z+=.414-.205*grasp-.39*rackHand;
-      hand.position.y-=.036*grasp
-    }
-    if(action){
-      action.position.z=.246+max(manual?.141*cycleBolt:.09*kick,.121*pull);
-      action.rotation.z=manual?.94*max(handle,rackHand):0
-    }
-    digits.rotation.z=0;digits.position.set(0,0,0);
     handling.pose(arms[mode],reload,dry,cycle,ammo,kick,hand,grip,digits,boltPose);
     root.visible=!gun.lens||aim<.79;
     const localSmoke=top?.41:heavy?.94:.72;

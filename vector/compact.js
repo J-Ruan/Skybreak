@@ -2,6 +2,7 @@
 window.compactModel=function(id,tools){
   const {T,kit,group,canvas,label,unit,steel,titan,smoke,ink,dark,silver,orange,brass,black,fiber}=tools;
   const g=group(unit),mag=group(g),body=kit(g),load=kit(mag);
+  const runner=id!==0?sceneryObjects(()=>group(g)):null,moving=runner&&kit(runner);
   const {box,ring,band,pipe,bolt,add}=body;
   const {PI,sin,cos}=Math,H=PI/2,onX=[0,0,H],onY=[0,0,0],sides=[-1,1];
   const parker=[0x384143,.53,.49,.58],nickel=[0xa2987b,.84,.34,.65],
@@ -158,11 +159,11 @@ window.compactModel=function(id,tools){
       box(k*.096,-.023,-.071,.019,.191,.574,warm,.008);
       box(k*.107,.002,-.092,.009,.089,.383,enamel,.004);
       box(k*.112,.007,-.089,.01,.053,.345,dark,.005);
-      box(k*.118,.008,-.012,.008,.043,.177,parker,.003);
-      box(k*.119,.007,-.045,.009,.033,.055,ink,.003);
-      ring(k*.147,.007,-.045,.019,.053,steel,onX,16);
-      ring(k*.183,.007,-.045,.028,.042,oxide,onX,18);
-      for(let i=0;i<4;i++)ring(k*(.169+.008*i),.007,-.045,.029,.003,titan,onX,18);
+      moving.box(k*.118,.008,-.012,.008,.043,.177,parker,.003);
+      moving.box(k*.119,.007,-.045,.009,.033,.055,ink,.003);
+      moving.ring(k*.147,.007,-.045,.019,.053,steel,onX,16);
+      moving.ring(k*.183,.007,-.045,.028,.042,oxide,onX,18);
+      for(let i=0;i<4;i++)moving.ring(k*(.169+.008*i),.007,-.045,.029,.003,titan,onX,18);
       plate([[-.8,.018],[-.359,.018],[-.396,-.132],[-.736,-.132],[-.811,-.084]],
         .018,coat,.006,k*.095);
       for(let i=0;i<12;i++){
@@ -224,11 +225,11 @@ window.compactModel=function(id,tools){
     box(0,.089,-.063,.123,.014,.596,titan,.005);
     box(0,.097,-.066,.073,.012,.551,dark,.004);
     box(0,.103,-.08,.026,.006,.476,smoke,.002);
-    box(0,.107,-.134,.051,.021,.137,parker,.004);
-    ring(0,.127,-.177,.024,.039,oxide,onY,18);
-    ring(0,.143,-.177,.044,.022,titan,onY,24);
-    ring(0,.152,-.177,.034,.009,ink,onY,24);
-    bolt(0,.158,-.177,.012,'y');
+    moving.box(0,.107,-.134,.051,.021,.137,parker,.004);
+    moving.ring(0,.127,-.177,.024,.039,oxide,onY,18);
+    moving.ring(0,.143,-.177,.044,.022,titan,onY,24);
+    moving.ring(0,.152,-.177,.034,.009,ink,onY,24);
+    moving.bolt(0,.158,-.177,.012,'y');
     for(const k of sides){
       box(k*.083,.051,-.02,.016,.019,.795,oxide,.005);
       box(k*.079,-.079,-.008,.015,.019,.753,blue,.005);
@@ -299,5 +300,6 @@ window.compactModel=function(id,tools){
     stencil(g,0,.04,.415,.102,.025,'9 × 19','S  /  003277',[0,0,0]);
   }
   body.finish();load.finish();
-  return {g,mag,len,sy,stack}
+  if(moving)sceneryObjects(()=>moving.finish());
+  return {g,mag,runner,len,sy,stack}
 };

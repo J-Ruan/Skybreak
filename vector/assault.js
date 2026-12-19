@@ -3,6 +3,7 @@ window.assaultModel=function(id,tools){
   const {T,kit,group,canvas,label,unit,steel,titan,smoke,ink,dark,shell,orange,brass,black,seam,walnut,sand}=tools;
   const {PI,cos,sin}=Math,ax=[0,0,PI/2],up=[0,0,0],left=[0,-PI/2,0];
   const g=group(unit),mag=group(g),body=kit(g),m=kit(mag);
+  const runner=id!==2?sceneryObjects(()=>group(g)):null,moving=runner&&kit(runner);
   const {box,band,ring,bolt,pipe}=body;
   const aug=id===1,ak=id===2,scar=id===3,arx=id===5,ace=id===6;
   const len=[0,1.203,1.235,1.164,0,1.062,1.142][id],sy=ak?.161:.236;
@@ -156,9 +157,9 @@ window.assaultModel=function(id,tools){
     rail(.156,23,blued);
     box(-.074,.015,-.22,.027,.061,.499,oxide,.008);
     vent(-.087,.012,-.235,.41,.026);
-    box(-.104,.014,-.399,.054,.051,.073,ink,.014);
-    box(-.14,.029,-.406,.111,.048,.063,green,.015,[0,.28,-.28]);
-    for(let i=0;i<5;i++)box(-.189,.01+i*.009,-.415,.01,.004,.058,moss,.002);
+    moving.box(-.104,.014,-.399,.054,.051,.073,ink,.014);
+    moving.box(-.14,.029,-.406,.111,.048,.063,green,.015,[0,.28,-.28]);
+    for(let i=0;i<5;i++)moving.box(-.189,.01+i*.009,-.415,.01,.004,.058,moss,.002);
     ring(0,0,-.597,.05,.111,blued);
     ring(0,0,-.801,.031,.302,titan);
     ring(.072,.008,-.548,.035,.185,oxide);
@@ -269,9 +270,9 @@ window.assaultModel=function(id,tools){
     for(const k of [-1,1])bolt(k*.063,.046,.322,.01,'z');
     box(-.087,.017,-.031,.016,.049,.533,sand,.008);
     vent(-.096,.019,-.04,.5,.029);
-    box(-.111,.019,-.225,.055,.031,.052,titan,.006);
-    box(-.156,.019,-.237,.084,.043,.057,ink,.012,[0,-.28,0]);
-    for(let i=0;i<6;i++)box(-.13-.011*i,.019,-.256-.003*i,.004,.039,.004,oxide,.001);
+    moving.box(-.111,.019,-.225,.055,.031,.052,titan,.006);
+    moving.box(-.156,.019,-.237,.084,.043,.057,ink,.012,[0,-.28,0]);
+    for(let i=0;i<6;i++)moving.box(-.13-.011*i,.019,-.256-.003*i,.004,.039,.004,oxide,.001);
     for(let i=0;i<7;i++){
       vent(-.084,.008,-.411-i*.052,.033,.029);
       box(-.091,.056,-.4-i*.052,.004,.007,.033,sand,.001)
@@ -311,9 +312,9 @@ window.assaultModel=function(id,tools){
     box(-.085,.014,-.048,.04,.094,.525,lower,.024);
     vent(-.107,.019,-.057,.439,.048);
     box(-.109,.018,-.028,.007,.035,.271,titan,.003);
-    box(-.121,.02,-.211,.06,.042,.046,blued,.012);
-    ring(-.149,.02,-.211,.029,.086,resin,ax,14);
-    for(let i=0;i<5;i++)ring(-.133-i*.014,.02,-.211,.031,.006,smoke,ax,14);
+    moving.box(-.121,.02,-.211,.06,.042,.046,blued,.012);
+    moving.ring(-.149,.02,-.211,.029,.086,resin,ax,14);
+    for(let i=0;i<5;i++)moving.ring(-.133-i*.014,.02,-.211,.031,.006,smoke,ax,14);
     for(let k=0;k<6;k++)vent(-.089,.019,-.367-k*.052,.031,.065,-.31);
     sideRail(-.095,-.052,-.494,12,ink);
     box(0,-.081,-.5,.156,.064,.362,lower,.02);
@@ -348,9 +349,9 @@ window.assaultModel=function(id,tools){
     rail(.247,38,ink);
     box(-.087,-.001,-.044,.014,.061,.525,smoke,.005);
     vent(-.099,-.003,-.03,.462,.027);
-    box(-.111,-.003,-.196,.063,.041,.049,titan,.005);
-    ring(-.146,.013,-.196,.03,.071,ink,[0,0,1.08],14);
-    ring(-.168,.026,-.196,.034,.029,oxide,[0,0,1.08],14);
+    moving.box(-.111,-.003,-.196,.063,.041,.049,titan,.005);
+    moving.ring(-.146,.013,-.196,.03,.071,ink,[0,0,1.08],14);
+    moving.ring(-.168,.026,-.196,.034,.029,oxide,[0,0,1.08],14);
     for(let j=0;j<4;j++)box(-.087,.05,-.427-j*.075,.007,.024,.049,dark,.003,[-.11,0,0]);
     box(0,-.061,-.512,.187,.126,.443,moss,.022);
     for(let j=0;j<12;j++){
@@ -378,5 +379,6 @@ window.assaultModel=function(id,tools){
     inventory(-.087,-.051,.067,left,.116)
   }
   body.finish();m.finish();
-  return {g,mag,len,sy}
+  if(moving)sceneryObjects(()=>moving.finish());
+  return {g,mag,runner,len,sy}
 };

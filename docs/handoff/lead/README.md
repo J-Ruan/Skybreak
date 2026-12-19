@@ -1,6 +1,10 @@
 # 《破空行动》项目负责人交接书
 
-**接手后的首要任务是核实 Beta 3 评审进度。** 交接时，GitHub 正式版为 Beta 2 经典换弹版，`review` 已收到 Beta 3 射击反馈首包及修订版。开发者在首包报告中明确写明还有材料后补。先检查新提交，再决定哪些项目需要补验。请勿重复派发第三轮开发。
+**当前任务为 Beta 4 战术 AI 与 Beta 3 收尾。** 正式版仍为 Beta 2。发任务时 `review` 为 `2e6f6ef`，游戏修订 `1afca10`。资料已补交，独立判定 57 项通过、B3-22 失败、B3-57 待补验。项目所有者已要求合并两项工作。先查最新远端差异，不重复派单，不自动发布。
+
+[第四轮任务书](../beta-4/README.md) · [当前复核与问题](../../reports/beta-3-closeout.md) · [验收与基线](../beta-4/TESTS.md) · [第四轮开发交接包](../Skybreak-Beta4-Kit.zip)
+
+以下保留首次交接时的基线与工作方法。历史判断按受测提交阅读。
 
 [新负责人启动提示词](START.txt) · [本次独立复核](../../reports/beta-3-lead-check.md) · [第三轮任务书](../beta-3/README.md) · [59 项验收表](../beta-3/checklist.csv) · [正式版](https://github.com/J-Ruan/test1/releases/tag/skybreak-beta-2) · [最新评审分支](https://github.com/J-Ruan/test1/tree/review)
 
@@ -69,9 +73,9 @@ python tests/firecheck.py 2 0 4 10
 
 逐条执行，任一步失败先停下诊断。先记原始包的校验结果，再重建。原包失败时保留原始差异，不用重建覆盖证据。重复采样用新的输出文件名。快速验证通过后再补跑全枪 `python tests/firecheck.py`、`tests/modes.py` 及开发说明中的其他相关测试。首次需要旧档或动作基线时取 `skybreak-beta-1` 和 `skybreak-beta-1-5` 标签。
 
-## 4　当前最重要的判断
+## 4　首次交接时的判断与复验方法
 
-**现状为修订版可试玩，完整验收待定。** [首包报告](https://github.com/J-Ruan/test1/blob/1b2bd7ec7a9f694280e5da69fc3a8745cc993cea/docs/reports/beta-3/README.md) 只列出四枪、离线启动和固定输入对照。交接时两包均复核构建、固定输入与受击方向，修订版另测四枪。新改动把晃动与视线分离并合并坠落提示，优先补验开关晃动时的低墙视线和简洁 HUD。结论及哈希见[独立复核](../../reports/beta-3-lead-check.md)。若远端已补齐，依据新证据重判。
+**首轮抽查时修订版可试玩，后续复核见文首。** [首包报告](https://github.com/J-Ruan/test1/blob/1b2bd7ec7a9f694280e5da69fc3a8745cc993cea/docs/reports/beta-3/README.md) 只列出四枪、离线启动和固定输入对照。交接时两包均复核构建、固定输入与受击方向，修订版另测四枪。新改动把晃动与视线分离并合并坠落提示，优先补验开关晃动时的低墙视线和简洁 HUD。结论及哈希见[独立复核](../../reports/beta-3-lead-check.md)。若远端已补齐，依据新证据重判。
 
 优先检查以下四组问题，并按 [59 项验收表](../beta-3/checklist.csv) 逐项记状态。
 
@@ -110,7 +114,7 @@ python tests/firecheck.py 2 0 4 10
 
 ## 7　后续路线建议
 
-以下是[原优化路线第 05 节](https://github.com/J-Ruan/test1/blob/skybreak-handoff-beta-2/handoff/Skybreak-Beta1-Handoff.md)的延续。**尚未派发**。先完成 Beta 3 评审并结合玩家反馈调整。旧样本只用于提出问题，先在最新基线复现。
+以下是[原优化路线第 05 节](https://github.com/J-Ruan/test1/blob/skybreak-handoff-beta-2/handoff/Skybreak-Beta1-Handoff.md)的延续。**Beta 4 已合并 Beta 3 收尾，Beta 5 和 6 尚未派发。**旧样本只用于提出问题，先在最新基线复现。
 
 | 建议轮次 | 先做的判断 | 如何验证 |
 | --- | --- | --- |

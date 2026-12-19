@@ -1,18 +1,24 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。新任务从 `develop` 开始，先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 3 的 `review` 开始，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
-[交接书](lead/README.md) · [启动提示词](lead/START.txt) · [独立复核](../reports/beta-3-lead-check.md) · [负责人交接包 ZIP](Skybreak-Lead-Kit.zip)
+[交接书](lead/README.md) · [启动提示词](lead/START.txt) · [独立复核](../reports/beta-3-lead-check.md) · [负责人初次交接快照 ZIP](Skybreak-Lead-Kit.zip)
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 本轮任务 · Beta 3 射击反馈
+## 本轮任务 · Beta 4 战术 AI 与 Beta 3 收尾
+
+[任务书](beta-4/README.md) · [开发执行提示词](beta-4/START.txt) · [70 项验收表](beta-4/checklist.csv) · [实验与指标](beta-4/TESTS.md) · [基线](beta-4/baseline/) · [下载交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta4-Kit.zip)
+
+先读[负责人复核](../reports/beta-3-closeout.md)。起点为 `review` 的 `2e6f6ef` 或保留该候选的后续提交。B3-22 先单独修订，B3-57 继续补验，随后完成战术 AI。包内包括靶场、受控回防和完整对局三套样本，游戏与原测试套件从仓库取。
+
+## 上轮资料 · Beta 3 射击反馈
 
 [任务书](beta-3/README.md) · [开发执行提示词](beta-3/START.txt) · [59 项验收表](beta-3/checklist.csv) · [靶场采样](beta-3/probe.py) · [基线数据](beta-3/baseline.json) · [交接包 ZIP](Skybreak-Beta3-Kit.zip)
 
-先复现方向误报和普通靶护甲反馈，再做四把样枪和其余武器。交接包只含任务资料，游戏从仓库根目录的 `dist/` 读取。
+已有[修订候选及评审资料](https://github.com/J-Ruan/test1/tree/2e6f6efdd6e4961a6f7fffb7e0f381059376fa1f/docs/reports/beta-3)。保留此处原始要求与对照基线，勿重复派发。
 
 ## 历史交接
 

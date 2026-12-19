@@ -281,9 +281,12 @@ function basalt(own){
     for(let side=0;side<4;side++){
       const a=side*PI/2;
       for(let k=0;k<4;k++){
-        const r=portRand(381+level,side*4+k),u=[-.74+r*.28,-.4+r*.23,.08+r*.34,.61+r*.22][k];
-        const v=k===2?1:1-r*(level===3?.205:.122);
-        points.push([v*cos(a)-u*sin(a),y+(level===1||level===2?(r-.5)*.21:level===3&&k!==2?-.15*r:0),
+        // A continuous strike edge across the cap prevents grazing shots
+        // from seeing the far crown. Keep the fractures on the flanks.
+        const r=portRand(381+level,side*4+k),rim=level===3;
+        const u=[-.965+.021*r,-.61+r*.4,.06+r*.48,.963-.027*r][k];
+        const v=rim||k===0||k===3?1:1-r*(k===1?.053:.037);
+        points.push([v*cos(a)-u*sin(a),y+(level===1||level===2?(r-.5)*.24:0),
           v*sin(a)+u*cos(a),light*(.79+.26*r)])
       }
     }

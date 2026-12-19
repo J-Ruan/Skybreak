@@ -13,6 +13,7 @@ python tests/feedback_checks.py
 python tests/firecheck.py
 python tests/feedback_controls.py
 python tests/feedback_edges.py
+python tests/feedback_wall.py
 python tests/feedback_gallery.py
 python tests/test_file9.py
 python tests/test_entry8.py

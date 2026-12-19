@@ -2,7 +2,7 @@
 B3-01,P0,反馈正确性,基线可复跑,保留 HTML 指纹、原版及候选 JSON，列明差异,通过,基线与随包 JSON 逐字节相同。三份 JSON 分列 HTML 指纹,离线 Chromium / 流畅,1afca10,"before.json, preview.json, after.json"
 B3-02,P0,反馈正确性,普通 HUD 方向,八方位各两种朝向，右转 90° 后原右方在前,通过,靶场和团队各八方位 × 两个初始朝向，转向后相对角误差小于 0.26°,离线 Chromium / 流畅,1afca10,data/directions.txt
 B3-03,P0,反馈正确性,爆破与大逃杀 HUD,八方位与转向正确，死亡、重生、观战无残留,通过,爆破、大逃杀均在实际 HUD 检查八方转向、观战及受控重生，均无残弧,离线 Chromium / 流畅,1afca10,data/directions.txt
-B3-04,P0,反馈正确性,右侧中弹再坠落,右侧有弧，700 ms 后消失，坠落仅有非定向提示,通过,右侧 1.570796 rad，700 ms 后无弧，坠落 75 HP 仅类别警示,离线 Chromium / 流畅,1afca10,"data/directions.txt, film/arsenal.mp4"
+B3-04,P0,反馈正确性,右侧中弹再坠落,右侧有弧，700 ms 后消失，坠落仅有非定向提示,通过,右侧 1.570796 rad，700 ms 后无弧，坠落 75 HP 仅类别警示。普通与隐藏数字两种 HUD 各一条提示,离线 Chromium / 流畅,1afca10,"data/directions.txt, film/arsenal.mp4, data/wall.json"
 B3-05,P0,反馈正确性,无方向伤害,圈外、环境与空来源不借用上一击方位,通过,空来源、环境和圈外伤害均无方向弧,离线 Chromium / 流畅,1afca10,data/directions.txt
 B3-06,P0,反馈正确性,短时多方向受击,独立衰减，同侧合并，暂停冻结，重置清除,通过,前右两弧分时消退，重复右侧只一弧，冻结时间后绘制、重置及团队复活通过,离线 Chromium / 流畅,1afca10,data/directions.txt
 B3-07,P0,反馈正确性,AKM 无遮挡,10 m 普通人体靶损失 48，无护甲误报,通过,cloth，48 HP 一次,离线 Chromium / 流畅,1afca10,"after.json, data/checks.json, film/akm.mp4"
@@ -19,7 +19,7 @@ B3-17,P1,操控与可读性,不同帧率,30、60、120 Hz 呈现下无重复事�
 B3-18,P1,操控与可读性,弱点与击杀,破甲、弱点、击杀有不同形态，数字关闭或遮住仍能辨认,通过,弱点折角、护甲裂盾、击杀红叉，隐藏伤害数字检查,离线 Chromium / 流畅,1afca10,"images/weak.jpg, images/break.jpg, images/kill.jpg"
 B3-19,P1,操控与可读性,双靶与多弹丸,保留每个目标实际伤害，不重复标记同一目标,通过,AA12 九丸扣一发，5 个实中点合一目标。M24 一发两个目标。受控双杀,离线 Chromium / 流畅,1afca10,data/checks.json
 B3-20,P1,操控与可读性,握持回归,P90 与 M249 保留经典节奏，前后截图核对接触及遮挡,通过,P90、M249 对照取匣阶段，世界矩阵保留。已知几何相交仍在，不等于零穿模,离线 Chromium / 流畅,1afca10,"data/compare.txt, GALLERY.md"
-B3-21,P1,操控与可读性,关闭镜头晃动,无额外镜头震动，保留命中与方向线索，不能改变射击结果,通过,流畅关晃动与高档开晃动的 7 发记录相同，无新增视角冲击,离线 Chromium / 流畅,1afca10,data/checks.json
+B3-21,P1,操控与可读性,关闭镜头晃动,无额外镜头震动，保留命中与方向线索，不能改变射击结果,通过,流畅关晃动与高档开晃动的 7 发记录相同，无新增视角冲击。低墙五种动作开关晃动时射线、拾取和可见性逐项一致,离线 Chromium / 流畅,1afca10,"data/checks.json, data/wall.json"
 B3-22,P1,操控与可读性,靶场对比,同条件停稳与移动开火，首发偏移和命中分布，标明样本、单位及未命中,通过,按发射瞬间分组，首发未中不补中心，表内单位米和厘米,离线 Chromium / 流畅,1afca10,"images/report.jpg, data/checks.json"
 B3-23,P1,操控与可读性,试装与靶型,5、10、25、50、100 m，原厂及配件，静靶、移动、防具、双靶，Tab 报告无串组,通过,5 距离 × 4 靶型 × 原厂及合法改装，保存并切换距离后原样本隔离,离线 Chromium / 流畅,1afca10,data/checks.json
 B3-24,P1,逐枪复核,00 P90 / 1000 RPM,高速短点，顶置匣不挡镜。松键、开镜、回正基线分别为 100、170、230 ms，核对弹着和声音时点,通过,100/170/230 ms。输入 10 发，音效触发 10 次，余弹 40。,离线 Chromium / 流畅,1afca10,"after.json, data/firecheck.txt, data/checks.json"
@@ -45,12 +45,12 @@ B3-43,P1,材质,甲板,效果与实际材质对应，低档可辨，无悬浮残
 B3-44,P1,材质,玻璃,效果与实际材质对应，低档可辨，无悬浮残留或错误命中反馈,通过,玻璃破碎且无贴花批次,离线 Chromium / 流畅,1afca10,"images/glass.jpg, data/gallery.txt"
 B3-45,P1,材质,护甲,效果与实际材质对应，低档可辨，无悬浮残留或错误命中反馈,通过,吸收时蓝盾，破甲另拍,离线 Chromium / 流畅,1afca10,"images/armor.jpg, data/gallery.txt"
 B3-46,P1,材质,织物,效果与实际材质对应，低档可辨，无悬浮残留或错误命中反馈,通过,无甲靶无护甲火星,离线 Chromium / 流畅,1afca10,"images/cloth.jpg, data/gallery.txt"
-B3-47,P0,六模式,黑潮撤离,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,raid 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1b2bd7e,data/modes.txt
-B3-48,P0,六模式,团队竞技,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,team 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1b2bd7e,data/modes.txt
-B3-49,P0,六模式,训练靶场,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,range 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1b2bd7e,data/modes.txt
-B3-50,P0,六模式,经典五波,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,classic 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1b2bd7e,data/modes.txt
-B3-51,P0,六模式,爆破模式,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,defuse 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1b2bd7e,data/modes.txt
-B3-52,P0,六模式,大逃杀,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,royale 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1b2bd7e,data/modes.txt
+B3-47,P0,六模式,黑潮撤离,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,raid 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1afca10,"data/modes.txt, data/modes-preview.txt"
+B3-48,P0,六模式,团队竞技,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,team 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1afca10,"data/modes.txt, data/modes-preview.txt"
+B3-49,P0,六模式,训练靶场,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,range 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1afca10,"data/modes.txt, data/modes-preview.txt"
+B3-50,P0,六模式,经典五波,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,classic 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1afca10,"data/modes.txt, data/modes-preview.txt"
+B3-51,P0,六模式,爆破模式,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,defuse 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1afca10,"data/modes.txt, data/modes-preview.txt"
+B3-52,P0,六模式,大逃杀,原封面进入、射击、暂停、退出和再进，无报错或状态残留,通过,royale 从封面两次开火、暂停、回菜单。十次军械库资源稳定,离线 Chromium / 流畅,1afca10,"data/modes.txt, data/modes-preview.txt"
 B3-53,交付,回归与证据,进入游戏,首屏、重载、无自动写档或提前播放、无 WebGL2 救援,通过,首包四种尺寸、等待 15 秒、重载、无提前写档和锁鼠标。修订包禁用两种 WebGL 后进入救援仓库,离线 Chromium / 流畅,1b2bd7e / 1afca10,"data/test_entry8.txt, data/feedback_controls.txt"
 B3-54,交付,回归与证据,操作,键鼠、模拟触屏横竖屏、静音、辅助瞄准分别检查,通过,键盘、鼠标开镜开火与暂停恢复。模拟触控横竖屏开镜、开火、静音开关状态、辅助门控。未实测物理设备,离线 Chromium / 流畅,1afca10,"data/edges.txt, data/feedback_controls.txt, data/firecheck.txt, data/checks.json"
 B3-55,交付,回归与证据,存档,旧档恢复、结算防重复、匿名夹具与库存一致,通过,匿名旧档含 4 项库存，比对八个字段。重复结算被阻止，重载序列正确,离线 Chromium / 流畅,1b2bd7e,"data/test_upgrade_b15.txt, data/test_entry8.txt"

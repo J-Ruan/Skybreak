@@ -1,0 +1,2221 @@
+{
+ "html": "d936954d7516913c12bb4c9f01cf5b654b6d57b15b98468eacd03ec2f061dd6c",
+ "rows": [
+  {
+   "time": 0.03,
+   "programs": 22,
+   "first": [
+    {
+     "program": 4,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "color",
+      "panel8"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "varying vec3 wp,N,pigment;varying vec2 tex;\n    void main(){\n      wp=position;N=normal;pigment=sqrt(color);\n ",
+     "vertices": 1824,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 5,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "color",
+      "panel8"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "MeshStandardMaterial",
+     "shader": null,
+     "vertices": 324,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 6,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "PlaneGeometry",
+     "material": "ShaderMaterial",
+     "shader": "varying vec3 wp;\n      void main(){\n        wp=(modelMatrix*vec4(position,1.)).xyz;\n        gl_Position=projec",
+     "vertices": 1071,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 7,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "IcosahedronGeometry",
+     "material": "MeshStandardMaterial",
+     "shader": null,
+     "vertices": 540,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 8,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "PlaneGeometry",
+     "material": "MeshBasicMaterial",
+     "shader": null,
+     "vertices": 4,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 9,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "color",
+      "uv",
+      "normal"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "MeshLambertMaterial",
+     "shader": null,
+     "vertices": 336,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 10,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "CylinderGeometry",
+     "material": "MeshStandardMaterial",
+     "shader": null,
+     "vertices": 34,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 11,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "PlaneGeometry",
+     "material": "MeshLambertMaterial",
+     "shader": null,
+     "vertices": 4,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 12,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "IcosahedronGeometry",
+     "material": "MeshLambertMaterial",
+     "shader": null,
+     "vertices": 60,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 13,
+     "chain": [
+      "verge",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "tuft"
+     ],
+     "geometry": "InstancedBufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "uniform float reach,clock;\n      attribute vec4 tuft;\n      varying vec3 blade;\n      void main(){\n        flo",
+     "vertices": 21,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 14,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "color",
+      "normal"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "varying vec3 shade;varying vec3 p;uniform vec3 sun;\n      void main(){p=position;shade=color*(.75+.53*abs(dot(",
+     "vertices": 2940,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 15,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "uv",
+      "room15"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "varying vec2 tex;varying vec3 wp;\n    #ifdef ISLAND\n      attribute vec3 room15;varying vec3 room;\n    #endif\n",
+     "vertices": 1764,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 16,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "SphereGeometry",
+     "material": "ShaderMaterial",
+     "shader": "varying vec3 wp;void main(){wp=position;\n      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);",
+     "vertices": 903,
+     "transparent": false,
+     "world": true
+    },
+    {
+     "program": 17,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "other",
+      "sideB"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "#include <fog_pars_vertex>\n      uniform float heightB;attribute vec3 other;attribute float sideB;\n      varyi",
+     "vertices": 384,
+     "transparent": true,
+     "world": true
+    },
+    {
+     "program": 18,
+     "chain": [
+      "route9",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "paintUV",
+      "paintShape",
+      "tint"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "#include <fog_pars_vertex>\n      attribute vec4 paintUV;\n      attribute vec4 paintShape;attribute vec3 tint;\n",
+     "vertices": 3312,
+     "transparent": true,
+     "world": true
+    },
+    {
+     "program": 19,
+     "chain": [
+      "line",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "BoxGeometry",
+     "material": "MeshBasicMaterial",
+     "shader": null,
+     "vertices": 24,
+     "transparent": true,
+     "world": true
+    },
+    {
+     "program": 20,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "PlaneGeometry",
+     "material": "MeshBasicMaterial",
+     "shader": null,
+     "vertices": 4,
+     "transparent": true,
+     "world": true
+    },
+    {
+     "program": 21,
+     "chain": [
+      "Mesh",
+      "Group",
+      "Group",
+      "Group",
+      "Group",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "uv"
+     ],
+     "geometry": "SphereGeometry",
+     "material": "MeshBasicMaterial",
+     "shader": null,
+     "vertices": 165,
+     "transparent": false,
+     "world": false
+    },
+    {
+     "program": 22,
+     "chain": [
+      "Mesh",
+      "Group",
+      "Group",
+      "Group",
+      "Group",
+      "Group",
+      "Scene"
+     ],
+     "attributes": [
+      "finish",
+      "color",
+      "normal",
+      "position"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "attribute vec4 finish; varying vec4 coat;\n      varying vec3 local,shade,highlight;\n      void main(){\n       ",
+     "vertices": 3664,
+     "transparent": false,
+     "world": false
+    },
+    {
+     "program": 23,
+     "chain": [
+      "Sprite",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "uv"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "SpriteMaterial",
+     "shader": null,
+     "vertices": 4,
+     "transparent": true,
+     "world": false
+    }
+   ],
+   "bullets": 1,
+   "live": 32,
+   "rgba": "dfa4bbf0b3ba35957c33a82180ccf7d24e5d486a81d2615b14e4c00d1184240c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.060000000000000005,
+   "programs": 22,
+   "first": [],
+   "bullets": 1,
+   "live": 32,
+   "rgba": "d70366e19959d779699e3de5036e6cb5bfc7ffc1a3f9e713ebc31f1a2c4447cb",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.09,
+   "programs": 22,
+   "first": [],
+   "bullets": 1,
+   "live": 32,
+   "rgba": "c210fc2129cf9cddd7f6dd10dda570e61214642d8cb725c3db8b42c91de451d4",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.11999999999999998,
+   "programs": 22,
+   "first": [],
+   "bullets": 1,
+   "live": 32,
+   "rgba": "f51172eb4b5651eedecd7128e080527f5f67a3a108c59832e8b03b8e23b72dbc",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.15,
+   "programs": 22,
+   "first": [],
+   "bullets": 1,
+   "live": 32,
+   "rgba": "607398b796b9a5eea051c26d5ec89f7c8b160575c62f6d54413bd09b1bed1ccd",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.18000000000000002,
+   "programs": 22,
+   "first": [],
+   "bullets": 2,
+   "live": 32,
+   "rgba": "37f84cb51be5ffdbeab3cd2b0896d483c44bc625c699a1622ac5b407a161f8e8",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.21000000000000005,
+   "programs": 22,
+   "first": [],
+   "bullets": 2,
+   "live": 32,
+   "rgba": "64ea77e35437433332223c8cfacec04f52e77a6d19fdaab8dd3fe75439a325e2",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.24000000000000007,
+   "programs": 22,
+   "first": [],
+   "bullets": 2,
+   "live": 32,
+   "rgba": "18baf3f7cfed6d3cc7725184cdde5a4a74ffa190f9b490f17643392b80904763",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.2700000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 2,
+   "live": 32,
+   "rgba": "353982023450826b3b7afcd46bb3378d73d93b8818e26b3c8ccd11e17fb0ae51",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.3000000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 3,
+   "live": 32,
+   "rgba": "3d21dca7e8bbd64ac7d8d7318e7ee6d87f5c4da61642e01accdf891c3f8611b2",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.3300000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 3,
+   "live": 32,
+   "rgba": "a16f7bf5a641c65339586d9163f600b7f9b75e0ea0fc0e28b8fc5c000ab89ad0",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.36000000000000015,
+   "programs": 22,
+   "first": [],
+   "bullets": 3,
+   "live": 32,
+   "rgba": "3f7241718da0a9e868811ec49c6fd42918081e21f78fe7df36adf7b10058cd65",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.3900000000000002,
+   "programs": 22,
+   "first": [],
+   "bullets": 3,
+   "live": 32,
+   "rgba": "8cdda0a62eb551021da7338dc304f9354e698755dfe2e6ca8d15ce655b3dbce1",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.4200000000000002,
+   "programs": 22,
+   "first": [],
+   "bullets": 3,
+   "live": 32,
+   "rgba": "630d7af65270bedd5e3494852a3dc127eae72075ef81fe4112756cc4f3714e87",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.45000000000000023,
+   "programs": 22,
+   "first": [],
+   "bullets": 4,
+   "live": 32,
+   "rgba": "e5f046e8b57bf611d96b9b9a92de5ad564a121656a0044cd6e0ef620d8dd3787",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.48000000000000026,
+   "programs": 22,
+   "first": [],
+   "bullets": 4,
+   "live": 32,
+   "rgba": "e2f2b30f9e0cd17eb44f527d6efaf3643eb0cb42298fa76f66183db43e0b3bf6",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.5100000000000002,
+   "programs": 22,
+   "first": [],
+   "bullets": 4,
+   "live": 32,
+   "rgba": "c910858ae200f21bc21813918122fc229ea0cdd3f1fa136918030b53b32bf921",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.5400000000000003,
+   "programs": 22,
+   "first": [],
+   "bullets": 4,
+   "live": 32,
+   "rgba": "5f2ddcfe13c05f9607df57b4fe607b299738e14497e766bafb4c6e9162b34fdf",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.5700000000000003,
+   "programs": 22,
+   "first": [],
+   "bullets": 4,
+   "live": 32,
+   "rgba": "3703644be81a344b404cab03edaba63c8e3b212fb6501747838e68cb611eab64",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.6000000000000003,
+   "programs": 22,
+   "first": [],
+   "bullets": 5,
+   "live": 32,
+   "rgba": "433cf0735794286adcd2cd2b9e9df9b14f9e6b8e217e3c5655b64ed2a80e1f74",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.6300000000000003,
+   "programs": 22,
+   "first": [],
+   "bullets": 5,
+   "live": 32,
+   "rgba": "1ddf78f3e560e4ea91167d80eb927012164b7bce925517c0e4a66fa524e38fd4",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.6600000000000004,
+   "programs": 22,
+   "first": [],
+   "bullets": 5,
+   "live": 32,
+   "rgba": "63148884a1355e30316bc5fcf897ddb12e13a01ecca230dee95183797627c8dc",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.6900000000000004,
+   "programs": 22,
+   "first": [],
+   "bullets": 5,
+   "live": 32,
+   "rgba": "3e21d63c5d0791ad34a6debb787df52f751041bdfe3e937211a1879d8014e6ac",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.7200000000000004,
+   "programs": 22,
+   "first": [],
+   "bullets": 6,
+   "live": 32,
+   "rgba": "abbe8be84ad7a2d0c903390359bf5c978f2964a74e267d2aeb05d4be906cd736",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.7500000000000004,
+   "programs": 22,
+   "first": [],
+   "bullets": 6,
+   "live": 32,
+   "rgba": "b145730c93cf56a4c1dbee25241f6a45317cbe2b5215eb0f8073bae33ab16fa3",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.7800000000000005,
+   "programs": 22,
+   "first": [],
+   "bullets": 6,
+   "live": 32,
+   "rgba": "a8916d41a670657f19bafab436401d50ea28c26f33591d53b9dc180f0095acfe",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.8100000000000005,
+   "programs": 22,
+   "first": [],
+   "bullets": 6,
+   "live": 32,
+   "rgba": "2e4a990f499c783692208ca8ed395b8eb5dffe8cac61c29f112d61fb8d61eb7c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.8400000000000005,
+   "programs": 22,
+   "first": [],
+   "bullets": 6,
+   "live": 32,
+   "rgba": "c2b812b474020468c8c7226db1f7257496a28e52d107e7410c5ddea9ef0cf5da",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.8700000000000006,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "b633ecb354b6ce3619392aeeb157d33840fe96097ead5dfb903b3e0afc44dbaf",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.9000000000000006,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "cdf318073eaabbd5c4d27290c1ad9311d72c8ddc8cb6e0171783a77d85b6794b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.9300000000000006,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "5cfe765846b632218d73be0961dcc71a2c8de0312f4f076a486e5ece515944c8",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.9600000000000006,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "0132e523e1f972303f713417a93052aebac9b989f81106cc8ff3395394a06a0f",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 0.9900000000000007,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "0bc3aa2a2629e34531e9e2a88c44b9d758d7c8c995ca0d118cf43d9f9dcdc8e1",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.0200000000000007,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "bf20f6838996cfb01ae23ec1753bed7715a6521e44addc9205063b343cb06c70",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.0500000000000007,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "2a091702115b3a888e39485be2ece1a62a68dfb78ddbe4825a0b9dc39434f045",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.0800000000000007,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "aa315c6acd10b05f5c10401b335b1853195a5faa62b877ee8a5f816c56d2ef4b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.1100000000000008,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "b9226b96a121ec84ddb6b82f4ddeff24a7d1d5ea8b9ee6e606a6a3e10111b534",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.1400000000000008,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "6e46621f808d328551696ebf8aabf50281a4c57aee4658da08c8a4c10ff2f73f",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.1700000000000008,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "3ed568b87a9447fe777bf0f8cd12fda72ee8e3913db1e25b99f01a5843fb7940",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.2000000000000008,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "f98a59673d04a6008e7273e31c9b3d45d75076b2f47ee8f8747658231d647c59",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.2300000000000009,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "9350be65ccd3b1f27b91510d305b4b9bea3f0800f2218d282aef0a377d9c6e3a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.260000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 31,
+   "rgba": "c1426ed886ec18f7847b9915280c3add60b93ecfe94ab5fbd88a2ff6007bfa29",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.290000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 30,
+   "rgba": "0100c6fb0781eaa26300619170b1ca5b181609eeb4322998f213b666c678be1f",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.320000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 29,
+   "rgba": "889e8aa9dede50eb8a3fd6cd7bba42eb12bb0f770a177ad490c3ff19401aad18",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.350000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 29,
+   "rgba": "1240d2fd8b9c0334803b86381b12b42858fe48b8746b2d8cfd41e800818223ee",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.380000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 27,
+   "rgba": "a89f6f700b6c7247f22099c83b533deb1cab99dd3764352946060d9d7b0a8ce5",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.410000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 27,
+   "rgba": "c75787ffdf9abbb2709780de4a2a50243e3b10665e449a4b98b2e618547b1d8f",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.440000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 27,
+   "rgba": "234df2612f195d95f87be4488c48c6fcbc38a89f11e0ba39ff9a95aa7eb4d349",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.470000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 26,
+   "rgba": "ad17270c6c7637107e06f005ebc0670c69d5510640c955ab0dbfc82fc6ee562a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.500000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "363578ea1fa013e0516667f683e68b059ad7e3189f24dff8507c04da1d20623b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.5300000000000011,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "dccfd3859e1b7d21220b7a2d0dbe7478564c965309bca543325ed31a796b71e7",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.5600000000000012,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "80f4dabf118521a768226a9502f4d36e7953f08c0da0b35ca40ec27623845796",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.5900000000000012,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "a4c5283258c608d7cc840eb714ba37988f6cfb274319b3d504ffb26546694821",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.6200000000000012,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "0973c5a956b7c82a2094879b8d818d44d6fb75cc70f1c7c0d78d6474afa26b1c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.6500000000000012,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "95d96262c4c5ee86a6e631ebaef406c4f9679c90316cc1cfd1850aac9ef194b2",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.6800000000000013,
+   "programs": 22,
+   "first": [
+    {
+     "program": 2,
+     "chain": [
+      "Mesh",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "atTile",
+      "axisX",
+      "axisY",
+      "pigment"
+     ],
+     "geometry": "InstancedBufferGeometry",
+     "material": "ShaderMaterial",
+     "shader": "attribute vec4 atTile,pigment;\n        attribute vec3 axisX,axisY;\n        varying vec2 tex;\n        varying v",
+     "vertices": 4,
+     "transparent": true,
+     "world": true
+    }
+   ],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "58261da9ad6f36192020acee5be12e705265f26679e2418cd379ef264781332a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.7100000000000013,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "47f0183711eefd5b4ca4af17624e565e5206ad7015e700bba4f99a6760b34c63",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.7400000000000013,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "e0fb1c4914870ce547a2041389a957c307e72059356f1cfaf7bd9a9979530b8d",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.7700000000000014,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "02bae754ba815f166da081a030cde5838718cd716f72e875496b0b3d1d7841a7",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.8000000000000014,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "990544c2d4f1718a70dfaf5d6c82d4ecb8d88ee5a6b9d4070f6bb4abf147bf5b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.8300000000000014,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "c75c0418af522bc578de2032d1a77ed2cf8d46326fa55a08ad9eb0a71e861d92",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.8600000000000014,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 25,
+   "rgba": "b89f3e313ae1e41bbb0ed9234310d60d5a9edea030e2e954634597d181f061de",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.8900000000000015,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "11eaf0f38f2b54410256d549e8c630b10c5ad78ced032b2cbeca1ecdc5eee355",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.9200000000000015,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "6b746a54e647cd7e7122810ef20875aa3e35e61e6fe5de39976e73311a58394d",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.9500000000000015,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "99ca0f27d5d5818ca2e0f842be0703819bbedabaac0b65018798e5768463f48c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 1.9800000000000015,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "8c89d31a465c7cb1c227694a410f576cd645664285a17d20f6f6a4c3957bc769",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.010000000000001,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "be7403edbdd3cbb2598c99e8d8c31e0a782951cfc7e877649b65f34e351933b1",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.0400000000000005,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "3d9e1b8ffbbf66270e0da9ff0732523d4f0f466c922eab902ab4ed9a46b3c67c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.07,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "1db5c1b7444f4d725589ed3b84fe07af82d188887f5eccad05787535c68922ca",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.099999999999999,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "68671fcec031a71101b272db896834c98be70f62db1855de04bb641d4f2ff13e",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.1299999999999986,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 24,
+   "rgba": "db1d9a058d44150a07f50f7d8422748c05178cbf0a4e5ebf9997373eb58052a2",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.159999999999998,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 23,
+   "rgba": "4ef680118f098ec2f31621ce099a27e203b73dcf8c7ff9bfb53fed8ff413a62b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.1899999999999973,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 23,
+   "rgba": "050d474cd1d5d465e300db0e400f392374a84e9ddb078866b951e41d28e53149",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.2199999999999966,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 23,
+   "rgba": "97aea433d15fb4f0cfc477b9e8f26806a122746d954679d3e24131e2f59b3727",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.249999999999996,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 23,
+   "rgba": "a113760b5f20855a7bdb875b2636699a35b1177c558f83a5012f970e7e6bac3f",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.2799999999999954,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 23,
+   "rgba": "393ac2ccf247979b4b94be62008ea824109a67862f29c990f9f49f75164941d8",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.3099999999999947,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "c554524d37e6890f2ec3042d739bd0666717e70c6f083ef4b8d27fb179ca6b24",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.339999999999994,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "6cdecf8275bae50997629f362eb1014c09e36074458220e22843580304ea2afd",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.3699999999999934,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "489c542237af3d18797595a35663323461b4485268bc777341c03c2530baa126",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.399999999999993,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "df5357a924be278ce638a6919d31e84cc79fa714ab635797db7a94a594bd2860",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.429999999999992,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "c0ac4416dc2616efdcd6765e18c8aff99fffc84d274074aedcfc4d5ba32ec182",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.4599999999999915,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "6cdb18bcef9b77b90e86c30ee516232dd7d2043755343abc849e1672b6438216",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.489999999999991,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "b763e1dc58b3810e801ae1275786dff16a764831cf0dcae77cae7089dacd1e55",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.5199999999999902,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "79cc420d7fe5d7a9da3a0af863588ee5af2dbb5da14a02c8b74a2ba3a1cdf069",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.5499999999999896,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "ec09692531f72dffc423bda4fafdf54e08c8eed8528a057b4bd903b0ed208732",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.579999999999989,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "6420632175666dc35a2df55dae97f2b0a6b30819561835fcbefbdb09fd7beb58",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.6099999999999883,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "9a3936dd647b7ea15f2cbc2a66d54d1a81de313a396741781d9da5c73d2e7a7a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.6399999999999877,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "69f45bf727c4834c3cb5f2bd90c22fa137fc55178087209189684ca032ee7086",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.669999999999987,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "5393ad62c24a0ef6fc26485319226181bd36157468da518032fc9251e20d9382",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.6999999999999864,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "4b11ec882796223d71d96fef4058c0280434218cd2ab6f7402d811c6ee205e0b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.7299999999999858,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "6dfa2d43f156b6a4c418526dd55746d6707963e3b0c93556208a5641b470ae42",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.759999999999985,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "302cabbb7b68454e03cdc867d68e27d952a2c1787e736c253ca163449ad047fa",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.7899999999999845,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "6a958c7f16ee3106df7e7bc624e3aa335785303c77c5c5e382f2aecfa1a5bc9c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.819999999999984,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "b086b151db78c6b9251265948c85a6d650fe9f5b12580c2e0998f140fed3cd5e",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.849999999999983,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "4b888a84c8ca3ee0267485559d7822138e312461a1209fd0c388ff828355b97d",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.8799999999999826,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "ffc76e83a970f1370e2991c1308c19cf9e44f0afa940fb096a952c0a1c7d6f69",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.909999999999982,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "40ac13e522530e085912bc2b2fe9c5e67dc76bcc6918a0dcbf7ac962f9ac3c9c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.9399999999999813,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "6c1b9eea1c11358cffab8d7a5af5b2ef53d6dd046293065289dca6507d1b88c3",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.9699999999999807,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 21,
+   "rgba": "56cf9730a8a46a84f0313ed519a113ae7091a717231e1cc5c10f8624b0492924",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 2.99999999999998,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "fc10f5890e0f6e83febc33b22d5a1b205446f61c75be31edeeed5689140d96bc",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.0299999999999794,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "14d2998fa1ce6ff5329a61a23964668b1ccb4b5582ae55210eae2cde58ea6bf9",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.0599999999999787,
+   "programs": 22,
+   "first": [
+    {
+     "program": 3,
+     "chain": [
+      "Mesh",
+      "Group",
+      "Group",
+      "Scene"
+     ],
+     "attributes": [
+      "position",
+      "normal",
+      "color",
+      "panel8"
+     ],
+     "geometry": "BufferGeometry",
+     "material": "MeshBasicMaterial",
+     "shader": null,
+     "vertices": 36,
+     "transparent": false,
+     "world": true
+    }
+   ],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "85a3318b41746ec9c9141fa7062ef338a76db4d912cbc0c6d2c78dbcf71ee37b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.089999999999978,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "9088297947e7101aefdaaebae15af27db40570a7770b974127f7b0c5d4f6569d",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.1199999999999775,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "e7689eaa4278f3c9e33adca1084fac996146662e9c9ae8ae99c7165bc44b8edf",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.149999999999977,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "61f78691b36d76da740a58f25db7f273d4a458195065b36457291c1e81277e14",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.179999999999976,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "a1951f9c15906ba55669c078fe4ae7f05f25551e660c3b5183f7995e37743d4a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.2099999999999755,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "92103ebd4430e4c1e8123a11c2ae81c48aadc1fcd4589cab3ac21184cf45e12f",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.239999999999975,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "21573cb3d09ef774df87d15ec064d774e6a5ffc05d512f9ae336e5d760c81d48",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.2699999999999743,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "ce155898ff56ed75460674a3608dee63c486dfbb80f39ff8b9e02acdca7654aa",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.2999999999999736,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "21eade08f2c5b534649c980edb89f65deb5518e2e3df75693c722a74c49da175",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.329999999999973,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "edfb3131e4b46e9889ae0d1fd9421fd894c5394a347121dbc64a544b3d0d7d1b",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.3599999999999723,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "fda06e5382a5b4bc8ce1f56b76af28295cabe6be8d91771250493bceea32c331",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.3899999999999717,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "5d2de8afce349b7e6272c325e72ac5fdb3ea2f6e2d6592b2a309a5c4ad5c8454",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.419999999999971,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "a9140999598fd551430ddb14e820a88d25a905c198b6216d491ee159ae0d5a62",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.4499999999999704,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "420986c245789fd47b1caeec4fbb97b5de49cf7998024d9536ee5c5e084d69fd",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.47999999999997,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "2f6b5a5f709b9863bdee066e4e9bd040867036e024c54089b57df8ed69750bd9",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.509999999999969,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "bce969ba6ee62c79ff639a205ebc8600418f15cf2da088f277f1b9c993ee31f8",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.5399999999999685,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "7fc736f0246df880c5341144733f60cf03364d80a412e23a6e68f570f888e0e6",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.569999999999968,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "069a5f63c8d6e49f7df8ee2fc955cf1c76b52c57826a9b90148ae24b88781244",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.5999999999999672,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "06e756ebabd3cd322730fb80c0790b914312a01d58a44407c5bf6f23a61e6eec",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.6299999999999666,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "a6b6b2edb34ca11474c06c3cb9bc47cb72a12d654865d96eaea7c84fada718ce",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.659999999999966,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "464b34b247ec93f99ded1b72ff90278128d3757e687212b820d2027c3deff75e",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.6899999999999653,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "094e4f4b64e38331795275344762543464f26e02af91a43557320fc3e13d9fd8",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.7199999999999647,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "14148e325990a4fc4031ba4fddb012bb71cc7f78754987b09585e801400bd836",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.749999999999964,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "bc2450f126c43a5e4ba940afe7d538e271ce13be1f52bed01bbf33ef24d054f1",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.7799999999999634,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "8999b5eff5aebf6ac12feeb8f1fcb5ade4003009daa7f320889cb4c906f8468d",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.8099999999999627,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "11f3f317cb504fc79db983074add27e14ea92752ce388cdd7065233198ecc89a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.839999999999962,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "6c378b590c697b9afb56c3b52de36512fdb5ba759e879b653e53ad5ab65a1f3d",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.8699999999999615,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "9f42a1780b2d9045401673a897768a7dc6913eb7602570d69247ce828dc2f698",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.899999999999961,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "db2e3d8aaee46543645ea1d43f03dda915c6b815bc1c498e9853906819fd7b46",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.92999999999996,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "72da44b014dedd5c613b25ecdb1b14f3f8e23731b7db32a31d3ac62849166d45",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.9599999999999596,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "dbc195794e5a78b1561f3efa631211d4b929f571bdd706a14224cb78f5b3470a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 3.989999999999959,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "697cb6c76c1c99500d375d52b15b74d009aa7a3163edd8e9ac13bddaef9bb8c9",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.019999999999959,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "c92288659138362bcc07ac28a3df83667a3eabf8786025be37645f20e6628b56",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.049999999999958,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "3d98dca697ac84ee3671eb99bedf37e63ca59db1cbda580ce4264a97da77f984",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.079999999999957,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "1159f866dc380545b5e49688ee63267dfa3d4890ab5ffc00fed7bc1ecf360148",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.109999999999957,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "6059e5b532b975852f1e2617a38b7acaf94843f43338f84a4835d72f3093ccc0",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.139999999999956,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "ab17cc2f4eb65da6115890b60e23aed6fa22a47cdaa18777225a539b1f4b64e0",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.1699999999999555,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "313728bb0c5caca9a2d5fa92ea915121dcb3ca21694a5ecd9e63e4d4d0714a05",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.199999999999955,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "39353cb7189bfb8a29a0d64522a12416b82f0c5afd36082243e69286f5a0880a",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.229999999999954,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "045a747361d4502de9b4604cf6dfbf10c52611e71e6c6f477d574fd149e1ac7f",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.259999999999954,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "c0349bb88a21dc2706b88b3a2a6c6c0e0b9839264c9918ee776b361efa7e23af",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.289999999999953,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "4c96ebfbd05d0898778a460fdab6c1620765351957f364031ee4cf541afaa418",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.319999999999952,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "65b61f180ba9bc77a1cf44b889fa05121ac45b3700a9315764a972aaacfbaef5",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.349999999999952,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "33062b860d5e2c053698c35a252fc786fc5dc4373b3c5d1052b3f5b03ddd3167",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.379999999999951,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "e41b3192900c9247122ae3bd3fbd43288bd7d82ff1fe0021963516139af2ad95",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.40999999999995,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "87af8e40b4cb7b6daaac27eef8d7e2b39d722998f0df45ff432d80468834adb2",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.43999999999995,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "fd90da948e7886bee75454cf1f109d2548005795d613660ac73d48006e89d88c",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.469999999999949,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "0b75c6ed39f51c7eebe7180836ca89fcd652eea2b011465284ccbf2cf0ac7f39",
+   "size": [
+    480,
+    270
+   ]
+  },
+  {
+   "time": 4.4999999999999485,
+   "programs": 22,
+   "first": [],
+   "bullets": 7,
+   "live": 20,
+   "rgba": "e2ee614361c9e7c96da5a594b14b73569e93a3510c04ced6bd46c2026e15fc0b",
+   "size": [
+    480,
+    270
+   ]
+  }
+ ]
+}

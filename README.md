@@ -2,7 +2,9 @@
 
 **Beta 7 · 界面与操控　评审分支**
 
-[试玩包、两条复验路线和修订记录](docs/reports/beta-7/) · 正式版仍为 Beta 2。
+[**下载 Beta 7 试玩 ZIP**](https://github.com/J-Ruan/test1/raw/2389280b9308414b728fea53e1b1a9e0b94e2cf3/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/2389280b9308414b728fea53e1b1a9e0b94e2cf3/dist/Skybreak.html) · [试玩路线与报告](docs/reports/beta-7/) · [有声录像](docs/reports/beta-7/film/) · [备份和历史版本](docs/reports/beta-7/guide.md)
+
+先导出存档，另建目录解压。点击「进入游戏」，在基地点「先练枪」，或从设置试听左右脚步。正式版仍为 Beta 2。
 
 **Beta 6 · 战场听觉　历史评审**
 

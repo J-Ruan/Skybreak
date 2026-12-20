@@ -1,0 +1,8 @@
+568-settings 1 ['back']
+844-settings 1 ['back']
+issues 2
+Traceback (most recent call last):
+  File "/workspace/b7/tests/screens7.py", line 92, in <module>
+    assert not miss,miss
+           ^^^^^^^^
+AssertionError: 2

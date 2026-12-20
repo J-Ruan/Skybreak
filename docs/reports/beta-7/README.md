@@ -1,5 +1,21 @@
 # 破空行动 Beta 7 · 界面与操控
 
+## 界面与操控候选 2389280
+
+[试玩 ZIP](https://github.com/J-Ruan/test1/raw/2389280b9308414b728fea53e1b1a9e0b94e2cf3/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/2389280b9308414b728fea53e1b1a9e0b94e2cf3/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/2389280b9308414b728fea53e1b1a9e0b94e2cf3/src) · [SHA-256](../../../dist/SHA256SUMS)
+
+正式版仍为 Beta 2。先导出存档并另存旧 HTML。解压后打开 Skybreak.html，低音量开始。用独立浏览器档案体验可以隔离旧档。
+
+- 在设置里试听左右脚步和警告，再切静音核对。进入触控布局，试着把开火拖到瞄准上，再切左手、保存、旋转。横竖屏分别记忆。
+- 在基地比较模式，从「先练枪」进入免费靶场。试着移动、转向同时开火，再暂停回厅。键盘用 Tab 和方向键选择，Enter 确定，Esc 返回。
+- 选择黑潮港，核对借用或自备、负重和风险。先用练习退出核对存档，再决定是否投入正式装备。正式出战有损失风险。
+
+[九条进退路径](ui/paths7.txt) · [布局](ui/screens7/) · [触控复测](ui/recheck/) · [键盘](ui/keyboard.txt) · [历史失败](iterations/) · [消息验证](ui/radio7/)
+
+自动化触控复测左右各 20 轮。首次测试 [右手取消失败](ui/fingers7.txt)，读取时仅收到按下。复测等待浏览器分发取消事件，随即检查下一模拟步。保留两份日志。设备、直开和真人听辨待验。完整回归、内存和帧耗仍在核查。
+
+## 首包记录
+
 **首轮试玩，仍在修订。** 正式版仍为 Beta 2。建议先在旧游戏的云港档案导出备份，用独立目录解压。更换路径可能看不到原浏览器存档。
 
 [首包 ZIP](https://github.com/J-Ruan/test1/raw/93b9612d76aa1a66ef28ba89acb13145612bfa8c/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/93b9612d76aa1a66ef28ba89acb13145612bfa8c/dist/Skybreak.html) · [源代码](https://github.com/J-Ruan/test1/tree/93b9612d76aa1a66ef28ba89acb13145612bfa8c/src) · [校验值](https://github.com/J-Ruan/test1/blob/93b9612d76aa1a66ef28ba89acb13145612bfa8c/dist/SHA256SUMS)

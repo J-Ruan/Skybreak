@@ -36,6 +36,10 @@ with rig((844,390),touch=True,source=source) as (page,js,_):
    if i%3==0:send('Cancel')
    else:
     send('End',3);send('End',1);send('End',2)
+   # Chromium can acknowledge Input.dispatchTouchEvent before the main
+   # thread receives pointercancel. Wait for the DOM packets only, never for
+   # the game's result. The next simulation step still begins immediately.
+   page.wait_for_function("ids7.filter(e=>e[1]!=='pointerdown').length>=3",timeout=3000)
    after=js("()=>{advance8(3);return [!!input.fire,input.x,input.y,heldPointers.size,ids7]}")
    data['rows'].append([hand,i,before,held,after])
    print(hand,i,before[:2],held[:4],after[:4],flush=True)

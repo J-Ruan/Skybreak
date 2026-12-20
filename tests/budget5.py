@@ -6,7 +6,8 @@ base,game,archives=map(Path,sys.argv[1:4])
 expected=[hashlib.sha256(p.read_bytes()).hexdigest() for p in (base,game)]
 print('# 同机帧耗与包体\n')
 print('基线和候选 SHA-256 分别为','、'.join(expected),'。两份 HTML 大小分别为',base.stat().st_size,'与',game.stat().st_size,'字节。')
-print('每次在隔离浏览器中执行 30 帧预热和 120 帧有效采样。每帧模拟三个 10 ms 步，绘制后同步读回像素。总时长中位数和第 114 个顺序统计量作为 P95，均以毫秒计。相对增幅超过 5% 或 10% 时补两对，十人开局固定三对。本轮另对曾经超限的群岛和港区多层固定三对。三对取各自相对增幅中位。\n')
+print('每次在隔离浏览器中执行 30 帧预热和 120 帧有效采样。每帧模拟三个 10 ms 步，绘制后同步读回像素。总时长中位数和第 114 个顺序统计量作为 P95，均以毫秒计。相对增幅超过 5% 或 10% 时补两对，十人开局固定三对。本轮另对曾经超限的爆破、群岛和港区多层固定三对。三对取各自相对增幅中位。\n')
+print('主矩阵的 CPU 设置、默认调度下的补充爆破测试和适用范围见[复核说明](STREAM.md)。\n')
 print('|场景|对数|中位增幅|P95 增幅|结论|\n|---|---|---|---|---|')
 detail=[];meta=None
 for mode,name in zip(['range','team','defuse','royale','opening','town','bridge','raid'],['靶场','团队','爆破','32 人群岛','十人开局','32 人穿楼','驾车过桥','港区多层']):
@@ -31,7 +32,7 @@ for mode,name in zip(['range','team','defuse','royale','opening','town','bridge'
   ratios.append([100*(b[k]/a[k]-1) for k in ['median','p95']])
  if not ratios:print(f'|{name}|0|—|—|待测|');continue
  x,y=map(median,zip(*ratios))
- more=mode in ('opening','raid','royale') or ratios[0][0]>5 or ratios[0][1]>10
+ more=mode in ('opening','raid','royale','defuse') or ratios[0][0]>5 or ratios[0][1]>10
  flag='待复测' if more and len(ratios)<3 else '超预算' if x>5 or y>10 else '通过'
  print(f'|{name}|{len(ratios)}|{x:+.2f}%|{y:+.2f}%|{flag}|')
 if meta:
@@ -49,6 +50,6 @@ for f in sorted(archives.glob('*.json')):
  a,b=d['before'],d['after']
  x,y=[100*(b[k]/a[k]-1) for k in ['median','p95']]
  name,i=f.stem.split('-')
- why='固定三对' if name in ('opening','raid','royale') else ('是' if (x>5 or y>10) else '否')
+ why='固定三对' if name in ('opening','raid','royale','defuse') else ('是' if (x>5 or y>10) else '否')
  print(f"|{name}|{i}|{x:+.2f}%|{y:+.2f}%|{why if i=='0' else '—'}|")
 print('\n过桥场景下两版车辆均从 x=146 沿 z=109.71 到 x=187.65。定长测试只覆盖上桥至桥中。晴雨完整回程和弃车路线见 [路线实测](MAP.md)，寻路及机位对照见 [专项复核](REPAIR.md)。设备体验需要另测。')

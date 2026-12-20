@@ -67,5 +67,6 @@ with rig((960,540),touch=False) as (page,js,_):
    for title,args in {'outside':[71,-111,0,.68,-.08],'inside':[76,-120,0,.37,-.32],'upper':[81,-118.5,4,-.38,-.43],'bridge':[143,-110,0,1.57,-.12],'camp':[-169,190,0,.35,-.19],'dock':[-200,132,0,-1.14,-.11]}.items():
     key=f'{quality}-{weather}-{title}'
     data[key]=js('v=>view5(v)',args)
-    if quality=='high' or title=='bridge':page.screenshot(path=out/(key+'.jpg'),quality=96)
+    assert data[key][-1]==0, (key,data[key])
+    page.screenshot(path=out/(key+'.jpg'),quality=96)
    save();print(quality,weather,flush=True)

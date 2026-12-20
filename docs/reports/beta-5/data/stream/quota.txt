@@ -1,0 +1,26 @@
+Run both builds on the same four available logical CPUs to match the cgroup quota, no game or resolution switches.
+cpu.max
+400000 100000
+cpuset.cpus.effective
+0-4
+Cpus_allowed_list:	0-3
+before
+usage_usec 19241549582
+user_usec 16094263212
+system_usec 3147286370
+nice_usec 0
+nr_periods 88898
+nr_throttled 37448
+throttled_usec 2547031666
+nr_bursts 0
+burst_usec 0
+after
+usage_usec 22011086670
+user_usec 18526928437
+system_usec 3484158233
+nice_usec 0
+nr_periods 98526
+nr_throttled 37774
+throttled_usec 2552004413
+nr_bursts 0
+burst_usec 0

@@ -6,6 +6,7 @@ import base64,sys,json,subprocess
 out,base=map(Path,sys.argv[1:3])
 lengths={'cross':23,'fallback':22,'gate':34,'stairs':36,'drive':38,'signal':62,'exit':126}
 focus=sys.argv[4:] or list(lengths)
+lengths.update(passage=68,sun=38)
 for key,html in [('after',root/'Skybreak.html'),('before',base)]:
  if sys.argv[3] not in (key,'both'):continue
  dest=out/key;dest.mkdir(exist_ok=False,parents=True)
@@ -32,7 +33,7 @@ for key,html in [('after',root/'Skybreak.html'),('before',base)]:
           p.pos.copy(q.pos);p.eye.copy(p.pos);p.eye.y+=1.72;p.ground=true;p.pitch=-.18;
           p.yaw=atan2(-p.pos.x,p.pos.z+72)
         }else{
-          const m=fresh5('royale',{seed:name==='gate'?73:41,n:16,weather:name==='drive'?2:0});
+          const m=fresh5('royale',{seed:['gate','passage'].includes(name)?73:41,n:16,weather:name==='drive'?2:0});
           const [me,u,v]=m.players,b=m.world.doors[1].b;
           // Disposable encounters. Keep normal damage, senses and input.
           for(const q of [me,u,v]){q.air=0;q.actor.hidden=false}
@@ -57,14 +58,14 @@ for key,html in [('after',root/'Skybreak.html'),('before',base)]:
             kill4(v);if(!m.take(u,m.sites.at(-1)))throw Error('remains');
             u.sense=0;u.fireAt=.52
           }
-          if(name==='gate'){
+          if(name==='gate'||name==='passage'){
             place4(me,point9(b.x,b.z+1.65),PI);
             place4(u,point9(b.x,b.z+.65));kill4(u)
           }
           if(name==='stairs'){
             place4(me,point9(b.x+5,b.z+10),PI);p.pitch=.21
           }
-          if(name==='drive'){
+          if(name==='drive'||name==='sun'){
             const car=fleet.cars[0];
             Object.assign(car,{x:222,z:110,yaw:-PI/2});fleet.publish(car);
             place4(me,fleet.transform(car,-1.62))
@@ -76,8 +77,14 @@ for key,html in [('after',root/'Skybreak.html'),('before',base)]:
       if(name==='signal')input.use=k>=3&&k<43;
       if(name==='exit')input.use=k===7;
       if(name==='gate'){input.use=k===5||k===9;input.forward=k>=13&&k<32}
+      if(name==='passage'){
+        input.use=k===6||k===45;
+        input.forward=k>=12&&k<20;
+        if(k>=27&&k<39)p.yaw=PI*(k-26)/12;
+        input.fire=k===25||k===51;p.shot=input.fire
+      }
       if(name==='stairs'){input.forward=k<31;if(k===18)p.pitch=.05}
-      if(name==='drive'){
+      if(name==='drive'||name==='sun'){
         input.board=k<=5;input.forward=k>=7&&k<32;input.hand=k>=32;
         if(k===16)fleet.action('cam')
       }
@@ -90,7 +97,7 @@ for key,html in [('after',root/'Skybreak.html'),('before',base)]:
       if(gl.getError()||gl.isContextLost())throw Error('gl');
       return [{name,k,index,clock,state,t:s.time,pos:p.pos.toArray(),eye:camera.position.toArray(),hp:p.hp,ammo:p.ammo[p.mode],
        fire:p.shot,use:input.use,gun:p.mode,rounds:s.bullets,door:m?.world.doors[1]?.b.off,bot:m?.players[1]?.weapon,botMag:m?.players[1]?.mag,
-       task:m?.bomb?.state,holding:s.raid?.progress,exit:s.raid?.receipt?.reason,voice:Sound.subtitle?.(),car:s.driver?.speed,rain:s.climate.rain},
+       task:m?.bomb?.state,holding:s.raid?.progress,exit:s.raid?.receipt?.reason,voice:Sound.subtitle?.(),car:s.driver?.speed,slip:s.driver?.slip,view:s.driver?.cam,rain:s.climate.rain},
        canvas.toDataURL('image/jpeg',.93).split(',')[1]]
     };
     window.endFilm=async()=>{await ac.resume();window.audio6=await done;return {hz:48000,events:events6,stats:Sound.stats?.()}}

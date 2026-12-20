@@ -1,0 +1,2 @@
+python tests/guard4.py test-output/b6/full/archive/guard4.json
+PASS all reload stages, restart and gun cues

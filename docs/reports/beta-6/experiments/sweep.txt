@@ -1,0 +1,24 @@
+town 0 before
+town sweep.html 89.55 116.4 0.38833333333333336 52 [21, 2, 1767, 216, 22]
+town 0 after
+town sweep.html 93.44999999999999 146.2 2.3549999999999995 52 [21, 2, 1767, 216, 22]
+town 1 after
+town sweep.html 91.05 116 1.2991666666666668 52 [21, 2, 1767, 216, 22]
+town 1 before
+town sweep.html 87.75 125 0.5441666666666667 52 [21, 2, 1767, 216, 22]
+town 2 before
+town sweep.html 90.65 119.4 0.41750000000000004 52 [21, 2, 1767, 216, 22]
+town 2 after
+town sweep.html 91.6 156.4 1.5708333333333333 52 [21, 2, 1767, 216, 22]
+raid 0 before
+raid sweep.html 129.55 181.7 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid sweep.html 132.8 177.1 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid sweep.html 134.3 177.5 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid sweep.html 129.3 158.8 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid sweep.html 128.3 193.3 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid sweep.html 135.85000000000002 168.8 0.0 17 [50, 0, 0, 0, 1]

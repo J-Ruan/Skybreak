@@ -1,0 +1,59 @@
+--- a/src/battleaudio.js
++++ b/src/battleaudio.js
+@@ -113,6 +113,19 @@
+     v.src.onended=null;v.src.stop();v.src.disconnect();v.vol.disconnect();v.pan?.disconnect();v.filter?.disconnect();
+     if(why)reason(v.ev,why)
+   }
++  // A slow frame can outlast a source. Its ended task might still be
++  // queued behind the next simulation batch. Only release sources whose
++  // complete buffer, including pitch scaling, is behind the render head.
++  let nextEnd=Infinity;
++  function retire(now){
++    if(now<nextEnd)return;
++    nextEnd=Infinity;
++    for(const v of active){
++      if(v.until<=now){
++        v.src.onended=null;v.done()
++      }else nextEnd=min(nextEnd,v.until)
++    }
++  }
+   function schedule(t,now){
+     if(anchor==null||t<previous||now-anchor-t>.04||anchor+t-now>.14)anchor=now+.003-t;
+     previous=t;
+@@ -133,6 +146,7 @@
+   function voice(e,ev,pos,name,priority,level,rate=1,delay=0,offset=0,brightness=1){
+     const {ctx,bank,fx}=e;
+     if(!bank[name]||level<=0)return;
++    retire(ctx.currentTime);
+     const rank=priority-pos.d*.28;
+     if(active.size>=64){
+       let victim;
+@@ -149,8 +163,10 @@
+     const at=ev.when+delay;
+     const v={ev,name,rank,level,offset,brightness,src,pan,vol,filter,at};
+     point(v,pos);active.add(v);peak=max(peak,active.size);
+-    src.onended=()=>{if(active.delete(v)){src.disconnect();vol.disconnect();filter.disconnect();pan?.disconnect()}};
++    src.onended=v.done=()=>{if(active.delete(v)){src.disconnect();vol.disconnect();filter.disconnect();pan?.disconnect()}};
+     src.start(at);
++    v.until=max(at,ctx.currentTime)+src.buffer.duration/src.playbackRate.value+256/ctx.sampleRate;
++    nextEnd=min(nextEnd,v.until);
+     log('voice',ev,{at,name,level,rate,rank,active:active.size})
+   }
+   function start(ev){
+@@ -303,7 +319,7 @@
+   }
+   function cut(){
+     for(const v of active)kill(v,'stop');
+-    anchor=previous=null;recent.clear();walk=new WeakMap()
++    nextEnd=Infinity;anchor=previous=null;recent.clear();walk=new WeakMap()
+   }
+   function reset(){cut();stopRadio();history.clear();sequence=0;takes.fill(0)}
+   function update(){
+@@ -313,6 +329,7 @@
+       const q=queue.shift();
+       if(q.until<s.time||q.clock<ctx.currentTime)reason(q.ev,'expired');else begin(q,e)
+     }
++    retire(ctx.currentTime);
+     if(!active.size)return;
+     const ear=listener(),now=ctx.currentTime;
+     let far=3;

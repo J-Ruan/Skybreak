@@ -1,0 +1,6 @@
+sweep
+/tmp/sky6proposal-yYa7Hp/dist/Skybreak.html 13331591
+96cd7c05b218b9c9d66610060c252cc26828d330efe69919815eee54f2ca6476  test-output/b6/sweep.html
+shared
+/tmp/sky6proposal-GdDWge/dist/Skybreak.html 13332147
+d501e1c90955601b7d6552c924e5eb15aa38e2c8d9c811f71a101f74c129b37e  test-output/b6/shared.html

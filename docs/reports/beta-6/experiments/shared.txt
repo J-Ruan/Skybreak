@@ -1,0 +1,24 @@
+town 0 before
+town shared.html 90.2 137.6 0.42833333333333334 52 [21, 2, 1767, 216, 22]
+town 0 after
+town shared.html 98.6 142.2 1.4583333333333333 52 [21, 2, 1767, 216, 22]
+town 1 after
+town shared.html 94.85 119.8 1.3991666666666667 52 [21, 2, 1767, 216, 22]
+town 1 before
+town shared.html 86.75 115.8 0.38416666666666666 52 [21, 2, 1767, 216, 22]
+town 2 before
+town shared.html 88.85 123.5 0.38833333333333336 52 [21, 2, 1767, 216, 22]
+town 2 after
+town shared.html 91.5 125.7 1.3241666666666667 52 [21, 2, 1767, 216, 22]
+raid 0 before
+raid shared.html 127.69999999999999 167.8 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid shared.html 135.0 182.6 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid shared.html 131.95 175.8 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid shared.html 123.75 145.3 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid shared.html 142.39999999999998 266.6 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid shared.html 260.7 360 0.0 17 [50, 0, 0, 0, 1]

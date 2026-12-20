@@ -48,6 +48,7 @@ python tests/salvo6.py "$V/salvo"
 python tests/space6.py "$V/space6"
 python tests/events6.py "$V/events"
 python tests/output6.py "$V/output"
+python tests/warm6.py "$V/unlock"
 python tests/twins6.py "$V/live" --live
 python tests/lifetime6.py "$V/lifetime"
 python tests/rays6.py "$V/traversal"

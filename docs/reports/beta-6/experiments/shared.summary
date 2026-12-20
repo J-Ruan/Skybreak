@@ -1,0 +1,9 @@
+d501e1c90955601b7d6552c924e5eb15aa38e2c8d9c811f71a101f74c129b37e | d501e1c90955601b7d6552c924e5eb15aa38e2c8d9c811f71a101f74c129b37e
+raid-0 127.69999999999999 167.8 135.0 182.6 first play delta None
+raid-1 123.75 145.3 131.95 175.8 first play delta None
+raid-2 142.39999999999998 266.6 260.7 360 first play delta None
+raid 3 6.63% 20.99% FAIL
+town-0 90.2 137.6 98.6 142.2 first play delta None
+town-1 86.75 115.8 94.85 119.8 first play delta None
+town-2 88.85 123.5 91.5 125.7 first play delta None
+town 3 9.31% 3.34% FAIL

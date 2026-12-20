@@ -19,32 +19,47 @@ function portIndexFilter(g,step=108){
     for(let j=i;j<end;j++)box.expandByPoint(pt.fromBufferAttribute(xyz,src[j]));
     boxes.push(box.expandByScalar(.05))
   }
-  g.index.setUsage(T.DynamicDrawUsage);
+  const index=g.index.setUsage(T.DynamicDrawUsage);
   const shown=new Uint8Array(boxes.length).fill(1);
   let full=true;
+  // Three consumes update ranges only when a visible mesh reaches the
+  // renderer. A second visibility change can happen before that upload.
+  // Keep their union, including when a mirror restores the full list.
+  function upload(first,end){
+    if(end<=first)return;
+    const pending=index.updateRanges[0];
+    if(pending){
+      end=max(end,pending.start+pending.count);
+      pending.start=min(first,pending.start);
+      pending.count=end-pending.start
+    }else index.addUpdateRange(first,end-first);
+    index.needsUpdate=true
+  }
   return frustum=>{
     if(!frustum){
       if(!full){
-        dst.set(src);g.index.needsUpdate=true;g.setDrawRange(0,src.length);
+        dst.set(src);upload(0,src.length);g.setDrawRange(0,src.length);
         shown.fill(1);full=true
       }
       return
     }
-    let changed=false;
+    let changed=false,count=0,first=src.length,end=0;
     for(let i=0;i<boxes.length;i++){
       const keep=frustum.intersectsBox(boxes[i])?1:0;
       if(keep!==shown[i]){changed=true;shown[i]=keep}
+      if(!keep)continue;
+      const start=i*step,last=min(start+step,src.length);
+      // The compacted prefix is still valid up to the first changed run.
+      if(!changed){count+=last-start;continue}
+      for(let j=start;j<last;j++,count++){
+        if(dst[count]===src[j])continue;
+        dst[count]=src[j];first=min(first,count);end=count+1
+      }
     }
     if(!changed)return;
-    let count=0;
-    for(let i=0;i<shown.length;i++){
-      if(!shown[i])continue;
-      const last=min((i+1)*step,src.length);
-      for(let j=i*step;j<last;j++)dst[count++]=src[j]
-    }
     full=count===src.length;
     g.setDrawRange(0,count);
-    g.index.needsUpdate=true
+    upload(first,end)
   }
 }
 function city(scene){

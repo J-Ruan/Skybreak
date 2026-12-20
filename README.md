@@ -1,6 +1,12 @@
 # 破空行动 · SKYBREAK
 
-**Beta 5 · 地图与玩法　评审试玩**
+**Beta 6 · 战场听觉　先行试听**
+
+[**下载试听 ZIP**](https://github.com/J-Ruan/test1/raw/904a2dddda5a350fd64c6861c2a90e316d9d3420/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/904a2dddda5a350fd64c6861c2a90e316d9d3420/dist/Skybreak.html) · [三分钟路线和录音](docs/reports/beta-6/) · [上轮收尾](docs/reports/beta-6/FIXES.md)
+
+解压后打开 Skybreak.html，点击「进入游戏」。大逃杀练习填 73，去悬桥集镇听卷门开合。爆破练习填 41，B 跳过整备，4 集合 A，长按 F 部署。请从舒适音量开始。
+
+**Beta 5 · 地图与玩法　历史评审**
 
 [**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/266d64e4e2101246c6586de314c9ea9928bed10f/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/266d64e4e2101246c6586de314c9ea9928bed10f/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [前后对照](docs/reports/beta-5/film/comparison.mp4) · [连续实录](docs/reports/beta-5/film/action.mp4) · [地图和路线](docs/reports/beta-5/MAP.md) · [晴雨画面对照](docs/reports/beta-5/VIEWS.md) · [性能复测](docs/reports/beta-5/STREAM.md) · [三分钟指引和实测](docs/reports/beta-5/README.md) · [验收表](docs/reports/beta-5/checklist.csv)
 

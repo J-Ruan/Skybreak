@@ -358,7 +358,16 @@ function royale9(m){
       if(left.length===1){left[0].rank=1;return m.finish(me.dead?'战败':'胜利')}
     }
   }
+  let prepareMaterials=true;
   function art(){
+    if(prepareMaterials){
+      // Compile hidden impact and beacon variants with this scene's lights,
+      // fog and environment. Do not spawn an effect or advance its clock.
+      const mark=scene.children.find(o=>o.geometry?.attributes.atTile);
+      const beacon=scene.getObjectByProperty('material',portArt.light);
+      for(const item of [mark,beacon])if(item)display.compile(item,camera,scene);
+      prepareMaterials=false
+    }
     plane.position.copy(planePos());plane.position.y+=6;plane.visible=s.time<=40;
     wall.visible=m.stage>=0;wall.position.set(circle.x,38,circle.z);wall.scale.set(circle.r,82,circle.r);wall.material.uniforms.t.value=s.time;
     for(const o of w.water)o.position.y=.083+.043*sin(s.time*1.83);

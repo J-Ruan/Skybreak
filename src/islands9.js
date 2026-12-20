@@ -47,6 +47,12 @@ function islands9(w){
   solid(-138,-170,8,8,14,steel,6.4);
   box(-138,14,-170,12,1.1,12,bone,0,0,0,14);
   const dome=new T.Mesh(own(new T.IcosahedronGeometry(6.6,2)),own(new T.MeshStandardMaterial({color:bone,flatShading:true})));
+  // The radome uses the only faceted PBR surface on the island. Submit
+  // its first draw with the rest of the level, even when outside the
+  // initial view. GPU clipping still applies. Subsequent draws use the
+  // normal frustum check. No proxy material or extra camera is needed.
+  dome.frustumCulled=false;
+  dome.onAfterRender=function(){this.frustumCulled=true;delete this.onAfterRender};
   scene.add(dome);dome.position.set(-138,17,-170);
   for(let i=0;i<3;i++)box(-153,13,-178+i*4,.34,15,.34,clay);
   function hut(x,z,t,upper,kind=1){

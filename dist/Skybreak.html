@@ -21776,6 +21776,12 @@ function islands9(w){
   solid(-138,-170,8,8,14,steel,6.4);
   box(-138,14,-170,12,1.1,12,bone,0,0,0,14);
   const dome=new T.Mesh(own(new T.IcosahedronGeometry(6.6,2)),own(new T.MeshStandardMaterial({color:bone,flatShading:true})));
+  // The radome uses the only faceted PBR surface on the island. Submit
+  // its first draw with the rest of the level, even when outside the
+  // initial view. GPU clipping still applies. Subsequent draws use the
+  // normal frustum check. No proxy material or extra camera is needed.
+  dome.frustumCulled=false;
+  dome.onAfterRender=function(){this.frustumCulled=true;delete this.onAfterRender};
   scene.add(dome);dome.position.set(-138,17,-170);
   for(let i=0;i<3;i++)box(-153,13,-178+i*4,.34,15,.34,clay);
   function hut(x,z,t,upper,kind=1){
@@ -22651,7 +22657,16 @@ function royale9(m){
       if(left.length===1){left[0].rank=1;return m.finish(me.dead?'战败':'胜利')}
     }
   }
+  let prepareMaterials=true;
   function art(){
+    if(prepareMaterials){
+      // Compile hidden impact and beacon variants with this scene's lights,
+      // fog and environment. Do not spawn an effect or advance its clock.
+      const mark=scene.children.find(o=>o.geometry?.attributes.atTile);
+      const beacon=scene.getObjectByProperty('material',portArt.light);
+      for(const item of [mark,beacon])if(item)display.compile(item,camera,scene);
+      prepareMaterials=false
+    }
     plane.position.copy(planePos());plane.position.y+=6;plane.visible=s.time<=40;
     wall.visible=m.stage>=0;wall.position.set(circle.x,38,circle.z);wall.scale.set(circle.r,82,circle.r);wall.material.uniforms.t.value=s.time;
     for(const o of w.water)o.position.y=.083+.043*sin(s.time*1.83);

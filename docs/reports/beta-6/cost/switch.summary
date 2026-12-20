@@ -1,0 +1,13 @@
+97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b | 97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b
+opening-0 143.14999999999998 187.7 150.3 194.2 first play delta None
+opening-1 139.89999999999998 200 149.4 201.7 first play delta None
+opening-2 135.95 195 141.2 175.7 first play delta None
+opening 3 4.99% 0.85% PASS
+raid-0 129.95 186.7 138.1 278.5 first play delta None
+raid-1 132.1 175.5 135.7 172 first play delta None
+raid-2 131.64999999999998 187.4 140.05 291 first play delta None
+raid 3 6.27% 49.17% FAIL
+town-0 97.80000000000001 135.1 117.6 217.2 first play delta None
+town-1 94.0 153.7 102.6 187.9 first play delta None
+town-2 91.15 134.4 102.35 171.1 first play delta None
+town 3 12.29% 27.31% FAIL

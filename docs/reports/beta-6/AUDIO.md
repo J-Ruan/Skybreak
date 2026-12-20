@@ -1,6 +1,6 @@
 # 声音测量与审听索引
 
-测量对象为 [afe97e0](https://github.com/J-Ruan/test1/commit/afe97e0104a4bbba40bc2cdb847e03be380743dc) 的离线单文件，完整哈希随各记录保存。Linux Chromium，匿名练习档，流畅档，采集脚本见 [重跑说明](RETEST.md)。除特别注明的实时段，其余音频由 Chromium 的 OfflineAudioContext 以固定时钟渲染。48 kHz，立体声，主输出经浏览器的压缩与软限幅，取浮点数据计算指标，交付 24 位 FLAC。未做分段增益匹配。请先调低设备音量。
+测量对象为 [afe97e0](https://github.com/J-Ruan/test1/commit/afe97e0104a4bbba40bc2cdb847e03be380743dc) 的离线单文件，完整哈希随各记录保存。Linux Chromium，匿名练习档，流畅档，采集脚本见 [重跑说明](RETEST.md)。除特别注明的实时段，其余音频由 Chromium 的 OfflineAudioContext 以固定时钟渲染。逐枪三角色为 24 kHz，其他声场及录像为 48 kHz。立体声，主输出经浏览器的压缩与软限幅，取浮点数据计算指标，交付 24 位 FLAC。未做分段增益匹配。请先调低设备音量。
 
 ## 先听哪一段
 

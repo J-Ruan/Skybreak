@@ -2,9 +2,9 @@
 
 **Beta 6 · 战场听觉　评审候选**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.html) · [七段有声对照](docs/reports/beta-6/film/) · [过门和驾车](docs/reports/beta-6/film/passage/route.mp4) · [三分钟路线和录音](docs/reports/beta-6/) · [上轮收尾](docs/reports/beta-6/FIXES.md)
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [七段有声对照](docs/reports/beta-6/film/) · [逐项表](docs/reports/beta-6/checklist.csv) · [性能与超限](docs/reports/beta-6/PERFORMANCE.md) · [过门和驾车](docs/reports/beta-6/film/passage/route.mp4) · [三分钟路线和录音](docs/reports/beta-6/) · [上轮收尾](docs/reports/beta-6/FIXES.md)
 
-解压后打开 Skybreak.html，点击「进入游戏」。大逃杀练习填 73，去悬桥集镇听卷门开合。爆破练习填 41，B 跳过整备，4 集合 A，长按 F 部署。请从舒适音量开始。
+集镇与港区开关声对照仍有超限，详见评审记录。解压后打开 Skybreak.html，点击「进入游戏」。大逃杀练习填 73，去悬桥集镇听卷门开合。爆破练习填 41，B 跳过整备，4 集合 A，长按 F 部署。请从舒适音量开始。
 
 **Beta 5 · 地图与玩法　历史评审**
 

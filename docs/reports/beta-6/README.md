@@ -1,8 +1,31 @@
 # 破空行动 Beta 6 · 战场听觉
 
-[优化候选 afe97e0](https://github.com/J-Ruan/test1/commit/afe97e0104a4bbba40bc2cdb847e03be380743dc) · [ZIP](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.html) · [4b29385 干净构建](build/clean.txt) · [4b29385 下载核验](build/get2.txt) · [七段带声前后对照](film/)
+[优化候选 afe97e0](https://github.com/J-Ruan/test1/commit/afe97e0104a4bbba40bc2cdb847e03be380743dc) · [ZIP](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.html) · [干净构建](build/rebuilt2.txt) · [下载核验](build/game.txt) · [七段带声前后对照](film/)
 
 [声音记录](AUDIO.md) · [设计与事件接入](DESIGN.md) · [复验命令](RETEST.md) · [过门和驾车](film/passage/route.mp4)
+
+## 评审结论
+
+**可试玩，尚未达到全部验收门槛。** [71 项表](checklist.csv) 共 65 项通过，1 项失败，5 项待补验。P0 的 37 项工程检查通过。P1 的 28 项通过，1 项失败，1 项待补验。P2 的 4 项均待补验。工程检查覆盖了声音来源、声路、波形、电平和操作结果。枪声是否容易辨认、雨战里能否听清第二名射手，还需要真人回答。
+
+|问题|本机结果|证据|
+|---|---|---|
+|第五轮收尾|修复门前遗物、AI 消耗后负重和移动听者时序，归还对 Beta 4 的两处预算。保留原包、独立修订与历史回归|[修订](FIXES.md)|
+|十五把枪和空间|玩家、友军、敌方共 594 发。四枪从 5 到 30 米衰减 8.59 至 8.88 dB。实墙同距高频低 35.54 dB，关卷门低 22.27 dB|[分枪试听及数据](AUDIO.md)|
+|多人和任务|同时开火两侧都有输出，压力峰值 64 声部，极端时会淘汰部分远声。36 句任务语音、独立音量、动态范围和字幕，最大混音峰值 −1.289 dBFS|[实现](DESIGN.md) · [正常上下文录音](data/output/live.flac)|
+|回归|42 个命令中 41 个通过，本地协议单列。经典换弹 24,060 个姿势一致。原脚本 32 次转移中 10 次阵亡未到达，16 局结算 3 胜 13 负|[游戏回归](REGRESSION.md)|
+|B6-61 失败|两版均开声的三景、旧预算两景和静音八景均达标。同一新版关声对开声，集镇 P50 / P95 增加 12.29% / 27.31%，港区雨战增加 6.27% / 49.17%，十人开局增加 4.99% / 0.85%|[40 对帧耗及超限分析](PERFORMANCE.md)|
+|B6-62 待补验|返厅声部与排队清零，原生音频对象数稳定。独立 36 次会话从第 6 次起 GC 后堆仍净增约 681 KB，主要集中在代码分类。尚不能排除更长会话增长|[堆快照分类](qa/heap/heap.json)|
+|B6-63 至 66 待补验|没有真人听者、实体手机或独显。file 协议被管理员策略拦截。断网虚拟源解压、重入和刷新通过|[补验方法](REGRESSION.md) · [54 题盲听](data/blind/)|
+
+## 版本和复查顺序
+
+从 [987162c](https://github.com/J-Ruan/test1/commit/987162c0a69b46d9ea33c7f862aa54385ca9b800) 接手，bed92fe 合入任务材料，b31c92f 处理规则，3eb2c20 优化绘制，904a2dd 发布先行试听，4b29385 扩展动作与播报，afe97e0 修订射线和草叶提交。[源码](../../../src/) · [校验清单](../../../dist/SHA256SUMS) · [两版原声与时间码](film/README.md) · [优化版实录](film/final/final.mp4) · [上版失败与诊断](data/failed/)。
+
+- HTML SHA-256 `97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b`
+- ZIP SHA-256 `361ce27c12d33e476346f64e071c57f2541381ef411bd5a31b7c22ad033e7ae0`
+
+[优化后入口回读](build/get4.txt)、[录像回读](build/get5.txt) 和 [固定游戏回读](build/game.txt) 均包含包文件复核。对照使用相同输入布置和受控游戏事件。七个场景分段切换，每段内部连续，保留死亡和结算。视频为脚本逐步推进，音轨来自浏览器原混音，真人游玩、设备帧率和设备输出延迟均未据此推断。
 
 ## 三分钟试听
 
@@ -13,11 +36,11 @@
 
 ## 首包
 
-此处为先行试听。对照录音使用 Chromium 双声道 OfflineAudioContext，48 kHz，保留原音量、滤波、压缩和限幅。采用隔离练习脚本，依次布置合法射线并由 AI 的 think9 发射，分段布置不推进弹着。切换到爆破时用真实规则完成部署，省去部分等待。文件没有分段增益处理。
+以下单独保留 904a2dd 的早期材料。对照录音使用 Chromium 双声道 OfflineAudioContext，48 kHz，保留原音量、滤波、压缩和限幅。采用隔离练习脚本，依次布置合法射线并由 AI 的 think9 发射，分段布置不推进弹着。切换到爆破时用真实规则完成部署，省去部分等待。文件没有分段增益处理。
 
 - [原包四秒](old/audio/mix.wav) 和 [首包四秒](first/mix.wav) 按交接脚本，0、0.8、1.6、2.4、3.2 秒为左 AKM、右 AA12、左先双响、右先双响、关音效。旧探针在一次音频暂停内为两个 AI 各推进 0.66 秒模拟，另用相同模拟时刻的录音验证。
 - [五枪和爆破](first/route.flac) 与[发声明细](first/route.json)。1.2 秒 K9，2.4 秒 AKM，3.6 秒 AA12，4.8 秒 M24，6 秒 MG3，7.2 秒左右同刻，8.4、9.6、10.8 秒为 5、38、42 米的 AKM，12 和 13.2 秒转入爆破部署和确认。
-- [上轮收尾](FIXES.md)。完整回归、声部压力、场景录像、开声成本和最终逐项表随后补交。真人盲听、手机、独显和本地文件协议均不能用受控波形代替。
+- [上轮收尾](FIXES.md)。首包提交时的回归、压力、场景录像和计时尚不完整，上方表格采用后续实测。真人盲听、手机、独显和本地文件协议均不能用受控波形代替。
 
 首包游戏提交 [904a2dd](https://github.com/J-Ruan/test1/commit/904a2dddda5a350fd64c6861c2a90e316d9d3420)，[ZIP](https://github.com/J-Ruan/test1/raw/904a2dddda5a350fd64c6861c2a90e316d9d3420/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/904a2dddda5a350fd64c6861c2a90e316d9d3420/dist/Skybreak.html) · [SHA-256](first/SHA256SUMS)。复验使用 `python tests/guard4.py 输出.json`、交接包 mix.py 和 `python tests/listen6.py 输出前缀`。枪声改从实际射击对象进入混音器，旧探针中的 AI 通用 cue 调用列因此为空，另见 route.json 的事件和声部。
 

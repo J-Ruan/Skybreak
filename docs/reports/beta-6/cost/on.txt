@@ -1,0 +1,36 @@
+town 0 before
+town b5.html 118.7 186.9 0.4391666666666667 52 [21, 2, 1767, 216, 22]
+town 0 after
+town revised.html 101.2 137.9 1.5383333333333333 52 [21, 2, 1767, 216, 22]
+town 1 after
+town revised.html 102.1 131 1.3658333333333335 52 [21, 2, 1767, 216, 22]
+town 1 before
+town b5.html 116.8 158.9 0.3541666666666667 52 [21, 2, 1767, 216, 22]
+town 2 before
+town b5.html 111.1 142.9 0.3425 52 [21, 2, 1767, 216, 22]
+town 2 after
+town revised.html 99.8 133.5 1.425 52 [21, 2, 1767, 216, 22]
+opening 0 before
+opening b5.html 151.2 285.5 0.6841666666666666 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening revised.html 151.89999999999998 216.3 0.9783333333333334 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening revised.html 146.5 177.4 0.9658333333333334 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening b5.html 143.14999999999998 207.3 0.5958333333333333 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening b5.html 150.35 225.7 0.5950000000000001 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening revised.html 251.95 384.2 1.8825 37 [60, 8, 403, 41, 8]
+raid 0 before
+raid b5.html 139.64999999999998 177.9 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid revised.html 137.64999999999998 197.2 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid revised.html 141.95 171.3 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid b5.html 140.85000000000002 202 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid b5.html 135.8 185.2 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid revised.html 137.5 171 0.0 17 [50, 0, 0, 0, 1]

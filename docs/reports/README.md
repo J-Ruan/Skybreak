@@ -1,6 +1,10 @@
 # 测试记录与已知问题
 
-## 最新评审 · Beta 5 与第六轮交接
+## Beta 6 · 战场听觉评审候选
+
+[版本与试听](beta-6/README.md) · [逐项验收](beta-6/checklist.csv) · [第五轮收尾](beta-6/FIXES.md) · [声音证据](beta-6/AUDIO.md) · [实机录像](beta-6/film/) · [性能与失败](beta-6/PERFORMANCE.md) · [回归和未测](beta-6/REGRESSION.md)
+
+## Beta 5 与第六轮交接
 
 [独立复核](beta-5-lead/README.md) · [77 项判定](beta-5-lead/checklist.csv) · [修改意见](../handoff/beta-6/FIXES.md) · [第六轮任务书](../handoff/beta-6/README.md) · [执行提示词](../handoff/beta-6/START.txt)
 

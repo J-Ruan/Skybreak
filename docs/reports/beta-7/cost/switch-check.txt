@@ -1,0 +1,24 @@
+town 0 before
+town final.html 83.45 147.1 0.42250000000000004 52 [21, 2, 1767, 216, 22]
+town 0 after
+town final.html 92.95 119 1.2358333333333333 52 [21, 2, 1767, 216, 22]
+town 1 after
+town final.html 90.9 115.3 1.18 52 [21, 2, 1767, 216, 22]
+town 1 before
+town final.html 81.55000000000001 110.2 0.29083333333333333 52 [21, 2, 1767, 216, 22]
+town 2 before
+town final.html 88.15 132.4 0.5983333333333333 52 [21, 2, 1767, 216, 22]
+town 2 after
+town final.html 90.7 125.1 1.3108333333333335 52 [21, 2, 1767, 216, 22]
+raid 0 before
+raid final.html 127.30000000000001 216.6 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid final.html 132.35000000000002 165.2 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid final.html 140.85000000000002 239.5 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid final.html 125.9 171.8 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid final.html 129.8 166.7 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid final.html 133.7 267.5 0.0 17 [50, 0, 0, 0, 1]

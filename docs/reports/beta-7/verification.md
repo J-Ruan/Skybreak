@@ -43,3 +43,11 @@
 - 爆破 [96 个布置场景与八场无输入对局](suite/tactics/log/summary.txt)单列。当前 48 个空站成功 48 个，48 个对抗局面解除 26 个。另有 [四场有输入练习](deep/active/active.json)。[群岛](suite/maps/log/survive5.txt) 16 次持续操作到终局，3 胜 13 负。[港区](suite/port/log/port5.txt) 24 条路线撤离成功。保留失败、死亡和未跑到终局的独立走位样本。不能拿这些样本推算真人胜率。
 - [三局群岛与十次切换](suite/lifetime/)和 [36 次旧口径](suite/heap/)之外，独立开声、关声各两批 60 次。每次强制 GC，仅留类型聚合和匿名弱引用。四组采样点分别为第 6、12、24、36、48、60 次。每个检查点 DOM 为 978，监听 242，纹理 5，几何 12，程序 6，返厅声部和队列为零。离场的对局、世界、导航、玩家、角色与命令栏未被继续持有。每批检测到复用的 2 个模型，均在 31 个模型的既有池内。开声的四个常驻音源数量不随局数变化。
 - [内存计数](memory.csv)中第 48→60 次 GC 后总堆仍增加 684–51,428 字节，减去快照 code 类别后为 624–3,312 字节。这是两次不同采样的近似拆分，只支持本样本内增速放缓、已跟踪对象有界的判断。没有证明总堆完全停止增长。原始记录见 [开声一](deep/on1/heap.json)、[关声一](deep/off1/heap.json)、[开声二](deep/on2/heap.json)、[关声二](deep/off2/heap.json)。
+
+## 出战、再练与触控复查
+
+[同一受控档案](deep/state/cases.json)里，从 [借用](deep/state/loan.jpg) 到 [装配 AKM 和耐久为 12 的自有甲](deep/state/equipped.jpg)，重量 9.41 → 14.93 kg，保险预览 210，余额仍为 10000。实际购买并 [安装瞄具](deep/state/modified.jpg) 后变为 15.02 kg、9480。补齐库存至 [满仓](deep/state/full.jpg) 后再 [卖出](deep/state/sold.jpg)，库存 60 → 59，余额 9654。每次绘制前后比较整个档案，预览本身未写入。该组使用受控物品和真实交易函数，另有 [触屏账本录像](film/ledger/ledger.mp4)。
+
+简洁 HUD 静音、字幕 1.4 倍且开启底板时，[明亮 A 站](deep/state/warning0.jpg) 和 [雨夜 B 站](deep/state/warning8.jpg) 都保留「最后五秒！」。在 [同时按住移动、转向和开火](deep/state/held.jpg) 后触发阵亡，[观战](deep/state/death.jpg) 时持有数从 3 变为 0。独立 [连续再练](film/repeat/repeat.mp4) 在同一浏览器档案经过训练、十人爆破练习、原模式整备、第二次练习及返厅。四份账目相同。两次均为主动结束练习。
+
+初版 [驾驶画面](deep/state/drive.jpg) 中「离车」挡住计时中央，「地图」遮住小地图右上角。按钮功能切换正确，仍需修正视觉遮挡。

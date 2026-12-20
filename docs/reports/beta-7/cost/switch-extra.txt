@@ -1,0 +1,12 @@
+opening 0 before
+opening final.html 129.95 157.4 0.5875 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening final.html 136.89999999999998 168.6 0.7899999999999999 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening final.html 131.65 167.3 0.8916666666666667 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening final.html 127.25 191.2 0.4983333333333333 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening final.html 125.15 144 0.4608333333333333 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening final.html 131.35000000000002 157.6 0.8408333333333334 37 [60, 8, 403, 41, 8]

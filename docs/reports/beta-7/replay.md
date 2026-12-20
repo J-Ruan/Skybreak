@@ -78,8 +78,18 @@ python tests/film7.py "$T/film" "$T/b6.html" both muteA voiceB passage bag exit
 python tests/raf7.py "$T/raf" "$T/b6.html" "$G"
 python tests/trace7.py "$T/b6.html" "$G" "$T/trace" opening town raid
 bash tests/budget7.sh "$T" "$T/cost" "$G" full
+bash tests/confirm7.sh "$T" "$T/cost" "$G"
 ```
 
 同机采集使用 Linux x86_64，Chromium 156.0.8078.79，Intel Xeon Platinum 8573C，CPU 配额 4 核。计时进程绑定 0–3。若本机允许的核不同，在命令前指定 CPUSET 并另报机器。不同环境数据分列。cost5、cost6 与 pairs6 保持原样。另一次带计数的 trace7 只作定位。输入到第二个 RAF 是页面绘制机会的近似值，不能当作物理屏幕延时。盲听只供受试者用耳机或外放匿名作答，先听 [题目](suite/blind/trials.flac) 并填 [空表](suite/blind/listening.csv)，最后才打开 key.csv。
 
 包内计数汇总可复制整个报告目录，在副本上执行 `python tests/summarize7.py 报告副本路径`。身份与版本查询用 [history7.py](../../../tests/history7.py)，仅这项需要 GitHub 网络。
+
+同包的重复准备与受控状态补充用以下命令。首次原生帧尝试的脚本固定在 [4253583](https://github.com/J-Ruan/test1/blob/4253583/tests/raf7.py)。重测记录每次点击前的矩形及其后实际收到的事件，模式切换后额外记录七个 RAF，若首次进入未成功会保留状态。
+
+```sh
+python tests/state7.py "$T/state"
+python tests/state7.py "$T/statefilm" --film
+python tests/repeat7.py "$T/repeat" "$G" repeat
+python tests/timeline7.py "$T/repeat"
+```

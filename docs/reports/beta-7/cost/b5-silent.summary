@@ -1,0 +1,34 @@
+Exceeds budget: raid
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4 | a7925a651304f4f4c0791aa2a6862a4754a903f4a6f78aec376e8304e055b64e
+bridge-0 117.05 157.1 108.4 132.5 first play delta None
+bridge-1 114.75 164 109.3 129.8 first play delta None
+bridge-2 114.9 145.7 109.85 142.1 first play delta None
+bridge 3 -4.75% -15.66% PASS
+defuse-0 50.95 64.7 51.2 67.8 first play delta None
+defuse-1 49.7 66.1 51.5 67 first play delta None
+defuse-2 50.9 63.4 50.9 68.7 first play delta None
+defuse 3 0.49% 4.79% PASS
+opening-0 131.05 154.5 131.75 172.2 first play delta None
+opening-1 132.1 256.5 131.05 181.9 first play delta None
+opening-2 127.75 153 129.4 157 first play delta None
+opening 3 0.53% 2.61% PASS
+raid-0 125.55 160.8 130.4 189 first play delta None
+raid-1 125.1 148.1 124.55 200.9 first play delta None
+raid-2 125.65 150.2 122.8 169.4 first play delta None
+raid 3 -0.44% 17.54% FAIL
+range-0 125.65 155.7 124.1 156.3 first play delta None
+range-1 124.5 161.2 124.0 159.4 first play delta None
+range-2 125.15 168.3 125.05 156.5 first play delta None
+range 3 -0.40% -1.12% PASS
+royale-0 62.55 92.6 50.150000000000006 65.7 first play delta None
+royale-1 61.4 75.8 50.5 83.3 first play delta None
+royale-2 62.9 98.8 49.7 65.2 first play delta None
+royale 3 -19.82% -29.05% PASS
+team-0 121.8 148.4 121.55000000000001 175.7 first play delta None
+team-1 123.5 158.7 120.75 167.1 first play delta None
+team-2 124.45 153.5 123.35 149.2 first play delta None
+team 3 -0.88% 5.29% PASS
+town-0 106.6 165.8 81.3 102.4 first play delta None
+town-1 104.05000000000001 151.2 80.6 112.5 first play delta None
+town-2 104.65 138.9 83.25 117.4 first play delta None
+town 3 -22.54% -25.60% PASS

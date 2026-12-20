@@ -44,10 +44,11 @@ if (p/'deep/goals/cases.json').exists():
     values.append((b+.05)/(a+.05))
   table.append([key,text,bg,grad,fmt(min(values))])
  write('colors',table)
-if (p/'deep/raf').exists():
+rafloc=p/('deep/raf2' if (p/'deep/raf2').exists() else 'deep/raf')
+if rafloc.exists():
  marks=[['运行','页面','请求采样ms','采样结束ms','元素','画质','声音时钟','首绘ms','长任务数','最长任务ms','最长帧间隔ms']]
  events=[['运行','事件','键或按钮','时戳ms','分发延时ms','第一RAF延时ms','第二RAF延时ms']]
- for f in sorted((p/'deep/raf').glob('*.json')):
+ for f in sorted(rafloc.glob('*.json')):
   d=json.loads(f.read_text())
   for k,t,u,n,_,_,q,c in d['marks']:
    frames=[b-a for a,b in zip(d['frames'],d['frames'][1:]) if a>=t and b<=u]
@@ -74,3 +75,24 @@ if (p/'cost').is_dir():
   a,b,delta=zip(*rows);x=statistics.median(a);y=statistics.median(b)
   gates.append([*k,len(rows),fmt(x),fmt(y),sum(delta),'待补验' if len(rows)!=3 else '通过' if x<=5 and y<=10 else '失败'])
  write('budget',gates)
+if (p/'deep/trace').exists():
+ rows=[['场景','版本','模拟中位ms','绘制提交中位ms','读回等待中位ms','声音调用中位ms','顶点上传中位B','索引上传中位B','声部峰值','创建','正常结束','时钟回收','抢占','复用声像','路径查询','GL提交峰值']]
+ for f in sorted((p/'deep/trace').glob('*.json')):
+  for k,d in json.loads(f.read_text()).items():
+   shots=d['rows'][30:];end=shots[-1][21]['stats'];l=end.get('life',{})
+   rows.append([f.stem,k,fmt(d['sim']),*[fmt(statistics.median(a[21][key]for a in shots)) for key in ('draw','wait','ms','vbo','ibo')],end['peak'],*[l.get(key,'') for key in ('created','ended','retired','cut','panSaved','queries')],d['peaks'][0]])
+ write('diagnosis',rows)
+if rafloc.exists():
+ table=[['运行','首个有内容绘制ms','进入点击至基地可见检测ms','设置首次点击至首个声源启动调用ms','部署点击至进入实战检测ms','首次设置点击至第二RAFms','再次设置点击至第二RAFms','首次背包键至第二RAFms','再次背包键至第二RAFms','全程长任务数','最长任务ms','帧间隔P50ms','帧间隔P95ms','最大帧间隔ms','设置元素','背包元素']]
+ for f in sorted(rafloc.glob('*.json')):
+  a=json.loads(f.read_text())
+  marks={v[0]:v for v in a['marks']}
+  if 'resume1' not in marks:continue
+  def events(kind,k):return [r for r in a['events'] if r[:2]==[kind,k]]
+  settings=events('click','settings')
+  rows=[f.stem,dict(a['paint']).get('first-contentful-paint'),marks['base'][1]-a['events'][1][2],a['starts'][0][0]-settings[0][2] if a['starts'] else '',marks['ready'][1]-events('click','launchRaid')[-1][2]]
+  for r in [*settings,*events('keydown','b')]:rows.append(r[5]-r[2] if len(r)>5 else '')
+  v=a['frames'];dif=sorted(b-a for a,b in zip(v,v[1:]))
+  rows.extend([len(a['tasks']),max(s[1] for s in a['tasks']),statistics.median(dif),dif[round(.95*len(dif))-1],max(dif),marks['settings0'][3],marks['pack0'][3]])
+  table.append([round(x,2) if isinstance(x,float) else x for x in rows])
+ write('response',table)

@@ -1,0 +1,54 @@
+before-0 ['cover', 4567.89999999851, 4668.30000000447, 472, 'menu', '', 'low', None]
+before-0 ['base', 11466.5, 13518.89999999851, 423, 'menu', '', 'low', None]
+before-0 ['settings0', 17768.80000000447, 17868.30000000447, 477, 'menu', 'settings', 'low', 0.43247165532879817]
+before-0 ['back0', 18260.60000000149, 19686.89999999851, 477, 'menu', '', 'low', 2.1710657596371883]
+before-0 ['settings1', 23650, 23750.80000000447, 477, 'menu', 'settings', 'low', 6.022675736961451]
+before-0 ['back1', 24389.30000000447, 26423.70000000298, 477, 'menu', '', 'low', 8.571065759637188]
+before-0 ['plan', 32669.70000000298, 32788.70000000298, 470, 'menu', 'outfit', 'low', 14.611156462585035]
+before-0 ['ready', 37434, 38953.89999999851, 470, 'play', '', 'low', 20.6918820861678]
+before-0 ['pack0', 39278, 39383.5, 628, 'paused', 'pouch', 'low', 21.112743764172336]
+before-0 ['resume0', 40535, 42021.20000000298, 628, 'play', '', 'low', 23.62049886621315]
+before-0 ['pack1', 42287.20000000298, 42400.20000000298, 628, 'paused', 'pouch', 'low', 24.000725623582767]
+before-0 ['resume1', 43389.39999999851, 44988, 628, 'play', '', 'low', 26.540408163265305]
+after-0 ['cover', 3521.89999999851, 3635.2999999970198, 488, 'menu', '', 'low', None]
+after-0 ['base', 9555.89999999851, 11703.70000000298, 439, 'menu', '', 'low', None]
+after-0 ['settings0', 15830.29999999702, 15934.20000000298, 532, 'menu', 'settings', 'low', 0.4527891156462585]
+after-0 ['back0', 16978.39999999851, 19145.89999999851, 532, 'menu', '', 'low', 3.3726984126984125]
+after-0 ['settings1', 23155.60000000149, 23267.20000000298, 532, 'menu', 'settings', 'low', 7.291065759637188]
+after-0 ['back1', 23299.60000000149, 25444.60000000149, 532, 'menu', '', 'low', 9.290884353741497]
+after-0 ['plan', 31386.5, 31500.5, 495, 'menu', 'outfit', 'low', 14.98267573696145]
+after-0 ['ready', 35758.79999999702, 37142.89999999851, 495, 'play', '', 'low', 20.54095238095238]
+after-0 ['pack0', 37415, 37534.10000000149, 653, 'paused', 'pouch', 'low', 20.921179138321996]
+after-0 ['resume0', 38525.5, 39918, 653, 'play', '', 'low', 23.202539682539683]
+after-0 ['pack1', 40156.60000000149, 40266.39999999851, 653, 'paused', 'pouch', 'low', 23.542131519274378]
+after-0 ['resume1', 41317.70000000298, 42712.10000000149, 653, 'play', '', 'low', 25.88154195011338]
+after-1 ['cover', 2606.0999999940395, 2712.5999999940395, 488, 'menu', '', 'low', None]
+after-1 ['base', 8828.39999999851, 10687.29999999702, 439, 'menu', '', 'low', None]
+after-1 ['settings0', 14493, 14610.5, 532, 'menu', 'settings', 'low', 0.43247165532879817]
+after-1 ['back0', 15628.19999999553, 17520.5, 532, 'menu', '', 'low', 3.1724263038548752]
+after-1 ['settings1', 21514.69999999553, 21626.89999999851, 532, 'menu', 'settings', 'low', 7.012426303854875]
+after-1 ['back1', 21956.69999999553, 23875.89999999851, 532, 'menu', '', 'low', 9.110929705215419]
+Traceback (most recent call last):
+  File "/workspace/b7/tests/raf7.py", line 54, in <module>
+    act('mode-raid');act('start');t.fill('#seed','73');mark('plan')
+                                  ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11295, in fill
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 928, in fill
+    return await self._main_frame.fill(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 636, in fill
+    await self._fill(**locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 648, in _fill
+    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.fill: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator("#seed")

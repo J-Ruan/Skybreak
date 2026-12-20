@@ -43,7 +43,11 @@ with sync_playwright() as pw:
     x=js('mark7',label)
     print(dest.stem,x['marks'][-1],flush=True)
     dest.write_text(json.dumps({**x,'browser':b.version,'html':hashlib.sha256(body).hexdigest()},ensure_ascii=False))
-   def act(k):t.locator('[data-do="'+k+'"]:visible').first.tap()
+   def act(k):
+    target=t.locator('[data-do="'+k+'"]:visible').first
+    print(dest.stem,'before tap',k,target.bounding_box(),flush=True)
+    target.tap()
+    print(dest.stem,'after tap',k,js("[state,panel,menuMode,manifest.status(),survey7.events.slice(-2)]"),flush=True)
    t.goto(url);t.wait_for_selector('#enterGame')
    js("pref.quality='low'");mark('cover')
    t.tap('#enterGame');t.wait_for_selector('#front.live');t.wait_for_selector('#introGate',state='detached')
@@ -51,7 +55,15 @@ with sync_playwright() as pw:
    for j in range(2):
     act('settings');t.wait_for_function("panel==='settings'");mark('settings'+str(j))
     t.keyboard.press('Escape');t.wait_for_function("!modal.open");mark('back'+str(j))
-   act('mode-raid');act('start');t.fill('#seed','73');mark('plan')
+   act('mode-raid');mark('chosen')
+   for attempt in range(2):
+    act('start');t.wait_for_timeout(500)
+    if js("panel==='outfit'"):break
+    mark('first-start-check')
+    print('deployment delay',js("[state,panel,menuMode,manifest.status(),document.querySelector('#content')?.textContent?.slice(0,140)]"),flush=True)
+    if js("panel==='blocked'"):act('menu');mark('retry-base')
+    elif js("panel||state!=='menu'"):break
+   t.fill('#seed','73',timeout=20000);mark('plan')
    act('launchRaid');t.wait_for_function("state==='play'");mark('ready')
    for j in range(2):
     t.keyboard.press('b');t.wait_for_function("pouch.open");mark('pack'+str(j))

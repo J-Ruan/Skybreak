@@ -1,0 +1,14 @@
+Exceeds budget: opening, town
+a7925a651304f4f4c0791aa2a6862a4754a903f4a6f78aec376e8304e055b64e | a7925a651304f4f4c0791aa2a6862a4754a903f4a6f78aec376e8304e055b64e
+opening-0 124.4 148.5 130.14999999999998 163.6 first play delta None
+opening-1 125.15 157.7 131.3 169.1 first play delta None
+opening-2 124.65 150.2 132.6 191.9 first play delta None
+opening 3 4.91% 10.17% FAIL
+raid-0 123.05 150.1 126.95 207.7 first play delta None
+raid-1 123.2 161.1 126.5 170.6 first play delta None
+raid-2 125.65 177.3 129.95 148.1 first play delta None
+raid 3 3.17% 5.90% PASS
+town-0 77.0 116.6 94.15 178.1 first play delta None
+town-1 78.80000000000001 103.3 82.95 109.9 first play delta None
+town-2 86.75 126.4 85.9 113 first play delta None
+town 3 5.27% 6.39% FAIL

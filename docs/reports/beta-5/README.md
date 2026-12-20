@@ -1,14 +1,14 @@
 # Beta 5 · 地图与玩法评审
 
-当前游戏 [5f68415](https://github.com/J-Ruan/test1/commit/5f68415cd54069e070599b441463516150e84c15) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [双档原始数据](data/summary.json) · [回下载校验](remote.txt)
+当前游戏 [f7f4041](https://github.com/J-Ruan/test1/commit/f7f40417c03578586f4bf712d5be5afa0f11ed7b) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [双档原始数据](data/summary.json) · [回下载校验](remote.txt)
 
-[固定 ZIP](https://github.com/J-Ruan/test1/raw/5f68415cd54069e070599b441463516150e84c15/dist/Skybreak.zip) · [固定 HTML](https://github.com/J-Ruan/test1/raw/5f68415cd54069e070599b441463516150e84c15/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/5f68415cd54069e070599b441463516150e84c15/src)
+[固定 ZIP](https://github.com/J-Ruan/test1/raw/f7f40417c03578586f4bf712d5be5afa0f11ed7b/dist/Skybreak.zip) · [固定 HTML](https://github.com/J-Ruan/test1/raw/f7f40417c03578586f4bf712d5be5afa0f11ed7b/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/f7f40417c03578586f4bf712d5be5afa0f11ed7b/src)
 
 [四项修订与实测](TACTICS.md) · [八地标与路线](MAP.md) · [连续输入逐局记录](RUNS.md) · [黑潮港三合约](PORT.md) · [室内外晴雨原图](views) · [离线回归](data/review)
 
 [逐项验收](checklist.csv) · [性能和原始帧](COST.md) · [连续清场与堆占用](STABILITY.md) · [复跑命令](RETEST.md) · [干净构建](clean.txt)
 
-**追加检查**　5f68415 在强制 WebGL 1 时出现着色器编译错误，[首个失败](data/trials/fallback.txt) 和 [寻路开销](data/paths/after.json) 需单列修复。
+**修订已可试玩**　[上一轮全部数据](https://github.com/J-Ruan/test1/tree/6b7d8ddb6306119025bbd5cb6ed8e8ff7ed7c0ff/docs/reports/beta-5) 绑定 5f68415。最新包修复了 WebGL 1 下的着色器编译错误，[群岛、港区和团队](data/fallback.json) 强制 WebGL 1 实测均可绘制。过桥时寻路先检查目标是否完全被封闭，保持原有路线裁决。其余表和录像正在复测更新。
 
 ## 如何试玩
 
@@ -26,14 +26,14 @@
 |[38ea32a](https://github.com/J-Ruan/test1/commit/38ea32a427624bf7b4ac21e6adac65b80bab788f)|独立修复满包增弹、临界接管、切副枪旧参数、同刻漏听。修正前后样本分开存档|
 |[1b66c28](https://github.com/J-Ruan/test1/commit/1b66c28807457691c71dc68acba957914d4d5fb5)|首个提前试玩包、三分钟路线和预登记。链接见本页末尾|
 |[163eadd](https://github.com/J-Ruan/test1/commit/163eadd8b18d403da8101a72fbdbe8459b97fdb2)|补全跨区掩护、室内装置和落点分布，发现碎窗残留碰撞导致 AI 重复卡住|
-|[5f68415](https://github.com/J-Ruan/test1/commit/5f68415cd54069e070599b441463516150e84c15)|导航纳入破窗后仍然存在的窗台和立柱。最终游戏，提交后仅补证据、测试和文档|
-|[1148f2d](https://github.com/J-Ruan/test1/commit/1148f2dca8eeae0295969b1351b09db1fd306a9a) · [f2094ae](https://github.com/J-Ruan/test1/commit/f2094aeb0171731eaf73d5e436041594f1eb5219)|实机影片、布点、逐局输入、材质记录与回归。最终补件见本目录提交历史|
+|[5f68415](https://github.com/J-Ruan/test1/commit/5f68415cd54069e070599b441463516150e84c15)|导航纳入破窗后仍然存在的窗台和立柱。第一版完整候选，追加 WebGL 1 检查发现错误|
+|[1148f2d](https://github.com/J-Ruan/test1/commit/1148f2dca8eeae0295969b1351b09db1fd306a9a) · [f2094ae](https://github.com/J-Ruan/test1/commit/f2094aeb0171731eaf73d5e436041594f1eb5219)|实机影片、布点、逐局输入、材质记录与回归。另见 6b7d8dd 的上一包归档|
 
-HTML 12,160,967 字节，比原件多 17,230 字节。ZIP 7,924,443 字节，多 6,740 字节。固定游戏提交已从 GitHub 下载 HTML 与 ZIP，解压后逐字节比对。源树 git archive 干净重建也相同。
+HTML 12,162,161 字节，比原件多 18,424 字节。ZIP 7,924,942 字节，比原件多 7,239 字节。固定游戏提交已从 GitHub 下载 HTML 与 ZIP，解压后逐字节比对。源树 git archive 干净重建也相同。
 
 ```text
-6a9510dc91d5551d471888054a2a2cf64a36bd9eaea6a32a75e85ad6532cbdee  Skybreak.html
-3cb0e1350c023186575806632589514ed19311e61c170dbd85022efc89edf540  Skybreak.zip
+df09a9709ec7969a6068aed942ac50f67631107245ec3c36047f178f1cc3331d  Skybreak.html
+95ca3b943282bed24b07e80a7293e5876842dfb418d98541d88d3498fd2c09bb  Skybreak.zip
 ```
 
 ## 玩法与证据边界

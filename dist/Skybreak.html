@@ -22501,6 +22501,9 @@ function royale9(m){
     const travel=away>0?max(away/4.48,u.zoneEta||0):0;
     const window=m.phase==='wait'?remaining-travel:away>0?0:Infinity;
     u.urgent=outside||away>0&&window<(threat?12:7);
+    // Crossing a boundary can make the travel estimate zero in one step.
+    // Once forced to rotate, don't reverse back out for supplies in this phase.
+    if(u.urgent)u.rotateForSafety=m.stage;
     if(u.heal&&(u.focus||u.urgent&&u.heal-s.time>window))u.heal=0;
     if(u.seek&&(threat||u.urgent)){
       m.audit?.('interrupt',u,u.seek.id,u.urgent?'zone':'contact');u.seek=null
@@ -22532,6 +22535,13 @@ function royale9(m){
           // Locations and job signs are public. Discards and remains are not.
           const d=range(q.pos,u.pos);
           if(d>175||away>0&&d/2.24+4>window||(u.visits.get(q)||0)>s.time)continue;
+          // A safe bot must also budget the return trip. Use only the
+          // announced circles and public site position, never its contents.
+          if(m.next){
+            if(range(circle,q.pos)>circle.r)continue;
+            if(range(next,q.pos)>next.r&&
+              (m.phase!=='wait'||u.rotateForSafety===m.stage||d/2.24+7>window))continue
+          }
           if(!q.id&&q.kind!=='空投'){
             const dx=q.pos.x-u.pos.x,dz=q.pos.z-u.pos.z;
             if(d>22||d>3&&dx*sin(u.actor.facing)+dz*cos(u.actor.facing)<=d*.18||

@@ -6,7 +6,7 @@ import json,sys,base64,subprocess
 import numpy as np
 from rig8 import rig,root
 init="""let rng=41;Math.random=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296);
-window.AudioContext=window.webkitAudioContext=undefined"""
+window.native6=window.AudioContext;window.AudioContext=window.webkitAudioContext=undefined"""
 @contextmanager
 def session(source=root/'Skybreak.html',size=(640,360)):
  with rig(size,auto=False,source=source) as (page,js,_):

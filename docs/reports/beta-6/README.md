@@ -1,5 +1,7 @@
 # 破空行动 Beta 6 · 战场听觉
 
+[完整候选 4b29385](https://github.com/J-Ruan/test1/commit/4b29385e56a066f3c8e432b643b32416bf98c591) · [ZIP](https://github.com/J-Ruan/test1/raw/4b29385e56a066f3c8e432b643b32416bf98c591/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/4b29385e56a066f3c8e432b643b32416bf98c591/dist/Skybreak.html) · [干净构建](build/clean.txt) · [回下载核验](build/get2.txt) · [七段带声前后对照](film/)
+
 ## 三分钟试听
 
 建议先调低系统音量。解压后用浏览器打开 Skybreak.html，点橙色「进入游戏」。在设置中分别调整语音、音效与音乐，先用标准动态范围。练习局不计入成长。

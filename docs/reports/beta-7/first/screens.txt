@@ -1,0 +1,22 @@
+320-settings 9 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+360-settings 9 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+390-settings 9 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+568-classic 1 ['chart']
+568-settings 10 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+844-classic 1 ['chart']
+844-settings 10 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+768-roles 1 ['drill']
+768-settings 9 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+1280-classic 1 ['chart']
+1280-settings 9 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+1366-classic 1 ['chart']
+1366-roles 1 ['drill']
+1366-settings 9 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+1920-roles 1 ['drill']
+1920-settings 9 ['back', 'sensitivity', 'music', 'fx', 'voice', 'reduced', 'mute', 'shake', 'assist']
+issues 90
+Traceback (most recent call last):
+  File "/workspace/b7/tests/screens7.py", line 92, in <module>
+    assert not miss,miss
+           ^^^^^^^^
+AssertionError: 90

@@ -1,8 +1,12 @@
 # 破空行动 · SKYBREAK
 
-**Beta 6 · 战场听觉　评审候选**
+**Beta 7 · 界面与操控　评审分支**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [七段有声对照](docs/reports/beta-6/film/) · [逐项表](docs/reports/beta-6/checklist.csv) · [性能与超限](docs/reports/beta-6/PERFORMANCE.md) · [过门和驾车](docs/reports/beta-6/film/passage/route.mp4) · [三分钟路线和录音](docs/reports/beta-6/) · [上轮收尾](docs/reports/beta-6/FIXES.md)
+[试玩包、两条复验路线和修订记录](docs/reports/beta-7/) · 正式版仍为 Beta 2。
+
+**Beta 6 · 战场听觉　历史评审**
+
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.html) · [校验值](https://github.com/J-Ruan/test1/blob/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/SHA256SUMS) · [七段有声对照](docs/reports/beta-6/film/) · [逐项表](docs/reports/beta-6/checklist.csv) · [性能与超限](docs/reports/beta-6/PERFORMANCE.md) · [过门和驾车](docs/reports/beta-6/film/passage/route.mp4) · [三分钟路线和录音](docs/reports/beta-6/) · [上轮收尾](docs/reports/beta-6/FIXES.md)
 
 集镇与港区开关声对照仍有超限，详见评审记录。解压后打开 Skybreak.html，点击「进入游戏」。大逃杀练习填 73，去悬桥集镇听卷门开合。爆破练习填 41，B 跳过整备，4 集合 A，长按 F 部署。请从舒适音量开始。
 

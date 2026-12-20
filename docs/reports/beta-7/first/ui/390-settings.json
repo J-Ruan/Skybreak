@@ -1,0 +1,414 @@
+{
+ "html": "e88eab55d7676b18e59379f1eaf1bac2d9dfd688b09ab643677b4ad743ea3005",
+ "size": [
+  390,
+  844
+ ],
+ "boxes": [
+  {
+   "name": "base",
+   "x": 11.6875,
+   "y": 0.5,
+   "w": 51.234375,
+   "h": 37,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "roles",
+   "x": 64.921875,
+   "y": 0.5,
+   "w": 51.234375,
+   "h": 37,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "armory",
+   "x": 118.15625,
+   "y": 0.5,
+   "w": 67.640625,
+   "h": 37,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "store",
+   "x": 187.796875,
+   "y": 0.5,
+   "w": 51.234375,
+   "h": 37,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "shop",
+   "x": 241.03125,
+   "y": 0.5,
+   "w": 51.234375,
+   "h": 37,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "archive",
+   "x": 294.265625,
+   "y": 0.5,
+   "w": 84.046875,
+   "h": 37,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "静音",
+   "x": 222.265625,
+   "y": 42,
+   "w": 34,
+   "h": 34,
+   "hit": false,
+   "other": "<h2>游戏设置</h2>"
+  },
+  {
+   "name": "全屏",
+   "x": 258.265625,
+   "y": 42,
+   "w": 34,
+   "h": 34,
+   "hit": false,
+   "other": "<h2>游戏设置</h2>"
+  },
+  {
+   "name": "操作指南",
+   "x": 308.3125,
+   "y": 42,
+   "w": 34,
+   "h": 34,
+   "hit": false,
+   "other": "<button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href=\"#close\"></use></"
+  },
+  {
+   "name": "游戏设置",
+   "x": 344.3125,
+   "y": 42,
+   "w": 34,
+   "h": 34,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "mode-raid",
+   "x": 11.6875,
+   "y": 605.875,
+   "w": 119.53125,
+   "h": 47.25,
+   "hit": false,
+   "other": "<label class=\"row\">触屏与键盘辅助瞄准<input type=\"checkbox\" data-opt=\"assist\" checked=\"\" style"
+  },
+  {
+   "name": "mode-team",
+   "x": 135.21875,
+   "y": 605.875,
+   "w": 119.546875,
+   "h": 47.25,
+   "hit": false,
+   "other": "<label class=\"row\">触屏与键盘辅助瞄准<input type=\"checkbox\" data-opt=\"assist\" checked=\"\" style"
+  },
+  {
+   "name": "mode-range",
+   "x": 258.765625,
+   "y": 605.875,
+   "w": 119.53125,
+   "h": 47.25,
+   "hit": false,
+   "other": "<label class=\"row\">触屏与键盘辅助瞄准<input type=\"checkbox\" data-opt=\"assist\" checked=\"\" style"
+  },
+  {
+   "name": "mode-classic",
+   "x": 11.6875,
+   "y": 657.125,
+   "w": 119.53125,
+   "h": 47.25,
+   "hit": false,
+   "other": "<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>"
+  },
+  {
+   "name": "mode-defuse",
+   "x": 135.21875,
+   "y": 657.125,
+   "w": 119.546875,
+   "h": 47.25,
+   "hit": false,
+   "other": "<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>"
+  },
+  {
+   "name": "mode-royale",
+   "x": 258.765625,
+   "y": 657.125,
+   "w": 119.53125,
+   "h": 47.25,
+   "hit": false,
+   "other": "<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>"
+  },
+  {
+   "name": "compare",
+   "x": 11.6875,
+   "y": 708.375,
+   "w": 366.625,
+   "h": 32,
+   "hit": false,
+   "other": "<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>"
+  },
+  {
+   "name": "降低难度",
+   "x": 61.109375,
+   "y": 749.375,
+   "w": 33,
+   "h": 34,
+   "hit": false,
+   "other": "<button class=\"btn\" data-do=\"diagnose9\">下载画面诊断 · 不含存档</button>"
+  },
+  {
+   "name": "提高难度",
+   "x": 121.703125,
+   "y": 749.375,
+   "w": 33,
+   "h": 34,
+   "hit": false,
+   "other": "<button class=\"btn\" data-do=\"diagnose9\">下载画面诊断 · 不含存档</button>"
+  },
+  {
+   "name": "黑潮撤离 · 选择出发装备",
+   "x": 180.515625,
+   "y": 744.375,
+   "w": 197.796875,
+   "h": 44,
+   "hit": false,
+   "other": "<button class=\"btn\" data-do=\"diagnose9\">下载画面诊断 · 不含存档</button>"
+  },
+  {
+   "name": "warmup",
+   "x": 14.6875,
+   "y": 90,
+   "w": 69,
+   "h": 44,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "关闭练枪提示",
+   "x": 83.6875,
+   "y": 90,
+   "w": 44,
+   "h": 44,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "d7:open:1",
+   "x": 11.6875,
+   "y": 194.484375,
+   "w": 117,
+   "h": 34,
+   "hit": false,
+   "other": "<label class=\"row\">背景音乐<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"music"
+  },
+  {
+   "name": "turn",
+   "x": 324.3125,
+   "y": 88,
+   "w": 54,
+   "h": 36,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "inspect",
+   "x": 324.3125,
+   "y": 127.953125,
+   "w": 54,
+   "h": 36,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "portrait",
+   "x": 324.3125,
+   "y": 167.90625,
+   "w": 54,
+   "h": 36,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "reset",
+   "x": 324.3125,
+   "y": 207.859375,
+   "w": 54,
+   "h": 36,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "report",
+   "x": 11.6875,
+   "y": 803.1875,
+   "w": 58.015625,
+   "h": 32,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "inbox",
+   "x": 167.09375,
+   "y": 803.1875,
+   "w": 55.8125,
+   "h": 32,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "motion",
+   "x": 320.296875,
+   "y": 803.1875,
+   "w": 58.015625,
+   "h": 32,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "返回",
+   "x": 321,
+   "y": 49.765625,
+   "w": 36,
+   "h": 36,
+   "hit": true,
+   "other": "<use href=\"#close\"></use>"
+  },
+  {
+   "name": "primary",
+   "x": 170,
+   "y": 118.765625,
+   "w": 181,
+   "h": 37,
+   "hit": true,
+   "other": "<select data-opt=\"primary\"><option value=\"0\" selected=\"\">P90 · 冲锋枪</option><option va"
+  },
+  {
+   "name": "sensitivity",
+   "x": 220,
+   "y": 175.265625,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0.25\" max=\"2.5\" step=\".05\" data-opt=\"sensitivity\" value=\"1\" "
+  },
+  {
+   "name": "music",
+   "x": 220,
+   "y": 221.265625,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"music\" value=\"0.48\" style=\"\""
+  },
+  {
+   "name": "fx",
+   "x": 220,
+   "y": 267.265625,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"fx\" value=\"0.85\" style=\"\">"
+  },
+  {
+   "name": "voice",
+   "x": 220,
+   "y": 313.265625,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"voice\" value=\"0.85\" style=\"\""
+  },
+  {
+   "name": "dynamics",
+   "x": 223,
+   "y": 348.765625,
+   "w": 128,
+   "h": 37,
+   "hit": true,
+   "other": "<select data-opt=\"dynamics\"><option value=\"field\" selected=\"\">战场 · 标准</option><option"
+  },
+  {
+   "name": "quality",
+   "x": 193,
+   "y": 394.765625,
+   "w": 158,
+   "h": 37,
+   "hit": true,
+   "other": "<select data-opt=\"quality\"><option value=\"auto\" selected=\"\">自动</option><option value="
+  },
+  {
+   "name": "flash",
+   "x": 274,
+   "y": 440.765625,
+   "w": 77,
+   "h": 37,
+   "hit": true,
+   "other": "<select data-opt=\"flash\"><option value=\"weak\">弱闪</option><option value=\"off\">关闭</opti"
+  },
+  {
+   "name": "reduced",
+   "x": 328,
+   "y": 495.265625,
+   "w": 20,
+   "h": 20,
+   "hit": true,
+   "other": "<input type=\"checkbox\" data-opt=\"reduced\" style=\"\">"
+  },
+  {
+   "name": "mute",
+   "x": 328,
+   "y": 541.265625,
+   "w": 20,
+   "h": 20,
+   "hit": true,
+   "other": "<input type=\"checkbox\" data-opt=\"mute\" style=\"\">"
+  },
+  {
+   "name": "shake",
+   "x": 328,
+   "y": 587.265625,
+   "w": 20,
+   "h": 20,
+   "hit": true,
+   "other": "<input type=\"checkbox\" data-opt=\"shake\" checked=\"\" style=\"\">"
+  },
+  {
+   "name": "assist",
+   "x": 328,
+   "y": 633.265625,
+   "w": 20,
+   "h": 20,
+   "hit": true,
+   "other": "<input type=\"checkbox\" data-opt=\"assist\" checked=\"\" style=\"\">"
+  },
+  {
+   "name": "diagnose9",
+   "x": 39,
+   "y": 742.203125,
+   "w": 312,
+   "h": 48,
+   "hit": true,
+   "other": "<button class=\"btn\" data-do=\"diagnose9\">下载画面诊断 · 不含存档</button>"
+  },
+  {
+   "name": "back",
+   "x": 39,
+   "y": 800.203125,
+   "w": 312,
+   "h": 48,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  }
+ ]
+}

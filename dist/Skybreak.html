@@ -21204,8 +21204,8 @@ function begin9(mode,opts){
       if(flights.length)rounds(dt)
     }
     m.rules(dt);
-    m.door=null;
-    if(!me.dead&&m.live&&!me.air&&!s.driver){
+    if(!wide)m.door=null;
+    if(!wide&&!me.dead&&m.live&&!me.air&&!s.driver){
       const d=m.world.doors.find(d=>range(d.b,p.pos)<2.6&&p.pos.y<2);
       m.door=d;
       if(d&&input.use&&!m.used&&!m.held)m.world.action(d)
@@ -21245,7 +21245,17 @@ function begin9(mode,opts){
 function sound9(m,u,o,r,kind){
   u.loud=s.time;u.sound=r;
   u.pulse={id:++m.soundSerial,actor:u.id,life:u.life,at:s.time,pos:point9(round(o.x/4)*4,round(o.z/4)*4),r,kind};
-  m.sounds.push(u.pulse);
+  // Freeze hearing while the sound exists. 32 listeners fit in a bitset.
+  // A wall lowers confidence, without cutting the legal hearing radius.
+  const a=u.pulse,radius=r*(1-s.climate.rain*.4);
+  a.listeners=a.muffled=0;
+  for(const v of m.players){
+    if(!v.id||v.dead||v.air||v.side===u.side||range(o,v.pos)>=radius)continue;
+    const bit=1<<v.id;
+    a.listeners|=bit;
+    if(!lineOfFire(u.actor.pos,v.actor.pos))a.muffled|=bit
+  }
+  m.sounds.push(a);
   // Retain one slow (540 + 44 ms) scan plus one 50 ms brain tick.
   while(m.sounds.length>128||s.time-m.sounds[0].at>.66)m.sounds.shift()
 }
@@ -21283,9 +21293,9 @@ function sense9(m,u,rand){
       if(a.id<=u.heard||s.time-a.at>.66)continue;
       const v=m.players[a.actor];
       if(v.side===u.side||v.life!==a.life||v.dead)continue;
-      if(range(a.pos,u.pos)<a.r*(1-s.climate.rain*.4)){
+      if(!u.dead&&!u.air&&(a.listeners&(1<<u.id))){
         m.audit?.('heard',u,a.id,a.kind,a.pos.toArray(),a.at);
-        clue9(m,u,a.pos,a.kind,.46,2.5,a.at)
+        clue9(m,u,a.pos,a.kind,(a.muffled&(1<<u.id))?.32:.46,2.5,a.at)
       }
     }
     u.heard=m.soundSerial
@@ -21334,7 +21344,7 @@ function think9(m,u,dt){
       if(m.wide){
         let need=u.mag;
         for(const [i,o] of u.bag.entries())if(o?.key===caliber(u.weapon)&&need){const n=min(need,o.n);need-=n;o.n-=n;if(!o.n)u.bag[i]=null}
-        (u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag
+        (u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;m.weigh(u)
       }
     }
   }
@@ -21351,7 +21361,7 @@ function think9(m,u,dt){
         const vel=axis.clone().add(new V(rand()-.5,rand()-.5,rand()-.5).multiplyScalar(spread)).normalize().multiplyScalar(weaponSpec[u.weapon].speed);
         flights.push({pos:origin.clone(),out:origin,vel,d:0,power:1,shot,tracer:i===0&&proximity<80,assist:false})
       }
-      u.mag--;if(m.wide)(u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;u.fireAt=s.time+max(.13,60/(g.rpm||dialRPM(g)))+(u.mag%4?0:.31);e.flash=.11;
+      u.mag--;if(m.wide){(u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;m.weigh(u)}u.fireAt=s.time+max(.13,60/(g.rpm||dialRPM(g)))+(u.mag%4?0:.31);e.flash=.11;
       u.lastFire=s.time;sound9(m,u,u.pos,g.noise,'shot');if(proximity<38)Sound.cue('enemyRifle',pan(e.pos))
     }
   }
@@ -22319,7 +22329,7 @@ function royale9(m){
   const from=point9(-305,-74+148*rnd(31,135),136),to=point9(305,-85+170*rnd(33,135),136);
   const sites=[],deaths=[],places=[],zones=[],drops=[],circle={x:0,z:0,r:455};
   Object.assign(m,{stage:-1,phase:'flight',deadline:m.format.clock,dps:0,inside:0,flight:[from,to],live:true,sites,drops,circle,
-    rules,goal,jump,death,art,take,discard,fallback,zone,report:()=>({map:'mist',n:m.n,rank:me.rank||0,lived:round(me.time??s.time),inside:m.inside,zones,places})});
+    rules,goal,jump,death,art,take,discard,fallback,zone,weigh,report:()=>({map:'mist',n:m.n,rank:me.rank||0,lived:round(me.time??s.time),inside:m.inside,zones,places})});
   function open(o){
     const q=nav.nearest(o,1);
     return q&&ceiling(q,1)===Infinity&&abs(q.x)<307&&abs(q.z)<307&&!(q.x>145&&q.x<216)?q:null
@@ -22399,28 +22409,56 @@ function royale9(m){
     })?' · 超重':q.items.length&&q.items.every(o=>!o.mods&&!def(o).max&&!applyBag(G.bag.slice(),o))?' · 已满':'';
     q.label=lead+' · '+(g?(old?(keep?'留 '+def(old).name+' / 跳过 ':def(old).name+' → '):'')+def(g).name+' '+g.rounds+'+'+
       (reserveOf(caliber(def(g).gun),q.items)+reserveOf(caliber(def(g).gun))):q.items.slice(0,2).map(o=>def(o).name+(def(o).max?' '+o.hp:' ×'+o.n)).join(' / '))+
-      (m.options?.length>1?' · G 切换':old&&g?' · B 选择':'')+blocked
+      (m.targets?.length>1?' · G 切换':old&&g?' · B 选择':'')+blocked
   }
   function nearbyLoot(){
     const facing=q=>{const x=q.pos.x-p.pos.x,z=q.pos.z-p.pos.z;return (x*sin(p.yaw)-z*cos(p.yaw))/max(.01,hypot(x,z))};
     const score=q=>range(q.pos,p.pos)-1.8*facing(q);
     m.options=sites.filter(q=>range(q.pos,p.pos)<2.9&&reachable(me,q)).sort((a,b)=>score(a)-score(b));
-    m.near=m.options.includes(m.chosen)?m.chosen:m.options[0];
-    if(m.near!==m.chosen)m.chosen=null;
+    // Test the near face, not the centre behind the closed shutter.
+    const gate=w.doors.find(({b})=>{
+      if(p.pos.y>=2||range(b,p.pos)>=2.6)return false;
+      const face=b.z+Math.sign(p.eye.z-b.z)*(b.d+.03);
+      return lineOfFire(p.eye,point9(clamp(p.eye.x,b.x-b.w+.04,b.x+b.w-.04),face,clamp(p.eye.y,.25,b.h-.1)))
+    });
+    m.targets=m.options.slice();
+    if(gate){
+      const b=gate.b,dz=b.z-p.eye.z,d=-dz/cos(p.yaw);
+      const hit=d>=0&&abs(p.eye.x+d*sin(p.yaw)-b.x)<=b.w+.04&&p.eye.y+d*Math.tan(p.pitch)>.28;
+      if(hit&&p.pitch>-.52)m.targets.unshift(gate);else m.targets.push(gate)
+    }
+    if(!m.targets.includes(m.chosen))m.chosen=null;
+    const target=m.chosen||m.targets[0];
+    m.door=gate;
+    m.near=target===gate?null:target;
     if(m.near)describe(m.near)
   }
   m.cycle=()=>{
+    if(me.dead||me.air||s.driver||s.board)return;
     nearbyLoot();
-    if(!m.options.length)return;
-    m.chosen=m.options[(m.options.indexOf(m.near)+1)%m.options.length];
+    if(m.targets.length<2)return;
+    m.chosen=m.targets[(m.targets.indexOf(m.near||m.door)+1)%m.targets.length];
     nearbyLoot()
   };
+  m.openLoot=()=>{
+    nearbyLoot();
+    if(!m.near&&m.options.length){m.chosen=m.options[0];nearbyLoot()}
+  };
+  function weigh(u){
+    const prev=u.drag;
+    u.kg=burden('kg',u.bag,u.slots);
+    u.drag=[1,.95,.86,.72][u.kg>32?3:u.kg>24?2:u.kg>16?1:0];
+    if(prev&&prev!==u.drag){
+      if(Number.isFinite(u.zoneEta))u.zoneEta*=prev/u.drag;
+      u.checkRoute=0;u.plan=0
+    }
+  }
   function pack(u){
     const a=u.slots;
     if(u===me){refreshGear();return}
     const firearm=a.main||a.side;
     u.weapon=def(firearm).gun;u.stats=derive(u.weapon,configOf(firearm));u.mag=firearm.rounds;u.stock=reserveOf(caliber(u.weapon),u.bag);
-    u.kg=burden('kg',u.bag,u.slots);u.drag=[1,.95,.86,.72][u.kg>32?3:u.kg>24?2:u.kg>16?1:0]
+    weigh(u)
   }
   function reachable(u,q){
     return q.items.length&&range(u.pos,q.pos)<2.9&&abs(q.pos.y-u.pos.y)<1.4&&lineOfFire(u.actor.pos,q.pos.clone().add(new V(0,.64,0)))
@@ -22469,7 +22507,7 @@ function royale9(m){
       // Keep only an empty view weapon for the renderer after possession transfers.
       G.bag=Array(18).fill(null);G.slots={side:makeItem('w14')};G.slots.side.rounds=0;G.active='side';refreshGear()
     }
-    u.slots={};u.bag=[]
+    u.slots={};u.bag=[];if(u.id)weigh(u)
     deaths.push(u);describe(q)
   }
   const plane=portArt.batch('airlift9',b=>{
@@ -22547,7 +22585,7 @@ function royale9(m){
       u.zoneEta=routeTime9(u.pos,path,4.48*(u.drag||1));
       u.checkRoute=s.time+5+rand()*2;u.zoneStage=m.stage;u.zoneRev=navVersion
     }
-    const travel=away>0?max(away/4.48,u.zoneEta||0):0;
+    const travel=away>0?max(away/(4.48*(u.drag||1)),u.zoneEta||0):0;
     const window=m.phase==='wait'?remaining-travel:away>0?0:Infinity;
     u.urgent=outside||away>0&&window<(threat?12:7);
     // Crossing a boundary can make the travel estimate zero in one step.
@@ -22641,7 +22679,7 @@ function royale9(m){
       if(u.air)descend(u,dt);
       if(u.id&&u.heal&&s.time>=u.heal){
         const o=u.bag[u.healing];
-        if(o&&def(o).kind==='med'){u.hp=u.actor.hp=max(u.hp,min(def(o).limit,u.hp+def(o).amount));if(!--o.n)u.bag[u.healing]=null}
+        if(o&&def(o).kind==='med'){u.hp=u.actor.hp=max(u.hp,min(def(o).limit,u.hp+def(o).amount));if(!--o.n)u.bag[u.healing]=null;weigh(u)}
         u.heal=0
       }
     }
@@ -22657,12 +22695,16 @@ function royale9(m){
       for(const u of players)if(u.id&&!u.dead&&range(d.pos,u.pos)<112)u.searched=false
     }
     m.used=false;
-    if(me.dead||me.air||s.driver||s.board){m.near=m.chosen=null;m.check=0}
+    if(me.dead||me.air||s.driver||s.board){m.door=m.near=m.chosen=null;m.targets=m.options=[];m.check=0}
     else {
-      if(!m.check||s.time>=m.check||input.use&&!m.held){
+      if(!m.check||s.time>=m.check||input.use&&!m.held||m.door){
         m.check=s.time+.13;nearbyLoot()
       }
-      if(input.use&&!m.held&&m.near){m.used=true;take(me,m.near);m.check=0}
+      if(input.use&&!m.held&&(m.near||m.door)){
+        m.used=true;
+        if(m.near)take(me,m.near);else w.action(m.door);
+        m.check=0
+      }
     }
     if(deaths.length){
       const left=m.alive();
@@ -22705,7 +22747,7 @@ function brief9(){
   const wide=menuMode==='royale',fmt=formats[menuMode];
   sheet('brief9',fmt.name+'　 /　'+fmt.place,
     '<h4>OFFLINE　 ·　 '+(wide?'最后一人　/　单人自由混战':'断讯行动　/　5 对 5')+'</h4>'+
-    (wide?'<p>M 看航线、标点。空格离机，用 WASD 或摇杆调整滑翔方向，自动开伞。F 快取，G 切换近箱。B 选箱、保留主枪或主动换枪，橙架武器、蓝柜护甲、红柜救护、绿箱补弹，K 治疗。长按 O 上车，T 切换视角。圈外持续受伤。</p>':
+    (wide?'<p>M 看航线、标点。空格离机，用 WASD 或摇杆调整滑翔方向，自动开伞。F 快取，瞄门开关，低头取物，G 切换门或近箱。B 选箱、保留主枪或主动换枪，橙架武器、蓝柜护甲、红柜救护、绿箱补弹，K 治疗。长按 O 上车，T 切换视角。圈外持续受伤。</p>':
     '<p>4 局后换边，先到 5 分获胜。4 比 4 时再各攻一次。B 购买，G 放下干扰器，F 拾取。在标线内长按 F 部署 3 秒或靠近装置长按 5 秒解除。按住期间保持静止。</p><p>Z 仍为卧倒。数字 4 / 5 集合 A / B，6 固守，7 跟随。阵亡后按空格切换队友。</p>')+
     '<p>仅用局内装备。正式比赛正常结束计入档案，练习与填写种子的比赛不计成长。</p><div class="l9">'+
     fmt.people.map(n=>btn('deploy9-'+n,'正式 · '+n+' 人',true)).join('')+'</div><hr><div class="l9"><input id="seed9" maxlength="9" inputmode="numeric" placeholder="复试种子（可选）">'+
@@ -22744,7 +22786,7 @@ function key9(code){
     return true
   }
   if(code==='KeyB'||code==='Tab'){
-    if(!m.wide)shop9(m);else if(!m.me.air&&!s.driver)bag9(m);
+    if(!m.wide)shop9(m);else if(!m.me.air&&!s.driver){m.openLoot();bag9(m)}
     return true
   }
   if(m.me.air){
@@ -22761,7 +22803,7 @@ function key9(code){
 }
 function controls9(m){
   const bar=document.createElement('div');bar.id='commands9';overlay.append(bar);
-  for(const [key,label] of [['KeyM','地图'],['KeyF','互动'],['KeyB',m.wide?'背包':'购买'],[m.wide?'Enter':'KeyG',m.wide?'结算':'交接']]){
+  for(const [key,label] of [['KeyM','地图'],['KeyF','互动'],['KeyB',m.wide?'背包':'购买'],[m.wide?'Enter':'KeyG',m.wide?'结算':'交接'],...(m.wide?[['KeyG','切换']]:[])]){
     const el=document.createElement('button');el.textContent=label;el.dataset.key=key;bar.append(el);
     // Opening a dialog on pointerdown lets the same tap hit its backdrop.
     if(key==='KeyF')pointer(el,()=>{
@@ -22908,7 +22950,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   if(me.dead){
     const v=m.follow();
     hint='观战 '+(v?.name||'等待')+'　空格切换　'+(wide?'#'+me.rank+' · Enter 结算':'下一回合重新出场')
-  }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门';
+  }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门'+(wide&&m.targets?.length>1?' · G 切换':'');
   if(hint)badge(hint,c,h*.69,amber,small?14:17);
   if(s.msgT&&s.msg!==hint&&!s.driver)badge(s.msg,c,vertical?h*.31:143);
   if(!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
@@ -22924,6 +22966,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   buttons[1].textContent=me.dead?'切换':me.air?'离机':'长按 F';
   buttons[2].hidden=!!(me.air||me.dead||s.driver);
   buttons[2].textContent=wide?'背包':phase==='buy'?'购买':'指令';
+  if(wide)buttons[4].hidden=!!(me.air||me.dead||s.driver||!(m.targets?.length>1));
   buttons[3].hidden=wide?!me.dead:q.owner!==me;
   if(touch())$('[data-touch=medicine]').hidden=!wide
 }

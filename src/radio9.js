@@ -2,7 +2,7 @@ function brief9(){
   const wide=menuMode==='royale',fmt=formats[menuMode];
   sheet('brief9',fmt.name+'　 /　'+fmt.place,
     '<h4>OFFLINE　 ·　 '+(wide?'最后一人　/　单人自由混战':'断讯行动　/　5 对 5')+'</h4>'+
-    (wide?'<p>M 看航线、标点。空格离机，用 WASD 或摇杆调整滑翔方向，自动开伞。F 快取，G 切换近箱。B 选箱、保留主枪或主动换枪，橙架武器、蓝柜护甲、红柜救护、绿箱补弹，K 治疗。长按 O 上车，T 切换视角。圈外持续受伤。</p>':
+    (wide?'<p>M 看航线、标点。空格离机，用 WASD 或摇杆调整滑翔方向，自动开伞。F 快取，瞄门开关，低头取物，G 切换门或近箱。B 选箱、保留主枪或主动换枪，橙架武器、蓝柜护甲、红柜救护、绿箱补弹，K 治疗。长按 O 上车，T 切换视角。圈外持续受伤。</p>':
     '<p>4 局后换边，先到 5 分获胜。4 比 4 时再各攻一次。B 购买，G 放下干扰器，F 拾取。在标线内长按 F 部署 3 秒或靠近装置长按 5 秒解除。按住期间保持静止。</p><p>Z 仍为卧倒。数字 4 / 5 集合 A / B，6 固守，7 跟随。阵亡后按空格切换队友。</p>')+
     '<p>仅用局内装备。正式比赛正常结束计入档案，练习与填写种子的比赛不计成长。</p><div class="l9">'+
     fmt.people.map(n=>btn('deploy9-'+n,'正式 · '+n+' 人',true)).join('')+'</div><hr><div class="l9"><input id="seed9" maxlength="9" inputmode="numeric" placeholder="复试种子（可选）">'+
@@ -41,7 +41,7 @@ function key9(code){
     return true
   }
   if(code==='KeyB'||code==='Tab'){
-    if(!m.wide)shop9(m);else if(!m.me.air&&!s.driver)bag9(m);
+    if(!m.wide)shop9(m);else if(!m.me.air&&!s.driver){m.openLoot();bag9(m)}
     return true
   }
   if(m.me.air){
@@ -58,7 +58,7 @@ function key9(code){
 }
 function controls9(m){
   const bar=document.createElement('div');bar.id='commands9';overlay.append(bar);
-  for(const [key,label] of [['KeyM','地图'],['KeyF','互动'],['KeyB',m.wide?'背包':'购买'],[m.wide?'Enter':'KeyG',m.wide?'结算':'交接']]){
+  for(const [key,label] of [['KeyM','地图'],['KeyF','互动'],['KeyB',m.wide?'背包':'购买'],[m.wide?'Enter':'KeyG',m.wide?'结算':'交接'],...(m.wide?[['KeyG','切换']]:[])]){
     const el=document.createElement('button');el.textContent=label;el.dataset.key=key;bar.append(el);
     // Opening a dialog on pointerdown lets the same tap hit its backdrop.
     if(key==='KeyF')pointer(el,()=>{
@@ -205,7 +205,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   if(me.dead){
     const v=m.follow();
     hint='观战 '+(v?.name||'等待')+'　空格切换　'+(wide?'#'+me.rank+' · Enter 结算':'下一回合重新出场')
-  }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门';
+  }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门'+(wide&&m.targets?.length>1?' · G 切换':'');
   if(hint)badge(hint,c,h*.69,amber,small?14:17);
   if(s.msgT&&s.msg!==hint&&!s.driver)badge(s.msg,c,vertical?h*.31:143);
   if(!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
@@ -221,6 +221,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   buttons[1].textContent=me.dead?'切换':me.air?'离机':'长按 F';
   buttons[2].hidden=!!(me.air||me.dead||s.driver);
   buttons[2].textContent=wide?'背包':phase==='buy'?'购买':'指令';
+  if(wide)buttons[4].hidden=!!(me.air||me.dead||s.driver||!(m.targets?.length>1));
   buttons[3].hidden=wide?!me.dead:q.owner!==me;
   if(touch())$('[data-touch=medicine]').hidden=!wide
 }

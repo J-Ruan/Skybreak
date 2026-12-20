@@ -126,8 +126,8 @@ function begin9(mode,opts){
       if(flights.length)rounds(dt)
     }
     m.rules(dt);
-    m.door=null;
-    if(!me.dead&&m.live&&!me.air&&!s.driver){
+    if(!wide)m.door=null;
+    if(!wide&&!me.dead&&m.live&&!me.air&&!s.driver){
       const d=m.world.doors.find(d=>range(d.b,p.pos)<2.6&&p.pos.y<2);
       m.door=d;
       if(d&&input.use&&!m.used&&!m.held)m.world.action(d)
@@ -167,7 +167,17 @@ function begin9(mode,opts){
 function sound9(m,u,o,r,kind){
   u.loud=s.time;u.sound=r;
   u.pulse={id:++m.soundSerial,actor:u.id,life:u.life,at:s.time,pos:point9(round(o.x/4)*4,round(o.z/4)*4),r,kind};
-  m.sounds.push(u.pulse);
+  // Freeze hearing while the sound exists. 32 listeners fit in a bitset.
+  // A wall lowers confidence, without cutting the legal hearing radius.
+  const a=u.pulse,radius=r*(1-s.climate.rain*.4);
+  a.listeners=a.muffled=0;
+  for(const v of m.players){
+    if(!v.id||v.dead||v.air||v.side===u.side||range(o,v.pos)>=radius)continue;
+    const bit=1<<v.id;
+    a.listeners|=bit;
+    if(!lineOfFire(u.actor.pos,v.actor.pos))a.muffled|=bit
+  }
+  m.sounds.push(a);
   // Retain one slow (540 + 44 ms) scan plus one 50 ms brain tick.
   while(m.sounds.length>128||s.time-m.sounds[0].at>.66)m.sounds.shift()
 }
@@ -205,9 +215,9 @@ function sense9(m,u,rand){
       if(a.id<=u.heard||s.time-a.at>.66)continue;
       const v=m.players[a.actor];
       if(v.side===u.side||v.life!==a.life||v.dead)continue;
-      if(range(a.pos,u.pos)<a.r*(1-s.climate.rain*.4)){
+      if(!u.dead&&!u.air&&(a.listeners&(1<<u.id))){
         m.audit?.('heard',u,a.id,a.kind,a.pos.toArray(),a.at);
-        clue9(m,u,a.pos,a.kind,.46,2.5,a.at)
+        clue9(m,u,a.pos,a.kind,(a.muffled&(1<<u.id))?.32:.46,2.5,a.at)
       }
     }
     u.heard=m.soundSerial
@@ -256,7 +266,7 @@ function think9(m,u,dt){
       if(m.wide){
         let need=u.mag;
         for(const [i,o] of u.bag.entries())if(o?.key===caliber(u.weapon)&&need){const n=min(need,o.n);need-=n;o.n-=n;if(!o.n)u.bag[i]=null}
-        (u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag
+        (u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;m.weigh(u)
       }
     }
   }
@@ -273,7 +283,7 @@ function think9(m,u,dt){
         const vel=axis.clone().add(new V(rand()-.5,rand()-.5,rand()-.5).multiplyScalar(spread)).normalize().multiplyScalar(weaponSpec[u.weapon].speed);
         flights.push({pos:origin.clone(),out:origin,vel,d:0,power:1,shot,tracer:i===0&&proximity<80,assist:false})
       }
-      u.mag--;if(m.wide)(u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;u.fireAt=s.time+max(.13,60/(g.rpm||dialRPM(g)))+(u.mag%4?0:.31);e.flash=.11;
+      u.mag--;if(m.wide){(u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;m.weigh(u)}u.fireAt=s.time+max(.13,60/(g.rpm||dialRPM(g)))+(u.mag%4?0:.31);e.flash=.11;
       u.lastFire=s.time;sound9(m,u,u.pos,g.noise,'shot');if(proximity<38)Sound.cue('enemyRifle',pan(e.pos))
     }
   }

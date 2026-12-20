@@ -1,22 +1,22 @@
 # Beta 5 · 地图与玩法评审
 
-当前游戏 [1143f86](https://github.com/J-Ruan/test1/commit/1143f86cf9d0535ba1a34c3ec4d724e8e5806537) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [玩法包双档数据](data/summary.json) · [回下载校验](remote.txt)
+当前游戏 [266d64e](https://github.com/J-Ruan/test1/commit/266d64e4e2101246c6586de314c9ea9928bed10f) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [玩法包双档数据](data/summary.json) · [回下载校验](remote.txt)
 
-[固定 ZIP](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.zip) · [固定 HTML](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/src)
+[固定 ZIP](https://github.com/J-Ruan/test1/raw/266d64e4e2101246c6586de314c9ea9928bed10f/dist/Skybreak.zip) · [固定 HTML](https://github.com/J-Ruan/test1/raw/266d64e4e2101246c6586de314c9ea9928bed10f/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/266d64e4e2101246c6586de314c9ea9928bed10f/src)
 
 [四项修订与实测](TACTICS.md) · [八地标与路线](MAP.md) · [连续输入逐局记录](RUNS.md) · [黑潮港三合约](PORT.md) · [室内外晴雨原图](views) · [离线回归](data/review)
 
 [逐项验收](checklist.csv) · [性能和原始帧](COST.md) · [连续清场与堆占用](STABILITY.md) · [复跑命令](RETEST.md) · [干净构建](clean.txt)
 
-**群岛帧耗修订**　[预热前后 150 帧、首帧耗时与复跑](WARM.md) · [静态场景逐像素检查](RENDER.md) · [前一版未过预算的逐项表](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/checklist.csv)
+**绘制修订**　[索引更新与额外爆破复测](STREAM.md) · [预热与 150 帧对照](WARM.md) · [静态几何修订](RENDER.md) · [六个机位晴雨双档](VIEWS.md)
 
-下载、四段影片、双档原图、最终同机性能、两组连续清场、六模式复跑和离线检查绑定 1143f86。a79515d 的布点、主动局、战术矩阵、港区收据与档案等保留原提交和哈希。之后两次游戏改动均为绘制修订。各项实际受测版本见逐项表。测试采用 Linux Chromium 和 SwiftShader，主动局使用脚本输入。实体手机、独显和本地文件协议直开待验。
+下载、四段影片、双档原图、两组连续清场、八场景性能和最终功能复跑绑定 266d64e。a79515d 的布点、主动局、战术矩阵、港区收据与档案等保留原提交和哈希。之后的三次游戏改动仅涉及渲染。逐项表列出实际受测版本。测试使用 Linux Chromium 和 SwiftShader。主动局为脚本输入，未在实体手机和独显上运行，未完成本地文件协议直开。
 
-[进圈折返与四场对照](ROTATION.md) · [过桥寻路和 WebGL 1](REPAIR.md) · [玩法包记录](data/final) · [静态绘制修订记录](data/render) · [最终包记录](data/warm) · [审片时间码](FILM.md)
+[进圈折返与四场对照](ROTATION.md) · [过桥寻路和 WebGL 1](REPAIR.md) · [玩法包记录](data/final) · [静态几何修订](data/render) · [预热修订](data/warm) · [最终包记录](data/stream) · [审片时间码](FILM.md)
 
-[四段实录的固定提交](https://github.com/J-Ruan/test1/commit/6c6a502261e1d2fd2e4db44c75c0f7e30c410a3d) 已从 GitHub 逐一回下载并核对 SHA-256。
+[四段实录的固定提交](https://github.com/J-Ruan/test1/commit/88b5faa8414f3bd3c036a58d7b7893b7c1e29991) 已从 GitHub 逐一回下载并核对 SHA-256。
 
-本次 77 项中，73 项通过，1 项失败，3 项待补验。B5-69 中的爆破仍超预算。共 18 对，逐项比率和原始帧见 [同机复测](COST.md)。每一对的波动见表末。
+本次 77 项中，73 项通过，1 项失败，3 项待补验。B5-69 未通过。32 人群岛和十人开局的 P95 分别上升 16.01% 和 10.92%，超出 10% 上限。主矩阵共 18 对，另测默认调度爆破 3 对。详见[逐帧计时](COST.md)和[附加试验](STREAM.md)。
 
 ## 如何试玩
 
@@ -44,12 +44,15 @@
 |[095735c](https://github.com/J-Ruan/test1/tree/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5)|538f08c 回归和 14 对性能原始帧，群岛 P95 超预算|
 |[1143f86](https://github.com/J-Ruan/test1/commit/1143f86cf9d0535ba1a34c3ec4d724e8e5806537)|提前准备群岛三种材质。修订前后完整 150 帧颜色缓冲相同|
 |[53d2118](https://github.com/J-Ruan/test1/commit/53d211806786a6f1b6a207ffb15f03616d1591a1)|更新下载入口和提交逐帧指纹|
+|[3bc47a8](https://github.com/J-Ruan/test1/tree/3bc47a887339f481ab85d059c222491f9cf54d86/docs/reports/beta-5)|1143f86 的完整记录，主矩阵 18 对，爆破 P95 超限|
+|[266d64e](https://github.com/J-Ruan/test1/commit/266d64e4e2101246c6586de314c9ea9928bed10f)|合并延迟更新，限制静态几何的索引写入范围。两场总计 300 帧画面与 1143f86 相同|
+|[bad26bb](https://github.com/J-Ruan/test1/commit/bad26bb80649ae042d9fe18691dd435d54281ee2)|固定包入口与两组 WebGL 更新明细|
 
-HTML 12,164,971 字节，比原件多 21,234 字节。ZIP 7,926,024 字节，比原件多 8,321 字节。固定游戏提交已从 GitHub 下载 HTML 与 ZIP，解压后逐字节比对。源树 git archive 干净重建也相同。
+HTML 12,165,713 字节，比原件多 21,976 字节。ZIP 7,926,293 字节，比原件多 8,590 字节。固定游戏提交已从 GitHub 下载 HTML 与 ZIP，解压后逐字节比对。源树 git archive 干净重建也相同。
 
 ```text
-d936954d7516913c12bb4c9f01cf5b654b6d57b15b98468eacd03ec2f061dd6c  Skybreak.html
-d42bfeaecd3452a06fe6919ca9d8b090da3e727405fcb7cbb10fd5d057fc87f6  Skybreak.zip
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4  Skybreak.html
+21ab7f9dd33c0621a0a7a75caaa573911442337a917251166d31bdb02a46c05a  Skybreak.zip
 ```
 
 ## 玩法与证据边界
@@ -58,12 +61,12 @@ d42bfeaecd3452a06fe6919ca9d8b090da3e727405fcb7cbb10fd5d057fc87f6  Skybreak.zip
 - **AI**　用公开风险、航线与个人偏好安排落点，未见容器不查内容，按近距核验、当前装备、已知威胁和公告圈打断搜索。见 [反序清空对照](data/bounds.json) 与 [首个卡窗样本](data/trials/stall.json)。实战占用、射击和消耗由游戏计算。持续受阻计数只覆盖检测器触发的情况。
 - **黑潮港**　加入与当前部署、任务物、条件站和背包同步的路线选择。任务奖励和经济规则未变。12 条轻重装脚本路线全部带任务品撤离，6 次常开、6 次条件。三合约经电力站另补 3 次，均成功。练习收益不入库。中途恢复、放弃、保险、溢出和重复结算另用受控账本实测。
 - **玩法包回归**　[核心脚本退出码](data/core/status.txt)、[分阶段回归](data/review/more.txt)、[六模式各两轮和十次仓库循环](data/review/modes.txt)、[经典换弹 24,060 个姿势](data/review/compare.txt)、[旧档](data/review/test_upgrade_b15.txt)。五组靶场损血仍为 0/0/1/2/4。低墙、八方向、原入口、基地、装备和静音等另留单项记录。结果区分历史资料、受控布置、脚本输入实跑、无输入模拟和设备待验，无真人操作或听感评分。
-- **画面与物理**　[晴雨室内外](views) 和 [正反向射击](views/surfaces.json) 使用受控场景。关门挡弹，开门畅通。玻璃先穿过并破碎，木板首发停弹，拆除后射线通过。台阶 0.40 米水平射线恰在踏面边界，首交约 2.645 米，有重力的 AKM 弹丸先碰前一阶，约 2.22 米。反向起点贴入结构且距离为零的两条记录不算有效反向证据。上层晴天浅色楼板偏亮。桥面本次取样未见原地面白线闪烁，未覆盖所有视角和驱动。
+- **画面与物理**　[晴雨室内外](VIEWS.md) 和 [正反向射击](views/surfaces.json) 使用受控场景。关门挡弹，开门畅通。玻璃先穿过并破碎，木板首发停弹，拆除后射线通过。台阶 0.40 米水平射线恰在踏面边界，首交约 2.645 米，有重力的 AKM 弹丸先碰前一阶，约 2.22 米。反向起点贴入结构且距离为零的两条记录不算有效反向证据。上层晴天浅色楼板偏亮。桥面本次取样未见原地面白线闪烁，未覆盖所有视角和驱动。
 
 ## 复测记录
 
-- [上一包点击超时](data/trials/pre-rotation/arcade-timeout.txt) 发生在并行运行多个浏览器时。点击街机按钮后等待页面响应超过 30 秒。[原版脚本单独复跑](data/trials/pre-rotation/arcade-alone.txt) 与 [玩法包功能回归](data/review/test_game.txt) 和 [最终包复跑](data/warm/game.txt) 分开列出。没有修改超时上限。
-- [原版代码与本次差异](https://github.com/J-Ruan/test1/compare/db843c7e35faf0baba6c2f1ec8efecb7c388d06a...1143f86cf9d0535ba1a34c3ec4d724e8e5806537) 包括合入任务资料、四项修订、地标与转移、港区路线、导航窗台、着色器兼容、无路检查、圈边行为、静态渲染和群岛材质预热。历史试玩链接仍指向各自原提交。
+- [上一包点击超时](data/trials/pre-rotation/arcade-timeout.txt) 发生在并行运行多个浏览器时。点击街机按钮后等待页面响应超过 30 秒。[原版脚本单独复跑](data/trials/pre-rotation/arcade-alone.txt) 与 [玩法包功能回归](data/review/test_game.txt) 和 [最终包复跑](data/stream/game.txt) 分开列出。没有修改超时上限。
+- [原版代码与本次差异](https://github.com/J-Ruan/test1/compare/db843c7e35faf0baba6c2f1ec8efecb7c388d06a...266d64e4e2101246c6586de314c9ea9928bed10f) 包括合入任务资料、四项修订、地标与转移、港区路线、导航窗台、着色器兼容、无路检查、圈边行为、静态渲染、群岛材质预热和索引分段更新。历史试玩链接仍指向各自原提交。
 
 ## 独立待验
 
@@ -71,7 +74,7 @@ d42bfeaecd3452a06fe6919ca9d8b090da3e727405fcb7cbb10fd5d057fc87f6  Skybreak.zip
 |---|---|
 |B5-71 实体手机|缺设备。实际横竖屏跑集镇开门、切箱、保枪和瞄射，双站余 5 秒及 8 秒长按触控，录下提示、触控与外放音效|
 |B5-72 独显|缺设备。记录显卡、驱动、分辨率和档位，跑十人开局与 32 人过桥，比较稳定帧时间和尾部，另请真人检查方位听感及操作|
-|B5-73 本地协议|从 ZIP 提取后 Chromium 导航 file:// 被策略 [ERR_BLOCKED_BY_ADMINISTRATOR](data/warm/local.txt) 拦截。请在允许本地文件的浏览器断网打开，入局跳伞并刷新。[离线内存路由](data/warm/offline.txt) 运行和刷新成功，单列结果|
+|B5-73 本地协议|从 ZIP 提取后 Chromium 导航 file:// 被策略 [ERR_BLOCKED_BY_ADMINISTRATOR](data/stream/local.txt) 拦截。请在允许本地文件的浏览器断网打开，入局跳伞并刷新。[离线内存路由](data/stream/offline.txt) 运行和刷新成功，单列结果|
 
 ## 首个试玩包 1b66c28
 

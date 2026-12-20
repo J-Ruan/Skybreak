@@ -7,6 +7,10 @@ with rig((640,360)) as (t,js,_):
  code=Path('tests/survive5.js').read_text()
  for n in [16,32]:
   for i,seed in enumerate([41,43,73,79,219,1001,1002,1003]):
+   # Supplemental pairs for two crossings left unresolved after the first retries.
+   if '--crosscheck' in sys.argv:
+    if (n,i) not in ((16,7),(32,4)):continue
+    seed=int(sys.argv[sys.argv.index('--crosscheck')+1])+i
    if '--pairs' in sys.argv:
     if n!=32 or i not in (0,4,6):continue
     seed=int(sys.argv[sys.argv.index('--pairs')+1])+i

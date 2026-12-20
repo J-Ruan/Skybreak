@@ -1,0 +1,107 @@
++ T=test-output/b7
++ D=docs/handoff/beta-7
++ git rev-parse HEAD origin/review origin/main origin/develop
+340d253dd5f7ebba99838fba15a75ab97ef5e91f
+3cde4952dd7bd0c3f186496744ddf5cad5331904
+4278b5cba6ad0766e3fb4ba006fa4d8a19002bc5
+4278b5cba6ad0766e3fb4ba006fa4d8a19002bc5
++ git merge-base --is-ancestor 3cde495 origin/review
++ git diff --exit-code 3cde495 origin/review
++ git diff --exit-code origin/review HEAD -- src assets dist tests build.py
++ git diff --exit-code afe97e0 HEAD -- src assets dist build.py
++ git rev-parse skybreak-beta-1 skybreak-beta-1-5
+af0ad12eec01a61124dac563fccb4cce5c139f5a
+d431824bc981975e90b5abc7b16db95399abd2f8
++ cd docs/handoff/beta-7
++ sha256sum -c SHA256SUMS
+FIXES.md: OK
+README.md: OK
+START.txt: OK
+TESTS.md: OK
+baseline/1366-base.jpg: OK
+baseline/1366-base.json: OK
+baseline/320-base.jpg: OK
+baseline/320-base.json: OK
+baseline/390-base.jpg: OK
+baseline/390-base.json: OK
+baseline/844-base.jpg: OK
+baseline/844-base.json: OK
+baseline/balance.json: OK
+baseline/doors.json: OK
+baseline/game.sha256: OK
+baseline/hearing.json: OK
+baseline/mix.json: OK
+baseline/mix.wav: OK
+baseline/priority.json: OK
+baseline/review.txt: OK
+baseline/stress.json: OK
+checklist.csv: OK
+hearing.py: OK
+layout.py: OK
+measure.py: OK
+priority.py: OK
++ curl -fsSL --retry 2 https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Kit.zip -o test-output/b7/kit.zip
++ cmp test-output/b7/kit.zip docs/handoff/Skybreak-Beta7-Kit.zip
++ sha256sum test-output/b7/kit.zip
+ab20e65093b513478afdfe11361699cb50f36c126b090fc4c4a4e8856ef3ed6d  test-output/b7/kit.zip
++ unzip -q test-output/b7/kit.zip -d test-output/b7/kit
++ cd test-output/b7/kit
++ sha256sum -c SHA256SUMS
+FIXES.md: OK
+README.md: OK
+START.txt: OK
+TESTS.md: OK
+baseline/1366-base.jpg: OK
+baseline/1366-base.json: OK
+baseline/320-base.jpg: OK
+baseline/320-base.json: OK
+baseline/390-base.jpg: OK
+baseline/390-base.json: OK
+baseline/844-base.jpg: OK
+baseline/844-base.json: OK
+baseline/balance.json: OK
+baseline/doors.json: OK
+baseline/game.sha256: OK
+baseline/hearing.json: OK
+baseline/mix.json: OK
+baseline/mix.wav: OK
+baseline/priority.json: OK
+baseline/review.txt: OK
+baseline/stress.json: OK
+checklist.csv: OK
+hearing.py: OK
+layout.py: OK
+measure.py: OK
+priority.py: OK
++ diff -qr docs/handoff/beta-7 test-output/b7/kit
+++ cat docs/handoff/beta-7/baseline/review.txt
++ sha=3cde4952dd7bd0c3f186496744ddf5cad5331904
++ bash test-output/b7/download 3cde4952dd7bd0c3f186496744ddf5cad5331904
+97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b  test-output/b7/download-3cde4952dd7bd0c3f186496744ddf5cad5331904/Skybreak.html
+361ce27c12d33e476346f64e071c57f2541381ef411bd5a31b7c22ad033e7ae0  test-output/b7/download-3cde4952dd7bd0c3f186496744ddf5cad5331904/Skybreak.zip
+Skybreak.html
+ZIP=HTML
++ for f in b4:db843c7 b5:987162c b6:3cde495
++ git show db843c7:dist/Skybreak.html
++ for f in b4:db843c7 b5:987162c b6:3cde495
++ git show 987162c:dist/Skybreak.html
++ for f in b4:db843c7 b5:987162c b6:3cde495
++ git show 3cde495:dist/Skybreak.html
++ cp test-output/b7/download-3cde4952dd7bd0c3f186496744ddf5cad5331904/Skybreak.html test-output/b7/download-3cde4952dd7bd0c3f186496744ddf5cad5331904/Skybreak.zip test-output/b7
+++ realpath docs/handoff/beta-7/baseline/game.sha256
++ hash=/workspace/b7/docs/handoff/beta-7/baseline/game.sha256
++ cd test-output/b7
++ sha256sum -c /workspace/b7/docs/handoff/beta-7/baseline/game.sha256
+Skybreak.html: OK
+Skybreak.zip: OK
++ cmp test-output/b7/Skybreak.html test-output/b7/b6.html
++ cmp test-output/b7/b6.html dist/Skybreak.html
++ python tests/verify.py
+PASS release hashes and offline archive
++ python build.py
+/workspace/b7/dist/Skybreak.html 13330923
++ git diff --exit-code -- dist
++ chromium --version
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
++ date -u
+Sun Dec 20 15:05:43 UTC 2026

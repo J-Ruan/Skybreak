@@ -45,16 +45,24 @@ function drawHUD(){
     }
     a.restore()
   }
-  const subtitle=Sound.subtitle();
-  if(subtitle){
-    const y=h-(mob?92:63),width=subtitle.length*15+34;
-    box(c-width*.5,y-13,width,26,'#06141ed9');box(c-width*.5,y-13,3,26,aqua);
-    text(subtitle,c,y,15,white,'center',true)
+  // Paint after mode-specific bars. On short screens leave a clear
+  // lane between the score/order header and the reticle.
+  function dispatchLine(){
+    const line=Sound.subtitle();
+    if(!line)return;
+    const urgent=Sound.urgent(),size=min(ceil(15/sc),floor((w-32)/line.length));
+    const y=s.match?min(b-46/max(sc,.63),vertical?h*.24:182):h*.34;
+    const width=line.length*size+24,height=size+14;
+    a.save();a.globalAlpha=1;
+    box(c-width*.5,y-height*.5,width,height,'#06141ef7');
+    box(c-width*.5,y-height*.5,4,height,urgent?'#ffa54b':aqua);
+    text(line,c,y,size,urgent?'#ffdfae':white,'center',true);
+    a.restore()
   }
   if(s.match){
     if(!s.driver&&!s.match.me.dead&&!s.match.me.air)reticle();
     hud9(s.match,{a,w,h,c,b,box,ring,text,project,vertical,mob});
-    a.restore();return
+    dispatchLine();a.restore();return
   }
   if(s.skill?.mark&&s.skill.life){
     const [mx,my,behind]=project(s.skill.mark);
@@ -222,7 +230,7 @@ function drawHUD(){
   }
   if(s.comboT&&s.combo>1)text('×'+s.combo+' 连破',vertical?w-25:xp-16,vertical?129:head+69,20,'#ffdf89','right',true,true);
   }
-  if(s.driver){a.restore();return}
+  if(s.driver){dispatchLine();a.restore();return}
   // Health, shield and energy.
   const y=h-31;
   a.save();a.translate(23,y);if(vertical)a.scale(.8,.8);
@@ -383,5 +391,6 @@ function drawHUD(){
       text(help,c,y-100,14,white,'center',true)
     }
   }
+  dispatchLine();
   a.restore()
 }

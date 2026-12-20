@@ -261,20 +261,33 @@ function battleMixer(engine,reports){
     }
     return voices.get(key)
   }
+  // Radio state belongs to the match. Audio nodes can disappear at any
+  // moment (mute, suspension, missing device) without revoking a message.
+  function silenceRadio(){
+    if(playing){
+      const {node,ev}=playing;
+      playing=null;node.onended=null;node.stop();node.disconnect();
+      reason(ev,'silenced')
+    }
+    for(const q of queue)q.audible=false
+  }
   function stopRadio(topic){
     queue=topic?queue.filter(q=>q.topic!==topic):[];
     if(!topic||caption?.topic===topic)caption=null;
     if(playing&&(!topic||playing.topic===topic)){
       const {node,ev}=playing;
-      node.onended=null;node.stop();node.disconnect();
-      reason(ev,'superseded');playing=null
+      playing=null;node.onended=null;node.stop();node.disconnect();
+      reason(ev,'superseded')
     }
+  }
+  function enabled(e){
+    return !!(e.voiceLevel&&online(e.ctx)&&manifest.data.book.gear.notify)
   }
   function begin(q,e){
     const {ctx,voice}=e;
-    const [line]=dispatch[q.key];
-    caption={text:line,topic:q.topic,until:s.time+max(1.8,dispatch[q.key][2]/16000)};
-    if(!e.voiceLevel||!online(ctx)||!manifest.data.book.gear.notify)return;
+    const [line,,samples]=dispatch[q.key];
+    caption={text:line,topic:q.topic,priority:q.priority,key:q.key,until:s.time+max(1.8,samples/16000+.09)};
+    if(!q.audible||!enabled(e))return;
     const node=ctx.createBufferSource();
     node.buffer=clip(q.key,ctx);node.connect(voice);
     const at=ctx.currentTime+(q.priority>=8?.01:.085);
@@ -282,19 +295,37 @@ function battleMixer(engine,reports){
     node.onended=()=>{node.disconnect();if(playing?.node===node)playing=null};
     node.start(at);log('dispatch',q.ev,{key:q.key,line,topic:q.topic,at})
   }
+  function advanceRadio(e){
+    if(playing&&!enabled(e))silenceRadio();
+    if(caption&&caption.until<=s.time){
+      caption=null;
+      if(playing)silenceRadio()
+    }
+    for(let i=queue.length-1;i>=0;i--){
+      const q=queue[i];
+      if(q.until<=s.time||q.clock<=(e.ctx?.currentTime||0)){
+        reason(q.ev,'expired');queue.splice(i,1)
+      }
+    }
+    if(!caption&&queue.length)begin(queue.shift(),e)
+  }
   function say(key,topic,priority=4){
     if(!Object.hasOwn(dispatch,key))return;
-    if((history.get(key)??-10)>s.time-.85&&(caption?.text===dispatch[key][0]||queue.some(q=>q.key===key)))return;
+    const e=engine();
+    advanceRadio(e);
+    if((history.get(key)??-10)>s.time-.85&&(caption?.key===key||queue.some(q=>q.key===key)))return;
     history.set(key,s.time);
     const ev=event('radio',p.eye,null,{key,topic,priority});
-    const e=engine(),q={ev,key,topic,priority,until:s.time+1.35,clock:(e.ctx?.currentTime||0)+1.35};
+    const q={ev,key,topic,priority,until:s.time+1.35,clock:(e.ctx?.currentTime||0)+1.35,audible:enabled(e)};
+    // A replacement on the same topic revokes the old state. Another
+    // topic can only preempt at equal or higher priority.
     stopRadio(topic);
-    if(playing&&playing.priority>priority){
+    if(caption&&caption.priority>priority){
       queue.push(q);queue.sort((a,b)=>b.priority-a.priority);
       if(queue.length>3)reason(queue.pop().ev,'radio-budget');
       return
     }
-    if(playing)stopRadio(playing.topic);
+    if(caption)stopRadio(caption.topic);
     begin(q,e)
   }
   function releaseBolt(){
@@ -308,11 +339,8 @@ function battleMixer(engine,reports){
   function reset(){cut();stopRadio();history.clear();sequence=0;takes.fill(0)}
   function update(){
     const e=engine(),ctx=e.ctx;
-    if(!online(ctx)){if(active.size||playing)reset();return}
-    while(!playing&&queue.length){
-      const q=queue.shift();
-      if(q.until<s.time||q.clock<ctx.currentTime)reason(q.ev,'expired');else begin(q,e)
-    }
+    if(caption||queue.length)advanceRadio(e);
+    if(!online(ctx)){if(active.size)cut();return}
     if(!active.size)return;
     const ear=listener(),now=ctx.currentTime;
     let far=3;
@@ -337,6 +365,7 @@ function battleMixer(engine,reports){
     return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,cut,reset,stats,audit,
-    subtitle:()=>caption&&caption.until>s.time?caption.text:''}
+  return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
+    subtitle:()=>caption&&caption.until>s.time?caption.text:'',
+    urgent:()=>!!(caption&&caption.until>s.time&&caption.priority>=8)}
 }

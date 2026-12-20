@@ -1344,20 +1344,33 @@ function battleMixer(engine,reports){
     }
     return voices.get(key)
   }
+  // Radio state belongs to the match. Audio nodes can disappear at any
+  // moment (mute, suspension, missing device) without revoking a message.
+  function silenceRadio(){
+    if(playing){
+      const {node,ev}=playing;
+      playing=null;node.onended=null;node.stop();node.disconnect();
+      reason(ev,'silenced')
+    }
+    for(const q of queue)q.audible=false
+  }
   function stopRadio(topic){
     queue=topic?queue.filter(q=>q.topic!==topic):[];
     if(!topic||caption?.topic===topic)caption=null;
     if(playing&&(!topic||playing.topic===topic)){
       const {node,ev}=playing;
-      node.onended=null;node.stop();node.disconnect();
-      reason(ev,'superseded');playing=null
+      playing=null;node.onended=null;node.stop();node.disconnect();
+      reason(ev,'superseded')
     }
+  }
+  function enabled(e){
+    return !!(e.voiceLevel&&online(e.ctx)&&manifest.data.book.gear.notify)
   }
   function begin(q,e){
     const {ctx,voice}=e;
-    const [line]=dispatch[q.key];
-    caption={text:line,topic:q.topic,until:s.time+max(1.8,dispatch[q.key][2]/16000)};
-    if(!e.voiceLevel||!online(ctx)||!manifest.data.book.gear.notify)return;
+    const [line,,samples]=dispatch[q.key];
+    caption={text:line,topic:q.topic,priority:q.priority,key:q.key,until:s.time+max(1.8,samples/16000+.09)};
+    if(!q.audible||!enabled(e))return;
     const node=ctx.createBufferSource();
     node.buffer=clip(q.key,ctx);node.connect(voice);
     const at=ctx.currentTime+(q.priority>=8?.01:.085);
@@ -1365,19 +1378,37 @@ function battleMixer(engine,reports){
     node.onended=()=>{node.disconnect();if(playing?.node===node)playing=null};
     node.start(at);log('dispatch',q.ev,{key:q.key,line,topic:q.topic,at})
   }
+  function advanceRadio(e){
+    if(playing&&!enabled(e))silenceRadio();
+    if(caption&&caption.until<=s.time){
+      caption=null;
+      if(playing)silenceRadio()
+    }
+    for(let i=queue.length-1;i>=0;i--){
+      const q=queue[i];
+      if(q.until<=s.time||q.clock<=(e.ctx?.currentTime||0)){
+        reason(q.ev,'expired');queue.splice(i,1)
+      }
+    }
+    if(!caption&&queue.length)begin(queue.shift(),e)
+  }
   function say(key,topic,priority=4){
     if(!Object.hasOwn(dispatch,key))return;
-    if((history.get(key)??-10)>s.time-.85&&(caption?.text===dispatch[key][0]||queue.some(q=>q.key===key)))return;
+    const e=engine();
+    advanceRadio(e);
+    if((history.get(key)??-10)>s.time-.85&&(caption?.key===key||queue.some(q=>q.key===key)))return;
     history.set(key,s.time);
     const ev=event('radio',p.eye,null,{key,topic,priority});
-    const e=engine(),q={ev,key,topic,priority,until:s.time+1.35,clock:(e.ctx?.currentTime||0)+1.35};
+    const q={ev,key,topic,priority,until:s.time+1.35,clock:(e.ctx?.currentTime||0)+1.35,audible:enabled(e)};
+    // A replacement on the same topic revokes the old state. Another
+    // topic can only preempt at equal or higher priority.
     stopRadio(topic);
-    if(playing&&playing.priority>priority){
+    if(caption&&caption.priority>priority){
       queue.push(q);queue.sort((a,b)=>b.priority-a.priority);
       if(queue.length>3)reason(queue.pop().ev,'radio-budget');
       return
     }
-    if(playing)stopRadio(playing.topic);
+    if(caption)stopRadio(caption.topic);
     begin(q,e)
   }
   function releaseBolt(){
@@ -1391,11 +1422,8 @@ function battleMixer(engine,reports){
   function reset(){cut();stopRadio();history.clear();sequence=0;takes.fill(0)}
   function update(){
     const e=engine(),ctx=e.ctx;
-    if(!online(ctx)){if(active.size||playing)reset();return}
-    while(!playing&&queue.length){
-      const q=queue.shift();
-      if(q.until<s.time||q.clock<ctx.currentTime)reason(q.ev,'expired');else begin(q,e)
-    }
+    if(caption||queue.length)advanceRadio(e);
+    if(!online(ctx)){if(active.size)cut();return}
     if(!active.size)return;
     const ear=listener(),now=ctx.currentTime;
     let far=3;
@@ -1420,8 +1448,9 @@ function battleMixer(engine,reports){
     return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,cut,reset,stats,audit,
-    subtitle:()=>caption&&caption.until>s.time?caption.text:''}
+  return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
+    subtitle:()=>caption&&caption.until>s.time?caption.text:'',
+    urgent:()=>!!(caption&&caption.until>s.time&&caption.priority>=8)}
 }
 
 </script>
@@ -1784,8 +1813,9 @@ function battleMixer(engine,reports){
     const clip=note(space[6],id,ctx.currentTime,level,rate);
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
-  function quiet(){
-    field.reset();stopNotes();hush();
+  function quiet(keepText=false){
+    if(keepText){field.cut();field.silenceRadio()}else field.reset();
+    stopNotes();hush();
     for(const k of Object.keys(last))delete last[k];
     nextBeat=nextBreath=0;
     if(ctx){
@@ -1935,8 +1965,8 @@ function battleMixer(engine,reports){
     if(!ctx)return;
     if(!fxLevel){field.cut();stopNotes('fx');clips.clear()}
     if(!musicLevel)stopNotes('score');
-    if(!voiceLevel){hush();field.stopRadio();stopNotes('voice')}
-    if(!(fxLevel||musicLevel||voiceLevel))quiet();
+    if(!voiceLevel){hush();field.silenceRadio();stopNotes('voice')}
+    if(!(fxLevel||musicLevel||voiceLevel))quiet(true);
     const adjust=(param,value)=>{
       param.cancelScheduledValues(ctx.currentTime);
       glide(param,value,.008)
@@ -1948,7 +1978,7 @@ function battleMixer(engine,reports){
     adjust(output.gain,+(!!(fxLevel||musicLevel||voiceLevel)&&!document.hidden))
   }
   function visibility(){
-    if(document.hidden)quiet();
+    if(document.hidden)quiet(true);
     if(output)glide(output.gain,+(!!(fxLevel||musicLevel||voiceLevel)&&!document.hidden),.006)
   }
   // Movement can advance in several simulation steps per displayed frame.
@@ -1959,7 +1989,7 @@ function battleMixer(engine,reports){
     hold=unit(held);
   }
   function tick(dt, playing, wave, move, run, health) {
-    if(!ctx||document.hidden)return;field.update();if(!usable())return;mixPort(playing);
+    if(document.hidden)return;field.update();if(!usable())return;mixPort(playing);
     const now = ctx.currentTime;
     const w = max(1,min(5,floor(wave||1))), v = unit(move || 0);
     if (active !== !!playing || previousWave!==w) {
@@ -14761,16 +14791,24 @@ function drawHUD(){
     }
     a.restore()
   }
-  const subtitle=Sound.subtitle();
-  if(subtitle){
-    const y=h-(mob?92:63),width=subtitle.length*15+34;
-    box(c-width*.5,y-13,width,26,'#06141ed9');box(c-width*.5,y-13,3,26,aqua);
-    text(subtitle,c,y,15,white,'center',true)
+  // Paint after mode-specific bars. On short screens leave a clear
+  // lane between the score/order header and the reticle.
+  function dispatchLine(){
+    const line=Sound.subtitle();
+    if(!line)return;
+    const urgent=Sound.urgent(),size=min(ceil(15/sc),floor((w-32)/line.length));
+    const y=s.match?min(b-46/max(sc,.63),vertical?h*.24:182):h*.34;
+    const width=line.length*size+24,height=size+14;
+    a.save();a.globalAlpha=1;
+    box(c-width*.5,y-height*.5,width,height,'#06141ef7');
+    box(c-width*.5,y-height*.5,4,height,urgent?'#ffa54b':aqua);
+    text(line,c,y,size,urgent?'#ffdfae':white,'center',true);
+    a.restore()
   }
   if(s.match){
     if(!s.driver&&!s.match.me.dead&&!s.match.me.air)reticle();
     hud9(s.match,{a,w,h,c,b,box,ring,text,project,vertical,mob});
-    a.restore();return
+    dispatchLine();a.restore();return
   }
   if(s.skill?.mark&&s.skill.life){
     const [mx,my,behind]=project(s.skill.mark);
@@ -14938,7 +14976,7 @@ function drawHUD(){
   }
   if(s.comboT&&s.combo>1)text('×'+s.combo+' 连破',vertical?w-25:xp-16,vertical?129:head+69,20,'#ffdf89','right',true,true);
   }
-  if(s.driver){a.restore();return}
+  if(s.driver){dispatchLine();a.restore();return}
   // Health, shield and energy.
   const y=h-31;
   a.save();a.translate(23,y);if(vertical)a.scale(.8,.8);
@@ -15099,6 +15137,7 @@ function drawHUD(){
       text(help,c,y-100,14,white,'center',true)
     }
   }
+  dispatchLine();
   a.restore()
 }
 
@@ -23599,7 +23638,7 @@ function back(){
     if(returnTo==='pause')openScreen('pause');else home()
   }else if(panel==='error')home()
 }
-function pause(){if(state==='play'){Sound.quiet();resetInput();openScreen('pause')}}
+function pause(){if(state==='play'){Sound.quiet(true);resetInput();openScreen('pause')}}
 let preparing;
 async function prepare(){
   if(live)return;

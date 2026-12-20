@@ -356,8 +356,9 @@
     const clip=note(space[6],id,ctx.currentTime,level,rate);
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
-  function quiet(){
-    field.reset();stopNotes();hush();
+  function quiet(keepText=false){
+    if(keepText){field.cut();field.silenceRadio()}else field.reset();
+    stopNotes();hush();
     for(const k of Object.keys(last))delete last[k];
     nextBeat=nextBreath=0;
     if(ctx){
@@ -507,8 +508,8 @@
     if(!ctx)return;
     if(!fxLevel){field.cut();stopNotes('fx');clips.clear()}
     if(!musicLevel)stopNotes('score');
-    if(!voiceLevel){hush();field.stopRadio();stopNotes('voice')}
-    if(!(fxLevel||musicLevel||voiceLevel))quiet();
+    if(!voiceLevel){hush();field.silenceRadio();stopNotes('voice')}
+    if(!(fxLevel||musicLevel||voiceLevel))quiet(true);
     const adjust=(param,value)=>{
       param.cancelScheduledValues(ctx.currentTime);
       glide(param,value,.008)
@@ -520,7 +521,7 @@
     adjust(output.gain,+(!!(fxLevel||musicLevel||voiceLevel)&&!document.hidden))
   }
   function visibility(){
-    if(document.hidden)quiet();
+    if(document.hidden)quiet(true);
     if(output)glide(output.gain,+(!!(fxLevel||musicLevel||voiceLevel)&&!document.hidden),.006)
   }
   // Movement can advance in several simulation steps per displayed frame.
@@ -531,7 +532,7 @@
     hold=unit(held);
   }
   function tick(dt, playing, wave, move, run, health) {
-    if(!ctx||document.hidden)return;field.update();if(!usable())return;mixPort(playing);
+    if(document.hidden)return;field.update();if(!usable())return;mixPort(playing);
     const now = ctx.currentTime;
     const w = max(1,min(5,floor(wave||1))), v = unit(move || 0);
     if (active !== !!playing || previousWave!==w) {

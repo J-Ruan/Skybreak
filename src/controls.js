@@ -132,7 +132,7 @@ function back(){
     if(returnTo==='pause')openScreen('pause');else home()
   }else if(panel==='error')home()
 }
-function pause(){if(state==='play'){Sound.quiet();resetInput();openScreen('pause')}}
+function pause(){if(state==='play'){Sound.quiet(true);resetInput();openScreen('pause')}}
 let preparing;
 async function prepare(){
   if(live)return;

@@ -1,0 +1,432 @@
+{
+ "html": "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b",
+ "size": [
+  844,
+  390
+ ],
+ "boxes": [
+  {
+   "name": "base",
+   "x": 23.625,
+   "y": 0,
+   "w": 34.625,
+   "h": 41.890625,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "roles",
+   "x": 61,
+   "y": 0,
+   "w": 34.625,
+   "h": 41.890625,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "armory",
+   "x": 98.375,
+   "y": 0,
+   "w": 47.328125,
+   "h": 41.890625,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "store",
+   "x": 148.453125,
+   "y": 0,
+   "w": 34.625,
+   "h": 41.890625,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "shop",
+   "x": 185.828125,
+   "y": 0,
+   "w": 34.625,
+   "h": 41.890625,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "archive",
+   "x": 223.203125,
+   "y": 0,
+   "w": 63.75,
+   "h": 41.890625,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "静音",
+   "x": 703.34375,
+   "y": 8.28125,
+   "w": 25.3125,
+   "h": 25.3125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "全屏",
+   "x": 733.484375,
+   "y": 8.28125,
+   "w": 25.3125,
+   "h": 25.3125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "操作指南",
+   "x": 761.546875,
+   "y": 7.4375,
+   "w": 27,
+   "h": 27,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "游戏设置",
+   "x": 793.375,
+   "y": 7.4375,
+   "w": 27,
+   "h": 27,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "mode-raid",
+   "x": 575.625,
+   "y": 48.7421875,
+   "w": 244.75,
+   "h": 34.703125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "mode-team",
+   "x": 575.625,
+   "y": 87.4453125,
+   "w": 244.75,
+   "h": 34.703125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "mode-range",
+   "x": 575.625,
+   "y": 126.1484375,
+   "w": 244.75,
+   "h": 34.703125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "mode-classic",
+   "x": 575.625,
+   "y": 164.8515625,
+   "w": 244.75,
+   "h": 34.703125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "mode-defuse",
+   "x": 575.625,
+   "y": 203.5546875,
+   "w": 244.75,
+   "h": 34.703125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "mode-royale",
+   "x": 575.625,
+   "y": 242.2578125,
+   "w": 244.75,
+   "h": 34.703125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "降低难度",
+   "x": 684.703125,
+   "y": 280.8203125,
+   "w": 27.71875,
+   "h": 26.125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "提高难度",
+   "x": 735.1875,
+   "y": 280.8203125,
+   "w": 27.71875,
+   "h": 26.125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "start",
+   "x": 577.247314453125,
+   "y": 315.3984375,
+   "w": 241.50537109375,
+   "h": 39,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "weapon",
+   "x": 32.125,
+   "y": 190.3359375,
+   "w": 196,
+   "h": 38.21875,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "armor",
+   "x": 32.125,
+   "y": 248.8984375,
+   "w": 116.3125,
+   "h": 18.6875,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "optic",
+   "x": 32.125,
+   "y": 267.5859375,
+   "w": 42.53125,
+   "h": 18.6875,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "d7:fold",
+   "x": 28.625,
+   "y": 301.1796875,
+   "w": 101.84375,
+   "h": 24.125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "d7:open:1",
+   "x": 133.296875,
+   "y": 301.1796875,
+   "w": 36.03125,
+   "h": 24.125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "d7:start:1",
+   "x": 28.625,
+   "y": 327.6484375,
+   "w": 60.875,
+   "h": 24.125,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "turn",
+   "x": 337.4765625,
+   "y": 330.078125,
+   "w": 46.5625,
+   "h": 22.875,
+   "hit": false,
+   "other": "<label class=\"row\">闪电强度<select data-opt=\"flash\"><option value=\"weak\">弱闪</option><opti"
+  },
+  {
+   "name": "inspect",
+   "x": 387.6640625,
+   "y": 330.078125,
+   "w": 37.203125,
+   "h": 22.875,
+   "hit": false,
+   "other": "<label class=\"row\">闪电强度<select data-opt=\"flash\"><option value=\"weak\">弱闪</option><opti"
+  },
+  {
+   "name": "portrait",
+   "x": 428.4921875,
+   "y": 330.078125,
+   "w": 37.203125,
+   "h": 22.875,
+   "hit": false,
+   "other": "<label class=\"row\">闪电强度<select data-opt=\"flash\"><option value=\"weak\">弱闪</option><opti"
+  },
+  {
+   "name": "reset",
+   "x": 469.3203125,
+   "y": 330.078125,
+   "w": 37.203125,
+   "h": 22.875,
+   "hit": false,
+   "other": "<label class=\"row\">闪电强度<select data-opt=\"flash\"><option value=\"weak\">弱闪</option><opti"
+  },
+  {
+   "name": "report",
+   "x": 23.625,
+   "y": 363.46875,
+   "w": 110.5625,
+   "h": 22.875,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "inbox",
+   "x": 145.1875,
+   "y": 363.46875,
+   "w": 42.375,
+   "h": 22.875,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "motion",
+   "x": 776.375,
+   "y": 363.46875,
+   "w": 44,
+   "h": 22.875,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "返回",
+   "x": 593,
+   "y": 25.59375,
+   "w": 36,
+   "h": 36,
+   "hit": true,
+   "other": "<use href=\"#close\"></use>"
+  },
+  {
+   "name": "primary",
+   "x": 467,
+   "y": 72.59375,
+   "w": 163,
+   "h": 35,
+   "hit": true,
+   "other": "<select data-opt=\"primary\"><option value=\"0\" selected=\"\">P90 · 冲锋枪</option><option va"
+  },
+  {
+   "name": "sensitivity",
+   "x": 499,
+   "y": 118.09375,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0.25\" max=\"2.5\" step=\".05\" data-opt=\"sensitivity\" value=\"1\" "
+  },
+  {
+   "name": "music",
+   "x": 499,
+   "y": 154.09375,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"music\" value=\"0.48\" style=\"\""
+  },
+  {
+   "name": "fx",
+   "x": 499,
+   "y": 190.09375,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"fx\" value=\"0.85\" style=\"\">"
+  },
+  {
+   "name": "voice",
+   "x": 499,
+   "y": 226.09375,
+   "w": 129,
+   "h": 16,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"voice\" value=\"0.85\" style=\"\""
+  },
+  {
+   "name": "dynamics",
+   "x": 513,
+   "y": 252.59375,
+   "w": 117,
+   "h": 35,
+   "hit": true,
+   "other": "<select data-opt=\"dynamics\"><option value=\"field\" selected=\"\">战场 · 标准</option><option"
+  },
+  {
+   "name": "quality",
+   "x": 487,
+   "y": 288.59375,
+   "w": 143,
+   "h": 35,
+   "hit": true,
+   "other": "<select data-opt=\"quality\"><option value=\"auto\" selected=\"\">自动</option><option value="
+  },
+  {
+   "name": "flash",
+   "x": 557,
+   "y": 324.59375,
+   "w": 73,
+   "h": 35,
+   "hit": true,
+   "other": "<select data-opt=\"flash\"><option value=\"weak\">弱闪</option><option value=\"off\">关闭</opti"
+  },
+  {
+   "name": "reduced",
+   "x": 607,
+   "y": 368.09375,
+   "w": 20,
+   "h": 20,
+   "hit": false,
+   "other": "<dialog id=\"modal\" data-screen=\"settings\" open=\"\"><div id=\"content\"><button class=\"cl"
+  },
+  {
+   "name": "mute",
+   "x": 607,
+   "y": 404.09375,
+   "w": 20,
+   "h": 20,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "shake",
+   "x": 607,
+   "y": 440.09375,
+   "w": 20,
+   "h": 20,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "assist",
+   "x": 607,
+   "y": 476.09375,
+   "w": 20,
+   "h": 20,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "diagnose9",
+   "x": 214,
+   "y": 555.8125,
+   "w": 416,
+   "h": 35,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "back",
+   "x": 214,
+   "y": 596.8125,
+   "w": 416,
+   "h": 35,
+   "hit": false,
+   "other": null
+  }
+ ]
+}

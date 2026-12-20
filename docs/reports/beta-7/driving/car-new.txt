@@ -1,0 +1,24 @@
+320 568 left ['pause over clock']
+320 568 right ['pause over clock']
+360 800 left []
+360 800 right []
+390 844 left []
+390 844 right []
+568 320 left ['KeyM bounds', 'KeyM over radar']
+568 320 right ['KeyM over radar']
+768 1024 left []
+768 1024 right []
+1280 720 left []
+1280 720 right []
+1366 768 left []
+1366 768 right []
+1920 1080 left []
+1920 1080 right []
+844 390 left ['KeyM over radar']
+844 390 right ['KeyM over radar']
+exit [False, 'walk', 0]
+Traceback (most recent call last):
+  File "/workspace/b7/tests/drive7.py", line 54, in <module>
+    assert not any(a['errors'] for a in data['views'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

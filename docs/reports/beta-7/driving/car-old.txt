@@ -1,0 +1,24 @@
+320 568 left ['pause over clock', 'ride over clock', 'KeyM over clock']
+320 568 right ['ride over clock', 'KeyM over clock']
+360 800 left ['ride over clock', 'KeyM over clock']
+360 800 right ['ride over clock', 'KeyM over clock']
+390 844 left ['pause over radar', 'ride over clock', 'KeyM over clock', 'KeyM over radar']
+390 844 right ['ride over clock', 'KeyM over clock']
+568 320 left ['pause over radar', 'ride over clock', 'KeyM over radar']
+568 320 right ['ride over clock', 'KeyM over radar']
+768 1024 left ['pause tap', 'pause over radar', 'ride over clock', 'KeyM over radar']
+768 1024 right ['ride over clock']
+1280 720 left ['pause tap', 'pause over radar', 'ride over clock', 'KeyM over radar']
+1280 720 right ['ride over clock', 'KeyM over radar']
+1366 768 left ['pause tap', 'pause over radar', 'ride over clock', 'KeyM over radar']
+1366 768 right ['ride over clock', 'KeyM over radar']
+1920 1080 left ['pause tap', 'pause over radar', 'ride over clock', 'KeyM over radar']
+1920 1080 right ['ride over clock', 'KeyM over radar']
+844 390 left ['pause over radar', 'ride over clock', 'KeyM over radar']
+844 390 right ['ride over clock', 'KeyM over radar']
+exit [False, 'walk', 0]
+Traceback (most recent call last):
+  File "/workspace/b7/tests/drive7.py", line 54, in <module>
+    assert not any(a['errors'] for a in data['views'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

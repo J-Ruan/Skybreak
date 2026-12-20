@@ -1,0 +1,20 @@
++ git rev-parse HEAD
+395748d90ad9a26ba9a3ebc52d17bee7eeed69b7
++ git diff --name-only 2389280 HEAD -- src assets dist build.py
+dist/SHA256SUMS
+dist/Skybreak.html
+dist/Skybreak.zip
+src/briefing.css
++ python -
+PASS single inline CSS replacement accounts for every changed byte
++ cd test-output/b7/rebuild-final
++ python build.py
+/workspace/b7/test-output/b7/rebuild-final/dist/Skybreak.html 13390089
++ python tests/verify.py
+PASS release hashes and offline archive
++ cd dist
++ sha256sum -c SHA256SUMS
+Skybreak.html: OK
+Skybreak.zip: OK
++ unzip -Z1 Skybreak.zip
+Skybreak.html

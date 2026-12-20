@@ -26,13 +26,13 @@ function royale9(m){
     m.stage=i;const [,,,dps]=cycles9[i],wait=m.n===16?round(cycles9[i][1]*.63):cycles9[i][1]+(i<4?20:0);
     m.dps=dps;m.origin={...circle};m.next=zone(circle,i);m.phase='wait';m.deadline+=wait;
     zones.push([round(s.time),m.next.x,m.next.z,m.next.r]);
-    notice('第 '+(i+1)+' 圈 · '+wait+' 秒后收缩');Sound.cue('alert')
+    Sound.say('route','zone',5);notice('第 '+(i+1)+' 圈 · '+wait+' 秒后收缩');Sound.cue('alert')
   }
   function updateZone(dt){
     if(m.stage<0&&s.time>=m.deadline-1e-7)announceZone(0);
     if(m.stage<0)return;
     const shrink=cycles9[m.stage][2];
-    if(m.phase==='wait'&&s.time>=m.deadline-1e-7){m.phase='closing';m.deadline+=shrink;notice('安全区正在收缩')}
+    if(m.phase==='wait'&&s.time>=m.deadline-1e-7){m.phase='closing';m.deadline+=shrink;notice('安全区正在收缩');Sound.say('close','zone',7)}
     if(m.phase==='closing'){
       const k=clamp(1-(m.deadline-s.time)/shrink);
       for(const a of ['x','z','r'])circle[a]=mix(m.origin[a],m.next[a],k);
@@ -164,6 +164,7 @@ function royale9(m){
     }
     q.items=spare;inspect(q);q.mesh.visible=!!q.id||!!spare.length;
     pack(u);
+    Sound.spot('loot',u.pos.clone().add(new V(0,.8,0)),'links',.25,1.28,u,60,!u.id);
     if(!u.id){m.chosen=null;describe(q);notice('拾取 '+got+' 件　·　'+G.kg.toFixed(1)+' kg');Sound.cue('ping')}
     return true
   }
@@ -355,13 +356,13 @@ function royale9(m){
       if(u.air)descend(u,dt);
       if(u.id&&u.heal&&s.time>=u.heal){
         const o=u.bag[u.healing];
-        if(o&&def(o).kind==='med'){u.hp=u.actor.hp=max(u.hp,min(def(o).limit,u.hp+def(o).amount));if(!--o.n)u.bag[u.healing]=null;weigh(u)}
+        if(o&&def(o).kind==='med'){Sound.spot('treatment',u.actor.pos,'cloth',.21,.81,u);u.hp=u.actor.hp=max(u.hp,min(def(o).limit,u.hp+def(o).amount));if(!--o.n)u.bag[u.healing]=null;weigh(u)}
         u.heal=0
       }
     }
     updateZone(dt);
     for(const [i,time] of (m.n===16?[87,195]:[114,272]).entries())if(s.time>=time&&drops.length===i){
-      const pos=nav.nearest(m.next,1);drops.push({pos,eta:s.time+15});announce('公共空投 · 15 秒后抵达')
+      const pos=nav.nearest(m.next,1);drops.push({pos,eta:s.time+15});announce('公共空投 · 15 秒后抵达','air','drop')
     }
     for(const d of drops)if(!d.cache&&s.time>=d.eta){
       d.cache=cache(d.pos,kit(true),'空投');

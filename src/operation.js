@@ -77,6 +77,7 @@ function begin9(mode,opts){
       if(!pure){cancelUse();Sound.cue('damage')}
     }
     if(u.hp)return;
+    if(!u.id)Sound.reset();
     m.audit?.('death',u,cause,k?.id);u.dead=true;u.deaths++;u.time=s.time;u.reason=cause;e.hidden=true;
     if(!u.id){
       p.aim=0;p.pitch=0;s.run.deaths++;resetInput();G.med=null;
@@ -152,7 +153,7 @@ function begin9(mode,opts){
   }
   function finish(result){
     if(m.ends)return;
-    m.ends=true;m.live=false;m.result=result;
+    Sound.reset();m.ends=true;m.live=false;m.result=result;
     const saved=m.saved=sortie.finish(result);
     if(!saved)return dossier.retry();
     finishPanel(format.name+' · '+result,results9(saved)+(saved.practice?'<p>练习 · 不计入档案</p>':dossier.summary(saved))+btn('menu','返回基地',true))
@@ -260,8 +261,9 @@ function think9(m,u,dt){
   const target=u.focus,aim=u.expire>s.time?u.memory:null;
   if(!u.mag&&u.stock){
     const g=u.stats;
-    if(!u.reload){u.reload=s.time+g.load;u.plan=0}
+    if(!u.reload){u.reload=s.time+g.load;u.plan=0;Sound.spot('reload',e.pos,'slide',.32,1,u)}
     if(u.reload<=s.time){
+      Sound.spot('ready',e.pos,'metal',.31,1.19,u);
       u.mag=min(g.mag,u.stock);u.stock-=u.mag;u.reload=0;
       if(m.wide){
         let need=u.mag;
@@ -284,7 +286,7 @@ function think9(m,u,dt){
         flights.push({pos:origin.clone(),out:origin,vel,d:0,power:1,shot,tracer:i===0&&proximity<80,assist:false})
       }
       u.mag--;if(m.wide){(u.weapon===14?u.slots.side:u.slots.main).rounds=u.mag;m.weigh(u)}u.fireAt=s.time+max(.13,60/(g.rpm||dialRPM(g)))+(u.mag%4?0:.31);e.flash=.11;
-      u.lastFire=s.time;sound9(m,u,u.pos,g.noise,'shot');if(proximity<38)Sound.cue('enemyRifle',pan(e.pos))
+      u.lastFire=s.time;sound9(m,u,u.pos,g.noise,'shot');Sound.fire(shot,origin,u)
     }
   }
   if(s.time>=u.plan||u.version!==navVersion&&(!m.wide||s.time>=u.replan)){
@@ -329,6 +331,7 @@ function think9(m,u,dt){
         m.audit?.('blocked',u,navVersion);u.blocked=0
       }
     }else u.blocked=0
+    Sound.stride(u,before,u.pos,dt);
     e.stride+=distance*2.33;
     if(u.loud<s.time-.4){sound9(m,u,u.pos,13,'step')}
   }

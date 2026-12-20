@@ -1,0 +1,311 @@
+// Player presentation only. No actor is followed after it emits a sound.
+// In particular, this layer never feeds line of sight, patrols or RNG.
+function battleMixer(engine,reports){
+  const dispatch=/*DISPATCH6*/,encoded='/*VOICE6*/';
+  const active=new Set(),recent=new Map(),voices=new Map(),events=new WeakMap();
+  const skipped=Object.create(null),takes=new Uint8Array(17);
+  let serial=0,peak=0,anchor,previous,playing,caption,sequence=0,queue=[],walk=new WeakMap();
+  let witness=null;
+  function audit(fn){witness=fn}
+  function log(type,ev,data){
+    if(witness)witness({type,id:ev.id,time:s.time,clock:engine().ctx?.currentTime,...data})
+  }
+  function reason(ev,why){
+    skipped[why]=(skipped[why]||0)+1;
+    log('discard',ev,{why})
+  }
+  function online(ctx){
+    return ctx&&(ctx.state==='running'||typeof ctx.startRendering==='function')&&!document.hidden
+  }
+  function listener(){
+    const m=s.match,u=m?.me.dead&&m.players[m.observe];
+    if(u&&!u.dead)return {at:new V(u.actor.pos.x,u.actor.base+1.65,u.actor.pos.z),yaw:-PI-u.actor.facing,observer:u.id};
+    if(s.driver&&camera)return {at:camera.position.clone(),yaw:-camera.rotation.y};
+    return {at:p.eye.clone(),yaw:p.yaw}
+  }
+  function event(kind,at,u,info){
+    const ev={id:++serial,kind,mode:s.mode,time:s.time,source:at.clone(),actor:u?.id??0,life:u?.life??0,...info};
+    if(witness)log('event',ev,{...ev,seed:s.match?.seed,source:at.toArray()});
+    return ev
+  }
+  // Step through the existing padded 8 m bins. Never treat a floor
+  // touching the emitter, or the struck face itself, as another wall.
+  function ray(a,b){
+    const dir=b.clone().sub(a),d=dir.length();
+    if(d<.12)return null;
+    dir.multiplyScalar(1/d);
+    const o=a.clone().addScaledVector(dir,.043);
+    for(let remain=d-.086;remain>0;remain-=4){
+      const hit=materialHit(o,dir,min(remain,4),null);
+      if(hit)return hit.wall.car?'car':hit.wall.floor?'floor':
+        hit.wall.shutter?'shutter':s.match&&!hit.wall.material?'concrete':hit.kind;
+      o.addScaledVector(dir,4)
+    }
+    return null
+  }
+  const damp={shutter:.79,glass:.31,wood:.55,car:.72,steel:.89,armor:.89,floor:.98,deck:.94,concrete:1};
+  function path(ev,ear){
+    const at=ear.at,o=ev.source,d=at.distanceTo(o);
+    const key=ev.actor+':'+ev.kind;
+    const old=recent.get(key);
+    if(old&&old.rev===navVersion&&s.time-old.time<.056&&s.time>=old.time&&
+       at.distanceToSquared(old.at)<.04&&o.distanceToSquared(old.o)<.04)return old;
+    const room=indoors(at),inside=ev.local?room:indoors(o);
+    let kind=null,loss=0,open=0;
+    if(!ev.local&&d>.12){
+      kind=ray(at,o);
+      loss=kind?(damp[kind]??.83):0;
+      if(d<55||kind){
+        // Short lateral apertures on both sides soften grazing intersections.
+        const offset=new V(o.z-at.z,0,at.x-o.x);
+        if(offset.lengthSq()<.001)offset.x=1;
+        offset.setLength(.37);
+        for(const k of [-1,1]){
+          const other=ray(at.clone().addScaledVector(offset,k),o.clone().addScaledVector(offset,k));
+          if(!other)open++;
+          loss+=other?(damp[other]??.83)*.21:0
+        }
+        loss-=kind?(damp[kind]??.83)*.42:0
+      }
+    }
+    const space=at.y<-.25?'tunnel':room?(s.match?'room':'hall'):
+      inside?'doorway':s.match?.wide?'field':'street';
+    const data={o,at,rev:navVersion,time:s.time,kind,loss,open,space};
+    if(recent.size>=96)recent.delete(recent.keys().next().value);
+    recent.set(key,data);
+    return data
+  }
+  function placement(ev,ear,route){
+    const v=ev.source.clone().sub(ear.at),d=ev.local?0:v.length();
+    const {loss,space,kind}=route;
+    const dx=cos(ear.yaw),dz=sin(ear.yaw);
+    const side=d?clamp((dx*v.x+dz*v.z)/d,-1,1):0;
+    const back=d?clamp((dx*v.z-dz*v.x)/d):0;
+    const up=d?clamp(v.y/d,-1,1):0;
+    const wet=s.climate?.rain||0;
+    const cutoff=clamp((ev.quiet?4400:13300)*exp(-2.84*loss-.74*back+.31*up-.32*abs(up)-.011*d-.13*wet),370,15600);
+    const gain=(1-.18*back)*(1-.13*abs(up))*exp(-1.42*loss-.002*d*wet)/(1+d/(ev.quiet?5:9));
+    return {d,pan:side*(.94-.21*loss),up,back,loss,kind,space,cutoff,gain}
+  }
+  function kill(v,why){
+    if(!active.delete(v))return;
+    v.src.onended=null;v.src.stop();v.src.disconnect();v.vol.disconnect();v.pan?.disconnect();v.filter?.disconnect();
+    if(why)reason(v.ev,why)
+  }
+  function schedule(t,now){
+    if(anchor==null||t<previous||now-anchor-t>.04||anchor+t-now>.14)anchor=now+.003-t;
+    previous=t;
+    return max(now,anchor+t)
+  }
+  function point(v,pos){
+    const {pan,cutoff,gain}=pos;
+    const update=(param,value)=>{
+      if(v.set)param.setTargetAtTime(value,v.src.context.currentTime,.017);
+      else param.value=value
+    };
+    if(v.pan)update(v.pan.pan,clamp(pan+v.offset,-1,1));
+    if(v.filter)update(v.filter.frequency,min(cutoff*v.brightness, v.src.context.sampleRate*.48));
+    update(v.vol.gain,v.level*gain);v.set=true
+  }
+  function voice(e,ev,pos,name,priority,level,rate=1,delay=0,offset=0,brightness=1){
+    const {ctx,bank,fx}=e;
+    if(!bank[name]||level<=0)return;
+    const rank=priority-pos.d*.28;
+    if(active.size>=64){
+      let victim;
+      for(const a of active)if(!victim||a.rank<victim.rank)victim=a;
+      if(victim.rank>=rank){reason(ev,'capacity-'+name);return}
+      kill(victim,'replace-'+victim.name)
+    }
+    const src=ctx.createBufferSource(),vol=ctx.createGain();
+    const pan=ctx.createStereoPanner?.(),filter=ctx.createBiquadFilter();
+    filter.type='lowpass';filter.Q.value=-1;
+    src.buffer=bank[name];src.playbackRate.value=rate;
+    src.connect(filter);filter.connect(vol);
+    if(pan){vol.connect(pan);pan.connect(fx)}else vol.connect(fx);
+    const at=ev.when+delay;
+    const v={ev,name,rank,level,offset,brightness,src,pan,vol,filter,at};
+    point(v,pos);active.add(v);peak=max(peak,active.size);
+    src.onended=()=>{if(active.delete(v)){src.disconnect();vol.disconnect();filter.disconnect();pan?.disconnect()}};
+    src.start(at);
+    log('voice',ev,{at,name,level,rate,rank,active:active.size})
+  }
+  function start(ev){
+    const e=engine();
+    if(!e.fxLevel||!online(e.ctx)){if(witness)reason(ev,!e.fxLevel?'muted':'unavailable');return}
+    const ear=listener();
+    ev.when=schedule(ev.time,e.ctx.currentTime);
+    ev.route=path(ev,ear);
+    const pos=placement(ev,ear,ev.route);
+    if(witness)log('path',ev,{...pos,ear:ear.at.toArray(),yaw:ear.yaw,observer:ear.observer,at:ev.when});
+    return {e,pos}
+  }
+  function fire(shot,at,u,local=false,special){
+    if(events.has(shot)||!witness&&!engine().ctx)return;
+    const gun=shot.gun,mode=shot.mode,i=special??(mode===14?16:mode),cfg={...gun?.cfg};
+    const ev=event('shot',at,u,{local,weapon:mode,index:i,cfg,ammo:local?p.ammo[mode]:u?.mag??u?.actor?.ammo,
+      rapid:local&&mode===13&&p.rapid,rpm:local&&p.cycle?60/p.cycle:gun?.rpm,pellets:gun?.pellets||1,quiet:cfg.muzzle==='suppress'});
+    events.set(shot,ev);
+    const state=start(ev);
+    if(!state)return;
+    const {e,pos}=state,[,,,,pitch,gain,send]=reports[i],d=pos.d;
+    const take=takes[i]^=1;
+    const level=gain*(ev.quiet?.38:cfg.muzzle==='brake'?1.09:1);
+    const rate=(ev.quiet?.81:cfg.muzzle==='brake'?1.055:cfg.muzzle==='hider'?.965:1)*(take?1.013:.987);
+    const play=(...args)=>voice(e,ev,pos,...args);
+    play('report'+i+'-'+take,local?110:92,level,rate);
+    const response={field:[.087,.41,.92],street:[.034,.68,1.06],tunnel:[.026,1.18,.73],
+      hall:[.046,1.02,.87],room:[.014,.93,1.32],doorway:[.028,.72,.98]}[pos.space];
+    const [delay,reflection,tone]=response;
+    const tail=send*reflection*(ev.quiet?.18:1)*(.61+.46*min(d/34,1));
+    play('return'+take,31,tail,tone*(.82+.18*pitch),delay,take?.38:-.38,.65);
+    if(d<20)play('return'+(1-take),18,tail*.61,tone*.89,delay+.034,take?-.48:.48,.61);
+    if(i===14||i===15||d>24)return;
+    const close=local?1:.59/(1+d/9);
+    if(i===10){
+      play('metal',54,.34*close,.93,.39,.22);
+      play('slide',47,.26*close,.84,.53,.18);
+      play('metal',53,.29*close,1.14,.63,.22)
+    }else{
+      play('metal',54,.21*close,1.24*pitch,.024/pitch,.16);
+      if([4,11,12,13].includes(i))play('links',28,close*.117,ev.rapid?1.28:pitch,.058,-.2)
+    }
+    if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
+  }
+  function spot(kind,source,id,gain,rate=1,u=null,priority=61,local=false){
+    if(!engine().fxLevel&&!witness)return;
+    const ev=event(kind,source,u,{local,sample:id});
+    const state=start(ev);
+    if(state)voice(state.e,ev,state.pos,id,priority,gain,rate)
+  }
+  function step(at,u,velocity,quiet=false,local=false,land=false){
+    if(!engine().fxLevel&&!witness)return;
+    const room=indoors(at),floor=at.y;
+    const type=!room&&s.climate?.wet>.32?'bootWet':
+      floor<-.01||floor>.15&&!room||!s.match&&sectorAt(at)===sectors[8]?'bootMetal':'bootDry';
+    const o=at.clone();o.y+=.14;
+    const grass=s.match?.wide&&!room&&!s.match.world.paths.some(([x,z,w,d])=>abs(at.x-x)<w/2&&abs(at.z-z)<d/2);
+    const ev=event(land?'land':'step',o,u,{local,surface:grass?'grass':type,velocity,quiet});
+    const info=start(ev);
+    if(!info)return;
+    const {e,pos}=info;
+    const power=(quiet?.34:1)*clamp(velocity/5,.48,1.38)*(land?1.6:1)*(local?.83:1.6);
+    const rate=(quiet?.81:.93)+.12*sequence,side=local?(sequence?.14:-.14):0;
+    voice(e,ev,pos,'boot'+sequence,65,power*.29,rate,0,side);
+    voice(e,ev,pos,grass?'cloth':type+sequence,58,power*(grass?.31:.216),grass?rate*1.38:rate,.007,side);
+    if(floor>.2&&room)voice(e,ev,pos,'wood8',45,power*.11,.72,.026);
+    sequence^=1
+  }
+  function stride(u,from,to,dt){
+    const moved=range(from,to);
+    if(moved<.001||moved>dt*12||!engine().fxLevel&&!witness)return;
+    const distance=(walk.get(u)||0)+moved;
+    if(distance>=1.61)step(to,u,moved/dt);
+    walk.set(u,distance%1.61)
+  }
+  function contact(f,from,dir,len,body,cover){
+    const ev=events.get(f.shot);
+    if(!ev)return;
+    const at=from.clone().addScaledVector(dir,len);
+    if(body||cover){
+      if(witness)log('contact',ev,{at:at.toArray(),kind:body?body.zone:cover.kind,through:f.power<1});
+      if(!body&&!ev.strike&&!cover.wall.part){
+        ev.strike=true;
+        const sample={wood:'wood8',glass:'glass',deck:'plink8',steel:'metal',concrete:'boot1',armor:'rattle'}[cover.kind]||'hit';
+        spot('impact',at,sample,.35,cover.kind==='concrete'?.86:1,ev,57)
+      }
+    }
+    if(ev.local||ev.pass||!engine().fxLevel||body?.target===s.match?.me.actor||body?.target===s.team?.proxy)return;
+    const ear=listener().at,dist=ear.clone().sub(from).dot(dir);
+    if(dist<0||dist>len)return;
+    const q=from.clone().addScaledVector(dir,dist),gap=q.distanceTo(ear);
+    if(gap>=1.38||ray(ear,q))return;
+    ev.pass=true;spot('pass',q,'whiz',.47-.16*gap,1,ev,102)
+  }
+  // One dispatch channel. Topic replacement also cancels clips which
+  // were scheduled but not started. No catch-up queue after a pause.
+  const history=new Map();
+  let raw;
+  function clip(key,ctx){
+    if(!voices.has(key)){
+      raw??=atob(encoded);
+      const [,offset,n]=dispatch[key],buffer=ctx.createBuffer(1,n,16000),a=buffer.getChannelData(0);
+      for(let i=0;i<n;i++){
+        const v=raw.charCodeAt(offset+i)<<24>>24;
+        a[i]=Math.sign(v)*(256**(abs(v)/127)-1)/255
+      }
+      voices.set(key,buffer)
+    }
+    return voices.get(key)
+  }
+  function stopRadio(topic){
+    queue=topic?queue.filter(q=>q.topic!==topic):[];
+    if(!topic||caption?.topic===topic)caption=null;
+    if(playing&&(!topic||playing.topic===topic)){
+      const {node,ev}=playing;
+      node.onended=null;node.stop();node.disconnect();
+      reason(ev,'superseded');playing=null
+    }
+  }
+  function begin(q,e){
+    const {ctx,voice}=e;
+    const [line]=dispatch[q.key];
+    caption={text:line,topic:q.topic,until:s.time+max(1.8,dispatch[q.key][2]/16000)};
+    if(!e.voiceLevel||!online(ctx)||!manifest.data.book.gear.notify)return;
+    const node=ctx.createBufferSource();
+    node.buffer=clip(q.key,ctx);node.connect(voice);
+    const at=ctx.currentTime+(q.priority>=8?.01:.085);
+    playing={...q,node};
+    node.onended=()=>{node.disconnect();if(playing?.node===node)playing=null};
+    node.start(at);log('dispatch',q.ev,{key:q.key,line,topic:q.topic,at})
+  }
+  function say(key,topic,priority=4){
+    if(!Object.hasOwn(dispatch,key))return;
+    if((history.get(key)??-10)>s.time-.85&&playing?.key===key)return;
+    history.set(key,s.time);
+    const ev=event('radio',p.eye,null,{key,topic,priority});
+    const e=engine(),q={ev,key,topic,priority,until:s.time+1.35,clock:(e.ctx?.currentTime||0)+1.35};
+    stopRadio(topic);
+    if(playing&&playing.priority>priority){
+      queue.push(q);queue.sort((a,b)=>b.priority-a.priority);
+      if(queue.length>3)reason(queue.pop().ev,'radio-budget');
+      return
+    }
+    if(playing)stopRadio(playing.topic);
+    begin(q,e)
+  }
+  function cut(){
+    for(const v of active)kill(v,'stop');
+    anchor=previous=null;recent.clear();walk=new WeakMap()
+  }
+  function reset(){cut();stopRadio();history.clear()}
+  function update(){
+    const e=engine(),ctx=e.ctx;
+    if(!online(ctx)){if(active.size||playing)reset();return}
+    while(!playing&&queue.length){
+      const q=queue.shift();
+      if(q.until<s.time||q.clock<ctx.currentTime)reason(q.ev,'expired');else begin(q,e)
+    }
+    if(!active.size)return;
+    const ear=listener(),now=ctx.currentTime;
+    let far=3;
+    for(const v of active){
+      const ev=v.ev;
+      if(ev.local)continue;
+      if(ev.frame!==now){
+        ev.frame=now;
+        if(ev.route.rev!==navVersion||ev.route.time<=s.time-.06&&
+           (ev.source.distanceToSquared(ear.at)<900||far-->0))ev.route=path(ev,ear);
+        ev.current=placement(ev,ear,ev.route)
+      }
+      point(v,ev.current)
+    }
+  }
+  function stats(){
+    const e=engine();
+    return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
+      cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
+  }
+  return {fire,spot,step,stride,contact,update,say,stopRadio,cut,reset,stats,audit,
+    subtitle:()=>caption&&caption.until>s.time?caption.text:''}
+}

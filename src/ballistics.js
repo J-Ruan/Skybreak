@@ -97,6 +97,7 @@ function tickMagazine(dt){
     if(!s.lab&&s.tactical&&n&&!ejectToBag(w,n)){
       p.ammo[i]=n;p.reload=0;notice('无法收回余弹 · 请先腾出背包格位');return
     }
+    Sound.cue('eject',0,i)
   }
   if(prev<.62&&p.reload>=.62){
     const n=s.tactical&&!s.lab?min(p.reserve[i],p.mag[i]):p.mag[i];
@@ -167,7 +168,7 @@ function shoot(carry=0){
   s.lastDischarge={mode,time:s.time,rapid:p.rapid};
   const fast=mode===13&&p.rapid;
   p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);
-  if(s.tactical)refreshGear();Sound.cue('gun'+mode);groundNoise(p.pos,gun.noise);
+  if(s.tactical)refreshGear();groundNoise(p.pos,gun.noise);
   const dir=forward(),start=p.eye,right=sideVec(),up=right.clone().cross(dir);
   const out=start.clone().addScaledVector(dir,.62).addScaledVector(right,p.shoulder*(.22-.2*p.aim)).addScaledVector(up,-.19+.13*p.aim);
   const assist=!s.lab?.noAssist&&pref.assist&&(touch()||input.l||input.r||input.d||input.u);
@@ -177,6 +178,7 @@ function shoot(carry=0){
   sortie.fire(shot);
   if(s.match)shot.attack=attackOf(s.match.me);
   if(s.team){shot.attack=attackOf(s.team.me);s.team.me.shield=0;s.team.me.sound=s.time;s.team.me.noisyAt=p.pos.clone()}
+  Sound.cue('gun'+mode,0,mode,shot,out);
   if(s.lab)labShot(shot,out);
   for(let j=0;j<gun.pellets;j++){
     const a=rot+j*2.4,r=cone*(gun.pellets===1?sqrt(random()):sqrt(j/9));
@@ -262,6 +264,7 @@ function rounds(dt){
     const d=body?body.distance:cover?cover.distance:len;
     const end=f.pos.clone().addScaledVector(dir,d);
     if(f.tracer&&f.d<45)trail(f.d===0?f.out:f.pos,end,f.power<1?0xffae56:0xffd99f,g.scope?.015:.006,.03);
+    Sound.contact(f,f.pos,dir,d,body,cover);
     f.d+=d;
     if(!body&&cover?.wall.shield){abilityKit.damage(g.damage*f.power);impacts.hit(end,cover.normal,'armor',1);flights.splice(j,1);continue}
     if(!body&&cover?.wall===relayBox){
@@ -305,12 +308,6 @@ function rounds(dt){
     }else if(cover){
       portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,s.match&&f.shot.attack.id?'bot':'player');
       if(s.lab)labWall(f,cover,end);
-      if(f.tracer&&!cover.wall.part&&f.d<45){
-        if(cover.kind==='wood')Sound.weather('wood8',.35,1.17);
-        else if(cover.kind==='glass')Sound.weather('glass',.28);
-        else if(cover.kind==='deck')Sound.weather('plink8',.29);
-        else if(cover.kind==='concrete')Sound.cue('impact',pan(end))
-      }
       if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic&&!cover.wall.car&&!cover.wall.off&&!cover.wall.part);
       if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;

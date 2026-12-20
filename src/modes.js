@@ -17,12 +17,9 @@ function syncMode(){
   $('#start b').textContent=modeList[menuMode][2];
   $('#deploy').hidden=$('.rules').hidden=$('.best').hidden=menuMode!=='classic'
 }
-function announce(line){
+function announce(line,key,topic='mission',priority=4){
   notice(line,2.15);Sound.cue('ping');
-  if(manifest.data.book.gear.notify&&!pref.mute&&pref.fx&&window.speechSynthesis){
-    const synth=window.speechSynthesis,v=synth.getVoices().find(v=>v.localService&&/^zh/i.test(v.lang));
-    if(v){synth.cancel();const u=new SpeechSynthesisUtterance(line);u.voice=v;u.volume=pref.fx;synth.speak(u)}
-  }
+  if(key)Sound.say(key,topic,priority)
 }
 function leaveField(){
   portDamage.clear();fleet.clear();climate.clear();Sound.quiet();

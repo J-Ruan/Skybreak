@@ -6,7 +6,7 @@ function sync(){
   $('#deploy').textContent='经典部署　'+sectors[deployments[drop][0]].name+'　⌄';
   syncMode();
   $('#currentGun').textContent=guns[primaryGun()].name;
-  Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music);
+  Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music,pref.mute?0:pref.voice,pref.dynamics);
   const audio=$('[data-do=sound]');
   audio.innerHTML=icon(pref.mute?'silent':'sound');audio.setAttribute('aria-label',pref.mute?'开启声音':'静音');
   $('#level b').textContent=dims[pref.difficulty];
@@ -50,7 +50,8 @@ function openScreen(id){
   if(id==='settings'){
     words+='<label class="row">开局枪械<select data-opt="primary">'+guns.slice(0,14).map((g,i)=>'<option value="'+i+'" '+(i===(+pref.primary||0)?'selected':'')+'>'+g.name+' · '+g.kind+'</option>').join('')+'</select></label>';
     const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
-    words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效');
+    words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效')+range('voice','语音与播报');
+    words+='<label class="row">动态范围<select data-opt="dynamics">'+['field','night'].map((id,i)=>'<option value="'+id+'" '+(id===pref.dynamics?'selected':'')+'>'+['战场 · 标准','夜间 · 压缩'][i]+'</option>').join('')+'</select></label>';
     words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
     words+='<label class="row">闪电强度<select data-opt="flash">'+['weak','off','strong'].map((k,i)=>'<option value="'+k+'" '+(k===pref.flash?'selected':'')+'>'+['弱闪','关闭','标准'][i]+'</option>').join('')+'</select></label>';
     for(let [k,v] of [['reduced','低动态大厅'],['mute','全部静音'],['shake','镜头晃动与车辆悬挂'],['assist','触屏与键盘辅助瞄准']]){
@@ -175,7 +176,7 @@ function act(key){
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
-    const data={release:"Beta 5",render:environment?.lit?.diagnostics,version:VERSION_NUMBER,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
+    const data={release:"Beta 6",render:environment?.lit?.diagnostics,version:VERSION_NUMBER,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
       buffer:ctx&&[ctx.drawingBufferWidth,ctx.drawingBufferHeight],depth:ctx?.getParameter(ctx.DEPTH_BITS),
       msaa:ctx?.getContextAttributes()?.antialias,eye:camera?.position.toArray(),angles:camera?.rotation.toArray(),
       fov:camera?.fov,scale:density,weather:s.climate?.id,wet:s.climate?.wet,time:s.time,seat:s.driver?.cam};
@@ -225,7 +226,6 @@ modal.onclick=e=>{if(e.target===modal)back()};
 content.oninput=e=>{
   const n=e.target,k=n.dataset.opt;if(!k)return;
   pref[k]=n.type==='checkbox'?n.checked:n.type==='range'?+n.value:n.value;
-  if(k==='music'||k==='fx'){pref.mute=false;$('[data-opt=mute]').checked=false}
   if(k==='quality'){
     density=1;resize();
     if(state==='paused'&&live)render(0)
@@ -296,7 +296,7 @@ window.onkeydown=e=>{
   if(code==='KeyP'||code==='Escape')pause()
 };
 window.onkeyup=e=>{if(e.code==='Space')input.hand=false;if(e.code==='KeyO')input.board=false;if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
-window.onblur=pause;document.onvisibilitychange=()=>{if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
+window.onblur=pause;document.onvisibilitychange=()=>{Sound.visibility();if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onwheel=e=>{if(state==='play'&&!s.driver)cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){

@@ -31,7 +31,7 @@ function beginTeam(){
   const nav=groundAI.graph(.48);
   t.bases=[-1,1].map(side=>laneStarts.map(([x,z])=>nav.nearest(new V(-x*side,0,z),0,6,true)).filter(n=>n&&n.y===0&&abs(n.x)<39&&abs(n.z)<22));
   for(const u of t.players)teamSpawn(u,true);
-  announce('团队竞技开始')
+  announce('团队竞技开始','team','score')
 }
 function chooseBirth(u){
   const t=s.team;let best=-Infinity,point;
@@ -111,6 +111,7 @@ function teamHit(e,attack,value,zone,shot=null,contact=null){
     Sound.cue('damage')
   }
   if(e.hp)return;
+  if(!u.id)Sound.reset();
   u.dead=true;u.wait=3;u.deaths++;
   const assists=[];
   if(k){
@@ -127,9 +128,9 @@ function teamHit(e,attack,value,zone,shot=null,contact=null){
   }else{resetInput();t.death=event;p.reload=p.swap=p.melee=p.inspect=0}
   const [a,b]=t.score;
   if(max(a,b)>=t.cap||t.extra&&a!==b)return endTeam();
-  if(max(a,b)===t.cap-1)announce('赛点');
-  else if(a===b)announce('双方追平');
-  else if(abs(a-b)===1)announce(a>b?'我方领先':'敌方领先')
+  if(max(a,b)===t.cap-1)announce('赛点','point','score',7);
+  else if(a===b)announce('双方追平','draw','score');
+  else if(abs(a-b)===1)announce(a>b?'我方领先':'敌方领先',a>b?'lead':'behind','score')
 }
 function fireBot(e,target){
   const u=e.player,g=e.gun,id=u.weapon;
@@ -147,7 +148,7 @@ function fireBot(e,target){
   u.shield=0;u.sound=s.time;u.noisyAt=e.pos.clone();e.ammo--;e.delay=60/g.rpm;
   if(!(e.delay>0))e.delay=60/dialRPM(g);
   if(e.ammo%5===0)e.delay+=.27;
-  if(range(e.pos,p.pos)<36)Sound.cue('enemyRifle',pan(e.pos))
+  Sound.fire(shot,origin,u)
 }
 function supportLane(e,b,side){
   const team=s.team.players,u=e.player;
@@ -205,9 +206,9 @@ function teamThink(e,dt){
   if(s.time>=e.expire&&e.memory){b.memory=e.memory=null;b.plan=0}
   if(e.reload){
     e.reload+=dt/e.gun.load;
-    if(e.reload>=1){e.ammo=min(e.gun.mag,e.spare);e.spare-=e.ammo;e.reload=0}
+    if(e.reload>=1){Sound.spot('ready',e.pos,'metal',.31,1.19,u);e.ammo=min(e.gun.mag,e.spare);e.spare-=e.ammo;e.reload=0}
   }else if(!e.ammo){
-    if(e.spare){e.reload=.001;b.plan=0}
+    if(e.spare){e.reload=.001;b.plan=0;Sound.spot('reload',e.pos,'slide',.32,1,u)}
     else if(u.weapon!==14){u.weapon=14;e.gun=derive(14);e.ammo=12;e.spare=24;e.delay=.42}
     else if(e.target&&range(e.pos,e.target.pos)<2&&e.delay<=0&&clearLine(e.pos,e.target.pos))teamHit(e.target,attackOf(u,'近战'),132,'胸部')
   }
@@ -239,7 +240,7 @@ function teamTick(dt){
     if(u.id)teamThink(u.actor,dt)
   }
   t.left-=dt;if(t.left<=1e-7){
-    if(t.score[0]===t.score[1]&&!t.extra){t.left=30;t.extra=true;announce('加时首杀决胜')}
+    if(t.score[0]===t.score[1]&&!t.extra){t.left=30;t.extra=true;announce('加时首杀决胜','overtime','score',9)}
     else endTeam()
   }
   if(!$('#scores').hidden&&floor(s.time*100)%20===0)scorePanel()
@@ -251,7 +252,7 @@ function teamTable(){
 }
 function scorePanel(){$('#scores').innerHTML=teamTable()}
 function endTeam(){
-  const t=s.team;if(t.ends)return;t.ends=true;
+  const t=s.team;if(t.ends)return;Sound.reset();t.ends=true;
   for(const v of t.players)v.wait=null;
   const [a,b]=t.score,result=a===b?'平局':a>b?'胜利':'战败';
   const best=t.players.slice().sort((u,v)=>v.kills-u.kills||v.damage-u.damage)[0];

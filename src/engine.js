@@ -1,8 +1,9 @@
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
-const pref={lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,music:.48,mute:false,shake:true,assist:true};
+const pref={lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false,shake:true,assist:true};
 try{
   const saved=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.settings||JSON.parse(localStorage.getItem(storage)||'{}');
+  if(saved.voice==null&&typeof saved.fx==='number')pref.voice=saved.fx;
   for(const key of [...Object.keys(pref),'primary','gearBest']){
     if(!Object.hasOwn(saved,key))continue;
     const value=saved[key];
@@ -12,7 +13,7 @@ try{
   }
 }catch{}
 if(!['auto','high','ultra','low'].includes(pref.quality))pref.quality='auto';
-for(const key of ['fx','music','sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
+for(const key of ['fx','music','voice','sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
 function save(){return manifest.preferences()}
 const fmt=n=>String(n).padStart(6,'0');
 const dims=['休闲','标准','极限'];
@@ -388,7 +389,8 @@ function launch(e,target=p.eye){
     shots.push({mesh,pos,vel,from:origin.clone(),life:5,damage})
   }
   gunPing(e);e.reveal=1.7;
-  Sound.cue(type===4?'enemyRifle':type===5||type===7?'enemyTank':'enemy',pan(e.pos))
+  if(type===4||type===5||type===7)Sound.fire({mode:e.code},origin,e,false,type===4?14:15);
+  else Sound.spot('projectile',origin,'enemy',.48,1,e)
 }
 function opponents(dt){
   s.gap-=dt;

@@ -69,7 +69,7 @@ function beginRaid(){
     if(i<2||range(at,p.pos)>13)postGuard(at,i===1&&r.contract===2?'c':i%3?'r':'a',i===1&&r.contract===2)
   }
   if(range(r.gold.pos,p.pos)>12)postGuard(r.gold.pos.clone().add(new V(3,-.4,1)),'h');
-  raidGuide();announce('行动开始，'+normal.name+'开放');Sound.cue('start')
+  raidGuide();announce('行动开始，'+normal.name+'开放','raid');Sound.cue('start')
 }
 function padReason(q){
   if(!q||!s.raid.pads.includes(q))return '出口关闭';
@@ -162,12 +162,12 @@ function reception(dt){
   if(!q)return false;
   const why=padReason(q);
   if(r.holding&&why){
-    r.holding=null;r.progress=0;input.use=false;notice('接应取消 · '+why,2);Sound.cue('empty');return true
+    Sound.say('cancel','exit',9);r.holding=null;r.progress=0;input.use=false;notice('接应取消 · '+why,2);Sound.cue('empty');return true
   }
   if(!r.holding&&input.use){
     input.use=false;
-    if(why){notice(why+(q.need&&!town[q.need.id]?' · M 改走 '+r.pads[0].name:''));return true}
-    r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒')
+    if(why){if(q.need&&!town[q.need.id])Sound.say('blocked','exit',6);notice(why+(q.need&&!town[q.need.id]?' · M 改走 '+r.pads[0].name:''));return true}
+    r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒','wait','exit',8)
   }
   if(r.holding){
     r.progress+=dt;r.cue-=dt;
@@ -180,7 +180,14 @@ function raidEndStep(dt){
   if(p.hp<=0)return settleRaid('阵亡');
   if(r.left<=1e-7)return settleRaid('超时');
   if(r.progress>=8-1e-7&&r.holding&&!padReason(r.holding))return settleRaid('撤离成功');
-  for(const n of [180,60,15])if(prev>n&&r.left<=n)announce('剩余'+(n===180?'三分钟':n+'秒'))
+  const ready=!!town[r.pads[1].need.id];
+  if(ready&&r.exitReady===false)Sound.say('open','exit',6);
+  r.exitReady=ready;
+  const acquired=!!hasTask();
+  if(acquired&&!r.carriedTask)Sound.say('task','contract',6);
+  if(!acquired&&r.carriedTask)Sound.stopRadio('contract');
+  r.carriedTask=acquired;
+  for(const n of [180,60,15])if(prev>n&&r.left<=n)announce('剩余'+(n===180?'三分钟':n+'秒'),n===180?'three':n===60?'minute':'soon','clock',n===15?8:4)
 }
 function settleRaid(reason){
   const r=s.raid;
@@ -196,6 +203,8 @@ function settleRaid(reason){
       exit:success?r.holding.name:'未离场',elapsed:s.time,zone:sectorAt(p.pos).name}}
   }
   const {items,stats}=r.receipt;r.ends=true;
+  Sound.reset();
+  if(reason==='撤离成功')Sound.say('escape','exit',10);
   abilityKit.clear();
   if(r.practice){
     finishPanel('复试 · '+reason,dossier.summary(s.freeze)+'<p>航次 '+r.seed+' · '+clockText(s.time)+' · '+stats.exit+' · 击败 '+s.kills+' 人</p><p>本次为训练副本，未扣除保费，物品和结果不写入正式资产。</p>'+cardsOf(items)+btn('outfit','重新整备',true)+btn('menu','返回基地'));return

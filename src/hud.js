@@ -45,6 +45,12 @@ function drawHUD(){
     }
     a.restore()
   }
+  const subtitle=Sound.subtitle();
+  if(subtitle){
+    const y=h-(mob?92:63),width=subtitle.length*15+34;
+    box(c-width*.5,y-13,width,26,'#06141ed9');box(c-width*.5,y-13,3,26,aqua);
+    text(subtitle,c,y,15,white,'center',true)
+  }
   if(s.match){
     if(!s.driver&&!s.match.me.dead&&!s.match.me.air)reticle();
     hud9(s.match,{a,w,h,c,b,box,ring,text,project,vertical,mob});

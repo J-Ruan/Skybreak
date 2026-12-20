@@ -33,12 +33,12 @@ function atlas9(m){
       for(const i of [-1,1])f(i,1.48,.01,.08,2.8,.23,0xd8cfba);
       for(let i=0;i<6;i++)f(0,.22+i*.46,0,1.65,.04,.25,0x78c5c2);
     });
-    scene.add(mesh);mesh.position.set(x,0,z);doors.push({b,mesh})
+    b.shutter=true;scene.add(mesh);mesh.position.set(x,0,z);doors.push({b,mesh})
   }
   function action(d){
     const b=d.b;
     if(b.off&&(m.players.some(u=>!u.dead&&overlaps(b,u.pos,.66))||fleet.cars.some(v=>overlaps(b,v,3))))return notice('门下有障碍');
-    b.off=!b.off;navVersion++;Sound.weather('shunt',.5);notice(b.off?'卷门开启':'卷门关闭')
+    b.off=!b.off;navVersion++;Sound.spot('gate',point9(b.x,b.z+Math.sign(p.eye.z-b.z)*.29,1.3),'shunt',.53,b.off?1.06:.85);notice(b.off?'卷门开启':'卷门关闭')
   }
   function strip(x,z,a,d,t=0xece8d1,y=.002){paint.push([x,y,z,a,d,t])}
   function road(x,z,a,d){

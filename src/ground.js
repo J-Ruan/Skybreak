@@ -238,6 +238,8 @@ const groundAI=(()=>{
     if(abs(base-e.base)>.26){at.x=x;at.z=z}else e.base=base;
     const move=hypot(at.x-x,at.z-z);
     e.stride+=move;
+    if(to&&!b.tank&&!b.hound&&move>.001)
+      Sound.stride(e.player||e,point9(x,z,e.base),point9(at.x,at.z,e.base),dt);
     b.stuck=to&&move<.41*t&&!e.charge?b.stuck+dt:0;
     if(b.stuck>.55){b.stuck=0;b.plan=0;b.side*=-1;b.route.length=0}
     if(b.hound)at.y=e.base+.59;

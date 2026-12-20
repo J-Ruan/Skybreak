@@ -121,7 +121,7 @@ function climb(dt){
 function playerLanding(impact){
   if(impact<=3)return;
   p.land=clamp((impact-2)/9);
-  Sound.cue('land');movementNoise(4+impact*.95);
+  Sound.step(p.pos,s.match?.me||s.team?.me,impact,false,true,true);movementNoise(4+impact*.95);
   if(!s.tactical)return;
   const drop=impact*impact/36;
   if(drop>2.75){
@@ -174,10 +174,9 @@ function contact(dt,x,y,weight){
   if(p.stepDistance>=1){
     p.stepDistance%=1;p.foot=1-p.foot;
     const metal=at.y<-.01||at.y>.01&&!indoors(at)||!s.match&&sectorAt(at)===sectors[8];
-    const dry=indoors(at)||hypot(at.x,at.z)<6.6;
     const noise=p.stance==='prone'?1.5:p.stance==='crouch'?4:8+7*p.sprint;
     movementNoise(noise*(p.silent?(hasRole(1)?.15:.28):1)*(metal?1.15:1));
-    Sound.cue(p.silent||p.stance==='prone'?'cloth':metal?'bootMetal':dry?'bootDry':'bootWet',p.foot?.14:-.14)
+    Sound.step(at,s.match?.me||s.team?.me,travel/max(.001,dt),p.silent||p.stance!=='stand',true)
   }
 }
 

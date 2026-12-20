@@ -128,6 +128,8 @@ const archive=(()=>{
     ok(!d.active||!d.flight&&['team','classic','defuse','royale'].includes(d.active.mode)&&typeof d.active.id==='string','active');
     ok(p&&(p.flash===undefined||['weak','off','strong'].includes(p.flash))&&['low','auto','high','ultra'].includes(p.quality)&&int(p.difficulty,2)&&Object.hasOwn(career.modes,p.lastMode)&&
        (p.primary==null||int(+p.primary,13))&&[p.fx,p.music,p.sensitivity].every(n=>Number.isFinite(n)&&n>=0&&n<=2.5)&&
+       (p.voice==null||Number.isFinite(p.voice)&&p.voice>=0&&p.voice<=1)&&
+       (p.dynamics==null||['field','night'].includes(p.dynamics))&&
        [p.tactical,p.advance,p.reduced,p.assist,p.shake,p.mute].every(v=>typeof v==='boolean')&&
        [p.bests,p.gearBest,p.tacticalBest].every(a=>a?.length===3&&a.every(n=>int(n))),'settings');
     ok(!d.team||['胜利','战败','平局'].includes(d.team.result)&&[d.team.kills,d.team.deaths,d.team.assists].every(n=>int(n)),'team');
@@ -137,7 +139,7 @@ const archive=(()=>{
   }
   function hydrate(d){
     if(!Object.hasOwn(d.settings,'primary'))delete pref.primary;
-    Object.assign(pref,structuredClone(d.settings));Object.assign(bench.data,structuredClone(d.workshop));
+    Object.assign(pref,{voice:d.settings.fx,dynamics:'field'},structuredClone(d.settings));Object.assign(bench.data,structuredClone(d.workshop));
     menuMode=pref.lastMode;sync()
   }
   return {parse,pack,create,check,size,hydrate,limit}

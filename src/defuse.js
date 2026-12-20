@@ -64,6 +64,7 @@ function defuse9(m){
     for(const u of alive(0))u.plan=0;
     m.radioAt=0;
     call(null,(m.armed||m.bomb.state==='drop'?'目标优先，暂缓':'已收到 · ')+['集合 A','集合 B','原地防守','跟我来'][i]);
+    Sound.say(m.armed||m.bomb.state==='drop'?'priority':['toA','toB','hold','follow'][i],'order',4);
     m.audit?.('order',me,i)
   }
   function skip(){
@@ -73,7 +74,7 @@ function defuse9(m){
     const b=m.bomb;
     if(!b.task)return;
     const u=b.task.u;
-    m.audit?.('cancel',u,reason);
+    Sound.stopRadio('task');m.audit?.('cancel',u,reason);
     if(reason==='threat')u.taskDelay=s.time+.65;
     m.reassign=true;
     b.task.u.hold=0;b.task=null;b.state=m.armed?'armed':'carry';
@@ -83,6 +84,7 @@ function defuse9(m){
     const b=m.bomb;
     if(b.owner!==u||!m.live||m.armed)return;
     cancel('drop');b.lead=null;m.reassign=true;b.owner=null;b.state='drop';b.pos.copy(w.nav.nearest(u.pos));b.lock=u;b.at=s.time;
+    if(!u.side)Sound.say('drop','device',6);
     notice('干扰器已落地 · 靠近按 F');Sound.cue('ping')
   }
   // Allocate a route once per handoff or map change. Reconsider a risky route
@@ -236,6 +238,7 @@ function defuse9(m){
     if(!m.live){
       if(s.time>=m.deadline-1e-8){
         m.live=true;m.phase='action';m.go=s.time;m.deadline=s.time+m.format.clock;
+        Sound.say(m.attack?'defend':'attack','device',4);
         notice(b.owner===me?'你携带干扰器 · 到 A / B 长按 F　G 放下':'行动开始');Sound.cue('ping')
       }
       return
@@ -255,7 +258,7 @@ function defuse9(m){
         b.pos.copy(w.nav.nearest(a[0]?.pos||w.pads[0]));notice('干扰器已找回')
       }
       for(const u of a)if(u.pos.distanceTo(b.pos)<1.95&&(u.id?u===b.lead:input.use)&&(b.lock!==u||s.time-b.at>.9)){
-        b.owner=u;b.state='carry';b.lead=null;for(const v of a)v.plan=0;m.used=!u.id;Sound.cue('ping');break
+        Sound.stopRadio('device');b.owner=u;b.state='carry';b.lead=null;for(const v of a)v.plan=0;m.used=!u.id;Sound.cue('ping');break
       }
     }
     const manual=allowed(me);
@@ -269,7 +272,7 @@ function defuse9(m){
           (b.task.end<=s.time+1e-8||s.time-dt+(m.armed?5:3)>=m.deadline-1e-8)){
           m.used=true;
           if(!b.task.warned){
-            b.task.warned=true;
+            b.task.warned=true;Sound.say('protect','task',9);
             m.radio={name:'小队',text:'队友解除中 · 接管时间不足',until:s.time+1.6};
             m.radioAt=s.time+1.25;m.audit?.('protected',u,b.task.end,m.deadline)
           }
@@ -283,6 +286,7 @@ function defuse9(m){
         b.state=m.armed?'disarm':'plant';u.hold=1;
         b.task={u,origin:u.pos.clone(),start:s.time-dt,end:s.time-dt+(m.armed?5:3)};
         m.audit?.('start',u,b.task.end,m.deadline);m.reassign=true;
+        if(!u.side)Sound.say(m.armed?'cut':'plant','task',6);
         if(!u.id||range(u.pos,p.pos)<14)Sound.cue('shield');
         let closest;
         if(m.armed)for(const v of a)if(v.id&&range(v.pos,b.pos)<14){
@@ -294,6 +298,9 @@ function defuse9(m){
       }
     }
     m.used||=b.task?.u===me;
+    if(m.armed&&s.time<m.deadline&&m.deadline-s.time<=5&&!b.lastCall){
+      b.lastCall=true;Sound.say('last','device',8)
+    }
     if(m.armed&&s.time>=m.beep){Sound.cue('ping');m.beep=s.time+clamp((m.deadline-s.time)/23,.22,1.15)}
     const why=verdict9(m.armed,a.length,d.length,m.deadline,s.time,b.task?.end);
     if(why===null)return;
@@ -303,9 +310,12 @@ function defuse9(m){
       b.pos.copy(u.pos);b.site=site(u.pos);m.deadline=b.task.end+35;m.armed=true;m.beep=s.time;m.phase='signal';
       u.hold=0;b.task=null;b.owner=b.lead=null;b.state='armed';m.reassign=true;
       for(const v of players)v.plan=0;
-      announce('信号已部署 · '+(b.site?'B':'A')+' 站');return
+      Sound.stopRadio();b.lastCall=false;
+      announce('信号已部署 · '+(b.site?'B':'A')+' 站',b.site?'armB':'armA','device',9);return
     }
     if(why===4&&b.task.u===me)m.disarm++;
+    Sound.reset();
+    if(why===4||why===3)Sound.say(why===4?'safe':'lost','device',10);
     const win=why===2||why===3?m.attack:1-m.attack;
     m.score[win]++;m.phase='brief';m.live=false;m.deadline=s.time+5;
     for(const u of players){

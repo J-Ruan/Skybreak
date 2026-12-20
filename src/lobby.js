@@ -34,9 +34,10 @@ const lobby=(()=>{
     for(const b of $$('#navigation [data-base]'))b.classList.toggle('chosen',b.dataset.base===(gallery?'roles':'base'));
     dossier.hud(d,gallery);
     const a=d.last;
-    $('#dock').innerHTML=error?action('retry3d','重试 3D')+action('store','档案救援')+'<span>'+error+'</span>':action('report',a?'上次'+a.reason+'　综合 '+signed(a.total??a.net-(a.fee||0)):'风暴港　/　0VERSION_NUMBER　基地简报')+
+    $('#dock').innerHTML=error?action('retry3d','重试 3D')+action('store','档案救援')+'<span>'+error+'</span>':action('report',a?'上局简报':'基地简报')+
       action('inbox','待接收 '+d.inbox.length+(a?.claims?.length?' · 保险 '+a.claims.length:''))+
       '<span>'+escapeText(note||error||(!ready?'正在检查存储':manifest.status()))+'</span>'+action('motion',pref.reduced?'低动态':'标准动态');
+    briefing.paint(d,gallery,error||note);
     stamp=[index,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join()
   }
   function frame(now){

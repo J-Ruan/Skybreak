@@ -1,6 +1,8 @@
 # 破空行动 Beta 6 · 战场听觉
 
-[完整候选 4b29385](https://github.com/J-Ruan/test1/commit/4b29385e56a066f3c8e432b643b32416bf98c591) · [ZIP](https://github.com/J-Ruan/test1/raw/4b29385e56a066f3c8e432b643b32416bf98c591/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/4b29385e56a066f3c8e432b643b32416bf98c591/dist/Skybreak.html) · [干净构建](build/clean.txt) · [回下载核验](build/get2.txt) · [七段带声前后对照](film/)
+[优化候选 afe97e0](https://github.com/J-Ruan/test1/commit/afe97e0104a4bbba40bc2cdb847e03be380743dc) · [ZIP](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/afe97e0104a4bbba40bc2cdb847e03be380743dc/dist/Skybreak.html) · [4b29385 干净构建](build/clean.txt) · [4b29385 下载核验](build/get2.txt) · [七段带声前后对照](film/)
+
+[声音记录](AUDIO.md) · [设计与事件接入](DESIGN.md) · [复验命令](RETEST.md) · [过门和驾车](film/passage/route.mp4)
 
 ## 三分钟试听
 

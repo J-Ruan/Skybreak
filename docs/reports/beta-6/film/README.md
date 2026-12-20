@@ -27,3 +27,11 @@ Chromium 软件 WebGL，流畅档，640 × 360。每帧 8 次 10 ms，合成游�
 git show 987162c:dist/Skybreak.html > /tmp/b5.html
 python tests/film6.py test-output/new-film /tmp/b5.html both
 ```
+
+## afe97e0 连续进屋和晴雨驾驶
+
+[有声视频](passage/route.mp4) · [无损双声道](passage/master.flac) · [帧表与事件](passage/master.json) · [轨道](passage/streams.json)
+
+144 帧共 11.52 秒，采集条件同上。0 至 5.44 秒是一次连续操作，0.48 秒面对遗物按 F 开门，2 秒和 4.08 秒分别用 K9 射击，途中进屋转身，3.60 秒关门。5.44 秒和 8.48 秒分别重置为晴天与雨量 0.9 的驾车场景，6.72 秒和 9.76 秒切换视角，随后手刹。
+
+`python tests/film6.py test-output/passage /tmp/b5.html after passage sun drive`

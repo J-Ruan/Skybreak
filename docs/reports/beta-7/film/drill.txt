@@ -1,0 +1,4 @@
+  File "/workspace/b7/tests/film7.py", line 39
+    patch('return [{name,k,index,clock,state,','return [{name,k,index,clock,state,subtitle:Sound.subtitle(),verdict:m?.history?.[0],target:m?.near?.label,primary:typeof G==='object'?G?.slots?.main?.key:null,bag:typeof G==='object'?G?.bag?.map(q=>q?.key):null,')
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?

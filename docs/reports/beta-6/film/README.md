@@ -3,7 +3,8 @@
 |版本|有声录像|无损双声道|逐帧及事件|
 |---|---|---|---|
 |Beta 5 实际下载版 987162c|[改前](before/before.mp4)|[FLAC](before/master.flac)|[帧表](before/master.json)|
-|Beta 6 完整候选 4b29385|[改后](after/after.mp4)|[FLAC](after/master.flac)|[帧表和声部](after/master.json)|
+|Beta 6 优化候选 afe97e0|[本次重录](final/final.mp4)|[FLAC](final/master.flac)|[帧表和声部](final/master.json)|
+|Beta 6 早期完整候选 4b29385|[改后](after/after.mp4)|[FLAC](after/master.flac)|[帧表和声部](after/master.json)|
 
 |开始秒|画面、可听点及边界|改前|改后|
 |---|---|---|---|
@@ -14,6 +15,8 @@
 |9.20|雨量 0.9，登车、加速、10.48 秒切视角、手刹|[140](before/0140.jpg)|[140](after/0140.jpg)|
 |12.24|爆破，12.48 秒开始长按 F，15.44 秒判定 A 站部署成功|[202](before/0202.jpg)|[202](after/0202.jpg)|
 |17.20|黑潮港雨战撤离，17.76 秒启动接应，25.68 秒成功结算|[300](before/0300.jpg) / [结算](before/result.jpg)|[300](after/0300.jpg) / [结算](after/result.jpg)|
+
+表内「改后」逐帧图为 4b29385。优化后重新录制同一脚本，341 张 JPEG 及结算截图与 4b29385 逐字节相同，全部声音事件和声部记录相同，帧表保留所有原字段并增加滑移和视角。原始浮点峰值 0.68332。[最新轨道核验](final/streams.json) · [最新实机图](final/)。
 
 ## 采集边界
 

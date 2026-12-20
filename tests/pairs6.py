@@ -6,6 +6,7 @@ from statistics import median
 base,trial,out=map(Path,sys.argv[1:4])
 need=[sha256(p.read_bytes()).hexdigest() for p in [base,trial]]
 print(' | '.join(need))
+failures=[]
 for mode in sorted(set(f.stem.split('-')[0] for f in out.glob('*-*.json'))):
  pairs=[]
  for f in sorted(out.glob(mode+'-*.json')):
@@ -21,3 +22,7 @@ for mode in sorted(set(f.stem.split('-')[0] for f in out.glob('*-*.json'))):
   print(f.stem,*(d[k] for d in [a,b] for k in ['median','p95']),'first play delta',ix)
  p,q=map(median,zip(*pairs))
  print(mode,len(pairs),'%.2f%% %.2f%%'%(p,q),'PASS' if p<=5 and q<=10 else 'FAIL')
+ if p>5 or q>10:failures.append(mode)
+if failures:
+ print('Exceeds budget:',', '.join(failures),file=sys.stderr)
+ sys.exit(1)

@@ -233,7 +233,7 @@ function atlas9(m){
       // Mirrors and shadow views must see the entire original sector.
       filter(mainOnly?frustum:null)
     }
-    w.verge?.(aperture);
+    w.verge?.(aperture,mainOnly?frustum:null);
     for(const o of rotors)if(range(camera.position,o.position)<170)o.rotation.z=s.time*.69;
 
   }

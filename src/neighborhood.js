@@ -218,18 +218,46 @@ function grassBanks(w){
   for(const data of cells.values()){
     const g=own(new T.InstancedBufferGeometry()),bounds=new T.Box3();
     g.setAttribute('position',vertices);
-    g.setAttribute('tuft',new T.InstancedBufferAttribute(new Float32Array(data),4));
+    const tuft=new T.InstancedBufferAttribute(new Float32Array(data),4).setUsage(T.DynamicDrawUsage);
+    g.setAttribute('tuft',tuft);
     g.instanceCount=data.length/4;
     for(let i=0;i<data.length;i+=4)bounds.expandByPoint(new V(data[i],0,data[i+1]));
     const o=new T.Mesh(g,m);
     g.boundingSphere=bounds.expandByScalar(.5).getBoundingSphere(new T.Sphere());
-    o.name='verge';scene.add(o);sectors.push({o,bounds})
+    o.name='verge';scene.add(o);
+    sectors.push({o,bounds,tuft,base:tuft.array.slice(),ids:Int32Array.from({length:g.instanceCount},(_,i)=>i)})
   }
-  return function update(aperture){
+  const blade=new T.Sphere(new V(),.62);
+  return function update(aperture,frustum){
     const reach=uniforms.reach.value=pref.quality==='ultra'?64:pref.quality==='high'?51:35;
-    for(const {o,bounds} of sectors){
+    for(const {o,bounds,tuft,base,ids} of sectors){
       const b=o.geometry.boundingSphere;
-      o.visible=bounds.distanceToPoint(camera.position)<reach+12&&(!aperture||aperture(b.center.x,b.center.z,b.radius+1))
+      o.visible=bounds.distanceToPoint(camera.position)<reach+12&&(!aperture||aperture(b.center.x,b.center.z,b.radius+1));
+      if(!o.visible)continue;
+      // Only compact the single-camera pass. A blade at maximum wind
+      // and full size fits a .62 m sphere. A tuft beyond shader reach
+      // degenerates to a single vertex. Preserve order and float32 UVs.
+      const g=o.geometry,n=ids.length;
+      if(!frustum){
+        if(g.instanceCount!==n){
+          tuft.array.set(base);
+          for(let i=0;i<n;i++)ids[i]=i;
+          g.instanceCount=n;dirtyStream(tuft,0,n*4)
+        }
+        continue
+      }
+      if(!frustum.intersectsSphere(b))continue;
+      let k=0,first=n,end=0;
+      for(let i=0,j=0;i<n;i++,j+=4){
+        blade.center.set(base[j],0,base[j+1]);
+        if(blade.center.distanceToSquared(camera.position)>(reach+1)**2||!frustum.intersectsSphere(blade))continue;
+        if(ids[k]!==i){
+          ids[k]=i;first=min(first,k);end=k+1;
+          for(let t=0;t<4;t++)tuft.array[k*4+t]=base[j+t]
+        }
+        k++
+      }
+      g.instanceCount=k;dirtyStream(tuft,first*4,end*4)
     }
   }
 }

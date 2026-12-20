@@ -1123,11 +1123,27 @@ function battleMixer(engine,reports){
     if(d<.12)return null;
     dir.multiplyScalar(1/d);
     const o=a.clone().addScaledVector(dir,.043);
-    for(let remain=d-.086;remain>0;remain-=4){
-      const hit=materialHit(o,dir,min(remain,4),null);
+    // indexBox includes a 4 m guard around each 8 m cell. Use the full
+    // guaranteed segment, stopping just inside that guard. Only the audio
+    // query uses this traversal. Lab geometry is already one flat list.
+    const ax=abs(dir.x),az=abs(dir.z);
+    for(let remain=d-.086;remain>0;){
+      let step=remain;
+      if(!s.lab){
+        if(ax>1e-8){
+          const x=o.x-floor(o.x/8)*8;
+          step=min(step,((dir.x>0?8-x:x)+3.999)/ax)
+        }
+        if(az>1e-8){
+          const z=o.z-floor(o.z/8)*8;
+          step=min(step,((dir.z>0?8-z:z)+3.999)/az)
+        }
+      }
+      const hit=materialHit(o,dir,step,null,false,nearby(o));
       if(hit)return hit.wall.car?'car':hit.wall.floor?'floor':
         hit.wall.shutter?'shutter':s.match&&!hit.wall.material?'concrete':hit.kind;
-      o.addScaledVector(dir,4)
+      remain-=step;
+      if(remain>0)o.addScaledVector(dir,step)
     }
     return null
   }
@@ -1187,13 +1203,15 @@ function battleMixer(engine,reports){
   }
   function point(v,pos){
     const {pan,cutoff,gain}=pos;
-    const update=(param,value)=>{
+    const update=(param,value,key)=>{
+      if(v[key]===value)return;
       if(v.set)param.setTargetAtTime(value,v.src.context.currentTime,.017);
-      else param.value=value
+      else param.value=value;
+      v[key]=value
     };
-    if(v.pan)update(v.pan.pan,clamp(pan+v.offset,-1,1));
-    if(v.filter)update(v.filter.frequency,min(cutoff*v.brightness, v.src.context.sampleRate*.48));
-    update(v.vol.gain,v.level*gain);v.set=true
+    if(v.pan)update(v.pan.pan,clamp(pan+v.offset,-1,1),'balance');
+    update(v.filter.frequency,min(cutoff*v.brightness,v.src.context.sampleRate*.48),'frequency');
+    update(v.vol.gain,v.level*gain,'amplitude');v.set=true
   }
   function voice(e,ev,pos,name,priority,level,rate=1,delay=0,offset=0,brightness=1){
     const {ctx,bank,fx}=e;
@@ -20781,18 +20799,46 @@ function grassBanks(w){
   for(const data of cells.values()){
     const g=own(new T.InstancedBufferGeometry()),bounds=new T.Box3();
     g.setAttribute('position',vertices);
-    g.setAttribute('tuft',new T.InstancedBufferAttribute(new Float32Array(data),4));
+    const tuft=new T.InstancedBufferAttribute(new Float32Array(data),4).setUsage(T.DynamicDrawUsage);
+    g.setAttribute('tuft',tuft);
     g.instanceCount=data.length/4;
     for(let i=0;i<data.length;i+=4)bounds.expandByPoint(new V(data[i],0,data[i+1]));
     const o=new T.Mesh(g,m);
     g.boundingSphere=bounds.expandByScalar(.5).getBoundingSphere(new T.Sphere());
-    o.name='verge';scene.add(o);sectors.push({o,bounds})
+    o.name='verge';scene.add(o);
+    sectors.push({o,bounds,tuft,base:tuft.array.slice(),ids:Int32Array.from({length:g.instanceCount},(_,i)=>i)})
   }
-  return function update(aperture){
+  const blade=new T.Sphere(new V(),.62);
+  return function update(aperture,frustum){
     const reach=uniforms.reach.value=pref.quality==='ultra'?64:pref.quality==='high'?51:35;
-    for(const {o,bounds} of sectors){
+    for(const {o,bounds,tuft,base,ids} of sectors){
       const b=o.geometry.boundingSphere;
-      o.visible=bounds.distanceToPoint(camera.position)<reach+12&&(!aperture||aperture(b.center.x,b.center.z,b.radius+1))
+      o.visible=bounds.distanceToPoint(camera.position)<reach+12&&(!aperture||aperture(b.center.x,b.center.z,b.radius+1));
+      if(!o.visible)continue;
+      // Only compact the single-camera pass. A blade at maximum wind
+      // and full size fits a .62 m sphere. A tuft beyond shader reach
+      // degenerates to a single vertex. Preserve order and float32 UVs.
+      const g=o.geometry,n=ids.length;
+      if(!frustum){
+        if(g.instanceCount!==n){
+          tuft.array.set(base);
+          for(let i=0;i<n;i++)ids[i]=i;
+          g.instanceCount=n;dirtyStream(tuft,0,n*4)
+        }
+        continue
+      }
+      if(!frustum.intersectsSphere(b))continue;
+      let k=0,first=n,end=0;
+      for(let i=0,j=0;i<n;i++,j+=4){
+        blade.center.set(base[j],0,base[j+1]);
+        if(blade.center.distanceToSquared(camera.position)>(reach+1)**2||!frustum.intersectsSphere(blade))continue;
+        if(ids[k]!==i){
+          ids[k]=i;first=min(first,k);end=k+1;
+          for(let t=0;t<4;t++)tuft.array[k*4+t]=base[j+t]
+        }
+        k++
+      }
+      g.instanceCount=k;dirtyStream(tuft,first*4,end*4)
     }
   }
 }
@@ -21217,7 +21263,7 @@ function atlas9(m){
       // Mirrors and shadow views must see the entire original sector.
       filter(mainOnly?frustum:null)
     }
-    w.verge?.(aperture);
+    w.verge?.(aperture,mainOnly?frustum:null);
     for(const o of rotors)if(range(camera.position,o.position)<170)o.rotation.z=s.time*.69;
 
   }

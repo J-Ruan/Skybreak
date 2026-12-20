@@ -43,7 +43,7 @@ function contactBatch(){
     for(const o of portDamage.list)if(o.type!==0&&!o.box.off&&o.group.visible)
       stamp(o,o.x,0,o.z,o.width*.72+.23,o.depth*.7+.41,.67);
     if(s.match)for(const d of s.match.world.doors)if(!d.b.off)stamp(d,d.b.x,0,d.b.z,1.96,.53,.68);
-    mesh.visible=i>0;geo.setDrawRange(0,i/6);attr.needsUpdate=true
+    mesh.visible=i>0;geo.setDrawRange(0,i/6);dirtyStream(attr,0,i)
   }
   return {sync,clear,has:o=>owners.has(o)}
 }

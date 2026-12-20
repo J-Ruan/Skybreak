@@ -9,6 +9,20 @@ function canvasMap(w,h,fn){
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
 }
 let walls=[];
+// Three consumes update ranges only when a visible mesh reaches the
+// renderer. A second visibility change can happen before that upload.
+// Keep their union, including when a mirror restores the full list.
+function dirtyStream(index,first,end){
+  if(end<=first)return;
+  const pending=index.updateRanges[0];
+  if(pending){
+    end=max(end,pending.start+pending.count);
+    pending.start=min(first,pending.start);
+    pending.count=end-pending.start
+  }else index.addUpdateRange(first,end-first);
+  index.needsUpdate=true
+}
+
 // Large static port batches span both sides of the player. Cull small runs
 // of complete triangles without reordering surfaces or splitting draws.
 function portIndexFilter(g,step=108){
@@ -22,23 +36,10 @@ function portIndexFilter(g,step=108){
   const index=g.index.setUsage(T.DynamicDrawUsage);
   const shown=new Uint8Array(boxes.length).fill(1);
   let full=true;
-  // Three consumes update ranges only when a visible mesh reaches the
-  // renderer. A second visibility change can happen before that upload.
-  // Keep their union, including when a mirror restores the full list.
-  function upload(first,end){
-    if(end<=first)return;
-    const pending=index.updateRanges[0];
-    if(pending){
-      end=max(end,pending.start+pending.count);
-      pending.start=min(first,pending.start);
-      pending.count=end-pending.start
-    }else index.addUpdateRange(first,end-first);
-    index.needsUpdate=true
-  }
   return frustum=>{
     if(!frustum){
       if(!full){
-        dst.set(src);upload(0,src.length);g.setDrawRange(0,src.length);
+        dst.set(src);dirtyStream(index,0,src.length);g.setDrawRange(0,src.length);
         shown.fill(1);full=true
       }
       return
@@ -59,7 +60,7 @@ function portIndexFilter(g,step=108){
     if(!changed)return;
     full=count===src.length;
     g.setDrawRange(0,count);
-    upload(first,end)
+    dirtyStream(index,first,end)
   }
 }
 function city(scene){
@@ -137,7 +138,7 @@ function city(scene){
     if(staticDistrict&&index.length>=1080){
       const clipBatch=portIndexFilter(g,36);
       filters.push(f=>{if(!f||parent.visible)clipBatch(f)})
-    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g));
+    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g,36));
     // Architectural shells first, skyline last. Preserve all silhouette ranges.
     if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh

@@ -4942,7 +4942,7 @@ function contactBatch(){
     for(const o of portDamage.list)if(o.type!==0&&!o.box.off&&o.group.visible)
       stamp(o,o.x,0,o.z,o.width*.72+.23,o.depth*.7+.41,.67);
     if(s.match)for(const d of s.match.world.doors)if(!d.b.off)stamp(d,d.b.x,0,d.b.z,1.96,.53,.68);
-    mesh.visible=i>0;geo.setDrawRange(0,i/6);attr.needsUpdate=true
+    mesh.visible=i>0;geo.setDrawRange(0,i/6);dirtyStream(attr,0,i)
   }
   return {sync,clear,has:o=>owners.has(o)}
 }
@@ -9607,7 +9607,10 @@ window.makeImpacts=function(scene){
         rgba.setXYZW(n,tint[0],tint[1],tint[2],alpha);n++;a.ttl-=dt
       }
       geo.instanceCount=n;mesh.visible=n>0;
-      if(n)centers.needsUpdate=across.needsUpdate=along.needsUpdate=rgba.needsUpdate=true
+      if(n){
+        dirtyStream(centers,0,n*4);dirtyStream(across,0,n*3);
+        dirtyStream(along,0,n*3);dirtyStream(rgba,0,n*4)
+      }
     }
     function clear(){for(const a of slots)a.ttl=0;mesh.visible=false;geo.instanceCount=0}
     return {spawn,tick,clear}
@@ -9746,6 +9749,20 @@ function canvasMap(w,h,fn){
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
 }
 let walls=[];
+// Three consumes update ranges only when a visible mesh reaches the
+// renderer. A second visibility change can happen before that upload.
+// Keep their union, including when a mirror restores the full list.
+function dirtyStream(index,first,end){
+  if(end<=first)return;
+  const pending=index.updateRanges[0];
+  if(pending){
+    end=max(end,pending.start+pending.count);
+    pending.start=min(first,pending.start);
+    pending.count=end-pending.start
+  }else index.addUpdateRange(first,end-first);
+  index.needsUpdate=true
+}
+
 // Large static port batches span both sides of the player. Cull small runs
 // of complete triangles without reordering surfaces or splitting draws.
 function portIndexFilter(g,step=108){
@@ -9759,23 +9776,10 @@ function portIndexFilter(g,step=108){
   const index=g.index.setUsage(T.DynamicDrawUsage);
   const shown=new Uint8Array(boxes.length).fill(1);
   let full=true;
-  // Three consumes update ranges only when a visible mesh reaches the
-  // renderer. A second visibility change can happen before that upload.
-  // Keep their union, including when a mirror restores the full list.
-  function upload(first,end){
-    if(end<=first)return;
-    const pending=index.updateRanges[0];
-    if(pending){
-      end=max(end,pending.start+pending.count);
-      pending.start=min(first,pending.start);
-      pending.count=end-pending.start
-    }else index.addUpdateRange(first,end-first);
-    index.needsUpdate=true
-  }
   return frustum=>{
     if(!frustum){
       if(!full){
-        dst.set(src);upload(0,src.length);g.setDrawRange(0,src.length);
+        dst.set(src);dirtyStream(index,0,src.length);g.setDrawRange(0,src.length);
         shown.fill(1);full=true
       }
       return
@@ -9796,7 +9800,7 @@ function portIndexFilter(g,step=108){
     if(!changed)return;
     full=count===src.length;
     g.setDrawRange(0,count);
-    upload(first,end)
+    dirtyStream(index,first,end)
   }
 }
 function city(scene){
@@ -9874,7 +9878,7 @@ function city(scene){
     if(staticDistrict&&index.length>=1080){
       const clipBatch=portIndexFilter(g,36);
       filters.push(f=>{if(!f||parent.visible)clipBatch(f)})
-    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g));
+    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g,36));
     // Architectural shells first, skyline last. Preserve all silhouette ranges.
     if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh
@@ -20531,20 +20535,64 @@ function compactLandscape(batch,radius){
   batch.instanceColor.setUsage(T.DynamicDrawUsage);
   const previous=new Int32Array(n).fill(-1);
   return (frustum,water,aperture)=>{
-    let k=0,changed=false;
+    let k=0,first=n,end=0;
     for(let i=0;i<n;i++){
       bounds.center.fromArray(base,i*16+12);
       if(!water&&!frustum.intersectsSphere(bounds))continue;
       if(aperture&&!aperture(bounds.center.x,bounds.center.z,radius))continue;
       if(previous[k]!==i){
-        previous[k]=i;changed=true;
+        previous[k]=i;first=min(first,k);end=k+1;
         for(let j=0;j<16;j++)dst[16*k+j]=base[16*i+j];
         for(let j=0;j<3;j++)rgb[3*k+j]=colors[3*i+j]
       }
       k++
     }
     batch.count=k;
-    if(changed)batch.instanceMatrix.needsUpdate=batch.instanceColor.needsUpdate=true
+    dirtyStream(batch.instanceMatrix,first*16,end*16);
+    dirtyStream(batch.instanceColor,first*3,end*3)
+  }
+}
+
+// An instanced two-triangle plane pays the per-instance setup cost even
+// when a tree covers only a handful of samples. Keep the same GLSL
+// multiplication, float32 matrices, material, UVs and primitive order,
+// but make the needles an indexed stream with immutable vertex inputs.
+function indexedNeedles(source,own){
+  const n=source.count,g=own(new T.BufferGeometry()),a=source.geometry;
+  const size=a.attributes.position.count,step=a.index.count;
+  function duplicate(name,attr,divisor){
+    const w=attr.itemSize,values=new Float32Array(w*n*size);
+    for(let i=0;i<n;i++)for(let j=0;j<size;j++){
+      const start=(divisor?i:j)*w;
+      for(let k=0;k<w;k++)values[(i*size+j)*w+k]=attr.array[start+k]
+    }
+    g.setAttribute(name,new T.BufferAttribute(values,w))
+  }
+  for(const k of ['position','normal','uv'])duplicate(k,a.attributes[k],false);
+  duplicate('instanceMatrix',source.instanceMatrix,true);
+  duplicate('instanceColor',source.instanceColor,true);
+  const mat=source.material;
+  mat.defines={...mat.defines,USE_INSTANCING:1,USE_INSTANCING_COLOR:1};
+  // Three sets USE_COLOR only in the fragment prelude for instance colors.
+  mat.onBeforeCompile=shader=>{shader.fragmentShader='#define USE_COLOR\n'+shader.fragmentShader};
+  const mesh=new T.Mesh(g,mat);mesh.frustumCulled=false;scene.add(mesh);
+  const ids=new Uint16Array(step*n),previous=new Int32Array(n).fill(-1);
+  const index=new T.BufferAttribute(ids,1).setUsage(T.DynamicDrawUsage);
+  g.setIndex(index);
+  const bounds=new T.Sphere(new V(),10);
+  return (frustum,water)=>{
+    let count=0,first=n,last=0;
+    for(let i=0;i<n;i++){
+      bounds.center.fromArray(source.instanceMatrix.array,16*i+12);
+      if(!water&&!frustum.intersectsSphere(bounds))continue;
+      if(previous[count]!==i){
+        previous[count]=i;
+        first=min(count,first);last=count+1;
+        for(let k=0;k<step;k++)ids[count*step+k]=size*i+a.index.array[k]
+      }
+      count++
+    }
+    g.setDrawRange(0,count*step);dirtyStream(index,first*step,last*step)
   }
 }
 
@@ -22016,7 +22064,7 @@ function islands9(w){
       canopy.setColorAt(i*3+j,new T.Color().setRGB(.65+portRand(1,i)*.65,.62+portRand(2,i)*.46,.74))
     }
   });
-  scene.add(canopy);own(canopy);
+  const foliage=sceneryObjects(()=>indexedNeedles(canopy,own));
   // Low undergrowth at the roots, with the same footprint exclusions as trees.
   const brush=own(new T.InstancedMesh(own(new T.IcosahedronGeometry(1,0)),own(new T.MeshLambertMaterial({color:0x698243,flatShading:true})),woods.length));
   woods.forEach(([x,z,h],i)=>{
@@ -22027,7 +22075,7 @@ function islands9(w){
   scene.add(brush);
   // Keep alpha-tested needles in identical instance slots. Repacking
   // their overlapping planes can change MSAA coverage at a leaf edge.
-  const foliage=compactLandscape(canopy,10);
+
   w.compact.push(compactLandscape(brush,1.1),(frustum,water)=>foliage(frustum,water));
   w.verge=sceneryObjects(()=>grassBanks(w));outerRidges(w);
 

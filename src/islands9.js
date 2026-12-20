@@ -262,7 +262,7 @@ function islands9(w){
       canopy.setColorAt(i*3+j,new T.Color().setRGB(.65+portRand(1,i)*.65,.62+portRand(2,i)*.46,.74))
     }
   });
-  scene.add(canopy);own(canopy);
+  const foliage=sceneryObjects(()=>indexedNeedles(canopy,own));
   // Low undergrowth at the roots, with the same footprint exclusions as trees.
   const brush=own(new T.InstancedMesh(own(new T.IcosahedronGeometry(1,0)),own(new T.MeshLambertMaterial({color:0x698243,flatShading:true})),woods.length));
   woods.forEach(([x,z,h],i)=>{
@@ -273,7 +273,7 @@ function islands9(w){
   scene.add(brush);
   // Keep alpha-tested needles in identical instance slots. Repacking
   // their overlapping planes can change MSAA coverage at a leaf edge.
-  const foliage=compactLandscape(canopy,10);
+
   w.compact.push(compactLandscape(brush,1.1),(frustum,water)=>foliage(frustum,water));
   w.verge=sceneryObjects(()=>grassBanks(w));outerRidges(w);
 

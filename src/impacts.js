@@ -161,7 +161,10 @@ window.makeImpacts=function(scene){
         rgba.setXYZW(n,tint[0],tint[1],tint[2],alpha);n++;a.ttl-=dt
       }
       geo.instanceCount=n;mesh.visible=n>0;
-      if(n)centers.needsUpdate=across.needsUpdate=along.needsUpdate=rgba.needsUpdate=true
+      if(n){
+        dirtyStream(centers,0,n*4);dirtyStream(across,0,n*3);
+        dirtyStream(along,0,n*3);dirtyStream(rgba,0,n*4)
+      }
     }
     function clear(){for(const a of slots)a.ttl=0;mesh.visible=false;geo.instanceCount=0}
     return {spawn,tick,clear}

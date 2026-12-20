@@ -356,19 +356,63 @@ function compactLandscape(batch,radius){
   batch.instanceColor.setUsage(T.DynamicDrawUsage);
   const previous=new Int32Array(n).fill(-1);
   return (frustum,water,aperture)=>{
-    let k=0,changed=false;
+    let k=0,first=n,end=0;
     for(let i=0;i<n;i++){
       bounds.center.fromArray(base,i*16+12);
       if(!water&&!frustum.intersectsSphere(bounds))continue;
       if(aperture&&!aperture(bounds.center.x,bounds.center.z,radius))continue;
       if(previous[k]!==i){
-        previous[k]=i;changed=true;
+        previous[k]=i;first=min(first,k);end=k+1;
         for(let j=0;j<16;j++)dst[16*k+j]=base[16*i+j];
         for(let j=0;j<3;j++)rgb[3*k+j]=colors[3*i+j]
       }
       k++
     }
     batch.count=k;
-    if(changed)batch.instanceMatrix.needsUpdate=batch.instanceColor.needsUpdate=true
+    dirtyStream(batch.instanceMatrix,first*16,end*16);
+    dirtyStream(batch.instanceColor,first*3,end*3)
+  }
+}
+
+// An instanced two-triangle plane pays the per-instance setup cost even
+// when a tree covers only a handful of samples. Keep the same GLSL
+// multiplication, float32 matrices, material, UVs and primitive order,
+// but make the needles an indexed stream with immutable vertex inputs.
+function indexedNeedles(source,own){
+  const n=source.count,g=own(new T.BufferGeometry()),a=source.geometry;
+  const size=a.attributes.position.count,step=a.index.count;
+  function duplicate(name,attr,divisor){
+    const w=attr.itemSize,values=new Float32Array(w*n*size);
+    for(let i=0;i<n;i++)for(let j=0;j<size;j++){
+      const start=(divisor?i:j)*w;
+      for(let k=0;k<w;k++)values[(i*size+j)*w+k]=attr.array[start+k]
+    }
+    g.setAttribute(name,new T.BufferAttribute(values,w))
+  }
+  for(const k of ['position','normal','uv'])duplicate(k,a.attributes[k],false);
+  duplicate('instanceMatrix',source.instanceMatrix,true);
+  duplicate('instanceColor',source.instanceColor,true);
+  const mat=source.material;
+  mat.defines={...mat.defines,USE_INSTANCING:1,USE_INSTANCING_COLOR:1};
+  // Three sets USE_COLOR only in the fragment prelude for instance colors.
+  mat.onBeforeCompile=shader=>{shader.fragmentShader='#define USE_COLOR\n'+shader.fragmentShader};
+  const mesh=new T.Mesh(g,mat);mesh.frustumCulled=false;scene.add(mesh);
+  const ids=new Uint16Array(step*n),previous=new Int32Array(n).fill(-1);
+  const index=new T.BufferAttribute(ids,1).setUsage(T.DynamicDrawUsage);
+  g.setIndex(index);
+  const bounds=new T.Sphere(new V(),10);
+  return (frustum,water)=>{
+    let count=0,first=n,last=0;
+    for(let i=0;i<n;i++){
+      bounds.center.fromArray(source.instanceMatrix.array,16*i+12);
+      if(!water&&!frustum.intersectsSphere(bounds))continue;
+      if(previous[count]!==i){
+        previous[count]=i;
+        first=min(count,first);last=count+1;
+        for(let k=0;k<step;k++)ids[count*step+k]=size*i+a.index.array[k]
+      }
+      count++
+    }
+    g.setDrawRange(0,count*step);dirtyStream(index,first*step,last*step)
   }
 }

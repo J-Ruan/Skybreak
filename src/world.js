@@ -11,8 +11,8 @@ function canvasMap(w,h,fn){
 let walls=[];
 // Large static port batches span both sides of the player. Cull small runs
 // of complete triangles without reordering surfaces or splitting draws.
-function portIndexFilter(g){
-  const dst=g.index.array,src=dst.slice(),step=108;
+function portIndexFilter(g,step=108){
+  const dst=g.index.array,src=dst.slice();
   const xyz=g.attributes.position,pt=new V(),boxes=[];
   for(let i=0;i<src.length;i+=step){
     const box=new T.Box3(),end=min(i+step,src.length);
@@ -21,10 +21,18 @@ function portIndexFilter(g){
   }
   g.index.setUsage(T.DynamicDrawUsage);
   const shown=new Uint8Array(boxes.length).fill(1);
+  let full=true;
   return frustum=>{
+    if(!frustum){
+      if(!full){
+        dst.set(src);g.index.needsUpdate=true;g.setDrawRange(0,src.length);
+        shown.fill(1);full=true
+      }
+      return
+    }
     let changed=false;
     for(let i=0;i<boxes.length;i++){
-      const keep=(!frustum||frustum.intersectsBox(boxes[i]))?1:0;
+      const keep=frustum.intersectsBox(boxes[i])?1:0;
       if(keep!==shown[i]){changed=true;shown[i]=keep}
     }
     if(!changed)return;
@@ -34,6 +42,7 @@ function portIndexFilter(g){
       const last=min((i+1)*step,src.length);
       for(let j=i*step;j<last;j++)dst[count++]=src[j]
     }
+    full=count===src.length;
     g.setDrawRange(0,count);
     g.index.needsUpdate=true
   }
@@ -103,13 +112,17 @@ function city(scene){
     pos=[];norm=[];colors=[];index=[];uvs=[];
     return ()=>{[pos,norm,colors,index,uvs]=saved}
   }
-  function bake(parent=scene,material=white){
+  function bake(parent=scene,material=white,staticDistrict=false){
     if(!pos.length)return;
     const g=new T.BufferGeometry();
     for(const [key,a] of [['position',pos],['normal',norm],['color',colors]])g.setAttribute(key,new T.Float32BufferAttribute(a,3));
     g.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));g.setIndex(index);const mesh=new T.Mesh(g,material);parent.add(mesh);
-    // Direct children only. Moving fixtures and local transforms are excluded.
-    if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g));
+    // One box per run for fixed district architecture. Never filter
+    // dynamic transforms, shadow copies or arbitrary child meshes.
+    if(staticDistrict&&index.length>=1080){
+      const clipBatch=portIndexFilter(g,36);
+      filters.push(f=>{if(!f||parent.visible)clipBatch(f)})
+    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g));
     // Architectural shells first, skyline last. Preserve all silhouette ranges.
     if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh
@@ -507,9 +520,12 @@ function city(scene){
     // Secondary views need the original full lists. Restore them on a tier change.
     const mainOnly=pref.quality==='low'||(pref.quality==='auto'&&low);
     if(mainOnly)clip.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    // Stream first so newly built interiors and returning districts use
+    // the current view even on the first frame after entering the area.
+    stream(eye);
     for(const filter of filters)filter(mainOnly?clip:null);
     lit.sky.position.copy(eye);rotor.rotation.z=-time*.052;
-    stream(eye);traffic(time);lit.uniforms.clock.value=time;
+    traffic(time);lit.uniforms.clock.value=time;
     lit.uniforms.gridPower.value=unpowered()?.09:1;
     const beam=lit.uniforms.lampAxis.value;
     if(G.arcade&&railOn()==='lamp')beam.copy(forward());else beam.set(0,0,0)

@@ -6,9 +6,11 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
   gridLights=glow.clone();
   const emit=(...a)=>lights.push(a);
   function batch(parent){
-    bake(parent);
+    // These two batches are authored in world coordinates. Moving doors,
+    // indicators and radar parts use separate bake calls and transforms.
+    bake(parent,undefined,true);
     for(const l of lights)box(...l);
-    lights.length=0;bake(parent,gridLights)
+    lights.length=0;bake(parent,gridLights,true)
   }
   let owner;
   function group(x,z,r=35){

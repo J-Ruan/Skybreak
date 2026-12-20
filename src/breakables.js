@@ -50,15 +50,23 @@ const portArt=(()=>{
     `)
   };
   const cube=new T.BoxGeometry(),rounds=new Map();
-  function batch(key,build,material=opaque){
+  function batch(key,build,material=opaque,indexed=false){
     if(!cache.has(key)){
-      const P=[],N=[],C=[],B=[],point=new V(),axis=new V(),tint=new T.Color(),m=new T.Matrix4();
+      const P=[],N=[],C=[],B=[],indices=[],point=new V(),axis=new V(),tint=new T.Color(),m=new T.Matrix4();
       function part(x,y,z,w,h,d,color,rx=0,ry=0,rz=0,n=0){
         if(n&&!rounds.has(n))rounds.set(n,new T.CylinderGeometry(.5,.5,1,n));
         const g=n?rounds.get(n):cube;
         m.makeRotationFromEuler(new T.Euler(rx,ry,rz));tint.set(color);
         const scale=new V(w,h,d);
-        for(const k of g.index.array){
+        // Static sector meshes own their index buffers. Share vertices
+        // only within the same source primitive, preserving UV/normal seams.
+        if(indexed){
+          const start=P.length/3;
+          for(const k of g.index.array)indices.push(start+k)
+        }
+        const count=indexed?g.attributes.position.count:g.index.count;
+        for(let i=0;i<count;i++){
+          const k=indexed?i:g.index.array[i];
           axis.fromBufferAttribute(g.attributes.normal,k);
           const uv=g.attributes.uv;
           B.push(uv.getX(k)*(axis.x?d:w),uv.getY(k)*(axis.y?d:h),n?0:1);
@@ -70,6 +78,7 @@ const portArt=(()=>{
       build(part);
       const geo=new T.BufferGeometry();
       for(const [a,v] of [['position',P],['normal',N],['color',C],['panel8',B]])geo.setAttribute(a,new T.Float32BufferAttribute(v,3));
+      if(indexed)geo.setIndex(indices);
       cache.set(key,geo)
     }
     const mesh=new T.Mesh(cache.get(key),material);

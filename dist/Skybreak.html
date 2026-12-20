@@ -9748,8 +9748,8 @@ function canvasMap(w,h,fn){
 let walls=[];
 // Large static port batches span both sides of the player. Cull small runs
 // of complete triangles without reordering surfaces or splitting draws.
-function portIndexFilter(g){
-  const dst=g.index.array,src=dst.slice(),step=108;
+function portIndexFilter(g,step=108){
+  const dst=g.index.array,src=dst.slice();
   const xyz=g.attributes.position,pt=new V(),boxes=[];
   for(let i=0;i<src.length;i+=step){
     const box=new T.Box3(),end=min(i+step,src.length);
@@ -9758,10 +9758,18 @@ function portIndexFilter(g){
   }
   g.index.setUsage(T.DynamicDrawUsage);
   const shown=new Uint8Array(boxes.length).fill(1);
+  let full=true;
   return frustum=>{
+    if(!frustum){
+      if(!full){
+        dst.set(src);g.index.needsUpdate=true;g.setDrawRange(0,src.length);
+        shown.fill(1);full=true
+      }
+      return
+    }
     let changed=false;
     for(let i=0;i<boxes.length;i++){
-      const keep=(!frustum||frustum.intersectsBox(boxes[i]))?1:0;
+      const keep=frustum.intersectsBox(boxes[i])?1:0;
       if(keep!==shown[i]){changed=true;shown[i]=keep}
     }
     if(!changed)return;
@@ -9771,6 +9779,7 @@ function portIndexFilter(g){
       const last=min((i+1)*step,src.length);
       for(let j=i*step;j<last;j++)dst[count++]=src[j]
     }
+    full=count===src.length;
     g.setDrawRange(0,count);
     g.index.needsUpdate=true
   }
@@ -9840,13 +9849,17 @@ function city(scene){
     pos=[];norm=[];colors=[];index=[];uvs=[];
     return ()=>{[pos,norm,colors,index,uvs]=saved}
   }
-  function bake(parent=scene,material=white){
+  function bake(parent=scene,material=white,staticDistrict=false){
     if(!pos.length)return;
     const g=new T.BufferGeometry();
     for(const [key,a] of [['position',pos],['normal',norm],['color',colors]])g.setAttribute(key,new T.Float32BufferAttribute(a,3));
     g.setAttribute("uv",new T.Float32BufferAttribute(uvs,2));g.setIndex(index);const mesh=new T.Mesh(g,material);parent.add(mesh);
-    // Direct children only. Moving fixtures and local transforms are excluded.
-    if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g));
+    // One box per run for fixed district architecture. Never filter
+    // dynamic transforms, shadow copies or arbitrary child meshes.
+    if(staticDistrict&&index.length>=1080){
+      const clipBatch=portIndexFilter(g,36);
+      filters.push(f=>{if(!f||parent.visible)clipBatch(f)})
+    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g));
     // Architectural shells first, skyline last. Preserve all silhouette ranges.
     if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh
@@ -10244,9 +10257,12 @@ function city(scene){
     // Secondary views need the original full lists. Restore them on a tier change.
     const mainOnly=pref.quality==='low'||(pref.quality==='auto'&&low);
     if(mainOnly)clip.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    // Stream first so newly built interiors and returning districts use
+    // the current view even on the first frame after entering the area.
+    stream(eye);
     for(const filter of filters)filter(mainOnly?clip:null);
     lit.sky.position.copy(eye);rotor.rotation.z=-time*.052;
-    stream(eye);traffic(time);lit.uniforms.clock.value=time;
+    traffic(time);lit.uniforms.clock.value=time;
     lit.uniforms.gridPower.value=unpowered()?.09:1;
     const beam=lit.uniforms.lampAxis.value;
     if(G.arcade&&railOn()==='lamp')beam.copy(forward());else beam.set(0,0,0)
@@ -11022,9 +11038,11 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
   gridLights=glow.clone();
   const emit=(...a)=>lights.push(a);
   function batch(parent){
-    bake(parent);
+    // These two batches are authored in world coordinates. Moving doors,
+    // indicators and radar parts use separate bake calls and transforms.
+    bake(parent,undefined,true);
     for(const l of lights)box(...l);
-    lights.length=0;bake(parent,gridLights)
+    lights.length=0;bake(parent,gridLights,true)
   }
   let owner;
   function group(x,z,r=35){
@@ -19250,15 +19268,23 @@ const portArt=(()=>{
     `)
   };
   const cube=new T.BoxGeometry(),rounds=new Map();
-  function batch(key,build,material=opaque){
+  function batch(key,build,material=opaque,indexed=false){
     if(!cache.has(key)){
-      const P=[],N=[],C=[],B=[],point=new V(),axis=new V(),tint=new T.Color(),m=new T.Matrix4();
+      const P=[],N=[],C=[],B=[],indices=[],point=new V(),axis=new V(),tint=new T.Color(),m=new T.Matrix4();
       function part(x,y,z,w,h,d,color,rx=0,ry=0,rz=0,n=0){
         if(n&&!rounds.has(n))rounds.set(n,new T.CylinderGeometry(.5,.5,1,n));
         const g=n?rounds.get(n):cube;
         m.makeRotationFromEuler(new T.Euler(rx,ry,rz));tint.set(color);
         const scale=new V(w,h,d);
-        for(const k of g.index.array){
+        // Static sector meshes own their index buffers. Share vertices
+        // only within the same source primitive, preserving UV/normal seams.
+        if(indexed){
+          const start=P.length/3;
+          for(const k of g.index.array)indices.push(start+k)
+        }
+        const count=indexed?g.attributes.position.count:g.index.count;
+        for(let i=0;i<count;i++){
+          const k=indexed?i:g.index.array[i];
           axis.fromBufferAttribute(g.attributes.normal,k);
           const uv=g.attributes.uv;
           B.push(uv.getX(k)*(axis.x?d:w),uv.getY(k)*(axis.y?d:h),n?0:1);
@@ -19270,6 +19296,7 @@ const portArt=(()=>{
       build(part);
       const geo=new T.BufferGeometry();
       for(const [a,v] of [['position',P],['normal',N],['color',C],['panel8',B]])geo.setAttribute(a,new T.Float32BufferAttribute(v,3));
+      if(indexed)geo.setIndex(indices);
       cache.set(key,geo)
     }
     const mesh=new T.Mesh(cache.get(key),material);
@@ -20702,7 +20729,8 @@ function atlas9(m){
   const sectors=[];
   function draw(){
     let aperture=null;
-    if(wide||pending.length)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    const mainOnly=pref.quality==='low';
+    if(wide||pending.length||mainOnly)frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     if(wide){
       const eye=camera.position;
       const water=pref.quality!=='low'&&abs(eye.x-180)<66&&eye.y<23;
@@ -20727,20 +20755,20 @@ function atlas9(m){
       for(let i=pending.length-1;i>=0;i--){
         const {key,data,bounds}=pending[i];
         if(bounds.distanceToPoint(camera.position)>55&&!frustum.intersectsBox(bounds))continue;
-        const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)});
-        if(wide){
-          mesh.renderOrder=-2;
-          mesh.geometry.computeBoundingBox();
-          sectors.push({mesh,box:mesh.geometry.boundingBox})
-        }
-        mesh.material=finish.paint;mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
+        const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)},finish.paint,true);
+        if(wide)mesh.renderOrder=-2;
+        mesh.geometry.computeBoundingBox();
+        sectors.push({mesh,box:mesh.geometry.boundingBox,filter:portIndexFilter(mesh.geometry,36)})
+        mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
       }
     }
     lit.sky.position.copy(camera.position);lit.uniforms.clock.value=s.time;climate.paint();fleet.draw();portDamage.draw();
     for(const d of doors)d.mesh.position.y=d.b.off?3:0;
-    for(const {mesh,box} of sectors){
+    for(const {mesh,box,filter} of sectors){
       const {min:a,max:b}=box;
       mesh.visible=!aperture||aperture((a.x+b.x)/2,(a.z+b.z)/2,max(b.x-a.x,b.z-a.z)*.5);
+      // Mirrors and shadow views must see the entire original sector.
+      filter(mainOnly?frustum:null)
     }
     w.verge?.(aperture);
     for(const o of rotors)if(range(camera.position,o.position)<170)o.rotation.z=s.time*.69;

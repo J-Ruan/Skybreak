@@ -1,22 +1,22 @@
 # Beta 5 · 地图与玩法评审
 
-当前游戏 [538f08c](https://github.com/J-Ruan/test1/commit/538f08cfdab88518eee10c7c937612db2ad00f86) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [玩法包双档数据](data/summary.json) · [回下载校验](remote.txt)
+当前游戏 [1143f86](https://github.com/J-Ruan/test1/commit/1143f86cf9d0535ba1a34c3ec4d724e8e5806537) · [审片与对照](FILM.md) · [地图及实走路线](islands.svg) · [玩法包双档数据](data/summary.json) · [回下载校验](remote.txt)
 
-[固定 ZIP](https://github.com/J-Ruan/test1/raw/538f08cfdab88518eee10c7c937612db2ad00f86/dist/Skybreak.zip) · [固定 HTML](https://github.com/J-Ruan/test1/raw/538f08cfdab88518eee10c7c937612db2ad00f86/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/538f08cfdab88518eee10c7c937612db2ad00f86/src)
+[固定 ZIP](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.zip) · [固定 HTML](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/src)
 
 [四项修订与实测](TACTICS.md) · [八地标与路线](MAP.md) · [连续输入逐局记录](RUNS.md) · [黑潮港三合约](PORT.md) · [室内外晴雨原图](views) · [离线回归](data/review)
 
 [逐项验收](checklist.csv) · [性能和原始帧](COST.md) · [连续清场与堆占用](STABILITY.md) · [复跑命令](RETEST.md) · [干净构建](clean.txt)
 
-**渲染修订包**　[修订前后逐像素校验与复验记录](RENDER.md) · [触发修订的 20 对原始帧](https://github.com/J-Ruan/test1/tree/a69cd6c9678baf0e8b7b4052470dd4a8bf935f5e/docs/reports/beta-5/cost)
+**群岛帧耗修订**　[预热前后 150 帧、首帧耗时与复跑](WARM.md) · [静态场景逐像素检查](RENDER.md) · [前一版未过预算的逐项表](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/checklist.csv)
 
-下载、四段影片、双档原图、最终同机性能、两组连续清场、六模式复跑和离线检查绑定 538f08c。上一版 a79515d 的布点、主动局、战术矩阵、港区收据与档案等保留原提交和哈希。最后一次游戏改动只涉及四份渲染源文件。各项实际受测版本见逐项表。两版均使用 Linux Chromium 和 SwiftShader，主动局使用脚本输入。实体手机、独显和本地文件协议直开待验。
+下载、四段影片、双档原图、最终同机性能、两组连续清场、六模式复跑和离线检查绑定 1143f86。a79515d 的布点、主动局、战术矩阵、港区收据与档案等保留原提交和哈希。之后两次游戏改动均为绘制修订。各项实际受测版本见逐项表。测试采用 Linux Chromium 和 SwiftShader，主动局使用脚本输入。实体手机、独显和本地文件协议直开待验。
 
-[进圈折返与四场对照](ROTATION.md) · [过桥寻路和 WebGL 1 复核](REPAIR.md) · [玩法包脚本记录](data/final) · [渲染包脚本记录](data/render) · [审片时间码](FILM.md)
+[进圈折返与四场对照](ROTATION.md) · [过桥寻路和 WebGL 1](REPAIR.md) · [玩法包记录](data/final) · [静态绘制修订记录](data/render) · [最终包记录](data/warm) · [审片时间码](FILM.md)
 
-[四段实录的固定提交](https://github.com/J-Ruan/test1/commit/48a43a3d7294b1bfd03deb80e8a8238e7964f00e) 已从 GitHub 逐一回下载并核对 SHA-256。
+[四段实录的固定提交](https://github.com/J-Ruan/test1/commit/6c6a502261e1d2fd2e4db44c75c0f7e30c410a3d) 已从 GitHub 逐一回下载并核对 SHA-256。
 
-本次 77 项中，43 项 P0 通过，30 项 P1 通过，1 项 P1 失败，3 项 P2 待补验。B5-69 的 32 人群岛 仍超预算。共 14 对，逐项比率和原始帧见 [同机复测](COST.md)。
+本次 77 项中，73 项通过，1 项失败，3 项待补验。B5-69 中的爆破仍超预算。共 18 对，逐项比率和原始帧见 [同机复测](COST.md)。每一对的波动见表末。
 
 ## 如何试玩
 
@@ -41,12 +41,15 @@
 |[a79515d](https://github.com/J-Ruan/test1/commit/a79515d1334197b15a7d2b81a7dffe594d262d9a) · [624c247](https://github.com/J-Ruan/test1/commit/624c247220e1f0b39e31d9cb70799f79854a97fa)|修复进入公告圈后回头找同一箱的行为，先提供可玩包和固定下载。最终主样本重新采集|
 |[a69cd6c](https://github.com/J-Ruan/test1/tree/a69cd6c9678baf0e8b7b4052470dd4a8bf935f5e/docs/reports/beta-5)|a79515d 的完整回归与首批性能。群岛、十人开局、港区多层预算失败均保留|
 |[538f08c](https://github.com/J-Ruan/test1/commit/538f08cfdab88518eee10c7c937612db2ad00f86)|静态建筑剔除与顶点复用。19 个受控画面逐像素一致，重新构建、录影与测量|
+|[095735c](https://github.com/J-Ruan/test1/tree/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5)|538f08c 回归和 14 对性能原始帧，群岛 P95 超预算|
+|[1143f86](https://github.com/J-Ruan/test1/commit/1143f86cf9d0535ba1a34c3ec4d724e8e5806537)|提前准备群岛三种材质。修订前后完整 150 帧颜色缓冲相同|
+|[53d2118](https://github.com/J-Ruan/test1/commit/53d211806786a6f1b6a207ffb15f03616d1591a1)|更新下载入口和提交逐帧指纹|
 
-HTML 12,164,105 字节，比原件多 20,368 字节。ZIP 7,925,652 字节，比原件多 7,949 字节。固定游戏提交已从 GitHub 下载 HTML 与 ZIP，解压后逐字节比对。源树 git archive 干净重建也相同。
+HTML 12,164,971 字节，比原件多 21,234 字节。ZIP 7,926,024 字节，比原件多 8,321 字节。固定游戏提交已从 GitHub 下载 HTML 与 ZIP，解压后逐字节比对。源树 git archive 干净重建也相同。
 
 ```text
-3cc181b718ff5dd32241b539ec8503431adf59388d935a02dc95a94b99318e70  Skybreak.html
-56595707b9ecfa8a11331a4e8da759d48a7a2d874ba2d439c9b626be1f9e5c5d  Skybreak.zip
+d936954d7516913c12bb4c9f01cf5b654b6d57b15b98468eacd03ec2f061dd6c  Skybreak.html
+d42bfeaecd3452a06fe6919ca9d8b090da3e727405fcb7cbb10fd5d057fc87f6  Skybreak.zip
 ```
 
 ## 玩法与证据边界
@@ -59,8 +62,8 @@ HTML 12,164,105 字节，比原件多 20,368 字节。ZIP 7,925,652 字节，比
 
 ## 复测记录
 
-- [上一包点击超时](data/trials/pre-rotation/arcade-timeout.txt) 发生在并行运行多个浏览器时。点击街机按钮后等待页面响应超过 30 秒。[原版脚本单独复跑](data/trials/pre-rotation/arcade-alone.txt) 与 [玩法包功能回归](data/review/test_game.txt) 和 [渲染包复跑](data/render/game.txt) 分开列出。没有修改超时上限。
-- [原版代码与本次差异](https://github.com/J-Ruan/test1/compare/db843c7e35faf0baba6c2f1ec8efecb7c388d06a...538f08cfdab88518eee10c7c937612db2ad00f86) 包括合入任务资料、四项修订、地标与转移、港区路线、导航窗台、着色器兼容、无路检查、圈边行为和静态渲染。历史试玩链接仍指向各自原提交。
+- [上一包点击超时](data/trials/pre-rotation/arcade-timeout.txt) 发生在并行运行多个浏览器时。点击街机按钮后等待页面响应超过 30 秒。[原版脚本单独复跑](data/trials/pre-rotation/arcade-alone.txt) 与 [玩法包功能回归](data/review/test_game.txt) 和 [最终包复跑](data/warm/game.txt) 分开列出。没有修改超时上限。
+- [原版代码与本次差异](https://github.com/J-Ruan/test1/compare/db843c7e35faf0baba6c2f1ec8efecb7c388d06a...1143f86cf9d0535ba1a34c3ec4d724e8e5806537) 包括合入任务资料、四项修订、地标与转移、港区路线、导航窗台、着色器兼容、无路检查、圈边行为、静态渲染和群岛材质预热。历史试玩链接仍指向各自原提交。
 
 ## 独立待验
 
@@ -68,7 +71,7 @@ HTML 12,164,105 字节，比原件多 20,368 字节。ZIP 7,925,652 字节，比
 |---|---|
 |B5-71 实体手机|缺设备。实际横竖屏跑集镇开门、切箱、保枪和瞄射，双站余 5 秒及 8 秒长按触控，录下提示、触控与外放音效|
 |B5-72 独显|缺设备。记录显卡、驱动、分辨率和档位，跑十人开局与 32 人过桥，比较稳定帧时间和尾部，另请真人检查方位听感及操作|
-|B5-73 本地协议|从 ZIP 提取后 Chromium 导航 file:// 被策略 [ERR_BLOCKED_BY_ADMINISTRATOR](data/render/local.txt) 拦截。请在允许本地文件的浏览器断网打开，入局跳伞并刷新。[离线内存路由](data/render/offline.txt) 运行和刷新成功，单列结果|
+|B5-73 本地协议|从 ZIP 提取后 Chromium 导航 file:// 被策略 [ERR_BLOCKED_BY_ADMINISTRATOR](data/warm/local.txt) 拦截。请在允许本地文件的浏览器断网打开，入局跳伞并刷新。[离线内存路由](data/warm/offline.txt) 运行和刷新成功，单列结果|
 
 ## 首个试玩包 1b66c28
 

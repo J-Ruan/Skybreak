@@ -1,4 +1,5 @@
 """Offline review integrity check. Does not run Chromium or certify real hardware."""
+import tempfile
 import csv,hashlib,json,re,subprocess,sys,zipfile
 from pathlib import Path
 from collections import Counter
@@ -11,16 +12,20 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def table(p):
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.reader(f))
 def git(*args):return subprocess.check_output(['git',*args],cwd=root)
-game='538f08cfdab88518eee10c7c937612db2ad00f86'
+game='1143f86cf9d0535ba1a34c3ec4d724e8e5806537'
+render_rev='538f08cfdab88518eee10c7c937612db2ad00f86'
+render_sha='3cc181b718ff5dd32241b539ec8503431adf59388d935a02dc95a94b99318e70'
 logic='a79515d1334197b15a7d2b81a7dffe594d262d9a'
 stage='5f68415cd54069e070599b441463516150e84c15'
 before='db843c7e35faf0baba6c2f1ec8efecb7c388d06a'
 build=root/'dist/Skybreak.html'
 html=sha(build)
-assert html=='3cc181b718ff5dd32241b539ec8503431adf59388d935a02dc95a94b99318e70'
+assert html=='d936954d7516913c12bb4c9f01cf5b654b6d57b15b98468eacd03ec2f061dd6c'
 logic_sha='ffcc44f65872f6ce6f8cebdd1cb19247dd11fcb4d65f7e87ee053725e07ed468'
 assert hashlib.sha256(git('show',logic+':dist/Skybreak.html')).hexdigest()==logic_sha
-assert set(git('diff','--name-only',logic,game,'--','src','assets','build.py').decode().splitlines())=={'src/atlas9.js','src/world.js','src/breakables.js','src/districts.js'}
+assert set(git('diff','--name-only',logic,render_rev,'--','src','assets','build.py').decode().splitlines())=={'src/atlas9.js','src/world.js','src/breakables.js','src/districts.js'}
+assert set(git('diff','--name-only',render_rev,game,'--','src','assets','build.py').decode().splitlines())=={'src/islands9.js','src/royale.js'}
+assert hashlib.sha256(git('show',render_rev+':dist/Skybreak.html')).hexdigest()==render_sha
 subprocess.run([sys.executable,'tests/verify.py'],cwd=root,check=True)
 assert not git('diff',game,'--','src','assets','build.py','dist')
 assert git('show',game+':dist/Skybreak.html')==build.read_bytes()
@@ -98,12 +103,21 @@ for tag,expected in [('before',old),('after',html)]:
  assert read(d/f'review/paired/{tag}.json')['html']==(old if tag=='before' else logic_sha)
 assert read(r/'views/surfaces.json')['html']==html
 assert read(r/'views/rays.json')['html']==logic_sha
-clip=d/'render'
+clip=d/'warm'
+prev=read(clip/'before.json')
+cur=read(clip/'after.json')
+assert prev['html']==render_sha and cur['html']==html
+assert len(prev['rows'])==len(cur['rows'])==150
+assert len({row['rgba'] for row in prev['rows']})==150
+for row,other in zip(prev['rows'],cur['rows']):
+ assert all(row[k]==other[k] for k in ['time','bullets','live','size','rgba'])
+assert {row['programs'] for row in cur['rows']}=={22}
+assert {row['programs'] for row in prev['rows']}=={19,20,21,22}
 assert read(clip/'boundary.json')['html']==read(clip/'sidearm.json')['html']==read(clip/'matches.json')['html']==html
 assert read(clip/'paths/after.json')['html']==html
 assert read(d/'fallback.json')['html']==html
-traced=read(clip/'programs.json')
-assert traced==read(clip/'witness.json') and traced['html']==html and len(traced['rows'])==150
+traced=read(d/'render/programs.json')
+assert traced==read(d/'render/witness.json') and traced['html']==render_sha and len(traced['rows'])==150
 assert [i for i,r in enumerate(traced['rows'][30:],1) if r['first']]==[26,34,72]
 for name in ['before','after']:
  a=read(clip/f'paths/{name}.json')
@@ -124,7 +138,7 @@ for name,count in [('survive',32),('extra',14),('repeat-1101',6),('repeat-1201',
  arrivals.update(f.name for f in files if read(f)['moved'])
  if name=='survive':assert len(arrivals)==24
 assert arrivals=={f'{n}-{i}-{j}.json' for n in (16,32) for i in range(8) for j in (0,1)}
-for name in ['core/status','review/more','final/status','final/other','final/more','final/extras','render/status']:
+for name in ['core/status','review/more','final/status','final/other','final/more','final/extras','render/status','warm/status']:
  for line in (d/(name+'.txt')).read_text().splitlines():
   label,status=line.split()
   assert status==('1' if label=='local' else '0'),(name,line)
@@ -154,5 +168,11 @@ for label in ['range','team','royale','opening','defuse','town','bridge','raid']
   if pair.stem.endswith('-0') and any(sample['after'][metric]>sample['before'][metric]*limit for metric,limit in [('median',1.05),('p95',1.10)]):assert len(pairs)==3
   for tag,expected in [('before',old),('after',html)]:
    assert sample[tag]['html']==expected and len(sample[tag]['rows'])==150
+with tempfile.TemporaryDirectory() as tmp:
+ base=Path(tmp)/'base.html'
+ base.write_bytes(git('show',before+':dist/Skybreak.html'))
+ budget=subprocess.check_output([sys.executable,'tests/budget5.py',str(base),str(build),str(r/'cost')],cwd=root)
+ assert budget==(r/'COST.md').read_bytes()
+ assert (b[69][6]=='失败')==('|超预算|' in budget.decode())
 print('PASS original, release, traces, sample counts, offline archive, evidence paths and game revisions')
 print(Counter((row[1],row[6]) for row in b[1:]))

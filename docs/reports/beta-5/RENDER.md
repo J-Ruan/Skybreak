@@ -1,6 +1,6 @@
 # 静态绘制修订 · 538f08c
 
-[游戏提交](https://github.com/J-Ruan/test1/commit/538f08cfdab88518eee10c7c937612db2ad00f86) · [触发修订的 20 对对照](https://github.com/J-Ruan/test1/blob/a69cd6c9678baf0e8b7b4052470dd4a8bf935f5e/docs/reports/beta-5/COST.md) · [本次同机结果](COST.md) · [复测方法](RETEST.md)
+[游戏提交](https://github.com/J-Ruan/test1/commit/538f08cfdab88518eee10c7c937612db2ad00f86) · [触发修订的 20 对对照](https://github.com/J-Ruan/test1/blob/a69cd6c9678baf0e8b7b4052470dd4a8bf935f5e/docs/reports/beta-5/COST.md) · [本次同机结果](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/COST.md) · [复测方法](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/RETEST.md)
 
 上一包 a79515d 的十人开局和港区多层中位增幅分别为 8.75% 和 5.53%，32 人群岛 P95 增幅 13.57%。本次改动集中于 atlas9.js、breakables.js、districts.js 和 world.js。玩家与 AI 仍使用完整墙体、导航和射击场景。没有改变时间步、视距、画质、伤害或人数。
 
@@ -37,10 +37,10 @@
 ## 复验范围
 
 - [四项边界与接管](data/render/boundary.json) · [遗物换枪](data/render/sidearm.json) · [装备和模式](data/render/game.txt) · [六模式循环](data/render/modes.txt) · [跨模式决策](data/render/matches.json) · [档案与资产](data/render/assets.json) · [经典换弹](data/render/compare.txt)
-- [横竖模拟触控与无图形救援](data/render/controls.txt) · [强制使用 WebGL 1](data/fallback.json) · [高低档材质与遮挡](views/surfaces.json) · [过桥导航](data/render/paths/after.json) · [两组清场](STABILITY.md)
+- [横竖模拟触控与无图形救援](data/render/controls.txt) · [强制使用 WebGL 1](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/data/fallback.json) · [高低档材质与遮挡](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/views/surfaces.json) · [过桥导航](data/render/paths/after.json) · [两组清场](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/STABILITY.md)
 - [退出码](data/render/status.txt) 中 local 单独记录。[从 ZIP 解压后直开](data/render/local.txt) 遭到浏览器策略拦截，尚未验证成功。[断网内存路由](data/render/offline.txt) 使用同一 ZIP 的内容，验证原封面、基地、练习跳伞、暂停退出和刷新。
-- [玩法样本](RUNS.md) 来自 a79515d，包含 68 份布点、主动局、转移和双路线。三合约收据、战术矩阵、低墙和五组靶场仍保留原始版本。没有把它们改标成 538f08c 的新样本。受控拍摄与主动转移见[时间码](FILM.md)。没有实体手机或独立显卡测试。
+- [玩法样本](RUNS.md) 来自 a79515d，包含 68 份布点、主动局、转移和双路线。三合约收据、战术矩阵、低墙和五组靶场仍保留原始版本。没有把它们改标成 538f08c 的新样本。受控拍摄与主动转移见[时间码](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/FILM.md)。没有实体手机或独立显卡测试。
 
 ## 计时批次
 
-第一批已保存港区多层、32 人群岛和十人开局各三对。第二批初次启动时输出目录已存在，脚本在创建目录处退出，尚未开始新场景。[原始运行顺序](cost/order.txt) 保留错误。调整收集器后只允许追加尚未存在的场景编号，不能覆盖旧样本。两批之间进行了功能复跑和材质追踪。帧耗采集均为单独进程，没有并行跑其他游戏对局。
+第一批已保存港区多层、32 人群岛和十人开局各三对。第二批初次启动时输出目录已存在，脚本在创建目录处退出，尚未开始新场景。[原始运行顺序](https://github.com/J-Ruan/test1/blob/095735ca0e04017cf665919bd253d685f02d56ac/docs/reports/beta-5/cost/order.txt) 保留错误。调整收集器后只允许追加尚未存在的场景编号，不能覆盖旧样本。两批之间进行了功能复跑和材质追踪。帧耗采集均为单独进程，没有并行跑其他游戏对局。

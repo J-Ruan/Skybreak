@@ -6,7 +6,7 @@ base,game,archives=map(Path,sys.argv[1:4])
 expected=[hashlib.sha256(p.read_bytes()).hexdigest() for p in (base,game)]
 print('# 同机帧耗与包体\n')
 print('基线和候选 SHA-256 分别为','、'.join(expected),'。两份 HTML 大小分别为',base.stat().st_size,'与',game.stat().st_size,'字节。')
-print('每次在隔离浏览器中执行 30 帧预热和 120 帧有效采样。每帧模拟三个 10 ms 步，绘制后同步读回像素。总时长中位数和第 114 个顺序统计量作为 P95，均以毫秒计。相对增幅超过 5% 或 10% 时补两对，十人开局固定三对。本轮另对上次超限的群岛和港区多层固定三对。三对取各自相对增幅中位。\n')
+print('每次在隔离浏览器中执行 30 帧预热和 120 帧有效采样。每帧模拟三个 10 ms 步，绘制后同步读回像素。总时长中位数和第 114 个顺序统计量作为 P95，均以毫秒计。相对增幅超过 5% 或 10% 时补两对，十人开局固定三对。本轮另对曾经超限的群岛和港区多层固定三对。三对取各自相对增幅中位。\n')
 print('|场景|对数|中位增幅|P95 增幅|结论|\n|---|---|---|---|---|')
 detail=[];meta=None
 for mode,name in zip(['range','team','defuse','royale','opening','town','bridge','raid'],['靶场','团队','爆破','32 人群岛','十人开局','32 人穿楼','驾车过桥','港区多层']):

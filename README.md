@@ -2,9 +2,7 @@
 
 **Beta 5 · 地图与玩法　评审试玩**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [前后对照](docs/reports/beta-5/film/comparison.mp4) · [连续实录](docs/reports/beta-5/film/action.mp4) · [地图和路线](docs/reports/beta-5/MAP.md) · [三分钟指引和实测](docs/reports/beta-5/README.md) · [验收表](docs/reports/beta-5/checklist.csv)
-
-下载为 1143f86，上一轮录像和表格为 538f08c。新包复测进行中。
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/1143f86cf9d0535ba1a34c3ec4d724e8e5806537/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [前后对照](docs/reports/beta-5/film/comparison.mp4) · [连续实录](docs/reports/beta-5/film/action.mp4) · [地图和路线](docs/reports/beta-5/MAP.md) · [群岛渲染复测](docs/reports/beta-5/WARM.md) · [三分钟指引和实测](docs/reports/beta-5/README.md) · [验收表](docs/reports/beta-5/checklist.csv)
 
 解压后打开 Skybreak.html，进入大逃杀练习。M 查看地标和起步点，空格离机，F 快取，B 选择保留主枪。黑潮撤离可在地图比较直取与补给路线。
 
@@ -40,9 +38,9 @@
 
 ## 开发交接 · Beta 5 地图与玩法
 
-[**第五轮任务书**](docs/handoff/beta-5/README.md)　·　[**Beta 4 修改意见**](docs/handoff/beta-5/FIXES.md)　·　[开发执行提示词](docs/handoff/beta-5/START.txt)　·　[77 项验收表](docs/handoff/beta-5/checklist.csv)　·　[下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta5-Kit.zip)
+[**第五轮任务书**](docs/handoff/beta-5/README.md)　·　[**Beta 4 修改意见**](docs/handoff/beta-5/FIXES.md)　·　[开发执行提示词](docs/handoff/beta-5/START.txt)　·　[原始 77 项模板](docs/handoff/beta-5/checklist.csv)　·　[逐项实测](docs/reports/beta-5/checklist.csv)　·　[下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta5-Kit.zip)
 
-[第四轮独立复核](docs/reports/beta-4-lead/README.md)确认回防站位有进步，仍有四项修订。第五轮先修拾取、接管、换枪与声音，再完善雾脊群岛的室内搜索、落点选择和黑潮港的合约撤离路线。开发起点为含 Beta 4 的 `review`，正式下载仍为 Beta 2。[上一轮任务书](docs/handoff/beta-4/README.md)
+[第四轮独立复核](docs/reports/beta-4-lead/README.md)提出的拾取、接管、换枪与声音四项问题已在 [38ea32a](docs/reports/beta-5/fix/README.md) 单独修复。第五轮增加了群岛的室内搜索和跨区掩护、黑潮港合约与负重路线选择。见[首包、复测与待验设备](docs/reports/beta-5/README.md)。正式下载仍为 Beta 2。[上一轮任务书](docs/handoff/beta-4/README.md)
 
 ## 项目负责人交接
 

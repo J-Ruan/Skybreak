@@ -1,63 +1,74 @@
-Sun Dec 20 03:08:50 UTC 2026
-raid 0 before
-raid before.html 108.6 139.2 0.0 17 [50, 0, 0, 0, 1]
-raid 0 after
-raid Skybreak.html 104.9 139.7 0.0 17 [50, 0, 0, 0, 1]
-raid 1 after
-raid Skybreak.html 106.05 135.4 0.0 17 [50, 0, 0, 0, 1]
-raid 1 before
-raid before.html 111.0 164.9 0.0 17 [50, 0, 0, 0, 1]
-raid 2 before
-raid before.html 112.65 237.3 0.0 17 [50, 0, 0, 0, 1]
-raid 2 after
-raid Skybreak.html 102.95 129.9 0.0 17 [50, 0, 0, 0, 1]
 royale 0 before
-royale before.html 54.5 70.3 0.24833333333333335 29 [7, 5, 2149, 174, 13]
+royale before.html 56.9 81 0.3591666666666667 29 [7, 5, 2149, 174, 13]
 royale 0 after
-royale Skybreak.html 55.1 83.5 0.4433333333333333 54 [7, 2, 1859, 211, 20]
+royale Skybreak.html 55.15 69 0.3025 54 [7, 2, 1859, 211, 20]
 royale 1 after
-royale Skybreak.html 56.2 96.1 0.32916666666666666 54 [7, 2, 1859, 211, 20]
+royale Skybreak.html 56.4 87.8 0.32083333333333336 54 [7, 2, 1859, 211, 20]
 royale 1 before
-royale before.html 55.4 69.4 0.25833333333333336 29 [7, 5, 2149, 174, 13]
+royale before.html 55.45 66.1 0.2808333333333334 29 [7, 5, 2149, 174, 13]
 royale 2 before
-royale before.html 55.2 85.2 0.25166666666666665 29 [7, 5, 2149, 174, 13]
+royale before.html 57.9 88.7 0.23583333333333334 29 [7, 5, 2149, 174, 13]
 royale 2 after
-royale Skybreak.html 55.75 87.1 0.3466666666666667 54 [7, 2, 1859, 211, 20]
+royale Skybreak.html 59.2 83.3 0.3641666666666667 54 [7, 2, 1859, 211, 20]
+raid 0 before
+raid before.html 107.5 149.9 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 103.6 134.3 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid Skybreak.html 103.85 130 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid before.html 108.35 153.5 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid before.html 109.25 139.6 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid Skybreak.html 104.55 134.3 0.0 17 [50, 0, 0, 0, 1]
 opening 0 before
-opening before.html 114.25 157 0.44916666666666666 37 [60, 8, 403, 41, 8]
+opening before.html 117.9 165.4 0.4741666666666667 37 [60, 8, 403, 41, 8]
 opening 0 after
-opening Skybreak.html 107.45 147.9 0.43833333333333335 37 [60, 8, 403, 41, 8]
+opening Skybreak.html 109.7 155 0.4408333333333333 37 [60, 8, 403, 41, 8]
 opening 1 after
-opening Skybreak.html 109.80000000000001 135.6 0.5416666666666666 37 [60, 8, 403, 41, 8]
+opening Skybreak.html 111.6 147.7 0.4116666666666667 37 [60, 8, 403, 41, 8]
 opening 1 before
-opening before.html 114.25 143.9 0.4033333333333333 37 [60, 8, 403, 41, 8]
+opening before.html 112.75 153.2 0.44666666666666666 37 [60, 8, 403, 41, 8]
 opening 2 before
-opening before.html 113.65 148.6 0.4341666666666667 37 [60, 8, 403, 41, 8]
+opening before.html 114.5 138.7 0.42583333333333334 37 [60, 8, 403, 41, 8]
 opening 2 after
-opening Skybreak.html 111.5 139.6 0.4083333333333333 37 [60, 8, 403, 41, 8]
-Traceback (most recent call last):
-  File "/workspace/b5/tests/cost5.py", line 6, in <module>
-    out.mkdir(parents=True)
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1311, in mkdir
-    os.mkdir(self, mode)
-FileExistsError: [Errno 17] File exists: 'test-output/cliprun/cost'
+opening Skybreak.html 110.4 133.7 0.4275 37 [60, 8, 403, 41, 8]
 town 0 before
-town before.html 90.3 126.7 0.2225 25 [21, 7, 1999, 180, 16]
+town before.html 97.05 168 0.2275 25 [21, 7, 1999, 180, 16]
 town 0 after
-town Skybreak.html 91.05 132.2 0.30416666666666664 52 [21, 2, 1767, 216, 22]
+town Skybreak.html 87.25 113.4 0.3158333333333333 52 [21, 2, 1767, 216, 22]
 bridge 0 before
-bridge before.html 104.4 136.4 0.38333333333333336 89 [0, 5, 1891, 159, 16]
+bridge before.html 101.35 146.5 0.25083333333333335 89 [0, 5, 1891, 159, 16]
 bridge 0 after
-bridge Skybreak.html 101.05000000000001 137.1 0.3075 104 [0, 6, 1744, 183, 18]
+bridge Skybreak.html 100.95 124.9 0.325 104 [0, 6, 1744, 183, 18]
 defuse 0 before
-defuse before.html 42.900000000000006 58.7 0.12083333333333333 52 [21, 4, 616, 93, 6]
+defuse before.html 43.5 62.1 0.15166666666666667 52 [21, 4, 616, 93, 6]
 defuse 0 after
-defuse Skybreak.html 41.05 61.4 0.12166666666666666 52 [21, 4, 616, 93, 6]
+defuse Skybreak.html 43.6 72.7 0.18333333333333332 52 [21, 4, 616, 93, 6]
+defuse 1 after
+defuse Skybreak.html 54.0 123.5 0.22833333333333333 52 [21, 4, 616, 93, 6]
+defuse 1 before
+defuse before.html 48.25 101.1 0.23833333333333334 52 [21, 4, 616, 93, 6]
+defuse 2 before
+defuse before.html 49.4 98.5 0.11166666666666666 52 [21, 4, 616, 93, 6]
+defuse 2 after
+defuse Skybreak.html 46.849999999999994 69.1 0.14666666666666667 52 [21, 4, 616, 93, 6]
 range 0 before
-range before.html 112.9 146.7 0.0 0 [60, 6, 400, 0, 1]
+range before.html 111.05000000000001 143.3 0.0 0 [60, 6, 400, 0, 1]
 range 0 after
-range Skybreak.html 110.05 136.9 0.0 0 [60, 6, 400, 0, 1]
+range Skybreak.html 111.05000000000001 197.1 0.0 0 [60, 6, 400, 0, 1]
+range 1 after
+Pause before range 1 after completed. Resume from the start of pair 1.
+range 1 after
+range Skybreak.html 108.9 136 0.0 0 [60, 6, 400, 0, 1]
+range 1 before
+range before.html 110.6 230 0.0 0 [60, 6, 400, 0, 1]
+range 2 before
+range before.html 109.55000000000001 139.1 0.0 0 [60, 6, 400, 0, 1]
+range 2 after
+range Skybreak.html 112.85 149.6 0.0 0 [60, 6, 400, 0, 1]
 team 0 before
-team before.html 112.19999999999999 159.4 0.295 29 [60, 12, 642, 29, 9]
+team before.html 111.9 139.3 0.21 29 [60, 12, 642, 29, 9]
 team 0 after
-team Skybreak.html 106.85 136.3 0.26083333333333336 29 [60, 12, 642, 29, 9]
+team Skybreak.html 103.65 127.9 0.22000000000000003 29 [60, 12, 642, 29, 9]

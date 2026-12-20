@@ -24,7 +24,7 @@ def join(title,names):
 groups={'signalA':'A 站临界接管','signalB':'B 站触控接管','debit':'遗物空枪 · K9 首发','town':'集镇穿楼','dock':'船坞掩护带','port':'医院合约 · 导航'}
 for key,title in groups.items():
  folder=b if key=='debit' else a
- render(key,[folder/k/(key+'%03d.jpg') for k in ['before','after']],['Beta 4   db843c7   /   '+title,'Beta 5   f7f4041   /   '+title])
+ render(key,[folder/k/(key+'%03d.jpg') for k in ['before','after']],['Beta 4   db843c7   /   '+title,'Beta 5   a79515d   /   '+title])
 join('comparison',groups)
 for key,name in [('move','风场转移'),('loss','隧道口阵亡'),('climb','观战 · 二层取物')]:
  render(key,[(a if key!='climb' else b)/'after'/(key+'%03d.jpg')],['Beta 5    /    '+name+'    ·    脚本控制'])

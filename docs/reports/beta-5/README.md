@@ -8,7 +8,7 @@
 
 [逐项验收](checklist.csv) · [性能和原始帧](COST.md) · [连续清场与堆占用](STABILITY.md) · [复跑命令](RETEST.md) · [干净构建](clean.txt)
 
-**修订已可试玩**　[进圈折返及四场对照](ROTATION.md) 绑定 a79515d。[上一轮完整归档](https://github.com/J-Ruan/test1/tree/6b7d8ddb6306119025bbd5cb6ed8e8ff7ed7c0ff/docs/reports/beta-5) 绑定 5f68415。[上一包四段实录](https://github.com/J-Ruan/test1/blob/d8cc235546016f73333fd6a5e53b6f054f6902f3/docs/reports/beta-5/FILM.md) 绑定 f7f4041。群岛、港区、地标图、逐局表和双档数据已更新至 a79515d。录像、其余回归、验收表和性能待补交。
+**修订已可试玩**　[进圈折返及四场对照](ROTATION.md) 绑定 a79515d。[上一轮完整归档](https://github.com/J-Ruan/test1/tree/6b7d8ddb6306119025bbd5cb6ed8e8ff7ed7c0ff/docs/reports/beta-5) 绑定 5f68415。[上一包四段实录](https://github.com/J-Ruan/test1/blob/d8cc235546016f73333fd6a5e53b6f054f6902f3/docs/reports/beta-5/FILM.md) 绑定 f7f4041。四段录像、群岛、港区、逐局记录、爆破和双档数据已更新至 a79515d。其余回归、验收表和性能待补交。
 
 ## 如何试玩
 

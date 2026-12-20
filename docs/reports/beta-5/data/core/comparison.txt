@@ -20,7 +20,7 @@ empty successes / 48 48
 empty short multi stacked > 1s / 16 16
 short 1v1 task deaths within 1s / 8 8
 contested disarms / 48 20
-HTML 6a9510dc91d5551d471888054a2a2cf64a36bd9eaea6a32a75e85ad6532cbdee
+HTML ffcc44f65872f6ce6f8cebdd1cb19247dd11fcb4d65f7e87ee053725e07ed468
 range: HP losses [0, 0, 1, 2, 4]
 seconds  A:D  n  near  start  started-with-opponent  died-within-1s  stacked>1s  disarmed
 35 1:1 8 4 4 0 0 0 4

@@ -1,0 +1,49 @@
+## feature/beta6-sound
+987162c Preserve the follow-up GPU experiment separately, including both negative checks and six fresh paired measurements
+c4f596d Bind the 77 Beta 5 decisions and high and low sweeps to 266d64e with separate scheduling and test limitations
+88b5faa Capture six weather and quality comparisons, gameplay footage and paired frame costs on 266d64e
+bad26bb Pin the verified build and retain 300 frame comparisons with WebGL element buffer totals
+266d64e Restrict static index uploads to the changed span and coalesce deferred updates across hidden frames
+3bc47a8 Publish Beta 5 map and gameplay review evidence, all 77 decisions, measured costs and hardware limits
+987162c0a69b46d9ea33c7f862aa54385ca9b800
+78990e410b9d4bb6ba2b856b8210b29c9d7078be
+78990e410b9d4bb6ba2b856b8210b29c9d7078be
+skybreak-beta-1
+skybreak-beta-1-5
+3f6e309996e8dbed0892271363cf980cb4a8e7803570ca1e4cb7c3381e5972d2  test-output/b6/kit.zip
+FIXES.md: OK
+README.md: OK
+START.txt: OK
+TESTS.md: OK
+baseline/boundary.json: OK
+baseline/doors.json: OK
+baseline/game.sha256: OK
+baseline/mix.json: OK
+baseline/mix.wav: OK
+baseline/review.txt: OK
+baseline/sidearm.json: OK
+baseline/stress.json: OK
+checklist.csv: OK
+doors.py: OK
+listening.csv: OK
+mix.py: OK
+stress.py: OK
+PASS release hashes and offline archive
+bed92fe62133b8f52f6d46923ba74624bfb01baa
+Skybreak.html: OK
+Skybreak.zip: OK
+PASS release hashes and offline archive
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS original, release, traces, sample counts, offline archive, evidence paths and game revisions
+Counter({('P0', '通过'): 43, ('P1', '通过'): 30, ('P2', '待补验'): 3, ('P1', '失败'): 1})
+patching file src/impacts.js
+patching file src/radiance.js
+patching file src/royale.js
+/tmp/tmp1nz88hfk/dist/Skybreak.html 12166974
+royale upload bytes 28443896 27197224 calls 1500 1516
+royale median +2.34% p95 +10.93% over budget
+opening upload bytes 10646624 2193352 calls 2598 2598
+opening median -2.48% p95 -5.57% within budget
+Verified experimental build, 300 color buffers, matched game state and six trial pairs
+/workspace/b6/dist/Skybreak.html 12165713
+PASS release hashes and offline archive

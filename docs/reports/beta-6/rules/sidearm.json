@@ -1,0 +1,35 @@
+{
+ "html": "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+ "cases": [
+  {
+   "id": 14,
+   "debit": 1,
+   "weapon": 14,
+   "flights": 1,
+   "mode": 14,
+   "gunId": 14,
+   "pellets": 1,
+   "expected": 1
+  },
+  {
+   "id": 7,
+   "debit": 1,
+   "weapon": 14,
+   "flights": 1,
+   "mode": 14,
+   "gunId": 14,
+   "pellets": 1,
+   "expected": 1
+  },
+  {
+   "id": 9,
+   "debit": 1,
+   "weapon": 14,
+   "flights": 1,
+   "mode": 14,
+   "gunId": 14,
+   "pellets": 1,
+   "expected": 1
+  }
+ ]
+}

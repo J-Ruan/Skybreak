@@ -52,7 +52,12 @@ function lighting(scene){
                     min(abs(abs(q.y+103.)-8.),abs(abs(q.y+129.)-8.)));
       float distance2=lane*lane+row*row;
       float warm=max(0.,1.-distance2*.017);
-      vec2 bay=q-vec2(-29.5+clamp(round(q.y*.1),-1.,1.)*2.,clamp(round(q.y*.1),-1.,1.)*10.);
+      #if __VERSION__ < 300
+        float bayRow=sign(q.y)*floor(abs(q.y)*.1+.5);
+      #else
+        float bayRow=round(q.y*.1);
+      #endif
+      vec2 bay=q-vec2(-29.5,0.)-clamp(bayRow,-1.,1.)*vec2(2.,10.);
       float task=max(0.,1.-.035*dot(bay,bay));
       vec2 pier=vec2(abs(q.x)-25.91,abs(q.y)-2.74);
       float flood=max(0.,1.-.039*dot(pier,pier));
@@ -288,6 +293,7 @@ function lighting(scene){
     deck.colorSpace=T.NoColorSpace;deck.anisotropy=low?2:8;
     deckUniforms.paint.value=deck;
     const mat=new T.ShaderMaterial({
+      extensions:{derivatives:true,shaderTextureLOD:true},
       uniforms:deckUniforms,vertexShader:`
       varying vec2 tex;varying vec3 wp;
       void main(){
@@ -310,9 +316,9 @@ function lighting(scene){
         float seam=clamp(fwidth(edgeDist)*.65,.015,.36);
         // Compute gradients in uniform flow, before the UV seam.
         vec3 base;
-        if(edgeDist<-seam)base=textureGrad(paint,uvDeck,dx,dy).rgb;
-        else if(edgeDist>seam)base=textureGrad(cityMap,tex,cx,cy).rgb;
-        else base=mix(textureGrad(paint,uvDeck,dx,dy).rgb,textureGrad(cityMap,tex,cx,cy).rgb,smoothstep(-seam,seam,edgeDist));
+        if(edgeDist<-seam)base=texture2DGradEXT(paint,uvDeck,dx,dy).rgb;
+        else if(edgeDist>seam)base=texture2DGradEXT(cityMap,tex,cx,cy).rgb;
+        else base=mix(texture2DGradEXT(paint,uvDeck,dx,dy).rgb,texture2DGradEXT(cityMap,tex,cx,cy).rgb,smoothstep(-seam,seam,edgeDist));
         vec3 wear=texture2D(wearB,q*.223).rgb;
         #ifdef ECONOMY
         float mid=wear.r*.81;

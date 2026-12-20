@@ -113,6 +113,7 @@ function atlasFinish(lit,wide,base,cover){
     }`
   });
   const ground=new T.ShaderMaterial({
+    extensions:{derivatives:true},
     uniforms,defines:defs,vertexShader:`
     varying vec2 tex;varying vec3 wp;
     #ifdef ISLAND
@@ -209,6 +210,7 @@ function atlasFinish(lit,wide,base,cover){
 // geometry above bridge decks or the shallow crossing.
 function strait(lit){
   return new T.ShaderMaterial({
+    extensions:{derivatives:true},
     uniforms:lit.deckUniforms,
     vertexShader:`varying vec3 wp;
       void main(){
@@ -267,6 +269,7 @@ function staysB(w,segments){
   const g=w.own(new T.BufferGeometry());
   for(const [key,data,n] of [['position',p,3],['other',other,3],['sideB',side,1]])g.setAttribute(key,new T.Float32BufferAttribute(data,n));
   const mat=w.own(new T.ShaderMaterial({
+    extensions:{derivatives:true},
     transparent:true,depthWrite:false,forceSinglePass:true,side:T.DoubleSide,fog:true,
     uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),heightB:{value:540},weatherB:environment.lit.uniforms.frontWeather},
     vertexShader:`

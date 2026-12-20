@@ -1,6 +1,7 @@
 // Close-range flight kit. All dimensions in metres relative to the IK joints.
 // The pattern follows the bone, including under the reflection camera.
 function fitUniform(root,id,batch,part,mat){
+  mat.extensions.derivatives=true;
   mat.fragmentShader=`
     uniform sampler2D wear;
     varying vec3 N,P,U;

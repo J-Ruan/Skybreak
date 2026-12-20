@@ -5012,6 +5012,7 @@ function atlasFinish(lit,wide,base,cover){
     }`
   });
   const ground=new T.ShaderMaterial({
+    extensions:{derivatives:true},
     uniforms,defines:defs,vertexShader:`
     varying vec2 tex;varying vec3 wp;
     #ifdef ISLAND
@@ -5108,6 +5109,7 @@ function atlasFinish(lit,wide,base,cover){
 // geometry above bridge decks or the shallow crossing.
 function strait(lit){
   return new T.ShaderMaterial({
+    extensions:{derivatives:true},
     uniforms:lit.deckUniforms,
     vertexShader:`varying vec3 wp;
       void main(){
@@ -5166,6 +5168,7 @@ function staysB(w,segments){
   const g=w.own(new T.BufferGeometry());
   for(const [key,data,n] of [['position',p,3],['other',other,3],['sideB',side,1]])g.setAttribute(key,new T.Float32BufferAttribute(data,n));
   const mat=w.own(new T.ShaderMaterial({
+    extensions:{derivatives:true},
     transparent:true,depthWrite:false,forceSinglePass:true,side:T.DoubleSide,fog:true,
     uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),heightB:{value:540},weatherB:environment.lit.uniforms.frontWeather},
     vertexShader:`
@@ -5252,7 +5255,12 @@ function lighting(scene){
                     min(abs(abs(q.y+103.)-8.),abs(abs(q.y+129.)-8.)));
       float distance2=lane*lane+row*row;
       float warm=max(0.,1.-distance2*.017);
-      vec2 bay=q-vec2(-29.5+clamp(round(q.y*.1),-1.,1.)*2.,clamp(round(q.y*.1),-1.,1.)*10.);
+      #if __VERSION__ < 300
+        float bayRow=sign(q.y)*floor(abs(q.y)*.1+.5);
+      #else
+        float bayRow=round(q.y*.1);
+      #endif
+      vec2 bay=q-vec2(-29.5,0.)-clamp(bayRow,-1.,1.)*vec2(2.,10.);
       float task=max(0.,1.-.035*dot(bay,bay));
       vec2 pier=vec2(abs(q.x)-25.91,abs(q.y)-2.74);
       float flood=max(0.,1.-.039*dot(pier,pier));
@@ -5488,6 +5496,7 @@ function lighting(scene){
     deck.colorSpace=T.NoColorSpace;deck.anisotropy=low?2:8;
     deckUniforms.paint.value=deck;
     const mat=new T.ShaderMaterial({
+      extensions:{derivatives:true,shaderTextureLOD:true},
       uniforms:deckUniforms,vertexShader:`
       varying vec2 tex;varying vec3 wp;
       void main(){
@@ -5510,9 +5519,9 @@ function lighting(scene){
         float seam=clamp(fwidth(edgeDist)*.65,.015,.36);
         // Compute gradients in uniform flow, before the UV seam.
         vec3 base;
-        if(edgeDist<-seam)base=textureGrad(paint,uvDeck,dx,dy).rgb;
-        else if(edgeDist>seam)base=textureGrad(cityMap,tex,cx,cy).rgb;
-        else base=mix(textureGrad(paint,uvDeck,dx,dy).rgb,textureGrad(cityMap,tex,cx,cy).rgb,smoothstep(-seam,seam,edgeDist));
+        if(edgeDist<-seam)base=texture2DGradEXT(paint,uvDeck,dx,dy).rgb;
+        else if(edgeDist>seam)base=texture2DGradEXT(cityMap,tex,cx,cy).rgb;
+        else base=mix(texture2DGradEXT(paint,uvDeck,dx,dy).rgb,texture2DGradEXT(cityMap,tex,cx,cy).rgb,smoothstep(-seam,seam,edgeDist));
         vec3 wear=texture2D(wearB,q*.223).rgb;
         #ifdef ECONOMY
         float mid=wear.r*.81;
@@ -5908,6 +5917,7 @@ function tailor(id,add){
 // Close-range flight kit. All dimensions in metres relative to the IK joints.
 // The pattern follows the bone, including under the reflection camera.
 function fitUniform(root,id,batch,part,mat){
+  mat.extensions.derivatives=true;
   mat.fragmentShader=`
     uniform sampler2D wear;
     varying vec3 N,P,U;
@@ -9675,6 +9685,7 @@ function roadPaint(name,rects){
   for(const [key,arr,stride] of [['position',xyz,3],['paintUV',local,4],['paintShape',shape,4],['tint',color,3]])
     geometry.setAttribute(key,new T.Float32BufferAttribute(arr,stride));
   const material=new T.ShaderMaterial({
+    extensions:{derivatives:true},
     transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-.5,polygonOffsetUnits:-1,fog:true,
     uniforms:T.UniformsUtils.clone(T.UniformsLib.fog),
     vertexShader:`
@@ -20775,6 +20786,25 @@ function routes9(w){
       return h
     }
   }
+  // A shut door or a parked vehicle may leave a small target component.
+  // Every legal diagonal also has a two-step cardinal path. A complete
+  // reverse flood can therefore prove disconnection without changing A*
+  // tie breaks. When the scratch queue fills, let A* finish normally.
+  const pocket=w.wide?new Int32Array(size):null,queue=new Int32Array(64);
+  function isolated(end){
+    let tail=1;
+    queue[0]=end;pocket[end]=rev;
+    for(let i=0;i<tail;i++){
+      const at=queue[i];
+      if(abs(seen[at])===rev)return false;
+      for(const j of [at-1,at+1,at-N,at+N]){
+        if(mask[j]||pocket[j]===rev)continue;
+        if(tail===queue.length)return false;
+        pocket[j]=rev;queue[tail++]=j
+      }
+    }
+    return true
+  }
   function path(a,b){
     sync();const start=next(a),end=next(b);
     if(start==null||end==null)return [];
@@ -20787,6 +20817,7 @@ function routes9(w){
       heap[i]=id;dist[i]=v
     }
     add(start,0,-1);
+    let expanded=0;
     while(heap.length){
       const id=heap[0],last=heap.pop(),v=dist.pop();
       if(heap.length){
@@ -20805,6 +20836,7 @@ function routes9(w){
       }
       if(seen[id]===-rev)continue;
       seen[id]=-rev;
+      if(pocket&&++expanded===64&&isolated(end))return [];
       for(const x of [-1,0,1])for(const z of [-N,0,N]){
         const j=id+x+z;
         if(!x&&!z||mask[j]||mask[id+x]||mask[id+z]||seen[j]===-rev)continue;

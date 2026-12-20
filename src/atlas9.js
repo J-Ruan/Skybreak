@@ -276,6 +276,25 @@ function routes9(w){
       return h
     }
   }
+  // A shut door or a parked vehicle may leave a small target component.
+  // Every legal diagonal also has a two-step cardinal path. A complete
+  // reverse flood can therefore prove disconnection without changing A*
+  // tie breaks. When the scratch queue fills, let A* finish normally.
+  const pocket=w.wide?new Int32Array(size):null,queue=new Int32Array(64);
+  function isolated(end){
+    let tail=1;
+    queue[0]=end;pocket[end]=rev;
+    for(let i=0;i<tail;i++){
+      const at=queue[i];
+      if(abs(seen[at])===rev)return false;
+      for(const j of [at-1,at+1,at-N,at+N]){
+        if(mask[j]||pocket[j]===rev)continue;
+        if(tail===queue.length)return false;
+        pocket[j]=rev;queue[tail++]=j
+      }
+    }
+    return true
+  }
   function path(a,b){
     sync();const start=next(a),end=next(b);
     if(start==null||end==null)return [];
@@ -288,6 +307,7 @@ function routes9(w){
       heap[i]=id;dist[i]=v
     }
     add(start,0,-1);
+    let expanded=0;
     while(heap.length){
       const id=heap[0],last=heap.pop(),v=dist.pop();
       if(heap.length){
@@ -306,6 +326,7 @@ function routes9(w){
       }
       if(seen[id]===-rev)continue;
       seen[id]=-rev;
+      if(pocket&&++expanded===64&&isolated(end))return [];
       for(const x of [-1,0,1])for(const z of [-N,0,N]){
         const j=id+x+z;
         if(!x&&!z||mask[j]||mask[id+x]||mask[id+z]||seen[j]===-rev)continue;

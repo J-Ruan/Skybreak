@@ -17,6 +17,7 @@ function roadPaint(name,rects){
   for(const [key,arr,stride] of [['position',xyz,3],['paintUV',local,4],['paintShape',shape,4],['tint',color,3]])
     geometry.setAttribute(key,new T.Float32BufferAttribute(arr,stride));
   const material=new T.ShaderMaterial({
+    extensions:{derivatives:true},
     transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-.5,polygonOffsetUnits:-1,fog:true,
     uniforms:T.UniformsUtils.clone(T.UniformsLib.fog),
     vertexShader:`

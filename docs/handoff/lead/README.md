@@ -1,8 +1,8 @@
 # 《破空行动》项目负责人交接书
 
-**当前任务为 Beta 5 地图与玩法，先做 Beta 4 收尾。** 正式版仍为 Beta 2。派发时 review 为 db843c7，游戏修订 ddffd41。第四轮独立判定 64 项通过、3 项失败、3 项待补验，另有满包半堆问题。修订和地图工作已合并派发，不重复派单。先查远端最新差异，不自动发布。
+**当前任务为 Beta 6 战场听觉，先修 Beta 5 遗留问题。** 正式版仍为 Beta 2。派发时 review 为 987162c，游戏为 266d64e。第五轮负责人判定 72 项通过、2 项失败、3 项待补验。原 R1 至 R4 的原始反例均已修复。门口交互和性能未通过，AI 负重及移动监听另列修订。四项修订已随第六轮派发，先查最新差异，不重复派单，不自动发布。
 
-[第五轮任务书](../beta-5/README.md) · [修改意见](../beta-5/FIXES.md) · [负责人复核](../../reports/beta-4-lead/README.md) · [验收与基线](../beta-5/TESTS.md) · [第四轮任务书](../beta-4/README.md) · [第三轮复核](../../reports/beta-3-closeout.md)
+[第六轮任务书](../beta-6/README.md) · [修改意见](../beta-6/FIXES.md) · [第五轮复核](../../reports/beta-5-lead/README.md) · [验收与试听](../beta-6/TESTS.md) · [第五轮原任务书](../beta-5/README.md) · [第四轮复核](../../reports/beta-4-lead/README.md)
 
 以下保留首次交接时的基线与工作方法。历史判断按受测提交阅读。
 
@@ -114,7 +114,7 @@ python tests/firecheck.py 2 0 4 10
 
 ## 7　后续路线建议
 
-以下是[原优化路线第 05 节](https://github.com/J-Ruan/test1/blob/skybreak-handoff-beta-2/handoff/Skybreak-Beta1-Handoff.md)的延续。**Beta 4 候选已交，Beta 5 已含第四轮收尾，Beta 6 尚未派发。**旧样本只用于提出问题，先在最新基线复现。
+以下是[原优化路线第 05 节](https://github.com/J-Ruan/test1/blob/skybreak-handoff-beta-2/handoff/Skybreak-Beta1-Handoff.md)的延续。**Beta 4、5 候选已交，Beta 6 已包含第五轮收尾。**旧样本只用于提出问题，先在最新基线复现。
 
 | 建议轮次 | 先做的判断 | 如何验证 |
 | --- | --- | --- |

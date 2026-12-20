@@ -1,6 +1,6 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 4 的 `review` 开始，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 5 的 `review` 开始，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
@@ -8,13 +8,19 @@
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 本轮任务 · Beta 5 地图与玩法
+## 本轮任务 · Beta 6 战场听觉
+
+[任务书](beta-6/README.md) · [修改意见](beta-6/FIXES.md) · [启动提示](beta-6/START.txt) · [71 项验收表](beta-6/checklist.csv) · [测试与试听](beta-6/TESTS.md) · [实测基线](beta-6/baseline/) · [下载交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta6-Kit.zip)
+
+先读[第五轮独立复核](../reports/beta-5-lead/README.md)。从含 987162c 的最新 review 接手。先处理 F1 至 F4，再完成声音系统。本轮保留历史四项复现，交接包附 48 条卷门记录、64 组堆叠、移动听觉与双声道输出。
+
+## 上轮资料 · Beta 5 地图与玩法
 
 [任务书](beta-5/README.md) · [四项修改意见](beta-5/FIXES.md) · [执行提示词](beta-5/START.txt) · [77 项验收表](beta-5/checklist.csv) · [实验与指标](beta-5/TESTS.md) · [基线](beta-5/baseline/) · [下载交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta5-Kit.zip)
 
 [第四轮独立复核](../reports/beta-4-lead/README.md)判定 64 项通过、3 项失败、3 项待补验，另有一项满包缺陷。接手包含 db843c7 的最新 review，先做四项修订，再做群岛与港区。保留所有历史记录。
 
-## 上轮资料 · Beta 4 战术 AI 与 Beta 3 收尾
+## 较早资料 · Beta 4 战术 AI 与 Beta 3 收尾
 
 [任务书](beta-4/README.md) · [开发执行提示词](beta-4/START.txt) · [70 项验收表](beta-4/checklist.csv) · [实验与指标](beta-4/TESTS.md) · [基线](beta-4/baseline/) · [下载交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta4-Kit.zip)
 

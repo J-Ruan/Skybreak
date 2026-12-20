@@ -1,4 +1,10 @@
-# 测试记录与已知问题
+# 破空行动 · 评审、测试与已知问题
+
+## 负责人最新评审 · Beta 6 与第七轮交接
+
+[独立评审](beta-6-lead/README.md) · [71 项判定](beta-6-lead/checklist.csv) · [修改意见](../handoff/beta-7/FIXES.md) · [第七轮任务书](../handoff/beta-7/README.md) · [交给开发会话](../handoff/beta-7/START.txt)
+
+下方保留早期记录，历次结论以对应提交为准。
 
 ## Beta 6 · 战场听觉评审候选
 

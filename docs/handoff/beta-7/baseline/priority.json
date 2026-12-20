@@ -1,0 +1,101 @@
+{
+ "html": "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b",
+ "cases": [
+  {
+   "kind": "unavailable",
+   "before": {
+    "at": 0.02,
+    "text": "最后五秒！",
+    "radio": null,
+    "queued": 0
+   },
+   "after": {
+    "at": 0.12000000000000001,
+    "text": "优先处理装置。",
+    "radio": null,
+    "queued": 0
+   },
+   "retained": false
+  },
+  {
+   "kind": "normal",
+   "before": {
+    "at": 0.02,
+    "text": "最后五秒！",
+    "radio": "last",
+    "queued": 0
+   },
+   "after": {
+    "at": 0.12000000000000001,
+    "text": "最后五秒！",
+    "radio": "last",
+    "queued": 1
+   },
+   "retained": true
+  },
+  {
+   "kind": "voiceOff",
+   "before": {
+    "at": 0.02,
+    "text": "最后五秒！",
+    "radio": null,
+    "queued": 0
+   },
+   "after": {
+    "at": 0.12000000000000001,
+    "text": "优先处理装置。",
+    "radio": null,
+    "queued": 0
+   },
+   "retained": false
+  },
+  {
+   "kind": "muted",
+   "before": {
+    "at": 0.02,
+    "text": "最后五秒！",
+    "radio": null,
+    "queued": 0
+   },
+   "after": {
+    "at": 0.12000000000000001,
+    "text": "优先处理装置。",
+    "radio": null,
+    "queued": 0
+   },
+   "retained": false
+  },
+  {
+   "kind": "notifyOff",
+   "before": {
+    "at": 0.02,
+    "text": "最后五秒！",
+    "radio": null,
+    "queued": 0
+   },
+   "after": {
+    "at": 0.12000000000000001,
+    "text": "优先处理装置。",
+    "radio": null,
+    "queued": 0
+   },
+   "retained": false
+  },
+  {
+   "kind": "switchOff",
+   "before": {
+    "at": 0.02,
+    "text": "最后五秒！",
+    "radio": "last",
+    "queued": 0
+   },
+   "after": {
+    "at": 0.12000000000000001,
+    "text": "",
+    "radio": null,
+    "queued": 0
+   },
+   "retained": false
+  }
+ ]
+}

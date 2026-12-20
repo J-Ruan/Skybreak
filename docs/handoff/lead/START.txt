@@ -2,8 +2,8 @@
 
 请先读最新 main 上的 AGENTS.md 和项目负责人交接书
 https://github.com/J-Ruan/test1/blob/main/docs/handoff/lead/README.md
-再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/reports/beta-3-closeout.md、docs/reports/beta-4-lead/README.md、docs/reports/beta-5-lead/README.md 和 docs/handoff/beta-6/ 下的任务书、FIXES.md、TESTS.md、checklist.csv。开发目录里的 START.txt 供执行者使用。
+再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/reports/beta-3-closeout.md、docs/reports/beta-4-lead/README.md、docs/reports/beta-5-lead/README.md、docs/reports/beta-6-lead/README.md 和 docs/handoff/beta-7/ 下的任务书、FIXES.md、TESTS.md、checklist.csv。开发目录里的 START.txt 供执行者使用。
 
-接任先做只读核查。发第六轮任务时正式版为 Beta 2，review 为 987162c，游戏修订 266d64e。第五轮独立复核 72 项通过、2 项失败、3 项待补验。旧 R1 至 R4 原始样本均通过。第六轮已包含门口交互、AI 负重、移动监听、帧耗和战场音频，勿重复派发。先查 GitHub 最新 main、develop、review、Release、实际包哈希和新增报告。若无法联网标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
+接任先做只读核查。派发第七轮时正式版 Beta 2，review 为 3cde495，游戏 afe97e0。第六轮复核 62 项通过、4 项失败、5 项待补验。前三项旧反例已关闭，十人开局、开声增量、静音字幕与返厅稳定性需优先跟进。第七轮包含上述收尾与基地界面、操控及发布前整理，勿重复派发。先查 GitHub 最新 main、develop、review、Release、实际包哈希和新增报告。若无法联网标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
 
 报告正式版、候选变化、实际验证范围、未测风险、能否通过和下一步三项建议。附提交与证据链接，区分亲测、开发方报告和推断。保留原“进入游戏”封面、离线单 HTML、旧档与单机方向，不做第十阶段联网。仅接任时不改游戏、不推送或发布。后续按我的具体请求继续。

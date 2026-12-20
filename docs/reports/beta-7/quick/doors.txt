@@ -1,0 +1,2 @@
+occupied False opened 24 / 24
+occupied True opened 24 / 24

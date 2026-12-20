@@ -1,5 +1,7 @@
 # 破空行动 Beta 7 · 界面与操控
 
+[有声实录和时间码](film/) · [操作指南与历史下载](guide.md) · [六项复核](quick/) · [独立重建](rebuild.txt) · [回下载](get2.txt)
+
 ## 界面与操控候选 2389280
 
 [试玩 ZIP](https://github.com/J-Ruan/test1/raw/2389280b9308414b728fea53e1b1a9e0b94e2cf3/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/2389280b9308414b728fea53e1b1a9e0b94e2cf3/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/2389280b9308414b728fea53e1b1a9e0b94e2cf3/src) · [SHA-256](../../../dist/SHA256SUMS)

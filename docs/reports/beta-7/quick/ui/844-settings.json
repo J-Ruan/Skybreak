@@ -1,0 +1,576 @@
+{
+ "html": "a7925a651304f4f4c0791aa2a6862a4754a903f4a6f78aec376e8304e055b64e",
+ "size": [
+  844,
+  390
+ ],
+ "boxes": [
+  {
+   "name": "base",
+   "x": 13.5,
+   "y": 0,
+   "w": 35.109375,
+   "h": 39,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "roles",
+   "x": 50.609375,
+   "y": 0,
+   "w": 35.109375,
+   "h": 39,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "armory",
+   "x": 87.71875,
+   "y": 0,
+   "w": 48.109375,
+   "h": 39,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "store",
+   "x": 137.828125,
+   "y": 0,
+   "w": 35.109375,
+   "h": 39,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "shop",
+   "x": 174.9375,
+   "y": 0,
+   "w": 35.109375,
+   "h": 39,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "archive",
+   "x": 212.046875,
+   "y": 0,
+   "w": 42,
+   "h": 39,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "静音",
+   "x": 696.5,
+   "y": 2.5,
+   "w": 32,
+   "h": 34,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "全屏",
+   "x": 730.5,
+   "y": 2.5,
+   "w": 32,
+   "h": 34,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "操作指南",
+   "x": 764.5,
+   "y": 2.5,
+   "w": 32,
+   "h": 34,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "游戏设置",
+   "x": 798.5,
+   "y": 2.5,
+   "w": 32,
+   "h": 34,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "mode-raid",
+   "x": 560.421875,
+   "y": 66.6640625,
+   "w": 133.53125,
+   "h": 42.890625,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "mode-team",
+   "x": 696.953125,
+   "y": 66.6640625,
+   "w": 133.546875,
+   "h": 42.890625,
+   "hit": false,
+   "other": "<div id=\"content\"><button class=\"close\" aria-label=\"返回\" data-do=\"back\"><svg><use href"
+  },
+  {
+   "name": "mode-range",
+   "x": 560.421875,
+   "y": 112.5546875,
+   "w": 133.53125,
+   "h": 42.890625,
+   "hit": false,
+   "other": "<button class=\"btn\" data-do=\"pref-input\">操控</button>"
+  },
+  {
+   "name": "mode-classic",
+   "x": 696.953125,
+   "y": 112.5546875,
+   "w": 133.546875,
+   "h": 42.890625,
+   "hit": false,
+   "other": "<button class=\"btn\" data-do=\"pref-input\">操控</button>"
+  },
+  {
+   "name": "mode-defuse",
+   "x": 560.421875,
+   "y": 158.4453125,
+   "w": 133.53125,
+   "h": 42.890625,
+   "hit": false,
+   "other": "<p role=\"status\" id=\"optNote\">本机保存 · 当前浏览器与路径</p>"
+  },
+  {
+   "name": "mode-royale",
+   "x": 696.953125,
+   "y": 158.4453125,
+   "w": 133.546875,
+   "h": 42.890625,
+   "hit": false,
+   "other": "<p role=\"status\" id=\"optNote\">本机保存 · 当前浏览器与路径</p>"
+  },
+  {
+   "name": "compare",
+   "x": 560.421875,
+   "y": 205.3359375,
+   "w": 270.078125,
+   "h": 32,
+   "hit": false,
+   "other": "<h3>声音</h3>"
+  },
+  {
+   "name": "降低难度",
+   "x": 665.6875,
+   "y": 242.3359375,
+   "w": 38,
+   "h": 34,
+   "hit": false,
+   "other": "<label class=\"row\">全部静音<input type=\"checkbox\" data-opt=\"mute\" style=\"\"></label>"
+  },
+  {
+   "name": "提高难度",
+   "x": 735.140625,
+   "y": 242.3359375,
+   "w": 38,
+   "h": 34,
+   "hit": false,
+   "other": "<input type=\"checkbox\" data-opt=\"mute\" style=\"\">"
+  },
+  {
+   "name": "黑潮撤离 · 选择出发装备",
+   "x": 560.421875,
+   "y": 281.3359375,
+   "w": 270.078125,
+   "h": 44,
+   "hit": false,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"fx\" value=\"0.85\" style=\"\">"
+  },
+  {
+   "name": "warmup",
+   "x": 16.5,
+   "y": 61.75,
+   "w": 179.875,
+   "h": 44,
+   "hit": false,
+   "other": "<h2>游戏设置</h2>"
+  },
+  {
+   "name": "关闭练枪提示",
+   "x": 196.375,
+   "y": 61.75,
+   "w": 44,
+   "h": 44,
+   "hit": false,
+   "other": "<h2>游戏设置</h2>"
+  },
+  {
+   "name": "weapon",
+   "x": 21.5,
+   "y": 179.546875,
+   "w": 213.875,
+   "h": 41.703125,
+   "hit": false,
+   "other": "<section id=\"pref-audio\"><h3>声音</h3><label class=\"row\">全部静音<input type=\"checkbox\" dat"
+  },
+  {
+   "name": "armor",
+   "x": 21.5,
+   "y": 221.25,
+   "w": 213.875,
+   "h": 32,
+   "hit": false,
+   "other": "<section id=\"pref-audio\"><h3>声音</h3><label class=\"row\">全部静音<input type=\"checkbox\" dat"
+  },
+  {
+   "name": "optic",
+   "x": 21.5,
+   "y": 253.25,
+   "w": 213.875,
+   "h": 32,
+   "hit": false,
+   "other": "<label class=\"row\">全部静音<input type=\"checkbox\" data-opt=\"mute\" style=\"\"></label>"
+  },
+  {
+   "name": "d7:open:1",
+   "x": 13.5,
+   "y": 295.25,
+   "w": 227.875,
+   "h": 32,
+   "hit": false,
+   "other": "<label class=\"row\">音效<output data-value=\"fx\">85%</output><input type=\"range\" min=\"0\" "
+  },
+  {
+   "name": "turn",
+   "x": 317.0390625,
+   "y": 315,
+   "w": 48.78125,
+   "h": 32,
+   "hit": false,
+   "other": "<label class=\"row\">音效<output data-value=\"fx\">85%</output><input type=\"range\" min=\"0\" "
+  },
+  {
+   "name": "inspect",
+   "x": 369.4453125,
+   "y": 315,
+   "w": 36.015625,
+   "h": 32,
+   "hit": false,
+   "other": "<label class=\"row\">音效<output data-value=\"fx\">85%</output><input type=\"range\" min=\"0\" "
+  },
+  {
+   "name": "portrait",
+   "x": 409.0859375,
+   "y": 315,
+   "w": 36.015625,
+   "h": 32,
+   "hit": false,
+   "other": "<label class=\"row\">音效<output data-value=\"fx\">85%</output><input type=\"range\" min=\"0\" "
+  },
+  {
+   "name": "reset",
+   "x": 448.7265625,
+   "y": 315,
+   "w": 36.015625,
+   "h": 32,
+   "hit": false,
+   "other": "<label class=\"row\">音效<output data-value=\"fx\">85%</output><input type=\"range\" min=\"0\" "
+  },
+  {
+   "name": "report",
+   "x": 13.5,
+   "y": 355.5,
+   "w": 63.828125,
+   "h": 32,
+   "hit": false,
+   "other": "<section id=\"pref-audio\"><h3>声音</h3><label class=\"row\">全部静音<input type=\"checkbox\" dat"
+  },
+  {
+   "name": "inbox",
+   "x": 81.546875,
+   "y": 355.5,
+   "w": 61.625,
+   "h": 32,
+   "hit": false,
+   "other": "<label class=\"row\">语音与播报<output data-value=\"voice\">85%</output><input type=\"range\" mi"
+  },
+  {
+   "name": "motion",
+   "x": 766.671875,
+   "y": 355.5,
+   "w": 63.828125,
+   "h": 32,
+   "hit": false,
+   "other": "<section id=\"pref-audio\"><h3>声音</h3><label class=\"row\">全部静音<input type=\"checkbox\" dat"
+  },
+  {
+   "name": "返回",
+   "x": 757.375,
+   "y": 40.328125,
+   "w": 44,
+   "h": 44,
+   "hit": true,
+   "other": "<use href=\"#close\"></use>"
+  },
+  {
+   "name": "pref-audio",
+   "x": 42.625,
+   "y": 104.328125,
+   "w": 234.59375,
+   "h": 40,
+   "hit": true,
+   "other": "<button class=\"btn\" data-do=\"pref-audio\">声音</button>"
+  },
+  {
+   "name": "pref-view",
+   "x": 282.21875,
+   "y": 104.328125,
+   "w": 279.546875,
+   "h": 40,
+   "hit": true,
+   "other": "<button class=\"btn\" data-do=\"pref-view\">画面与字幕</button>"
+  },
+  {
+   "name": "pref-input",
+   "x": 566.765625,
+   "y": 104.328125,
+   "w": 234.609375,
+   "h": 40,
+   "hit": true,
+   "other": "<button class=\"btn\" data-do=\"pref-input\">操控</button>"
+  },
+  {
+   "name": "mute",
+   "x": 751.375,
+   "y": 249.734375,
+   "w": 32,
+   "h": 32,
+   "hit": true,
+   "other": "<input type=\"checkbox\" data-opt=\"mute\" style=\"\">"
+  },
+  {
+   "name": "fx",
+   "x": 476.375,
+   "y": 296.734375,
+   "w": 310,
+   "h": 36,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"fx\" value=\"0.85\" style=\"\">"
+  },
+  {
+   "name": "voice",
+   "x": 476.375,
+   "y": 344.734375,
+   "w": 310,
+   "h": 36,
+   "hit": true,
+   "other": "<input type=\"range\" min=\"0\" max=\"1\" step=\".05\" data-opt=\"voice\" value=\"0.85\" style=\"\""
+  },
+  {
+   "name": "music",
+   "x": 476.375,
+   "y": 392.734375,
+   "w": 310,
+   "h": 36,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "dynamics",
+   "x": 476.375,
+   "y": 440.734375,
+   "w": 310,
+   "h": 36,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "try-left",
+   "x": 57.625,
+   "y": 528.953125,
+   "w": 185.921875,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "try-right",
+   "x": 248.546875,
+   "y": 528.953125,
+   "w": 185.9375,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "try-voice",
+   "x": 439.484375,
+   "y": 528.953125,
+   "w": 170.9375,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "try-stop",
+   "x": 615.421875,
+   "y": 528.953125,
+   "w": 170.953125,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "reset-audio",
+   "x": 57.625,
+   "y": 581.953125,
+   "w": 110.046875,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "captionSize",
+   "x": 476.375,
+   "y": 706.140625,
+   "w": 310,
+   "h": 36,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "opaque",
+   "x": 751.375,
+   "y": 757.140625,
+   "w": 32,
+   "h": 32,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "simple",
+   "x": 751.375,
+   "y": 877.140625,
+   "w": 32,
+   "h": 32,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "quality",
+   "x": 476.375,
+   "y": 924.140625,
+   "w": 310,
+   "h": 36,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "flash",
+   "x": 476.375,
+   "y": 972.140625,
+   "w": 310,
+   "h": 36,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "reduced",
+   "x": 751.375,
+   "y": 1023.140625,
+   "w": 32,
+   "h": 32,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "shake",
+   "x": 751.375,
+   "y": 1073.140625,
+   "w": 32,
+   "h": 32,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "diagnose9",
+   "x": 57.625,
+   "y": 1118.140625,
+   "w": 193.265625,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "reset-view",
+   "x": 57.625,
+   "y": 1162.140625,
+   "w": 110.046875,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "layout",
+   "x": 57.625,
+   "y": 1280.328125,
+   "w": 193,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "sensitivity",
+   "x": 476.375,
+   "y": 1330.328125,
+   "w": 310,
+   "h": 36,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "assist",
+   "x": 751.375,
+   "y": 1381.328125,
+   "w": 32,
+   "h": 32,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "reset-input",
+   "x": 57.625,
+   "y": 1426.328125,
+   "w": 110.046875,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "primary",
+   "x": 476.375,
+   "y": 1519.328125,
+   "w": 310,
+   "h": 36,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "rollback7",
+   "x": 42.625,
+   "y": 1588.328125,
+   "w": 110.046875,
+   "h": 40,
+   "hit": false,
+   "other": null
+  },
+  {
+   "name": "back",
+   "x": 42.625,
+   "y": 1632.328125,
+   "w": 758.75,
+   "h": 44,
+   "hit": false,
+   "other": null
+  }
+ ]
+}

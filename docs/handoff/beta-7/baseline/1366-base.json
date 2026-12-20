@@ -1,0 +1,297 @@
+{
+ "html": "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b",
+ "size": [
+  1366,
+  768
+ ],
+ "boxes": [
+  {
+   "name": "base",
+   "x": 237.3125,
+   "y": 0,
+   "w": 51.671875,
+   "h": 65.8125,
+   "hit": true,
+   "other": "<button data-base=\"base\" class=\"chosen\">基地</button>"
+  },
+  {
+   "name": "roles",
+   "x": 296.796875,
+   "y": 0,
+   "w": 51.671875,
+   "h": 65.8125,
+   "hit": true,
+   "other": "<button data-base=\"roles\">干员</button>"
+  },
+  {
+   "name": "armory",
+   "x": 356.28125,
+   "y": 0,
+   "w": 68.6875,
+   "h": 65.8125,
+   "hit": true,
+   "other": "<span><svg><use href=\"#swap\"></use></svg>军械库<b id=\"currentGun\">P90</b><svg><use href="
+  },
+  {
+   "name": "store",
+   "x": 432.78125,
+   "y": 0,
+   "w": 51.671875,
+   "h": 65.8125,
+   "hit": true,
+   "other": "<button data-base=\"store\" id=\"storageLink\">仓库</button>"
+  },
+  {
+   "name": "shop",
+   "x": 492.265625,
+   "y": 0,
+   "w": 51.671875,
+   "h": 65.8125,
+   "hit": true,
+   "other": "<button data-base=\"shop\">市场</button>"
+  },
+  {
+   "name": "archive",
+   "x": 551.75,
+   "y": 0,
+   "w": 170.296875,
+   "h": 65.8125,
+   "hit": true,
+   "other": "<button data-base=\"archive\"><b>档案　Lv.1</b><small>0 / 200 XP　下一级 · 港口边框</small><div cl"
+  },
+  {
+   "name": "静音",
+   "x": 1145.9375,
+   "y": 15.9375,
+   "w": 33.9375,
+   "h": 33.9375,
+   "hit": true,
+   "other": "<use href=\"#sound\"></use>"
+  },
+  {
+   "name": "全屏",
+   "x": 1186.359375,
+   "y": 15.9375,
+   "w": 33.9375,
+   "h": 33.9375,
+   "hit": true,
+   "other": "<svg><use href=\"#expand\"></use></svg>"
+  },
+  {
+   "name": "操作指南",
+   "x": 1228.109375,
+   "y": 13.703125,
+   "w": 38.390625,
+   "h": 38.390625,
+   "hit": true,
+   "other": "<use href=\"#book\"></use>"
+  },
+  {
+   "name": "游戏设置",
+   "x": 1272.984375,
+   "y": 13.703125,
+   "w": 38.390625,
+   "h": 38.390625,
+   "hit": true,
+   "other": "<svg><use href=\"#gear\"></use></svg>"
+  },
+  {
+   "name": "mode-raid",
+   "x": 938.46875,
+   "y": 142.0703125,
+   "w": 372.90625,
+   "h": 57.59375,
+   "hit": true,
+   "other": "<span><b>黑潮撤离</b><small>10 分钟 · 搜刮撤离，阵亡仅保安全箱</small></span>"
+  },
+  {
+   "name": "mode-team",
+   "x": 938.46875,
+   "y": 207.3203125,
+   "w": 372.90625,
+   "h": 57.59375,
+   "hit": true,
+   "other": "<span><b>团队竞技</b><small>离线人机 5 对 5 · 6 分钟，独立配置</small></span>"
+  },
+  {
+   "name": "mode-range",
+   "x": 938.46875,
+   "y": 272.5703125,
+   "w": 372.90625,
+   "h": 57.59375,
+   "hit": true,
+   "other": "<span><b>训练靶场</b><small>不限时 · 自由试装，不消耗实物</small></span>"
+  },
+  {
+   "name": "mode-classic",
+   "x": 938.46875,
+   "y": 337.8203125,
+   "w": 372.90625,
+   "h": 57.59375,
+   "hit": true,
+   "other": "<span><b>经典五波</b><small>推进或驻守 · 五波决胜，装备限当局</small></span>"
+  },
+  {
+   "name": "mode-defuse",
+   "x": 938.46875,
+   "y": 403.0703125,
+   "w": 372.90625,
+   "h": 57.59375,
+   "hit": true,
+   "other": "<span><b>爆破模式</b><small>潮门枢纽 · 离线 5 对 5</small></span>"
+  },
+  {
+   "name": "mode-royale",
+   "x": 938.46875,
+   "y": 468.3203125,
+   "w": 372.90625,
+   "h": 57.59375,
+   "hit": true,
+   "other": "<span><b>大逃杀</b><small>雾脊群岛 · 16 / 32 人</small></span>"
+  },
+  {
+   "name": "降低难度",
+   "x": 1107.09375,
+   "y": 537.7890625,
+   "w": 37.15625,
+   "h": 32.765625,
+   "hit": true,
+   "other": "<svg><use href=\"#arrow\"></use></svg>"
+  },
+  {
+   "name": "提高难度",
+   "x": 1174.765625,
+   "y": 537.7890625,
+   "w": 37.15625,
+   "h": 32.765625,
+   "hit": true,
+   "other": "<svg><use href=\"#arrow\"></use></svg>"
+  },
+  {
+   "name": "start",
+   "x": 941.0760498046875,
+   "y": 588.6015625,
+   "w": 367.691650390625,
+   "h": 56.828125,
+   "hit": true,
+   "other": "<b>选择出发装备</b>"
+  },
+  {
+   "name": "weapon",
+   "x": 73.09375,
+   "y": 341.1796875,
+   "w": 279.234375,
+   "h": 54.4375,
+   "hit": true,
+   "other": "<span>P90<br>借用　50 / 50 发</span>"
+  },
+  {
+   "name": "armor",
+   "x": 73.09375,
+   "y": 431.9921875,
+   "w": 155.796875,
+   "h": 25.0625,
+   "hit": true,
+   "other": "<button data-base=\"armor\">1 级头盔 38　1 级防弹衣 52</button>"
+  },
+  {
+   "name": "optic",
+   "x": 73.09375,
+   "y": 457.0546875,
+   "w": 56.96875,
+   "h": 25.0625,
+   "hit": true,
+   "other": "<button data-base=\"optic\">选配瞄具 ›</button>"
+  },
+  {
+   "name": "d7:fold",
+   "x": 69.296875,
+   "y": 521.3984375,
+   "w": 135.84375,
+   "h": 32.203125,
+   "hit": true,
+   "other": "<button data-do=\"d7:fold\" class=\"d7b\">▾ 下一步　失联运输机</button>"
+  },
+  {
+   "name": "d7:open:1",
+   "x": 69.296875,
+   "y": 601.6015625,
+   "w": 47.640625,
+   "h": 32.203125,
+   "hit": true,
+   "other": "<button data-do=\"d7:open:1\" class=\"d7b\">条件</button>"
+  },
+  {
+   "name": "d7:start:1",
+   "x": 120.734375,
+   "y": 601.6015625,
+   "w": 80.9375,
+   "h": 32.203125,
+   "hit": true,
+   "other": "<button data-do=\"d7:start:1\" class=\"d7b live\">整备出发 ›</button>"
+  },
+  {
+   "name": "turn",
+   "x": 571.1875,
+   "y": 672.84375,
+   "w": 61.671875,
+   "h": 30.65625,
+   "hit": true,
+   "other": "<button data-base=\"turn\">↻ 转身</button>"
+  },
+  {
+   "name": "inspect",
+   "x": 637.71875,
+   "y": 672.84375,
+   "w": 49.125,
+   "h": 30.65625,
+   "hit": true,
+   "other": "<button data-base=\"inspect\">检视</button>"
+  },
+  {
+   "name": "portrait",
+   "x": 691.703125,
+   "y": 672.84375,
+   "w": 49.125,
+   "h": 30.65625,
+   "hit": true,
+   "other": "<button data-base=\"portrait\">近看</button>"
+  },
+  {
+   "name": "reset",
+   "x": 745.6875,
+   "y": 672.84375,
+   "w": 49.125,
+   "h": 30.65625,
+   "hit": true,
+   "other": "<button data-base=\"reset\">复位</button>"
+  },
+  {
+   "name": "report",
+   "x": 54.625,
+   "y": 730.125,
+   "w": 148.0625,
+   "h": 30.65625,
+   "hit": true,
+   "other": "<button data-base=\"report\">风暴港　/　09　基地简报</button>"
+  },
+  {
+   "name": "inbox",
+   "x": 217.421875,
+   "y": 730.125,
+   "w": 56.765625,
+   "h": 30.65625,
+   "hit": true,
+   "other": "<button data-base=\"inbox\">待接收 0</button>"
+  },
+  {
+   "name": "motion",
+   "x": 1252.46875,
+   "y": 730.125,
+   "w": 58.90625,
+   "h": 30.65625,
+   "hit": true,
+   "other": "<button data-base=\"motion\">标准动态</button>"
+  }
+ ]
+}

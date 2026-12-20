@@ -1,6 +1,6 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 5 的 `review` 开始，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 6 的 `review` 开始，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
@@ -8,7 +8,13 @@
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 本轮任务 · Beta 6 战场听觉
+## 本轮任务 · Beta 7 界面与操控
+
+[开发任务书](beta-7/README.md) · [修改意见](beta-7/FIXES.md) · [执行提示词](beta-7/START.txt) · [74 项验收表](beta-7/checklist.csv) · [验收方法](beta-7/TESTS.md) · [实测基线](beta-7/baseline/) · [交接包 ZIP](Skybreak-Beta7-Kit.zip)
+
+从含 3cde495 的最新 review 继续。先读[第六轮复核](../reports/beta-6-lead/README.md)，处理紧急字幕抢占、十人开局和声音增量、返厅内存，再做入口、基地、操作与发布前整理。只交 review 候选。
+
+## 前轮资料 · Beta 6 战场听觉
 
 [任务书](beta-6/README.md) · [修改意见](beta-6/FIXES.md) · [启动提示](beta-6/START.txt) · [71 项验收表](beta-6/checklist.csv) · [测试与试听](beta-6/TESTS.md) · [实测基线](beta-6/baseline/) · [下载交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta6-Kit.zip)
 

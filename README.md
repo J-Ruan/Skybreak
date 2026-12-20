@@ -12,7 +12,13 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
-## 开发交接 · Beta 6 战场听觉
+## 开发交接 · Beta 7 界面与操控
+
+[**第七轮任务书**](docs/handoff/beta-7/README.md)　·　[Beta 6 修改意见](docs/handoff/beta-7/FIXES.md)　·　[开发提示词](docs/handoff/beta-7/START.txt)　·　[74 项验收表](docs/handoff/beta-7/checklist.csv)　·　[下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Kit.zip)
+
+[第六轮负责人复核](docs/reports/beta-6-lead/README.md)确认门前遗物、治疗负重、移动听觉原问题已修。帧耗和静音字幕仍需修订。[双侧交火原声](docs/handoff/beta-7/baseline/mix.wav) · [小屏实测](docs/handoff/beta-7/baseline/320-base.jpg)。正式下载仍为 Beta 2。
+
+## 前轮派发存档 · Beta 6 战场听觉
 
 [**第六轮任务书**](docs/handoff/beta-6/README.md)　·　[**Beta 5 修改意见**](docs/handoff/beta-6/FIXES.md)　·　[开发执行提示词](docs/handoff/beta-6/START.txt)　·　[71 项验收表](docs/handoff/beta-6/checklist.csv)　·　[下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta6-Kit.zip)
 

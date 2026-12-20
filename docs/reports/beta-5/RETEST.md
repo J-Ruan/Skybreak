@@ -96,3 +96,7 @@ python tests/transit5.py "$T/transit"
 ```
 
 如需重编前后对照，在临时工作树执行 `python tests/encode5.py "$T/film" "$T/details" "$T/encode"`。该脚本会在所在项目的报告目录写入成片和时间线。检查字体、ffprobe 片长和帧数，不用重新编码替换实测帧。另运行 `python tests/test_file9.py --local` 独立检查文件协议。受限机器上的实际报错见 [直开记录](data/stream/local.txt)。
+
+## 未合入的进一步试验
+
+在 [首次绘制和顶点上传实验](DRIVER.md) 中单独复核 300 个颜色缓冲及六对计时。运行 `python tests/drivercheck5.py` 时需要 tar 和 patch。实验失败与下载包的 B5-69 分开记录。

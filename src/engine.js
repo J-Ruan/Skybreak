@@ -483,7 +483,15 @@ function opponents(dt){
     const upper=a.pos.y>p.pos.y+p.height*.56;
     const offset=upper?p.eye:p.pos,d=range(a.pos,offset);
     const hit=!blocked&&d<(upper?.43:.39)&&a.pos.y>p.pos.y-.08&&a.pos.y<p.pos.y+p.height;
-    if(!hit&&!a.whizzed&&a.pos.distanceTo(p.eye)<1.38){a.whizzed=true;Sound.cue('whiz',pan(a.pos));s.flybys++}
+    if(!hit&&!blocked&&!a.whizzed){
+      const offset=a.pos.clone().sub(p.eye),t=offset.dot(a.vel)/a.vel.lengthSq();
+      if(t>=0&&t<=dt){
+        const closest=a.pos.clone().addScaledVector(a.vel,-t);
+        if(closest.distanceTo(p.eye)<1.38&&lineOfFire(closest,p.eye)){
+          a.whizzed=true;Sound.spot('pass',closest,'whiz',.49,1.03,null,97);s.flybys++
+        }
+      }
+    }
     if(hit)hurt(a.damage,a.from,regionHit(a.pos));
     if(blocked||hit||a.life<0||abs(a.pos.x)>edge||a.pos.z<north||a.pos.z>south||a.pos.y< -4.4){
       if(a.life>0)splinters(a.pos,0xff395d,6,3);

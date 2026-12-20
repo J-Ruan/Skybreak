@@ -71,7 +71,7 @@ function transact(from,to,commit=false){
     refreshGear();
     if(a.bin&&to==='take'&&bench.data.auto&&src.key in parts&&!activeGun().mods[def(src).slot])
       changePart(def(src).slot,src);
-    Sound.cue('insert',0,p.mode)
+    Sound.spot('transfer',p.eye,'links',.19,1.12,null,68,true)
   }
   return {kg,diff}
 }

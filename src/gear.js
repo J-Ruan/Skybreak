@@ -310,7 +310,11 @@ function useTick(dt){
   G.boost=max(0,G.boost-dt);
   if(!G.med)return;
   if(input.fire||p.shot||input.sprint||p.vault||p.reload||p.swap||p.melee)return cancelUse();
-  if((G.med.left-=dt)>0)return;
+  const prev=G.med.left;
+  G.med.left-=dt;
+  for(const moment of [.24,.62])if(prev>G.med.total-moment&&G.med.left<=G.med.total-moment)
+    Sound.spot('treat',p.eye,moment<.3?'skid':'cloth',.21,moment<.3?2.1:1.33,null,66,true);
+  if(G.med.left>0)return;
   const o=G.bag.find(v=>v?.uid===G.med.uid),err=needMed(o);
   if(err)return cancelUse(err);
   const d=def(o);

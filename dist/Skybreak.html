@@ -1089,6 +1089,7 @@ function battleMixer(engine,reports){
   const skipped=Object.create(null),takes=new Uint8Array(17);
   let serial=0,peak=0,anchor,previous,playing,caption,sequence=0,queue=[],walk=new WeakMap();
   let witness=null;
+  const serials=new WeakMap();let anonymous=0;
   function audit(fn){witness=fn}
   function log(type,ev,data){
     if(witness)witness({type,id:ev.id,time:s.time,clock:engine().ctx?.currentTime,...data})
@@ -1107,7 +1108,11 @@ function battleMixer(engine,reports){
     return {at:p.eye.clone(),yaw:p.yaw}
   }
   function event(kind,at,u,info){
-    const ev={id:++serial,kind,mode:s.mode,time:s.time,source:at.clone(),actor:u?.id??0,life:u?.life??0,...info};
+    const ev={id:++serial,kind,mode:s.mode,time:s.time,source:at.clone(),actor:u?.actorId??u?.id??0,life:u?.life??0,...info};
+    if(u&&u.id==null){
+      if(!serials.has(u))serials.set(u,'unit-'+(++anonymous));
+      ev.actor=serials.get(u)
+    }
     if(witness)log('event',ev,{...ev,seed:s.match?.seed,source:at.toArray()});
     return ev
   }
@@ -1224,7 +1229,7 @@ function battleMixer(engine,reports){
     return {e,pos}
   }
   function fire(shot,at,u,local=false,special){
-    if(events.has(shot)||!witness&&!engine().ctx)return;
+    if(events.has(shot)||!witness&&(!engine().ctx||!engine().fxLevel))return;
     const gun=shot.gun,mode=shot.mode,i=special??(mode===14?16:mode),cfg={...gun?.cfg};
     const ev=event('shot',at,u,{local,weapon:mode,index:i,cfg,ammo:local?p.ammo[mode]:u?.mag??u?.actor?.ammo,
       rapid:local&&mode===13&&p.rapid,rpm:local&&p.cycle?60/p.cycle:gun?.rpm,pellets:gun?.pellets||1,quiet:cfg.muzzle==='suppress'});
@@ -1256,13 +1261,13 @@ function battleMixer(engine,reports){
     if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
   }
   function spot(kind,source,id,gain,rate=1,u=null,priority=61,local=false){
-    if(!engine().fxLevel&&!witness)return;
+    if(!witness&&(!engine().fxLevel||!engine().ctx))return;
     const ev=event(kind,source,u,{local,sample:id});
     const state=start(ev);
     if(state)voice(state.e,ev,state.pos,id,priority,gain,rate)
   }
   function step(at,u,velocity,quiet=false,local=false,land=false){
-    if(!engine().fxLevel&&!witness)return;
+    if(!witness&&(!engine().fxLevel||!engine().ctx))return;
     const room=indoors(at),floor=at.y;
     const type=!room&&s.climate?.wet>.32?'bootWet':
       floor<-.01||floor>.15&&!room||!s.match&&sectorAt(at)===sectors[8]?'bootMetal':'bootDry';
@@ -1289,21 +1294,21 @@ function battleMixer(engine,reports){
   function contact(f,from,dir,len,body,cover){
     const ev=events.get(f.shot);
     if(!ev)return;
-    const at=from.clone().addScaledVector(dir,len);
+    const at=body||cover?from.clone().addScaledVector(dir,len):null;
     if(body||cover){
       if(witness)log('contact',ev,{at:at.toArray(),kind:body?body.zone:cover.kind,through:f.power<1});
       if(!body&&!ev.strike&&!cover.wall.part){
         ev.strike=true;
         const sample={wood:'wood8',glass:'glass',deck:'plink8',steel:'metal',concrete:'boot1',armor:'rattle'}[cover.kind]||'hit';
-        spot('impact',at,sample,.35,cover.kind==='concrete'?.86:1,ev,57)
+        spot('impact',at,sample,.35,cover.kind==='concrete'?.86:1,{id:ev.actor,life:ev.life},57)
       }
     }
-    if(ev.local||ev.pass||!engine().fxLevel||body?.target===s.match?.me.actor||body?.target===s.team?.proxy)return;
+    if(ev.local||ev.pass||!engine().fxLevel||body&&(body.target===s.match?.me.actor||body.target===s.team?.proxy))return;
     const ear=listener().at,dist=ear.clone().sub(from).dot(dir);
     if(dist<0||dist>len)return;
     const q=from.clone().addScaledVector(dir,dist),gap=q.distanceTo(ear);
     if(gap>=1.38||ray(ear,q))return;
-    ev.pass=true;spot('pass',q,'whiz',.47-.16*gap,1,ev,102)
+    ev.pass=true;spot('pass',q,'whiz',.47-.16*gap,1,{id:ev.actor,life:ev.life},102)
   }
   // One dispatch channel. Topic replacement also cancels clips which
   // were scheduled but not started. No catch-up queue after a pause.
@@ -1344,7 +1349,7 @@ function battleMixer(engine,reports){
   }
   function say(key,topic,priority=4){
     if(!Object.hasOwn(dispatch,key))return;
-    if((history.get(key)??-10)>s.time-.85&&playing?.key===key)return;
+    if((history.get(key)??-10)>s.time-.85&&(caption?.text===dispatch[key][0]||queue.some(q=>q.key===key)))return;
     history.set(key,s.time);
     const ev=event('radio',p.eye,null,{key,topic,priority});
     const e=engine(),q={ev,key,topic,priority,until:s.time+1.35,clock:(e.ctx?.currentTime||0)+1.35};
@@ -1357,11 +1362,15 @@ function battleMixer(engine,reports){
     if(playing)stopRadio(playing.topic);
     begin(q,e)
   }
+  function releaseBolt(){
+    for(const v of active)if(v.ev.local&&v.ev.weapon===10&&v.at>v.src.context.currentTime&&
+       ['metal','slide','brass'].includes(v.name))kill(v,'action-interrupted')
+  }
   function cut(){
     for(const v of active)kill(v,'stop');
     anchor=previous=null;recent.clear();walk=new WeakMap()
   }
-  function reset(){cut();stopRadio();history.clear()}
+  function reset(){cut();stopRadio();history.clear();sequence=0;takes.fill(0)}
   function update(){
     const e=engine(),ctx=e.ctx;
     if(!online(ctx)){if(active.size||playing)reset();return}
@@ -1379,7 +1388,11 @@ function battleMixer(engine,reports){
         ev.frame=now;
         if(ev.route.rev!==navVersion||ev.route.time<=s.time-.06&&
            (ev.source.distanceToSquared(ear.at)<900||far-->0))ev.route=path(ev,ear);
-        ev.current=placement(ev,ear,ev.route)
+        ev.current=placement(ev,ear,ev.route);
+        if(witness&&ev.lastKind!==ev.current.kind){
+          ev.lastKind=ev.current.kind;
+          log('refresh',ev,{...ev.current,ear:ear.at.toArray(),yaw:ear.yaw})
+        }
       }
       point(v,ev.current)
     }
@@ -1389,7 +1402,7 @@ function battleMixer(engine,reports){
     return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {fire,spot,step,stride,contact,update,say,stopRadio,cut,reset,stats,audit,
+  return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,cut,reset,stats,audit,
     subtitle:()=>caption&&caption.until>s.time?caption.text:''}
 }
 
@@ -1521,6 +1534,11 @@ function battleMixer(engine,reports){
         const low=resonator(bass,1.35), mid=resonator(bark,1.07);
         const edge=resonator(crack,.8), ring=resonator(1270*pitch,5);
         const bounce=.016+take*.004+.002*random();
+        // The receiver rings after the initial impulse. Small closed bolts
+        // have a short high body, belt guns a staggered second resonance.
+        const belt=[4,11,12,13].includes(id),long=id===9||id===10;
+        const body=resonator(bark*(belt?.54:long?.82:id===16?2.1:1.66),belt?4.5:2.96);
+        const vent=resonator(crack*(id===7?.57:1.18),1.86);
         const lock=id===10||id===15 ? 1 : .039/pitch;
         const wide=id===7; // broader rip for the shotgun
         const snap=wide?.023:.01;
@@ -1532,7 +1550,10 @@ function battleMixer(engine,reports){
           const crack=(h*1.26+.65*n)*exp(-t/snap);
           const slap=t<bounce?0:(.38*m+.22*h)*exp(-61*(t-bounce));
           const bolt=ring(n)*.29*exp(-113*abs(t-lock));
-          return .94*tanh(punch+bark+crack+slap+bolt);
+          const gas=vent(n)*(wide?.78:long?.45:.3)*exp(-(wide?45:128)*abs(t-(wide?.014:.004)));
+          const box=body(n)*exp(-abs(t-(belt?.039:long?.022:.009))/(decay*.51));
+          const tail=long?.38*sin(wave*.72)*exp(-.68*t/decay):0;
+          return .94*tanh(punch+bark+crack+slap+bolt+gas+box*(belt?.66:.42)+tail);
         });
       }
     });
@@ -1655,7 +1676,7 @@ function battleMixer(engine,reports){
     radio?.stop();radio=null;operatorCall?.stop();operatorCall=null
   }
   function speak(i){
-    if(!ctx||!voiceLevel||document.hidden)return;
+    if(!usable()||!voiceLevel)return;
     hush();// Keep lobby dialogue centred, independent of the combat radio low-pass.
     operatorCall=note(voice,'call'+i,ctx.currentTime+.04,i===8?.53:.95)
   }
@@ -1705,6 +1726,7 @@ function battleMixer(engine,reports){
     make('up', .36, t => unit(t*58)*exp(-12*t)*(.49*random()+.48*sin(tau*(158*t+625*t*t))));
     make('heart', .21, t => exp(-22*t)*sin(tau*(63*t+.39*(1-exp(-28*t)))));
   }
+  const usable=()=>ctx&&!document.hidden&&(ctx.state==='running'||ctx.startRendering);
   function note(out, id, at, level, rate = 1, length = 0) {
     const src = ctx.createBufferSource();
     src.channel=out===voice?'voice':[left,right,drum,low,mid,high,wide].includes(out)?'score':'fx';
@@ -1740,7 +1762,7 @@ function battleMixer(engine,reports){
   let rain8,tyre,motor,rev;
   const clips=new Set();
   function weather(id,level=.45,rate=1){
-    if(!ctx||!fxLevel||clips.size>=(id==='drop8'||id==='plink8'||id==='plop8'?3:9)||!bank[id])return;
+    if(!usable()||!fxLevel||clips.size>=(id==='drop8'||id==='plink8'||id==='plop8'?3:9)||!bank[id])return;
     const clip=note(space[6],id,ctx.currentTime,level,rate);
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
@@ -1774,14 +1796,14 @@ function battleMixer(engine,reports){
   }
   function mixPort(playing){
     const w=playing&&s.climate,car=playing&&s.driver;
-    const duck=s.callTime>0||s.msgT>0?.48:1;
+    const duck=(s.callTime>0||s.msgT>0||field.subtitle())?.48:1;
     const speed=car?abs(car.speed):0;
     const metal=car?.kind===1||w&&w.indoor>.5;
     glide(rain8.freq,metal?702:1100+2700*(1-w.indoor||0),.22);
     glide(rain8.level,w?duck*w.rain*(.24-.16*w.indoor):0,.09);
     glide(tyre.freq,w?550+1300*w.wet*(1-w.indoor):400);
     glide(tyre.level,car?duck*speed*(.007+.013*w.wet+abs(car.slip)*.009):0);
-    glide(rev,car&&car.hp?duck*(.064+.006*speed):0,.08);
+    glide(rev,car&&car.hp?duck*(.064+.006*speed)*(car.cam?1.17:.88):0,.08);
     glide(motor.frequency,car?(car.kind?32:44)+6*speed+12*abs(car.throttle):38,.093)
   }
   function unlock() {
@@ -1919,7 +1941,7 @@ function battleMixer(engine,reports){
     hold=unit(held);
   }
   function tick(dt, playing, wave, move, run, health) {
-    if(!ctx||document.hidden)return;field.update();mixPort(playing);
+    if(!ctx||document.hidden)return;field.update();if(!usable())return;mixPort(playing);
     const now = ctx.currentTime;
     const w = max(1,min(5,floor(wave||1))), v = unit(move || 0);
     if (active !== !!playing || previousWave!==w) {
@@ -1974,12 +1996,12 @@ function battleMixer(engine,reports){
     bootMetal:.108,bootDry:.108,bootWet:.108,cloth:.15,vault:.25,slide:.24,gasp:.55,
     impact:.069,whiz:.135,crack:.093,ping:.22,alert:.45,smoke:.46,grenade:.12,
     burst:.111, kill:.071, empty:.161, land:.15, dash:.197, click:.041, shield:.111};
-  const take = new Uint8Array(reports.length);
   function cue(id, direction=0, mode=0, shotEvent=null,source=null) {
     if(shotEvent)return field.fire(shotEvent,source,s.match?.me||s.team?.me,true);
     const speech=id.startsWith('radio');
-    if(!ctx||document.hidden||!(speech?voiceLevel:fxLevel)||ctx.state!=='running'&&!ctx.startRendering)return;
+    if(!usable()||!(speech?voiceLevel:fxLevel))return;
     const t=ctx.currentTime;
+    if(['reload','switch','melee'].includes(id))field.releaseBolt();
     if (t-last[id]<(cooldown[id]||.038)) return;
     last[id]=t;
     const bus=space[Math.round(6+6*max(-1,min(1,direction)))];
@@ -1987,33 +2009,10 @@ function battleMixer(engine,reports){
     const chime=(notes,vol=.18,gap=.068)=>{
       notes.forEach((m,i)=>shot('beacon',vol,440/660*2**((m-69)/12),gap*i));
     };
+    // Compatibility for legacy positional cues without an attack object.
     if(id.startsWith('gun')||id==='enemyRifle'||id==='enemyTank'){
-      const index=id==='enemyRifle'?14:id==='enemyTank'?15:id==='gun14'?16:Number(id.slice(3));
-      if(!reports[index])return;
-      const [,,,,action,gain,spaceGain]=reports[index];
-      const quiet=id.startsWith('gun')&&wield().cfg.muzzle==='suppress';
-      const level=quiet?gain*.29:gain,send=quiet?spaceGain*.13:spaceGain;
-      const rate=(quiet?.69:1)+.035*random();
-      take[index]^=1;
-      shot('report'+index+'-'+take[index],level,rate);
-      if(p.eye&&indoors(p.eye)){
-        const deep=p.pos.y<-.3;
-        note(space[4],'return0',t+.039,send*(deep?.93:.62),deep?.71:1.05);
-        if(deep)note(space[9],'return1',t+.142,send*.52,.78)
-      }
-      // Offset stereo returns from the dry source; never pan the close shot.
-      for(let side=0;side<2;side++){
-        note(space[side?10:2],'return'+side,t+.008,send*.54,
-          (.84+.18*action)*(1+.06*random()));
-      }
-      if(index===14||index===15)return;
-      const bolt=index===10;
-      note(space[8],'metal',t+(bolt?.39:.023/action),bolt?.36:.19,action*1.28);
-      if(bolt)note(space[8],'metal',t+.63,.29,.85);
-      const drop=t+(bolt?.69:.29)+.055*random();
-      if(index===7)note(space[9],'step',drop,.12,1.26);
-      else note(space[index===0?6:10],'brass',drop,.089,
-        (.64+action*.32)*(1+.12*random()));
+      const n=id==='enemyRifle'?14:id==='enemyTank'?15:id==='gun14'?16:Number(id.slice(3));
+      if(reports[n])shot('report'+n+'-0',reports[n][5]);
       return
     }
     if(id.startsWith('radio')){
@@ -2065,8 +2064,7 @@ function battleMixer(engine,reports){
         shot('links',.21,1.3,.127);chime([74,81,86],.13,.076);break;
       case 'mode':shot('metal',.26,1.63);shot('snap',.16,1.87,.044);break;
       case 'bandage':
-        shot('cloth',.33,.78);shot('skid',.14,2.68,.198);
-        shot('cloth',.33,1.33,.496);shot('slide',.19,1.3,.752);break;
+        shot('cloth',.33,.78);break;
       case 'throw':shot('metal',.21,1.48);shot('cloth',.3,1.22,.08);break;
       case 'bounce':shot('metal',.27,.73);shot('boot0',.21,1.21,.014);break;
       case 'smoke':
@@ -12757,9 +12755,13 @@ function walk(dt){
     !p.silent&&!lean&&!sight&&!busy&&!p.exhausted&&!input.fire&&!p.shot&&!p.finger&&!p.burst&&!p.kick;
   const hold=s.tactical&&input.sprint&&sight&&gun.lens&&p.ground&&
     !p.exhausted&&p.aim>.6&&hypot(x,y)<.1;
+  const oldAim=p.aim,oldSprint=p.sprint;
   p.sprint=damp(p.sprint,run?1:0,run?(hasRole(0)?12:9):20,dt);
   p.breath=damp(p.breath,hold?1:0,12,dt);
   p.aim=damp(p.aim,sight?1:0,(p.exhausted?10:16)*gun.ads*G.drag/gun.weight,dt);
+  if(oldAim<.48&&p.aim>=.48)Sound.spot('aim',p.eye,'cloth',.145,1.39,null,76,true);
+  if(oldSprint>.66&&p.sprint<=.66&&p.ground&&p.move>.3)
+    Sound.spot('brake',p.pos,'skid',.112,1.98,null,68,true);
   if(run||hold)spendStamina(dt*(hold?(hasRole(7)?15:21):12*sqrt(gun.weight)/(G.drag*G.drag)*(G.boost?.52:1)));
   else if(!p.recoverIn){
     p.stamina=min(100,p.stamina+dt*(p.move>.3?12:19));
@@ -13207,6 +13209,7 @@ function rounds(dt){
       if(s.lab)labWall(f,cover,end);
       if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic&&!cover.wall.car&&!cover.wall.off&&!cover.wall.part);
       if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){
+        if(f.tracer)Sound.spot('through',end,'crack',.19,1.22,f.shot.attack);
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;
         f.pos.copy(end).addScaledVector(dir,.004);continue
       }
@@ -13866,7 +13869,15 @@ function opponents(dt){
     const upper=a.pos.y>p.pos.y+p.height*.56;
     const offset=upper?p.eye:p.pos,d=range(a.pos,offset);
     const hit=!blocked&&d<(upper?.43:.39)&&a.pos.y>p.pos.y-.08&&a.pos.y<p.pos.y+p.height;
-    if(!hit&&!a.whizzed&&a.pos.distanceTo(p.eye)<1.38){a.whizzed=true;Sound.cue('whiz',pan(a.pos));s.flybys++}
+    if(!hit&&!blocked&&!a.whizzed){
+      const offset=a.pos.clone().sub(p.eye),t=offset.dot(a.vel)/a.vel.lengthSq();
+      if(t>=0&&t<=dt){
+        const closest=a.pos.clone().addScaledVector(a.vel,-t);
+        if(closest.distanceTo(p.eye)<1.38&&lineOfFire(closest,p.eye)){
+          a.whizzed=true;Sound.spot('pass',closest,'whiz',.49,1.03,null,97);s.flybys++
+        }
+      }
+    }
     if(hit)hurt(a.damage,a.from,regionHit(a.pos));
     if(blocked||hit||a.life<0||abs(a.pos.x)>edge||a.pos.z<north||a.pos.z>south||a.pos.y< -4.4){
       if(a.life>0)splinters(a.pos,0xff395d,6,3);
@@ -14386,7 +14397,11 @@ function useTick(dt){
   G.boost=max(0,G.boost-dt);
   if(!G.med)return;
   if(input.fire||p.shot||input.sprint||p.vault||p.reload||p.swap||p.melee)return cancelUse();
-  if((G.med.left-=dt)>0)return;
+  const prev=G.med.left;
+  G.med.left-=dt;
+  for(const moment of [.24,.62])if(prev>G.med.total-moment&&G.med.left<=G.med.total-moment)
+    Sound.spot('treat',p.eye,moment<.3?'skid':'cloth',.21,moment<.3?2.1:1.33,null,66,true);
+  if(G.med.left>0)return;
   const o=G.bag.find(v=>v?.uid===G.med.uid),err=needMed(o);
   if(err)return cancelUse(err);
   const d=def(o);
@@ -14646,13 +14661,13 @@ function lootTick(dt){
     p.interact=0;G.hold=null
   }else{
     if(G.hold!==b){
-      G.hold=b;p.interact=0;movementNoise(b.open?5:13)
+      G.hold=b;p.interact=0;Sound.spot('search',p.eye,'cloth',.22,.85,null,65,true);movementNoise(b.open?5:13)
     }
     p.interact+=dt*(hasRole(6)&&b.type?1.24:1)/(b.open?.22:b.type==='safe'||b.type==='vault'?2:b.type?1.04:.46);
     if(p.interact>=1&&usable(b)){
       p.interact=0;G.hold=null;input.use=false;
       if(b.type){
-        if(!b.open){b.open=true;G.counts.search++;sortie.search(b);movementNoise(15)}
+        if(!b.open){Sound.spot('open',p.eye,'rattle',.23,.93,null,69,true);b.open=true;G.counts.search++;sortie.search(b);movementNoise(15)}
         openPack(b)
       }else if(b.root){
         if(stow(makeItem('aid'))){b.cooldown=Infinity;notice('获得急救包')}else notice('背包已满')
@@ -15610,7 +15625,7 @@ function transact(from,to,commit=false){
     refreshGear();
     if(a.bin&&to==='take'&&bench.data.auto&&src.key in parts&&!activeGun().mods[def(src).slot])
       changePart(def(src).slot,src);
-    Sound.cue('insert',0,p.mode)
+    Sound.spot('transfer',p.eye,'links',.19,1.12,null,68,true)
   }
   return {kg,diff}
 }
@@ -19874,13 +19889,13 @@ const portDamage=(()=>{
     o.state=2;sync(o);navVersion++;portIndex.invalidate(o.box);
     record(o.id,o.type,o.pos,cause,actor);
     if(effects.length<160)splinters(o.pos,[0xacf0fb,0xb26b3f,0x95a8aa,0xffde42,0x443633][o.type],9,4);
-    Sound.weather(['glass','wood8','shunt','rattle','shunt'][o.type],.66);
+    Sound.spot('break',o.pos,['glass','wood8','shunt','rattle','shunt'][o.type],.73);
     groundNoise(o.pos,21)
   }
   function hit(o,damage,cause='shot',actor='player',depth=0){
     if(!o||o.state===2||o.fuse)return;
     o.hp=max(0,o.hp-damage);o.state=1;sync(o);
-    Sound.weather(['glass','wood8','rattle','rattle','shunt'][o.type],.3,1.3);groundNoise(o.pos,14);
+    if(o.hp)Sound.spot('debris',o.pos,['glass','wood8','rattle','rattle','shunt'][o.type],.35,1.3);groundNoise(o.pos,14);
     if(!o.hp){
       if(o.type===4){
         o.fuse=s.time+.81;blasts.push({o,cause,actor,depth});

@@ -6,6 +6,7 @@ function battleMixer(engine,reports){
   const skipped=Object.create(null),takes=new Uint8Array(17);
   let serial=0,peak=0,anchor,previous,playing,caption,sequence=0,queue=[],walk=new WeakMap();
   let witness=null;
+  const serials=new WeakMap();let anonymous=0;
   function audit(fn){witness=fn}
   function log(type,ev,data){
     if(witness)witness({type,id:ev.id,time:s.time,clock:engine().ctx?.currentTime,...data})
@@ -24,7 +25,11 @@ function battleMixer(engine,reports){
     return {at:p.eye.clone(),yaw:p.yaw}
   }
   function event(kind,at,u,info){
-    const ev={id:++serial,kind,mode:s.mode,time:s.time,source:at.clone(),actor:u?.id??0,life:u?.life??0,...info};
+    const ev={id:++serial,kind,mode:s.mode,time:s.time,source:at.clone(),actor:u?.actorId??u?.id??0,life:u?.life??0,...info};
+    if(u&&u.id==null){
+      if(!serials.has(u))serials.set(u,'unit-'+(++anonymous));
+      ev.actor=serials.get(u)
+    }
     if(witness)log('event',ev,{...ev,seed:s.match?.seed,source:at.toArray()});
     return ev
   }
@@ -141,7 +146,7 @@ function battleMixer(engine,reports){
     return {e,pos}
   }
   function fire(shot,at,u,local=false,special){
-    if(events.has(shot)||!witness&&!engine().ctx)return;
+    if(events.has(shot)||!witness&&(!engine().ctx||!engine().fxLevel))return;
     const gun=shot.gun,mode=shot.mode,i=special??(mode===14?16:mode),cfg={...gun?.cfg};
     const ev=event('shot',at,u,{local,weapon:mode,index:i,cfg,ammo:local?p.ammo[mode]:u?.mag??u?.actor?.ammo,
       rapid:local&&mode===13&&p.rapid,rpm:local&&p.cycle?60/p.cycle:gun?.rpm,pellets:gun?.pellets||1,quiet:cfg.muzzle==='suppress'});
@@ -173,13 +178,13 @@ function battleMixer(engine,reports){
     if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
   }
   function spot(kind,source,id,gain,rate=1,u=null,priority=61,local=false){
-    if(!engine().fxLevel&&!witness)return;
+    if(!witness&&(!engine().fxLevel||!engine().ctx))return;
     const ev=event(kind,source,u,{local,sample:id});
     const state=start(ev);
     if(state)voice(state.e,ev,state.pos,id,priority,gain,rate)
   }
   function step(at,u,velocity,quiet=false,local=false,land=false){
-    if(!engine().fxLevel&&!witness)return;
+    if(!witness&&(!engine().fxLevel||!engine().ctx))return;
     const room=indoors(at),floor=at.y;
     const type=!room&&s.climate?.wet>.32?'bootWet':
       floor<-.01||floor>.15&&!room||!s.match&&sectorAt(at)===sectors[8]?'bootMetal':'bootDry';
@@ -206,21 +211,21 @@ function battleMixer(engine,reports){
   function contact(f,from,dir,len,body,cover){
     const ev=events.get(f.shot);
     if(!ev)return;
-    const at=from.clone().addScaledVector(dir,len);
+    const at=body||cover?from.clone().addScaledVector(dir,len):null;
     if(body||cover){
       if(witness)log('contact',ev,{at:at.toArray(),kind:body?body.zone:cover.kind,through:f.power<1});
       if(!body&&!ev.strike&&!cover.wall.part){
         ev.strike=true;
         const sample={wood:'wood8',glass:'glass',deck:'plink8',steel:'metal',concrete:'boot1',armor:'rattle'}[cover.kind]||'hit';
-        spot('impact',at,sample,.35,cover.kind==='concrete'?.86:1,ev,57)
+        spot('impact',at,sample,.35,cover.kind==='concrete'?.86:1,{id:ev.actor,life:ev.life},57)
       }
     }
-    if(ev.local||ev.pass||!engine().fxLevel||body?.target===s.match?.me.actor||body?.target===s.team?.proxy)return;
+    if(ev.local||ev.pass||!engine().fxLevel||body&&(body.target===s.match?.me.actor||body.target===s.team?.proxy))return;
     const ear=listener().at,dist=ear.clone().sub(from).dot(dir);
     if(dist<0||dist>len)return;
     const q=from.clone().addScaledVector(dir,dist),gap=q.distanceTo(ear);
     if(gap>=1.38||ray(ear,q))return;
-    ev.pass=true;spot('pass',q,'whiz',.47-.16*gap,1,ev,102)
+    ev.pass=true;spot('pass',q,'whiz',.47-.16*gap,1,{id:ev.actor,life:ev.life},102)
   }
   // One dispatch channel. Topic replacement also cancels clips which
   // were scheduled but not started. No catch-up queue after a pause.
@@ -261,7 +266,7 @@ function battleMixer(engine,reports){
   }
   function say(key,topic,priority=4){
     if(!Object.hasOwn(dispatch,key))return;
-    if((history.get(key)??-10)>s.time-.85&&playing?.key===key)return;
+    if((history.get(key)??-10)>s.time-.85&&(caption?.text===dispatch[key][0]||queue.some(q=>q.key===key)))return;
     history.set(key,s.time);
     const ev=event('radio',p.eye,null,{key,topic,priority});
     const e=engine(),q={ev,key,topic,priority,until:s.time+1.35,clock:(e.ctx?.currentTime||0)+1.35};
@@ -274,11 +279,15 @@ function battleMixer(engine,reports){
     if(playing)stopRadio(playing.topic);
     begin(q,e)
   }
+  function releaseBolt(){
+    for(const v of active)if(v.ev.local&&v.ev.weapon===10&&v.at>v.src.context.currentTime&&
+       ['metal','slide','brass'].includes(v.name))kill(v,'action-interrupted')
+  }
   function cut(){
     for(const v of active)kill(v,'stop');
     anchor=previous=null;recent.clear();walk=new WeakMap()
   }
-  function reset(){cut();stopRadio();history.clear()}
+  function reset(){cut();stopRadio();history.clear();sequence=0;takes.fill(0)}
   function update(){
     const e=engine(),ctx=e.ctx;
     if(!online(ctx)){if(active.size||playing)reset();return}
@@ -296,7 +305,11 @@ function battleMixer(engine,reports){
         ev.frame=now;
         if(ev.route.rev!==navVersion||ev.route.time<=s.time-.06&&
            (ev.source.distanceToSquared(ear.at)<900||far-->0))ev.route=path(ev,ear);
-        ev.current=placement(ev,ear,ev.route)
+        ev.current=placement(ev,ear,ev.route);
+        if(witness&&ev.lastKind!==ev.current.kind){
+          ev.lastKind=ev.current.kind;
+          log('refresh',ev,{...ev.current,ear:ear.at.toArray(),yaw:ear.yaw})
+        }
       }
       point(v,ev.current)
     }
@@ -306,6 +319,6 @@ function battleMixer(engine,reports){
     return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {fire,spot,step,stride,contact,update,say,stopRadio,cut,reset,stats,audit,
+  return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,cut,reset,stats,audit,
     subtitle:()=>caption&&caption.until>s.time?caption.text:''}
 }

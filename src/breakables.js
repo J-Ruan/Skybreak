@@ -268,13 +268,13 @@ const portDamage=(()=>{
     o.state=2;sync(o);navVersion++;portIndex.invalidate(o.box);
     record(o.id,o.type,o.pos,cause,actor);
     if(effects.length<160)splinters(o.pos,[0xacf0fb,0xb26b3f,0x95a8aa,0xffde42,0x443633][o.type],9,4);
-    Sound.weather(['glass','wood8','shunt','rattle','shunt'][o.type],.66);
+    Sound.spot('break',o.pos,['glass','wood8','shunt','rattle','shunt'][o.type],.73);
     groundNoise(o.pos,21)
   }
   function hit(o,damage,cause='shot',actor='player',depth=0){
     if(!o||o.state===2||o.fuse)return;
     o.hp=max(0,o.hp-damage);o.state=1;sync(o);
-    Sound.weather(['glass','wood8','rattle','rattle','shunt'][o.type],.3,1.3);groundNoise(o.pos,14);
+    if(o.hp)Sound.spot('debris',o.pos,['glass','wood8','rattle','rattle','shunt'][o.type],.35,1.3);groundNoise(o.pos,14);
     if(!o.hp){
       if(o.type===4){
         o.fuse=s.time+.81;blasts.push({o,cause,actor,depth});

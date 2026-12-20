@@ -124,6 +124,11 @@
         const low=resonator(bass,1.35), mid=resonator(bark,1.07);
         const edge=resonator(crack,.8), ring=resonator(1270*pitch,5);
         const bounce=.016+take*.004+.002*random();
+        // The receiver rings after the initial impulse. Small closed bolts
+        // have a short high body, belt guns a staggered second resonance.
+        const belt=[4,11,12,13].includes(id),long=id===9||id===10;
+        const body=resonator(bark*(belt?.54:long?.82:id===16?2.1:1.66),belt?4.5:2.96);
+        const vent=resonator(crack*(id===7?.57:1.18),1.86);
         const lock=id===10||id===15 ? 1 : .039/pitch;
         const wide=id===7; // broader rip for the shotgun
         const snap=wide?.023:.01;
@@ -135,7 +140,10 @@
           const crack=(h*1.26+.65*n)*exp(-t/snap);
           const slap=t<bounce?0:(.38*m+.22*h)*exp(-61*(t-bounce));
           const bolt=ring(n)*.29*exp(-113*abs(t-lock));
-          return .94*tanh(punch+bark+crack+slap+bolt);
+          const gas=vent(n)*(wide?.78:long?.45:.3)*exp(-(wide?45:128)*abs(t-(wide?.014:.004)));
+          const box=body(n)*exp(-abs(t-(belt?.039:long?.022:.009))/(decay*.51));
+          const tail=long?.38*sin(wave*.72)*exp(-.68*t/decay):0;
+          return .94*tanh(punch+bark+crack+slap+bolt+gas+box*(belt?.66:.42)+tail);
         });
       }
     });
@@ -258,7 +266,7 @@
     radio?.stop();radio=null;operatorCall?.stop();operatorCall=null
   }
   function speak(i){
-    if(!ctx||!voiceLevel||document.hidden)return;
+    if(!usable()||!voiceLevel)return;
     hush();// Keep lobby dialogue centred, independent of the combat radio low-pass.
     operatorCall=note(voice,'call'+i,ctx.currentTime+.04,i===8?.53:.95)
   }
@@ -308,6 +316,7 @@
     make('up', .36, t => unit(t*58)*exp(-12*t)*(.49*random()+.48*sin(tau*(158*t+625*t*t))));
     make('heart', .21, t => exp(-22*t)*sin(tau*(63*t+.39*(1-exp(-28*t)))));
   }
+  const usable=()=>ctx&&!document.hidden&&(ctx.state==='running'||ctx.startRendering);
   function note(out, id, at, level, rate = 1, length = 0) {
     const src = ctx.createBufferSource();
     src.channel=out===voice?'voice':[left,right,drum,low,mid,high,wide].includes(out)?'score':'fx';
@@ -343,7 +352,7 @@
   let rain8,tyre,motor,rev;
   const clips=new Set();
   function weather(id,level=.45,rate=1){
-    if(!ctx||!fxLevel||clips.size>=(id==='drop8'||id==='plink8'||id==='plop8'?3:9)||!bank[id])return;
+    if(!usable()||!fxLevel||clips.size>=(id==='drop8'||id==='plink8'||id==='plop8'?3:9)||!bank[id])return;
     const clip=note(space[6],id,ctx.currentTime,level,rate);
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
@@ -377,14 +386,14 @@
   }
   function mixPort(playing){
     const w=playing&&s.climate,car=playing&&s.driver;
-    const duck=s.callTime>0||s.msgT>0?.48:1;
+    const duck=(s.callTime>0||s.msgT>0||field.subtitle())?.48:1;
     const speed=car?abs(car.speed):0;
     const metal=car?.kind===1||w&&w.indoor>.5;
     glide(rain8.freq,metal?702:1100+2700*(1-w.indoor||0),.22);
     glide(rain8.level,w?duck*w.rain*(.24-.16*w.indoor):0,.09);
     glide(tyre.freq,w?550+1300*w.wet*(1-w.indoor):400);
     glide(tyre.level,car?duck*speed*(.007+.013*w.wet+abs(car.slip)*.009):0);
-    glide(rev,car&&car.hp?duck*(.064+.006*speed):0,.08);
+    glide(rev,car&&car.hp?duck*(.064+.006*speed)*(car.cam?1.17:.88):0,.08);
     glide(motor.frequency,car?(car.kind?32:44)+6*speed+12*abs(car.throttle):38,.093)
   }
   function unlock() {
@@ -522,7 +531,7 @@
     hold=unit(held);
   }
   function tick(dt, playing, wave, move, run, health) {
-    if(!ctx||document.hidden)return;field.update();mixPort(playing);
+    if(!ctx||document.hidden)return;field.update();if(!usable())return;mixPort(playing);
     const now = ctx.currentTime;
     const w = max(1,min(5,floor(wave||1))), v = unit(move || 0);
     if (active !== !!playing || previousWave!==w) {
@@ -577,12 +586,12 @@
     bootMetal:.108,bootDry:.108,bootWet:.108,cloth:.15,vault:.25,slide:.24,gasp:.55,
     impact:.069,whiz:.135,crack:.093,ping:.22,alert:.45,smoke:.46,grenade:.12,
     burst:.111, kill:.071, empty:.161, land:.15, dash:.197, click:.041, shield:.111};
-  const take = new Uint8Array(reports.length);
   function cue(id, direction=0, mode=0, shotEvent=null,source=null) {
     if(shotEvent)return field.fire(shotEvent,source,s.match?.me||s.team?.me,true);
     const speech=id.startsWith('radio');
-    if(!ctx||document.hidden||!(speech?voiceLevel:fxLevel)||ctx.state!=='running'&&!ctx.startRendering)return;
+    if(!usable()||!(speech?voiceLevel:fxLevel))return;
     const t=ctx.currentTime;
+    if(['reload','switch','melee'].includes(id))field.releaseBolt();
     if (t-last[id]<(cooldown[id]||.038)) return;
     last[id]=t;
     const bus=space[Math.round(6+6*max(-1,min(1,direction)))];
@@ -590,33 +599,10 @@
     const chime=(notes,vol=.18,gap=.068)=>{
       notes.forEach((m,i)=>shot('beacon',vol,440/660*2**((m-69)/12),gap*i));
     };
+    // Compatibility for legacy positional cues without an attack object.
     if(id.startsWith('gun')||id==='enemyRifle'||id==='enemyTank'){
-      const index=id==='enemyRifle'?14:id==='enemyTank'?15:id==='gun14'?16:Number(id.slice(3));
-      if(!reports[index])return;
-      const [,,,,action,gain,spaceGain]=reports[index];
-      const quiet=id.startsWith('gun')&&wield().cfg.muzzle==='suppress';
-      const level=quiet?gain*.29:gain,send=quiet?spaceGain*.13:spaceGain;
-      const rate=(quiet?.69:1)+.035*random();
-      take[index]^=1;
-      shot('report'+index+'-'+take[index],level,rate);
-      if(p.eye&&indoors(p.eye)){
-        const deep=p.pos.y<-.3;
-        note(space[4],'return0',t+.039,send*(deep?.93:.62),deep?.71:1.05);
-        if(deep)note(space[9],'return1',t+.142,send*.52,.78)
-      }
-      // Offset stereo returns from the dry source; never pan the close shot.
-      for(let side=0;side<2;side++){
-        note(space[side?10:2],'return'+side,t+.008,send*.54,
-          (.84+.18*action)*(1+.06*random()));
-      }
-      if(index===14||index===15)return;
-      const bolt=index===10;
-      note(space[8],'metal',t+(bolt?.39:.023/action),bolt?.36:.19,action*1.28);
-      if(bolt)note(space[8],'metal',t+.63,.29,.85);
-      const drop=t+(bolt?.69:.29)+.055*random();
-      if(index===7)note(space[9],'step',drop,.12,1.26);
-      else note(space[index===0?6:10],'brass',drop,.089,
-        (.64+action*.32)*(1+.12*random()));
+      const n=id==='enemyRifle'?14:id==='enemyTank'?15:id==='gun14'?16:Number(id.slice(3));
+      if(reports[n])shot('report'+n+'-0',reports[n][5]);
       return
     }
     if(id.startsWith('radio')){
@@ -668,8 +654,7 @@
         shot('links',.21,1.3,.127);chime([74,81,86],.13,.076);break;
       case 'mode':shot('metal',.26,1.63);shot('snap',.16,1.87,.044);break;
       case 'bandage':
-        shot('cloth',.33,.78);shot('skid',.14,2.68,.198);
-        shot('cloth',.33,1.33,.496);shot('slide',.19,1.3,.752);break;
+        shot('cloth',.33,.78);break;
       case 'throw':shot('metal',.21,1.48);shot('cloth',.3,1.22,.08);break;
       case 'bounce':shot('metal',.27,.73);shot('boot0',.21,1.21,.014);break;
       case 'smoke':

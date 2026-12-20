@@ -218,9 +218,13 @@ function walk(dt){
     !p.silent&&!lean&&!sight&&!busy&&!p.exhausted&&!input.fire&&!p.shot&&!p.finger&&!p.burst&&!p.kick;
   const hold=s.tactical&&input.sprint&&sight&&gun.lens&&p.ground&&
     !p.exhausted&&p.aim>.6&&hypot(x,y)<.1;
+  const oldAim=p.aim,oldSprint=p.sprint;
   p.sprint=damp(p.sprint,run?1:0,run?(hasRole(0)?12:9):20,dt);
   p.breath=damp(p.breath,hold?1:0,12,dt);
   p.aim=damp(p.aim,sight?1:0,(p.exhausted?10:16)*gun.ads*G.drag/gun.weight,dt);
+  if(oldAim<.48&&p.aim>=.48)Sound.spot('aim',p.eye,'cloth',.145,1.39,null,76,true);
+  if(oldSprint>.66&&p.sprint<=.66&&p.ground&&p.move>.3)
+    Sound.spot('brake',p.pos,'skid',.112,1.98,null,68,true);
   if(run||hold)spendStamina(dt*(hold?(hasRole(7)?15:21):12*sqrt(gun.weight)/(G.drag*G.drag)*(G.boost?.52:1)));
   else if(!p.recoverIn){
     p.stamina=min(100,p.stamina+dt*(p.move>.3?12:19));

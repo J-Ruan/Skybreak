@@ -2,7 +2,7 @@
 
 **Beta 5 · 地图与玩法　评审试玩**
 
-[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/f7f40417c03578586f4bf712d5be5afa0f11ed7b/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/f7f40417c03578586f4bf712d5be5afa0f11ed7b/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [前后对照](docs/reports/beta-5/film/comparison.mp4) · [连续实录](docs/reports/beta-5/film/action.mp4) · [地图和路线](docs/reports/beta-5/MAP.md) · [三分钟指引和实测](docs/reports/beta-5/README.md) · [验收表](docs/reports/beta-5/checklist.csv)
+[**下载试玩 ZIP**](https://github.com/J-Ruan/test1/raw/a79515d1334197b15a7d2b81a7dffe594d262d9a/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/a79515d1334197b15a7d2b81a7dffe594d262d9a/dist/Skybreak.html) · [校验值](dist/SHA256SUMS) · [前后对照](docs/reports/beta-5/film/comparison.mp4) · [连续实录](docs/reports/beta-5/film/action.mp4) · [地图和路线](docs/reports/beta-5/MAP.md) · [三分钟指引和实测](docs/reports/beta-5/README.md) · [验收表](docs/reports/beta-5/checklist.csv)
 
 解压后打开 Skybreak.html，进入大逃杀练习。M 查看地标和起步点，空格离机，F 快取，B 选择保留主枪。黑潮撤离可在地图比较直取与补给路线。
 

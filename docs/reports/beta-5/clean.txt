@@ -1,6 +1,6 @@
 PASS release hashes and offline archive
-/workspace/b5/test-output/clean-f7f40417c03578586f4bf712d5be5afa0f11ed7b/dist/Skybreak.html 12162161
+/workspace/b5ship/test-output/clean-a79515d1334197b15a7d2b81a7dffe594d262d9a/dist/Skybreak.html 12162725
 PASS release hashes and offline archive
 Skybreak.html: OK
 Skybreak.zip: OK
-clean rebuild and archive match f7f40417c03578586f4bf712d5be5afa0f11ed7b
+clean rebuild and archive match a79515d1334197b15a7d2b81a7dffe594d262d9a

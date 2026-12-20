@@ -1,0 +1,393 @@
+Beta 5 复跑 · 摘录各脚本末行或摘要。除 --local 返回 1 外以下脚本退出码均为 0。性能与扩展复现另列。
+
+### package.log
+987162c0a69b46d9ea33c7f862aa54385ca9b800
+266d64e4e2101246c6586de314c9ea9928bed10f
+Skybreak.html: OK
+Skybreak.zip: OK
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4  Skybreak.html
+21ab7f9dd33c0621a0a7a75caaa573911442337a917251166d31bdb02a46c05a  Skybreak.zip
+Skybreak.html
+PASS release hashes and offline archive
+dist/Skybreak.html 12165713
+PASS release hashes and offline archive
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+
+### review5.log
+PASS release hashes and offline archive
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+PASS original, release, traces, sample counts, offline archive, evidence paths and game revisions
+Counter({('P0', '通过'): 43, ('P1', '通过'): 30, ('P2', '待补验'): 3, ('P1', '失败'): 1})
+
+### closing5.log
+relay 16
+sounds 6
+pressure 16
+sidearms 15
+bag 9
+transfer 4
+touch 1
+
+### matrix5.log
+16 41 True 0 []
+16 73 True 0 []
+16 79 True 0 []
+16 219 True 0 []
+16 5903 True 0 []
+16 8321 True 0 []
+32 41 True 0 []
+32 73 True 0 []
+32 79 True 0 []
+32 219 True 0 []
+32 5903 True 0 []
+32 8321 True 0 []
+
+### survive.log
+16 0 False w6 None 12 True 46 None None 1.59
+16 0 True w6 118 1 False 41 15 战败 1.79
+16 1 False w7 None 1 True 52 None None 1.17
+16 1 True w7 118 1 True 65 5 战败 1.41
+16 2 False w8 None 14 True 52 None None 0.62
+16 2 True w8 96 1 True 65 9 战败 1.53
+16 3 False w1 None 7 True 46 None None 1.06
+16 3 True w1 52 6 True 65 4 战败 1.97
+16 4 False w2 None 25 True 46 None None 0.87
+16 4 True w2 96 30 True 66 6 战败 1.55
+16 5 False w1 None 3 True 46 None None 0.78
+16 5 True w1 52 11 True 65 1 胜利 1.5
+16 6 False w0 None 40 True 34 None None 0.66
+16 6 True w0 96 48 True 68 7 战败 0.96
+16 7 False w6 None 1 True 18 None None 0.97
+16 7 True w6 118 27 True 84 1 胜利 1.43
+32 0 False w6 None 16 True 46 None None 0.79
+32 0 True w6 118 1 False 40 24 战败 0.96
+32 1 False w7 None 14 False 26 19 None 0.77
+32 1 True w7 118 20 False 25 18 战败 1.53
+32 2 False w8 None 25 False 20 31 None 0.9
+32 2 True w8 96 18 True 65 3 战败 1.82
+32 3 False w1 None 17 True 46 None None 1.08
+32 3 True w1 52 12 True 65 1 胜利 1.72
+32 4 False w2 None 37 True 46 None None 1.21
+32 4 True w2 96 60 False 61 10 战败 2.55
+32 5 False w1 None 4 True 46 None None 1.11
+32 5 True w1 52 11 True 65 1 胜利 1.82
+32 6 False w0 None 33 False 13 32 None 0.73
+32 6 True w0 None 32 False 12 32 战败 1.59
+32 7 False w6 None 23 True 18 None None 0.71
+32 7 True w6 118 31 True 84 4 战败 1.74
+
+### port5.log
+[0, 2, False, False] 撤离成功 True jam False 226 9.4 100 ['pouch', '撤离成功']
+[0, 2, False, True] 撤离成功 True jam False 225 27.9 95 ['pouch', '撤离成功']
+[0, 2, True, False] 撤离成功 True jam True 169 9.4 95 ['pouch', 'pouch', '', '撤离成功']
+[0, 2, True, True] 撤离成功 True jam True 168 27.9 91 ['pouch', 'pouch', '', '撤离成功']
+[1, 3, False, False] 撤离成功 True jam False 237 9.4 100 ['pouch', '撤离成功']
+[1, 3, False, True] 撤离成功 True jam False 236 27.9 100 ['pouch', '撤离成功']
+[1, 3, True, False] 撤离成功 True jam True 225 9.4 100 ['pouch', 'pouch', '', '撤离成功']
+[1, 3, True, True] 撤离成功 True jam True 224 27.9 100 ['pouch', 'pouch', '', '撤离成功']
+[2, 1, False, False] 撤离成功 True flak False 199 9.4 100 ['pouch', '撤离成功']
+[2, 1, False, True] 撤离成功 True flak False 181 27.9 95 ['pouch', '撤离成功']
+[2, 1, True, False] 撤离成功 True flak True 209 9.4 81 ['pouch', 'pouch', '', '撤离成功']
+[2, 1, True, True] 撤离成功 True flak True 194 27.9 100 ['pouch', 'pouch', '', '撤离成功']
+
+### power.log
+[0, 63, True, False] 撤离成功 True power True 352 9.4 95 ['pouch', 'pouch', '', '撤离成功']
+[1, 70, True, False] 撤离成功 True power True 379 9.4 100 ['pouch', 'pouch', '', '撤离成功']
+[2, 56, True, False] 撤离成功 True power True 353 9.4 100 ['pouch', 'pouch', '', '撤离成功']
+
+### contact5.log
+73 [[3522670817, 3522670817], [530786765, 530786765], [530786765, 530786765], [530786765, 530786765]] [970676102, 3292411914, 3292411914, 3292411914]
+79 [[1652645171, 1652645171], [1652645171, 1652645171], [1652645171, 1652645171], [1652645171, 1652645171]] [3327733224, 3327733224, 3327733224, 3327733224]
+916 [[1385586504, 1385586504], [1385586504, 1385586504], [1385586504, 1385586504], [1385586504, 1385586504]] [3960088673, 3960088673, 3960088673, 3960088673]
+streams 16 3
+73 [[530786765, 530786765], [530786765, 530786765], [530786765, 530786765], [530786765, 530786765]] [2315790618, 3920041690, 3920041690, 3920041690]
+79 [[1652645171, 1652645171], [1652645171, 1652645171], [1652645171, 1652645171], [1652645171, 1652645171]] [3513973816, 3513973816, 3513973816, 3513973816]
+916 [[1385586504, 1385586504], [1385586504, 1385586504], [1385586504, 1385586504], [1385586504, 1385586504]] [2702080241, 2702080241, 2702080241, 2702080241]
+streams 32 3
+73 ['枪架', '丢弃', '遗物'] 枪架
+79 ['枪架', '丢弃', '遗物'] 枪架
+916 ['枪架', '丢弃', '遗物'] 枪架
+
+### bounds5.log
+blind {'a': {'plan': [[-244, 0, -56], [10, 0, 78], [-198, 0, -18], [34, 0, 96], [272, 0, 56], [40, 0, 48], [106, 0, 26], [18, 0, 98], [106, 0, 80], [32, 0
+mutual [{'seed': 73, 'cross': False, 'wall': False, 'kept': True, 'one': True, 'two': False, 'ahead': 'area0/room0/L1/0', 'behind': 'area0/room0/L1/1', 're
+car [{'weather': 0, 'mid': [198.3538199999996, 12], 'locked': True, 'hp': 135, 'end': 137.45619119999753, 'foot': {'x': 124.06671647417248, 'y': 0, 'z':
+evidence {'start': '银线救援 L1', 'full': '背包已满 · 可直接交换', 'owned': True, 'success': True, 'exit': 'A 货运通道 L1', 'drop': True, 'found': '银线救援 L1', 'left': False, '
+ledger [{'why': '撤离成功', 'before': [2, 10000, 60, 0, 0, False, 0], 'at': [3, 9790, 59, 0, 0, True, 0], 'after': [4, 9790, 60, 2, 0, False, 1], 'repeat': [4,
+
+### rays5.log
+False [('fresh', 'glass', 1.675, 3.486), ('revisit', None, 3.4, 3.408), ('sill', 'glass', 1.59, 1.59), ('crest', 'steel', 11.809, 11.803), ('step 0.39', None, 5.467, 5.536), ('step 0.4', None, 5.463, 5.536), ('step 0.41', None, 5.459, 5.536)]
+True [('fresh', 'glass', 1.675, 3.486), ('revisit', None, 3.4, 3.408), ('sill', 'glass', 1.59, 1.59), ('crest', 'steel', 3.71, 3.706), ('step 0.39', None, 5.467, 5.54), ('step 0.4', None, 5.463, 5.54), ('step 0.41', None, 5.459, 5.54)]
+
+### interrupt5.log
+16 1 43 Counter({'inspect': 43, 'contact': 25, 'detour': 2})
+16 7 1003 Counter({'inspect': 28, 'contact': 16, 'detour': 2})
+32 1 43 Counter({'inspect': 49, 'contact': 40, 'detour': 5})
+32 7 1003 Counter({'inspect': 48, 'contact': 39, 'detour': 2, 'zone': 1})
+
+### guard4.log
+PASS all reload stages, restart and gun cues
+
+### assets4.log
+[['雷霆', 0], ['幽灵', 1], ['白鸮', 2], ['堡垒', 3], ['火山', 4], ['夜刃', 5], ['机械师', 6], ['猎鹰', 7]] [[5, 2], [0, 5], [3, 5], [3, 5], [5, 5], [4, 6], [3, 5], [1, 5]]
+
+### fallback5.log
+royale ['WebGL 1.0 (OpenGL ES 2.0 Chromium)', 0, False, 'play', 85]
+raid ['WebGL 1.0 (OpenGL ES 2.0 Chromium)', 0, False, 'play', 16]
+team ['WebGL 1.0 (OpenGL ES 2.0 Chromium)', 0, False, 'play', 15]
+
+### compare.log
+PASS 15 weapons x 2 configurations x 2 reload types x 401 samples = 24060 matching poses
+
+### directions.log
+PASS painted bearings, turn, overlap, environment and life reset
+
+### edge4.log
+PASS cue
+PASS drop
+PASS expiry
+PASS budget
+PASS visibility
+PASS paths
+[[39, 8, 8, 0, 0, 0, 20630400], [54, 8, 14, 0, 0, 0, 20786340], [54, 8, 14, 0, 0, 0, 20876676], [54, 8, 14, 0, 0, 0, 20941456], [54, 8, 14, 0, 0, 0, 21059808], [54, 8, 14, 0, 0, 0, 21144812], [54, 8, 14, 0, 0, 0, 21188024], [54, 8, 14, 0, 0, 0, 21189960]]
+
+### entry.log
+PASS 1366 768 Enter cover ms 1885.0999999999767 entry to live ms 5158.799999999988
+PASS 390 844 tap cover ms 1278.5 entry to live ms 5723.799999999988
+PASS 844 390 double cover ms 2368.2999999999884 entry to live ms 4945.400000000023
+PASS 1600 900 Space cover ms 1684.399999999965 entry to live ms 5191.599999999977
+['PASS duplicate real previous day & quota failure', 2]
+['PASS double tab, retry, restore x2', 10100, 150]
+PASS in-flight recovery after entry only, two reloads
+
+### feedback_wall.log
+PASS [[False, '坠落受伤  −20'], [True, '坠落  ·  受伤']] [48, 0, 0, 0, 0]
+
+### firecheck.log
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4
+stop 2 [[0.8616345025165539, 0.026821121397446326, 15.409141122971965], [0.7854353692455206, 0.025687278294373346, 15.060189945673027], [0.6509050825434348, 0.02368546762824631, 14.422860968101261], [0.5116035562904708, 0.02161266091760221, 13.732655955261396], [0.38903690203439434, 0.01978886910227…
+[2, 600, 3, 3, 27, [[2.8799999999999826, 'gun2'], [2.9899999999999802, 'gun2'], [3.089999999999978, 'gun2']], 0.005006426820360343, 3]
+stop 0 [[0.9467853355737059, 0.022475038267153316, 15.246668381100552], [0.8465867842739135, 0.02126063182539983, 14.803096180885305], [0.6832419270006365, 0.019280892155247715, 14.049881608613623], [0.522771768596746, 0.017335993835392558, 13.271096214967304], [0.38766641795443724, 0.01569851698560…
+[0, 1000, 10, 10, 40, [[6.009999999999916, 'gun0'], [6.069999999999915, 'gun0'], [6.129999999999914, 'gun0'], [6.1899999999999125, 'gun0'], [6.249999999999911, 'gun0'], [6.30999999999991, 'gun0'], [6.369999999999909, 'gun0'], [6.429999999999907, 'gun0'], [6.489999999999906, 'gun0'], [6.5499999999999…
+stop 4 [[0.7460339455770477, 0.03016003879997912, 18.378460590035637], [0.6970896184267439, 0.029296660869047763, 18.112070066108686], [0.598436992226938, 0.02755642854288319, 17.557935553075826], [0.4886655096195283, 0.025620059589688483, 16.912781902403665], [0.38609197264816253, 0.023810662397513…
+[4, 800, 16, 16, 59, [[9.439999999999843, 'gun4'], [9.519999999999841, 'gun4'], [9.58999999999984, 'gun4'], [9.669999999999838, 'gun4'], [9.739999999999837, 'gun4'], [9.819999999999835, 'gun4'], [9.889999999999834, 'gun4'], [9.969999999999832, 'gun4'], [10.03999999999983, 'gun4'], [10.11999999999982…
+stop 10 [[0.8141614902206146, 0.05060112296852426, 23.568912571995927], [0.7498978682145955, 0.04881716482163717, 23.210338716035725], [0.6306346370888704, 0.045506417525587047, 22.5104052872044], [0.5034571015183773, 0.041975969138150146, 21.710165768239914], [0.3887516205839204, 0.0387917449874096…
+[10, 46, 2, 2, 3, [[13.489999999999757, 'gun10'], [14.989999999999725, 'gun10']], 0.008479661020706788, 1]
+[1, 750, 7, 7, 23, [[16.29999999999975, 'gun1'], [16.37999999999976, 'gun1'], [16.459999999999773, 'gun1'], [16.539999999999786, 'gun1'], [16.6199999999998, 'gun1'], [16.69999999999981, 'gun1'], [16.779999999999824, 'gun1']], 0.002354743966243078, 3]
+[3, 625, 6, 6, 24, [[18.16000000000004, 'gun3'], [18.260000000000055, 'gun3'], [18.36000000000007, 'gun3'], [18.450000000000085, 'gun3'], [18.5500000000001, 'gun3'], [18.650000000000116, 'gun3']], 0.0019903625601111674, 3]
+[5, 820, 8, 8, 22, [[20.02000000000033, 'gun5'], [20.100000000000342, 'gun5'], [20.170000000000353, 'gun5'], [20.240000000000364, 'gun5'], [20.320000000000377, 'gun5'], [20.390000000000388, 'gun5'], [20.4600000000004, 'gun5'], [20.54000000000041, 'gun5']], 0.005495436289328039, 3]
+[6, 680, 7, 7, 23, [[21.88000000000062, 'gun6'], [21.970000000000635, 'gun6'], [22.06000000000065, 'gun6'], [22.150000000000663, 'gun6'], [22.240000000000677, 'gun6'], [22.33000000000069, 'gun6'], [22.410000000000704, 'gun6']], 0.006510190567210276, 3]
+[7, 300, 3, 3, 17, [[23.74000000000091, 'gun7'], [23.940000000000943, 'gun7'], [24.140000000000974, 'gun7']], 0.0028394253719380416, 6]
+[8, 1200, 12, 12, 13, [[25.600000000001202, 'gun8'], [25.65000000000121, 'gun8'], [25.700000000001218, 'gun8'], [25.750000000001226, 'gun8'], [25.800000000001234, 'gun8'], [25.85000000000124, 'gun8'], [25.90000000000125, 'gun8'], [25.950000000001257, 'gun8'], [26.000000000001265, 'gun8'], [26.050000…
+[9, 68, 2, 2, 3, [[27.460000000001493, 'gun9'], [28.960000000001727, 'gun9']], 0.013451874402959536, 1]
+[11, 610, 6, 6, 69, [[30.270000000001932, 'gun11'], [30.370000000001948, 'gun11'], [30.470000000001964, 'gun11'], [30.57000000000198, 'gun11'], [30.670000000001995, 'gun11'], [30.77000000000201, 'gun11']], 0.00827251954601596, 2]
+[12, 650, 6, 6, 94, [[32.13000000000218, 'gun12'], [32.23000000000216, 'gun12'], [32.32000000000214, 'gun12'], [32.41000000000212, 'gun12'], [32.5000000000021, 'gun12'], [32.60000000000208, 'gun12']], 0.004998334897906829, 2]
+[13, 660, 7, 7, 68, [[33.99000000000181, 'gun13'], [34.09000000000179, 'gun13'], [34.18000000000177, 'gun13'], [34.27000000000175, 'gun13'], [34.36000000000173, 'gun13'], [34.450000000001715, 'gun13'], [34.5400000000017, 'gun13']], 0.006867943387338328, 3]
+[13, 990, 10, 10, 65, [[35.85000000000144, 'gun13'], [35.92000000000142, 'gun13'], [35.98000000000141, 'gun13'], [36.0400000000014, 'gun13'], [36.10000000000139, 'gun13'], [36.160000000001375, 'gun13'], [36.22000000000136, 'gun13'], [36.28000000000135, 'gun13'], [36.34000000000134, 'gun13'], [36.400…
+[14, 425, 2, 2, 10, [[37.71000000000107, 'gun14'], [39.21000000000077, 'gun14']], 0.0026316000062834508, 1]
+PASS [2, 0, 4, 10, 1, 3, 5, 6, 7, 8, 9, 11, 12, 13, 14]
+
+### local.log
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmpx22dkj5v/Skybreak.html
+
+### matches4.log
+PASS solo
+PASS team
+PASS classic
+PASS raid
+PASS cleanup
+
+### modes.log
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4
+classic 0 0 [1, 0, 49, 0.5500000000000003, 0, 21]
+classic 1 0 [1, 0, 49, 0.5500000000000003, 0, 21]
+PASS classic
+team 0 0 [1, 3, 29, 0.5500000000000003, 0, 21]
+team 1 0 [1, 3, 29, 0.5500000000000003, 0, 21]
+PASS team
+raid 0 0 [1, 0, 49, 0.5500000000000003, 0, 21]
+raid 1 0 [1, 0, 49, 0.5500000000000003, 0, 21]
+PASS raid
+range 0 0 [1, 0, 49, 0.5500000000000003, 0, 21]
+range 1 0 [1, 0, 49, 0.5500000000000003, 0, 21]
+PASS range
+defuse 0 0 [1, 14, 11, 0.5500000000000003, 0, 16]
+defuse 1 0 [1, 14, 11, 0.5500000000000003, 0, 16]
+PASS defuse
+royale 0 0 [1, 14, 11, 15.549999999999713, 0, 16]
+royale 1 0 [1, 14, 11, 15.549999999999713, 0, 16]
+PASS royale
+locker 0 [74, 30, 23, 15, 48988, 0]
+locker 1 [74, 30, 23, 15, 48988, 0]
+locker 2 [74, 30, 23, 15, 48988, 0]
+locker 3 [74, 30, 23, 15, 48988, 0]
+locker 4 [74, 30, 23, 15, 48988, 0]
+locker 5 [74, 30, 23, 15, 48988, 0]
+locker 6 [74, 30, 23, 15, 48988, 0]
+locker 7 [74, 30, 23, 15, 48988, 0]
+locker 8 [74, 30, 23, 15, 48988, 0]
+locker 9 [74, 30, 23, 15, 48988, 0]
+PASS ten locker cycles
+
+### range_check.log
+木板防具 HP loss 0 miss counts [0, 0]
+钢板防具 HP loss 0 miss counts [1, 1]
+无遮挡防具 HP loss 1 miss counts [0, 0]
+木板人体 HP loss 2 miss counts [0, 0]
+无遮挡人体 HP loss 4 miss counts [0, 0]
+PASS after fixture and report checks. Inspect points, labels and mixed shots separately.
+
+### retake.log
+41 A [1, 1] 35 why 2 stacked ms 0
+41 A [1, 1] 10 why 2 stacked ms 0
+41 A [0, 1] 35 why 4 stacked ms 0
+41 A [0, 1] 10 why 4 stacked ms 0
+41 A [2, 2] 35 why 4 stacked ms 0
+41 A [2, 2] 10 why 4 stacked ms 0
+41 A [0, 2] 35 why 4 stacked ms 0
+41 A [0, 2] 10 why 4 stacked ms 200
+41 A [3, 3] 35 why 2 stacked ms 0
+41 A [3, 3] 10 why 4 stacked ms 0
+41 A [0, 3] 35 why 4 stacked ms 0
+41 A [0, 3] 10 why 4 stacked ms 200
+41 B [1, 1] 35 why 4 stacked ms 0
+41 B [1, 1] 10 why 2 stacked ms 0
+41 B [0, 1] 35 why 4 stacked ms 0
+41 B [0, 1] 10 why 4 stacked ms 0
+41 B [2, 2] 35 why 4 stacked ms 0
+41 B [2, 2] 10 why 2 stacked ms 0
+41 B [0, 2] 35 why 4 stacked ms 0
+41 B [0, 2] 10 why 4 stacked ms 0
+41 B [3, 3] 35 why 2 stacked ms 0
+41 B [3, 3] 10 why 4 stacked ms 0
+41 B [0, 3] 35 why 4 stacked ms 0
+41 B [0, 3] 10 why 4 stacked ms 0
+43 A [1, 1] 35 why 2 stacked ms 0
+43 A [1, 1] 10 why 4 stacked ms 0
+43 A [0, 1] 35 why 4 stacked ms 0
+43 A [0, 1] 10 why 4 stacked ms 0
+43 A [2, 2] 35 why 4 stacked ms 0
+43 A [2, 2] 10 why 4 stacked ms 0
+43 A [0, 2] 35 why 4 stacked ms 0
+43 A [0, 2] 10 why 4 stacked ms 200
+43 A [3, 3] 35 why 4 stacked ms 300
+43 A [3, 3] 10 why 4 stacked ms 850
+43 A [0, 3] 35 why 4 stacked ms 0
+43 A [0, 3] 10 why 4 stacked ms 200
+43 B [1, 1] 35 why 4 stacked ms 0
+43 B [1, 1] 10 why 4 stacked ms 0
+43 B [0, 1] 35 why 4 stacked ms 0
+43 B [0, 1] 10 why 4 stacked ms 0
+43 B [2, 2] 35 why 4 stacked ms 0
+43 B [2, 2] 10 why 4 stacked ms 0
+43 B [0, 2] 35 why 4 stacked ms 0
+43 B [0, 2] 10 why 4 stacked ms 0
+43 B [3, 3] 35 why 2 stacked ms 0
+43 B [3, 3] 10 why 4 stacked ms 0
+43 B [0, 3] 35 why 4 stacked ms 0
+43 B [0, 3] 10 why 4 stacked ms 0
+73 A [1, 1] 35 why 4 stacked ms 0
+73 A [1, 1] 10 why 4 stacked ms 0
+73 A [0, 1] 35 why 4 stacked ms 0
+73 A [0, 1] 10 why 4 stacked ms 0
+73 A [2, 2] 35 why 4 stacked ms 0
+73 A [2, 2] 10 why 4 stacked ms 0
+73 A [0, 2] 35 why 4 stacked ms 0
+73 A [0, 2] 10 why 4 stacked ms 200
+73 A [3, 3] 35 why 2 stacked ms 0
+73 A [3, 3] 10 why 4 stacked ms 0
+73 A [0, 3] 35 why 4 stacked ms 0
+73 A [0, 3] 10 why 4 stacked ms 200
+73 B [1, 1] 35 why 4 stacked ms 0
+73 B [1, 1] 10 why 2 stacked ms 0
+73 B [0, 1] 35 why 4 stacked ms 0
+73 B [0, 1] 10 why 4 stacked ms 0
+73 B [2, 2] 35 why 2 stacked ms 0
+73 B [2, 2] 10 why 4 stacked ms 0
+73 B [0, 2] 35 why 4 stacked ms 0
+73 B [0, 2] 10 why 4 stacked ms 0
+73 B [3, 3] 35 why 2 stacked ms 0
+73 B [3, 3] 10 why 4 stacked ms 0
+73 B [0, 3] 35 why 4 stacked ms 0
+73 B [0, 3] 10 why 4 stacked ms 0
+79 A [1, 1] 35 why 2 stacked ms 0
+79 A [1, 1] 10 why 2 stacked ms 0
+79 A [0, 1] 35 why 4 stacked ms 0
+79 A [0, 1] 10 why 4 stacked ms 0
+79 A [2, 2] 35 why 2 stacked ms 0
+79 A [2, 2] 10 why 2 stacked ms 0
+79 A [0, 2] 35 why 4 stacked ms 0
+79 A [0, 2] 10 why 4 stacked ms 200
+79 A [3, 3] 35 why 2 stacked ms 0
+79 A [3, 3] 10 why 4 stacked ms 0
+79 A [0, 3] 35 why 4 stacked ms 0
+79 A [0, 3] 10 why 4 stacked ms 200
+79 B [1, 1] 35 why 2 stacked ms 0
+79 B [1, 1] 10 why 2 stacked ms 0
+79 B [0, 1] 35 why 4 stacked ms 0
+79 B [0, 1] 10 why 4 stacked ms 0
+79 B [2, 2] 35 why 2 stacked ms 0
+79 B [2, 2] 10 why 2 stacked ms 0
+79 B [0, 2] 35 why 4 stacked ms 0
+79 B [0, 2] 10 why 4 stacked ms 0
+79 B [3, 3] 35 why 2 stacked ms 0
+79 B [3, 3] 10 why 2 stacked ms 0
+79 B [0, 3] 35 why 4 stacked ms 0
+79 B [0, 3] 10 why 4 stacked ms 0
+
+### rounds.log
+41 [0, 5] [0, 0, 4, 0, 3]
+43 [0, 5] [3, 3, 3, 3, 4]
+73 [2, 5] [0, 0, 0, 2, 3, 1, 3]
+79 [1, 5] [3, 3, 3, 1, 4, 0]
+83 [0, 5] [0, 4, 4, 0, 3]
+97 [1, 5] [3, 1, 3, 3, 0, 0]
+101 [0, 5] [3, 3, 3, 3, 0]
+113 [1, 5] [0, 0, 2, 0, 3, 3]
+
+### rules4.log
+PASS deadlines
+PASS handoff
+PASS player
+PASS lastWindow
+PASS orders
+PASS routes
+PASS occlusion
+PASS hiddenPair
+
+### shooting.log
+P90 1000 100 170 230 1
+AUG 750 120 190 260 1
+AKM 600 120 200 270 1
+SCAR-L 625 120 190 260 1
+M249 800 160 250 340 1
+ARX 820 120 190 260 1
+ACE32 680 130 210 280 1
+AA12 300 140 230 310 1
+Uzi 1200 90 140 190 1
+AMR 68 180 280 380 1
+M24 46 140 220 300 1
+M338 610 170 270 370 1
+PKM 650 160 260 350 1
+MG3 660 160 250 350 1
+MG3 990 160 250 350 1
+K9 425 80 130 180 1
+AKM cover [{'cover': 0, 'shots': 1, 'hits': 1, 'hp_loss': 48, 'marks_m': [[-0.011726439922298536, 0.07695080657548803]], 'effects': ['cloth'], 'marker': True, 'penetration': False}, {'cover': 1, 'shots': 1, 'hits': 1, 'hp_loss': 23, 'marks_m': [[0.012901488134292117, 0.07994915945436376]], 'effects'…
+legacy arc {'right': {'hp': 95, 'pain': 0.43, 'angles_rad': []}, 'rested': {'hp': 95, 'pain': 0, 'angles_rad': []}, 'fall': {'hp': 75, 'pain': 0.37, 'angles_rad': []}}
+PASS matching simulation cases. Check the HUD, visuals and controls separately.
+
+### test_file9.log
+offline origin https://package.test/
+file intro → base ['黑潮撤离', '团队竞技', '训练靶场', '经典五波', '爆破模式', '大逃杀']
+jump [6.839999999999899, 2, [-202.45024844960247, 123.04000000000035, 30.13171119738184]]
+PASS extracted ZIP, offline, native frames, menu, refresh
+
+### test_game.log
+Offline bundle verified
+
+### test_upgrade_b15.log
+PASS anonymous Beta 1 export and restore 4
+['PASS single settlement', 0, 1]
+60 [1, 1, 1, 1, 0.915, 0.915, 0.915, 0.915, 0.89, 0.89]
+16 [0.89, 0.89, 0.89, 0.89, 0.89, 0.89, 0.89, 0.89, 0.89, 0.89, 0.89, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.93, 0.9700000000000001, 0.9700000000000001, 0.9700000000000001, 0.9700000000000001, 0.9700000000000001, 0.9700000000000001, 0.970000…
+PASS reload and auto density down/up, injected timestamps

@@ -1,4 +1,10 @@
-# 验收、任务与已知问题
+# 测试记录与已知问题
+
+## 最新评审 · Beta 5 与第六轮交接
+
+[独立复核](beta-5-lead/README.md) · [77 项判定](beta-5-lead/checklist.csv) · [修改意见](../handoff/beta-6/FIXES.md) · [第六轮任务书](../handoff/beta-6/README.md) · [执行提示词](../handoff/beta-6/START.txt)
+
+以下是此前各轮资料快照，标题中的「最新」和「当前」均指当时版本。
 
 ## 最新负责人评审 · Beta 4 与第五轮交接
 

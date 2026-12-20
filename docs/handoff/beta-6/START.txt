@@ -1,0 +1,13 @@
+请在 J-Ruan/test1 直接开发《破空行动 Beta 6 · 战场听觉》。用中文沟通。先完成第五轮收尾，再继续完整第六轮，不停留在方案。
+
+先完整阅读 main 的 AGENTS.md、docs/development/README.md、docs/reports/beta-5-lead/README.md 和 docs/handoff/beta-6/ 下的 README.md、FIXES.md、TESTS.md、checklist.csv。下载并校验交接包，另读 review 的第五轮开发报告、性能和隔离实验。亲自复测，区分实际下载游戏和未合入的实验。
+任务书 https://github.com/J-Ruan/test1/blob/main/docs/handoff/beta-6/README.md
+修改意见 https://github.com/J-Ruan/test1/blob/main/docs/handoff/beta-6/FIXES.md
+负责人评审 https://github.com/J-Ruan/test1/blob/main/docs/reports/beta-5-lead/README.md
+交接包 https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta6-Kit.zip
+
+从最新 review 接手，派发时为 987162c0a69b46d9ea33c7f862aa54385ca9b800，实际游戏 266d64e。先查后继差异，保护已有工作。从包含候选的工作分支合入 develop 的任务材料并校验游戏哈希。main、develop 的正式游戏仍是 Beta 2。不要回退或重做。
+
+原 R1–R4 保留回归。先复现和修正卷门被遗物占用、AI 消耗后负重、移动监听时序及帧耗超标。单独提交修订和证据。随后打磨 15 枪识别、距离、方位、楼层与门墙遮挡、脚步及环境、多人同时开火、装置及任务播报、音量和静音。所有动作来自真实游戏事件。保留原“进入游戏”、离线单文件、全部玩法、3D 基地、八名干员、武器动作、地图、画质、玩家资产和旧档。技术与艺术可自主发挥，不得以改伤害、降画质、减少人数、削减功能或样本特判过关。
+
+尽早在 review 提供可玩试听首包和试玩路线，继续完成修复与验收。交付固定提交、HTML、ZIP、源码、实机图、带声音的游戏录像、前后无损音频、原始测试及性能记录和逐项表。真人听辨、实体设备、文件直开无法完成时如实保留待验。只推送 review，回下载校验，禁止强推、改 main 或 develop、挪标签与自行发布 Release。

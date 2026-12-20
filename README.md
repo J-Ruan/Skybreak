@@ -12,7 +12,13 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
-## 开发交接 · Beta 5 地图与玩法
+## 开发交接 · Beta 6 战场听觉
+
+[**第六轮任务书**](docs/handoff/beta-6/README.md)　·　[**Beta 5 修改意见**](docs/handoff/beta-6/FIXES.md)　·　[开发执行提示词](docs/handoff/beta-6/START.txt)　·　[71 项验收表](docs/handoff/beta-6/checklist.csv)　·　[下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta6-Kit.zip)
+
+[第五轮负责人复核](docs/reports/beta-5-lead/README.md)确认四个旧问题的原测试全部通过。先修门口交互、AI 负重、移动听觉和帧耗，再完善 15 把枪的声音、空间遮挡、同时交火与任务播报。[四秒原声对照](docs/handoff/beta-6/baseline/mix.wav)。正式下载仍为 Beta 2。
+
+## 前轮派发存档 · Beta 5 地图与玩法
 
 [**第五轮任务书**](docs/handoff/beta-5/README.md)　·　[**Beta 4 修改意见**](docs/handoff/beta-5/FIXES.md)　·　[开发执行提示词](docs/handoff/beta-5/START.txt)　·　[77 项验收表](docs/handoff/beta-5/checklist.csv)　·　[下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta5-Kit.zip)
 
@@ -22,7 +28,7 @@
 
 [**负责人交接书**](docs/handoff/lead/README.md)　·　[新负责人启动提示词](docs/handoff/lead/START.txt)　·　[负责人初次交接快照](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Lead-Kit.zip)
 
-接任时先核对评审分支和[最新复核记录](docs/reports/beta-4-lead/README.md)，区分已交付候选、待验项目和当前开发任务。
+接任时先核对评审分支和[最新复核记录](docs/reports/beta-5-lead/README.md)，区分已交付候选、待验项目和当前开发任务。
 
 ## 项目导航
 

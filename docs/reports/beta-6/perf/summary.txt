@@ -1,0 +1,9 @@
+ae4f46ae5f4f18f435fe5d2adf84313d144367de820e06bdf6b135807d6b758b | 28d431bbb0bccc9699eb71b92b45264509c96d954827ec7a23c35c3837b80ad5
+opening-0 135.5 166.6 130.55 173.2 first play delta None
+opening-1 136.85000000000002 166.5 131.5 152.6 first play delta None
+opening-2 139.5 181.9 133.7 164.1 first play delta None
+opening 3 -3.91% -8.35% PASS
+royale-0 63.849999999999994 80.7 56.25 68.4 first play delta 0
+royale-1 65.1 93.3 55.85 69 first play delta 0
+royale-2 62.35 71.6 57.8 85 first play delta 0
+royale 3 -11.90% -15.24% PASS

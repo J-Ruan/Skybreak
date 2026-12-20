@@ -1,0 +1,24 @@
+royale 0 before
+royale b4.html 63.849999999999994 80.7 0.25333333333333335 29 [7, 5, 2149, 174, 13]
+royale 0 after
+royale perf.html 56.25 68.4 0.32166666666666666 54 [7, 2, 1859, 211, 20]
+royale 1 after
+royale perf.html 55.85 69 0.37583333333333335 54 [7, 2, 1859, 211, 20]
+royale 1 before
+royale b4.html 65.1 93.3 0.26666666666666666 29 [7, 5, 2149, 174, 13]
+royale 2 before
+royale b4.html 62.35 71.6 0.21166666666666664 29 [7, 5, 2149, 174, 13]
+royale 2 after
+royale perf.html 57.8 85 0.4041666666666667 54 [7, 2, 1859, 211, 20]
+opening 0 before
+opening b4.html 135.5 166.6 0.41583333333333333 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening perf.html 130.55 173.2 0.5266666666666667 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening perf.html 131.5 152.6 0.5549999999999999 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening b4.html 136.85000000000002 166.5 0.4791666666666667 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening b4.html 139.5 181.9 0.4483333333333333 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening perf.html 133.7 164.1 0.6233333333333334 37 [60, 8, 403, 41, 8]

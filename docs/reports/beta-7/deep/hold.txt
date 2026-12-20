@@ -1,0 +1,17 @@
+0 boarding None None 100 None False None
+0 released None None 100 None False None
+0 drive None None 100 None True None
+0 dismount None None 100 None False None
+0 treat None None 38 None False 2.2500000000000053
+0 cancel None None 38 None False None
+0 healed None None 90 None False None
+0 armed None None 100 [] False None
+0 stop None None 100 [] False None
+0 disarmed None None 100 [[1, 0, 4, 6, 800, 3300]] False None
+0 pad 0 None 100 None False None
+0 calling 0 None 100 None False None
+Traceback (most recent call last):
+  File "/workspace/b7/tests/hold7.py", line 50, in <module>
+    r=note('calling',50);assert r['step']>0
+                                ^^^^^^^^^^^
+AssertionError

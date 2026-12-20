@@ -25,5 +25,19 @@ else:
  src=src.replace("  page.locator('[data-do=keep9]').click()","""  take=page.locator('[data-do=keep9]')
   if method=='touch':take.tap()
   else:take.click()""")
+ # Playwright may pick an ancestor's clipped rectangle. Use the actual
+ # CSS center only after hit-testing it against the currently displayed button.
+ src=src.replace(' def touch(down):',""" def tap_command(code):
+  xy=js(""" + repr("""code=>{
+     render(.016);
+     const e=document.querySelector('#commands9 [data-key='+code+']');
+     const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+     if(r.width<44||r.height<44||!e.contains(document.elementFromPoint(x,y)))throw Error('unreachable '+code);
+     return [x,y]}""") + """,code)
+  print(code,xy,flush=True)
+  page.touchscreen.tap(*xy)
+ def touch(down):""")
+ for code in ('KeyG','KeyB'):
+  src=src.replace(f"page.locator('#commands9 [data-key={code}]').tap()",f"tap_command('{code}')")
 assert src!=p.read_text()
 exec(compile(src,str(p),'exec'))

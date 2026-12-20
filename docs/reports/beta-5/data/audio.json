@@ -1,0 +1,683 @@
+{
+ "html": "6a9510dc91d5551d471888054a2a2cf64a36bd9eaea6a32a75e85ad6532cbdee",
+ "returns": [
+  {
+   "seed": 41,
+   "rank": 15,
+   "ending": "战败",
+   "alive": 1,
+   "end": {
+    "time": 348.03,
+    "at": [
+     -138,
+     0,
+     -127.11
+    ],
+    "hp": 0,
+    "armor": null,
+    "kg": 0.85,
+    "gun": null,
+    "mag": 0,
+    "stock": 0,
+    "kills": 0,
+    "shots": 1,
+    "dist": 40.598815832018964
+   },
+   "active": {
+    "geometries": 0,
+    "textures": 1,
+    "programs": 0,
+    "meshes": 249,
+    "audio": 0,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 15,
+    "gl": 0,
+    "state": "result"
+   },
+   "home": {
+    "geometries": 0,
+    "textures": 1,
+    "programs": 0,
+    "meshes": 202,
+    "audio": 0,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 986,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 16244612,
+    "totalSize": 17293312,
+    "embedderHeapUsedSize": 3484360,
+    "backingStorageSize": 37070238
+   }
+  },
+  {
+   "seed": 43,
+   "rank": 4,
+   "ending": "战败",
+   "alive": 1,
+   "end": {
+    "time": 240.17,
+    "at": [
+     -14.58,
+     0,
+     28.54
+    ],
+    "hp": 0,
+    "armor": null,
+    "kg": 0.85,
+    "gun": null,
+    "mag": 0,
+    "stock": 0,
+    "kills": 0,
+    "shots": 20,
+    "dist": 642.6091560578501
+   },
+   "active": {
+    "geometries": 0,
+    "textures": 1,
+    "programs": 0,
+    "meshes": 249,
+    "audio": 0,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 15,
+    "gl": 0,
+    "state": "result"
+   },
+   "home": {
+    "geometries": 0,
+    "textures": 1,
+    "programs": 0,
+    "meshes": 202,
+    "audio": 0,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 976,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 16542212,
+    "totalSize": 17555456,
+    "embedderHeapUsedSize": 3471176,
+    "backingStorageSize": 37070238
+   }
+  },
+  {
+   "seed": 73,
+   "rank": 9,
+   "ending": "战败",
+   "alive": 1,
+   "end": {
+    "time": 286.77,
+    "at": [
+     -64,
+     0,
+     -26.59
+    ],
+    "hp": 0,
+    "armor": null,
+    "kg": 0.85,
+    "gun": null,
+    "mag": 0,
+    "stock": 0,
+    "kills": 0,
+    "shots": 51,
+    "dist": 253.76650340478386
+   },
+   "active": {
+    "geometries": 0,
+    "textures": 1,
+    "programs": 0,
+    "meshes": 249,
+    "audio": 0,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 15,
+    "gl": 0,
+    "state": "result"
+   },
+   "home": {
+    "geometries": 0,
+    "textures": 1,
+    "programs": 0,
+    "meshes": 202,
+    "audio": 0,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 16779564,
+    "totalSize": 17555456,
+    "embedderHeapUsedSize": 3469960,
+    "backingStorageSize": 37101342
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 15,
+    "meshes": 307,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 11,
+    "textures": 5,
+    "programs": 3,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 18574660,
+    "totalSize": 19431424,
+    "embedderHeapUsedSize": 3621488,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 15,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 11,
+    "textures": 5,
+    "programs": 3,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 18683232,
+    "totalSize": 20217856,
+    "embedderHeapUsedSize": 3619216,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 77,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 18778760,
+    "totalSize": 19955712,
+    "embedderHeapUsedSize": 3618896,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 18801644,
+    "totalSize": 20217856,
+    "embedderHeapUsedSize": 3620736,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 18907780,
+    "totalSize": 20217856,
+    "embedderHeapUsedSize": 3619272,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 18976476,
+    "totalSize": 19693568,
+    "embedderHeapUsedSize": 3621088,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 19008288,
+    "totalSize": 20742144,
+    "embedderHeapUsedSize": 3619688,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 19026492,
+    "totalSize": 19955712,
+    "embedderHeapUsedSize": 3621216,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 19302332,
+    "totalSize": 20742144,
+    "embedderHeapUsedSize": 3620096,
+    "backingStorageSize": 47928279
+   }
+  },
+  {
+   "seed": 41,
+   "players": 32,
+   "air": 1,
+   "active": {
+    "geometries": 76,
+    "textures": 20,
+    "programs": 16,
+    "meshes": 306,
+    "audio": 10,
+    "commands": 1,
+    "projectiles": 0,
+    "sites": 0,
+    "match": true,
+    "focus": false,
+    "nav": 0,
+    "enemies": 31,
+    "gl": 0,
+    "state": "play"
+   },
+   "home": {
+    "geometries": 12,
+    "textures": 5,
+    "programs": 4,
+    "meshes": 202,
+    "audio": 9,
+    "commands": 0,
+    "projectiles": 0,
+    "sites": 0,
+    "match": false,
+    "focus": false,
+    "nav": 0,
+    "enemies": 0,
+    "gl": 0,
+    "state": "menu"
+   },
+   "dom": {
+    "documents": 1,
+    "nodes": 981,
+    "jsEventListeners": 225
+   },
+   "memory": {
+    "usedSize": 19317476,
+    "totalSize": 20480000,
+    "embedderHeapUsedSize": 3620816,
+    "backingStorageSize": 47928279
+   }
+  }
+ ]
+}

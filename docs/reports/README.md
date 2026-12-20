@@ -2,7 +2,7 @@
 
 ## Beta 5 · 地图与玩法
 
-[试玩与测试](beta-5/README.md) · [审片](beta-5/FILM.md) · [地标图](beta-5/MAP.md) · [黑潮港](beta-5/PORT.md) · [第四轮四项修订](beta-5/TACTICS.md)
+[试玩与测试](beta-5/README.md) · [审片](beta-5/FILM.md) · [地标图](beta-5/MAP.md) · [黑潮港](beta-5/PORT.md) · [第四轮四项修订](beta-5/TACTICS.md) · [77 项验收](beta-5/checklist.csv) · [实测性能](beta-5/COST.md)
 
 ## 最新负责人评审 · Beta 4 与第五轮交接
 

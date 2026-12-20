@@ -1,0 +1,438 @@
+{
+ "html": "6a9510dc91d5551d471888054a2a2cf64a36bd9eaea6a32a75e85ad6532cbdee",
+ "streams16": [
+  {
+   "seed": 73,
+   "pair": [
+    {
+     "before": {
+      "land": [
+       [
+        68,
+        0,
+        50
+       ],
+       [
+        -46,
+        0,
+        220
+       ],
+       [
+        40,
+        0,
+        48
+       ],
+       [
+        -230,
+        0,
+        142
+       ],
+       [
+        106,
+        0,
+        -34
+       ],
+       [
+        -68,
+        0,
+        2
+       ],
+       [
+        -186,
+        0,
+        196
+       ],
+       [
+        16,
+        0,
+        226
+       ],
+       [
+        84,
+        0,
+        -144
+       ],
+       [
+        234,
+        0,
+        -26
+       ],
+       [
+        106,
+        0,
+        26
+       ],
+       [
+        -168,
+        0,
+        176
+       ],
+       [
+        -68,
+        0,
+        86
+       ],
+       [
+        66,
+        0,
+        100
+       ],
+       [
+        60,
+        0,
+        78
+       ]
+      ],
+      "weather": [
+       0,
+       0,
+       0
+      ],
+      "plane": [
+       {
+        "x": -305,
+        "y": 136,
+        "z": 46.60493058245629
+       },
+       {
+        "x": 305,
+        "y": 136,
+        "z": -73.01212736871094
+       }
+      ],
+      "zones": [
+       {
+        "x": -36,
+        "z": -120,
+        "r": 200
+       },
+       {
+        "x": -90,
+        "z": -98,
+        "r": 125
+       },
+       {
+        "x": -100,
+        "z": -84,
+        "r": 75
+       },
+       {
+        "x": -108,
+        "z": -86,
+        "r": 42
+       },
+       {
+        "x": -98,
+        "z": -92,
+        "r": 20
+       },
+       {
+        "x": -98,
+        "z": -102,
+        "r": 6
+       },
+       {
+        "x": -96,
+        "z": -104,
+        "r": 0
+       }
+      ],
+      "shot": [
+       [
+        14,
+        [
+         1.4080989431179913,
+         -12.261764553266714,
+         -168.54870627627687
+        ]
+       ]
+      ]
+     },
+     "items": [
+      "w3/rifle",
+      "w3/rifle",
+      "w10/precision/v3/aid",
+      "w0/light",
+      "light/light",
+      "aid/wrap/v5",
+      "v4/h3",
+      "w8/light",
+      "w8/light",
+      "v3/h3/aid",
+      "w4/belt",
+      "w1/rifle",
+      "rifle/light",
+      "w3/rifle/v1/aid",
+      "w2/rifle",
+      "w5/rifle",
+      "case/wrap/v1",
+      "w0/light",
+      "case/wrap",
+      "aid/wrap/v1",
+      "w8/light",
+      "w0/light",
+      "v3/h2/aid",
+      "w6/rifle",
+      "rifle/light",
+      "aid/wrap/v4",
+      "w9/precision",
+      "aid/wrap",
+      "v3/h2",
+      "light/light",
+      "v5/h2",
+      "w3/rifle",
+      "w8/light",
+      "aid/wrap",
+      "v3/h2",
+      "light/light",
+      "shell/light",
+      "aid/wrap",
+      "v1/h1",
+      "aid/wrap",
+      "light/light",
+      "aid/wrap",
+      "w2/rifle",
+      "rifle/light",
+      "aid/wrap",
+      "rifle/light",
+      "rifle/light",
+      "aid/wrap",
+      "v3/h1",
+      "w8/light",
+      "rifle/light",
+      "rifle/light",
+      "v1/h1",
+      "rifle/light",
+      "shell/light",
+      "w1/rifle",
+      "rifle/light",
+      "aid/wrap",
+      "w2/rifle",
+      "case/wrap",
+      "w5/rifle",
+      "shell/light",
+      "w6/rifle",
+      "rifle/light",
+      "w3/rifle",
+      "rifle/light",
+      "v2/h1"
+     ]
+    },
+    {
+     "before": {
+      "land": [
+       [
+        68,
+        0,
+        50
+       ],
+       [
+        -46,
+        0,
+        220
+       ],
+       [
+        40,
+        0,
+        48
+       ],
+       [
+        -230,
+        0,
+        142
+       ],
+       [
+        106,
+        0,
+        -34
+       ],
+       [
+        -68,
+        0,
+        2
+       ],
+       [
+        -186,
+        0,
+        196
+       ],
+       [
+        16,
+        0,
+        226
+       ],
+       [
+        84,
+        0,
+        -144
+       ],
+       [
+        234,
+        0,
+        -26
+       ],
+       [
+        106,
+        0,
+        26
+       ],
+       [
+        -168,
+        0,
+        176
+       ],
+       [
+        -68,
+        0,
+        86
+       ],
+       [
+        66,
+        0,
+        100
+       ],
+       [
+        60,
+        0,
+        78
+       ]
+      ],
+      "weather": [
+       0,
+       0,
+       0
+      ],
+      "plane": [
+       {
+        "x": -305,
+        "y": 136,
+        "z": 46.60493058245629
+       },
+       {
+        "x": 305,
+        "y": 136,
+        "z": -73.01212736871094
+       }
+      ],
+      "zones": [
+       {
+        "x": -36,
+        "z": -120,
+        "r": 200
+       },
+       {
+        "x": -90,
+        "z": -98,
+        "r": 125
+       },
+       {
+        "x": -100,
+        "z": -84,
+        "r": 75
+       },
+       {
+        "x": -108,
+        "z": -86,
+        "r": 42
+       },
+       {
+        "x": -98,
+        "z": -92,
+        "r": 20
+       },
+       {
+        "x": -98,
+        "z": -102,
+        "r": 6
+       },
+       {
+        "x": -96,
+        "z": -104,
+        "r": 0
+       }
+      ],
+      "shot": [
+       [
+        14,
+        [
+         -1.5521505778912776,
+         -13.153464289574725,
+         -168.4801982601114
+        ]
+       ]
+      ]
+     },
+     "items": [
+      "w6/rifle",
+      "aid/wrap",
+      "w9/precision/v4/aid",
+      "w8/light",
+      "light/light",
+      "aid/wrap/v5",
+      "v3/h2",
+      "w6/rifle",
+      "w8/light",
+      "v5/h2/aid",
+      "w12/belt",
+      "w1/rifle",
+      "rifle/light",
+      "w6/rifle/v3/aid",
+      "w5/rifle",
+      "w5/rifle",
+      "case/wrap/v1",
+      "w8/light",
+      "light/light",
+      "aid/wrap/v1",
+      "w8/light",
+      "shell/light",
+      "v2/h2/aid",
+      "w8/light",
+      "rifle/light",
+      "case/wrap/v4",
+      "w10/precision",
+      "aid/wrap",
+      "v5/h3",
+      "shell/light",
+      "v3/h2",
+      "w7/shell",
+      "w8/light",
+      "aid/wrap",
+      "aid/wrap",
+      "w2/rifle",
+      "v3/h2",
+      "aid/wrap",
+      "rifle/light",
+      "v2/h1",
+      "v1/h1",
+      "w7/shell",
+      "w8/light",
+      "v3/h1",
+      "v3/h2",
+      "shell/light",
+      "w5/rifle",
+      "shell/light",
+      "w1/rifle",
+      "aid/wrap",
+      "v3/h2",
+      "rifle/light",
+      "w2/rifle",
+      "w5/rifle",
+      "shell/light",
+      "w6/rifle",
+      "w6/rifle",
+      "w3/rifle",
+      "aid/wrap",
+      "w5/rifle",
+      "v1/h1",
+      "aid/wrap",
+      "v2/h1",
+      "w2/rifle",
+      "v1/h2",
+      "aid/wrap",
+      "v3/h2"
+     ]
+    }
+   ]
+  }
+ ]
+}

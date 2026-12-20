@@ -1,0 +1,66 @@
+Sat Dec 19 14:58:15 UTC 2026
+town 0 before
+town before.html 90.0 141.7 0.2525 25 [21, 7, 1999, 180, 16]
+town 0 after
+town candidate.html 96.05 195.5 0.7274999999999999 52 [21, 2, 1767, 216, 22]
+town 1 after
+town candidate.html 93.15 120.8 0.6041666666666666 52 [21, 2, 1767, 216, 22]
+town 1 before
+town before.html 92.9 136.3 0.38333333333333336 25 [21, 7, 1999, 180, 16]
+town 2 before
+town before.html 95.25 136.2 0.25916666666666666 25 [21, 7, 1999, 180, 16]
+town 2 after
+town candidate.html 87.35 111.2 0.5675 52 [21, 2, 1767, 216, 22]
+bridge 0 before
+bridge before.html 96.85 124.3 0.275 89 [0, 5, 1891, 159, 16]
+bridge 0 after
+bridge candidate.html 102.0 124.8 2.0883333333333334 104 [0, 6, 1744, 183, 18]
+bridge 1 after
+bridge candidate.html 98.7 135.8 2.1616666666666666 104 [0, 6, 1744, 183, 18]
+bridge 1 before
+bridge before.html 103.05000000000001 205.5 0.42583333333333334 89 [0, 5, 1891, 159, 16]
+bridge 2 before
+bridge before.html 122.8 178.1 0.3358333333333333 89 [0, 5, 1891, 159, 16]
+bridge 2 after
+bridge candidate.html 98.55 125 1.93 104 [0, 6, 1744, 183, 18]
+raid 0 before
+raid before.html 132.9 217.4 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid candidate.html 111.6 150 0.0 17 [50, 0, 0, 0, 1]
+royale 0 before
+royale before.html 56.3 80.3 0.17666666666666667 29 [7, 5, 2149, 174, 13]
+royale 0 after
+royale candidate.html 58.099999999999994 87.9 1.6325 54 [7, 2, 1859, 211, 20]
+defuse 0 before
+defuse before.html 43.3 64.2 0.11583333333333333 52 [21, 4, 616, 93, 6]
+defuse 0 after
+defuse candidate.html 45.7 69.3 0.12000000000000001 52 [21, 4, 616, 93, 6]
+defuse 1 after
+defuse candidate.html 43.95 64.9 0.12416666666666668 52 [21, 4, 616, 93, 6]
+defuse 1 before
+defuse before.html 43.2 71.2 0.1125 52 [21, 4, 616, 93, 6]
+defuse 2 before
+defuse before.html 44.5 68.7 0.1525 52 [21, 4, 616, 93, 6]
+defuse 2 after
+defuse candidate.html 44.05 65.3 0.11333333333333333 52 [21, 4, 616, 93, 6]
+range 0 before
+range before.html 112.5 159.9 0.0 0 [60, 6, 400, 0, 1]
+range 0 after
+range candidate.html 113.05000000000001 172.1 0.0 0 [60, 6, 400, 0, 1]
+team 0 before
+team before.html 117.30000000000001 217.5 0.27666666666666667 29 [60, 12, 642, 29, 9]
+team 0 after
+team candidate.html 107.85 168.8 0.24333333333333332 29 [60, 12, 642, 29, 9]
+opening 0 before
+opening before.html 125.30000000000001 184.9 0.5516666666666666 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening candidate.html 121.94999999999999 210.7 0.4325 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening candidate.html 116.65 186.6 0.42583333333333334 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening before.html 131.39999999999998 261 0.705 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening before.html 118.2 177.7 0.4041666666666667 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening candidate.html 119.7 184.2 0.45249999999999996 37 [60, 8, 403, 41, 8]
+Sat Dec 19 15:12:05 UTC 2026

@@ -12,13 +12,14 @@ with rig((640,360)) as (t,js,_):
     return {seed,drop,zones:sectors.length,contract:r.contract,local:r.local.id,priority:r.priority,exit:r.pads[0].name,gate:r.pads[1].need.id,alt:r.pads[1].name}
  })""")
  # Reuse the original navigation pilot. Track real steps, local spotting and station controls.
- code=Path('src/test_raid_walk.js').read_text().replace("goal==='goal'&&r.eliteDown","goal==='goal'&&r.eliteDown").replace("if(ok&&stop)", "if(ok&&station){activateStation();break} if(ok&&stop)").replace("let q=goal===","let q=goal==='manual'?town.target:goal===").replace("if(ok&&stop)","if(goal==='manual'&&(ok||r.eliteDown))break; if(ok&&stop)").replace('tick(.01);',"""const at=p.pos.clone();tick(.01);log5.meters+=range(at,p.pos);
+ code=Path('src/test_raid_walk.js').read_text().replace("if(ok&&stop)", "if(ok&&station){activateStation();break} if(ok&&stop)").replace("let q=goal===","let q=goal==='manual'?town.target:goal===").replace("if(ok&&stop)","if(goal==='manual'&&(ok||r.eliteDown))break; if(ok&&stop)").replace('tick(.01);',"""const at=p.pos.clone();tick(.01);log5.meters+=range(at,p.pos);
     for(const e of enemies)if(e.ai?.visible&&!seen5.has(e)){seen5.add(e);log5.spotted++}
     if(i%100===0)log5.steps.push([+s.time.toFixed(2),...p.pos.toArray().map(x=>+x.toFixed(2)),p.hp,s.bullets,G.kg,G.tier,r.navigate,town.guide?.label,r.holding?.i]);""")
  js("void (window.pilot5="+code+")")
- for job,seed in enumerate([2,3,1]):
+ for job,seed in enumerate([63,70,56] if '--power' in sys.argv else [2,3,1]):
   for via in [False,True]:
    for heavy in [False,True]:
+    if '--power' in sys.argv and (not via or heavy):continue
     if '--retry' in sys.argv and (job!=2 or not via or not heavy):continue
     choice=[job,seed,via,heavy]
     row=js("""([contract,seed,via,heavy])=>{

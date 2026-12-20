@@ -146,7 +146,8 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   const {wide,me,phase,bomb:q,world:map}=m,small=vertical||w<1010,fg='#ebf7fa',blue='#56ebf1',amber='#ffae54',bg='#061825da';
   const label=(v,x,y,n=16,col=fg,align='center')=>text(v,x,y,n,col,align,true,true);
   const badge=(v,x,y,col=fg,n=16)=>{
-    const l=min(w-12,max(80,v.length*n*.93+20));box(x-l/2,y-15,l,30,bg);label(v,x,y,n,col)
+    n=min(n,floor((w-32)/max(1,v.length)));
+    const l=min(w-12,max(80,v.length*n+20));box(x-l/2,y-15,l,30,bg);label(v,x,y,n,col)
   };
   const L=vertical?118:161,offset=vertical?96:15;
   if(p.aim<.65)plot9(a,m,15,offset,L);
@@ -188,7 +189,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     const outside=range(me.pos,m.circle)-m.circle.r;
     label('存活 '+m.alive().length+' / '+m.n+'　　'+clock+'　　淘汰 '+me.kills,c,33,17);
     const dist=range(p.pos,m.next||m.circle);
-    label(m.stage<0?'航线 · M 标点　/　高风险橙字':'第 '+(m.stage+1)+' 圈 · '+(phase==='wait'?'等待':'收缩')+'　'+(outside>0?'圈外 ':'圈内 ')+round(abs(outside))+'m',c,60,15,outside>0?amber:blue);
+    label(m.stage<0?(mob?'航线 · 地图标点 / 高风险橙字':'航线 · M 标点　/　高风险橙字'):'第 '+(m.stage+1)+' 圈 · '+(phase==='wait'?'等待':'收缩')+'　'+(outside>0?'圈外 ':'圈内 ')+round(abs(outside))+'m',c,60,15,outside>0?amber:blue);
     if(m.stage>=0){
       const goal=m.next||m.circle;
       a.save();a.translate(c,103);a.rotate(atan2(goal.x-p.pos.x,p.pos.z-goal.z)-(s.driver?.yaw??p.yaw));
@@ -206,9 +207,11 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     const v=m.follow();
     hint='观战 '+(v?.name||'等待')+'　空格切换　'+(wide?'#'+me.rank+' · Enter 结算':'下一回合重新出场')
   }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门'+(wide&&m.targets?.length>1?' · G 切换':'');
-  if(hint)badge(hint,c,h*.69,amber,small?14:17);
-  if(s.msgT&&s.msg!==hint&&!s.driver)badge(s.msg,c,vertical?h*.31:143);
-  if(!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
+  if(mob)hint=hint.replace('B　购买 / 指令','点购买 / 指令').replace('空格　离机','点离机').replace('空格切换','点切换').replace('Enter 结算','点结算').replace('WASD','摇杆').replace('M 标点','地图标点')
+    .replace('G 交给队友','点交接').replace('G 切换','点切换').replace('长按 F','长按互动').replace('F　','互动 · ');
+  if(hint)badge(hint,c,mob&&vertical?h*.58:h*.69,amber,small?16:17);
+  if(s.msgT&&s.msg!==hint&&!s.driver&&!Sound.urgent())badge(s.msg,c,vertical?h*.31:143);
+  if(!pref.simple&&!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
   if(!me.dead&&!s.driver&&!me.air){
     const y=h-(mob?38:56),width=mob?282:402;
     box(c-width/2,y-23,width,48,bg);box(c-width/2,y+21,width*me.hp/100,4,me.hp<28?amber:blue);
@@ -218,10 +221,13 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     if(!mob)label(wide?'M 战区图　 B 背包　 K 治疗　 F 搜集　 O 载具':'B 装备 / 指令　 4 · 5 集合 A / B　 6 固守　 7 跟随',c,h-14,13);
   }
   const buttons=m.bar.children;
-  buttons[1].textContent=me.dead?'切换':me.air?'离机':'长按 F';
+  buttons[1].textContent=me.dead?'切换':me.air?'离机':wide?'互动':m.armed&&m.attack?'解除':'互动';
   buttons[2].hidden=!!(me.air||me.dead||s.driver);
   buttons[2].textContent=wide?'背包':phase==='buy'?'购买':'指令';
   if(wide)buttons[4].hidden=!!(me.air||me.dead||s.driver||!(m.targets?.length>1));
   buttons[3].hidden=wide?!me.dead:q.owner!==me;
-  if(touch())$('[data-touch=medicine]').hidden=!wide
+  if(touch()){
+    $('[data-touch=medicine]').hidden=!wide;
+    $('[data-touch=rail]').hidden=!wield().cfg.rail
+  }
 }

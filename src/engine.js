@@ -1,6 +1,6 @@
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
-const pref={coach:true,lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false,shake:true,assist:true};
+const pref={coach:true,captionSize:1,opaque:false,simple:false,layout7:{},lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false,shake:true,assist:true};
 try{
   const saved=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.settings||JSON.parse(localStorage.getItem(storage)||'{}');
   if(saved.voice==null&&typeof saved.fx==='number')pref.voice=saved.fx;

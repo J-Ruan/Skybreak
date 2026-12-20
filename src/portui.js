@@ -51,7 +51,7 @@ const portUI=(()=>{
  for(const b of shell.querySelectorAll('button')){
    const k=b.dataset.car;
    b.onpointerdown=e=>{
-     if(state!=='play')return;
+     if(state!=='play'||[...active.values()].includes(k))return;
      e.preventDefault();e.stopPropagation();
      if(k==='yard')return s.lab.yard?yard():command('port8demo');
      b.setPointerCapture(e.pointerId);active.set(e.pointerId,k);
@@ -96,5 +96,5 @@ const portUI=(()=>{
      ctx.fillStyle='#75ffdc';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(car.name+' '+round(d)+'m',x,y+3);ctx.restore()
    }
  }
- return {draw,yard,place,command,plan,forecast,override,selected,get seed(){return roll}}
+ return {reset:()=>active.clear(),draw,yard,place,command,plan,forecast,override,selected,get seed(){return roll}}
 })();

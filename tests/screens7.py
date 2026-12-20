@@ -64,7 +64,14 @@ for mobile in (True,False):
       css.setProperty('--north','27px');css.setProperty('--south','16px');
       css.setProperty('--east','12px');css.setProperty('--west','12px');
       css.fontSize='20px';pref.reduced=true}""")
-   js('()=>{resize();lobby.frame(performance.now()+1000)}')
+   js('resize()')
+   js("""async()=>{
+    for(let n=0;n<40;n++){
+     lobby.frame(performance.now()+1000);
+     await new Promise(r=>setTimeout(r,110));
+     if(front.classList.contains('live')&&!portraits.pending.size&&n>0)break
+    }
+   }""")
    t.wait_for_timeout(300)
    check('base')
    try:

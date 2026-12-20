@@ -1125,6 +1125,141 @@ body.touch.driving #roadControls{display:block}
 @media(orientation:landscape) and (max-height:365px){
  #front #sortie:has(.rules:not([hidden])) #start{position:sticky;bottom:0;z-index:2}
 }
+
+/* Compound dialogs always own their scroller. Avoid a close target on top
+   of a scrolled input. */
+#modal,#pouch,#rack{overscroll-behavior:contain;color-scheme:dark;scrollbar-color:#69bac5 #0a1d27}
+dialog :is(button,input,select,summary,a){min-width:32px;min-height:32px;touch-action:manipulation}
+dialog input[type=checkbox]{accent-color:#8df3e2;width:32px;height:32px;flex:none}
+dialog input[type=range]{accent-color:#7be6de;cursor:pointer}
+#modal :is(.close,.btn.hot,[data-do=back],[data-do=menu],[data-stock=close],[data-stock=confirm],[data-do="d7:close"],[data-do=continue]),#rack #equip{min-height:44px;min-width:44px}
+#modal .close{flex:none;position:static;float:right;margin:0 0 4px 4px;border-radius:3px;border:1px solid #5a7988}
+#modal:is([data-screen=settings],[data-screen=summary]){width:min(860px,96vw);max-height:94dvh;overflow:auto}
+#modal[data-screen=settings] #content{background:linear-gradient(145deg,#102736,#08151e);padding:clamp(10px,2.8vw,32px)}
+#modal[data-screen=settings] h2{margin:0 0 .8em;text-align:left;line-height:44px}
+.opt7{clear:both;line-height:1.45;font-size:15px}
+.opt7 nav,.opt7 .samples{display:flex;gap:5px;flex-wrap:wrap}
+.opt7 section{background:#0c1e28;margin:12px 0;padding:14px;border:1px solid #2e4956;border-top:2px solid #63ded7;scroll-margin-top:8px}
+.opt7 section h3{margin:0 0 8px;color:#92efe9;font-size:16px;letter-spacing:.12em}
+#modal .opt7 .btn{font-size:14px;flex:1 0 auto;min-height:40px;width:auto;padding:.48em .72em;margin:4px 0}
+#modal .opt7 .btn.hot{width:100%;min-height:44px}
+#modal .opt7 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;min-height:48px;padding:5px 0;border-bottom:1px solid #243b47;font-size:15px;color:#edf8ff}
+#modal .opt7 output{font:13px Russo;color:#9ff2ed;margin-left:auto}
+#modal .opt7 select,#modal .opt7 input[type=range]{margin:0;height:36px;width:min(56%,310px);padding:0}
+#modal .opt7 p{font-size:14px;margin:9px 0;color:#c6dbe5}
+#modal .opt7 #audition{color:#ffcb9e}
+#radioSample{display:grid;place-items:center;min-height:70px;background:linear-gradient(100deg,#344653,#fbebce)}
+#radioSample b{color:#ffdfae;padding:.2em .7em;border-left:4px solid #ffa54b}
+@media(max-width:490px){
+ #modal .opt7 section{padding:9px}
+ #modal .opt7 .row{font-size:13px;gap:3px}
+ #modal .opt7 .btn{font-size:13px}
+ #modal .opt7 input[type=range]{width:45%}
+}
+#safe7{position:fixed;inset:calc(var(--north) + 6px) calc(var(--east) + 6px) calc(var(--south) + 6px) calc(var(--west) + 6px);visibility:hidden;pointer-events:none}
+body.touch #overlay .placed7,#layout7 .placed7{
+ position:absolute!important;left:var(--px)!important;top:var(--py)!important;right:auto!important;bottom:auto!important;
+ width:var(--pw)!important;height:var(--ph)!important;max-width:none!important;min-height:0!important;
+ border-radius:10px;transform:none!important;font:700 12px/1.15 sans-serif;letter-spacing:0;
+ padding:1px;color:#f4faff;background:#0b2232ef;opacity:var(--opacity);border:1px solid #c4edf9;
+ overflow-wrap:anywhere;touch-action:none;user-select:none
+}
+body.touch #overlay #pad{border-radius:50%;background:#0e29365e}
+body.touch #overlay [data-touch=fire]{background:#ce460e;border:2px solid #ffbe85;font-size:24px}
+body.touch #overlay .placed7:is(.pressed,:active){opacity:1;background:#137281;border-color:#91faf6}
+body.touch #overlay .placed7 svg{font-size:19px;max-width:87%;pointer-events:none}
+body.touch #overlay #ability{font-size:11px}
+body.touch #overlay #commands9{inset:0;pointer-events:none}
+body.touch #overlay #commands9 button{pointer-events:auto}
+body.touch #overlay :is([data-key=KeyF],[data-touch=use]){background:#744111;border-color:#ffcf86}
+body.touch #overlay #extra{position:absolute;inset:auto var(--east) calc(55px + var(--south)) auto;max-height:calc(100% - 124px);overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);background:#05131cf5;z-index:5;padding:6px;gap:4px;pointer-events:auto;transform:none}
+body.touch #overlay.southpaw #extra{left:var(--west);right:auto}
+body.touch #overlay #extra button{position:static;font-size:12px;min-width:54px;height:42px;padding:3px}
+body.touch #overlay #extra :is(#touchRack,#touchRate){width:auto}
+body.touch #overlay #extra[hidden],body.touch #overlay[data-control=observe] #touch,
+body.touch #overlay[data-control=air] #touch>button,body.touch #overlay[data-control=air] #extra,
+body.touch #overlay:is([data-control=air],[data-control=observe],[data-control=drive]) :is(#ability,#abortAbility),
+body.touch #overlay[data-control=drive] #commands9 [data-key]:not([data-key=KeyM]),
+body.touch #overlay[data-game=team][data-control=observe] #touch>*:not(#packKey){display:none!important}
+body.touch #overlay[data-game=team][data-control=observe] #touch{display:block!important}
+body.touch #overlay:not([data-game=royale]) :is(#commands9 [data-key=Enter]){display:none}
+body.touch #overlay[data-control=drive] #ride8{top:calc(var(--north) + 8px)!important;left:calc(50% - 38px)!important;width:76px!important}
+body.touch #overlay[data-control=drive] #commands9 [data-key=KeyM]{top:calc(var(--north) + 8px)!important;left:calc(var(--west) + 55px)!important}
+#layout7{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;max-width:none;overflow:hidden;background:#0c202c;color:white;margin:0;border:0;padding:0;touch-action:none}
+#layout7 .layoutStage{position:absolute;inset:0;background:radial-gradient(ellipse at center,#2a5060,transparent 68%),repeating-linear-gradient(0deg,#85e7ed10 0 1px,transparent 1px 32px)}
+#layout7 .layoutStage:before{content:'+';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:30px Russo;color:#adf2f5}
+#layout7 .layoutStage span{display:grid;place-items:center;opacity:.56;border-color:#819ba5}
+#layout7 .layoutStage button{border:2px solid #ffa656;background:#66391a;cursor:move}
+#layout7 .layoutStage button.moving{z-index:3;background:#267878}
+#layout7 .layoutStage button.conflict{background:#b11b3a}
+#layout7 .layoutTools{position:absolute;inset:auto calc(var(--east) + 4px) calc(var(--south) + 4px) calc(var(--west) + 4px);display:flex;align-items:center;justify-content:center;gap:3px}
+#layout7 .layoutTools button{height:44px;min-width:44px;background:#142d3c;border:1px solid #87b9c6;padding:2px 7px;font-size:13px}
+#layout7 .layoutTools [data-edit=save]{background:#fe9e4f;color:#271301}
+#layout7 output{pointer-events:none;position:absolute;top:calc(var(--north) + 12px);left:50%;transform:translateX(-50%);width:min(270px,38vw);color:#b5f9ef;text-align:center;font-size:13px}
+@media(max-width:814px){
+ #layout7 .layoutTools strong{display:none}
+ #layout7 .layoutTools button{font-size:12px;padding:2px}
+}
+@media(orientation:portrait) and (max-width:600px){
+ #layout7 .layoutTools{display:grid;grid-template-columns:repeat(4,1fr)}
+ #layout7 output{top:29%;width:64%}
+}
+
+/* Keep each active target inside its visible border, including rack zoom
+   controls and the mobile depot's second row. */
+#modal .depot :is(button,input,select),#modal .files7 button,
+#rack .zoom button,#rack header button,#pouch button{min-width:32px;min-height:32px}
+#rack #rackBack,#modal .files7 [data-do="d7:close"],#modal .depot :is([data-stock=close],[data-stock=confirm],[data-stock=replace]),#modal [data-do=abandonRun],#modal [data-do=quit9],#modal [data-do=erase]{min-width:44px;min-height:44px}
+#rack header{min-height:46px}
+#rack #rackBack{flex:0 0 44px}
+#modal :is(.btn,.d7b,[data-stock]):focus-visible,#pouch button:focus-visible,#rack button:focus-visible{outline:3px solid #fffab0!important;outline-offset:-3px}
+#modal .depot section{overflow-y:auto}
+#modal .depot #tiles{min-height:145px}
+#modal .depot header{flex-shrink:0}
+#modal .depot .statusLine{overflow-wrap:anywhere}
+#modal :is(.btn.hot,[data-do=continue],.d7b.live){background:#ff984d;color:#20120b;text-shadow:none}
+#modal :is(.btn.hot,[data-do=continue],.d7b.live):hover{background:#ffbc76}
+#modal p,#modal small{overflow-wrap:anywhere}
+#modal .load7{display:grid;gap:5px;text-align:left;border-left:3px solid #72e0d8;background:#0c202d;margin:12px 0;padding:10px 14px;font-size:14px;color:#deedf6;line-height:1.5}
+#modal .load7 b{color:#a9f7ef}
+#modal .load7 strong{color:#ffd097}
+#modal .load7 small{font-size:13px;color:#c6d9e6}
+#modal .btn{min-height:36px}
+#modal .btn.hot{min-height:44px}
+#modal .veil article{max-height:calc(100dvh - 24px)}
+#modal .veil article .actions{gap:10px}
+@media(max-height:470px),(max-width:610px){
+ #modal .depot header{gap:3px}
+ #modal .depot header button{padding:3px 5px}
+ #modal .depot header strong{font-size:12px}
+ #modal .depot .statusLine{font-size:12px}
+ #modal .depot #tiles{flex:1 0 auto;overflow:visible}
+ #modal .depot section>nav{flex:none}
+ #rack header button{padding:0 3px;font-size:13px}
+ #modal .briefing{display:block}
+ #modal .briefing section{width:100%;overflow:visible;max-height:none}
+}
+@media(max-height:370px) and (orientation:landscape){
+ #front #sortie:has(.rules:not([hidden])){overflow:auto}
+ #front #sortie:has(.rules:not([hidden])) #start{position:static}
+ #front #sortie:has(.rules:not([hidden])) #ruleSummary{display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#front,#modal,#rack,#pouch) *{transition:none!important;scroll-behavior:auto!important}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #rack[open]:not(.editing){grid-template-rows:46px minmax(0,1fr) 27%}
+ #rack.editing[open]{grid-template-rows:46px minmax(0,1fr) 32%}
+}
+@media(orientation:portrait){
+ #rack[open]:not(.editing){grid-template-rows:max(46px,7%) minmax(0,1fr) 34% 28%}
+ #rack.editing[open]{grid-template-areas:"top" "view" "data" "list";grid-template-columns:100%;grid-template-rows:max(46px,7%) minmax(0,1fr) 36% 24%}
+}
+.touch:not(.driving) #roadSign{top:calc(6px + var(--north));right:calc(80px + var(--east));font-size:12px}
+.touch:has(.southpaw):not(.driving) #roadSign{right:auto;left:calc(86px + var(--west))}
+@media(orientation:portrait){
+ .touch:not(.driving) #roadSign,.touch:has(.southpaw):not(.driving) #roadSign{top:calc(25% + var(--north));left:50%;right:auto;transform:translateX(-50%)}
+}
 </style>
 </head>
 <body>
@@ -1214,7 +1349,9 @@ body.touch.driving #roadControls{display:block}
    <button data-touch="station" hidden>设施</button>
    <button data-touch="gate" hidden>开门</button>
    <button data-touch="use" hidden>补给</button>
+   <button data-do="chart" id="mapTouch">地图</button>
    <div id="extra" hidden>
+     <button data-touch="storm" id="stormTouch">风暴</button>
      <button data-touch="leanL">左探</button><button data-touch="leanR">右探</button>
      <button data-touch="prone">卧倒</button><button data-touch="silent">静步</button>
      <button data-touch="mode">模式</button><button data-touch="shoulder">换肩</button>
@@ -1675,7 +1812,7 @@ function battleMixer(engine,reports){
     return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       life:{...life},cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
+  return {warningClip:()=>clip('last',engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
     subtitle:()=>caption&&caption.until>s.time?caption.text:'',
     urgent:()=>!!(caption&&caption.until>s.time&&caption.priority>=8)}
 }
@@ -2041,6 +2178,7 @@ function battleMixer(engine,reports){
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
   function quiet(keepText=false){
+    stopPreview();
     if(keepText){field.cut();field.silenceRadio()}else field.reset();
     stopNotes();hush();
     for(const k of Object.keys(last))delete last[k];
@@ -2188,6 +2326,7 @@ function battleMixer(engine,reports){
       play(drum,'clap',.119,-7,2.5);
   }
   function set(f,m,v=f,d='field'){
+    if(audition)stopPreview();
     fxLevel=unit(f);musicLevel=unit(m);voiceLevel=unit(v);preset=d;
     if(!ctx)return;
     if(!fxLevel){field.cut();stopNotes('fx');clips.clear()}
@@ -2390,7 +2529,37 @@ function battleMixer(engine,reports){
       case 'lose': shot('blast',.27,.61);chime([65,64,60,57,50],.192,.154);break;
     }
   }
-  window.Sound = {...field,visibility,stats:()=>({...field.stats(),pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
+  // User auditions use the existing buses and final compressor, never
+  // the tactical scheduler, music transport, shot sequence or HUD.
+  let audition,previewId=0;
+  function stopPreview(){
+    previewId++;
+    if(!audition)return;
+    const {source,amp,side}=audition;
+    audition=null;source.onended=null;source.stop();source.disconnect();
+    amp.disconnect();side?.disconnect()
+  }
+  async function preview(which){
+    stopPreview();
+    const voiceTest=which==='voice',token=previewId;
+    if(!(voiceTest?voiceLevel:fxLevel))return '当前已静音或对应音量为零';
+    if(voiceTest&&!manifest.data.book.gear.notify)return '档案中已关闭任务播报';
+    unlock();
+    try{
+      if(ctx?.state==='suspended')await ctx.resume();
+      if(token!==previewId||!usable())return '音频设备不可用';
+      if(!voiceTest&&!ctx.createStereoPanner)return '此设备不支持立体声定位';
+      const side=voiceTest?null:pan(fx,which==='left'?-.91:.91);
+      const source=ctx.createBufferSource(),amp=gain(side||voice,voiceTest?.85:.55);
+      source.buffer=voiceTest?field.warningClip():bank.boot0;
+      source.connect(amp);
+      audition={source,side,amp};
+      source.onended=()=>{if(audition?.source===source)stopPreview()};
+      source.start(ctx.currentTime+.01);
+      return voiceTest?'播报试听　最后五秒！':which==='left'?'左侧脚步':'右侧脚步'
+    }catch{stopPreview();return '无法试听，请检查浏览器音频权限'}
+  }
+  window.Sound = {...field,preview,stopPreview,audition:()=>!!audition,visibility,stats:()=>({...field.stats(),pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
 })();
 
 </script>
@@ -13721,7 +13890,7 @@ function specialOrders(e,dt){
 <script>
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
-const pref={coach:true,lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false,shake:true,assist:true};
+const pref={coach:true,captionSize:1,opaque:false,simple:false,layout7:{},lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false,shake:true,assist:true};
 try{
   const saved=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.settings||JSON.parse(localStorage.getItem(storage)||'{}');
   if(saved.voice==null&&typeof saved.fx==='number')pref.voice=saved.fx;
@@ -14993,6 +15162,7 @@ function lootTick(dt){
   if(s.raid&&reception(dt)||s.mission&&missions.interact(dt))return;
   const b=p.supply=chooseLoot();
   if(!b||!input.use||!canEdit()||input.fire||p.shot||p.hp<=0){
+    if(G.hold&&p.interact>0&&p.hp>0)notice(!b?'离开目标 · 靠近后重新搜索':!input.use?'已松开 · 按住重新搜索':'操作中断 · 停火后重新搜索',1.3);
     p.interact=0;G.hold=null
   }else{
     if(G.hold!==b){
@@ -15038,6 +15208,7 @@ function radarContact(e){
     (s.spawn===s.queue.length&&enemies.length<=1)||clearLine(p.eye,e.pos);}
 // Draw the instruments separately so they stay sharp at every render scale.
 function drawHUD(){
+  touchPlan.frame();
   const a=ctx,mob=touch(),vertical=W<H,small=H<540;
   const sc=clamp(min(W/1370,H/789),vertical?.75:.63,1.75),w=W/sc,h=H/sc,c=w/2,b=h/2;
   const aqua='#57f7ff',orange='#ff551a',white='#fff',red='#ff244d',dark='#071b24da',thin='#b3cdf0';
@@ -15083,11 +15254,11 @@ function drawHUD(){
   function dispatchLine(){
     const line=Sound.subtitle();
     if(!line)return;
-    const urgent=Sound.urgent(),size=min(ceil(15/sc),floor((w-32)/line.length));
+    const urgent=Sound.urgent(),size=min(ceil(15*pref.captionSize/sc),floor((w-32)/line.length));
     const y=s.match?min(b-46/max(sc,.63),vertical?h*.24:182):h*.34;
     const width=line.length*size+24,height=size+14;
     a.save();a.globalAlpha=1;
-    box(c-width*.5,y-height*.5,width,height,'#06141ef7');
+    box(c-width*.5,y-height*.5,width,height,pref.opaque?'#06141e':'#06141ef2');
     box(c-width*.5,y-height*.5,4,height,urgent?'#ffa54b':aqua);
     text(line,c,y,size,urgent?'#ffdfae':white,'center',true);
     a.restore()
@@ -15182,7 +15353,7 @@ function drawHUD(){
     }
     if(e.charge>.15){ring(x,y,12+max(14,y-top)*.98,'#ff2d525c',2,e.charge)}
   }
-  if(!s.lab?.cleanHUD)for(const n of numbers){
+  if(!pref.simple&&!s.lab?.cleanHUD)for(const n of numbers){
     const [x,y,back]=project(n.pos);if(back||lens&&hypot(x-c,y-b)>min(w,h)*.41)continue;
     a.globalAlpha=clamp(n.life*6);text(n.text,x+n.x+36,y-24-88*(.56-n.life),n.color===white?18:23,n.color,'center',false,true)
   }
@@ -15261,12 +15432,12 @@ function drawHUD(){
     skew(xp-169,head,169,44,dark);text('得分',xp-152,head+22,14,thin,'left',true);
     text(fmt(s.score),xp-18,head+23,23,white,'right')
   }
-  if(s.comboT&&s.combo>1)text('×'+s.combo+' 连破',vertical?w-25:xp-16,vertical?129:head+69,20,'#ffdf89','right',true,true);
+  if(!pref.simple&&s.comboT&&s.combo>1)text('×'+s.combo+' 连破',vertical?w-25:xp-16,vertical?129:head+69,20,'#ffdf89','right',true,true);
   }
   if(s.driver){dispatchLine();a.restore();return}
   // Health, shield and energy.
   const y=h-31;
-  a.save();a.translate(23,y);if(vertical)a.scale(.8,.8);
+  a.save();a.translate(23,y);if(vertical||mob)a.scale(.8,.8);
   skew(0,-65,240,69,dark);skew(0,-65,18,69,orange);
   text('+',35,-27,27,white);text(p.hp,56,-27,36,p.hp<31?'#ff5151':white,'left');
   box(136,-44,1,29,'#b1cfe779');
@@ -15279,12 +15450,16 @@ function drawHUD(){
   }
   a.restore();
   const announceY=s.banner||s.clear?max(b-101,max(142,h*.228)+44):max(b-101,head+(boss?118:70));
-  if(s.callTime)text(s.call,c,announceY,19,'#ffe2ab','center',true,true);
+  if(s.callTime&&!Sound.subtitle())text(s.call,c,announceY,19,'#ffe2ab','center',true,true);
   const reserve=s.lab?'∞':s.tactical?p.reserve[p.mode]:'∞',style=selectors[p.fireModes[p.mode]];
   const posture=p.vault?'翻越':p.slide?'滑铲':!p.ground?'腾空':p.breath>.5?'屏息':p.sprint>.5?'疾跑':
     abs(p.lean)>.25?(p.lean<0?'左探':'右探'):p.silent?'静步':p.stance==='prone'?'卧倒':p.stance==='crouch'?'蹲伏':'站立';
   if(mob||vertical){
-    text(guns[p.mode].name+'   '+p.ammo[p.mode]+' / '+reserve+'  '+style,28,y-(vertical?69:84),17,white,'left',true,true);
+    const ammo=guns[p.mode].name+'   '+p.ammo[p.mode]+' / '+reserve+'  '+style;
+    if(mob&&!vertical){
+      box(c-125,h-47,250,33,dark);
+      text(ammo,c,h-30,18,white,'center',true)
+    }else text(ammo,28,y-69,17,white,'left',true,true);
     if(s.tactical){box(27,y+6,164,4,dark);box(27,y+6,p.stamina*1.64,4,p.exhausted?orange:aqua)}
   }else{
     skew(w-274,y-65,246,69,dark);
@@ -15307,7 +15482,12 @@ function drawHUD(){
   if(s.tactical&&!s.lab){
     const kg=G.kg.toFixed(1)+' kg', cap=G.slots.head?.hp||0;
     const load='盔 '+cap+'   '+loadNames[G.tier]+' '+kg+'   '+catalog[caliber(p.mode)].name;
-    text(load,36,y-(mob||vertical?105:110),14,G.tier>1?'#ffbe79':white,'left',true,true);
+    if(mob&&!vertical){
+      if(!pref.simple){
+        box(c-144,h-72,288,25,dark);
+        text(load,c,h-59,14,G.tier>1?'#ffbe79':white,'center',true)
+      }
+    }else text(load,36,y-(vertical?105:110),14,G.tier>1?'#ffbe79':white,'left',true,true);
     if(G.boost)text('精力 '+ceil(G.boost)+' s',36,y-132,14,aqua,'left',true,true);
     if(G.hit?.until>s.time&&!s.team?.me.dead)text(G.hit.zone+'   吸收 '+G.hit.absorbed+(G.hit.broken?' · 破甲':''),c,b-77,16,G.hit.broken?red:aqua,'center',true,true)
   }
@@ -15321,11 +15501,14 @@ function drawHUD(){
       p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)?(mob?'弹量不足':'弹量不足 · R 换弹'):
       lens&&s.tactical?(p.breath>.5?'屏息中':mob?'按住疾跑屏息':'静止时按住 Shift 屏息'):'';
     if(hint&&!s.marker)text(hint,c,b+64,15,'#ffdb88','center',true,true);
-    if(p.interact)ring(c,b,24,'#ffcc55',3,p.interact);
+    if(p.interact){
+      ring(c,b,24,'#ffcc55',3,p.interact);
+      text(round(100*p.interact)+'%',c,b+38,15,white,'center',true,true)
+    }
     if(G.emergency)ring(c,b,25,orange,3,G.emergency/3)
   }
   if(!s.lab&&!s.team){
-  const ey=vertical?y-88:y-38;
+  const ey=vertical?y-88:mob?y-71:y-38;
   if(!mob){
     skew(c-112,ey-18,82,36,dark);text('SHIFT',c-78,ey+1,13,white);
     text('»',c-48,ey,23,p.dashCD?thin:aqua);
@@ -15407,7 +15590,7 @@ function drawHUD(){
     text('手榴弹    '+(grenade.fuse-grenade.age).toFixed(1)+' s',c,b+77,17,white,'center',true)
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
-  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead)text(s.msg,c,b+77,16,white,'center',true,true);
+  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,b+(p.supply||p.reload?100:77),min(16,floor((w-34)/max(1,s.msg.length))),white,'center',true,true);
   if(s.clear>0||s.banner>0){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);
@@ -15416,7 +15599,7 @@ function drawHUD(){
     text(clear?'区 域 肃 清':(s.advance?s.front.name:waveNames[s.wave-1])+'   /   '+s.queue.length+' 个目标',c,y,19,white,'center',true);
     a.globalAlpha=1
   }
-  if(s.time<5&&s.wave===1&&!mob&&p.aim<.2){
+  if(!pref.simple&&s.time<5&&s.wave===1&&!mob&&p.aim<.2){
     const help=s.tactical?'按住 F 搜索出发补给   ·   Tab 背包   ·   K 治疗   ·   N 侧挂   ·   M 战区图':document.pointerLockElement===cv?'WASD 移动   ·   右键瞄准   ·   Q / E 探头   ·   C 蹲伏   ·   R 换弹   ·   Esc 暂停':'拖动环视   ·   点击开火   ·   方向键瞄准   ·   J 开火   ·   P 暂停';
     if(!vertical){
       a.globalAlpha=clamp(5-s.time);
@@ -15475,6 +15658,7 @@ function drawTracks(a,meters,rad,ring,box){
 }
 function drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle}){
   const f=s.front,g=town.guide,color=intelColor(g),y=cy+rad+33;
+  const panelX=mob&&!vertical?min(220,c-225):16;
   const st=nearestStation(),btn=$('[data-touch=station]');
   if(mob){
     btn.hidden=!st;
@@ -15486,15 +15670,15 @@ function drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle}){
     const height=dy>2.5?' ↑':dy< -1.9?' ↓':'';
     const relayGoal=g.kind==='site'&&!f.done&&s.wave===3;
     const name=relayGoal?(d<3?'后退射击中继':'射击红色中继'):g.label;
-    box(16,y,190,52,'#041723db');box(16,y,3,52,color);
-    text(name+'   '+d+'m'+height,27,y+14,16,color,'left',true);
+    box(panelX,y,190,52,'#041723db');box(panelX,y,3,52,color);
+    text(name+'   '+d+'m'+height,panelX+11,y+14,16,color,'left',true);
     let direction=sectorAt(g.pos).name;
     if(g.exit)direction='前往室外 · 对空射击';
     else if(g.kind==='enemy'&&g.e.intel&&!g.e.intel.precise)direction+=' · 约位';
     const zone=g.kind==='site'&&!f.done&&s.wave!==3?captureState():null;
     if(zone)direction+=' · '+zone.text;
-    text(direction,27,y+35,14,'#e3f0ff','left',true);
-    if(!f.done&&g.kind==='site')box(16,y+49,190*(s.wave===3?1-relayBox.hp/240:f.progress),3,color);
+    text(direction,panelX+11,y+35,14,'#e3f0ff','left',true);
+    if(!f.done&&g.kind==='site')box(panelX,y+49,190*(s.wave===3?1-relayBox.hp/240:f.progress),3,color);
     const route=town.route;
     const direct=g.kind==='enemy'&&clearLine(p.eye,g.pos);
     if(!direct&&(d>2||zone)&&!zone?.ok){
@@ -16480,7 +16664,10 @@ const archive=(()=>{
   }
   function hydrate(d){
     if(!Object.hasOwn(d.settings,'primary'))delete pref.primary;
-    Object.assign(pref,{voice:d.settings.fx,dynamics:'field'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;Object.assign(bench.data,structuredClone(d.workshop));
+    Object.assign(pref,{voice:d.settings.fx,dynamics:'field'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
+    pref.captionSize=d.settings.captionSize;pref.opaque=d.settings.opaque;pref.simple=d.settings.simple;
+    pref.layout7=structuredClone(d.settings.layout7||{});options7.clean();
+    Object.assign(bench.data,structuredClone(d.workshop));
     menuMode=pref.lastMode;sync()
   }
   return {parse,pack,create,check,size,hydrate,limit}
@@ -17738,9 +17925,12 @@ function modeHUD(ui){
   box(c-size,up,size*2,54,'#061722e6');
   text((r.practice?'复试   ':'撤离   ')+clockText(r.left)+'   '+a.name,c,up+15,17,r.left<60?'#ff8356':'#66ffdb','center',true);
   text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
-  if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
+  if(ui.mob){
+    box(c-size,up+54,size*2,23,'#061722e6');
+    text(d.name+' · '+(town[d.need.id]?'已解锁':d.need.name),c,up+65,14,'#ffe5a6','center',true)
+  }else if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
   if(r.near&&range(p.pos,r.near.pos)<=3){
-    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  保持圈内':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||'F  /  接应撤离  ·  8 秒';
+    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  保持圈内':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||(ui.mob?'点接应撤离 · 8 秒':'F  /  接应撤离  ·  8 秒');
     box(c-129,b-139,258,37,'#041823ee');text(line,c,b-120,16,'#76ffdc','center',true);
     box(c-128,b-103,256*r.progress/8,4,'#53efbf')
   }
@@ -18189,7 +18379,7 @@ function labContext(opts){
 }
 function beginLab(){
   labWorld||=makeBay();scene=labWorld.scene;impacts=labWorld.impacts;
-  s.lab.original={id:s.lab.id,cfg:{...s.lab.cfg}};resetLab();notice('试射线　/　B 试装　Tab 报告')
+  s.lab.original={id:s.lab.id,cfg:{...s.lab.cfg}};resetLab();notice(touch()?'试射线 · 点试装，暂停看报告':'试射线　/　B 试装　Tab 报告')
 }
 function resetLab(){
   abilityKit.init();
@@ -18408,8 +18598,9 @@ function labHUD({c,b,head,vertical,text,box}){
   const count=labCounts(l);
   text('命中 '+l.hits+' / '+l.shots+' 发　'+(count.pending?'在途 '+count.pending:count.rate)+'　'+l.pellets+' 丸 / '+l.contacts+' 点',c,head+35,14,'#fff','center',true);
   const y=vertical?head+110:head+68;
+  if(pref.simple)return;
   box(16,y,266,q?104:58,'#071724da');
-  text('B 试装　Tab 报告　'+(l.type===3?'模拟玩家':'对敌目标'),26,y+15,14,'#ffcc94','left',true);
+  text((touch()?'试装 · 暂停看报告　':'B 试装　Tab 报告　')+(l.type===3?'模拟玩家':'对敌目标'),26,y+15,14,'#ffcc94','left',true);
   text(l.cleanHUD?'已隐藏伤害数字':q?q.zone+'　枪口 '+q.distance.toFixed(2)+' m　剩余 '+q.hp:'待命中　/　'+(l.infinite?'免换弹':'无限备弹'),26,y+39,15,'#fff','left',true);
   if(q){
     text('原伤 '+q.raw+'　吸收 '+q.absorbed+'　扣血 '+q.loss,26,y+63,15,'#64ffe3','left',true);
@@ -18443,6 +18634,7 @@ function announce(line,key,topic='mission',priority=4){
   if(key)Sound.say(key,topic,priority)
 }
 function leaveField(){
+  touchPlan.clear();
   portDamage.clear();fleet.clear();climate.clear();Sound.quiet();
   missions.clear();s.registered=false;
   abilityKit.clear(true);Sound.hush();
@@ -18468,6 +18660,8 @@ function sheet(id,title,html){
 function finishPanel(title,html){
   state='result';unlock();resetInput();flights.length=0;
   if(pouch.open)pouch.close();
+  const retry=html.includes('retrySave')||html.includes('d7:retry');
+  if(!retry&&s.mode!=='raid')html+=btn('prepare7','原模式整备');
   sheet('debrief',title,html)
 }
 function pauseMode(){
@@ -18509,8 +18703,8 @@ function showStock(note=''){
     portUI.forecast()+'<label>复试种子 <input id="seed" inputmode="numeric" maxlength="9" placeholder="留空为正式局" value="'+seedText+'"></label><p>手输种子仅复试，不影响正式资产。未解密航单失败保底 420，正式撤出估值 4,200。</p>'+
     portUI.override()+'<h4>02　'+operators[manifest.data.operator][0]+'　/　免费借用　/　'+guns[primaryGun()].name+' + K9</h4><p>七处起点随机部署，10 分钟内从绿圈离开。普通口可直接走，金库有守卫。借用物及出发箱物品不计收益。</p>'+
     '<p>安全箱'+manifest.data.safeSize+'格，仅限单件非借用、非任务收藏或配件。阵亡、超时、刷新、放弃仅保留安全箱与未带入物。</p><small>'+escapeText(manifest.status())+'</small>'+
-    '<p>含借用 '+carryPlan(chosen).kg.toFixed(2)+' / 40 kg · 自有风险 '+estimate(chosen)+'<br>'+chosen.map(o=>itemLabel(o)+(manifest.data.insured.includes(o.pid)?' · 入场保费 '+premium(o):' · 无保险')).join('<br>')+'</p><small>死亡或超时返还投保空枪身、剩余耐久防具。主动丢弃、放弃、中断除外。</small>'+
-    '<p class="warn">'+note+'</p>'+btn('launchRaid',chosen.length?'确认带入 '+chosen.length+' 件 · 出发':'免费包出发',true)+btn('menu','返回主菜单')+'</section>'+
+    planDetails7(chosen)+'<p>含借用 '+carryPlan(chosen).kg.toFixed(2)+' / 40 kg · 自有风险 '+estimate(chosen)+'<br>'+chosen.map(o=>itemLabel(o)+(manifest.data.insured.includes(o.pid)?' · 入场保费 '+premium(o):' · 无保险')).join('<br>')+'</p><small>死亡或超时返还投保空枪身、剩余耐久防具。主动丢弃、放弃、中断除外。</small>'+
+    '<p class="warn">'+note+'</p>'+btn('launchRaid',seedText?'复试出发 · 不结算':chosen.length?'确认带入 '+chosen.length+' 件 · 出发':'免费包出发',true)+btn('menu','返回主菜单')+'</section>'+
     '<section><h4>带出清单　'+stock.length+' 件　/　估值 '+estimate(stock)+'</h4>'+
     (last?'<p>上次'+last.reason+'　综合变化 '+signed(last.total??last.net-(last.fee||0))+'</p>':'')+
     '<p>点实物查看，再单独选择带入或放回。最多 1 枪、每部位 1 件防具和 13 叠物资，含借用包限重 40 kg。</p>'+
@@ -18540,6 +18734,11 @@ function modePanel(code){
   $('#scores').hidden=code==='touch'?!$('#scores').hidden:false;scorePanel()
 }
 function modeAction(k){
+  if(k==='prepare7'&&panel==='debrief'&&!manifest.data.active&&!manifest.data.flight){
+    const mode=s.mode;home();modeAction('mode-'+mode);
+    if(mode==='classic'||mode==='range')$('#start').focus();else act('start');
+    return true
+  }
   if(k.startsWith('port8')){portUI.command(k);return true}
   if(dossier.action(k))return true;
   if(k==='receive'){home();depot.open();return true}
@@ -18576,7 +18775,7 @@ function modeAction(k){
     if(k.startsWith('go-')){s.raid.navigate=k.slice(3);raidGuide();proceed();return true}
     if(k==='retrySave'){settleRaid(s.raid.receipt.reason);return true}
     if(!s.raid.ends&&(k==='restart'||k==='menu')){
-      sheet('abandon','确认放弃行动？','<p>箱外可带出物将丢失，当前估值 '+(raidValue()-estimate(G.safe))+'。安全箱保留 '+estimate(G.safe)+'。</p>'+btn('abandonRun','确认放弃')+btn('continue','继续行动',true));return true
+      sheet('abandon','确认放弃行动？',s.raid.practice?'<p>本局为复试，退出不扣费，不保留练习物资。</p>'+btn('abandonRun','结束练习')+btn('continue','继续行动',true):'<p>箱外可带出物将丢失，当前估值 '+(raidValue()-estimate(G.safe))+'。安全箱保留 '+estimate(G.safe)+'。</p>'+btn('abandonRun','确认放弃')+btn('continue','继续行动',true));return true
     }
     if(k==='abandonRun'){settleRaid('放弃');return true}
   }
@@ -18900,9 +19099,9 @@ const dossier=(()=>{
   }
   function summary(r){
     if(!r)return '';
-    if(r.practice)return portLog(r)+'<p class="warn">练习不计成长 · 不扣费，不改变任务与战绩</p>';
+    if(r.practice)return result7(r)+portLog(r)+'<p class="warn">练习不计成长 · 不扣费，不改变任务与战绩</p>';
     const b=book();
-    return '<section class="d7summary"><b>'+txt([b.gear.badge,b.gear.title].filter(Boolean).join(' · '))+'</b>　'+
+    return result7(r)+'<section class="d7summary"><b>'+txt([b.gear.badge,b.gear.title].filter(Boolean).join(' · '))+'</b>　'+
       (r.excluded?'放弃或中断 · 不计成长':'基础 '+r.base+' + 目标 '+r.goal+' = '+r.xp+' XP　/　上限 350')+
       '<p>'+txt([r.failure,...(r.changes||[])].filter(Boolean).join('　')||'本局没有任务变化')+'</p>'+
       portLog(r)+(r.serial?actionBtn('read:'+r.serial,'查看战报 ›'):'')+'</section>'
@@ -19640,7 +19839,9 @@ const abilityKit=(()=>{
     button.hidden=false;cancel.hidden=!a.preview;
     const label=a.preview?'U 确认 · '+(a.reason||'可放置'):'U　'+operators[a.id][2]+' ×'+a.left+
       (a.life?' · '+ceil(a.life)+'s'+(a.box?' / '+ceil(a.box.hp)+' HP':a.id===6?' / '+a.ammo+' 发':a.id===7?' / '+a.distance+' m':''):a.cd?'　'+ceil(a.cd)+'s':'');
-    if(label!==button.textContent)button.textContent=label
+    const short=a.preview?'确认':operators[a.id][2]+' '+(a.cd?ceil(a.cd)+'s':'×'+a.left);
+    const title=touch()?short:label;
+    if(title!==button.textContent){button.textContent=title;button.title=label;button.setAttribute('aria-label',label)}
   }
   function abort(){if(s.skill?.preview){clear();status();notice('放置已取消');return true}}
   button.onclick=activate;cancel.onclick=abort;
@@ -20856,7 +21057,7 @@ const portUI=(()=>{
  for(const b of shell.querySelectorAll('button')){
    const k=b.dataset.car;
    b.onpointerdown=e=>{
-     if(state!=='play')return;
+     if(state!=='play'||[...active.values()].includes(k))return;
      e.preventDefault();e.stopPropagation();
      if(k==='yard')return s.lab.yard?yard():command('port8demo');
      b.setPointerCapture(e.pointerId);active.set(e.pointerId,k);
@@ -20901,7 +21102,7 @@ const portUI=(()=>{
      ctx.fillStyle='#75ffdc';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(car.name+' '+round(d)+'m',x,y+3);ctx.restore()
    }
  }
- return {draw,yard,place,command,plan,forecast,override,selected,get seed(){return roll}}
+ return {reset:()=>active.clear(),draw,yard,place,command,plan,forecast,override,selected,get seed(){return roll}}
 })();
 
 </script>
@@ -22039,7 +22240,7 @@ function begin9(mode,opts){
     Sound.reset();m.ends=true;m.live=false;m.result=result;
     const saved=m.saved=sortie.finish(result);
     if(!saved)return dossier.retry();
-    finishPanel(format.name+' · '+result,results9(saved)+(saved.practice?'<p>练习 · 不计入档案</p>':dossier.summary(saved))+btn('menu','返回基地',true))
+    finishPanel(format.name+' · '+result,results9(saved)+dossier.summary(saved)+btn('menu','返回基地',true))
   }
   function close(){
     m.sounds.length=0;m.world?.close();document.body.classList.remove('battle9');$('#commands9')?.remove();$('#roadSign').hidden=true
@@ -22275,7 +22476,7 @@ function defuse9(m){
       }
     }
     m.bomb={state:'carry',owner:attackers()[r%3===1?0:1],site:-1,pos:new V(),task:null};
-    notice('第 '+r+' 回合 · '+(m.attack?'防守':'进攻')+'　B 购买装备',3)
+    notice('第 '+r+' 回合 · '+(m.attack?'防守':'进攻')+(touch()?'　点购买':'　B 购买装备'),3)
   }
   function buy(i){
     if(m.phase!=='buy'||!Number.isInteger(i)||i<0||i>14||price9[i]>me.budget)return false;
@@ -22300,6 +22501,7 @@ function defuse9(m){
     const b=m.bomb;
     if(!b.task)return;
     const u=b.task.u;
+    if(u===m.me&&reason==='invalid'&&!u.dead)notice(input.use?'已中断 · 靠近目标并保持静止':'已松开 · 按住互动重新开始',1.4);
     Sound.stopRadio('task');m.audit?.('cancel',u,reason);
     if(reason==='threat')u.taskDelay=s.time+.65;
     m.reassign=true;
@@ -23710,7 +23912,8 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   const {wide,me,phase,bomb:q,world:map}=m,small=vertical||w<1010,fg='#ebf7fa',blue='#56ebf1',amber='#ffae54',bg='#061825da';
   const label=(v,x,y,n=16,col=fg,align='center')=>text(v,x,y,n,col,align,true,true);
   const badge=(v,x,y,col=fg,n=16)=>{
-    const l=min(w-12,max(80,v.length*n*.93+20));box(x-l/2,y-15,l,30,bg);label(v,x,y,n,col)
+    n=min(n,floor((w-32)/max(1,v.length)));
+    const l=min(w-12,max(80,v.length*n+20));box(x-l/2,y-15,l,30,bg);label(v,x,y,n,col)
   };
   const L=vertical?118:161,offset=vertical?96:15;
   if(p.aim<.65)plot9(a,m,15,offset,L);
@@ -23752,7 +23955,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     const outside=range(me.pos,m.circle)-m.circle.r;
     label('存活 '+m.alive().length+' / '+m.n+'　　'+clock+'　　淘汰 '+me.kills,c,33,17);
     const dist=range(p.pos,m.next||m.circle);
-    label(m.stage<0?'航线 · M 标点　/　高风险橙字':'第 '+(m.stage+1)+' 圈 · '+(phase==='wait'?'等待':'收缩')+'　'+(outside>0?'圈外 ':'圈内 ')+round(abs(outside))+'m',c,60,15,outside>0?amber:blue);
+    label(m.stage<0?(mob?'航线 · 地图标点 / 高风险橙字':'航线 · M 标点　/　高风险橙字'):'第 '+(m.stage+1)+' 圈 · '+(phase==='wait'?'等待':'收缩')+'　'+(outside>0?'圈外 ':'圈内 ')+round(abs(outside))+'m',c,60,15,outside>0?amber:blue);
     if(m.stage>=0){
       const goal=m.next||m.circle;
       a.save();a.translate(c,103);a.rotate(atan2(goal.x-p.pos.x,p.pos.z-goal.z)-(s.driver?.yaw??p.yaw));
@@ -23770,9 +23973,11 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     const v=m.follow();
     hint='观战 '+(v?.name||'等待')+'　空格切换　'+(wide?'#'+me.rank+' · Enter 结算':'下一回合重新出场')
   }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门'+(wide&&m.targets?.length>1?' · G 切换':'');
-  if(hint)badge(hint,c,h*.69,amber,small?14:17);
-  if(s.msgT&&s.msg!==hint&&!s.driver)badge(s.msg,c,vertical?h*.31:143);
-  if(!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
+  if(mob)hint=hint.replace('B　购买 / 指令','点购买 / 指令').replace('空格　离机','点离机').replace('空格切换','点切换').replace('Enter 结算','点结算').replace('WASD','摇杆').replace('M 标点','地图标点')
+    .replace('G 交给队友','点交接').replace('G 切换','点切换').replace('长按 F','长按互动').replace('F　','互动 · ');
+  if(hint)badge(hint,c,mob&&vertical?h*.58:h*.69,amber,small?16:17);
+  if(s.msgT&&s.msg!==hint&&!s.driver&&!Sound.urgent())badge(s.msg,c,vertical?h*.31:143);
+  if(!pref.simple&&!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
   if(!me.dead&&!s.driver&&!me.air){
     const y=h-(mob?38:56),width=mob?282:402;
     box(c-width/2,y-23,width,48,bg);box(c-width/2,y+21,width*me.hp/100,4,me.hp<28?amber:blue);
@@ -23782,12 +23987,15 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     if(!mob)label(wide?'M 战区图　 B 背包　 K 治疗　 F 搜集　 O 载具':'B 装备 / 指令　 4 · 5 集合 A / B　 6 固守　 7 跟随',c,h-14,13);
   }
   const buttons=m.bar.children;
-  buttons[1].textContent=me.dead?'切换':me.air?'离机':'长按 F';
+  buttons[1].textContent=me.dead?'切换':me.air?'离机':wide?'互动':m.armed&&m.attack?'解除':'互动';
   buttons[2].hidden=!!(me.air||me.dead||s.driver);
   buttons[2].textContent=wide?'背包':phase==='buy'?'购买':'指令';
   if(wide)buttons[4].hidden=!!(me.air||me.dead||s.driver||!(m.targets?.length>1));
   buttons[3].hidden=wide?!me.dead:q.owner!==me;
-  if(touch())$('[data-touch=medicine]').hidden=!wide
+  if(touch()){
+    $('[data-touch=medicine]').hidden=!wide;
+    $('[data-touch=rail]').hidden=!wield().cfg.rail
+  }
 }
 
 </script>
@@ -23865,6 +24073,413 @@ const briefing=(()=>{
   return {sync,paint,action}
 })();
 
+const options7=(()=>{
+  const groups={
+    audio:{name:'声音',defaults:{fx:.85,voice:.85,music:.48,mute:false,dynamics:'field'}},
+    view:{name:'画面与字幕',defaults:{quality:'auto',flash:'weak',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,shake:true,captionSize:1,opaque:false,simple:false}},
+    input:{name:'操控',defaults:{assist:true,sensitivity:1}}
+  };
+  let undo=null,timer;
+  function clean(){
+    if(![1,1.2,1.4].includes(pref.captionSize))pref.captionSize=1;
+    for(const k of ['opaque','simple'])pref[k]=pref[k]===true
+  }
+  const row=(key,label,control)=>'<label class="row">'+label+control+'</label>';
+  const bar=(key,label,l=0,h=1)=>row(key,label,'<output data-value="'+key+'">'+Math.round(pref[key]*100)+'%</output><input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'">');
+  const check=(key,label)=>row(key,label,'<input type="checkbox" data-opt="'+key+'" '+(pref[key]?'checked':'')+'>');
+  function select(key,label,entries){
+    return row(key,label,'<select data-opt="'+key+'">'+Object.entries(entries).map(([k,v])=>'<option value="'+k+'" '+(k===String(pref[key]??(key==='flash'?'weak':0))?'selected':'')+'>'+v+'</option>').join('')+'</select>')
+  }
+  const wrap=(k,body)=>'<section id="pref-'+k+'"><h3>'+groups[k].name+'</h3>'+body+btn('reset-'+k,'恢复本组默认')+'</section>';
+  function html(){
+    clean();Sound.stopPreview();
+    const actions=Object.entries(groups).map(([k,g])=>btn('pref-'+k,g.name)).join('');
+    return '<div class="opt7"><nav>'+actions+'</nav><p role="status" id="optNote"></p>'+
+      wrap('audio',check('mute','全部静音')+bar('fx','音效')+bar('voice','语音与播报')+bar('music','背景音乐')+
+        select('dynamics','动态范围',{field:'战场 · 标准',night:'夜间 · 压缩'})+
+        '<p>建议先降低系统音量。静音时保留关键警告。</p><div class="samples">'+btn('try-left','左脚步')+btn('try-right','右脚步')+btn('try-voice','播报')+btn('try-stop','停止')+'</div><p role="status" id="audition"></p>')+
+      wrap('view',select('captionSize','字幕字号',{1:'标准','1.2':'大','1.4':'特大'})+check('opaque','字幕深色实底')+
+        '<div id="radioSample"><b>最后五秒！</b></div>'+check('simple','简洁 HUD')+
+        select('quality','画面精度',{auto:'自动',ultra:'超清 · 超采样',high:'高清 · 实时反射',low:'流畅'})+
+        select('flash','闪电强度',{weak:'弱闪',off:'关闭',strong:'标准'})+
+        check('reduced','低动态大厅')+check('shake','镜头晃动与车辆悬挂')+btn('diagnose9','下载画面诊断 · 不含存档'))+
+      wrap('input',btn('layout','触控布局 · 左右手 / 编辑')+bar('sensitivity','灵敏度',.25,2.5)+check('assist','触屏与键盘辅助瞄准'))+
+      '<section>'+select('primary','开局枪械',guns.slice(0,14).map(g=>g.name+' · '+g.kind))+'</section>'+
+      btn('rollback7','撤销本次调整')+btn('back','完成',true)+'</div>'
+  }
+  function showStatus(){
+    const n=$('#optNote');
+    if(n)n.textContent=manifest.status()+(manifest.memory||manifest.blocked||/失败|占用/.test(manifest.status())?'。可撤销本次调整。':'')
+  }
+  function sample(){
+    const demo=$('#radioSample b');
+    if(!demo)return;
+    demo.style.fontSize=15*pref.captionSize+'px';
+    demo.style.background=pref.opaque?'#06141e':'#06141ee8';
+    showStatus()
+  }
+  function enter(){
+    if(panel!=='settings'){
+      undo={primary:pref.primary,flash:pref.flash,layout7:structuredClone(pref.layout7)};
+      for(const {defaults} of Object.values(groups))for(const k of Object.keys(defaults))undo[k]=pref[k]
+    }
+  }
+  function saveChange(){
+    sync();save();sample();
+    clearTimeout(timer);timer=setTimeout(showStatus,390)
+  }
+  function adjust(el){
+    const k=el.dataset.opt;
+    if(!k)return;
+    Sound.stopPreview();
+    pref[k]=el.type==='checkbox'?el.checked:el.type==='range'||k==='captionSize'||k==='primary'?+el.value:el.value;
+    const output=$('[data-value="'+k+'"]');if(output)output.textContent=Math.round(pref[k]*100)+'%';
+    if(k==='quality'){density=1;resize()}
+    if(state==='paused'&&live)render(0);
+    saveChange()
+  }
+  function action(k){
+    if(panel!=='settings')return false;
+    if(k.startsWith('try-')){
+      const key=k.slice(4),label=$('#audition');
+      if(key==='stop'){Sound.stopPreview();label.textContent='试听已停止'}
+      else Sound.preview(key).then(text=>{if(label.isConnected)label.textContent=text});
+      return true
+    }
+    Sound.stopPreview();
+    if(k.startsWith('pref-')){
+      const n=$('#'+k);
+      n.scrollIntoView({block:'start'});n.querySelector('input,select,button')?.focus({preventScroll:true});return true
+    }
+    if(k==='layout'){touchPlan.open();return true}
+    if(k==='rollback7'||k.startsWith('reset-')){
+      const group=k.slice(6),snapshot=k==='rollback7'?undo:groups[group].defaults;
+      for(const [key,v]of Object.entries(snapshot))if(v===undefined)delete pref[key];else pref[key]=structuredClone(v);
+      saveChange();density=1;resize();if(state==='paused'&&live)render(0);
+      openScreen('settings');if(groups[group])action('pref-'+group);
+      return true
+    }
+    return false
+  }
+  return {html,adjust,action,enter,sample,clean,saveChange}
+})();
+
+// Keep only a locator and offsets. A detached item card can own a large
+// preview, and must not be held alive after a complete scene change.
+const navigation7=(()=>{
+  let baseKey='',keyboard=false,prior='',panelKey='';
+  const attr=['do','base','stock','opt','cell','bag'];
+  const visible=b=>b&&b.getClientRects().length&&!b.closest('[inert],[hidden]')&&!b.disabled;
+  function key(el){
+    if(el?.id)return '#'+CSS.escape(el.id);
+    for(const k of attr)if(el?.dataset[k])return '[data-'+k+'="'+CSS.escape(el.dataset[k])+'"]';
+    return ''
+  }
+  const list=root=>Array.from(root.querySelectorAll('button,select,input,summary,a[href],[tabindex="0"]')).filter(visible);
+  function put(root,id,first=true){
+    const target=id&&root.querySelector(id);
+    (visible(target)?target:first?list(root)[0]:null)?.focus({preventScroll:true})
+  }
+  function setup(){
+    const root=$('#front');
+    const record=e=>{
+      if(!e.target.closest)return;
+      const b=e.target.closest('button,select,input');
+      if(!b)return;
+      if(root.contains(b)&&!root.inert)baseKey=key(b);
+      if(modal.contains(b))panelKey=key(b)
+    };
+    document.addEventListener('focusin',record,true);
+    document.addEventListener('click',record,true);
+    document.addEventListener('pointerdown',e=>{
+      keyboard=false;
+      if(e.pointerType==='touch')document.body.classList.add('touch');
+      if(e.pointerType==='mouse'&&e.isTrusted&&!e.sourceCapabilities?.firesTouchEvents&&!heldPointers.size){
+        document.body.classList.remove('touch')
+      }
+    },true);
+    window.addEventListener('keydown',e=>{
+      if($('#introGate')||e.altKey||e.ctrlKey||e.metaKey)return;
+      keyboard=true;
+      const scope=$('#layout7[open]')||$('#rack[open]')||$('#pouch[open]')||$('#modal[open]')||(!front.hidden&&state==='menu'?front:null);
+      if(!scope){
+        if(state==='play'&&e.isTrusted&&!heldPointers.size&&!['Escape','KeyP'].includes(e.code))document.body.classList.remove('touch');
+        return
+      }
+      if(e.repeat&&['Enter','NumpadEnter','Space'].includes(e.code)&&e.target.closest('button')){e.preventDefault();e.stopImmediatePropagation();return}
+      const area=scope.querySelector('.veil')||scope;
+      if(e.code==='Tab'&&scope!==front){
+        const nodes=list(area);if(!nodes.length)return;
+        const i=nodes.indexOf(document.activeElement);
+        if(i<0||i===0&&e.shiftKey||i===nodes.length-1&&!e.shiftKey){
+          e.preventDefault();e.stopImmediatePropagation();
+          nodes[e.shiftKey?nodes.length-1:0].focus()
+        }
+        return
+      }
+      if(scope.id==='layout7'||scope.id==='rack'||!e.code.startsWith('Arrow')||!e.target.matches('button'))return;
+      const current=e.target,nav=current.closest('nav,#modes,#pose,#level,.rules,.l9,.actions,.tabs')||area;
+      const nodes=list(nav);if(nodes.length<2)return;
+      const i=nodes.indexOf(current);
+      const cols=nav.id==='modes'?getComputedStyle(nav).gridTemplateColumns.split(' ').length:1;
+      let d=/Down|Up/.test(e.code)?cols:1;
+      e.preventDefault();e.stopImmediatePropagation();
+      nodes[(nodes.length+i+(/Left|Up/.test(e.code)?-d:d))%nodes.length].focus()
+    },true);
+    for(const d of [modal,$('#rack'),pouch]){
+      d.addEventListener('close',()=>{
+        if(d.open)return;
+        if(!modal.open&&!$('#rack').open&&state==='menu'&&keyboard)put(front,baseKey);
+        if(d===modal)Sound.stopPreview()
+      })
+    }
+    const observer=new MutationObserver(()=>{
+      const now=modal.dataset.screen;
+      const veil=modal.querySelector('.veil');
+      for(const c of modal.querySelectorAll('.depot>:not(.veil),.files7>:not(.veil)'))c.inert=!!veil&&!c.contains(veil);
+      if(modal.open&&keyboard&&!modal.contains(document.activeElement.closest('button,input,select'))){
+        put(veil||modal,prior===now?panelKey:'')
+      }
+      prior=now
+    });
+    observer.observe(content,{childList:true});
+    observer.observe(modal,{attributes:true,attributeFilter:['open']});
+    window.addEventListener('focus',()=>{
+      if(!keyboard||document.activeElement!==document.body||$('#introGate'))return;
+      if(modal.open)put(modal,panelKey);else if(state==='menu')put(front,baseKey,false)
+    })
+  }
+  return {setup}
+})();
+
+// Derive this view from the detached launch plan, never allocate live items.
+function planDetails7(chosen){
+  const d=manifest.data,operator=operators[d.operator],plan=carryPlan(chosen);
+  const all=[...chosen,...plan.kit],weapons=all.filter(o=>o.mods),ammo=all.filter(o=>def(o).kind==='ammo');
+  const label=o=>(chosen.includes(o)?'自有 ':'借用 ')+def(o).name;
+  const roles=['主枪','备用','副武器'];
+  const fee=chosen.filter(o=>d.insured.includes(o.pid)).reduce((sum,o)=>sum+premium(o),0);
+  const gear=all.filter(o=>['head','body','plate'].includes(def(o).kind)).map(o=>label(o)+' '+o.hp+'/'+def(o).max);
+  const tier=plan.kg>32?3:plan.kg>24?2:plan.kg>16?1:0;
+  return '<section class="load7"><b>'+operator[0]+' · '+operator[2]+'</b><small>'+operator[4]+'</small>'+
+    weapons.map((o,i)=>{
+      const id=def(o).gun,k=caliber(id);
+      const stock=ammo.filter(a=>a.key===k).reduce((n,a)=>n+a.n,0);
+      return '<span>'+(id===14?'副武器':roles[i])+'　'+label(o)+' · '+o.rounds+' 发 / '+def({key:k}).name+' '+stock+'</span>'
+    }).join('')+'<small>相同口径共享备弹。借用物品离场收回。</small><span>'+gear.join('　')+'</span>'+
+    '<b>'+plan.kg.toFixed(2)+' / 40 kg · '+['轻装','负重','重装','超重'][tier]+' · 移速 '+[100,95,86,72][tier]+'%</b>'+
+    '<strong id="risk7" data-fee="'+fee+'">'+riskText7(fee,!!seedText)+'</strong>'+
+    (plan.error?'<strong>'+escapeText(plan.error)+'</strong>':'')+
+    (d.stock.length>=d.capacity?'<small>仓库已满，超出容量的带出品进入待接收。建议先在市场腾出空位。</small>':'')+
+    '</section>'
+}
+function riskText7(fee,trial){
+  return trial?'复试 · 不扣保费，不改变物资或任务':'正式出发 · 保险费 '+fee+'，余额 '+manifest.data.coins+'。自有带入物有遗失风险。'
+}
+document.addEventListener('input',e=>{
+  if(e.target.id!=='seed')return;
+  const n=$('#risk7'),trial=/\d/.test(e.target.value);
+  if(n)n.textContent=riskText7(+n.dataset.fee,trial);
+  const b=$('[data-do=launchRaid]');
+  if(b)b.textContent=trial?'复试出发 · 不结算':selection.length?'确认带入 '+selection.length+' 件 · 出发':'免费包出发'
+});
+function result7(r){
+  if(!r)return '';
+  return '<section class="load7"><b>'+escapeText(r.result)+' · '+clockText(r.duration||0)+'</b>'+
+    '<span>'+r.kills+' 淘汰　'+round(r.damage)+' 伤害　'+r.shots+' 发　'+r.used+' 次技能</span>'+
+    (r.death?'<span>倒地原因　'+escapeText(String(r.death))+'</span>':'')+
+    '<small>'+(r.practice?'练习 · 不计成长，不改变仓库':r.serial?'已记入战报 #'+r.serial:'以基地账本为准')+'</small></section>'
+}
+
+</script>
+<script>
+// Coordinates in each orientation are normalized centers in the safe rect.
+// Editor and actual gameplay share the same resolver and minimum hit sizes.
+const touchPlan=(()=>{
+  const keys={fire:'开火',aim:'瞄准',reload:'换弹',use:'互动',skill:'技能'};
+  const fixed={pad:'#pad',jump:'[data-touch=jump]',crouch:'[data-touch=crouch]',swap:'[data-touch=swap]',
+    dash:'[data-touch=dash]',medicine:'[data-touch=medicine]',more:'[data-touch=more]',pause:'[data-do=pause]',
+    pack:'#packKey,#commands9 [data-key=KeyB]',map:'#commands9 [data-key=KeyM],#mapTouch',
+    gate:'[data-touch=gate],#commands9 [data-key=KeyG],#commands9 [data-key=Enter]',
+    abort:'#abortAbility',station:'[data-touch=station]',ride:'#ride8',yard:'#yard8'};
+  const editable={fire:'[data-touch=fire]',aim:'[data-touch=aim]',reload:'[data-touch=reload]',
+    use:'[data-touch=use],#commands9 [data-key=KeyF]',skill:'#ability'};
+  const names={pad:'移动',jump:'跳',crouch:'蹲',swap:'切枪',dash:'冲刺',medicine:'治疗',more:'更多',pause:'暂停',pack:'背包',map:'地图',gate:'切换',abort:'取消',station:'设施',ride:'上车',yard:'试驾'};
+  const orientation=()=>innerWidth<innerHeight?'portrait':'landscape';
+  const def=()=>({hand:'right',size:1,alpha:.9,positions:{}});
+  function read(dir){
+    const raw=pref.layout7?.[dir],v=def();
+    if(!raw)return v;
+    if(raw.hand==='left')v.hand='left';
+    if([.9,1,1.15].includes(raw.size))v.size=raw.size;
+    if(Number.isFinite(raw.alpha))v.alpha=clamp(raw.alpha,.4,1);
+    for(const k of Object.keys(keys)){
+      const q=raw.positions?.[k];
+      if(Array.isArray(q)&&q.length===2&&q.every(n=>Number.isFinite(n)&&n>=0&&n<=1))v.positions[k]=q.slice()
+    }
+    return v
+  }
+  const overlaps=(a,b)=>abs(a.x-b.x)<(a.w+b.w)/2+2&&abs(a.y-b.y)<(a.h+b.h)/2+2;
+  const valid=(q,list)=>!list.some(p=>overlaps(q,p));
+  function compute(v){
+    const metrics=$('#safe7').getBoundingClientRect(),{left,top,width:w,height:h}=metrics;
+    const portrait=w<h,flip=v.hand==='left',points={};
+    const gap=4,unit=max(44,min(floor(min(w/(portrait?6.2:9),(h-96)/4))-gap,round((portrait?min(60,w*.14):min(64,h*.139))*v.size)));
+    const d=unit+gap,pad=min(2*d-5,max(68,w*.28)),foot=portrait?94:47;
+    const at=(k,x,y,width=unit,height=width)=>{
+      points[k]={x:flip?w-x:x,y,w:width,h:height}
+    };
+    const bottom=h-foot-unit/2,edge=w-unit/2,other=unit/2;
+    const grid=(k,x,y)=>at(k,edge-x*d,bottom-y*d);
+    grid('fire',1,1);grid('aim',1,2);grid('reload',2,0);
+    grid('use',0,2);grid('skill',2,1);grid('jump',0,1);
+    grid('crouch',0,0);grid('swap',1,0);grid('medicine',2,2);
+    at('pad',pad/2,h-foot-pad/2,pad);
+    const start=h-foot-pad-gap-unit/2;
+    at('dash',other,start);at('ride',other+d,start);
+    at('map',other,start-d);at('pack',other+d,start-d);
+    at('pause',edge,other);at('more',edge,other+d);
+    // Place optional actions in the closest available edge slot, accounting
+    // for compact landscape screens with two separate top corners.
+    const center={x:w/2,y:h/2,w:52,h:48};
+    const within=q=>q.x>=q.w/2&&q.x<=w-q.w/2&&q.y>=q.h/2&&q.y<=h-q.h/2;
+    function edgeSlot(k,right){
+      const used=Object.values(points);
+      for(let col=0;col<floor(w/d);col++)for(let row=0;row<floor(h/d);row++){
+        const x=right?edge-col*d:other+col*d;
+        const q={x:flip?w-x:x,y:other+row*d,w:unit,h:unit};
+        if(valid(q,[center,...used])){points[k]=q;return}
+      }
+    }
+    edgeSlot('gate',true);edgeSlot('station',false);edgeSlot('abort',true);// Trial driving is exclusive with facilities in the training bay.
+    points.yard={...points.map};
+    const keep={...points},wanted={...points};
+    for(const [k,[x,y]] of Object.entries(v.positions)){
+      const q=wanted[k];
+      wanted[k]={...q,x:clamp(x*w,q.w/2,w-q.w/2),y:clamp(y*h,q.h/2,h-q.h/2)}
+    }
+    const invalid=Object.keys(keys).some(k=>!within(wanted[k])||
+      !valid(wanted[k],[center,...Object.values(wanted).filter(q=>q!==wanted[k])]));
+    return {left,top,w,h,unit,points:invalid?keep:wanted,invalid,center}
+  }
+  function position(el,q,r,alpha){
+    if(!el||!q)return;
+    el.classList.add('placed7');
+    const css=el.style;
+    css.setProperty('--px',r.left+q.x-q.w/2+'px');css.setProperty('--py',r.top+q.y-q.h/2+'px');
+    css.setProperty('--pw',q.w+'px');css.setProperty('--ph',q.h+'px');
+    css.setProperty('--opacity',alpha)
+  }
+  let dirty=true,previous='',editor,working,record,drag,dir,lastBar;
+  function mark(){dirty=true}
+  function frame(){
+    if(!touch())return;
+    const m=s.match,dead=m?.me.dead||s.team?.me.dead,air=m?.me.air;
+    const mode=(dead?'observe':air?'air':s.driver?'drive':'walk')+s.mode;
+    if(mode!==previous||lastBar!==m?.bar){
+      if(previous&&mode!==previous)resetInput();
+      overlay.dataset.control=dead?'observe':air?'air':s.driver?'drive':'walk';
+      overlay.dataset.game=s.mode;
+      $('#mapTouch').hidden=!!(s.team||s.lab||m);
+      $('#stormTouch').hidden=!!(s.team||s.lab||m);
+      previous=mode;lastBar=m?.bar;dirty=true
+    }
+    if(!dirty)return;
+    dirty=false;
+    const v=read(orientation()),r=compute(v);
+    overlay.classList.toggle('southpaw',v.hand==='left');
+    for(const [k,sel] of Object.entries({...fixed,...editable})){
+      for(const el of $$(sel)){
+        if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',keys[k]||names[k]);
+        position(el,r.points[k],r,v.alpha)
+      }
+    }
+  }
+  function clear(){lastBar=undefined;previous='';mark()}
+  function open(){
+    Sound.stopPreview();resetInput();
+    editor=$('#layout7');dir=orientation();working=read(dir);record=[];drag=null;
+    editor.showModal();paint('拖动橙框，灰色位置为其他操作预留。')
+  }
+  function paint(hint=''){
+    const v=working,r=compute(v);
+    if(r.invalid){v.positions={};hint='尺寸或位置冲突，本方向已预览安全布局。保存后生效。'}
+    editor.innerHTML='<div class="layoutStage"></div><div class="layoutTools">'+
+      '<strong>'+(dir==='portrait'?'竖屏':'横屏')+'布局</strong>'+
+      '<button data-edit="hand">'+(v.hand==='left'?'左手':'右手')+'</button>'+
+      '<button data-edit="size">尺寸 '+round(v.size*100)+'%</button>'+
+      '<button data-edit="alpha">透明度 '+round(100-v.alpha*100)+'%</button>'+
+      '<button data-edit="undo" '+(record.length?'':'disabled')+'>撤销</button>'+
+      '<button data-edit="reset">本方向默认</button><button data-edit="cancel">取消</button>'+
+      '<button data-edit="save">保存</button></div><output aria-live="polite"></output>';
+    const stage=editor.firstElementChild;
+    for(const [k,q] of Object.entries(r.points)){
+      const el=document.createElement(keys[k]?'button':'span');
+      el.textContent=keys[k]||names[k];stage.append(el);position(el,q,r,v.alpha);
+      if(!keys[k])continue;
+      el.dataset.move=k;
+      el.onpointerdown=e=>{
+        if(drag)return;
+        el.setPointerCapture(e.pointerId);
+        drag={i:e.pointerId,x:e.clientX-q.x,y:e.clientY-q.y};
+        el.classList.add('moving')
+      };
+      const place=(x,y,finish)=>{
+        const next={...q,x:clamp(x,q.w/2,r.w-q.w/2),y:clamp(y,q.h/2,r.h-q.h/2)};
+        const ok=valid(next,[r.center,...Object.values(r.points).filter(p=>p!==q)]);
+        position(el,next,r,1);el.classList.toggle('conflict',!ok);
+        if(!finish)return;
+        if(!ok){paint('这里会挡住其他操作或准星，已撤回。');return}
+        stash();working.positions[k]=[next.x/r.w,next.y/r.h];paint('已移动'+keys[k]+'，保存后生效。');
+        editor.querySelector('[data-move='+k+']').focus({preventScroll:true})
+      };
+      el.onpointermove=e=>{if(drag?.i===e.pointerId)place(e.clientX-drag.x,e.clientY-drag.y,false)};
+      el.onpointerup=e=>{if(drag?.i===e.pointerId){const d=drag;drag=null;place(e.clientX-d.x,e.clientY-d.y,true)}};
+      el.onpointercancel=el.onlostpointercapture=e=>{if(drag?.i===e.pointerId){drag=null;paint('本次移动已取消')}};
+      el.onkeydown=e=>{
+        const d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.code];
+        if(d){e.preventDefault();place(q.x+d[0],q.y+d[1],true)}
+      }
+    }
+    editor.querySelector('output').textContent=hint
+  }
+  function stash(){record.push(structuredClone(working));if(record.length>30)record.shift()}
+  function close(save){
+    if(save){
+      const data={portrait:read('portrait'),landscape:read('landscape')};data[dir]=working;
+      pref.layout7=data;options7.saveChange()
+    }
+    drag=null;editor.close();editor.replaceChildren();mark();resetInput();
+    $('[data-do=layout]')?.focus()
+  }
+  function setup(){
+    document.body.insertAdjacentHTML('beforeend','<div id="safe7"></div><dialog id="layout7" aria-label="编辑触控布局"></dialog>');
+    editor=$('#layout7');
+    editor.oncancel=e=>{e.preventDefault();close(false)};
+    editor.onclick=e=>{
+      const k=e.target.dataset.edit;if(!k||drag)return;
+      if(k==='save'||k==='cancel'){close(k==='save');return}
+      if(k==='undo'){if(record.length)working=record.pop()}
+      else{
+        stash();
+        if(k==='reset')working=def();
+        if(k==='hand'){working.hand=working.hand==='left'?'right':'left';working.positions={}}
+        if(k==='size')working.size=working.size===1?1.15:working.size===1.15?.9:1;
+        if(k==='alpha')working.alpha=working.alpha>.8?.7:working.alpha>.5?.45:1
+      }
+      paint()
+    };
+    window.addEventListener('resize',()=>{
+      mark();
+      if(!editor.open)return;
+      drag=null;
+      if(dir!==orientation()){dir=orientation();working=read(dir);record=[];paint('方向已改变，已载入该方向上次保存的布局。')}
+      else paint()
+    })
+  }
+  return {mark,clear,setup,frame,open,read,compute}
+})();
+
 </script>
 <script>
 const modal=$('#modal'),content=$('#content'),front=$('#front'),overlay=$('#overlay'),pad=$('#pad');
@@ -23885,7 +24500,10 @@ function sync(){
   $('#start').title=menuMode!=='classic'?modeList[menuMode][1]:pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
   $('[data-do=full]').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
 }
+const heldPointers=new Map();
 function resetInput(){
+  for(const release of [...heldPointers.values()])release();
+  portUI.reset();
   $('#scores').hidden=true;
   for(let k of Object.keys(input))delete input[k];
   p.shot=p.zoom=false;p.burst=p.finger=0;$('#extra').hidden=true;pad.firstElementChild.style.transform='';
@@ -23916,20 +24534,11 @@ function openScreen(id){
   let words=sub?'<button class="close" aria-label="返回" data-do="back">'+icon('close')+'</button>':'';
   const title={chart:state==='menu'?'黑潮港 · 选择部署点':'黑潮港 · 战区图',pause:'行动暂停',settings:'游戏设置',guide:'操作指南',upgrade:'选择强化',victory:'行动成功',lost:'行动失败',error:'无法启动游戏'};
   words+='<h2>'+title[id]+'</h2>';
-  if(id==='settings'){
-    words+='<label class="row">开局枪械<select data-opt="primary">'+guns.slice(0,14).map((g,i)=>'<option value="'+i+'" '+(i===(+pref.primary||0)?'selected':'')+'>'+g.name+' · '+g.kind+'</option>').join('')+'</select></label>';
-    const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
-    words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效')+range('voice','语音与播报');
-    words+='<label class="row">动态范围<select data-opt="dynamics">'+['field','night'].map((id,i)=>'<option value="'+id+'" '+(id===pref.dynamics?'selected':'')+'>'+['战场 · 标准','夜间 · 压缩'][i]+'</option>').join('')+'</select></label>';
-    words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
-    words+='<label class="row">闪电强度<select data-opt="flash">'+['weak','off','strong'].map((k,i)=>'<option value="'+k+'" '+(k===pref.flash?'selected':'')+'>'+['弱闪','关闭','标准'][i]+'</option>').join('')+'</select></label>';
-    for(let [k,v] of [['reduced','低动态大厅'],['mute','全部静音'],['shake','镜头晃动与车辆悬挂'],['assist','触屏与键盘辅助瞄准']]){
-      words+='<label class="row">'+v+'<input type="checkbox" data-opt="'+k+'" '+(pref[k]?'checked':'')+'></label>'
-    }
-    words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('diagnose9','下载画面诊断 · 不含存档')+btn('back','完成',true)
-  }
+  if(id==='settings'){options7.enter();words+=options7.html()}
   if(id==='chart')words+=commandMap(state==='menu');
   if(id==='guide'){
+    words+='<p><b>触控</b>　左侧摇杆移动，空白区拖动转向，按住橙键开火。可在设置的操控组切换左右手、编辑五个常用键并分别保存横竖布局。点「···」打开探头、卧倒、近战等操作。进入设置会暂停本地对局。</p><p>瞄门互动开关，低头对准遗物取物。「切换」改变当前目标，「背包」选择物资。爆破长按互动完成部署或解除，阵亡点切换观战。撤离接应启动后保持在圈内。</p>';
+
     if(state==='menu')words+=btn('warmup','先练枪 · 免费靶场',true)+btn('showWarmup','在基地显示练枪提示');
     words+=modeGuide;
     words+='<p><b>黑潮港 · 装备与物资</b>　主菜单选择「经典五波」后点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
@@ -23971,16 +24580,18 @@ function openScreen(id){
     words+=btn('restart','再来一次',true)+btn('menu','返回主菜单')
   }
   if(id==='error'){
-    words+='<p>请用支持 WebGL 的浏览器，开启硬件加速后重新载入。</p>'+btn('menu','返回主菜单')
+    words+='<p>'+escapeText(start.issue||'请用支持 WebGL 的浏览器，开启硬件加速后重新载入。')+'</p>'+btn('menu','返回主菜单');
+    start.issue=''
   }
   panel=id;modal.dataset.screen=id;content.innerHTML=words;
   if(!modal.open)modal.showModal();
-  modal.scrollTop=0;modal.focus()
+  modal.scrollTop=0;modal.focus();
+  if(id==='settings')options7.sample()
 }
-function closeModal(){modal.close();panel=''}
+function closeModal(){Sound.stopPreview();modal.close();panel=''}
 function home(){
   if(s.registered&&manifest.data.active&&!sortie.finish('放弃'))return dossier.retry();
-  if(live)leaveField();manifest.free();
+  touchPlan.clear();if(live)leaveField();manifest.free();
   closeModal();state='menu';unlock();resetInput();
   overlay.hidden=true;front.hidden=false;sync();lobby.reset()
 }
@@ -24029,6 +24640,7 @@ async function start(mode='classic',opts={}){
     if(ranked&&!manifest.enter(s.run))throw Error('档案写入失败');
     s.registered=ranked;proceed()
   }catch(err){
+    start.issue=/档案|写入|占用/.test(err.message)?err.message+'。请先关闭其他游戏标签，检查存储权限与空间，在仓库刷新后再试。':'';
     console.warn(err);state='menu';unlock();resetInput();
     if(live&&state==='menu'&&(s.raid||s.lab||s.team||s.match))leaveField();
     manifest.free()
@@ -24043,6 +24655,7 @@ function fullscreen(){
 }
 function act(key){
   if(state==='loading')return;
+  if(key==='layout'&&panel!=='settings')return;
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
@@ -24054,7 +24667,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(briefing.action(key)||action9(key)||modeAction(key))return;
+  if(options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }
@@ -24093,15 +24706,7 @@ document.addEventListener('click',e=>{
 });
 modal.oncancel=e=>{e.preventDefault();back()};
 modal.onclick=e=>{if(e.target===modal)back()};
-content.oninput=e=>{
-  const n=e.target,k=n.dataset.opt;if(!k)return;
-  pref[k]=n.type==='checkbox'?n.checked:n.type==='range'?+n.value:n.value;
-  if(k==='quality'){
-    density=1;resize();
-    if(state==='paused'&&live)render(0)
-  }
-  sync();save()
-};
+content.oninput=e=>options7.adjust(e.target);
 const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyJ:'fire',
  ShiftLeft:'sprint',ShiftRight:'sprint',AltLeft:'silent',AltRight:'silent',KeyQ:'leanL',KeyE:'leanR',KeyF:'use',KeyR:'recover'};
 window.onkeydown=e=>{
@@ -24166,7 +24771,7 @@ window.onkeydown=e=>{
   if(code==='KeyP'||code==='Escape')pause()
 };
 window.onkeyup=e=>{if(e.code==='Space')input.hand=false;if(e.code==='KeyO')input.board=false;if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
-window.onblur=pause;document.onvisibilitychange=()=>{Sound.visibility();if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
+window.onblur=()=>{resetInput();pause()};document.onvisibilitychange=()=>{Sound.visibility();if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onwheel=e=>{if(state==='play'&&!s.driver)cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){
@@ -24185,6 +24790,13 @@ function pointer(el,down,move,up){
     if(e.pointerType!=='mouse')e.preventDefault();
     id=e.pointerId;x=e.clientX;y=e.clientY;
     if(!locked)try{el.setPointerCapture(id)}catch{}
+    const grabbed=id;
+    heldPointers.set(id,()=>{
+      if(id!==grabbed)return;
+      id=null;heldPointers.delete(grabbed);
+      if(el.hasPointerCapture(grabbed))el.releasePointerCapture(grabbed);
+      up(e)
+    });
     down(e)
   };
   el.onpointermove=e=>{
@@ -24192,11 +24804,11 @@ function pointer(el,down,move,up){
     move(e,e.clientX-x,e.clientY-y);x=e.clientX;y=e.clientY
   };
   el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{
-    if(id!==e.pointerId)return;id=null;up(e)
+    if(id!==e.pointerId)return;heldPointers.delete(id);id=null;up(e)
   }
 }
 function stormButton(e){
-  if(s.lab||s.team||s.match||s.driver)return false;
+  if(touch()||s.lab||s.team||s.match||s.driver)return false;
   const v=W<H,sc=clamp(min(W/1370,H/789),v?.75:.63,1.75);
   return hypot(e.clientX-W/2,e.clientY-H+(v?119:69)*sc)<36*sc
 }
@@ -24237,6 +24849,7 @@ $$('[data-touch]').forEach(button=>{
     if(s.match&&(!s.match.live||s.match.me.dead||s.match.me.air)){if(key==='jump')key9('Space');return}
     if(key==='fire'){p.shot=true;input.fire=true}
     if(key==='station')activateStation();
+    if(key==='storm')storm();
     if(key==='gate')operate();
     if(key==='aim')p.zoom=!p.zoom;
     if(key==='swap')cycleSlot();if(key==='jump')jump();
@@ -24288,7 +24901,7 @@ for(let i=0;i<26;i++){
   $('.specks').appendChild(mote)
 }
 window.onresize=()=>{
-  if(s.driver)resetInput();
+  if(state==='play')resetInput();
   if($('#rack').open)locker.request();else resize()
 };
 // First open only. Keep the underlying hub inert through the fade and debounce.
@@ -24327,7 +24940,9 @@ function showCover(){
     },450)
   },{once:true})
 }
-resize();sync();lobby.update();showCover()
+touchPlan.setup();navigation7.setup();
+$('#extra').append($('#touchRack'),$('#touchRate'),$('[data-touch=rail]'));
+options7.clean();resize();sync();lobby.update();showCover()
 
 </script>
 </body>

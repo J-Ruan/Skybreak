@@ -70,3 +70,221 @@ const briefing=(()=>{
   }
   return {sync,paint,action}
 })();
+
+const options7=(()=>{
+  const groups={
+    audio:{name:'声音',defaults:{fx:.85,voice:.85,music:.48,mute:false,dynamics:'field'}},
+    view:{name:'画面与字幕',defaults:{quality:'auto',flash:'weak',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,shake:true,captionSize:1,opaque:false,simple:false}},
+    input:{name:'操控',defaults:{assist:true,sensitivity:1}}
+  };
+  let undo=null,timer;
+  function clean(){
+    if(![1,1.2,1.4].includes(pref.captionSize))pref.captionSize=1;
+    for(const k of ['opaque','simple'])pref[k]=pref[k]===true
+  }
+  const row=(key,label,control)=>'<label class="row">'+label+control+'</label>';
+  const bar=(key,label,l=0,h=1)=>row(key,label,'<output data-value="'+key+'">'+Math.round(pref[key]*100)+'%</output><input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'">');
+  const check=(key,label)=>row(key,label,'<input type="checkbox" data-opt="'+key+'" '+(pref[key]?'checked':'')+'>');
+  function select(key,label,entries){
+    return row(key,label,'<select data-opt="'+key+'">'+Object.entries(entries).map(([k,v])=>'<option value="'+k+'" '+(k===String(pref[key]??(key==='flash'?'weak':0))?'selected':'')+'>'+v+'</option>').join('')+'</select>')
+  }
+  const wrap=(k,body)=>'<section id="pref-'+k+'"><h3>'+groups[k].name+'</h3>'+body+btn('reset-'+k,'恢复本组默认')+'</section>';
+  function html(){
+    clean();Sound.stopPreview();
+    const actions=Object.entries(groups).map(([k,g])=>btn('pref-'+k,g.name)).join('');
+    return '<div class="opt7"><nav>'+actions+'</nav><p role="status" id="optNote"></p>'+
+      wrap('audio',check('mute','全部静音')+bar('fx','音效')+bar('voice','语音与播报')+bar('music','背景音乐')+
+        select('dynamics','动态范围',{field:'战场 · 标准',night:'夜间 · 压缩'})+
+        '<p>建议先降低系统音量。静音时保留关键警告。</p><div class="samples">'+btn('try-left','左脚步')+btn('try-right','右脚步')+btn('try-voice','播报')+btn('try-stop','停止')+'</div><p role="status" id="audition"></p>')+
+      wrap('view',select('captionSize','字幕字号',{1:'标准','1.2':'大','1.4':'特大'})+check('opaque','字幕深色实底')+
+        '<div id="radioSample"><b>最后五秒！</b></div>'+check('simple','简洁 HUD')+
+        select('quality','画面精度',{auto:'自动',ultra:'超清 · 超采样',high:'高清 · 实时反射',low:'流畅'})+
+        select('flash','闪电强度',{weak:'弱闪',off:'关闭',strong:'标准'})+
+        check('reduced','低动态大厅')+check('shake','镜头晃动与车辆悬挂')+btn('diagnose9','下载画面诊断 · 不含存档'))+
+      wrap('input',btn('layout','触控布局 · 左右手 / 编辑')+bar('sensitivity','灵敏度',.25,2.5)+check('assist','触屏与键盘辅助瞄准'))+
+      '<section>'+select('primary','开局枪械',guns.slice(0,14).map(g=>g.name+' · '+g.kind))+'</section>'+
+      btn('rollback7','撤销本次调整')+btn('back','完成',true)+'</div>'
+  }
+  function showStatus(){
+    const n=$('#optNote');
+    if(n)n.textContent=manifest.status()+(manifest.memory||manifest.blocked||/失败|占用/.test(manifest.status())?'。可撤销本次调整。':'')
+  }
+  function sample(){
+    const demo=$('#radioSample b');
+    if(!demo)return;
+    demo.style.fontSize=15*pref.captionSize+'px';
+    demo.style.background=pref.opaque?'#06141e':'#06141ee8';
+    showStatus()
+  }
+  function enter(){
+    if(panel!=='settings'){
+      undo={primary:pref.primary,flash:pref.flash,layout7:structuredClone(pref.layout7)};
+      for(const {defaults} of Object.values(groups))for(const k of Object.keys(defaults))undo[k]=pref[k]
+    }
+  }
+  function saveChange(){
+    sync();save();sample();
+    clearTimeout(timer);timer=setTimeout(showStatus,390)
+  }
+  function adjust(el){
+    const k=el.dataset.opt;
+    if(!k)return;
+    Sound.stopPreview();
+    pref[k]=el.type==='checkbox'?el.checked:el.type==='range'||k==='captionSize'||k==='primary'?+el.value:el.value;
+    const output=$('[data-value="'+k+'"]');if(output)output.textContent=Math.round(pref[k]*100)+'%';
+    if(k==='quality'){density=1;resize()}
+    if(state==='paused'&&live)render(0);
+    saveChange()
+  }
+  function action(k){
+    if(panel!=='settings')return false;
+    if(k.startsWith('try-')){
+      const key=k.slice(4),label=$('#audition');
+      if(key==='stop'){Sound.stopPreview();label.textContent='试听已停止'}
+      else Sound.preview(key).then(text=>{if(label.isConnected)label.textContent=text});
+      return true
+    }
+    Sound.stopPreview();
+    if(k.startsWith('pref-')){
+      const n=$('#'+k);
+      n.scrollIntoView({block:'start'});n.querySelector('input,select,button')?.focus({preventScroll:true});return true
+    }
+    if(k==='layout'){touchPlan.open();return true}
+    if(k==='rollback7'||k.startsWith('reset-')){
+      const group=k.slice(6),snapshot=k==='rollback7'?undo:groups[group].defaults;
+      for(const [key,v]of Object.entries(snapshot))if(v===undefined)delete pref[key];else pref[key]=structuredClone(v);
+      saveChange();density=1;resize();if(state==='paused'&&live)render(0);
+      openScreen('settings');if(groups[group])action('pref-'+group);
+      return true
+    }
+    return false
+  }
+  return {html,adjust,action,enter,sample,clean,saveChange}
+})();
+
+// Keep only a locator and offsets. A detached item card can own a large
+// preview, and must not be held alive after a complete scene change.
+const navigation7=(()=>{
+  let baseKey='',keyboard=false,prior='',panelKey='';
+  const attr=['do','base','stock','opt','cell','bag'];
+  const visible=b=>b&&b.getClientRects().length&&!b.closest('[inert],[hidden]')&&!b.disabled;
+  function key(el){
+    if(el?.id)return '#'+CSS.escape(el.id);
+    for(const k of attr)if(el?.dataset[k])return '[data-'+k+'="'+CSS.escape(el.dataset[k])+'"]';
+    return ''
+  }
+  const list=root=>Array.from(root.querySelectorAll('button,select,input,summary,a[href],[tabindex="0"]')).filter(visible);
+  function put(root,id,first=true){
+    const target=id&&root.querySelector(id);
+    (visible(target)?target:first?list(root)[0]:null)?.focus({preventScroll:true})
+  }
+  function setup(){
+    const root=$('#front');
+    const record=e=>{
+      if(!e.target.closest)return;
+      const b=e.target.closest('button,select,input');
+      if(!b)return;
+      if(root.contains(b)&&!root.inert)baseKey=key(b);
+      if(modal.contains(b))panelKey=key(b)
+    };
+    document.addEventListener('focusin',record,true);
+    document.addEventListener('click',record,true);
+    document.addEventListener('pointerdown',e=>{
+      keyboard=false;
+      if(e.pointerType==='touch')document.body.classList.add('touch');
+      if(e.pointerType==='mouse'&&e.isTrusted&&!e.sourceCapabilities?.firesTouchEvents&&!heldPointers.size){
+        document.body.classList.remove('touch')
+      }
+    },true);
+    window.addEventListener('keydown',e=>{
+      if($('#introGate')||e.altKey||e.ctrlKey||e.metaKey)return;
+      keyboard=true;
+      const scope=$('#layout7[open]')||$('#rack[open]')||$('#pouch[open]')||$('#modal[open]')||(!front.hidden&&state==='menu'?front:null);
+      if(!scope){
+        if(state==='play'&&e.isTrusted&&!heldPointers.size&&!['Escape','KeyP'].includes(e.code))document.body.classList.remove('touch');
+        return
+      }
+      if(e.repeat&&['Enter','NumpadEnter','Space'].includes(e.code)&&e.target.closest('button')){e.preventDefault();e.stopImmediatePropagation();return}
+      const area=scope.querySelector('.veil')||scope;
+      if(e.code==='Tab'&&scope!==front){
+        const nodes=list(area);if(!nodes.length)return;
+        const i=nodes.indexOf(document.activeElement);
+        if(i<0||i===0&&e.shiftKey||i===nodes.length-1&&!e.shiftKey){
+          e.preventDefault();e.stopImmediatePropagation();
+          nodes[e.shiftKey?nodes.length-1:0].focus()
+        }
+        return
+      }
+      if(scope.id==='layout7'||scope.id==='rack'||!e.code.startsWith('Arrow')||!e.target.matches('button'))return;
+      const current=e.target,nav=current.closest('nav,#modes,#pose,#level,.rules,.l9,.actions,.tabs')||area;
+      const nodes=list(nav);if(nodes.length<2)return;
+      const i=nodes.indexOf(current);
+      const cols=nav.id==='modes'?getComputedStyle(nav).gridTemplateColumns.split(' ').length:1;
+      let d=/Down|Up/.test(e.code)?cols:1;
+      e.preventDefault();e.stopImmediatePropagation();
+      nodes[(nodes.length+i+(/Left|Up/.test(e.code)?-d:d))%nodes.length].focus()
+    },true);
+    for(const d of [modal,$('#rack'),pouch]){
+      d.addEventListener('close',()=>{
+        if(d.open)return;
+        if(!modal.open&&!$('#rack').open&&state==='menu'&&keyboard)put(front,baseKey);
+        if(d===modal)Sound.stopPreview()
+      })
+    }
+    const observer=new MutationObserver(()=>{
+      const now=modal.dataset.screen;
+      const veil=modal.querySelector('.veil');
+      for(const c of modal.querySelectorAll('.depot>:not(.veil),.files7>:not(.veil)'))c.inert=!!veil&&!c.contains(veil);
+      if(modal.open&&keyboard&&!modal.contains(document.activeElement.closest('button,input,select'))){
+        put(veil||modal,prior===now?panelKey:'')
+      }
+      prior=now
+    });
+    observer.observe(content,{childList:true});
+    observer.observe(modal,{attributes:true,attributeFilter:['open']});
+    window.addEventListener('focus',()=>{
+      if(!keyboard||document.activeElement!==document.body||$('#introGate'))return;
+      if(modal.open)put(modal,panelKey);else if(state==='menu')put(front,baseKey,false)
+    })
+  }
+  return {setup}
+})();
+
+// Derive this view from the detached launch plan, never allocate live items.
+function planDetails7(chosen){
+  const d=manifest.data,operator=operators[d.operator],plan=carryPlan(chosen);
+  const all=[...chosen,...plan.kit],weapons=all.filter(o=>o.mods),ammo=all.filter(o=>def(o).kind==='ammo');
+  const label=o=>(chosen.includes(o)?'自有 ':'借用 ')+def(o).name;
+  const roles=['主枪','备用','副武器'];
+  const fee=chosen.filter(o=>d.insured.includes(o.pid)).reduce((sum,o)=>sum+premium(o),0);
+  const gear=all.filter(o=>['head','body','plate'].includes(def(o).kind)).map(o=>label(o)+' '+o.hp+'/'+def(o).max);
+  const tier=plan.kg>32?3:plan.kg>24?2:plan.kg>16?1:0;
+  return '<section class="load7"><b>'+operator[0]+' · '+operator[2]+'</b><small>'+operator[4]+'</small>'+
+    weapons.map((o,i)=>{
+      const id=def(o).gun,k=caliber(id);
+      const stock=ammo.filter(a=>a.key===k).reduce((n,a)=>n+a.n,0);
+      return '<span>'+(id===14?'副武器':roles[i])+'　'+label(o)+' · '+o.rounds+' 发 / '+def({key:k}).name+' '+stock+'</span>'
+    }).join('')+'<small>相同口径共享备弹。借用物品离场收回。</small><span>'+gear.join('　')+'</span>'+
+    '<b>'+plan.kg.toFixed(2)+' / 40 kg · '+['轻装','负重','重装','超重'][tier]+' · 移速 '+[100,95,86,72][tier]+'%</b>'+
+    '<strong id="risk7" data-fee="'+fee+'">'+riskText7(fee,!!seedText)+'</strong>'+
+    (plan.error?'<strong>'+escapeText(plan.error)+'</strong>':'')+
+    (d.stock.length>=d.capacity?'<small>仓库已满，超出容量的带出品进入待接收。建议先在市场腾出空位。</small>':'')+
+    '</section>'
+}
+function riskText7(fee,trial){
+  return trial?'复试 · 不扣保费，不改变物资或任务':'正式出发 · 保险费 '+fee+'，余额 '+manifest.data.coins+'。自有带入物有遗失风险。'
+}
+document.addEventListener('input',e=>{
+  if(e.target.id!=='seed')return;
+  const n=$('#risk7'),trial=/\d/.test(e.target.value);
+  if(n)n.textContent=riskText7(+n.dataset.fee,trial);
+  const b=$('[data-do=launchRaid]');
+  if(b)b.textContent=trial?'复试出发 · 不结算':selection.length?'确认带入 '+selection.length+' 件 · 出发':'免费包出发'
+});
+function result7(r){
+  if(!r)return '';
+  return '<section class="load7"><b>'+escapeText(r.result)+' · '+clockText(r.duration||0)+'</b>'+
+    '<span>'+r.kills+' 淘汰　'+round(r.damage)+' 伤害　'+r.shots+' 发　'+r.used+' 次技能</span>'+
+    (r.death?'<span>倒地原因　'+escapeText(String(r.death))+'</span>':'')+
+    '<small>'+(r.practice?'练习 · 不计成长，不改变仓库':r.serial?'已记入战报 #'+r.serial:'以基地账本为准')+'</small></section>'
+}

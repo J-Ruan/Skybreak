@@ -22,6 +22,7 @@ function announce(line,key,topic='mission',priority=4){
   if(key)Sound.say(key,topic,priority)
 }
 function leaveField(){
+  touchPlan.clear();
   portDamage.clear();fleet.clear();climate.clear();Sound.quiet();
   missions.clear();s.registered=false;
   abilityKit.clear(true);Sound.hush();
@@ -47,6 +48,8 @@ function sheet(id,title,html){
 function finishPanel(title,html){
   state='result';unlock();resetInput();flights.length=0;
   if(pouch.open)pouch.close();
+  const retry=html.includes('retrySave')||html.includes('d7:retry');
+  if(!retry&&s.mode!=='raid')html+=btn('prepare7','原模式整备');
   sheet('debrief',title,html)
 }
 function pauseMode(){
@@ -88,8 +91,8 @@ function showStock(note=''){
     portUI.forecast()+'<label>复试种子 <input id="seed" inputmode="numeric" maxlength="9" placeholder="留空为正式局" value="'+seedText+'"></label><p>手输种子仅复试，不影响正式资产。未解密航单失败保底 420，正式撤出估值 4,200。</p>'+
     portUI.override()+'<h4>02　'+operators[manifest.data.operator][0]+'　/　免费借用　/　'+guns[primaryGun()].name+' + K9</h4><p>七处起点随机部署，10 分钟内从绿圈离开。普通口可直接走，金库有守卫。借用物及出发箱物品不计收益。</p>'+
     '<p>安全箱'+manifest.data.safeSize+'格，仅限单件非借用、非任务收藏或配件。阵亡、超时、刷新、放弃仅保留安全箱与未带入物。</p><small>'+escapeText(manifest.status())+'</small>'+
-    '<p>含借用 '+carryPlan(chosen).kg.toFixed(2)+' / 40 kg · 自有风险 '+estimate(chosen)+'<br>'+chosen.map(o=>itemLabel(o)+(manifest.data.insured.includes(o.pid)?' · 入场保费 '+premium(o):' · 无保险')).join('<br>')+'</p><small>死亡或超时返还投保空枪身、剩余耐久防具。主动丢弃、放弃、中断除外。</small>'+
-    '<p class="warn">'+note+'</p>'+btn('launchRaid',chosen.length?'确认带入 '+chosen.length+' 件 · 出发':'免费包出发',true)+btn('menu','返回主菜单')+'</section>'+
+    planDetails7(chosen)+'<p>含借用 '+carryPlan(chosen).kg.toFixed(2)+' / 40 kg · 自有风险 '+estimate(chosen)+'<br>'+chosen.map(o=>itemLabel(o)+(manifest.data.insured.includes(o.pid)?' · 入场保费 '+premium(o):' · 无保险')).join('<br>')+'</p><small>死亡或超时返还投保空枪身、剩余耐久防具。主动丢弃、放弃、中断除外。</small>'+
+    '<p class="warn">'+note+'</p>'+btn('launchRaid',seedText?'复试出发 · 不结算':chosen.length?'确认带入 '+chosen.length+' 件 · 出发':'免费包出发',true)+btn('menu','返回主菜单')+'</section>'+
     '<section><h4>带出清单　'+stock.length+' 件　/　估值 '+estimate(stock)+'</h4>'+
     (last?'<p>上次'+last.reason+'　综合变化 '+signed(last.total??last.net-(last.fee||0))+'</p>':'')+
     '<p>点实物查看，再单独选择带入或放回。最多 1 枪、每部位 1 件防具和 13 叠物资，含借用包限重 40 kg。</p>'+
@@ -119,6 +122,11 @@ function modePanel(code){
   $('#scores').hidden=code==='touch'?!$('#scores').hidden:false;scorePanel()
 }
 function modeAction(k){
+  if(k==='prepare7'&&panel==='debrief'&&!manifest.data.active&&!manifest.data.flight){
+    const mode=s.mode;home();modeAction('mode-'+mode);
+    if(mode==='classic'||mode==='range')$('#start').focus();else act('start');
+    return true
+  }
   if(k.startsWith('port8')){portUI.command(k);return true}
   if(dossier.action(k))return true;
   if(k==='receive'){home();depot.open();return true}
@@ -155,7 +163,7 @@ function modeAction(k){
     if(k.startsWith('go-')){s.raid.navigate=k.slice(3);raidGuide();proceed();return true}
     if(k==='retrySave'){settleRaid(s.raid.receipt.reason);return true}
     if(!s.raid.ends&&(k==='restart'||k==='menu')){
-      sheet('abandon','确认放弃行动？','<p>箱外可带出物将丢失，当前估值 '+(raidValue()-estimate(G.safe))+'。安全箱保留 '+estimate(G.safe)+'。</p>'+btn('abandonRun','确认放弃')+btn('continue','继续行动',true));return true
+      sheet('abandon','确认放弃行动？',s.raid.practice?'<p>本局为复试，退出不扣费，不保留练习物资。</p>'+btn('abandonRun','结束练习')+btn('continue','继续行动',true):'<p>箱外可带出物将丢失，当前估值 '+(raidValue()-estimate(G.safe))+'。安全箱保留 '+estimate(G.safe)+'。</p>'+btn('abandonRun','确认放弃')+btn('continue','继续行动',true));return true
     }
     if(k==='abandonRun'){settleRaid('放弃');return true}
   }

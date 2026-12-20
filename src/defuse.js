@@ -49,7 +49,7 @@ function defuse9(m){
       }
     }
     m.bomb={state:'carry',owner:attackers()[r%3===1?0:1],site:-1,pos:new V(),task:null};
-    notice('第 '+r+' 回合 · '+(m.attack?'防守':'进攻')+'　B 购买装备',3)
+    notice('第 '+r+' 回合 · '+(m.attack?'防守':'进攻')+(touch()?'　点购买':'　B 购买装备'),3)
   }
   function buy(i){
     if(m.phase!=='buy'||!Number.isInteger(i)||i<0||i>14||price9[i]>me.budget)return false;
@@ -74,6 +74,7 @@ function defuse9(m){
     const b=m.bomb;
     if(!b.task)return;
     const u=b.task.u;
+    if(u===m.me&&reason==='invalid'&&!u.dead)notice(input.use?'已中断 · 靠近目标并保持静止':'已松开 · 按住互动重新开始',1.4);
     Sound.stopRadio('task');m.audit?.('cancel',u,reason);
     if(reason==='threat')u.taskDelay=s.time+.65;
     m.reassign=true;

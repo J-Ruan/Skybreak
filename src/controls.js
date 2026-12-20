@@ -16,7 +16,10 @@ function sync(){
   $('#start').title=menuMode!=='classic'?modeList[menuMode][1]:pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
   $('[data-do=full]').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
 }
+const heldPointers=new Map();
 function resetInput(){
+  for(const release of [...heldPointers.values()])release();
+  portUI.reset();
   $('#scores').hidden=true;
   for(let k of Object.keys(input))delete input[k];
   p.shot=p.zoom=false;p.burst=p.finger=0;$('#extra').hidden=true;pad.firstElementChild.style.transform='';
@@ -47,20 +50,11 @@ function openScreen(id){
   let words=sub?'<button class="close" aria-label="返回" data-do="back">'+icon('close')+'</button>':'';
   const title={chart:state==='menu'?'黑潮港 · 选择部署点':'黑潮港 · 战区图',pause:'行动暂停',settings:'游戏设置',guide:'操作指南',upgrade:'选择强化',victory:'行动成功',lost:'行动失败',error:'无法启动游戏'};
   words+='<h2>'+title[id]+'</h2>';
-  if(id==='settings'){
-    words+='<label class="row">开局枪械<select data-opt="primary">'+guns.slice(0,14).map((g,i)=>'<option value="'+i+'" '+(i===(+pref.primary||0)?'selected':'')+'>'+g.name+' · '+g.kind+'</option>').join('')+'</select></label>';
-    const range=(key,name,l=0,h=1)=>'<label class="row">'+name+'<input type="range" min="'+l+'" max="'+h+'" step=".05" data-opt="'+key+'" value="'+pref[key]+'"></label>';
-    words+=range('sensitivity','视角灵敏度',.25,2.5)+range('music','背景音乐')+range('fx','音效')+range('voice','语音与播报');
-    words+='<label class="row">动态范围<select data-opt="dynamics">'+['field','night'].map((id,i)=>'<option value="'+id+'" '+(id===pref.dynamics?'selected':'')+'>'+['战场 · 标准','夜间 · 压缩'][i]+'</option>').join('')+'</select></label>';
-    words+='<label class="row">画面精度<select data-opt="quality">'+['auto','ultra','high','low'].map((q,i)=>'<option value="'+q+'" '+(q===pref.quality?'selected':'')+'>'+['自动','超清 · 超采样','高清 · 实时反射','流畅'][i]+'</option>').join('')+'</select></label>';
-    words+='<label class="row">闪电强度<select data-opt="flash">'+['weak','off','strong'].map((k,i)=>'<option value="'+k+'" '+(k===pref.flash?'selected':'')+'>'+['弱闪','关闭','标准'][i]+'</option>').join('')+'</select></label>';
-    for(let [k,v] of [['reduced','低动态大厅'],['mute','全部静音'],['shake','镜头晃动与车辆悬挂'],['assist','触屏与键盘辅助瞄准']]){
-      words+='<label class="row">'+v+'<input type="checkbox" data-opt="'+k+'" '+(pref[k]?'checked':'')+'></label>'
-    }
-    words+='<p>高清与超清启用实时倒影。若画面卡顿，请切回自动或流畅。</p>'+btn('diagnose9','下载画面诊断 · 不含存档')+btn('back','完成',true)
-  }
+  if(id==='settings'){options7.enter();words+=options7.html()}
   if(id==='chart')words+=commandMap(state==='menu');
   if(id==='guide'){
+    words+='<p><b>触控</b>　左侧摇杆移动，空白区拖动转向，按住橙键开火。可在设置的操控组切换左右手、编辑五个常用键并分别保存横竖布局。点「···」打开探头、卧倒、近战等操作。进入设置会暂停本地对局。</p><p>瞄门互动开关，低头对准遗物取物。「切换」改变当前目标，「背包」选择物资。爆破长按互动完成部署或解除，阵亡点切换观战。撤离接应启动后保持在圈内。</p>';
+
     if(state==='menu')words+=btn('warmup','先练枪 · 免费靶场',true)+btn('showWarmup','在基地显示练枪提示');
     words+=modeGuide;
     words+='<p><b>黑潮港 · 装备与物资</b>　主菜单选择「经典五波」后点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
@@ -102,16 +96,18 @@ function openScreen(id){
     words+=btn('restart','再来一次',true)+btn('menu','返回主菜单')
   }
   if(id==='error'){
-    words+='<p>请用支持 WebGL 的浏览器，开启硬件加速后重新载入。</p>'+btn('menu','返回主菜单')
+    words+='<p>'+escapeText(start.issue||'请用支持 WebGL 的浏览器，开启硬件加速后重新载入。')+'</p>'+btn('menu','返回主菜单');
+    start.issue=''
   }
   panel=id;modal.dataset.screen=id;content.innerHTML=words;
   if(!modal.open)modal.showModal();
-  modal.scrollTop=0;modal.focus()
+  modal.scrollTop=0;modal.focus();
+  if(id==='settings')options7.sample()
 }
-function closeModal(){modal.close();panel=''}
+function closeModal(){Sound.stopPreview();modal.close();panel=''}
 function home(){
   if(s.registered&&manifest.data.active&&!sortie.finish('放弃'))return dossier.retry();
-  if(live)leaveField();manifest.free();
+  touchPlan.clear();if(live)leaveField();manifest.free();
   closeModal();state='menu';unlock();resetInput();
   overlay.hidden=true;front.hidden=false;sync();lobby.reset()
 }
@@ -160,6 +156,7 @@ async function start(mode='classic',opts={}){
     if(ranked&&!manifest.enter(s.run))throw Error('档案写入失败');
     s.registered=ranked;proceed()
   }catch(err){
+    start.issue=/档案|写入|占用/.test(err.message)?err.message+'。请先关闭其他游戏标签，检查存储权限与空间，在仓库刷新后再试。':'';
     console.warn(err);state='menu';unlock();resetInput();
     if(live&&state==='menu'&&(s.raid||s.lab||s.team||s.match))leaveField();
     manifest.free()
@@ -174,6 +171,7 @@ function fullscreen(){
 }
 function act(key){
   if(state==='loading')return;
+  if(key==='layout'&&panel!=='settings')return;
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
@@ -185,7 +183,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(briefing.action(key)||action9(key)||modeAction(key))return;
+  if(options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }
@@ -224,15 +222,7 @@ document.addEventListener('click',e=>{
 });
 modal.oncancel=e=>{e.preventDefault();back()};
 modal.onclick=e=>{if(e.target===modal)back()};
-content.oninput=e=>{
-  const n=e.target,k=n.dataset.opt;if(!k)return;
-  pref[k]=n.type==='checkbox'?n.checked:n.type==='range'?+n.value:n.value;
-  if(k==='quality'){
-    density=1;resize();
-    if(state==='paused'&&live)render(0)
-  }
-  sync();save()
-};
+content.oninput=e=>options7.adjust(e.target);
 const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyJ:'fire',
  ShiftLeft:'sprint',ShiftRight:'sprint',AltLeft:'silent',AltRight:'silent',KeyQ:'leanL',KeyE:'leanR',KeyF:'use',KeyR:'recover'};
 window.onkeydown=e=>{
@@ -297,7 +287,7 @@ window.onkeydown=e=>{
   if(code==='KeyP'||code==='Escape')pause()
 };
 window.onkeyup=e=>{if(e.code==='Space')input.hand=false;if(e.code==='KeyO')input.board=false;if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
-window.onblur=pause;document.onvisibilitychange=()=>{Sound.visibility();if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
+window.onblur=()=>{resetInput();pause()};document.onvisibilitychange=()=>{Sound.visibility();if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onwheel=e=>{if(state==='play'&&!s.driver)cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){
@@ -316,6 +306,13 @@ function pointer(el,down,move,up){
     if(e.pointerType!=='mouse')e.preventDefault();
     id=e.pointerId;x=e.clientX;y=e.clientY;
     if(!locked)try{el.setPointerCapture(id)}catch{}
+    const grabbed=id;
+    heldPointers.set(id,()=>{
+      if(id!==grabbed)return;
+      id=null;heldPointers.delete(grabbed);
+      if(el.hasPointerCapture(grabbed))el.releasePointerCapture(grabbed);
+      up(e)
+    });
     down(e)
   };
   el.onpointermove=e=>{
@@ -323,11 +320,11 @@ function pointer(el,down,move,up){
     move(e,e.clientX-x,e.clientY-y);x=e.clientX;y=e.clientY
   };
   el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{
-    if(id!==e.pointerId)return;id=null;up(e)
+    if(id!==e.pointerId)return;heldPointers.delete(id);id=null;up(e)
   }
 }
 function stormButton(e){
-  if(s.lab||s.team||s.match||s.driver)return false;
+  if(touch()||s.lab||s.team||s.match||s.driver)return false;
   const v=W<H,sc=clamp(min(W/1370,H/789),v?.75:.63,1.75);
   return hypot(e.clientX-W/2,e.clientY-H+(v?119:69)*sc)<36*sc
 }
@@ -368,6 +365,7 @@ $$('[data-touch]').forEach(button=>{
     if(s.match&&(!s.match.live||s.match.me.dead||s.match.me.air)){if(key==='jump')key9('Space');return}
     if(key==='fire'){p.shot=true;input.fire=true}
     if(key==='station')activateStation();
+    if(key==='storm')storm();
     if(key==='gate')operate();
     if(key==='aim')p.zoom=!p.zoom;
     if(key==='swap')cycleSlot();if(key==='jump')jump();
@@ -419,7 +417,7 @@ for(let i=0;i<26;i++){
   $('.specks').appendChild(mote)
 }
 window.onresize=()=>{
-  if(s.driver)resetInput();
+  if(state==='play')resetInput();
   if($('#rack').open)locker.request();else resize()
 };
 // First open only. Keep the underlying hub inert through the fade and debounce.
@@ -458,4 +456,6 @@ function showCover(){
     },450)
   },{once:true})
 }
-resize();sync();lobby.update();showCover()
+touchPlan.setup();navigation7.setup();
+$('#extra').append($('#touchRack'),$('#touchRate'),$('[data-touch=rail]'));
+options7.clean();resize();sync();lobby.update();showCover()

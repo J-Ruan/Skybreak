@@ -156,7 +156,7 @@ function begin9(mode,opts){
     Sound.reset();m.ends=true;m.live=false;m.result=result;
     const saved=m.saved=sortie.finish(result);
     if(!saved)return dossier.retry();
-    finishPanel(format.name+' · '+result,results9(saved)+(saved.practice?'<p>练习 · 不计入档案</p>':dossier.summary(saved))+btn('menu','返回基地',true))
+    finishPanel(format.name+' · '+result,results9(saved)+dossier.summary(saved)+btn('menu','返回基地',true))
   }
   function close(){
     m.sounds.length=0;m.world?.close();document.body.classList.remove('battle9');$('#commands9')?.remove();$('#roadSign').hidden=true

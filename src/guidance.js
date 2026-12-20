@@ -43,6 +43,7 @@ function drawTracks(a,meters,rad,ring,box){
 }
 function drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle}){
   const f=s.front,g=town.guide,color=intelColor(g),y=cy+rad+33;
+  const panelX=mob&&!vertical?min(220,c-225):16;
   const st=nearestStation(),btn=$('[data-touch=station]');
   if(mob){
     btn.hidden=!st;
@@ -54,15 +55,15 @@ function drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle}){
     const height=dy>2.5?' ↑':dy< -1.9?' ↓':'';
     const relayGoal=g.kind==='site'&&!f.done&&s.wave===3;
     const name=relayGoal?(d<3?'后退射击中继':'射击红色中继'):g.label;
-    box(16,y,190,52,'#041723db');box(16,y,3,52,color);
-    text(name+'   '+d+'m'+height,27,y+14,16,color,'left',true);
+    box(panelX,y,190,52,'#041723db');box(panelX,y,3,52,color);
+    text(name+'   '+d+'m'+height,panelX+11,y+14,16,color,'left',true);
     let direction=sectorAt(g.pos).name;
     if(g.exit)direction='前往室外 · 对空射击';
     else if(g.kind==='enemy'&&g.e.intel&&!g.e.intel.precise)direction+=' · 约位';
     const zone=g.kind==='site'&&!f.done&&s.wave!==3?captureState():null;
     if(zone)direction+=' · '+zone.text;
-    text(direction,27,y+35,14,'#e3f0ff','left',true);
-    if(!f.done&&g.kind==='site')box(16,y+49,190*(s.wave===3?1-relayBox.hp/240:f.progress),3,color);
+    text(direction,panelX+11,y+35,14,'#e3f0ff','left',true);
+    if(!f.done&&g.kind==='site')box(panelX,y+49,190*(s.wave===3?1-relayBox.hp/240:f.progress),3,color);
     const route=town.route;
     const direct=g.kind==='enemy'&&clearLine(p.eye,g.pos);
     if(!direct&&(d>2||zone)&&!zone?.ok){

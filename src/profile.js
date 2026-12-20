@@ -139,7 +139,10 @@ const archive=(()=>{
   }
   function hydrate(d){
     if(!Object.hasOwn(d.settings,'primary'))delete pref.primary;
-    Object.assign(pref,{voice:d.settings.fx,dynamics:'field'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;Object.assign(bench.data,structuredClone(d.workshop));
+    Object.assign(pref,{voice:d.settings.fx,dynamics:'field'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
+    pref.captionSize=d.settings.captionSize;pref.opaque=d.settings.opaque;pref.simple=d.settings.simple;
+    pref.layout7=structuredClone(d.settings.layout7||{});options7.clean();
+    Object.assign(bench.data,structuredClone(d.workshop));
     menuMode=pref.lastMode;sync()
   }
   return {parse,pack,create,check,size,hydrate,limit}

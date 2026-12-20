@@ -34,9 +34,9 @@ const dossier=(()=>{
   }
   function summary(r){
     if(!r)return '';
-    if(r.practice)return portLog(r)+'<p class="warn">练习不计成长 · 不扣费，不改变任务与战绩</p>';
+    if(r.practice)return result7(r)+portLog(r)+'<p class="warn">练习不计成长 · 不扣费，不改变任务与战绩</p>';
     const b=book();
-    return '<section class="d7summary"><b>'+txt([b.gear.badge,b.gear.title].filter(Boolean).join(' · '))+'</b>　'+
+    return result7(r)+'<section class="d7summary"><b>'+txt([b.gear.badge,b.gear.title].filter(Boolean).join(' · '))+'</b>　'+
       (r.excluded?'放弃或中断 · 不计成长':'基础 '+r.base+' + 目标 '+r.goal+' = '+r.xp+' XP　/　上限 350')+
       '<p>'+txt([r.failure,...(r.changes||[])].filter(Boolean).join('　')||'本局没有任务变化')+'</p>'+
       portLog(r)+(r.serial?actionBtn('read:'+r.serial,'查看战报 ›'):'')+'</section>'

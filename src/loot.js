@@ -229,6 +229,7 @@ function lootTick(dt){
   if(s.raid&&reception(dt)||s.mission&&missions.interact(dt))return;
   const b=p.supply=chooseLoot();
   if(!b||!input.use||!canEdit()||input.fire||p.shot||p.hp<=0){
+    if(G.hold&&p.interact>0&&p.hp>0)notice(!b?'离开目标 · 靠近后重新搜索':!input.use?'已松开 · 按住重新搜索':'操作中断 · 停火后重新搜索',1.3);
     p.interact=0;G.hold=null
   }else{
     if(G.hold!==b){

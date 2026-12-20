@@ -220,7 +220,9 @@ const abilityKit=(()=>{
     button.hidden=false;cancel.hidden=!a.preview;
     const label=a.preview?'U 确认 · '+(a.reason||'可放置'):'U　'+operators[a.id][2]+' ×'+a.left+
       (a.life?' · '+ceil(a.life)+'s'+(a.box?' / '+ceil(a.box.hp)+' HP':a.id===6?' / '+a.ammo+' 发':a.id===7?' / '+a.distance+' m':''):a.cd?'　'+ceil(a.cd)+'s':'');
-    if(label!==button.textContent)button.textContent=label
+    const short=a.preview?'确认':operators[a.id][2]+' '+(a.cd?ceil(a.cd)+'s':'×'+a.left);
+    const title=touch()?short:label;
+    if(title!==button.textContent){button.textContent=title;button.title=label;button.setAttribute('aria-label',label)}
   }
   function abort(){if(s.skill?.preview){clear();status();notice('放置已取消');return true}}
   button.onclick=activate;cancel.onclick=abort;

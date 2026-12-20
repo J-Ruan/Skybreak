@@ -257,9 +257,12 @@ function modeHUD(ui){
   box(c-size,up,size*2,54,'#061722e6');
   text((r.practice?'复试   ':'撤离   ')+clockText(r.left)+'   '+a.name,c,up+15,17,r.left<60?'#ff8356':'#66ffdb','center',true);
   text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
-  if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
+  if(ui.mob){
+    box(c-size,up+54,size*2,23,'#061722e6');
+    text(d.name+' · '+(town[d.need.id]?'已解锁':d.need.name),c,up+65,14,'#ffe5a6','center',true)
+  }else if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
   if(r.near&&range(p.pos,r.near.pos)<=3){
-    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  保持圈内':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||'F  /  接应撤离  ·  8 秒';
+    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  保持圈内':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||(ui.mob?'点接应撤离 · 8 秒':'F  /  接应撤离  ·  8 秒');
     box(c-129,b-139,258,37,'#041823ee');text(line,c,b-120,16,'#76ffdc','center',true);
     box(c-128,b-103,256*r.progress/8,4,'#53efbf')
   }

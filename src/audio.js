@@ -357,6 +357,7 @@
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
   function quiet(keepText=false){
+    stopPreview();
     if(keepText){field.cut();field.silenceRadio()}else field.reset();
     stopNotes();hush();
     for(const k of Object.keys(last))delete last[k];
@@ -504,6 +505,7 @@
       play(drum,'clap',.119,-7,2.5);
   }
   function set(f,m,v=f,d='field'){
+    if(audition)stopPreview();
     fxLevel=unit(f);musicLevel=unit(m);voiceLevel=unit(v);preset=d;
     if(!ctx)return;
     if(!fxLevel){field.cut();stopNotes('fx');clips.clear()}
@@ -706,5 +708,35 @@
       case 'lose': shot('blast',.27,.61);chime([65,64,60,57,50],.192,.154);break;
     }
   }
-  window.Sound = {...field,visibility,stats:()=>({...field.stats(),pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
+  // User auditions use the existing buses and final compressor, never
+  // the tactical scheduler, music transport, shot sequence or HUD.
+  let audition,previewId=0;
+  function stopPreview(){
+    previewId++;
+    if(!audition)return;
+    const {source,amp,side}=audition;
+    audition=null;source.onended=null;source.stop();source.disconnect();
+    amp.disconnect();side?.disconnect()
+  }
+  async function preview(which){
+    stopPreview();
+    const voiceTest=which==='voice',token=previewId;
+    if(!(voiceTest?voiceLevel:fxLevel))return '当前已静音或对应音量为零';
+    if(voiceTest&&!manifest.data.book.gear.notify)return '档案中已关闭任务播报';
+    unlock();
+    try{
+      if(ctx?.state==='suspended')await ctx.resume();
+      if(token!==previewId||!usable())return '音频设备不可用';
+      if(!voiceTest&&!ctx.createStereoPanner)return '此设备不支持立体声定位';
+      const side=voiceTest?null:pan(fx,which==='left'?-.91:.91);
+      const source=ctx.createBufferSource(),amp=gain(side||voice,voiceTest?.85:.55);
+      source.buffer=voiceTest?field.warningClip():bank.boot0;
+      source.connect(amp);
+      audition={source,side,amp};
+      source.onended=()=>{if(audition?.source===source)stopPreview()};
+      source.start(ctx.currentTime+.01);
+      return voiceTest?'播报试听　最后五秒！':which==='left'?'左侧脚步':'右侧脚步'
+    }catch{stopPreview();return '无法试听，请检查浏览器音频权限'}
+  }
+  window.Sound = {...field,preview,stopPreview,audition:()=>!!audition,visibility,stats:()=>({...field.stats(),pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
 })();

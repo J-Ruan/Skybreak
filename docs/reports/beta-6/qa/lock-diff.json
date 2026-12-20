@@ -1,0 +1,3575 @@
+[
+ {
+  "sample": "16-0-0",
+  "seed": 41,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [],
+  "firstOld": {},
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-0-1",
+  "seed": 41,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": "战败",
+  "rank": 15,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "end",
+   "events"
+  ],
+  "firstOld": {
+   "audit": [
+    162,
+    [
+     233.75,
+     "death",
+     7,
+     "heal",
+     "Uzi",
+     12
+    ],
+    [
+     235.06,
+     "death",
+     7,
+     "heal",
+     "Uzi",
+     12
+    ]
+   ],
+   "events": [
+    11,
+    [
+     233750,
+     7,
+     12,
+     "Uzi",
+     -98,
+     20,
+     1
+    ],
+    [
+     235060,
+     7,
+     12,
+     "Uzi",
+     -98,
+     20,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-1-0",
+  "seed": 43,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "alive",
+   "audit",
+   "events",
+   "inspections",
+   "intent"
+  ],
+  "firstOld": {
+   "audit": [
+    48,
+    [
+     36.95,
+     "acquire",
+     3,
+     "search",
+     14,
+     37.31959447069448
+    ],
+    [
+     37.05,
+     "inspect",
+     7,
+     "patrol",
+     null,
+     true,
+     1
+    ]
+   ],
+   "events": [
+    4,
+    [
+     41430,
+     1,
+     10,
+     "K9",
+     48,
+     40,
+     1
+    ],
+    [
+     38740,
+     3,
+     14,
+     "AUG",
+     -215,
+     105,
+     1
+    ]
+   ],
+   "inspections": [
+    10,
+    [
+     40.3,
+     15,
+     [
+      -230,
+      0,
+      -38
+     ],
+     "area6/room6/L1/0",
+     false,
+     0,
+     8,
+     25,
+     26
+    ],
+    [
+     40.7,
+     11,
+     [
+      -36,
+      0,
+      102
+     ],
+     "wild/L1/4/19",
+     true,
+     0,
+     14,
+     12,
+     39
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-1-1",
+  "seed": 43,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 4,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "firstContact",
+   "inspections",
+   "intent",
+   "rank",
+   "spectate",
+   "summary",
+   "trace"
+  ],
+  "firstOld": {
+   "trace": [
+    509,
+    [
+     127.26,
+     -78.3,
+     0,
+     90.01,
+     94,
+     1,
+     12.806,
+     -1.5684747338131877,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     127.26,
+     -78.3,
+     0,
+     90.01,
+     100,
+     1,
+     12.806,
+     -1.5684747338131877,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    40,
+    null,
+    [
+     "walk",
+     129.42,
+     [
+      -86,
+      0,
+      90
+     ]
+    ]
+   ],
+   "audit": [
+    48,
+    [
+     36.95,
+     "acquire",
+     3,
+     "search",
+     14,
+     37.31959447069448
+    ],
+    [
+     37.05,
+     "inspect",
+     7,
+     "patrol",
+     null,
+     true,
+     1
+    ]
+   ],
+   "events": [
+    5,
+    [
+     43940,
+     15,
+     12,
+     "P90",
+     -231,
+     -31,
+     1
+    ],
+    [
+     42710,
+     15,
+     12,
+     "P90",
+     -228,
+     -45,
+     1
+    ]
+   ],
+   "inspections": [
+    11,
+    [
+     45.8,
+     10,
+     [
+      54,
+      0,
+      52
+     ],
+     "wild/L1/4/17",
+     true,
+     0,
+     7,
+     20,
+     18
+    ],
+    [
+     41.15,
+     3,
+     [
+      -216,
+      0,
+      112.92800000000008
+     ],
+     "area2/room2/L1/2",
+     true,
+     0,
+     1,
+     28,
+     35
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-2-0",
+  "seed": 73,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [],
+  "firstOld": {},
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-2-1",
+  "seed": 73,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 9,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "summary"
+  ],
+  "firstOld": {
+   "audit": [
+    79,
+    [
+     62.4,
+     "inspect",
+     13,
+     "patrol",
+     "area4/room4/L1/2",
+     true,
+     0
+    ],
+    [
+     62.2,
+     "acquire",
+     13,
+     "search",
+     14,
+     62.42192360493207
+    ]
+   ],
+   "events": [
+    6,
+    [
+     67360,
+     14,
+     13,
+     "AKM",
+     54,
+     52,
+     1
+    ],
+    [
+     62670,
+     14,
+     13,
+     "AKM",
+     54,
+     60,
+     1
+    ]
+   ],
+   "inspections": [
+    17,
+    [
+     62.4,
+     13,
+     [
+      37.99927646806605,
+      0,
+      65.82346647531708
+     ],
+     "area4/room4/L1/2",
+     true,
+     0,
+     2,
+     30,
+     27
+    ],
+    [
+     63.9,
+     5,
+     [
+      66,
+      0,
+      -114
+     ],
+     "area1/room1/L1/0",
+     true,
+     0,
+     0,
+     50,
+     69
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-3-0",
+  "seed": 79,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "intent",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    132,
+    [
+     33.01,
+     -13.67,
+     0,
+     216,
+     100,
+     8,
+     5.479,
+     1.5707963267948966,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     33.01,
+     -13.41,
+     0,
+     216,
+     100,
+     7,
+     5.496,
+     1.5707963267948966,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    3,
+    [
+     "walk",
+     34.99,
+     [
+      6,
+      0,
+      206
+     ]
+    ],
+    [
+     "walk",
+     34.91,
+     [
+      6,
+      0,
+      206
+     ]
+    ]
+   ],
+   "audit": [
+    13,
+    [
+     32.92,
+     "death",
+     12,
+     "fight",
+     "AUG",
+     0
+    ],
+    [
+     32.84,
+     "death",
+     12,
+     "fight",
+     "AUG",
+     0
+    ]
+   ],
+   "events": [
+    1,
+    [
+     32920,
+     12,
+     0,
+     "AUG",
+     -19,
+     233,
+     1
+    ],
+    [
+     32840,
+     12,
+     0,
+     "AUG",
+     -19,
+     233,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-3-1",
+  "seed": 79,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 2,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "fired",
+   "inspections",
+   "intent",
+   "rank",
+   "reason",
+   "spectate",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    135,
+    [
+     33.75,
+     -24,
+     0,
+     202.25,
+     100,
+     7,
+     8.516,
+     4.7552500184322585e-05,
+     -0.12,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     33.75,
+     -24,
+     0,
+     202.51,
+     100,
+     8,
+     8.499,
+     4.75523987320337e-05,
+     -0.12,
+     1,
+     0,
+     0,
+     0
+    ]
+   ],
+   "controls": [
+    10,
+    [
+     "walk",
+     34.42,
+     [
+      -24,
+      0,
+      198
+     ]
+    ],
+    [
+     "walk",
+     34.49,
+     [
+      -24,
+      0,
+      198
+     ]
+    ]
+   ],
+   "audit": [
+    12,
+    [
+     33.54,
+     "death",
+     12,
+     "fight",
+     "ARX",
+     0
+    ],
+    [
+     33.61,
+     "death",
+     12,
+     "fight",
+     "ARX",
+     0
+    ]
+   ],
+   "events": [
+    1,
+    [
+     33540,
+     12,
+     0,
+     "ARX",
+     -21,
+     230,
+     1
+    ],
+    [
+     33610,
+     12,
+     0,
+     "ARX",
+     -21,
+     230,
+     1
+    ]
+   ],
+   "inspections": [
+    4,
+    [
+     42.85,
+     4,
+     [
+      27.95979797464463,
+      0,
+      78.04020202535537
+     ],
+     "area4/room4/L1/0",
+     true,
+     0,
+     2,
+     30,
+     33
+    ],
+    [
+     42.8,
+     4,
+     [
+      27.975406698293344,
+      0,
+      78.00048460913503
+     ],
+     "area4/room4/L1/0",
+     true,
+     0,
+     2,
+     30,
+     33
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-4-0",
+  "seed": 219,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    147,
+    [
+     36.76,
+     48.6,
+     0,
+     78,
+     100,
+     3,
+     6.177,
+     1.5707963267948966,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     36.76,
+     48.47,
+     0,
+     78,
+     100,
+     4,
+     6.16,
+     2.852107315461279,
+     -0.012489186121220752,
+     0,
+     1,
+     1,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    3,
+    [
+     "walk",
+     38.7,
+     [
+      68,
+      0,
+      68
+     ]
+    ],
+    [
+     "walk",
+     38.8,
+     [
+      68,
+      0,
+      68
+     ]
+    ]
+   ],
+   "audit": [
+    26,
+    [
+     36.67,
+     "death",
+     15,
+     "loot",
+     "AKM",
+     0
+    ],
+    [
+     36.77,
+     "death",
+     15,
+     "loot",
+     "AKM",
+     0
+    ]
+   ],
+   "events": [
+    3,
+    [
+     36670,
+     15,
+     0,
+     "AKM",
+     52,
+     88,
+     1
+    ],
+    [
+     36770,
+     15,
+     0,
+     "AKM",
+     51,
+     87,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-4-1",
+  "seed": 219,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 5,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "end",
+   "events",
+   "intent",
+   "trace"
+  ],
+  "firstOld": {
+   "trace": [
+    258,
+    [
+     64.51,
+     53.98,
+     0,
+     20.73,
+     75,
+     51,
+     10.741,
+     0.37256871364647864,
+     -0.008821599119242001,
+     0,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     64.51,
+     53.98,
+     0,
+     20.73,
+     75,
+     51,
+     10.741,
+     0.37078027944916664,
+     -0.008821599119242001,
+     0,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "audit": [
+    139,
+    [
+     262.3,
+     "acquire",
+     5,
+     "rotate",
+     11,
+     262.63663912018717
+    ],
+    [
+     262.65,
+     "acquire",
+     5,
+     "rotate",
+     11,
+     263.08953451310674
+    ]
+   ],
+   "events": [
+    13,
+    [
+     265790,
+     11,
+     5,
+     "ARX",
+     50,
+     -80,
+     1
+    ],
+    [
+     265820,
+     11,
+     5,
+     "ARX",
+     40,
+     -82,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-5-0",
+  "seed": 1001,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [],
+  "firstOld": {},
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-5-1",
+  "seed": 1001,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "胜利",
+  "rank": 1,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "summary",
+   "trace"
+  ],
+  "firstOld": {
+   "trace": [
+    846,
+    [
+     211.51,
+     -108,
+     0,
+     46.58,
+     81,
+     11,
+     8.539,
+     -3.1415915889387085,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     211.51,
+     -108,
+     0,
+     46.58,
+     100,
+     11,
+     8.539,
+     -3.1415915889387085,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    92,
+    [
+     "walk",
+     220.17,
+     [
+      -114,
+      0,
+      58
+     ]
+    ],
+    [
+     "walk",
+     214.47,
+     [
+      -110,
+      0,
+      54
+     ]
+    ]
+   ],
+   "audit": [
+    47,
+    [
+     52,
+     "acquire",
+     13,
+     "rotate",
+     5,
+     52.37274843108663
+    ],
+    [
+     51.65,
+     "acquire",
+     13,
+     "rotate",
+     5,
+     52.09632356221617
+    ]
+   ],
+   "events": [
+    7,
+    [
+     53420,
+     5,
+     13,
+     "K9",
+     220,
+     66,
+     1
+    ],
+    [
+     53670,
+     5,
+     13,
+     "K9",
+     220,
+     67,
+     1
+    ]
+   ],
+   "inspections": [
+    11,
+    [
+     91.85,
+     4,
+     [
+      42,
+      0,
+      58
+     ],
+     null,
+     true,
+     2,
+     8,
+     24,
+     29
+    ],
+    [
+     103.5,
+     11,
+     [
+      14,
+      0,
+      -28
+     ],
+     "wild/L1/4/26",
+     true,
+     0,
+     1,
+     30,
+     30
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-6-0",
+  "seed": 1002,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "intent",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    77,
+    [
+     19.26,
+     -215.36,
+     0,
+     -36,
+     82,
+     24,
+     4.332,
+     -1.6545332944135303,
+     -0.0033561209805778483,
+     0,
+     1,
+     1,
+     "NaN"
+    ],
+    [
+     19.26,
+     -215.36,
+     0,
+     -36,
+     82,
+     24,
+     4.332,
+     -2.2952043163393614,
+     -0.003499879057905008,
+     0,
+     1,
+     1,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    3,
+    [
+     "walk",
+     23.5,
+     [
+      -196,
+      0,
+      -38
+     ]
+    ],
+    [
+     "walk",
+     23.08,
+     [
+      -196,
+      0,
+      -38
+     ]
+    ]
+   ],
+   "audit": [
+    8,
+    [
+     19.28,
+     "death",
+     7,
+     "fight",
+     "K9",
+     8
+    ],
+    [
+     19.23,
+     "death",
+     7,
+     "fight",
+     "P90",
+     0
+    ]
+   ],
+   "events": [
+    0,
+    [
+     19280,
+     7,
+     8,
+     "K9",
+     -251,
+     -33,
+     1
+    ],
+    [
+     19230,
+     7,
+     0,
+     "P90",
+     -251,
+     -33,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-6-1",
+  "seed": 1002,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 7,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "deepLoot",
+   "end",
+   "events",
+   "fired",
+   "inspections",
+   "intent",
+   "rank",
+   "reason",
+   "spectate",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    77,
+    [
+     19.25,
+     -217.96,
+     0,
+     -38.49,
+     81,
+     23,
+     4.344,
+     -2.400277575938317,
+     -0.0035106286834368627,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     19.25,
+     -217.96,
+     0,
+     -38.49,
+     81,
+     23,
+     4.344,
+     -2.3937651730774423,
+     -0.00351326964142791,
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   "controls": [
+    7,
+    [
+     "F",
+     21.94,
+     "area6/room6/L1/2",
+     null
+    ],
+    [
+     "F",
+     21.92,
+     "area6/room6/L1/2",
+     null
+    ]
+   ],
+   "audit": [
+    8,
+    [
+     19.22,
+     "death",
+     7,
+     "fight",
+     "P90",
+     0
+    ],
+    [
+     19.16,
+     "death",
+     7,
+     "fight",
+     "P90",
+     0
+    ]
+   ],
+   "events": [
+    0,
+    [
+     19220,
+     7,
+     0,
+     "P90",
+     -251,
+     -33,
+     1
+    ],
+    [
+     19160,
+     7,
+     0,
+     "P90",
+     -251,
+     -33,
+     1
+    ]
+   ],
+   "inspections": [
+    7,
+    [
+     45.9,
+     15,
+     [
+      96.00005715071353,
+      0,
+      -75.9945788777359
+     ],
+     null,
+     true,
+     1,
+     14,
+     0,
+     24
+    ],
+    [
+     44.5,
+     1,
+     [
+      -22,
+      0,
+      204
+     ],
+     "area3/room3/L1/2",
+     true,
+     0,
+     3,
+     30,
+     21
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-7-0",
+  "seed": 1003,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "events",
+   "inspections",
+   "intent"
+  ],
+  "firstOld": {
+   "audit": [
+    30,
+    [
+     34.05,
+     "acquire",
+     15,
+     "shelter",
+     8,
+     34.27213697303499
+    ],
+    [
+     34.45,
+     "acquire",
+     15,
+     "shelter",
+     8,
+     34.88405759792481
+    ]
+   ],
+   "events": [
+    3,
+    [
+     34540,
+     8,
+     15,
+     "K9",
+     -148,
+     -124,
+     1
+    ],
+    [
+     35330,
+     6,
+     8,
+     "ACE32",
+     -106,
+     -119,
+     1
+    ]
+   ],
+   "inspections": [
+    6,
+    [
+     42.15,
+     15,
+     [
+      -148,
+      0,
+      -125.04000000000022
+     ],
+     "area0/room0/L1/0",
+     false,
+     0,
+     14,
+     10,
+     0
+    ],
+    [
+     49.3,
+     15,
+     [
+      -148,
+      0,
+      -124
+     ],
+     "area0/room0/L1/0",
+     false,
+     0,
+     14,
+     10,
+     0
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "16-7-1",
+  "seed": 1003,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 4,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "fired",
+   "inspections",
+   "intent",
+   "moved",
+   "rank",
+   "reason",
+   "spectate",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    213,
+    [
+     53.25,
+     253,
+     0,
+     63.69,
+     88,
+     13,
+     11.347999999999999,
+     1.6276664363575886,
+     -0.003801482734763258,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     53.25,
+     253,
+     0,
+     63.69,
+     100,
+     13,
+     11.347999999999999,
+     1.6276664363575886,
+     -0.003801482734763258,
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   "controls": [
+    10,
+    [
+     "walk",
+     54.05,
+     [
+      252,
+      0,
+      54
+     ]
+    ],
+    [
+     "walk",
+     54.47,
+     [
+      252,
+      0,
+      54
+     ]
+    ]
+   ],
+   "audit": [
+    30,
+    [
+     34.05,
+     "acquire",
+     15,
+     "shelter",
+     8,
+     34.27213697303499
+    ],
+    [
+     34.45,
+     "acquire",
+     15,
+     "shelter",
+     8,
+     34.88405759792481
+    ]
+   ],
+   "events": [
+    3,
+    [
+     34540,
+     8,
+     15,
+     "K9",
+     -148,
+     -124,
+     1
+    ],
+    [
+     35330,
+     6,
+     8,
+     "ACE32",
+     -106,
+     -119,
+     1
+    ]
+   ],
+   "inspections": [
+    6,
+    [
+     42.15,
+     15,
+     [
+      -148,
+      0,
+      -125.04000000000022
+     ],
+     "area0/room0/L1/0",
+     false,
+     0,
+     14,
+     10,
+     0
+    ],
+    [
+     48.9,
+     15,
+     [
+      -148,
+      0,
+      -125.71200000000023
+     ],
+     "area0/room0/L1/0",
+     false,
+     0,
+     14,
+     10,
+     0
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-0-0",
+  "seed": 41,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [],
+  "firstOld": {},
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-0-1",
+  "seed": 41,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": "战败",
+  "rank": 24,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "end",
+   "events",
+   "inspections",
+   "intent"
+  ],
+  "firstOld": {
+   "audit": [
+    101,
+    [
+     40,
+     "acquire",
+     2,
+     "loot",
+     28,
+     40.21308780901894
+    ],
+    [
+     40,
+     "acquire",
+     2,
+     "shelter",
+     11,
+     40.41046496426282
+    ]
+   ],
+   "events": [
+    13,
+    [
+     40310,
+     2,
+     11,
+     "K9",
+     52,
+     63,
+     1
+    ],
+    [
+     40310,
+     2,
+     11,
+     "K9",
+     52,
+     62,
+     1
+    ]
+   ],
+   "inspections": [
+    12,
+    [
+     49.5,
+     20,
+     [
+      92,
+      0,
+      -100
+     ],
+     "wild/L1/4/13",
+     true,
+     0,
+     0,
+     50,
+     47
+    ],
+    [
+     47.3,
+     28,
+     [
+      43.838977654734,
+      0,
+      52.09168462531367
+     ],
+     "wild/L1/4/3",
+     true,
+     0,
+     8,
+     25,
+     19
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-1-0",
+  "seed": 43,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": null,
+  "rank": 17,
+  "dead": true,
+  "historicalDelta": [
+   "alive",
+   "audit",
+   "events",
+   "intent",
+   "rank",
+   "summary",
+   "trace"
+  ],
+  "firstOld": {
+   "trace": [
+    169,
+    [
+     42.26,
+     87.77,
+     0,
+     -107.66,
+     28,
+     10,
+     6.8,
+     2.334220798539243,
+     -0.006607904840980493,
+     0,
+     1,
+     1,
+     "NaN"
+    ],
+    [
+     42.26,
+     87.77,
+     0,
+     -107.66,
+     64,
+     10,
+     6.8,
+     2.334220798539243,
+     -0.006607904840980493,
+     0,
+     1,
+     1,
+     "NaN"
+    ]
+   ],
+   "audit": [
+    85,
+    [
+     36.95,
+     "acquire",
+     3,
+     "search",
+     14,
+     37.31959447069448
+    ],
+    [
+     37.05,
+     "inspect",
+     7,
+     "patrol",
+     null,
+     true,
+     1
+    ]
+   ],
+   "events": [
+    12,
+    [
+     40550,
+     1,
+     10,
+     "K9",
+     48,
+     29,
+     1
+    ],
+    [
+     38740,
+     3,
+     14,
+     "AUG",
+     -215,
+     105,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-1-1",
+  "seed": 43,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": "战败",
+  "rank": 18,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "spectate",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    171,
+    [
+     42.75,
+     76,
+     0,
+     -128.83,
+     53,
+     13,
+     12.398,
+     0.7722243905841523,
+     -0.00620429583967072,
+     0,
+     1,
+     1,
+     0
+    ],
+    [
+     42.75,
+     76,
+     0,
+     -128.83,
+     65,
+     13,
+     12.398,
+     0.7260267741858284,
+     -0.00618824870484136,
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   "controls": [
+    10,
+    [
+     "walk",
+     44.11,
+     [
+      76,
+      0,
+      -132
+     ]
+    ],
+    [
+     "walk",
+     43.01,
+     [
+      76,
+      0,
+      -132
+     ]
+    ]
+   ],
+   "audit": [
+    85,
+    [
+     36.95,
+     "acquire",
+     3,
+     "search",
+     14,
+     37.31959447069448
+    ],
+    [
+     37.05,
+     "inspect",
+     7,
+     "patrol",
+     null,
+     true,
+     1
+    ]
+   ],
+   "events": [
+    14,
+    [
+     44110,
+     0,
+     24,
+     "K9",
+     76,
+     -129,
+     1
+    ],
+    [
+     43010,
+     0,
+     24,
+     "K9",
+     76,
+     -129,
+     1
+    ]
+   ],
+   "inspections": [
+    14,
+    [
+     43.95,
+     30,
+     [
+      -86,
+      0,
+      -39.631999999999884
+     ],
+     "wild/L1/4/27",
+     true,
+     0,
+     14,
+     6,
+     12
+    ],
+    [
+     41.15,
+     3,
+     [
+      -216,
+      0,
+      112.92800000000008
+     ],
+     "area2/room2/L1/2",
+     true,
+     0,
+     1,
+     28,
+     35
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-2-0",
+  "seed": 73,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": null,
+  "rank": 31,
+  "dead": true,
+  "historicalDelta": [],
+  "firstOld": {},
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-2-1",
+  "seed": 73,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 5,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "rank",
+   "reason",
+   "spectate",
+   "summary",
+   "trace"
+  ],
+  "firstOld": {
+   "trace": [
+    1027,
+    [
+     256.76,
+     -120.01,
+     0,
+     -84.51,
+     95,
+     54,
+     8.994,
+     -1.3259059091489935,
+     -0.002531267772621948,
+     0,
+     1,
+     1,
+     "NaN"
+    ],
+    [
+     256.76,
+     -120.02,
+     0,
+     -85.22,
+     95,
+     50,
+     9.042,
+     0.02949351813035566,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    106,
+    [
+     "walk",
+     259.03,
+     [
+      -122,
+      0,
+      -88
+     ]
+    ],
+    [
+     "walk",
+     258.74,
+     [
+      -122,
+      0,
+      -88
+     ]
+    ]
+   ],
+   "audit": [
+    226,
+    [
+     85.4,
+     "acquire",
+     17,
+     "loot",
+     5,
+     85.61005688588813
+    ],
+    [
+     86.1,
+     "acquire",
+     17,
+     "loot",
+     5,
+     86.41606724979138
+    ]
+   ],
+   "events": [
+    20,
+    [
+     91950,
+     10,
+     23,
+     "AMR",
+     252,
+     54,
+     1
+    ],
+    [
+     89470,
+     12,
+     4,
+     "M249",
+     -183,
+     195,
+     1
+    ]
+   ],
+   "inspections": [
+    36,
+    [
+     87.35,
+     17,
+     [
+      131.50686900489222,
+      0,
+      -94.00054291425757
+     ],
+     "wild/L1/4/0",
+     true,
+     0,
+     14,
+     4,
+     32
+    ],
+    [
+     87.8,
+     17,
+     [
+      130,
+      0,
+      -94
+     ],
+     "wild/L1/4/0",
+     true,
+     0,
+     14,
+     5,
+     32
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-3-0",
+  "seed": 79,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    144,
+    [
+     36.01,
+     -2.85,
+     0,
+     214.93,
+     100,
+     16,
+     5.343,
+     0.7807094207713603,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     36.01,
+     -2.72,
+     0,
+     214.8,
+     100,
+     15,
+     5.36,
+     0.7807010160779996,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    4,
+    [
+     "walk",
+     38.62,
+     [
+      6,
+      0,
+      204
+     ]
+    ],
+    [
+     "walk",
+     38.54,
+     [
+      6,
+      0,
+      204
+     ]
+    ]
+   ],
+   "audit": [
+    52,
+    [
+     35.95,
+     "seek",
+     10,
+     "patrol",
+     "wild/L1/4/28",
+     "枪架"
+    ],
+    [
+     35.9,
+     "death",
+     20,
+     "loot",
+     "AUG",
+     0
+    ]
+   ],
+   "events": [
+    8,
+    [
+     35980,
+     20,
+     0,
+     "AUG",
+     -23,
+     190,
+     1
+    ],
+    [
+     35900,
+     20,
+     0,
+     "AUG",
+     -23,
+     189,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-3-1",
+  "seed": 79,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "胜利",
+  "rank": 1,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "dead",
+   "end",
+   "ending",
+   "events",
+   "inspections",
+   "intent",
+   "rank",
+   "reason",
+   "spectate",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    152,
+    [
+     38.01,
+     -10.76,
+     0,
+     191.98,
+     100,
+     10,
+     8.465,
+     2.8985834615315,
+     -0.004728221893663978,
+     0,
+     1,
+     1,
+     "NaN"
+    ],
+    [
+     38.01,
+     -10.75,
+     0,
+     191.98,
+     100,
+     9,
+     8.482,
+     1.57671079592403,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    14,
+    [
+     "walk",
+     38.6,
+     [
+      4,
+      0,
+      204
+     ]
+    ],
+    [
+     "walk",
+     38.51,
+     [
+      4,
+      0,
+      204
+     ]
+    ]
+   ],
+   "audit": [
+    55,
+    [
+     37.05,
+     "seek",
+     18,
+     "patrol",
+     "wild/L1/4/28",
+     "枪架"
+    ],
+    [
+     36.98,
+     "death",
+     30,
+     "search",
+     "ARX",
+     0
+    ]
+   ],
+   "events": [
+    8,
+    [
+     37560,
+     10,
+     6,
+     "K9",
+     30,
+     50,
+     1
+    ],
+    [
+     36980,
+     30,
+     0,
+     "ARX",
+     -8,
+     220,
+     1
+    ]
+   ],
+   "inspections": [
+    7,
+    [
+     42.85,
+     4,
+     [
+      27.95979797464463,
+      0,
+      78.04020202535537
+     ],
+     "area4/room4/L1/0",
+     true,
+     0,
+     2,
+     30,
+     33
+    ],
+    [
+     42.8,
+     4,
+     [
+      27.975406698293344,
+      0,
+      78.00048460913503
+     ],
+     "area4/room4/L1/0",
+     true,
+     0,
+     2,
+     30,
+     33
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-4-0",
+  "seed": 219,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "alive",
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    147,
+    [
+     36.76,
+     43.53,
+     0,
+     78,
+     100,
+     13,
+     6.007,
+     -2.2629064577980573,
+     -0.007921941016163288,
+     0,
+     1,
+     1,
+     "NaN"
+    ],
+    [
+     36.76,
+     43.56,
+     0,
+     78,
+     100,
+     13,
+     6.007,
+     1.5707963267948966,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    3,
+    [
+     "walk",
+     40.11,
+     [
+      68,
+      0,
+      68
+     ]
+    ],
+    [
+     "walk",
+     40.15,
+     [
+      68,
+      0,
+      68
+     ]
+    ]
+   ],
+   "audit": [
+    76,
+    [
+     36.55,
+     "seek",
+     15,
+     "patrol",
+     "area4/room4/L1/0",
+     "枪架"
+    ],
+    [
+     36.54,
+     "death",
+     28,
+     "search",
+     "AKM",
+     0
+    ]
+   ],
+   "events": [
+    10,
+    [
+     36720,
+     15,
+     0,
+     "AKM",
+     51,
+     87,
+     1
+    ],
+    [
+     36540,
+     28,
+     0,
+     "AKM",
+     31,
+     89,
+     1
+    ]
+   ],
+   "inspections": [
+    10,
+    null,
+    [
+     40.35,
+     20,
+     [
+      -164,
+      0,
+      206
+     ],
+     "area5/room5/L1/2",
+     true,
+     0,
+     8,
+     25,
+     27
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-4-1",
+  "seed": 219,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": "战败",
+  "rank": 10,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "deepLoot",
+   "end",
+   "events",
+   "fired",
+   "inspections",
+   "intent",
+   "rank",
+   "spectate",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    137,
+    [
+     34.25,
+     34.98,
+     0,
+     78,
+     100,
+     5,
+     6.143,
+     1.5707963267948966,
+     -0.12,
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     34.25,
+     34.85,
+     0,
+     78,
+     100,
+     6,
+     6.1259999999999994,
+     -1.6209788065136101,
+     -0.006753699344270022,
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   "controls": [
+    3,
+    [
+     "walk",
+     34.86,
+     [
+      38,
+      0,
+      76.7
+     ]
+    ],
+    [
+     "walk",
+     34.96,
+     [
+      38,
+      0,
+      76.7
+     ]
+    ]
+   ],
+   "audit": [
+    73,
+    [
+     34.16,
+     "death",
+     18,
+     "fight",
+     "AKM",
+     0
+    ],
+    [
+     34.2,
+     "acquire",
+     10,
+     "loot",
+     18,
+     34.60355983549207
+    ]
+   ],
+   "events": [
+    9,
+    [
+     34160,
+     18,
+     0,
+     "AKM",
+     17,
+     79,
+     1
+    ],
+    [
+     34260,
+     18,
+     0,
+     "AKM",
+     17,
+     79,
+     1
+    ]
+   ],
+   "inspections": [
+    5,
+    [
+     35.2,
+     21,
+     [
+      -216,
+      0,
+      110.54400000000021
+     ],
+     "area2/room2/L1/2",
+     true,
+     0,
+     6,
+     30,
+     31
+    ],
+    [
+     35.3,
+     21,
+     [
+      -216,
+      0,
+      110.99200000000022
+     ],
+     "area2/room2/L1/2",
+     true,
+     0,
+     6,
+     30,
+     31
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-5-0",
+  "seed": 1001,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    106,
+    [
+     26.51,
+     -141.89,
+     0,
+     213.95,
+     100,
+     4,
+     5.688000000000001,
+     0.7804222535595765,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     26.51,
+     -141.78,
+     0,
+     213.84,
+     100,
+     3,
+     5.705,
+     0.7804222524507677,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    4,
+    [
+     "walk",
+     28.26,
+     [
+      -136,
+      0,
+      206
+     ]
+    ],
+    [
+     "walk",
+     28.18,
+     [
+      -136,
+      0,
+      206
+     ]
+    ]
+   ],
+   "audit": [
+    59,
+    [
+     26.49,
+     "death",
+     1,
+     "loot",
+     "AUG",
+     0
+    ],
+    [
+     26.41,
+     "death",
+     1,
+     "loot",
+     "AUG",
+     0
+    ]
+   ],
+   "events": [
+    6,
+    [
+     26490,
+     1,
+     0,
+     "AUG",
+     -131,
+     205,
+     1
+    ],
+    [
+     26410,
+     1,
+     0,
+     "AUG",
+     -130,
+     204,
+     1
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-5-1",
+  "seed": 1001,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 12,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "rank",
+   "reason",
+   "spectate",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    108,
+    [
+     27.01,
+     -159.84,
+     0,
+     195.87,
+     100,
+     8,
+     8.59,
+     0.7778669650604936,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     27.01,
+     -160.25,
+     0,
+     196.28,
+     100,
+     11,
+     8.539,
+     1.840530325907513,
+     -0.004165645478712091,
+     0,
+     1,
+     1,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    13,
+    [
+     "walk",
+     27.49,
+     [
+      -150,
+      0,
+      194
+     ]
+    ],
+    [
+     "walk",
+     27.72,
+     [
+      -150,
+      0,
+      194
+     ]
+    ]
+   ],
+   "audit": [
+    58,
+    [
+     26.79,
+     "death",
+     1,
+     "fight",
+     "AUG",
+     0
+    ],
+    [
+     26.9,
+     "inspect",
+     24,
+     "patrol",
+     "wild/L1/4/32",
+     true,
+     0
+    ]
+   ],
+   "events": [
+    6,
+    [
+     26790,
+     1,
+     0,
+     "AUG",
+     -132,
+     205,
+     1
+    ],
+    [
+     27020,
+     1,
+     0,
+     "AUG",
+     -132,
+     204,
+     1
+    ]
+   ],
+   "inspections": [
+    6,
+    [
+     43.1,
+     4,
+     [
+      -100,
+      0,
+      44.23999999999997
+     ],
+     "wild/L1/4/17",
+     true,
+     0,
+     14,
+     0,
+     0
+    ],
+    [
+     40.75,
+     24,
+     [
+      -214,
+      0,
+      112
+     ],
+     "area2/room2/L1/2",
+     true,
+     0,
+     5,
+     30,
+     20
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-6-0",
+  "seed": 1002,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": null,
+  "rank": 32,
+  "dead": true,
+  "historicalDelta": [],
+  "firstOld": {},
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-6-1",
+  "seed": 1002,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   false,
+   false,
+   false
+  ],
+  "ending": "战败",
+  "rank": 32,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "summary"
+  ],
+  "firstOld": {
+   "audit": [
+    45,
+    [
+     25.7,
+     "seek",
+     30,
+     "patrol",
+     "area6/room6/L1/0",
+     "枪架"
+    ],
+    [
+     25.35,
+     "acquire",
+     30,
+     "loot",
+     10,
+     25.695966553121107
+    ]
+   ],
+   "events": [
+    8,
+    [
+     26620,
+     10,
+     30,
+     "K9",
+     -232,
+     -8,
+     1
+    ],
+    [
+     27730,
+     10,
+     30,
+     "K9",
+     -231,
+     -11,
+     1
+    ]
+   ],
+   "inspections": [
+    3,
+    [
+     32.7,
+     16,
+     [
+      -127.68503004522424,
+      0,
+      -134.29184107074795
+     ],
+     "area0/room0/L1/1",
+     true,
+     0,
+     6,
+     30,
+     23
+    ],
+    [
+     32.95,
+     16,
+     [
+      -126.89848693058921,
+      0,
+      -135.08918035161918
+     ],
+     "area0/room0/L1/1",
+     true,
+     0,
+     6,
+     30,
+     23
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-7-0",
+  "seed": 1003,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": null,
+  "rank": null,
+  "dead": false,
+  "historicalDelta": [
+   "alive",
+   "audit",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    198,
+    [
+     49.51,
+     232.55,
+     0,
+     86.06,
+     100,
+     9,
+     5.795999999999999,
+     -1.561461120780244,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     49.51,
+     232.32,
+     0,
+     86.06,
+     100,
+     8,
+     5.813,
+     -1.5614611203734445,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "audit": [
+    50,
+    [
+     30.1,
+     "acquire",
+     15,
+     "shelter",
+     25,
+     30.46146113920682
+    ],
+    [
+     30.49,
+     "death",
+     25,
+     "loot",
+     "K9",
+     8
+    ]
+   ],
+   "events": [
+    6,
+    [
+     32660,
+     15,
+     8,
+     "K9",
+     -164,
+     -140,
+     1
+    ],
+    [
+     32730,
+     10,
+     13,
+     "K9",
+     -61,
+     45,
+     1
+    ]
+   ],
+   "inspections": [
+    6,
+    [
+     36.8,
+     8,
+     [
+      -148,
+      0,
+      -123.79200000000003
+     ],
+     "area0/room0/L1/0",
+     false,
+     0,
+     14,
+     4,
+     0
+    ],
+    [
+     36.85,
+     18,
+     [
+      -214,
+      0,
+      160.9920000000007
+     ],
+     "wild/L1/4/1",
+     true,
+     0,
+     6,
+     30,
+     38
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ },
+ {
+  "sample": "32-7-1",
+  "seed": 1003,
+  "html": [
+   "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+   "1baa06c1295ffb8073f11bb56faa5161cc4b685453213abdf91327be0b7a2b1c",
+   "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b"
+  ],
+  "reached": [
+   true,
+   true,
+   true
+  ],
+  "ending": "战败",
+  "rank": 2,
+  "dead": true,
+  "historicalDelta": [
+   "audit",
+   "controls",
+   "end",
+   "events",
+   "inspections",
+   "intent",
+   "reason",
+   "summary",
+   "trace",
+   "transfer"
+  ],
+  "firstOld": {
+   "trace": [
+    218,
+    [
+     54.51,
+     252.97,
+     0,
+     62.75,
+     100,
+     26,
+     11.126999999999999,
+     -0.11005396617315664,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ],
+    [
+     54.51,
+     252.95,
+     0,
+     62.6,
+     100,
+     25,
+     11.144,
+     -0.11005523815397622,
+     -0.12,
+     1,
+     0,
+     0,
+     "NaN"
+    ]
+   ],
+   "controls": [
+    11,
+    [
+     "walk",
+     56.56,
+     [
+      244,
+      0,
+      54
+     ]
+    ],
+    [
+     "walk",
+     56.48,
+     [
+      244,
+      0,
+      54
+     ]
+    ]
+   ],
+   "audit": [
+    50,
+    [
+     30.1,
+     "acquire",
+     15,
+     "shelter",
+     25,
+     30.46146113920682
+    ],
+    [
+     30.49,
+     "death",
+     25,
+     "loot",
+     "K9",
+     8
+    ]
+   ],
+   "events": [
+    6,
+    [
+     32660,
+     15,
+     8,
+     "K9",
+     -164,
+     -140,
+     1
+    ],
+    [
+     32730,
+     10,
+     13,
+     "K9",
+     -61,
+     45,
+     1
+    ]
+   ],
+   "inspections": [
+    6,
+    [
+     36.8,
+     8,
+     [
+      -148,
+      0,
+      -123.79200000000003
+     ],
+     "area0/room0/L1/0",
+     false,
+     0,
+     14,
+     4,
+     0
+    ],
+    [
+     36.85,
+     18,
+     [
+      -214,
+      0,
+      160.9920000000007
+     ],
+     "wild/L1/4/1",
+     true,
+     0,
+     6,
+     30,
+     38
+    ]
+   ]
+  },
+  "rulesDelta": [],
+  "firstRules": {}
+ }
+]

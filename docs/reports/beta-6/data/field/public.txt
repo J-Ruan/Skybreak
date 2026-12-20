@@ -1,0 +1,1 @@
+zone [('wait', ['radio', 'route'], None), ('wait', ['radio'], None), ('wait', ['air'], None), ('closing', ['radio', 'close'], None), ('wait', ['radio', 'route'], None)]

@@ -1,0 +1,1 @@
+thin [('P5', ['shot', 'street', 'debris', 'street', 'through', 'street'], None), ('P17', ['shot', 'street', 'debris', 'street', 'through', 'street'], None), ('P36', ['shot', 'street', 'debris', 'street', 'through', 'street'], None)]

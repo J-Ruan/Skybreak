@@ -1,0 +1,5 @@
+hidden-1 [(None, ['shot', 'doorway'], None)]
+hidden1 [(None, ['shot', 'doorway'], None)]
+hiddenControl [(None, ['shot', 'doorway'], None)]
+0 1 original 1e-5 sample check True difference {'peak': 1.9185245037078857e-07, 'rms': [2.6424448934180537e-09, 3.5204095658520877e-09], 'mono': 2.2008974642773182e-09}
+1 2 original 1e-5 sample check False difference {'peak': 1.0395189747214317e-05, 'rms': [1.3156600531091183e-07, 1.317482629203763e-07], 'mono': 1.3162866707716603e-07}

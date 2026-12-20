@@ -1,0 +1,255 @@
+{
+  "tags": {
+    "skybreak-beta-1": "af0ad12eec01a61124dac563fccb4cce5c139f5a",
+    "skybreak-beta-1-5": "d431824bc981975e90b5abc7b16db95399abd2f8",
+    "skybreak-beta-2": "5bc9a5a44d885a922ceac9debc46fffcb99b8064",
+    "skybreak-handoff-beta-2": "4eabd089a3a9a870c7ecb99d7b5805230626eb7b",
+    "skybreak-test-1-2": "5065f875bdf3d2a1c52884ef83ac1150bb755ada",
+    "skybreak-test-3": "a297f53adb3e880c62fe2feb064138ebb89795c4",
+    "skybreak-test-3-5": "7b8e78b66d9d0a3d427d947de1d4b205d3fd68be",
+    "skybreak-test-4": "88657aaad2be5b12fb84a70789dcc8384c8dd02a",
+    "skybreak-test-5": "51dc89e96147cbf58aac7a4ae34f980b23691343",
+    "skybreak-test-6": "91f167c7f267fb16cee89998701abb59db33240c",
+    "skybreak-test-7": "b7154a3615a64c32074f41d151b73929087a3501",
+    "skybreak-test-8": "2ef517cb4b954b34be8ec9de4798f325ca026fd4",
+    "skybreak-test-9": "56148d3e2c772e86c6a7718c664d00441d3a526c"
+  },
+  "releases": {
+    "skybreak-beta-2": {
+      "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-beta-2",
+      "published_at": "2026-12-19T08:50:05Z",
+      "assets": []
+    },
+    "skybreak-test-3-5": {
+      "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-test-3-5",
+      "published_at": "2026-12-17T09:52:51Z",
+      "assets": []
+    },
+    "skybreak-test-3": {
+      "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-test-3",
+      "published_at": "2026-12-17T09:15:35Z",
+      "assets": []
+    },
+    "skybreak-test-1-2": {
+      "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-test-1-2",
+      "published_at": "2026-12-17T08:25:06Z",
+      "assets": []
+    }
+  },
+  "artifacts": {
+    "skybreak-beta-1": {
+      "hash": "af0ad12eec01a61124dac563fccb4cce5c139f5a",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "7e52bc6b0f713db0fcc0d5301113341be50afc41b537c538145a2a3f02c5d121",
+      "zip": "16ac42039f14878d6acbef2abb583d9a8159d4dfc36c50519bc93d6762820617",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-beta-1-5": {
+      "hash": "d431824bc981975e90b5abc7b16db95399abd2f8",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "f49b620a6a5885a3e663a23fca2488024c3b332b9b18e56fc1c053c6df2a009f",
+      "zip": "da97efbbf2743255332bbf30c84ffc132b232fd305d18c5b93995dc4a68dd026",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-beta-2": {
+      "hash": "5bc9a5a44d885a922ceac9debc46fffcb99b8064",
+      "path": "vector/Skybreak.html",
+      "release": {
+        "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-beta-2",
+        "published_at": "2026-12-19T08:50:05Z",
+        "assets": []
+      },
+      "html": "2d96634d7449136f62ca452125c38c3b84af7e50a6010d62923508e2d50e759a",
+      "zip": "0a2f41eef53984836f44bb6f5f5480af10bbb160759ea7a71d6784b64f055593",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-handoff-beta-2": {
+      "hash": "4eabd089a3a9a870c7ecb99d7b5805230626eb7b",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "374803ecd2eb0b996870359433aaed0ec5c9b71a08543f725f14a576c133239b",
+      "zip": "6148e5fdc824a9172d4e2d821a41a01a47fbbd4bacfd3aa45c698a7879b6afc0",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-1-2": {
+      "hash": "5065f875bdf3d2a1c52884ef83ac1150bb755ada",
+      "path": "vector/Skybreak.html",
+      "release": {
+        "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-test-1-2",
+        "published_at": "2026-12-17T08:25:06Z",
+        "assets": []
+      },
+      "html": "374803ecd2eb0b996870359433aaed0ec5c9b71a08543f725f14a576c133239b",
+      "zip": "6148e5fdc824a9172d4e2d821a41a01a47fbbd4bacfd3aa45c698a7879b6afc0",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-3": {
+      "hash": "a297f53adb3e880c62fe2feb064138ebb89795c4",
+      "path": "vector/Skybreak.html",
+      "release": {
+        "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-test-3",
+        "published_at": "2026-12-17T09:15:35Z",
+        "assets": []
+      },
+      "html": "3ee36baf77c5425b26b55d444eb956cab6997a559efc0a20da80b66b50ce4784",
+      "zip": "3035b0ad84a987ba82de3dfee6c2e4b6f1c9650dab969fc32c3f49fb51a52e02",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-3-5": {
+      "hash": "7b8e78b66d9d0a3d427d947de1d4b205d3fd68be",
+      "path": "vector/Skybreak.html",
+      "release": {
+        "url": "https://github.com/J-Ruan/test1/releases/tag/skybreak-test-3-5",
+        "published_at": "2026-12-17T09:52:51Z",
+        "assets": []
+      },
+      "html": "70b51d093515096ec9119ed64e28721763c30bfd29a58fd055927c0e222cd29f",
+      "zip": "8538fbb9b93fc51a9c01d4065561ee34188513270ad5a47af8c71dd70a36ce87",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-4": {
+      "hash": "88657aaad2be5b12fb84a70789dcc8384c8dd02a",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "6a35c7e327fda992cfc949438454b978cc425126435ead91064799c32a8169b5",
+      "zip": "54de5fd152dec1d43706287859570e7a69ab333a63ecdef9b99371eea30dc87b",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-5": {
+      "hash": "51dc89e96147cbf58aac7a4ae34f980b23691343",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "f0f9f83b42ea43339dd568bcb802a1b02da53dd732ca623847e89c55d1882fe1",
+      "zip": "48ccbabadb351c09f2066823c0316a381e2a0c62b80da2bc400dac3d16b84535",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-6": {
+      "hash": "91f167c7f267fb16cee89998701abb59db33240c",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "14c8d0cfed8caa2f83dc3088ec20970d3cc4a72433b285ddd3e156fac6d42937",
+      "zip": "b18bacfa1c0e18a4e1dfd4aa5799d40a8bf228d563ac20153c4c4482f15da88d",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-7": {
+      "hash": "b7154a3615a64c32074f41d151b73929087a3501",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "c7b8a4a436c3abba2c3ee0cf8a517786cfc8a22357a6e17ed2b4496ae0730825",
+      "zip": "0505862b96b03fdc0b55bf121c8e55d54a46869fec325850d5bcb6ebc0395650",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-8": {
+      "hash": "2ef517cb4b954b34be8ec9de4798f325ca026fd4",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "48f8c95a01115fb6471101ba678f955e7698117c182b5d0f24d6c53bd0a02b9c",
+      "zip": "4c0182a536e70566ae5caa1177a9054f7ee2dc234d274c7e879db426834c6705",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "skybreak-test-9": {
+      "hash": "56148d3e2c772e86c6a7718c664d00441d3a526c",
+      "path": "vector/Skybreak.html",
+      "release": null,
+      "html": "c8f0c43b297dfc3f298287332914eacde57357e7856730fb00518ff41cc45f95",
+      "zip": "3647cd21b08a00a82514f9e8d1273b3e1dde95af02a59b99c50bc99066a18651",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "main": {
+      "hash": "4278b5cba6ad0766e3fb4ba006fa4d8a19002bc5",
+      "path": "dist/Skybreak.html",
+      "release": null,
+      "html": "2d96634d7449136f62ca452125c38c3b84af7e50a6010d62923508e2d50e759a",
+      "zip": "0a2f41eef53984836f44bb6f5f5480af10bbb160759ea7a71d6784b64f055593",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "Beta 3": {
+      "hash": "2e6f6efdd6e4961a6f7fffb7e0f381059376fa1f",
+      "path": "dist/Skybreak.html",
+      "release": null,
+      "html": "b0faba4d803ce741fde014b9e9e0cd08d35b6a5e77237365377ee452d2113772",
+      "zip": "5695dd237599247dc7729362c5860270bd15ac57b2dd860e0b3adcef3139d324",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "Beta 4": {
+      "hash": "db843c7e35faf0baba6c2f1ec8efecb7c388d06a",
+      "path": "dist/Skybreak.html",
+      "release": null,
+      "html": "ae4f46ae5f4f18f435fe5d2adf84313d144367de820e06bdf6b135807d6b758b",
+      "zip": "7a75d6c0809d969e908376109cfd0fd25cac3ef58d7e83ac23ac6790755371b4",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "Beta 5": {
+      "hash": "987162c0a69b46d9ea33c7f862aa54385ca9b800",
+      "path": "dist/Skybreak.html",
+      "release": null,
+      "html": "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+      "zip": "21ab7f9dd33c0621a0a7a75caaa573911442337a917251166d31bdb02a46c05a",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    },
+    "Beta 6": {
+      "hash": "3cde4952dd7bd0c3f186496744ddf5cad5331904",
+      "path": "dist/Skybreak.html",
+      "release": null,
+      "html": "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b",
+      "zip": "361ce27c12d33e476346f64e071c57f2541381ef411bd5a31b7c22ad033e7ae0",
+      "files": [
+        "Skybreak.html"
+      ],
+      "same": true
+    }
+  }
+}

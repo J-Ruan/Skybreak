@@ -25,6 +25,64 @@ window.createRig = function createRig(){
   const rim=new T.DirectionalLight(0x98c7ff,.72);rim.position.set(-.6,.87,.55);
   const bounce=new T.PointLight(0x20dfff,.012,.32,1.8);
   scene.add(hemi,sun,rim);bounce.position.set(0,.172,-.025);unit.add(bounce);
+  // First-person rigid parts contain long strips of geometry behind the
+  // near plane and below the viewport. Test blocks in the part's local
+  // frustum, never a screen-size heuristic. The original index is still
+  // used for the armory, character clones and every other camera.
+  const clipMatrix=new T.Matrix4(),clipVolume=new T.Frustum();
+  function clipPanels(node){
+    const size=96;
+    let original,blocks,visible,filtered,changed,oldCount;
+    function prepareIndex(g){
+      original=g.index;
+      const a=original.array,pos=g.attributes.position;
+      const count=Math.ceil(a.length/size);
+      blocks=new Array(count);visible=new Uint8Array(count);
+      for(let i=0;i<count;i++){
+        const bounds=new T.Box3(),v=new T.Vector3(),end=min(a.length,(i+1)*size);
+        for(let t=i*size;t<end;t++)bounds.expandByPoint(v.fromBufferAttribute(pos,a[t]));
+        blocks[i]=bounds.expandByScalar(.0002)
+      }
+      filtered=new T.BufferAttribute(new a.constructor(a.length),1);
+      filtered.setUsage(T.DynamicDrawUsage);
+      changed=true
+    }
+    node.onBeforeRender=(renderer,world,cam,g,material)=>{
+      if(cam!==camera||material!==lite||!g.index||g.drawRange.start||g.drawRange.count!==Infinity)return;
+      if(original!==g.index)prepareIndex(g);
+      clipMatrix.multiplyMatrices(cam.matrixWorldInverse,node.matrixWorld).premultiply(cam.projectionMatrix);
+      clipVolume.setFromProjectionMatrix(clipMatrix);
+      let count=0;
+      for(let i=0;i<blocks.length;i++){
+        const keep=+clipVolume.intersectsBox(blocks[i]);
+        if(keep!==visible[i]){visible[i]=keep;changed=true}
+        count+=keep
+      }
+      if(count===blocks.length)return;
+      if(changed){
+        const a=original.array;
+        let start=-1,end=0;
+        for(let i=0;i<=blocks.length;i++){
+          if(visible[i]){
+            if(start<0)start=i*size
+          }else if(start>=0){
+            const stop=min(i*size,a.length);
+            filtered.array.set(a.subarray(start,stop),end);
+            end+=stop-start;start=-1
+          }
+        }
+        oldCount=end;changed=false;
+        if(end){
+          filtered.clearUpdateRanges();filtered.addUpdateRange(0,end);
+          filtered.needsUpdate=true
+        }
+      }
+      g.index=filtered;g.drawRange.count=oldCount
+    };
+    node.onAfterRender=(renderer,world,cam,g)=>{
+      if(filtered&&g.index===filtered){g.index=original;g.drawRange.count=Infinity}
+    }
+  }
   function mesh(parent,geo,material,x=0,y=0,z=0){
     const obj=remember(new T.Mesh(geo,material));obj.position.set(x,y,z);parent.add(obj);return obj
   }
@@ -151,7 +209,9 @@ window.createRig = function createRig(){
           geo.setAttribute('normal',new T.Float32BufferAttribute(b.normal,3))
         }
         geo.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));
-        geo.setIndex(b.idx);mesh(parent,geo,material);
+        geo.setIndex(b.idx);
+        const part=mesh(parent,geo,material);
+        if(material===metal&&b.idx.length>=3072)clipPanels(part);
       }
       batches.clear()
     }

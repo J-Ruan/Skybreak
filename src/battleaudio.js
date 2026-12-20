@@ -35,11 +35,15 @@ function battleMixer(engine,reports){
   }
   // Step through the existing padded 8 m bins. Never treat a floor
   // touching the emitter, or the struck face itself, as another wall.
+  // Scratch is owned by this synchronous grid walk. Event positions and
+  // path cache entries must never reference it.
+  let scratch;
   function ray(a,b){
-    const dir=b.clone().sub(a),d=dir.length();
+    scratch??={dir:a.clone(),origin:a.clone()};
+    const dir=scratch.dir.subVectors(b,a),d=dir.length();
     if(d<.12)return null;
     dir.multiplyScalar(1/d);
-    const o=a.clone().addScaledVector(dir,.043);
+    const o=scratch.origin.copy(a).addScaledVector(dir,.043);
     // indexBox includes a 4 m guard around each 8 m cell. Use the full
     // guaranteed segment, stopping just inside that guard. Only the audio
     // query uses this traversal. Lab geometry is already one flat list.
@@ -74,7 +78,7 @@ function battleMixer(engine,reports){
     const room=indoors(at),inside=ev.local?room:indoors(o);
     let kind=null,loss=0,open=0;
     if(!ev.local&&d>.12){
-      kind=ray(at,o);
+      life.queries++;kind=ray(at,o);
       loss=kind?(damp[kind]??.83):0;
       if(d<55||kind){
         // Short lateral apertures on both sides soften grazing intersections.
@@ -108,10 +112,33 @@ function battleMixer(engine,reports){
     const gain=(1-.18*back)*(1-.13*abs(up))*exp(-1.42*loss-.002*d*wet)/(1+d/(ev.quiet?5:9));
     return {d,pan:side*(.94-.21*loss),up,back,loss,kind,space,cutoff,gain}
   }
+  // Long frames can delay ended callbacks. A completed voice must not
+  // spend the live voice budget or compete with a later attack. Use only
+  // the audio clock and the actual, constant playbackRate of these sources.
+  const life={created:0,ended:0,retired:0,cut:0,panSaved:0,queries:0};
+  let firstEnd=Infinity;
+  function release(v,how){
+    if(!active.delete(v))return false;
+    life[how]++;
+    v.src.onended=null;
+    if(how==='cut')v.src.stop();
+    v.src.disconnect();v.filter.disconnect();v.vol.disconnect();
+    if(v.stereo&&!--v.stereo.refs){
+      v.stereo.pan.disconnect();
+      if(v.ev.stereo===v.stereo)v.ev.stereo=null
+    }
+    return true
+  }
+  function retire(now){
+    if(now<firstEnd)return;
+    firstEnd=Infinity;
+    for(const v of active){
+      if(now>=v.end)release(v,'retired');
+      else firstEnd=min(firstEnd,v.end)
+    }
+  }
   function kill(v,why){
-    if(!active.delete(v))return;
-    v.src.onended=null;v.src.stop();v.src.disconnect();v.vol.disconnect();v.pan?.disconnect();v.filter?.disconnect();
-    if(why)reason(v.ev,why)
+    if(release(v,'cut')&&why)reason(v.ev,why)
   }
   function schedule(t,now){
     if(anchor==null||t<previous||now-anchor-t>.04||anchor+t-now>.14)anchor=now+.003-t;
@@ -126,13 +153,22 @@ function battleMixer(engine,reports){
       else param.value=value;
       v[key]=value
     };
-    if(v.pan)update(v.pan.pan,clamp(pan+v.offset,-1,1),'balance');
+    const channel=v.stereo;
+    if(channel){
+      const value=clamp(pan+v.offset,-1,1);
+      if(channel.value!==value){
+        if(channel.value==null)channel.pan.pan.value=value;
+        else channel.pan.pan.setTargetAtTime(value,v.src.context.currentTime,.017);
+        channel.value=value
+      }
+    }
     update(v.filter.frequency,min(cutoff*v.brightness,v.src.context.sampleRate*.48),'frequency');
     update(v.vol.gain,v.level*gain,'amplitude');v.set=true
   }
   function voice(e,ev,pos,name,priority,level,rate=1,delay=0,offset=0,brightness=1){
     const {ctx,bank,fx}=e;
     if(!bank[name]||level<=0)return;
+    retire(ctx.currentTime);
     const rank=priority-pos.d*.28;
     if(active.size>=64){
       let victim;
@@ -141,16 +177,29 @@ function battleMixer(engine,reports){
       kill(victim,'replace-'+victim.name)
     }
     const src=ctx.createBufferSource(),vol=ctx.createGain();
-    const pan=ctx.createStereoPanner?.(),filter=ctx.createBiquadFilter();
+    const filter=ctx.createBiquadFilter();
     filter.type='lowpass';filter.Q.value=-1;
     src.buffer=bank[name];src.playbackRate.value=rate;
     src.connect(filter);filter.connect(vol);
-    if(pan){vol.connect(pan);pan.connect(fx)}else vol.connect(fx);
+    // A footfall's layers can share the same stereo output. No sharing
+    // of filters or envelopes, no mixing of different events or offsets.
+    let stereo=ev.stereo;
+    if(stereo&&stereo.offset===offset)life.panSaved++;
+    else if(ctx.createStereoPanner){
+      stereo={offset,pan:ctx.createStereoPanner(),refs:0};
+      stereo.pan.connect(fx);
+      if(!ev.stereo)ev.stereo=stereo
+    }else stereo=null;
+    if(stereo){vol.connect(stereo.pan);stereo.refs++}else vol.connect(fx);
     const at=ev.when+delay;
-    const v={ev,name,rank,level,offset,brightness,src,pan,vol,filter,at};
-    point(v,pos);active.add(v);peak=max(peak,active.size);
-    src.onended=()=>{if(active.delete(v)){src.disconnect();vol.disconnect();filter.disconnect();pan?.disconnect()}};
+    const v={ev,name,rank,level,offset,brightness,src,stereo,vol,filter,at};
+    point(v,pos);active.add(v);peak=max(peak,active.size);life.created++;
+    src.onended=()=>release(v,'ended');
     src.start(at);
+    // Leave two render quanta for the audio thread. Never truncate the
+    // scheduled tail of a slow, delayed or pitch-shifted source.
+    v.end=max(at,ctx.currentTime)+src.buffer.duration/src.playbackRate.value+256/ctx.sampleRate;
+    firstEnd=min(firstEnd,v.end);
     log('voice',ev,{at,name,level,rate,rank,active:active.size})
   }
   function start(ev){
@@ -334,13 +383,14 @@ function battleMixer(engine,reports){
   }
   function cut(){
     for(const v of active)kill(v,'stop');
-    anchor=previous=null;recent.clear();walk=new WeakMap()
+    firstEnd=Infinity;anchor=previous=null;recent.clear();walk=new WeakMap()
   }
   function reset(){cut();stopRadio();history.clear();sequence=0;takes.fill(0)}
   function update(){
     const e=engine(),ctx=e.ctx;
     if(caption||queue.length)advanceRadio(e);
     if(!online(ctx)){if(active.size)cut();return}
+    retire(ctx.currentTime);
     if(!active.size)return;
     const ear=listener(),now=ctx.currentTime;
     let far=3;
@@ -363,7 +413,7 @@ function battleMixer(engine,reports){
   function stats(){
     const e=engine();
     return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
-      cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
+      life:{...life},cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
   return {releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
     subtitle:()=>caption&&caption.until>s.time?caption.text:'',

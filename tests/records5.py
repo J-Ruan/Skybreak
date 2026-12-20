@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter
 import hashlib,json,sys,re
 d=Path(sys.argv[1]);root=Path(__file__).resolve().parents[1]
-html=hashlib.sha256((root/'dist/Skybreak.html').read_bytes()).hexdigest()
+html=hashlib.sha256((Path(sys.argv[2]) if len(sys.argv)>2 else root/'dist/Skybreak.html').read_bytes()).hexdigest()
 print("""# 连续输入逐局记录
 
 落地即在预先标出的起步架按 F，首枪就绪按按下与抬起两个 10 ms 仿真步计，均为 0.02 秒，不推断真人搜枪速度。首遇是控制器在 50 米内首次看清并尝试瞄准目标的局内秒数，可能晚于首段。发数含试射。件数合计来自每次拾取结果提示，含合堆，护甲为深搜后耐久。耗时从着陆到转移段结束。余秒按到首缩的时间计算。HP、重量、弹匣和备弹均在转移段末采集。距离和时间含交战停留。

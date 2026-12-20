@@ -11,12 +11,16 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def table(p):
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.reader(f))
 def git(*args):return subprocess.check_output(['git',*args],cwd=root)
-game='a79515d1334197b15a7d2b81a7dffe594d262d9a'
+game='538f08cfdab88518eee10c7c937612db2ad00f86'
+logic='a79515d1334197b15a7d2b81a7dffe594d262d9a'
 stage='5f68415cd54069e070599b441463516150e84c15'
 before='db843c7e35faf0baba6c2f1ec8efecb7c388d06a'
 build=root/'dist/Skybreak.html'
 html=sha(build)
-assert html=='ffcc44f65872f6ce6f8cebdd1cb19247dd11fcb4d65f7e87ee053725e07ed468'
+assert html=='3cc181b718ff5dd32241b539ec8503431adf59388d935a02dc95a94b99318e70'
+logic_sha='ffcc44f65872f6ce6f8cebdd1cb19247dd11fcb4d65f7e87ee053725e07ed468'
+assert hashlib.sha256(git('show',logic+':dist/Skybreak.html')).hexdigest()==logic_sha
+assert set(git('diff','--name-only',logic,game,'--','src','assets','build.py').decode().splitlines())=={'src/atlas9.js','src/world.js','src/breakables.js','src/districts.js'}
 subprocess.run([sys.executable,'tests/verify.py'],cwd=root,check=True)
 assert not git('diff',game,'--','src','assets','build.py','dist')
 assert git('show',game+':dist/Skybreak.html')==build.read_bytes()
@@ -27,17 +31,17 @@ for name in ['boundary','sidearm','survey']:
 old=(kit/'baseline/game.sha256').read_text().split()[0]
 assert hashlib.sha256(git('show',before+':dist/Skybreak.html')).hexdigest()==old
 for name in ['boundary','sidearm','range','retake','rounds','rules','edge','matches','active','extra','trace']:
- assert read(d/'core'/(name+'.json'))['html']==html,name
-assert read(d/'core/shooting.json')['html_sha256']==html
+ assert read(d/'core'/(name+'.json'))['html']==logic_sha,name
+assert read(d/'core/shooting.json')['html_sha256']==logic_sha
 assert [x['loss'] for x in read(d/'core/range.json')['cases']]==[0,0,1,2,4]
 assert len(read(d/'core/retake.json')['cases'])==96 and len(read(d/'core/rounds.json')['matches'])==8
 assert len(read(d/'core/active.json')['matches'])==4
 assert all(x['mode']==x['gunId']==14 and x['debit']==x['flights']==1 for x in read(d/'core/sidearm.json')['cases'])
 assert [x['after']['total'] for x in read(d/'core/boundary.json')['cargo']]==[201,201]
 for name in ['proof','bounds','port','routes','window','summary','lifetime','contact','power','audio']:
- assert read(d/(name+'.json'))['html']==html,name
+ assert read(d/(name+'.json'))['html']==(html if name in ('lifetime','audio') else logic_sha),name
 # This test measures interrupted trips without forcing a win or the same AI trajectory.
-for tag,expected in [('before','df09a9709ec7969a6068aed942ac50f67631107245ec3c36047f178f1cc3331d'),('after',html)]:
+for tag,expected in [('before','df09a9709ec7969a6068aed942ac50f67631107245ec3c36047f178f1cc3331d'),('after',logic_sha)]:
  log=read(d/f'rotation/{tag}.json')
  assert log['html']==expected and len(log['runs'])==4
  assert {(x['n'],x['seed']) for x in log['runs']}=={(n,k) for n in [16,32] for k in [43,1003]}
@@ -72,7 +76,7 @@ for mode in ['royale','raid','team']:
 grid=read(d/'waypoint.json')
 assert grid['base']==stage and grid['runs']==grid['through']+grid['empty']==864 and grid['allWaypointsIdentical']
 p,q=[read(d/f'paths-final/{name}.json') for name in ['before','after']]
-assert p['html']==hashlib.sha256(git('show',stage+':dist/Skybreak.html')).hexdigest() and q['html']==html
+assert p['html']==hashlib.sha256(git('show',stage+':dist/Skybreak.html')).hexdigest() and q['html']==logic_sha
 assert p['views']==q['views'] and p['end']==q['end']
 for side in [p,q]:
  assert len(side['queries'])==140 and sum(not a['length'] for a in side['queries'])==11
@@ -83,24 +87,44 @@ assert sum(x['hasTask'] and x['exit']=='撤离成功' and x['before']==x['after'
 for number in [16,32]:
  for seed in [41,43,73,79,219,*range(1001,1026),2947,3389,6491,8507]:
   x=read(d/f'generated/{seed}-{number}.json')
-  assert x['html']==html and x['repeat'] and not x['fail'] and len(x['proof'])==67
+  assert x['html']==logic_sha and x['repeat'] and not x['fail'] and len(x['proof'])==67
  for i in range(8):
   a,b=[read(d/f'survive/{number}-{i}-{j}.json') for j in [0,1]]
   assert a['flight']==b['flight'] and a['seed']==b['seed'] and b['ending'] and b['rank']
-  for v in a,b:assert v['html']==html and v['first']['gun'] and v['transfer']['shots']
+  for v in a,b:assert v['html']==logic_sha and v['first']['gun'] and v['transfer']['shots']
 assert len(read(d/'routes.json')['runs'])==24
 for tag,expected in [('before',old),('after',html)]:
  for name in ['data','log']:assert read(r/f'film/{tag}-{name}.json')['html']==expected
- assert read(d/f'review/paired/{tag}.json')['html']==expected
-for name in ['surfaces','rays']:assert read(r/f'views/{name}.json')['html']==html
+ assert read(d/f'review/paired/{tag}.json')['html']==(old if tag=='before' else logic_sha)
+assert read(r/'views/surfaces.json')['html']==html
+assert read(r/'views/rays.json')['html']==logic_sha
+clip=d/'render'
+assert read(clip/'boundary.json')['html']==read(clip/'sidearm.json')['html']==read(clip/'matches.json')['html']==html
+assert read(clip/'paths/after.json')['html']==html
+assert read(d/'fallback.json')['html']==html
+traced=read(clip/'programs.json')
+assert traced==read(clip/'witness.json') and traced['html']==html and len(traced['rows'])==150
+assert [i for i,r in enumerate(traced['rows'][30:],1) if r['first']]==[26,34,72]
+for name in ['before','after']:
+ a=read(clip/f'paths/{name}.json')
+ for query in a['queries']:del query['ms']
+ assert a['queries']==q['queries'] and a['end']==q['end'] and a['views']==q['views']
+check=read(clip/'pixels.json')
+assert check['before']['html']==logic_sha and check['after']['html']==html
+assert len(check['after']['views'])==19
+for name,y in check['after']['views'].items():
+ x=check['before']['views'][name]
+ assert y['changedPixels']==0 and x['sha256']==y['sha256']
+ assert x['triangles']>=y['triangles'] and x['rotation']==y['rotation'] and x['eye']==y['eye']
+assert 'ERR_BLOCKED_BY_ADMINISTRATOR' in (clip/'local.txt').read_text()
 arrivals=set()
 for name,count in [('survive',32),('extra',14),('repeat-1101',6),('repeat-1201',6),('cross-1301',4),('cross-1401',4)]:
  files=list((d/name).glob('*.json'))
- assert len(files)==count and all(read(f)['html']==html for f in files)
+ assert len(files)==count and all(read(f)['html']==logic_sha for f in files)
  arrivals.update(f.name for f in files if read(f)['moved'])
  if name=='survive':assert len(arrivals)==24
 assert arrivals=={f'{n}-{i}-{j}.json' for n in (16,32) for i in range(8) for j in (0,1)}
-for name in ['core/status','review/more','final/status','final/other','final/more','final/extras']:
+for name in ['core/status','review/more','final/status','final/other','final/more','final/extras','render/status']:
  for line in (d/(name+'.txt')).read_text().splitlines():
   label,status=line.split()
   assert status==('1' if label=='local' else '0'),(name,line)
@@ -124,7 +148,7 @@ for p in r.glob('*.md'):
   if not dest.startswith(('https:','#')):assert (p.parent/dest).exists(),(p,dest)
 for label in ['range','team','royale','opening','defuse','town','bridge','raid']:
  pairs=sorted((r/'cost').glob(label+'-*.json'))
- assert len(pairs) in (1,3) and (label!='opening' or len(pairs)==3)
+ assert len(pairs) in (1,3) and (label not in ['royale','raid','opening'] or len(pairs)==3)
  for pair in pairs:
   sample=read(pair)
   if pair.stem.endswith('-0') and any(sample['after'][metric]>sample['before'][metric]*limit for metric,limit in [('median',1.05),('p95',1.10)]):assert len(pairs)==3

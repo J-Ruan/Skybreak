@@ -3,11 +3,19 @@ from rig8 import rig
 from pathlib import Path
 import sys,statistics,json,hashlib
 base,trial,out=map(Path,sys.argv[1:4])
-out.mkdir(parents=True)
 args=sys.argv[4:]
 extra='--supplement' in args
 if extra:args.remove('--supplement')
+# Optional confirmation after a recorded three-pair budget failure.
+confirm='--confirm' in args
+if confirm:args.remove('--confirm')
 modes=args or ['range','team','defuse','royale','opening','town','bridge','raid']
+# Allow disjoint scene batches to share an archive. Never replace a pair.
+out.mkdir(parents=True,exist_ok=True)
+for mode in modes:
+ for i in range(int(extra),3):
+  dest=out/f'{mode}-{i}.json'
+  if dest.exists():raise FileExistsError(dest)
 def run(path,mode):
  with rig((480,270),source=path,auto=False) as (page,js,_):
   page.add_init_script("let rng=41;Math.random=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296);")
@@ -101,4 +109,4 @@ for mode in modes:
    (out/f'{mode}-{i}.json').write_text(json.dumps(pair))
   a,b=pair['before'],pair['after']
   assert all(a[k]==b[k] for k in ('quality','players','width','height','renderer','browser'))
-  if mode!='opening' and i==0 and b['median']<=a['median']*1.05 and b['p95']<=a['p95']*1.10:break
+  if not confirm and mode!='opening' and i==0 and b['median']<=a['median']*1.05 and b['p95']<=a['p95']*1.10:break

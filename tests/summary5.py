@@ -4,7 +4,8 @@ from collections import Counter
 import itertools,math,json,sys,hashlib,statistics
 from rig8 import root
 folder=Path(sys.argv[1])
-sha=hashlib.sha256((root/'Skybreak.html').read_bytes()).hexdigest()
+# A fresh sample must match its own HTML. Pass the gameplay revision to recheck the archived input matrix.
+sha=hashlib.sha256((Path(sys.argv[2]) if len(sys.argv)>2 else root/'Skybreak.html').read_bytes()).hexdigest()
 def load(name):
  a=[json.loads(p.read_text()) for p in sorted((folder/name).glob('*.json'))]
  assert a and all(r['html']==sha for r in a),name

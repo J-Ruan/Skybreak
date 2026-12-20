@@ -1,0 +1,7 @@
+relay 16
+sounds 6
+pressure 16
+sidearms 15
+bag 9
+transfer 4
+touch 1

@@ -1,6 +1,6 @@
 # 如何复验 Beta 5
 
-在完整检出的本次 review 上运行，先准备 [开发依赖](../../development/README.md) 及旧档回归所用的两个历史标签。全部浏览器测试在临时档案运行。对照基线只从 db843c7 提取，当前游戏从 dist 加载。快速校验只读随包记录，不替代重新运行对局。
+在完整检出的本次 review 上运行，先准备 [开发依赖](../../development/README.md) 及旧档回归所用的两个历史标签。全部浏览器测试在临时档案运行。第四轮对照基线从 db843c7 提取，最后一次寻路修订另与 5f68415 比较，当前游戏从 dist 加载。快速校验只读随包记录，不替代重新运行对局。
 
 ```bash
 set -eu
@@ -35,6 +35,10 @@ for offset in 1101 1201
 do
   python tests/survive5.py "$T/data/repeat-$offset" --pairs "$offset"
 done
+for offset in 1301 1401
+do
+  python tests/survive5.py "$T/data/cross-$offset" --crosscheck "$offset"
+done
 python tests/routes5.py "$T/roads"
 cp "$T/roads/routes.json" "$T/data"
 python tests/window5.py "$T/data/window.json"
@@ -43,6 +47,7 @@ python tests/records5.py "$T/data" >"$T/RUNS.md"
 python tests/map5.py "$T"
 python tests/bounds5.py "$T/bounds"
 python tests/contact5.py "$T/contact"
+python tests/interrupt5.py "$T/decisions.json"
 python tests/port5.py "$T/port"
 python tests/port5.py "$T/power" --power
 python tests/surfaces5.py "$T/views"
@@ -51,7 +56,12 @@ python tests/rays5.py "$T/rays.json"
 python tests/lifetime5.py "$T/life"
 python tests/lifetime5.py "$T/withsound" --audio
 python tests/paths5.py "$T/paths" "$T/before.html"
+git show 5f68415cd54069e070599b441463516150e84c15:dist/Skybreak.html >"$T/preflight.html"
+python tests/paths5.py "$T/paths-final" "$T/preflight.html"
+node tests/route_equivalence5.js >"$T/waypoint.json"
 ```
+
+导出供浏览器和其他 JSON 读取器复核时，使用 `python tests/strict5.py "$T/data" "$T/close/proof.json"`。仅为 JavaScript 未初始化输入、空任务剩余时间等产生的 NaN、Infinity 和 -Infinity 加字符串引号。有限数值、键名、帧数和时间戳保留原文。原件和历史失败样本仍按原始 Python 记录保存。最终包轨迹、规则、边界和影片日志均已执行此转换。
 
 ## 性能与录制
 

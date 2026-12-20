@@ -11,11 +11,12 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def table(p):
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.reader(f))
 def git(*args):return subprocess.check_output(['git',*args],cwd=root)
-game='5f68415cd54069e070599b441463516150e84c15'
+game='a79515d1334197b15a7d2b81a7dffe594d262d9a'
+stage='5f68415cd54069e070599b441463516150e84c15'
 before='db843c7e35faf0baba6c2f1ec8efecb7c388d06a'
 build=root/'dist/Skybreak.html'
 html=sha(build)
-assert html=='6a9510dc91d5551d471888054a2a2cf64a36bd9eaea6a32a75e85ad6532cbdee'
+assert html=='ffcc44f65872f6ce6f8cebdd1cb19247dd11fcb4d65f7e87ee053725e07ed468'
 subprocess.run([sys.executable,'tests/verify.py'],cwd=root,check=True)
 assert not git('diff',game,'--','src','assets','build.py','dist')
 assert git('show',game+':dist/Skybreak.html')==build.read_bytes()
@@ -35,6 +36,18 @@ assert all(x['mode']==x['gunId']==14 and x['debit']==x['flights']==1 for x in re
 assert [x['after']['total'] for x in read(d/'core/boundary.json')['cargo']]==[201,201]
 for name in ['proof','bounds','port','routes','window','summary','lifetime','contact','power','audio']:
  assert read(d/(name+'.json'))['html']==html,name
+# This test measures interrupted trips without forcing a win or the same AI trajectory.
+for tag,expected in [('before','df09a9709ec7969a6068aed942ac50f67631107245ec3c36047f178f1cc3331d'),('after',html)]:
+ log=read(d/f'rotation/{tag}.json')
+ assert log['html']==expected and len(log['runs'])==4
+ assert {(x['n'],x['seed']) for x in log['runs']}=={(n,k) for n in [16,32] for k in [43,1003]}
+ rows=[t for x in log['runs'] for t in x['decisions']]
+ counts=Counter(t['details'][1] for t in rows if t['event']=='interrupt')
+ assert counts['zone']==(310 if tag=='before' else 1) and counts['contact']>0
+ assert sum(t['event']=='inspect' and bool(t['details'][1]) for t in rows)==(108 if tag=='before' else 125)
+for line in (r/'film/SHA256SUMS').read_text().splitlines():
+ digest,name=line.split()
+ assert sha(r/'film'/name)==digest
 proof=read(d/'proof.json')
 assert [len(proof[k]) for k in ['relay','sounds','sidearms','pressure']]==[16,6,15,16]
 for name in ['lifetime','audio']:
@@ -49,7 +62,22 @@ for n in (16,32):
   _,a,b,c=row['pair']
   assert a['before']==b['before']==c['before'] and a['items']!=b['items']
   assert all(x['before']['generation'][0]==x['before']['generation'][1] for x in row['pair'])
-assert len(read(r/'film/transit.json')['shots'])==106
+transit=read(r/'film/transit.json')
+assert transit['html']==html and len(transit['shots'])==106
+fallback=read(d/'fallback.json')
+assert fallback['html']==html
+for mode in ['royale','raid','team']:
+ version,error,lost,state,calls=fallback[mode]
+ assert version.startswith('WebGL 1.') and error==0 and not lost and state=='play' and calls>0
+grid=read(d/'waypoint.json')
+assert grid['base']==stage and grid['runs']==grid['through']+grid['empty']==864 and grid['allWaypointsIdentical']
+p,q=[read(d/f'paths-final/{name}.json') for name in ['before','after']]
+assert p['html']==hashlib.sha256(git('show',stage+':dist/Skybreak.html')).hexdigest() and q['html']==html
+assert p['views']==q['views'] and p['end']==q['end']
+for side in [p,q]:
+ assert len(side['queries'])==140 and sum(not a['length'] for a in side['queries'])==11
+ for a in side['queries']:del a['ms']
+assert p['queries']==q['queries']
 assert len(read(d/'port.json')['draws'])==21
 assert sum(x['hasTask'] and x['exit']=='撤离成功' and x['before']==x['after'] for x in read(d/'port.json')['active'])==12
 for number in [16,32]:
@@ -64,7 +92,19 @@ assert len(read(d/'routes.json')['runs'])==24
 for tag,expected in [('before',old),('after',html)]:
  for name in ['data','log']:assert read(r/f'film/{tag}-{name}.json')['html']==expected
  assert read(d/f'review/paired/{tag}.json')['html']==expected
-assert read(r/'views/surfaces.json')['html']==html
+for name in ['surfaces','rays']:assert read(r/f'views/{name}.json')['html']==html
+arrivals=set()
+for name,count in [('survive',32),('extra',14),('repeat-1101',6),('repeat-1201',6),('cross-1301',4),('cross-1401',4)]:
+ files=list((d/name).glob('*.json'))
+ assert len(files)==count and all(read(f)['html']==html for f in files)
+ arrivals.update(f.name for f in files if read(f)['moved'])
+ if name=='survive':assert len(arrivals)==24
+assert arrivals=={f'{n}-{i}-{j}.json' for n in (16,32) for i in range(8) for j in (0,1)}
+for name in ['core/status','review/more','final/status','final/other','final/more','final/extras']:
+ for line in (d/(name+'.txt')).read_text().splitlines():
+  label,status=line.split()
+  assert status==('1' if label=='local' else '0'),(name,line)
+assert 'ERR_BLOCKED_BY_ADMINISTRATOR' in (d/'review/zip-local.txt').read_text()
 for line in (r/'remote.txt').read_text().splitlines()[:2]:
  h,name=line.split()
  assert sha(root/'dist'/name)==h
@@ -87,6 +127,7 @@ for label in ['range','team','royale','opening','defuse','town','bridge','raid']
  assert len(pairs) in (1,3) and (label!='opening' or len(pairs)==3)
  for pair in pairs:
   sample=read(pair)
+  if pair.stem.endswith('-0') and any(sample['after'][metric]>sample['before'][metric]*limit for metric,limit in [('median',1.05),('p95',1.10)]):assert len(pairs)==3
   for tag,expected in [('before',old),('after',html)]:
    assert sample[tag]['html']==expected and len(sample[tag]['rows'])==150
 print('PASS original, release, traces, sample counts, offline archive, evidence paths and game revisions')

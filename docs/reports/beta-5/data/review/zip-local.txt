@@ -1,6 +1,6 @@
-offline origin file:///tmp/tmp_nalfk7n/Skybreak.html
+offline origin file:///tmp/tmpvwrparu1/Skybreak.html
 Traceback (most recent call last):
-  File "/workspace/b5/tests/test_file9.py", line 21, in <module>
+  File "/workspace/b5/test-output/zone/tests/test_file9.py", line 21, in <module>
     t.goto(url);t.wait_for_selector('#enterGame')
     ^^^^^^^^^^^
   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9875, in goto
@@ -18,6 +18,6 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmp_nalfk7n/Skybreak.html
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///tmp/tmpvwrparu1/Skybreak.html
 Call log:
-  - navigating to "file:///tmp/tmp_nalfk7n/Skybreak.html", waiting until "load"
+  - navigating to "file:///tmp/tmpvwrparu1/Skybreak.html", waiting until "load"

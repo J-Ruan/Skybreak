@@ -8,7 +8,9 @@
 
 [逐项验收](checklist.csv) · [性能和原始帧](COST.md) · [连续清场与堆占用](STABILITY.md) · [复跑命令](RETEST.md) · [干净构建](clean.txt)
 
-**修订已可试玩**　[进圈折返及四场对照](ROTATION.md) 绑定 a79515d。[上一轮完整归档](https://github.com/J-Ruan/test1/tree/6b7d8ddb6306119025bbd5cb6ed8e8ff7ed7c0ff/docs/reports/beta-5) 绑定 5f68415。[上一包四段实录](https://github.com/J-Ruan/test1/blob/d8cc235546016f73333fd6a5e53b6f054f6902f3/docs/reports/beta-5/FILM.md) 绑定 f7f4041。四段录像、群岛、港区、逐局记录、爆破和双档数据已更新至 a79515d。其余回归、验收表和性能待补交。
+**玩法评审包**　游戏、四段实录、主样本、功能回归和同机性能绑定 a79515d。测试环境为 Linux Chromium 和 SwiftShader，主动操作由脚本驱动。20 对对照中，群岛 P95 增幅 13.57%、十人开局中位增幅 8.75%、港区多层中位增幅 5.53% 超预算。B5-69 记为失败，后续修订另测。实体手机、独显、文件协议直开分别列为待补验。没有真人手感、听感和真机帧率结论。
+
+[进圈折返与四场对照](ROTATION.md) · [过桥寻路和 WebGL 1 复核](REPAIR.md) · [最终脚本记录](data/final) · [旧件同机位影像](FILM.md)
 
 ## 如何试玩
 
@@ -28,6 +30,9 @@
 |[163eadd](https://github.com/J-Ruan/test1/commit/163eadd8b18d403da8101a72fbdbe8459b97fdb2)|补全跨区掩护、室内装置和落点分布，发现碎窗残留碰撞导致 AI 重复卡住|
 |[5f68415](https://github.com/J-Ruan/test1/commit/5f68415cd54069e070599b441463516150e84c15)|导航纳入破窗后仍然存在的窗台和立柱。第一版完整候选，追加 WebGL 1 检查发现错误|
 |[1148f2d](https://github.com/J-Ruan/test1/commit/1148f2dca8eeae0295969b1351b09db1fd306a9a) · [f2094ae](https://github.com/J-Ruan/test1/commit/f2094aeb0171731eaf73d5e436041594f1eb5219)|实机影片、布点、逐局输入、材质记录与回归。另见 6b7d8dd 的上一包归档|
+|[6b7d8dd](https://github.com/J-Ruan/test1/tree/6b7d8ddb6306119025bbd5cb6ed8e8ff7ed7c0ff/docs/reports/beta-5)|5f68415 全部旧表、首轮性能和 WebGL 1 失败记录。不能作为最终性能|
+|[f7f4041](https://github.com/J-Ruan/test1/commit/f7f40417c03578586f4bf712d5be5afa0f11ed7b) · [d8cc235](https://github.com/J-Ruan/test1/tree/d8cc235546016f73333fd6a5e53b6f054f6902f3/docs/reports/beta-5/film)|修复过桥无路查询和旧版 WebGL。该版本 [32 次输入](data/trials/pre-rotation) 中 16 场打到结算，2 胜 14 负。另一个已归档的 5f68415 补测目录为 data/recheck|
+|[a79515d](https://github.com/J-Ruan/test1/commit/a79515d1334197b15a7d2b81a7dffe594d262d9a) · [624c247](https://github.com/J-Ruan/test1/commit/624c247220e1f0b39e31d9cb70799f79854a97fa)|修复进入公告圈后回头找同一箱的行为，先提供可玩包和固定下载。最终主样本重新采集|
 
 HTML 12,162,725 字节，比原件多 18,988 字节。ZIP 7,925,147 字节，比原件多 7,444 字节。固定游戏提交已从 GitHub 下载 HTML 与 ZIP，解压后逐字节比对。源树 git archive 干净重建也相同。
 
@@ -43,6 +48,11 @@ b82079785933500a5a26e4430b8b06174d384b3cb24bdeb8138d282c4064a75b  Skybreak.zip
 - **黑潮港**　加入与当前部署、任务物、条件站和背包同步的路线选择。任务奖励和经济规则未变。12 条轻重装脚本路线全部带任务品撤离，6 次常开、6 次条件。三合约经电力站另补 3 次，均成功。练习收益不入库。中途恢复、放弃、保险、溢出和重复结算另用受控账本实测。
 - **回归**　[核心脚本退出码](data/core/status.txt)、[分阶段回归](data/review/more.txt)、[六模式各两轮和十次仓库循环](data/review/modes.txt)、[经典换弹 24,060 个姿势](data/review/compare.txt)、[旧档](data/review/test_upgrade_b15.txt)。五组靶场损血仍为 0/0/1/2/4。低墙、八方向、原入口、基地、装备和静音等另留单项记录。结果区分历史资料、受控布置、脚本输入实跑、无输入模拟和设备待验，无真人操作或听感评分。
 - **画面与物理**　[晴雨室内外](views) 和 [正反向射击](views/surfaces.json) 使用受控场景。关门挡弹，开门畅通。玻璃先穿过并破碎，木板首发停弹，拆除后射线通过。台阶 0.40 米水平射线恰在踏面边界，首交约 2.645 米，有重力的 AKM 弹丸先碰前一阶，约 2.22 米。反向起点贴入结构且距离为零的两条记录不算有效反向证据。上层晴天浅色楼板偏亮。桥面本次取样未见原地面白线闪烁，未覆盖所有视角和驱动。
+
+## 复测记录
+
+- [上一包点击超时](data/trials/pre-rotation/arcade-timeout.txt) 发生在并行运行多个浏览器时。点击街机按钮后等待页面响应超过 30 秒。[原版脚本单独复跑](data/trials/pre-rotation/arcade-alone.txt) 与 [最终包功能回归](data/review/test_game.txt) 分开列出。没有修改超时上限。
+- [原版代码与本次差异](https://github.com/J-Ruan/test1/compare/db843c7e35faf0baba6c2f1ec8efecb7c388d06a...a79515d1334197b15a7d2b81a7dffe594d262d9a) 包括合入任务资料、四项修订、地标与转移、港区路线、导航窗台、着色器兼容、无路检查和圈边行为。历史试玩链接仍指向各自原提交。
 
 ## 独立待验
 

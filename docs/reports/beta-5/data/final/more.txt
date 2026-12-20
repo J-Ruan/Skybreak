@@ -1,0 +1,4 @@
+window 0
+rays 0
+power 0
+paired 0

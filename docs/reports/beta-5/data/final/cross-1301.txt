@@ -1,0 +1,4 @@
+16 7 False w5 None 1 True 18 None None 5.85
+16 7 True w5 118 6 True 84 2 战败 9.39
+32 4 False w2 None 10 True 46 None None 4.25
+32 4 True w2 52 63 False 44 5 战败 8.52

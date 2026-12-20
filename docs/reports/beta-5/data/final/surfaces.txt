@@ -1,0 +1,6 @@
+rays 34
+returned [12, [64, 12, 17, 112531711], 1, [30, 6, 6, 112531711], 0, 0, 0, False, False, 0]
+low 0
+low 2
+high 0
+high 2

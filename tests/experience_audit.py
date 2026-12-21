@@ -9,7 +9,7 @@ from urllib.parse import urlsplit,unquote
 from recount7f import demand,digest,measure
 R=Path('docs/reports/player-experience')
 D=Path('docs/handoff/player-experience')
-G='a07149aacf1a5b9ee9d51d4be24974f467ace7b2'
+G='2ce317c6350e26aac1a32d943ebfeeae138b5e6a'
 H=Path('dist/Skybreak.html')
 Z=Path('dist/Skybreak.zip')
 sets=(('beta-7','B7',74,6),('beta-7-revision','B7R',28,7),('beta-7-final','B7F',32,7),('player-experience','UX',44,7))

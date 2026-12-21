@@ -1,0 +1,2 @@
+python tests/experience_coach.py docs/reports/player-experience/control/lesson 2
+python tests/experience_coach.py docs/reports/player-experience/control/held 2

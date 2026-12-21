@@ -1,5 +1,11 @@
 # 破空行动 · SKYBREAK
 
+**玩家体验重构 · 拾取提示修补，评审中，未签收**
+
+[试玩 ZIP](https://github.com/J-Ruan/test1/raw/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/src) · [SHA-256](https://github.com/J-Ruan/test1/blob/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/dist/SHA256SUMS) · [评审记录](docs/reports/player-experience/)
+
+解压后打开 Skybreak.html，点「进入游戏」。新档直接选「准备出发」和「免费出发」。练习可选编号 2，开镜交火、搜索附近补给，拾取后离开箱子，按背包与地图提示行动。也可直接选择团队竞技或经典五波，再点主按钮。完整复验在进行中，下面保留历次阶段包。
+
 **玩家体验重构 · 操作与集镇灯光修补，评审中，未签收**
 
 [下载 ZIP](https://github.com/J-Ruan/test1/raw/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/src) · [校验值](https://github.com/J-Ruan/test1/blob/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/dist/SHA256SUMS)

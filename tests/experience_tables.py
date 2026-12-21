@@ -21,7 +21,7 @@ def windows(run,scene,data,rows):
 def header():return [['录制','样本','侧','开声','HTML','中心帧含预热','帧号','总ms','模拟ms','绘制与等待ms','插桩提交ms','插桩等待ms','插桩声音ms','三角','声音时钟s','雨量']]
 def timing():
  rows=header()
- for name,folder in [('2b9e511',root.parent/'beta-7-final'),('a07149a',root)]:
+ for name,folder in [('2b9e511',root.parent/'beta-7-final'),('2ce317c',root)]:
   for f in sorted((folder/'matrix/cost').glob('*/*.json')):
    windows(name+'/'+f.parent.name,f.stem,read(f),rows)
  save('neighbors',rows)
@@ -38,7 +38,7 @@ def timing():
 def diag():
  rows=header()
  summary=[['录制','文件','开声','P50','P95','模拟','提交','等待','音频CPU','声部峰','创建声源','滤波器','参数变化','主帧','布局次数','布局总ms','HTML']]
- for name,folder in [('2b9e511',root.parent/'beta-7-final/extra/breakdown'),('a07149a',root/'more/breakdown')]:
+ for name,folder in [('2b9e511',root.parent/'beta-7-final/extra/breakdown'),('2ce317c',root/'more/breakdown')]:
   files=sorted(folder.glob('*.json'));assert files
   for f in files:
    data=read(f);windows(name,f.stem,data,rows)

@@ -55,7 +55,7 @@ with rig((1280,720)) as (t,js,_):
  r['escape']=js("walkRoute({goal:'normal',jog:true,heal:true,stop:true})")
  js("advance8(8)")
  x=snap('zone');assert x['near'] and not x['trigger']
- key('f');js("advance8(38)")
+ t.keyboard.down('f');js("advance8(38)");t.keyboard.up('f')
  x=snap('hold');assert x['holding'] and not x['trigger'] and any('接应中' in q for q in x['lines'])
  t.keyboard.down('w');js('advance8(175)');t.keyboard.up('w')
  x=snap('cancel');assert not x['holding'] and not x['trigger']

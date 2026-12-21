@@ -1,0 +1,6 @@
+Exceeds budget: opening
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4 | 58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118
+opening-0 141.95 201.4 131.85000000000002 166.1 first play delta None
+opening-1 139.5 169.6 135.25 218.5 first play delta None
+opening-2 140.3 184.4 182.0 346 first play delta None
+opening 3 -3.05% 28.83% FAIL

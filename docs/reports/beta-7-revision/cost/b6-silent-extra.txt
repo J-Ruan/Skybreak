@@ -1,0 +1,24 @@
+bridge 0 before
+bridge b6.html 114.7 141.3 0.34833333333333333 104 [0, 6, 1744, 183, 18]
+bridge 0 after
+bridge Skybreak.html 113.35 166.7 0.5075 104 [0, 6, 1744, 183, 18]
+bridge 1 after
+bridge Skybreak.html 114.5 129.7 0.36583333333333334 104 [0, 6, 1744, 183, 18]
+bridge 1 before
+bridge b6.html 116.9 148 0.5133333333333333 104 [0, 6, 1744, 183, 18]
+bridge 2 before
+bridge b6.html 118.3 186.1 0.4741666666666667 104 [0, 6, 1744, 183, 18]
+bridge 2 after
+bridge Skybreak.html 113.95 146.4 0.5683333333333334 104 [0, 6, 1744, 183, 18]
+royale 0 before
+royale b6.html 55.55 84.9 0.4475 54 [7, 2, 1859, 211, 20]
+royale 0 after
+royale Skybreak.html 54.0 79.1 0.3441666666666666 54 [7, 2, 1859, 211, 20]
+royale 1 after
+royale Skybreak.html 52.75 77.5 0.39 54 [7, 2, 1859, 211, 20]
+royale 1 before
+royale b6.html 55.1 91.6 0.4683333333333334 54 [7, 2, 1859, 211, 20]
+royale 2 before
+royale b6.html 53.55 71.6 0.39416666666666667 54 [7, 2, 1859, 211, 20]
+royale 2 after
+royale Skybreak.html 55.9 93.8 0.4033333333333333 54 [7, 2, 1859, 211, 20]

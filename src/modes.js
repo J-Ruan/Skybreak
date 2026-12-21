@@ -6,16 +6,21 @@ const modeList={
  defuse:['爆破模式','潮门枢纽 · 离线 5 对 5','断讯行动　›'],
  royale:['大逃杀','雾脊群岛 · 16 / 32 人','最后一人　›']
 };
-let menuMode=pref.lastMode in modeList?pref.lastMode:'raid',harborScene,harborImpacts,savedDrop=0,selection=[],contract=0,seedText='',viewAsset=-1;
+const primaryMode=m=>['team','classic'].includes(m)?m:'raid';
+let menuMode=primaryMode(pref.lastMode),harborScene,harborImpacts,savedDrop=0,selection=[],contract=0,seedText='',viewAsset=-1;
 const clockText=n=>floor(max(0,ceil(n))/60)+':'+String(max(0,ceil(n))%60).padStart(2,'0');
 const signed=n=>n>0?'+'+n:String(n);
 const modeGuide='<p><b>风暴港　/　0VERSION_NUMBER</b>　气象预报在出发清单。V 为车辆，长按 O 上车，W S 前进和制动倒车，A D 转向，空格手刹，T 视角，N 车灯，停稳按 O 离车。雨地提前刹车，浓雾放慢。斜纹栅栏可撞破，红桶会爆炸。靶场按 B 进入免费试驾。</p><p><b>港区基地</b>　拖动角色旋转，滚轮或双指缩放。也可用方向键。点枪进工坊，点防具进仓库。干员页可试用能力。撤离按 U 或点能力键，部署类再按一次确认，Esc 或取消键撤销。竞技、经典和标准试射无能力。</p><p><b>仓库与市场</b>　按编号认领实物，双击装备，选择两格合堆。工坊只存方案，仓库中补齐才装到自有枪。借用物与应急弹不可售。正式死亡、超时返还投保枪身或剩余防具。手填种子只做复试。换文件前到仓库的账单页导出备份。</p><p><b>黑潮撤离</b>　M 查看本局路线，L 使用终端，长按 F 搜箱。背包中借 / 获 / 自有代表来源。选中单件收藏或配件存入安全箱。进入绿圈按 F 或点接应，站立或蹲伏坚持 8 秒，可开火。离圈或被隔断要重新启动。刷新视为放弃。</p><p><b>团队竞技</b>　先取 40 分。青色菱形标记友方，按住 Tab 看战报，阵亡按 B 切换下次配置。无友伤，保护开枪即消失。</p><p><b>训练靶场</b>　B 试装，Tab 看命中报告。可调距离、防具和遮挡，保存样本后换装对照。保存蓝图须手动点选。</p>';
 function syncMode(){
-  if(!$('#modes').children.length)$('#modes').innerHTML='<strong>行动选择　 /　 '+String(VERSION_NUMBER).padStart(2,'0')+'</strong>'+Object.entries(modeList).map(([k,[title,desc]],i)=>
-    '<button data-do="mode-'+k+'"><i></i><span><b>'+title+'</b><small>'+desc+'</small></span></button>').join('');
+  const cards=[
+    ['raid','搜物资，10 分钟内撤离','准备出发'],
+    ['team','人机 5 对 5，先得 40 分','开始竞技'],
+    ['classic','守住五波，击败最终首领','挑战五波']
+  ];
+  if(!$('#modes').children.length)$('#modes').innerHTML=cards.map(([k,desc])=>
+    '<button data-do="mode-'+k+'"><i></i><span><b>'+modeList[k][0]+'</b><small>'+desc+'</small></span></button>').join('');
   for(const b of $$('#modes button'))b.setAttribute('aria-pressed',b.dataset.do==='mode-'+menuMode);
-  $('#start b').textContent=modeList[menuMode][2];
-  $('#deploy').hidden=$('.rules').hidden=$('.best').hidden=menuMode!=='classic'
+  $('#start b').textContent=cards.find(([m])=>m===menuMode)[2]
 }
 function announce(line,key,topic='mission',priority=4){
   notice(line,2.15);Sound.cue('ping');
@@ -72,43 +77,11 @@ async function outfit(draft=null){
   }
   const ch=manifest.data.book.track;if(ch>=2&&ch<=4)contract=ch-2;
   portUI.plan();
-  selection=(draft?.ids||manifest.data.kit).filter(id=>manifest.data.stock.some(o=>o.pid===id&&!o.locked));viewAsset=draft?.view||-1;showStock()
+  selection=(draft?.ids||manifest.data.kit).filter(id=>manifest.data.stock.some(o=>o.pid===id&&!o.locked));viewAsset=draft?.view||-1;dispatchUI.init(draft)
 }
-function rememberSeed(){if($('#seed'))seedText=$('#seed').value.replace(/\D/g,'').slice(0,9)}
 const shortId=o=>'#'+o.pid.slice(-8);
 function itemLabel(o){
   return def(o).name+' '+shortId(o)+' ×'+o.n+(o.mods?' · '+o.rounds+' 发 · '+(Object.values(o.mods).map(m=>def(m).name).join('/')||'原厂')+(o.chamber?' · 待上膛':''):def(o).max?' · 耐久 '+o.hp+'/'+def(o).max:'')+' · 估值 '+itemCost(o,'value')
-}
-function showStock(note=''){
-  const {stock,last}=manifest.data,item=stock.find(o=>o.pid===viewAsset);
-  const chosen=stock.filter(o=>selection.includes(o.pid)),w=chosen.find(o=>o.mods);
-  const track=manifest.data.book.track;
-  if(!seedText&&track>=2&&track<=4)contract=track-2;
-  const info=contracts[contract];
-  sheet('outfit','黑潮撤离　/　出发清单','<div class="briefing"><section><h4>01　选择行动　·　可选</h4><div class="tabs">'+contracts.map(([name],i)=>btn('job'+i,name,i===contract)).join('')+'</div>'+
-    '<p>'+info[1]+'。成功额外获得'+catalog[info[2]].name+'（'+catalog[info[2]].value+'）。</p>'+
-    (track&&track!==6?'<p class="warn">追踪　'+career.stories[manifest.data.book.track-1][0]+' · '+career.stories[manifest.data.book.track-1][1]+' 复试不计成长。</p>':'')+
-    portUI.forecast()+'<label>复试种子 <input id="seed" inputmode="numeric" maxlength="9" placeholder="留空为正式局" value="'+seedText+'"></label><p>手输种子仅复试，不影响正式资产。未解密航单失败保底 420，正式撤出估值 4,200。</p>'+
-    portUI.override()+'<h4>02　'+operators[manifest.data.operator][0]+'　/　免费借用　/　'+guns[primaryGun()].name+' + K9</h4><p>七处起点随机部署，10 分钟内从绿圈离开。普通口可直接走，金库有守卫。借用物及出发箱物品不计收益。</p>'+
-    '<p>安全箱'+manifest.data.safeSize+'格，仅限单件非借用、非任务收藏或配件。阵亡、超时、刷新、放弃仅保留安全箱与未带入物。</p><small>'+escapeText(manifest.status())+'</small>'+
-    planDetails7(chosen)+'<p>含借用 '+carryPlan(chosen).kg.toFixed(2)+' / 40 kg · 自有风险 '+estimate(chosen)+'<br>'+chosen.map(o=>itemLabel(o)+(manifest.data.insured.includes(o.pid)?' · 入场保费 '+premium(o):' · 无保险')).join('<br>')+'</p><small>死亡或超时返还投保空枪身、剩余耐久防具。主动丢弃、放弃、中断除外。</small>'+
-    '<p class="warn">'+note+'</p>'+btn('launchRaid',seedText?'复试出发 · 不结算':chosen.length?'确认带入 '+chosen.length+' 件 · 出发':'免费包出发',true)+btn('menu','返回主菜单')+'</section>'+
-    '<section><h4>带出清单　'+stock.length+' 件　/　估值 '+estimate(stock)+'</h4>'+
-    (last?'<p>上次'+last.reason+'　综合变化 '+signed(last.total??last.net-(last.fee||0))+'</p>':'')+
-    '<p>点实物查看，再单独选择带入或放回。最多 1 枪、每部位 1 件防具和 13 叠物资，含借用包限重 40 kg。</p>'+
-    (w?'<p>手持 '+def(w).name+'　'+w.rounds+' 发　'+Object.values(w.mods).map(m=>def(m).name).join(' · ')+'</p>':'')+
-    (item?'<p>'+itemLabel(item)+'　'+itemCost(item).toFixed(2)+' kg · 估值 '+itemCost(item,'value')+(item.mods?' · '+Object.values(item.mods).map(m=>def(m).name).join('/'):'')+'</p><div class="tabs">'+btn('toggleLoad',selection.includes(item.pid)?'放回':'选择带入',true)+btn('discardAsset','永久丢弃')+(item.mods?btn('trial','试用副本'): '')+'</div>':'')+
-    (stock.length?cardsOf(stock,true):'<p>暂无带出物。第一次可以先到附近的补给箱，把合金组件放进安全箱。</p>')+'</section></div>')
-}
-function launchRaid(){
-  rememberSeed();
-  const load=manifest.data.stock.filter(o=>selection.includes(o.pid));
-  const plan=carryPlan(load);
-  if(plan.error)return showStock(plan.error);
-  if(!seedText&&load.filter(o=>manifest.data.insured.includes(o.pid)).reduce((n,o)=>n+premium(o),0)>manifest.data.coins)return showStock('保费不足，请解除保险或减少装备');
-  const run={id:uniqueId(),load:structuredClone(load),practice:seedText!==''};
-  const chapter=manifest.data.book.track;
-  start('raid',{...run,contract:!run.practice&&chapter>=2&&chapter<=4?chapter-2:contract,weather:run.practice?portUI.selected():undefined,seed:seedText===''?portUI.seed:+seedText})
 }
 function raidMap(){
   const r=s.raid,[a,b]=r.pads;
@@ -123,42 +96,30 @@ function modePanel(code){
 }
 function modeAction(k){
   if(k==='prepare7'&&panel==='debrief'&&!manifest.data.active&&!manifest.data.flight){
-    const mode=s.mode;home();modeAction('mode-'+mode);
-    if(mode==='classic'||mode==='range')$('#start').focus();else act('start');
+    const mode=s.mode,trial=!!(s.raid?.practice||s.match?.practice),n=s.match?.n;
+    home();
+    if(expedition(mode))dispatchUI.extra(mode,trial,n);
+    else if(mode==='range')$('[data-do=warmup]').focus();
+    else{
+      modeAction('mode-'+mode);
+      if(mode==='raid')outfit({practice:trial});else $('#start').focus()
+    }
     return true
   }
   if(k.startsWith('port8')){portUI.command(k);return true}
   if(dossier.action(k))return true;
   if(k==='receive'){home();depot.open();return true}
-  if(k.startsWith('mode-')){menuMode=k.slice(5);pref.lastMode=menuMode;save();sync();return true}
+  if(k.startsWith('mode-')){
+    const mode=k.slice(5);
+    if(expedition(mode))dispatchUI.extra(mode);
+    else if(mode==='range')start('range');
+    else{menuMode=primaryMode(mode);pref.lastMode=menuMode;save();sync();lobby.update()}
+    return true
+  }
   if(k==='start'&&menuMode!=='classic'){
-    if(expedition(menuMode))brief9();else if(menuMode==='raid')outfit();else if(menuMode==='range')start('range');else teamSetup();return true
+    if(menuMode==='raid')outfit();else start('team');return true
   }
-  if(k==='outfit'){outfit();return true}
-  if(panel==='outfit'){
-    rememberSeed();
-    if(k==='launchRaid'){launchRaid();return true}
-    if(k.startsWith('job')){
-      const chapter=manifest.data.book.track;
-      if(!seedText&&chapter>=2&&chapter<=4)showStock('正式局自动匹配主线。要更换委托，请先在档案中取消追踪。');
-      else{contract=+k.slice(3);showStock()}
-      return true
-    }
-    if(k.startsWith('look')){
-      viewAsset=manifest.data.stock[+k.slice(4)]?.pid;showStock();return true
-    }
-    const o=manifest.data.stock.find(o=>o.pid===viewAsset);
-    if(k==='toggleLoad'&&o){
-      if(o.locked){showStock('已锁定，请在仓库解锁');return true}
-      selection=selection.includes(o.pid)?selection.filter(a=>a!==o.pid):[...selection,o.pid];showStock();return true
-    }
-    if(k==='trial'&&o){manifest.free();start('range',{id:def(o).gun,cfg:configOf(o),trial:true,packing:{ids:selection.slice(),view:viewAsset}});return true}
-    if(k==='discardAsset'&&o){if(o.locked||manifest.data.kit.includes(o.pid)||selection.includes(o.pid)){showStock('请先解除装备和保护锁');return true}sheet('discard','永久丢弃 '+itemLabel(o)+'？',btn('erase','确认丢弃')+btn('cancelErase','取消',true));return true}
-  }
-  if(k==='erase'||k==='cancelErase'){
-    if(k==='erase'&&!manifest.discard(viewAsset)){showStock('写入失败');return true}
-    selection=selection.filter(id=>manifest.data.stock.some(o=>o.pid===id));viewAsset=-1;showStock();return true
-  }
+  if(k==='outfit'){const practice=!!s.raid?.practice;if(state==='result')home();modeAction('mode-raid');outfit({practice});return true}
   if(s.raid){
     if(k.startsWith('go-')){s.raid.navigate=k.slice(3);raidGuide();proceed();return true}
     if(k==='retrySave'){settleRaid(s.raid.receipt.reason);return true}
@@ -172,4 +133,4 @@ function modeAction(k){
   return false
 }
 window.addEventListener('pagehide',()=>{if(manifest.held)manifest.free()});
-window.addEventListener('pageshow',e=>{if(e.persisted&&(s.raid||s.registered||panel==='outfit')){s.registered=false;home()}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&(s.raid||s.registered||['outfit','packUI'].includes(panel))){s.registered=false;home()}});

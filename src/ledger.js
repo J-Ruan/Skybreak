@@ -325,7 +325,10 @@ const manifest=(()=>{
     }finally{if(!owned)free()}
   }
   function originalFile(){return blocked?original:raw}
-  return {enter,complete,preferences,saveLayout,flush,restore,originalFile,priorKey,key,get blocked(){return blocked},
+  function current(){
+    try{return !blocked&&(memory||(localStorage.getItem(key)??null)===raw)}catch{return false}
+  }
+  return {current,enter,complete,preferences,saveLayout,flush,restore,originalFile,priorKey,key,get blocked(){return blocked},
     metrics:()=>({bytes,ms}),acquire,free,recover,refresh,update,log,check,begin,checkpoint,settle,value,backup,
     preview:src=>convert(src,true),get data(){return db},get held(){return held},get memory(){return memory},
     status:()=>blocked?warning:memory?warning+' · 仅本次打开有效':warning|| (db.migrated?'已迁移 · 旧档已备份':'本机保存 · 当前浏览器与路径'),

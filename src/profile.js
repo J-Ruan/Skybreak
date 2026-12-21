@@ -143,7 +143,7 @@ const archive=(()=>{
     pref.captionSize=d.settings.captionSize;pref.opaque=d.settings.opaque;pref.simple=d.settings.simple;
     pref.layout7=structuredClone(d.settings.layout7||{});options7.clean();
     Object.assign(bench.data,structuredClone(d.workshop));
-    menuMode=pref.lastMode;sync()
+    menuMode=primaryMode(pref.lastMode);sync()
   }
   return {parse,pack,create,check,size,hydrate,limit}
 })();

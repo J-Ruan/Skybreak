@@ -10,16 +10,16 @@ const portUI=(()=>{
  function plan(){roll=crypto.getRandomValues(new Uint32Array(1))[0]%1000000000;overrideId=-1}
  function forecast(){
    const seed=seedText===''?roll:+seedText,k=climate.trend(seed);
-   return '<section class="portBrief"><small>港口气象　 /　'+(seedText?'复试':'正式航次')+'</small><b>'+climate.titles[k]+'</b><span>'+climate.sequences[k].map(i=>climate.names[i]).join('　→　')+'</span></section>'
+   return '<section class="portBrief"><small>港口气象　 /　'+(dispatchUI.practice?'练习':'正式航次')+'</small><b>'+climate.titles[k]+'</b><span>'+climate.sequences[k].map(i=>climate.names[i]).join('　→　')+'</span></section>'
  }
  function override(){
-   return '<label class="row" id="trialSky" '+(seedText?'':'hidden')+'>复试天气<select id="weather8"><option value="-1">按种子</option>'+climate.options()+'</select></label>'
+   return '<label class="row" id="trialSky" >练习天气<select id="weather8"><option value="-1">按种子</option>'+climate.options()+'</select></label>'
  }
  function selected(){return +($('#weather8')?.value??overrideId)}
  document.addEventListener('input',e=>{
    if(e.target.id==='weather8')overrideId=selected();
    if(e.target.id!=='seed')return;
-   rememberSeed();$('#trialSky').hidden=!seedText;$('.portBrief').outerHTML=forecast()
+   dispatchUI.remember();$('.portBrief').outerHTML=forecast()
  });
  function place(){
    scene=harborScene;impacts=harborImpacts;

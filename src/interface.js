@@ -2,7 +2,7 @@
 // a transaction or writes a run. Only the existing preparation screens do.
 const briefing=(()=>{
   const descriptions={
-    raid:['黑潮港','10 分钟内活着撤离。搜箱或选合约，带回战利品。','自备有损失风险，可免费借用。填写复试种子只练习。','借用免费 · 自备有风险'],
+    raid:['黑潮港','10 分钟内活着撤离。搜箱或选合约，带回战利品。','自备有损失风险，可免费借用。可选练习，不扣不带回。','借用免费 · 自备有风险'],
     team:['港区码头','离线 5 对 5，6 分钟内先到 40 分或领先。平分加时。','独立配装，计入生涯，不消耗仓库物品。','正式 · 独立配装'],
     range:['训练靶场','不限时，试枪、测距、读靶纸。随时暂停退出。','免费练习，不扣实物，不结算成长。','免费 · 不结算'],
     classic:['黑潮港','推进或驻守，击败第五波主宰。街机无限备弹，战术要补给。','本局装备，计入生涯。部署点可调整。','正式 · 装备限本局'],
@@ -10,14 +10,16 @@ const briefing=(()=>{
     royale:['雾脊群岛','16 或 32 人，落地搜装备，进入安全区，存活到最后。','落地搜集。整备页可改练习，不扣仓库。','落地搜集 · 可练习']
   };
   const launch=$("#start"),detail=document.createElement('button');
-  detail.id='ruleSummary';detail.dataset.do='compare';detail.title='六种行动的目标、胜负与风险';
+  detail.id='ruleSummary';detail.dataset.do='configure';
   $('#modes').after(detail);
   $('#navigation').setAttribute('role','navigation');
   $('#navigation').setAttribute('aria-label','基地');
   $('#pose').setAttribute('aria-label','实时预览');
   function sync(){
-    const [zone,,,cost]=descriptions[menuMode];
-    detail.innerHTML='<span>'+zone+' · '+cost+'</span><b>对比 ›</b>';
+    const d=manifest.data,raid=menuMode==='raid',team=menuMode==='team',load=kitOf(d);
+    const setup=raid?'难度 · '+dims[pref.difficulty]:team?guns[teamChoice].name+' · '+(teamMod&&Object.keys(bench.read(teamChoice)).length?'改装':'原厂')+'　换枪':(pref.tactical?'战术':'街机')+' · '+(pref.advance?'推进':'驻守')+' · '+dims[pref.difficulty]+'　调整';
+    const tip=raid?(load.length?'自带 '+load.length+' 件':'可免费借用装备'):team?'不消耗仓库':'装备限本局';
+    detail.innerHTML='<b>'+setup+' 〉</b><span>'+tip+'</span>';
     launch.dataset.selection=modeList[menuMode][0];
     launch.setAttribute('aria-label',modeList[menuMode][0]+' · '+launch.textContent)
   }
@@ -25,22 +27,13 @@ const briefing=(()=>{
     const entry=$('[data-base=archive] b');
     entry.insertAdjacentHTML('beforeend','<span class="short7">档案</span>');
     if(gallery)return;
-    const face=$('#identity'),b=d.book;
-    if(pref.coach){
-      face.insertAdjacentHTML('afterbegin','<div id="warmup"><button data-do="warmup"><b>先练枪</b><small>免费靶场</small></button><button data-do="skipWarmup" aria-label="关闭练枪提示">×</button></div>')
-    }
+    const b=d.book,n=b.track||b.story+1;
     const reason=note||d.flight||d.active?note||'核对上局':manifest.blocked||manifest.memory||/失败|占用/.test(manifest.status())?'存档提示':
       d.inbox.length?'待接收 '+d.inbox.length:d.stock.length>=d.capacity?'仓库已满':'';
     const prize=career.prizes(b).length;
     const k=reason?'attention':prize?'d7:open:0':'d7:open:1';
-    const n=b.track||b.story+1;
-    const line=reason|| (prize?'待领取 '+prize:career.stories[n-1]?.[0]);
-    if(line){
-      face.insertAdjacentHTML('beforeend','<button class="signal7" data-do="'+k+'">'+escapeText(line)+' ›</button>');
-      if(reason||prize)face.prepend(face.lastElementChild)
-    }
-    const goal=face.querySelector('.next7 p');
-    if(goal&&n<=6)goal.textContent=(n===6?'经典战术':'黑潮撤离')+' · 已交付 '+b.story+'/6。'+goal.textContent+' 返厅到档案领取。'
+    const line=reason||(prize?'待领取 '+prize:menuMode==='raid'&&n<=5?'下一步 · '+career.stories[n-1][0]:'');
+    if(line&&!note)$('#dock').innerHTML='<button class="signal7" data-do="'+k+'">'+escapeText(line)+' ›</button>';
   }
   function action(k){
     if(state!=='menu')return false;
@@ -65,7 +58,7 @@ const briefing=(()=>{
       return true
     }
     if(k.startsWith('pick7-')&&Object.hasOwn(descriptions,k.slice(6))){
-      modeAction('mode-'+k.slice(6));home();launch.focus();return true
+      home();modeAction('mode-'+k.slice(6));if(!modal.open)launch.focus();return true
     }
     return false
   }
@@ -267,21 +260,10 @@ function planDetails7(chosen){
       return '<span>'+(id===14?'副武器':roles[i])+'　'+label(o)+' · '+o.rounds+' 发 / '+def({key:k}).name+' '+stock+'</span>'
     }).join('')+'<small>相同口径共享备弹。借用物品离场收回。</small><span>'+gear.join('　')+'</span>'+
     '<b>'+plan.kg.toFixed(2)+' / 40 kg · '+['轻装','负重','重装','超重'][tier]+' · 移速 '+[100,95,86,72][tier]+'%</b>'+
-    '<strong id="risk7" data-fee="'+fee+'">'+riskText7(fee,!!seedText)+'</strong>'+
     (plan.error?'<strong>'+escapeText(plan.error)+'</strong>':'')+
     (d.stock.length>=d.capacity?'<small>仓库已满，超出容量的带出品进入待接收。建议先在市场腾出空位。</small>':'')+
     '</section>'
 }
-function riskText7(fee,trial){
-  return trial?'复试 · 不扣保费，不改变物资或任务':'正式出发 · 保险费 '+fee+'，余额 '+manifest.data.coins+'。自有带入物有遗失风险。'
-}
-document.addEventListener('input',e=>{
-  if(e.target.id!=='seed')return;
-  const n=$('#risk7'),trial=/\d/.test(e.target.value);
-  if(n)n.textContent=riskText7(+n.dataset.fee,trial);
-  const b=$('[data-do=launchRaid]');
-  if(b)b.textContent=trial?'复试出发 · 不结算':selection.length?'确认带入 '+selection.length+' 件 · 出发':'免费包出发'
-});
 function result7(r){
   if(!r)return '';
   return '<section class="load7"><b>'+escapeText(r.result)+' · '+clockText(r.duration||0)+'</b>'+

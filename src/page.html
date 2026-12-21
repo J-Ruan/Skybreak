@@ -36,8 +36,6 @@
 <section id="front">
  <img id="cover" src="COVER_URI" alt="">
  <div class="specks"></div>
- <div class="best"><svg><use href="#award"/></svg><span>最高分</span><b id="best">000000</b></div>
- <button data-do="chart" id="deploy"></button>
  <div id="tools">
   <button class="round" aria-label="静音" data-do="sound"><svg><use href="#sound"/></svg></button>
   <button class="round" aria-label="全屏" data-do="full"><svg><use href="#expand"/></svg></button>
@@ -60,10 +58,6 @@
    <span class="cn"><i></i>破空行动<i></i></span>
   </h1>
   <div class="launch">
-   <div class="rules" aria-label="行动模式">
-    <button data-do="tactical" title="有限备弹，疾跑、翻越与滑铲"><span>战术模式</span></button>
-    <button data-do="arcade" title="无限备弹，二段跳与瞬间冲刺"><span>街机模式</span></button>
-   </div>
    <button data-do="start" id="start"><span><svg><use href="#play"/></svg><b>开始行动</b></span></button>
    <button id="rackLaunch" data-do="armory"><span><svg><use href="#swap"/></svg>军械库<b id="currentGun"></b><svg><use href="#arrow"/></svg></span></button>
    <div class="secondary">
@@ -72,12 +66,6 @@
    </div>
   </div>
  </main>
- <div id="level">
-   <span><i></i><i></i><i></i></span>难度
-   <button aria-label="降低难度" data-do="lower"><svg><use href="#arrow"/></svg></button>
-   <b>标准</b>
-   <button aria-label="提高难度" data-do="raise"><svg><use href="#arrow"/></svg></button>
- </div>
 </section>
 <section id="overlay" hidden>
  <canvas id="hud"></canvas>
@@ -116,7 +104,7 @@
 <div id="scores" hidden></div>
 <dialog id="rack" aria-label="军械库">
   <header>
-    <button id="arms">军械库</button><button id="intel">敌情档案</button><button id="forge">改装工坊</button>
+    <button id="arms">军械库</button><button id="intel">敌情档案</button><button id="forge">枪械改装</button>
     <button id="rackBack" aria-label="关闭军械库"><svg><use href="#close"/></svg></button>
   </header>
   <section id="bay">

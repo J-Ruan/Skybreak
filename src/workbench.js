@@ -5,7 +5,7 @@ function workshopHTML(id,cfg,slot,news){
     return '<div><span>'+label+'</span><b>'+b+unit+'</b><em class="'+(!change?'':(less?b<a:b>a)?'gain':'cost')+'">'+(change>0?'+':'')+(change||'—')+'</em></div>'
   };
   const mass=v=>+(catalog['w'+id].kg+Object.values(v.cfg).reduce((x,k)=>x+parts[k].kg,0)).toFixed(2);
-  return '<div class="role">改装工坊　/　预览</div><h2>'+g.name+'</h2>'+
+  return '<div class="role">枪械改装　/　预览</div><h2>'+g.name+'</h2>'+
     '<div class="benchRows">'+row('弹匣',v=>v.mag,' 发')+row('换弹',v=>+v.load.toFixed(2),' s',true)+
     row('后坐',v=>round(v.kick*10000),'',true)+row('举镜',v=>round(v.ads*100),'%')+row('听距',v=>round(v.noise),' m',true)+
     row('空重',mass,' kg',true)+row('倍率',v=>v.power,'×')+'</div>'+

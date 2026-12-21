@@ -18,10 +18,6 @@ const dossier=(()=>{
     const face=$('#identity');
     face.classList.toggle('honor',!!b.gear.frame);
     if(b.gear.title||b.gear.badge)face.insertAdjacentHTML('afterbegin','<div class="honorName">'+badge(b.gear.badge)+txt([b.gear.badge,b.gear.title].filter(Boolean).join(' · '))+'</div>');
-    if(gallery)return;
-    const i=b.track||b.story+1;
-    face.insertAdjacentHTML('beforeend','<section class="next7">'+actionBtn('fold',(fold?'▸ ':'▾ ')+(b.track?'追踪':'下一步')+'　'+(career.stories[i-1]?.[0]||'领取成就'))+
-      (fold?'':'<p>'+(i<=6?career.stories[i-1][1]:'云港恢复通航。')+'</p>'+actionBtn('open:1','条件')+actionBtn(i<=6?'start:'+i:'open:3',i<=6?'整备出发 ›':'去查看',true))+'</section>')
   }
   function portLog(r){
     const q=r.port;if(!q)return '<p>天气、驾驶及现场破坏 · 未记录</p>';
@@ -181,7 +177,7 @@ const dossier=(()=>{
   function close(){if(confirm){confirm=null;render(true);return}home()}
   function retry(){finishPanel('写入失败 · 结算待重试','<p>保留原收据，请释放空间后重试。</p>'+actionBtn('retry','重试结算',true))}
   function launch(m){
-    home();menuMode=m==='all'?'classic':m;sync();
+    home();modeAction('mode-'+(m==='all'?'classic':m));
     if(menuMode==='raid'){seedText='';return outfit()}
     if(menuMode==='team')return teamSetup();
     return start('classic')

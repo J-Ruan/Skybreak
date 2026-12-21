@@ -3,16 +3,11 @@ const icon=id=>'<svg><use href="#'+id+'"/></svg>';
 let panel='',returnTo='',locked=false,live=false;
 if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)document.body.classList.add('touch');
 function sync(){
-  $('#deploy').textContent='经典部署　'+sectors[deployments[drop][0]].name+'　⌄';
   syncMode();briefing.sync();
   $('#currentGun').textContent=guns[primaryGun()].name;
   Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music,pref.mute?0:pref.voice,pref.dynamics);
   const audio=$('[data-do=sound]');
   audio.innerHTML=icon(pref.mute?'silent':'sound');audio.setAttribute('aria-label',pref.mute?'开启声音':'静音');
-  $('#level b').textContent=dims[pref.difficulty];
-  $$('#level i').forEach((el,i)=>el.classList.toggle('dim',i>pref.difficulty));
-  $('#best').textContent=fmt(bestList()[pref.difficulty]);
-  for(const b of $$('.rules button'))b.setAttribute('aria-pressed',(b.dataset.do==='tactical')===pref.tactical);
   $('#start').title=menuMode!=='classic'?modeList[menuMode][1]:pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
   $('[data-do=full]').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
 }
@@ -35,7 +30,7 @@ function unlock(){
 }
 document.onpointerlockchange=()=>{
   if(document.pointerLockElement===cv){
-    if(state==='menu'||state==='paused'){unlock();return}
+    if(state==='menu'||state==='paused'||touch()){unlock();return}
     locked=true
   }else if(locked){locked=false;if(state==='play')pause()}
 };
@@ -116,7 +111,8 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
-  if(panel==='brief9'||s.match&&panel==='debrief'&&!manifest.data.active)return home();
+  if(state==='menu'&&dispatchUI.back())return;
+  if(s.match&&panel==='debrief'&&!manifest.data.active)return home();
   if(['shop9','map9','load9'].includes(panel))return proceed();
   if(panel==='archive')return dossier.close();
   if(['depot','journal'].includes(panel))return depot.back();
@@ -183,7 +179,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
+  if(dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }
@@ -241,6 +237,7 @@ window.onkeydown=e=>{
     if(!e.repeat&&panel==='upgrade'&&/^Digit[123]$/.test(code))act('boost'+(Number(code.at(-1))-1));
     return
   }
+  if(state==='menu'&&code==='Escape'&&front.classList.contains('gallery')){lobby.reset();return}
   if(state==='menu'&&code==='Enter'&&!e.target.closest('button')&&!e.repeat){act('start');return}
   if(state!=='play')return;
   e.preventDefault();
@@ -328,7 +325,13 @@ function stormButton(e){
   const v=W<H,sc=clamp(min(W/1370,H/789),v?.75:.63,1.75);
   return hypot(e.clientX-W/2,e.clientY-H+(v?119:69)*sc)<36*sc
 }
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')document.body.classList.add('touch')},true);
+document.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch')return;
+  document.body.classList.add('touch');
+  // A keyboard shortcut may have closed a modal and reacquired the mouse.
+  // Release it without sending the active touch session back into pause.
+  if(document.pointerLockElement===cv)unlock()
+},true);
 let draggedStorm=false;
 pointer(cv,e=>{
   if(e.pointerType!=='mouse'){

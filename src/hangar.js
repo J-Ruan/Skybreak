@@ -242,8 +242,8 @@ function makeHangar(){
     const scale=mix(1,max(1,Math.abs(a-b)/(right-left)),full);
     const shift=full*clamp(0,max(a,b)/scale-right,min(a,b)/scale-left);
     if(scale>1)cam.zoom=1/scale;
-    const offset=shift-(portrait?.157*focus:0);
-    if(scale>1||offset)cam.setViewOffset(W,H,W*offset,0,W,H);
+    const offset=portrait?shift-.157*focus:front.classList.contains('gallery')?shift:.183+shift*.35;
+    if(scale>1||offset||portrait)cam.setViewOffset(W,H,W*offset,portrait&&!front.classList.contains('gallery')?H*(.039+focus*.17):0,W,H);
     ['ankle.R','ankle.L'].forEach((s,i)=>{actor.getObjectByName(s).getWorldPosition(point);contacts[i].position.set(point.x,.021,point.z+.047)});
     haze.material.opacity=.44+.042*sin(t*.5);
     const glossy=pref.quality==='high'||pref.quality==='ultra'||!low&&pref.quality==='auto';

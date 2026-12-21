@@ -1,20 +1,4 @@
-function brief9(){
-  const wide=menuMode==='royale',fmt=formats[menuMode];
-  sheet('brief9',fmt.name+'　 /　'+fmt.place,
-    '<h4>OFFLINE　 ·　 '+(wide?'最后一人　/　单人自由混战':'断讯行动　/　5 对 5')+'</h4>'+
-    (wide?'<p>M 看航线、标点。空格离机，用 WASD 或摇杆调整滑翔方向，自动开伞。F 快取，瞄门开关，低头取物，G 切换门或近箱。B 选箱、保留主枪或主动换枪，橙架武器、蓝柜护甲、红柜救护、绿箱补弹，K 治疗。长按 O 上车，T 切换视角。圈外持续受伤。</p>':
-    '<p>4 局后换边，先到 5 分获胜。4 比 4 时再各攻一次。B 购买，G 放下干扰器，F 拾取。在标线内长按 F 部署 3 秒或靠近装置长按 5 秒解除。按住期间保持静止。</p><p>Z 仍为卧倒。数字 4 / 5 集合 A / B，6 固守，7 跟随。阵亡后按空格切换队友。</p>')+
-    '<p>仅用局内装备。正式比赛正常结束计入档案，练习与填写种子的比赛不计成长。</p><div class="l9">'+
-    fmt.people.map(n=>btn('deploy9-'+n,'正式 · '+n+' 人',true)).join('')+'</div><hr><div class="l9"><input id="seed9" maxlength="9" inputmode="numeric" placeholder="复试种子（可选）">'+
-    (wide?'<select id="front9" aria-label="练习天气"><option value="-1">默认天气</option>'+climate.options()+'</select>':'')+
-    fmt.people.map(n=>btn('trial9-'+n,'练习 · '+n+' 人')).join('')+btn('menu','返回基地')+'</div>')
-}
 function action9(k){
-  if(panel==='brief9'&&/^(deploy|trial)9-/.test(k)){
-    const st=$('#seed9').value.trim();
-    if(st&&!/^\d{1,9}$/.test(st)){ $('#seed9').value='';$('#seed9').placeholder='请输入数字';return true }
-    start(menuMode,{practice:k.startsWith('trial'),seed:st?+st:undefined,weather:+($('#front9')?.value??-1),n:+k.split('-')[1]});return true
-  }
   const m=s.match;if(!m)return false;
   if(k==='quit9'){m.finish(m.wide&&m.me.dead?'战败':'放弃');return true}
   if(k.startsWith('buy9-')){shop9(m,m.buy(+k.slice(5))?'已调整装备':'额度不足');return true}

@@ -1,7 +1,5 @@
 #sortie #modes button{height:7.5dvh}
 #sortie:has(.rules:not([hidden])) #modes button{height:6.15dvh}
-#sortie #modes button:nth-of-type(5) i{background-image:url(MODE4_URI)}
-#sortie #modes button:nth-of-type(6) i{background-image:url(MODE5_URI)}
 #modal:is([data-screen=shop9],[data-screen=brief9],[data-screen=map9],[data-screen=load9]){width:min(96vw,915px);max-height:95dvh;border-top:3px solid #51deda;background:linear-gradient(132deg,#0e2b36f7,#0c1623fc 66%)}
 #content .l9{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .l9>p{margin:0}.l9 b{color:#ffb763}.l9 .btn{margin:0;width:auto;min-width:8em}

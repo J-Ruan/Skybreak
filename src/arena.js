@@ -294,7 +294,7 @@ function teamSetup(dead=false){
   }catch{}
   sheet(dead?'respawn':'teamSetup','团队竞技　/　离线人机 5 v 5','<p>六分钟先得 40 分，平局加时 30 秒。无友伤，三秒复活。'+last+'</p>'+
     gunPicker('arenaGun',teamChoice)+'<p>双方使用同一枪库与一级防护，配 K9。配置在下次出生生效。</p>'+
-    '<div class="tabs">'+btn('arenaMods',teamMod?'工坊配置':'原厂配置')+btn('fight',dead?'确认 · 等待复活':'开始比赛',true)+btn(dead?'continue':'menu','返回')+'</div>')
+    '<div class="tabs">'+btn('arenaMods',teamMod?'改装配置':'原厂配置')+btn('fight',dead?'确认 · 等待复活':'使用此配置',true)+btn(dead?'continue':'menu','返回')+'</div>')
 }
 function teamAction(k){
   const dead=panel==='respawn';
@@ -303,7 +303,7 @@ function teamAction(k){
   if(k==='arenaMods'){teamMod=!teamMod;teamSetup(dead);return true}
   if(k==='fight'||s.team&&k==='restart'){
     if(dead){s.team.me.next=teamChoice;s.team.me.mod=teamMod;proceed()}
-    else start('team');
+    else if(panel==='teamSetup')home();else start('team');
     return true
   }
   return false

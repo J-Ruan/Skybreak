@@ -184,7 +184,7 @@ const depot=(()=>{
       if(op==='refresh')return await open(false,0,'',true);
       if(op==='switch')return await open(!market);
       if(op==='armor')return await open(false,2);
-      if(op==='outfit'){closeModal();return await outfit()}
+      if(op==='outfit'){closeModal();modeAction('mode-raid');return await outfit()}
       if(op==='ammo'||op==='accessory'){
         if(o?.pid)focusGun=o.pid;
         await open(true,op==='ammo'?2:1,op==='ammo'?caliber(o?def(o).gun:gunId()):'');sort=4;return draw()

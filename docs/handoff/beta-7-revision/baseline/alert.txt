@@ -1,0 +1,6 @@
+default {'caption': '最后五秒！', 'mute': True, 'mode': 'defuse', 'positions': None}
+[None, None, None, None, None]
+fire 已移动开火，保存后生效。
+reload 已移动换弹，保存后生效。
+moved {'caption': '最后五秒！', 'mute': True, 'mode': 'defuse', 'positions': {'fire': [0.46634615384615385, 0.28835978835978837], 'reload': [0.5336538461538461, 0.28835978835978837]}}
+['fire', 'fire', None, 'reload', 'reload']

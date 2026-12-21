@@ -1,6 +1,6 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 6 的 `review` 开始，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 7 的 `review` 继续修订，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
@@ -8,7 +8,15 @@
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 本轮任务 · Beta 7 界面与操控
+## 本轮任务 · Beta 7 修订版
+
+[任务书](beta-7-revision/README.md) · [执行提示词](beta-7-revision/START.txt) · [修改意见](beta-7-revision/FIXES.md) · [28 项验收](beta-7-revision/checklist.csv) · [复验方法](beta-7-revision/TESTS.md) · [原始样本](beta-7-revision/baseline/) · [下载修订交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Revision-Kit.zip)
+
+先读[第七轮独立评审](../reports/beta-7-lead/README.md)，从含 6987231 的最新 review 接手。实际游戏 395748d。修订按键遮挡、编辑冲突和短屏入口，完成性能与设备补验。原 74 项继续适用。仅交 review 候选。
+
+交接包 SHA-256　`67ef86b40af2e54913f9f08c99bada8d8484caa27687a2f6d249c84fcf2fad7a`
+
+## 原任务存档 · Beta 7 界面与操控
 
 [开发任务书](beta-7/README.md) · [修改意见](beta-7/FIXES.md) · [执行提示词](beta-7/START.txt) · [74 项验收表](beta-7/checklist.csv) · [验收方法](beta-7/TESTS.md) · [实测基线](beta-7/baseline/) · [交接包 ZIP](Skybreak-Beta7-Kit.zip)
 

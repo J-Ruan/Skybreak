@@ -1,0 +1,8 @@
+before 58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118 277 1146 65.02209314918518 16.12609314918518
+aligned.mp4 83d4638adf87aaaa492a5b0d6abeab4925140f09a26a935811f0975375a1bdbe {'video': {'codec_name': 'h264', 'width': 844, 'height': 390, 'duration': '66.350000', 'nb_frames': '1327'}, 'audio': {'codec_name': 'aac', 'sample_rate': '48000', 'channels': 2, 'duration': '66.346000', 'nb_frames': '3111'}}
+tap.flac 1d59562103d9650ffcba265273f611a12f2ca4885d8aae32dfb5b9b01f701fb8 {'audio': {'codec_name': 'flac', 'sample_rate': '48000', 'channels': 2, 'duration': '48.896000'}}
+Traceback (most recent call last):
+  File "/workspace/b7f/tests/footage7f.py", line 23, in <module>
+    assert abs(float(clip['video']['duration'])-m['duration'])<.25
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

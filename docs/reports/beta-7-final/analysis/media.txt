@@ -1,0 +1,12 @@
+before 58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118 277 1146 65.02209314918518 16.12609314918518
+aligned.mp4 cdc46b81bcd49f75f03c3eb0bb7bf61c2f47a930cb7f8dc711ce8c5e3829738d {'video': {'codec_name': 'h264', 'width': 844, 'height': 390, 'duration': '65.050000', 'nb_frames': '1301'}, 'audio': {'codec_name': 'aac', 'sample_rate': '48000', 'channels': 2, 'duration': '65.050000', 'nb_frames': '3051'}}
+tap.flac 1d59562103d9650ffcba265273f611a12f2ca4885d8aae32dfb5b9b01f701fb8 {'audio': {'codec_name': 'flac', 'sample_rate': '48000', 'channels': 2, 'duration': '48.896000'}}
+warning.mp4 08a8a4be56f08bd597e4c94598c82332612a3e9686e596f698a5fcae3932da65 {'video': {'codec_name': 'h264', 'width': 844, 'height': 390, 'duration': '2.800000', 'nb_frames': '28'}}
+after 3e63b990f0ad3c42c4702c4220093bce64ffadc2c7a51aab8c94c392b0f5d8cc 228 1122 62.604587337493896 14.732587337493896
+aligned.mp4 c63e0decf4506d515dacf4e64a3e6a80ca0c459af272edffab65de27cb3eff14 {'video': {'codec_name': 'h264', 'width': 844, 'height': 390, 'duration': '62.650000', 'nb_frames': '1253'}, 'audio': {'codec_name': 'aac', 'sample_rate': '48000', 'channels': 2, 'duration': '62.650000', 'nb_frames': '2938'}}
+tap.flac d7be79fc813b36ffba0def6025485b05b56d4982abfc4503a46b8f1494cb338f {'audio': {'codec_name': 'flac', 'sample_rate': '48000', 'channels': 2, 'duration': '47.872000'}}
+warning.mp4 7e060321232b3b91afa7ff11b3158a94413bd5c1126791cd21f4083158fd658a {'video': {'codec_name': 'h264', 'width': 844, 'height': 390, 'duration': '2.800000', 'nb_frames': '28'}}
+repeat 3e63b990f0ad3c42c4702c4220093bce64ffadc2c7a51aab8c94c392b0f5d8cc 194 783 50.044401856104535 16.471574306488037
+aligned.mp4 87acf6a494f0a6db59b3655fff974c4eb1ac40650c8b5e08c395ee2f91fabc23 {'video': {'codec_name': 'h264', 'width': 844, 'height': 390, 'duration': '50.050000', 'nb_frames': '1001'}, 'audio': {'codec_name': 'aac', 'sample_rate': '48000', 'channels': 2, 'duration': '50.050000', 'nb_frames': '2348'}}
+tap.flac 6a8d2ef870b66d6a3b17c9f47d3fdc26bd32673270b0c0d6e737fb5427543855 {'audio': {'codec_name': 'flac', 'sample_rate': '48000', 'channels': 2, 'duration': '33.408000'}}
+PASS three continuous clips, three source buses and two silent warning sequences

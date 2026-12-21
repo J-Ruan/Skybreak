@@ -1,0 +1,1 @@
+{'capture': True, 'still': True, 'warning': True, 'move': True, 'fire': True, 'cancel': True}

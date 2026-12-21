@@ -1,0 +1,17 @@
+cover [1797853422226, 'menu', '', 'raid', None, None, None, ''] 25
+#enterGame [1797853423033, 'menu', '', 'raid', None, None, None, ''] 58
+base [1797853432873, 'menu', '', 'raid', None, None, None, ''] 67
+[data-do="mode-defuse"] [1797853438809, 'menu', '', 'defuse', None, None, 0.712, ''] 84
+[data-do="warmup"] [1797853446829, 'play', '', 'defuse', 'range', 0, 8.44, ''] 102
+[data-do="pause"] [1797853451232, 'paused', 'pause', 'defuse', 'range', 0, 12.488, ''] 117
+[data-do="menu"] [1797853452280, 'menu', '', 'defuse', 'classic', 0, 13.44, ''] 119
+[data-do="start"] [1797853459048, 'menu', 'brief9', 'defuse', 'classic', 0, 19.933333333333334, ''] 141
+[data-do="trial9-10"] [1797853461928, 'play', '', 'defuse', 'defuse', 0, 22.75733333333333, ''] 146
+[data-do="pause"] [1797853464071, 'paused', 'pause', 'defuse', 'defuse', 0, 24.893333333333334, ''] 162
+[data-do="quit9"] [1797853464580, 'result', 'debrief', 'defuse', 'defuse', 0, 25.394666666666666, ''] 163
+[data-do="prepare7"] [1797853465190, 'menu', 'brief9', 'defuse', 'classic', 0, 25.845333333333333, ''] 165
+[data-do="trial9-10"] [1797853467428, 'play', '', 'defuse', 'defuse', 0, 27.802666666666667, ''] 170
+[data-do="pause"] [1797853469868, 'paused', 'pause', 'defuse', 'defuse', 0, 30.002666666666666, ''] 186
+[data-do="quit9"] [1797853470484, 'result', 'debrief', 'defuse', 'defuse', 0, 30.616, ''] 187
+[data-do="menu"] [1797853471702, 'menu', '', 'defuse', 'classic', 0, 31.736, ''] 189
+home [1797853473025, 'menu', '', 'defuse', 'classic', 0, 32.970666666666666, ''] 193

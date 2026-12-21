@@ -1,0 +1,4 @@
+Mon Dec 21 11:12:06 UTC 2026
+python tests/voices7r.py /workspace/b7f-data/final/ui/voices /workspace/b7f-data/Skybreak.html 
+{'sameEvents': True, 'eventCount': [1482, 1482], 'sameActions': True, 'residual': {'peak': 0.03159898519515991, 'rms': [0.0012760959433777332, 0.0012763966256935863], 'mono': 0.001276242842047976}, 'rmsDb': np.float64(-57.88131012454208), 'before': {'peak': 0.8504534959793091, 'rms': [0.17744983653119561, 0.18079576129767613], 'mono': 0.17521244287490845}, 'after': {'peak': 0.8504535555839539, 'rms': [0.17744694043795414, 0.18079289091615958], 'mono': 0.17520950734615326}}
+Mon Dec 21 11:12:49 UTC 2026

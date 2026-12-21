@@ -1,0 +1,5 @@
+Mon Dec 21 11:07:02 UTC 2026
+python docs/handoff/beta-6/doors.py --out /workspace/b7f-data/final/ui/doors.json 
+occupied False opened 24 / 24
+occupied True opened 24 / 24
+Mon Dec 21 11:07:29 UTC 2026

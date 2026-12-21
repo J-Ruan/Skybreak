@@ -1,0 +1,241 @@
+Mon Dec 21 06:47:00 UTC 2026
+usage_usec 139053927944
+user_usec 117482307640
+system_usec 21571620303
+nice_usec 22789908
+nr_periods 614303
+nr_throttled 138826
+throttled_usec 9416425696
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/matrix7r.sh /workspace/b7f-data /workspace/b7f-data/final/matrix dist/Skybreak.html 
+Mon Dec 21 08:46:41 UTC 2026
+usage_usec 159484693107
+user_usec 135223491570
+system_usec 24261201537
+nice_usec 22789908
+nr_periods 686110
+nr_throttled 141965
+throttled_usec 9492158739
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 08:46:41 UTC 2026
+usage_usec 159484712295
+user_usec 135223500787
+system_usec 24261211507
+nice_usec 22789908
+nr_periods 686110
+nr_throttled 141965
+throttled_usec 9492158739
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash docs/handoff/beta-7-final/complete38.sh /workspace/b7f-data /workspace/b7f-data/final/matrix dist/Skybreak.html 
+Mon Dec 21 08:59:04 UTC 2026
+usage_usec 161542989590
+user_usec 137006813433
+system_usec 24536176157
+nice_usec 22789908
+nr_periods 693537
+nr_throttled 142223
+throttled_usec 9498707432
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 08:59:06 UTC 2026
+usage_usec 161545254755
+user_usec 137008540688
+system_usec 24536714067
+nice_usec 22789908
+nr_periods 693560
+nr_throttled 142223
+throttled_usec 9498707432
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/replay7r.sh /workspace/b7f-data /workspace/b7f-data/final/response raf 
+Mon Dec 21 09:15:50 UTC 2026
+usage_usec 164926331886
+user_usec 140066683052
+system_usec 24859648833
+nice_usec 22789908
+nr_periods 703599
+nr_throttled 148373
+throttled_usec 9859386892
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 09:15:50 UTC 2026
+usage_usec 164926343372
+user_usec 140066685405
+system_usec 24859657967
+nice_usec 22789908
+nr_periods 703599
+nr_throttled 148373
+throttled_usec 9859386892
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/replay7r.sh /workspace/b7f-data /workspace/b7f-data/final/heap heap 
+Mon Dec 21 09:46:15 UTC 2026
+usage_usec 167439439733
+user_usec 142092132671
+system_usec 25347307062
+nice_usec 22789908
+nr_periods 721677
+nr_throttled 148480
+throttled_usec 9863049971
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 09:46:15 UTC 2026
+usage_usec 167439445872
+user_usec 142092134618
+system_usec 25347311254
+nice_usec 22789908
+nr_periods 721678
+nr_throttled 148480
+throttled_usec 9863049971
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+python tests/bounded7r.py /workspace/b7f-data/final/bounded on dist/Skybreak.html edit 
+Mon Dec 21 09:56:41 UTC 2026
+usage_usec 168304149126
+user_usec 142809297368
+system_usec 25494851758
+nice_usec 22789908
+nr_periods 727937
+nr_throttled 148529
+throttled_usec 9865337667
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 09:56:41 UTC 2026
+usage_usec 168304153510
+user_usec 142809297368
+system_usec 25494856142
+nice_usec 22789908
+nr_periods 727937
+nr_throttled 148529
+throttled_usec 9865337667
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+python tests/fireheap7r.py /workspace/b7f-data/final/fireheap on dist/Skybreak.html 
+Mon Dec 21 10:01:08 UTC 2026
+usage_usec 168674470627
+user_usec 143108200635
+system_usec 25566269992
+nice_usec 22789908
+nr_periods 730605
+nr_throttled 148547
+throttled_usec 9865954494
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 10:01:08 UTC 2026
+usage_usec 168674474887
+user_usec 143108200635
+system_usec 25566274251
+nice_usec 22789908
+nr_periods 730605
+nr_throttled 148547
+throttled_usec 9865954494
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+python tests/endurance7f.py /workspace/b7f-data/final/plain on dist/Skybreak.html plain 300 
+Mon Dec 21 10:20:32 UTC 2026
+usage_usec 170202846048
+user_usec 144368188650
+system_usec 25834657398
+nice_usec 22789908
+nr_periods 742246
+nr_throttled 148586
+throttled_usec 9868579490
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 10:20:32 UTC 2026
+usage_usec 170202850074
+user_usec 144368188650
+system_usec 25834661424
+nice_usec 22789908
+nr_periods 742246
+nr_throttled 148586
+throttled_usec 9868579490
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+python tests/endurance7f.py /workspace/b7f-data/final/edit on dist/Skybreak.html edit 300 
+Mon Dec 21 10:40:20 UTC 2026
+usage_usec 171753521850
+user_usec 145658990320
+system_usec 26094531530
+nice_usec 22789908
+nr_periods 754128
+nr_throttled 148620
+throttled_usec 9869026825
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 10:40:20 UTC 2026
+usage_usec 171753526419
+user_usec 145658994889
+system_usec 26094531530
+nice_usec 22789908
+nr_periods 754128
+nr_throttled 148620
+throttled_usec 9869026825
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/regression7.sh /workspace/b7f-data/final/suite 
+Mon Dec 21 11:05:41 UTC 2026
+usage_usec 176616417908
+user_usec 149397374807
+system_usec 27219043100
+nice_usec 22789908
+nr_periods 769334
+nr_throttled 156837
+throttled_usec 10446232544
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 11:05:41 UTC 2026
+usage_usec 176616430369
+user_usec 149397376269
+system_usec 27219054100
+nice_usec 22789908
+nr_periods 769334
+nr_throttled 156837
+throttled_usec 10446232544
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/replay7r.sh /workspace/b7f-data /workspace/b7f-data/final/ui ui 
+Mon Dec 21 11:15:46 UTC 2026
+usage_usec 178566734371
+user_usec 150929906530
+system_usec 27636827840
+nice_usec 22789908
+nr_periods 775388
+nr_throttled 159560
+throttled_usec 10599624063
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 11:15:46 UTC 2026
+usage_usec 178566770749
+user_usec 150929934679
+system_usec 27636836070
+nice_usec 22789908
+nr_periods 775388
+nr_throttled 159560
+throttled_usec 10599624063
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable

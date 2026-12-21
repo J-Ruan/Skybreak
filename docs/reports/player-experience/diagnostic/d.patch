@@ -1,0 +1,11 @@
+--- Skybreak.html
++++ Skybreak.html
+@@ -20337,4 +20337 @@
+-    // The loop starts on a deliberate activation. Decode the operator and
+-    // build shared resources during the existing cover transition. Never
+-    // expose a live bay or receive commands until the cover has left.
+-    if(!initial&&(!front.inert||$('#introGate')?.classList.contains('leaving'))){
++    if(!initial&&!front.inert&&now>390){
+@@ -20344 +20341 @@
+-    if(front.inert||!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
++    if(!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;

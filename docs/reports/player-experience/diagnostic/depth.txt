@@ -1,0 +1,16 @@
+town 0 before
+town test.html 100.75 170.3 2.024166666666667 52 [21, 2, 1767, 216, 22]
+town 0 after
+town depth.html 90.7 133.3 1.3141666666666665 52 [21, 2, 1767, 216, 22]
+opening 0 before
+opening test.html 138.5 202.6 1.1066666666666667 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening depth.html 151.95 233 0.8725 38 [60, 7, 400, 50, 7]
+royale 0 before
+royale test.html 58.55 93.4 1.35 54 [7, 2, 1859, 211, 20]
+royale 0 after
+royale depth.html 60.349999999999994 114.5 1.54 54 [7, 2, 1859, 211, 20]
+raid 0 before
+raid test.html 135.25 203.8 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid depth.html 146.15 218.8 0.0 18 [50, 0, 0, 0, 1]

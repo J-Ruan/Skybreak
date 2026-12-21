@@ -55,13 +55,16 @@ change("  js(\"()=>{advance8(20);render(.03)}\")","""  row['initialKg']=js("G.kg
    if kind=='touch':t.tap('[data-key=KeyF]')
    else:t.keyboard.press('Space')
   elif mode=='defuse':
-   if kind=='touch':t.tap('[data-key=KeyB]');tap('continue')
+   if kind=='touch':t.tap('[data-key=KeyB]');assert js("panel==='shop9'");tap('continue')
    else:t.keyboard.press('b');assert js("panel==='shop9'");t.keyboard.press('Escape')
   else:
    if kind=='touch':t.tap('[data-touch=fire]')
    else:t.keyboard.down('j');js('advance8(16)');t.keyboard.up('j')
   js("()=>{advance8(20);render(.03)}")
   row['active']=js("[s.bullets,!!s.match?.me.air,s.match?.phase,s.run?.id]")
+  if mode=='royale':
+   row['air']=js("s.match.me.air")
+   assert row['air']==2
   if mode not in ('defuse','royale'):assert row['active'][0]>0
   if kind=="touch":assert js("touch()")""")
 change("('复试' in row['load'])","('练习' in row['risk'])")

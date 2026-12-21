@@ -1,0 +1,57 @@
+--- Skybreak.html
++++ Skybreak.html
+@@ -4616 +4616,3 @@
+-    const size=48;
++    // Distances are in weapon model units. Retain a one-millimetre
++    // guard for numerical ties, and the original 16-triangle runs.
++    const size=48,stride=size/3*4;
+@@ -4646,2 +4648,2 @@
+-        for(let j=i*size,k=i*64;j<stop;j+=3,k+=4){
+-          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.05)continue;
++        for(let j=i*size,k=i*stride;j<stop;j+=3,k+=4){
++          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.001)continue;
+@@ -20337,4 +20339 @@
+-    // The loop starts on a deliberate activation. Decode the operator and
+-    // build shared resources during the existing cover transition. Never
+-    // expose a live bay or receive commands until the cover has left.
+-    if(!initial&&(!front.inert||$('#introGate')?.classList.contains('leaving'))){
++    if(!initial&&!front.inert&&now>390){
+@@ -20344 +20343 @@
+-    if(front.inert||!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
++    if(!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
+@@ -25445,10 +25443,0 @@
+-// Keyboard shortcuts change the prompts, not the last pointing device.
+-// Requesting lock after closing the pack can divert the next touch to the canvas.
+-let touchPointer=false;
+-document.addEventListener('pointerdown',e=>{
+-  if(e.isTrusted&&!e.sourceCapabilities?.firesTouchEvents&&e.pointerType==='mouse'&&!heldPointers.size){
+-    const resume=touchPointer;
+-    touchPointer=false;
+-    if(resume&&state==='play'&&e.target===cv)queueMicrotask(lock)
+-  }
+-},true);
+@@ -25456 +25445 @@
+-  if(touchPointer||touch()||!cv.requestPointerLock||document.pointerLockElement===cv)return;
++  if(touch()||!cv.requestPointerLock||document.pointerLockElement===cv)return;
+@@ -25765 +25753,0 @@
+-  touchPointer=true;
+@@ -25831,16 +25818,0 @@
+-// Allow the browser to dispatch input and present changes to the HTML
+-// controls separately from the live 3D backdrop. One outstanding job,
+-// consuming the latest time and selection, with no queued stale frames.
+-let bayTask=false;
+-function presentBase(now){
+-  if(!front.classList.contains('live')||!window.requestIdleCallback){
+-    lobby.frame(now);
+-    return
+-  }
+-  if(bayTask||modal.open||$('#rack').open||document.hidden)return;
+-  bayTask=true;
+-  requestIdleCallback(()=>{
+-    bayTask=false;
+-    if(state==='menu')lobby.frame(performance.now())
+-  },{timeout:100})
+-}
+@@ -25864 +25836 @@
+-  if(state==='menu')presentBase(now);
++  if(state==='menu')lobby.frame(now);

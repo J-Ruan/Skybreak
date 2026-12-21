@@ -1,0 +1,14 @@
+Mon Dec 21 01:21:25 UTC 2026
+0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46
+PASS release hashes and offline archive
+/tmp/tmp.wQpbxBIka0/dist/Skybreak.html 13400003
+PASS release hashes and offline archive
+96b9a24fde9a912d9d54071d38b662a8c90de185755b00ffcc77040fa0cd8cfd  dist/Skybreak.html
+6be97c985b357b1efd3a10896c1fd9ec5c3f439322da942fa158722061edbb04  dist/Skybreak.zip
+Skybreak.html
+offline origin https://package.test/
+file intro → base ['黑潮撤离', '团队竞技', '训练靶场', '经典五波', '爆破模式', '大逃杀']
+jump [10.779999999999815, 2, [-143.6304270227543, 113.725, 4.876843100173499]]
+PASS extracted ZIP, offline, native frames, menu, refresh
+dist matches clean rebuild and checkout
+Mon Dec 21 01:22:40 UTC 2026

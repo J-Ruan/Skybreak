@@ -1,14 +1,14 @@
-Mon Dec 21 01:21:25 UTC 2026
-0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46
+Mon Dec 21 01:32:57 UTC 2026
+39487e0da6eaf412411429d23108229edbfbeebf
 PASS release hashes and offline archive
-/tmp/tmp.wQpbxBIka0/dist/Skybreak.html 13400003
+/tmp/tmp.YrjY8ABhUE/dist/Skybreak.html 13400086
 PASS release hashes and offline archive
-96b9a24fde9a912d9d54071d38b662a8c90de185755b00ffcc77040fa0cd8cfd  dist/Skybreak.html
-6be97c985b357b1efd3a10896c1fd9ec5c3f439322da942fa158722061edbb04  dist/Skybreak.zip
+58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118  dist/Skybreak.html
+e132cb6132f09de0a9a37864fc86deb6723b11c291991625d7bc460846f2e5d1  dist/Skybreak.zip
 Skybreak.html
 offline origin https://package.test/
 file intro → base ['黑潮撤离', '团队竞技', '训练靶场', '经典五波', '爆破模式', '大逃杀']
-jump [10.779999999999815, 2, [-143.6304270227543, 113.725, 4.876843100173499]]
+jump [5.179999999999934, 2, [-227.60022515745183, 124.2550000000004, 35.80271188456187]]
 PASS extracted ZIP, offline, native frames, menu, refresh
 dist matches clean rebuild and checkout
-Mon Dec 21 01:22:40 UTC 2026
+Mon Dec 21 01:33:45 UTC 2026

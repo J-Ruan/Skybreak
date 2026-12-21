@@ -1,6 +1,6 @@
 # 破空行动 Beta 7 修订版
 
-**当前评审候选，完整复验进行中。** [下载 ZIP](https://github.com/J-Ruan/test1/raw/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/src) · [指纹](https://github.com/J-Ruan/test1/blob/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/SHA256SUMS)
+**当前评审候选，完整复验进行中。** [下载 ZIP](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/39487e0da6eaf412411429d23108229edbfbeebf/src) · [指纹](https://github.com/J-Ruan/test1/blob/39487e0da6eaf412411429d23108229edbfbeebf/dist/SHA256SUMS)
 
 主操作与静音警告已修复。步战雷达避让暂停及地图键，竖屏行动提示避开两侧按钮。已完成原件六组预算复测、静态批次背面剔除和重复音频调度优化。最终完整帧耗、长时返厅与原生响应尚在核对，真机与真人听辨仍待外测。
 
@@ -33,3 +33,7 @@
 修订过程的 93a7f3b 保留 [首次七项快检](first/probe/result.json) 和 [五键编辑](first/options/)。短屏的 [第二次尝试](first/recheck.txt) 仍停在错误页。补采 [报错](first/verbose.txt) 确认正式爆破有「档案被占用」，并非确认键缺失。将本页保存偏好和部署申请刻意放在同一轮执行，[修前](first/lease/race.json) 12 次均未拿到锁。不能据此推算正常操作的失败概率。
 
 d51bd9e 在本页偏好写入后再申请原有跨页锁。没有跳过占用检查、修改费用或自动重试出击。[修后](patch/lease/race.json) 同样 12 次均拿到并释放，资产和战报数不变。[短屏完整进退](patch/short/runs.json) 覆盖六模式九条路径，逐条实点首屏主行动。四条练习不影响资产，五条正式主动退出各新增一份战报。[五点与滚动](patch/short/entry.json) · [执行状态](patch/status) · [源码](../../../tests/short7.py) · [竞争复现](../../../tests/lease7r.py)。一次在构建完成前启动采集的文件缺失报错也已保留。
+
+## 按压时的边界修订
+
+[0c8f5c9 的全量界面检查](interim/screens.txt) 中，568×320 的「干员」宽度在松开时短暂降至约 31.85 px，低于 32 px。见[当帧坐标](interim/568-roles.json)、[画面](interim/568-roles.jpg)、[其他组退出码](interim/status)和[该版回下载](interim/package/get2.txt)。[补做连续触摸](press-old/press.json) 还记录到基地和编辑器开火键在过渡中缩小。39487e0 改为按压时亮度反馈，保留按钮尺寸。复测[按下至松开七个采样点](press-new/press.json)，四个按钮均通过。原 0c8f5c9 的[基础检查另存](interim/smoke/)。

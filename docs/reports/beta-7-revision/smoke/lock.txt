@@ -1,3 +1,4 @@
-Mon Dec 21 01:23:11 UTC 2026
-{'before': [10000, 0, 0, 0, 0], 'runs': [[True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True]], 'after': [10000, 0, 0, 0, 0], 'held': False, 'html': '96b9a24fde9a912d9d54071d38b662a8c90de185755b00ffcc77040fa0cd8cfd'}
-Mon Dec 21 01:23:19 UTC 2026
+Mon Dec 21 01:40:25 UTC 2026
+python tests/lease7r.py test-output/rev/final/smoke/lock dist/Skybreak.html
+{'before': [10000, 0, 0, 0, 0], 'runs': [[True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True], [True, True, True]], 'after': [10000, 0, 0, 0, 0], 'held': False, 'html': '58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118'}
+Mon Dec 21 01:40:33 UTC 2026

@@ -1,10 +1,11 @@
-Mon Dec 21 01:22:35 UTC 2026
-warning [.WebGL-0x387400fc5200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+Mon Dec 21 01:39:51 UTC 2026
+python tests/short7.py test-output/rev/final/smoke/short
+warning [.WebGL-0x3ea400426e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 raid-trial start True [377.171875, 234, 181.75, 44] [0, 186, 188, 230]
 preparing raid-trial
-warning [.WebGL-0x387400fc5200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning [.WebGL-0x387400fc5200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning [.WebGL-0x387400fc5200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning [.WebGL-0x3ea400426e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3ea400426e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3ea400426e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 raid-trial ['', False, 0, False, False, False] []
 defuse-trial start True [377.171875, 234, 181.75, 44] [0, 186, 188, 230]
 preparing defuse-trial
@@ -33,4 +34,4 @@ defuse-regular ['', False, 0, False, False, False] ['reports']
 royale-regular start True [377.171875, 234, 181.75, 44] [0, 186, 188, 230]
 preparing royale-regular
 royale-regular ['', False, 0, False, False, False] ['reports']
-Mon Dec 21 01:23:11 UTC 2026
+Mon Dec 21 01:40:25 UTC 2026

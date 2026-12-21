@@ -1,0 +1,9 @@
+[data-base=roles] True [[32.015625, 39], [32.015625, 39], [32.015625, 39], [32.015625, 39]]
+#navigation [data-base=base] False [[32.015625, 39], [32.015625, 39], [32.015625, 39], [32.015625, 39]]
+[data-do=mode-classic] True [[89.375, 35.1875], [89.375, 35.1875], [89.375, 35.1875], [89.375, 35.1875]]
+[data-move=fire] False [[44, 44], [44, 44], [44, 44], [44, 44]]
+Traceback (most recent call last):
+  File "/workspace/b7r/tests/press7r.py", line 35, in <module>
+    assert all(x['pass'] for x in d['rows'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

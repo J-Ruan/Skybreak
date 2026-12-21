@@ -1,11 +1,11 @@
-"""Extra native rapid runs with trace. Keep aggregate timings, not trace payload or snapshots.
+"""Extra native regular and rapid runs with trace. Keep aggregate timings, not trace payload or snapshots.
 CDP host spans include browser automation waiting. Renderer dispatch and next two
 animation frames are on the page's clock. Sampling is observational, never a gate replacement.
 """
 from pathlib import Path
 from time import monotonic
 from collections import Counter
-import json
+import json,sys
 def init_trace(page):
  c=page.context.new_cdp_session(page)
  threads={};events=[];done=[]
@@ -30,6 +30,8 @@ def init_trace(page):
  return end
 prefix=Path('tests/respond7r.py').read_text().split("exec(compile(src")[0]
 exec(compile(prefix,'tests/respond7r.py','exec'))
+if '--regular' in sys.argv:
+ src=Path('tests/raf7.py').read_text()
 inject("   t.goto(url);", """   finish_trace=init_trace(t)
    t.add_init_script('''()=>{
      const list=window.ready7=[],first=window.inputs7=[];
@@ -41,6 +43,12 @@ inject("   t.goto(url);", """   finish_trace=init_trace(t)
         panel==='settings'?'settings':pouch.open?'pack':state==='play'?'play':document.querySelector('#front.live')?'base':state;
       }catch{}
       if(list.at(-1)?.[1]!==stage)list.push([now,stage,focus]);
+      const probe=one(stage==='base'?'[data-do=settings]':stage==='outfit'?'#seed':stage==='cover'?'#enterGame':'#noProbe');
+      if(probe&&!probe.disabled&&!probe.closest('[inert]')){
+       const b=probe.getBoundingClientRect(),target=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);
+       const rec=list.at(-1);
+       if(!rec[3]&&b.width>0&&probe.contains(target))rec.push(now)
+      }
       requestAnimationFrame(watch)
      };
      requestAnimationFrame(watch);

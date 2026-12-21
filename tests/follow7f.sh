@@ -11,6 +11,7 @@ run(){
  echo "$id $rc"|tee -a "$P/status"
 }
 run native python tests/native7f.py "$P/native" "$T/Skybreak.html" "$G"
+run regular python tests/native7f.py "$P/regular" "$T/Skybreak.html" "$G" --regular
 for tag in before after;do
  src=$G;if [[ $tag == before ]];then src=$T/Skybreak.html;fi
  run "$tag" python tests/live7f.py "$P/$tag" "$src" "$tag"

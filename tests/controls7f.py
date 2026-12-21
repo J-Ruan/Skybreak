@@ -7,7 +7,7 @@ game=Path(sys.argv[2]) if len(sys.argv)>2 else root/'Skybreak.html'
 data=dict(html=hashlib.sha256(game.read_bytes()).hexdigest(),rows=[])
 def save():(out/'controls.json').write_text(json.dumps(data,ensure_ascii=False))
 inspect="""key=>{
- const all=$$('#overlay [data-face='+key+']').filter(e=>e.getBoundingClientRect().width);
+ const all=Array.from($$('#overlay [data-face='+key+']')).filter(e=>e.getBoundingClientRect().width);
  if(all.length!==1)throw Error(key+': '+all.length);
  const e=all[0],{x,y,width:w,height:h}=e.getBoundingClientRect(),s=getComputedStyle(e);
  return {rect:[x,y,w,h],alpha:+s.getPropertyValue('--opacity'),opacity:+s.opacity,color:s.backgroundColor,
@@ -41,7 +41,12 @@ with rig((844,390),True,game) as (t,js,_):
      pref.layout7={landscape:key==='all'?{alpha}:{alpha:.87,overrides:{[key]:alpha}}};
      touchPlan.mark();render(.016);events7.length=0
    }""",[selector,n])
+   # Native :active can outlive a tap even after pointerup (notably when
+   # toggling aim back off). Check every down/up first; require a neutral
+   # reference before starting the next, independent colour sample.
+   t.wait_for_function("key=>!document.querySelector('#overlay [data-face='+key+']:active')",arg=key,timeout=4000)
    a=js(inspect,key)
+   assert not a['pressed'] and not a['active']
    if rect is None:rect=a['rect']
    x,y,w,h=rect
    event('Start',[dict(x=x+w/2,y=y+h/2,id=7)])
@@ -58,7 +63,7 @@ with rig((844,390),True,game) as (t,js,_):
    for sample in [a,b,z]:check(sample,n,rect)
    assert b['events'][-1][:2]==['pointerdown',key] and z['events'][-1][0]==('pointercancel' if end=='Cancel' else 'pointerup')
    assert not any(z[k] for k in ('held','use','fire','recover'))
-   if selector in ('fire','aim','reload','use'):assert b['pressed'] and b['shadow']!=a['shadow'] or (key=='aim' and a['zoom'])
+   if selector in ('fire','aim','reload','use'):assert b['pressed'] and b['shadow']!=a['shadow']
    if key in ('fire','use'):assert b[key]
    if key=='reload':assert b['recover']
    if key=='aim' and z['zoom']:t.touchscreen.tap(x+w/2,y+h/2)

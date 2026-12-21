@@ -50,7 +50,7 @@ def native():
  events=[['路径','样本','事件','键','时戳ms','分发ms','第一RAFms','第二RAFms']]
  summary=[['路径','样本','进入至基地ms','设置至首声调用ms','设置冷RAFms','设置暖RAFms','黑潮至准备点击ms','开始至种子就绪检测ms','部署至实战ms','背包冷RAFms','背包暖RAFms','最长任务ms','长任务数','重复开始','游戏']]
  results=defaultdict(dict)
- for group in ['response/raf','response/rapid','extra/native']:
+ for group in ['response/raf','response/rapid','extra/native','extra/regular']:
   for f in sorted((root/group).glob('*-?.json')):
    d=j(f);marks={r[0]:r[1] for r in d['marks']}
    if 'resume1' not in marks:print('INCOMPLETE',f);continue

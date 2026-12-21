@@ -304,8 +304,28 @@ const manifest=(()=>{
       archive.hydrate(db)
     }finally{free()}
   }
+  // Commit the editor only after obtaining the same lease as other preferences.
+  // Never queue the draft in dirty. A failed write must not leak into a later save.
+  async function saveLayout(layout,prior){
+    if(writing)await writing;
+    const before=raw,owned=held;
+    if(!owned&&!await acquire())throw Error('另一标签占用，请稍后重试');
+    try{
+      if(memory||blocked)throw Error(warning||'只读档案');
+      if(before!==raw||JSON.stringify(pref.layout7)!==prior)throw Error('档案已更新，请取消后重新打开');
+      const pending=dirty;
+      preferences();clearTimeout(timer);
+      dirty.settings.layout7=layout;
+      if(!save(structuredClone(db))){
+        dirty=pending;
+        if(pending)timer=setTimeout(flush,180);
+        throw Error('写入失败，请检查空间或档案后重试')
+      }
+      pref.layout7=layout
+    }finally{if(!owned)free()}
+  }
   function originalFile(){return blocked?original:raw}
-  return {enter,complete,preferences,flush,restore,originalFile,priorKey,key,get blocked(){return blocked},
+  return {enter,complete,preferences,saveLayout,flush,restore,originalFile,priorKey,key,get blocked(){return blocked},
     metrics:()=>({bytes,ms}),acquire,free,recover,refresh,update,log,check,begin,checkpoint,settle,value,backup,
     preview:src=>convert(src,true),get data(){return db},get held(){return held},get memory(){return memory},
     status:()=>blocked?warning:memory?warning+' · 仅本次打开有效':warning|| (db.migrated?'已迁移 · 旧档已备份':'本机保存 · 当前浏览器与路径'),

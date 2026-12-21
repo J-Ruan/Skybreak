@@ -355,3 +355,48 @@ body.touch #overlay[data-control=drive] [data-do=pause]{
 #layout7 .layoutTools button:focus-visible,#layout7 [data-move]:focus-visible{outline:2px solid #ffe899;outline-offset:1px}
 #layout7 output{background:#0c202c;color:#d9fbff;line-height:1.3}
 #layout7 .layoutStage button.conflict{background:#ac1743}
+
+/* The plate fades independently of labels, icons, focus rings and hit geometry. */
+body.touch #overlay .placed7,#layout7 .placed7,#layout7 .sampleKey{
+ transition:none;--plate:11 34 50;background:rgb(var(--plate) / var(--opacity))!important;
+ color:white;opacity:1!important;box-shadow:0 0 0 1px #071520;
+ text-shadow:-1px -1px #05111a,1px -1px #05111a,-1px 1px #05111a,1px 1px #05111a,0 0 3px black
+}
+body.touch #overlay [data-face=fire],#layout7 [data-face=fire]{--plate:185 55 9;border-color:#ffbf80}
+body.touch #overlay [data-face=use],#layout7 [data-face=use]{--plate:101 55 12;border-color:#ffcf86}
+body.touch #overlay .placed7 svg{filter:drop-shadow(0 1px 1px #04141f) drop-shadow(0 -1px 1px #04141f)}
+body.touch #overlay .placed7.cool{border-style:dashed;color:#ffedbc;box-shadow:inset 0 -4px #ffb85a,0 0 0 1px #071520}
+body.touch #overlay .placed7:is(.pressed,:active),#layout7 .layoutStage button.moving{
+ --plate:6 98 110;box-shadow:inset 0 0 0 3px #8ffffa,0 0 0 1px #071520
+}
+#layout7 .layoutStage button.conflict{--plate:171 10 42;border-color:#fff}
+#layout7 .fadePanel{
+ position:absolute;z-index:6;top:calc(var(--north) + 50% - (var(--north) + var(--south))/2);
+ left:calc(var(--west) + 50% - (var(--west) + var(--east))/2);transform:translate(-50%,-50%);
+ width:min(356px,100vw - var(--west) - var(--east) - 8px);max-height:calc(100dvh - var(--north) - var(--south) - 8px);
+ overflow:auto;display:grid;gap:7px;border:1px solid #5696a3;border-top:3px solid #ff993f;
+ background:#081c28;box-shadow:0 0 0 150vmax #020e1787;padding:12px;
+ font:600 13px/1.35 sans-serif;touch-action:pan-y
+}
+.fadePanel :is(header,.fadePick,.fadeRail,footer,.fadeCompare,.fadeCompare div){display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fadePanel header{font-size:17px}
+.fadePanel small{font-size:12px;color:#b0e1ea}
+.fadePanel :is(button,select){color:#ecfaff;font:inherit;padding:0 6px;height:44px;min-width:44px;border:1px solid #578898;background:#143748}
+.fadePanel :is(select,input){flex:1;min-width:0}
+.fadePanel :focus-visible{outline:2px solid #ffe5a5;outline-offset:1px}
+.fadePanel b{font:23px Russo,sans-serif;color:#75f6ed;width:62px;text-align:right}
+.fadeRail button{font-size:22px}
+.fadeRail input{accent-color:#ffa652;height:44px;width:100%;margin:0;touch-action:none}
+#fadeInfo{color:#c5e9ef;text-align:center;font-size:12px}
+.fadePanel [data-fade=done]{background:#ffa852;color:#221104}
+.fadeCompare div{flex:1;background:#e2f3fc;color:#203541;padding:6px;justify-content:center}
+.fadeCompare div+div{background:#01070c;color:#c4dfea}
+.fadeCompare .sampleKey{width:46px;height:46px;display:grid;place-items:center;border:1px solid #c4edf9;border-radius:10px}
+@media(max-height:360px){
+ #layout7 .fadePanel{gap:3px;padding:5px 8px}
+ .fadeCompare div{padding:2px}
+}
+body.touch:not(.driving) #road #roadSign{
+ top:var(--wy);left:var(--wx);right:auto;transform:none;width:var(--ww);min-width:0;
+ font-size:12px;line-height:17px;padding:2px;pointer-events:none
+}

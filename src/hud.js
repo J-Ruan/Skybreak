@@ -164,8 +164,11 @@ function drawHUD(){
   }
   a.globalAlpha=1;
   // Compass mini-radar, locked to heading
-  const rad=vertical?clamp(w*.25-74,31,45):small?52:65;
-  const cx=rad+26,cy=rad+24;
+  const plan=mob&&touchPlan.caption();
+  const map=plan&&(s.driver?plan.driveMap:plan.radar);
+  const radius=vertical?clamp(w*.25-74,31,45):small?52:65;
+  const rad=map?min(radius,(map.size/sc-(vertical?0:25))/2):radius;
+  const cx=map?(map.x+map.size/2)/sc:rad+26,cy=map?map.y/sc+rad:rad+24;
   if(!s.lab){
   a.save();a.translate(cx,cy);a.beginPath();a.arc(0,0,rad,0,tau);a.fillStyle='#061820b0';a.fill();a.clip();
   ring(0,0,rad*.54,'#c4edff39',1);ring(0,0,rad-1,'#f4fbffa0',2);
@@ -205,13 +208,18 @@ function drawHUD(){
   a.rotate(p.yaw);triangle(0,0,8,white);a.restore();
   const region=sectorAt(p.pos),floorName=p.pos.y<-.35?'B1':p.pos.y>7.6?'RF':p.pos.y>3.55?'L2':'L1';
   const txt=region.id+' '+region.name+'  '+floorName;
-  skew(13,cy+rad+4,151,25,dark);text(txt,87,cy+rad+17,15,aqua,'center',true);
+  if(map){
+    const width=vertical?max(122,map.size/sc):map.size/sc;
+    const x=clamp(cx,(plan.left/sc)+width/2,(plan.right/sc)-width/2);
+    box(x-width/2,cy+rad+1,width,24,dark);
+    text(txt,x,cy+rad+13,min(15,(width-4)/txt.length),aqua,'center',true)
+  }else{skew(13,cy+rad+4,151,25,dark);text(txt,87,cy+rad+17,15,aqua,'center',true)}
   if(!s.team)drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle});
   }
   const lift=nearestLift();
   const action=lift?(lift.goal!==lift.f?'运行中':lift.door?(lift.goal?'关门':'开门'):(lift.goal?'降挡板':'升挡板')):'';
   if(lift&&!mob)text('G  /  '+action,c,b+103,17,aqua,'center',true,true);
-  const head=vertical?17:22;
+  const head=plan?plan.top/sc:vertical?17:22;
   const boss=enemies.find(e=>e.type===3);
   if(s.mission)missions.hud({text,box,c,b,head,vertical});
   if(s.mode!=='classic')modeHUD({c,b,head,w,h,vertical,mob,lens,text,box,ring,project});
@@ -232,17 +240,23 @@ function drawHUD(){
     box(c-width/2,head+85,width,10,dark);box(c-width/2+2,head+87,(width-4)*boss.hp/boss.max,6,guarded(boss)?'#d159ff':boss.angry?red:orange)
   }
   const xp=w-((W*.02+(small?41:W*.03+14))/sc);
-  if(vertical)text(fmt(s.score),w-24,94,19,white,'right',false,true);
+  if(plan){
+    const right=c+plan.infoW/(2*sc),top=plan.infoY/sc;
+    box(c+1,top,right-c-1,21/sc,dark);
+    text('得分 '+fmt(s.score),(c+right)/2,top+10/sc,12/sc,white,'center',true)
+  }else if(vertical)text(fmt(s.score),w-24,94,19,white,'right',false,true);
   else{
     skew(xp-169,head,169,44,dark);text('得分',xp-152,head+22,14,thin,'left',true);
     text(fmt(s.score),xp-18,head+23,23,white,'right')
   }
-  if(!pref.simple&&s.comboT&&s.combo>1)text('×'+s.combo+' 连破',vertical?w-25:xp-16,vertical?129:head+69,20,'#ffdf89','right',true,true);
+  if(!pref.simple&&s.comboT&&s.combo>1)text('×'+s.combo+' 连破',plan?c+plan.infoW/(2*sc):vertical?w-25:xp-16,plan?(plan.infoY+39)/sc:vertical?129:head+69,20,'#ffdf89','right',true,true);
   }
   if(s.driver){dispatchLine();a.restore();return}
   // Health, shield and energy.
-  const y=h-31;
-  a.save();a.translate(23,y);if(vertical||mob)a.scale(.8,.8);
+  const y=plan?(plan.bottomY-(vertical?9:3))/sc:h-31;
+  a.save();a.translate(plan?plan.left/sc:23,y);
+  if(plan){const z=min(.86,(vertical?46:41)/(69*sc));a.scale(z,z)}
+  else if(vertical)a.scale(.8,.8);
   skew(0,-65,240,69,dark);skew(0,-65,18,69,orange);
   text('+',35,-27,27,white);text(p.hp,56,-27,36,p.hp<31?'#ff5151':white,'left');
   box(136,-44,1,29,'#b1cfe779');
@@ -262,10 +276,14 @@ function drawHUD(){
   if(mob||vertical){
     const ammo=guns[p.mode].name+'   '+p.ammo[p.mode]+' / '+reserve+'  '+style;
     if(mob&&!vertical){
-      box(c-125,h-47,250,33,dark);
-      text(ammo,c,h-30,18,white,'center',true)
-    }else text(ammo,28,y-69,17,white,'left',true,true);
-    if(s.tactical){box(27,y+6,164,4,dark);box(27,y+6,p.stamina*1.64,4,p.exhausted?orange:aqua)}
+      box(c-125,y-34,250,33,dark);
+      text(ammo,c,y-17,18,white,'center',true)
+    }else if(plan)text(ammo,plan.left/sc,y-52/sc,12/sc,white,'left',true,true);
+    else text(ammo,28,y-69,17,white,'left',true,true);
+    if(s.tactical){
+      const x=plan?plan.left/sc+14:27,v=plan?y:y+6;
+      box(x,v,164,4,dark);box(x,v,p.stamina*1.64,4,p.exhausted?orange:aqua)
+    }
   }else{
     skew(w-274,y-65,246,69,dark);
     text(guns[p.mode].name,w-248,y-36,19,white,'left');
@@ -289,11 +307,12 @@ function drawHUD(){
     const load='盔 '+cap+'   '+loadNames[G.tier]+' '+kg+'   '+catalog[caliber(p.mode)].name;
     if(mob&&!vertical){
       if(!pref.simple){
-        box(c-144,h-72,288,25,dark);
-        text(load,c,h-59,14,G.tier>1?'#ffbe79':white,'center',true)
+        box(c-144,y-59,288,25,dark);
+        text(load,c,y-46,14,G.tier>1?'#ffbe79':white,'center',true)
       }
-    }else text(load,36,y-(vertical?105:110),14,G.tier>1?'#ffbe79':white,'left',true,true);
-    if(G.boost)text('精力 '+ceil(G.boost)+' s',36,y-132,14,aqua,'left',true,true);
+    }else if(plan)text(load,plan.left/sc,y-73/sc,11/sc,G.tier>1?'#ffbe79':white,'left',true,true);
+    else text(load,36,y-(vertical?105:110),14,G.tier>1?'#ffbe79':white,'left',true,true);
+    if(G.boost)text('精力 '+ceil(G.boost)+' s',plan?plan.right/sc-126:36,plan?y-12:y-132,14,aqua,'left',true,true);
     if(G.hit?.until>s.time&&!s.team?.me.dead)text(G.hit.zone+'   吸收 '+G.hit.absorbed+(G.hit.broken?' · 破甲':''),c,b-77,16,G.hit.broken?red:aqua,'center',true,true)
   }
   if(s.tactical&&G.med){
@@ -305,7 +324,7 @@ function drawHUD(){
       !p.ammo[p.mode]&&!availableAmmo()?'备弹耗尽 · 切枪或补给':
       p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)?(mob?'弹量不足':'弹量不足 · R 换弹'):
       lens&&s.tactical?(p.breath>.5?'屏息中':mob?'按住疾跑屏息':'静止时按住 Shift 屏息'):'';
-    if(hint&&!s.marker)text(hint,c,b+64,15,'#ffdb88','center',true,true);
+    if(hint&&!s.marker)text(hint,c,plan?plan.hintY/sc:b+64,plan?min(16,plan.width/sc/hint.length):15,'#ffdb88','center',true,true);
     if(p.interact){
       ring(c,b,24,'#ffcc55',3,p.interact);
       text(round(100*p.interact)+'%',c,b+38,15,white,'center',true,true)
@@ -313,7 +332,8 @@ function drawHUD(){
     if(G.emergency)ring(c,b,25,orange,3,G.emergency/3)
   }
   if(!s.lab&&!s.team){
-  const ey=vertical?y-88:mob?y-71:y-38;
+  const ey=plan?-32:vertical?y-88:y-38;
+  if(plan){a.save();a.translate(plan.right/sc-36-c,y-1);const z=min(1,42/(64*sc));a.translate(c,0);a.scale(z,z);a.translate(-c,0)}
   if(!mob){
     skew(c-112,ey-18,82,36,dark);text('SHIFT',c-78,ey+1,13,white);
     text('»',c-48,ey,23,p.dashCD?thin:aqua);
@@ -328,6 +348,7 @@ function drawHUD(){
     for(let [x,y] of [[4,-16],[-12,2],[-2,2],[-5,16],[12,-4],[2,-4]])a.lineTo(c+x,ey+y);
     a.closePath();a.fill()
   }else text(floor(p.energy)+'%',c,ey+1,14,white);
+  if(plan)a.restore();
   }
   if(mob){
     const gate=$('[data-touch=gate]');
@@ -341,7 +362,7 @@ function drawHUD(){
     if(use.textContent!==label)use.textContent=label;
     $('#touchRate').hidden=p.mode!==13;
     const button=$('[data-touch=dash]');
-    button.style.opacity=(s.tactical?p.exhausted:p.dashCD>0)?.4:1
+    button.classList.toggle("cool",!!(s.tactical?p.exhausted:p.dashCD>0))
   }
   if(!s.team?.me.dead)reticle();
   function reticle(){
@@ -394,11 +415,11 @@ function drawHUD(){
     text('手榴弹    '+(grenade.fuse-grenade.age).toFixed(1)+' s',c,b+77,17,white,'center',true)
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
-  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,b+(p.supply||p.reload?100:77),min(16,floor((w-34)/max(1,s.msg.length))),white,'center',true,true);
+  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-(p.supply||p.reload?20:0))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
   if(s.clear>0||s.banner>0){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);
-    const y=round(max(142,h*.228));
+    const y=plan?(plan.infoY+40)/sc:round(max(142,h*.228));
     skew(c-113,y-23,226,46,dark);skew(c-113,y-23,15,46,orange);
     text(clear?'区 域 肃 清':(s.advance?s.front.name:waveNames[s.wave-1])+'   /   '+s.queue.length+' 个目标',c,y,19,white,'center',true);
     a.globalAlpha=1

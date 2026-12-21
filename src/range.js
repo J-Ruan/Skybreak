@@ -344,13 +344,13 @@ function labHUD({c,b,head,vertical,text,box}){
   text(lanes[l.type]+'  /  '+l.distance+' m　'+(l.drill?clockText(30-s.time+l.start):'自由试射'),c,head+14,17,'#68f4eb','center',true);
   const count=labCounts(l);
   text('命中 '+l.hits+' / '+l.shots+' 发　'+(count.pending?'在途 '+count.pending:count.rate)+'　'+l.pellets+' 丸 / '+l.contacts+' 点',c,head+35,14,'#fff','center',true);
-  const y=vertical?head+110:head+68;
+  const x=touch()?c-133:16,y=touch()?head+50:vertical?head+110:head+68;
   if(pref.simple)return;
-  box(16,y,266,q?104:58,'#071724da');
-  text((touch()?'试装 · 暂停看报告　':'B 试装　Tab 报告　')+(l.type===3?'模拟玩家':'对敌目标'),26,y+15,14,'#ffcc94','left',true);
-  text(l.cleanHUD?'已隐藏伤害数字':q?q.zone+'　枪口 '+q.distance.toFixed(2)+' m　剩余 '+q.hp:'待命中　/　'+(l.infinite?'免换弹':'无限备弹'),26,y+39,15,'#fff','left',true);
+  box(x,y,266,q?104:58,'#071724da');
+  text((touch()?'试装 · 暂停看报告　':'B 试装　Tab 报告　')+(l.type===3?'模拟玩家':'对敌目标'),x+10,y+15,14,'#ffcc94','left',true);
+  text(l.cleanHUD?'已隐藏伤害数字':q?q.zone+'　枪口 '+q.distance.toFixed(2)+' m　剩余 '+q.hp:'待命中　/　'+(l.infinite?'免换弹':'无限备弹'),x+10,y+39,15,'#fff','left',true);
   if(q){
-    text('原伤 '+q.raw+'　吸收 '+q.absorbed+'　扣血 '+q.loss,26,y+63,15,'#64ffe3','left',true);
-    text('盔衣板 '+q.armor+'　'+(l.ttk==null?'未击倒':l.ttk+' ms'),26,y+86,14,'#fff','left',true)
+    text('原伤 '+q.raw+'　吸收 '+q.absorbed+'　扣血 '+q.loss,x+10,y+63,15,'#64ffe3','left',true);
+    text('盔衣板 '+q.armor+'　'+(l.ttk==null?'未击倒':l.ttk+' ms'),x+10,y+86,14,'#fff','left',true)
   }
 }

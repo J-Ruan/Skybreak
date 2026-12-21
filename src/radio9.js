@@ -149,7 +149,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     n=min(n,floor((w-32)/max(1,v.length)));
     const l=min(w-12,max(80,v.length*n+20));box(x-l/2,y-15,l,30,bg);label(v,x,y,n,col)
   };
-  const band=mob&&!s.driver&&touchPlan.caption(),mapBox=band?.radar;
+  const band=mob&&touchPlan.caption(),mapBox=s.driver?band?.driveMap:band?.radar;
   const pixelScale=W/w;
   if(p.aim<.65){
     if(mapBox)plot9(a,m,mapBox.x/pixelScale,mapBox.y/pixelScale,mapBox.size/pixelScale);
@@ -220,7 +220,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   if(s.msgT&&s.msg!==hint&&!s.driver&&!Sound.urgent())badge(s.msg,c,vertical?h*.31:143);
   if(!pref.simple&&!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
   if(!me.dead&&!s.driver&&!me.air){
-    const y=h-(mob?38:56),width=mob?282:402;
+    const y=band?band.bottomY/pixelScale-30:h-(mob?38:56),width=mob?282:402;
     box(c-width/2,y-23,width,48,bg);box(c-width/2,y+21,width*me.hp/100,4,me.hp<28?amber:blue);
     label('HP '+ceil(me.hp)+'　▣ '+p.shield,c-width*.31,y,16,fg);
     label(guns[p.mode].name,c+12,y,16,blue);

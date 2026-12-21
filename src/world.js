@@ -49,17 +49,31 @@ function portIndexFilter(g,material){
     for(let j=i;j<end;j++)box.expandByPoint(pt.fromBufferAttribute(xyz,src[j]));
     boxes.push(box.expandByScalar(.05))
   }
+  // The bounds already contain the .05 silhouette guard. A whole
+  // stream can be rejected without rewriting indices or the last mask.
+  // This also avoids a full buffer upload after a rapid turn indoors.
+  const envelope=new T.Box3();
+  for(const box of boxes)envelope.union(box);
   const index=g.index.setUsage(T.DynamicDrawUsage);
   const shown=new Uint16Array(boxes.length).fill(4095);
   const lengths=new Uint8Array(boxes.length).fill(step);
   lengths[lengths.length-1]=src.length%step||step;
-  let full=true;
+  let full=true,clipped=false,retained=src.length;
   return frustum=>{
+    if(frustum&&!frustum.intersectsBox(envelope)){
+      if(!clipped)g.setDrawRange(0,0);
+      clipped=true;
+      return
+    }
+    if(clipped){
+      g.setDrawRange(0,retained);
+      clipped=false
+    }
     if(!frustum){
       if(!full){
         dst.set(src);dirtyStream(index,0,src.length);g.setDrawRange(0,src.length);
         shown.fill(4095);lengths.fill(step);lengths[lengths.length-1]=src.length%step||step;
-        full=true
+        full=true;retained=src.length
       }
       return
     }
@@ -89,7 +103,7 @@ function portIndexFilter(g,material){
       lengths[i]=count-previous
     }
     if(!changed)return;
-    full=count===src.length;
+    retained=count;full=count===src.length;
     g.setDrawRange(0,count);
     dirtyStream(index,first,end)
   }

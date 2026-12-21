@@ -20,8 +20,18 @@ function resetInput(){
   p.shot=p.zoom=false;p.burst=p.finger=0;$('#extra').hidden=true;pad.firstElementChild.style.transform='';
   $$('.pressed').forEach(n=>n.classList.remove('pressed'))
 }
+// Keyboard shortcuts change the prompts, not the last pointing device.
+// Requesting lock after closing the pack can divert the next touch to the canvas.
+let touchPointer=false;
+document.addEventListener('pointerdown',e=>{
+  if(e.isTrusted&&!e.sourceCapabilities?.firesTouchEvents&&e.pointerType==='mouse'&&!heldPointers.size){
+    const resume=touchPointer;
+    touchPointer=false;
+    if(resume&&state==='play'&&e.target===cv)queueMicrotask(lock)
+  }
+},true);
 function lock(){
-  if(touch()||!cv.requestPointerLock||document.pointerLockElement===cv)return;
+  if(touchPointer||touch()||!cv.requestPointerLock||document.pointerLockElement===cv)return;
   try{cv.requestPointerLock()?.catch(()=>{})}catch{}
 }
 function unlock(){
@@ -46,21 +56,24 @@ function openScreen(id){
   const title={chart:state==='menu'?'黑潮港 · 选择部署点':'黑潮港 · 战区图',pause:'行动暂停',settings:'游戏设置',guide:'操作指南',upgrade:'选择强化',victory:'行动成功',lost:'行动失败',error:'无法启动游戏'};
   words+='<h2>'+title[id]+'</h2>';
   if(id==='settings'){options7.enter();words+=options7.html()}
-  if(id==='chart')words+=commandMap(state==='menu');
+  if(id==='chart'){
+    if(s.raid&&state==='paused')s.raid.mapSeen=true;
+    words+=commandMap(state==='menu')
+  }
   if(id==='guide'){
-    words+='<p><b>触控</b>　左侧摇杆移动，空白区拖动转向，按住橙键开火。可在设置的操控组切换左右手、编辑五个常用键并分别保存横竖布局。点「···」打开探头、卧倒、近战等操作。进入设置会暂停本地对局。</p><p>瞄门互动开关，低头对准遗物取物。「切换」改变当前目标，「背包」选择物资。爆破长按互动完成部署或解除，阵亡点切换观战。撤离接应启动后保持在圈内。</p>';
+    let reference='<p><b>触控</b>　左侧摇杆移动，空白区拖动转向，按住橙键开火。可在设置的操控组切换左右手、编辑五个常用键并分别保存横竖布局。点「···」打开探头、卧倒、近战等操作。进入设置会暂停本地对局。</p><p>瞄门互动开关，低头对准遗物取物。「切换」改变当前目标，「背包」选择物资。爆破长按互动完成部署或解除，阵亡点切换观战。撤离接应启动后保持在圈内。</p>';
 
-    if(state==='menu')words+=btn('warmup','先练枪 · 免费靶场',true)+btn('showWarmup','在基地显示练枪提示');
-    words+=modeGuide;
-    words+='<p><b>黑潮港 · 装备与物资</b>　主菜单选择「经典五波」后点「黑潮港」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
-    words+='<p><b>推进</b>　跟随青色箭头和地面光点，进入信标圈坚守 1.65 秒。第三波射击红色中继或断电。第五波前往北部。M 点选区域与设施，按 L 或触屏使用。橙色空圈是残留情报，扩散圈是枪声。敌军不足四人时会定期扫描。主菜单战区图可切换原地驻守。</p>';
-    words+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。最后一波先打掉为首领供能的紫线护卫。</p>';
-    words+='<p><b>出发前</b>　军械库选枪 → 改装工坊 → 选插槽。原厂可撤下配件，保存蓝图后仍需确认带入。方案只在下一局生效。旧战术记录 '+fmt(pref.tacticalBest[pref.difficulty])+' 分。</p>';
-    words+='<p><b>战术</b>　长按 F 搜索身边的出发补给。Tab 或 B 管理装备，点物品再点目标，或直接拖放。取回配件后选择安装，点已装插槽可拆下。1 / 2 主武器，3 手枪，滚轮仅切换携带枪械。同弹种枪械共享备弹，手枪使用轻型弹，枪内余弹随枪转移。雷达空心小方块标记附近物资，金色为保险箱。黄色箱一次补至当前弹种配额，军需和医疗站各两次。全枪耗尽时长按换弹 3 秒，救援发放 8 发 K9 临时弹。冷却 16 秒，无法退弹或带出，换弹时清除。</p>';
-    words+='<p>实体甲不自愈，板可替换，维修包优先修耐久比例最低的头盔或衣。K 快速用药或取消，开火、受击或冲刺会中断。青色十字提供急救包。波间物资自选，装备和消耗延续。16 / 24 / 32 kg 逐档降低移速与举镜速度，增加耗体，最高 40 kg。风暴清弹并攻击 26 米内无遮挡敌人。木板可穿透，混凝土挡弹，烟雾阻挡视野。</p>';
-    words+='<p><b>街机</b>　B 自由切换 14 把枪，无限备弹，过波恢复，脱战回盾，青色十字回血。二段跳，Shift 冲刺，风暴全图打击。</p>';
-    words+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['战术 / 背包 · 治疗','Tab 或 B · K'],['侧挂开关','N'],['街机 / 快捷切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
-    words+='<p>战术模式下狙击枪需要逐发点击。无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，拖动开火键跟枪，点闪电圆环释放风暴，点 ··· 展开战术操作。</p>'+btn('back','知道了',true)
+    reference+=modeGuide;
+    reference+='<p><b>黑潮港 · 装备与物资</b>　选择「经典五波」后点「调整」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
+    reference+='<p><b>推进</b>　跟随青色箭头和地面光点，进入信标圈坚守 1.65 秒。第三波射击红色中继或断电。第五波前往北部。M 点选区域与设施，按 L 或触屏使用。橙色空圈是残留情报，扩散圈是枪声。敌军不足四人时会定期扫描。主菜单战区图可切换原地驻守。</p>';
+    reference+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。最后一波先打掉为首领供能的紫线护卫。</p>';
+    reference+='<p><b>出发前</b>　军械库选枪 → 枪械改装 → 选插槽。原厂可撤下配件，保存蓝图后仍需确认带入。方案只在下一局生效。旧战术记录 '+fmt(pref.tacticalBest[pref.difficulty])+' 分。</p>';
+    reference+='<p><b>战术</b>　长按 F 搜索身边的出发补给。Tab 或 B 管理装备，点物品再点目标，或直接拖放。取回配件后选择安装，点已装插槽可拆下。1 / 2 主武器，3 手枪，滚轮仅切换携带枪械。同弹种枪械共享备弹，手枪使用轻型弹，枪内余弹随枪转移。雷达空心小方块标记附近物资，金色为保险箱。黄色箱一次补至当前弹种配额，军需和医疗站各两次。全枪耗尽时长按换弹 3 秒，救援发放 8 发 K9 临时弹。冷却 16 秒，无法退弹或带出，换弹时清除。</p>';
+    reference+='<p>实体甲不自愈，板可替换，维修包优先修耐久比例最低的头盔或衣。K 快速用药或取消，开火、受击或冲刺会中断。青色十字提供急救包。波间物资自选，装备和消耗延续。16 / 24 / 32 kg 逐档降低移速与举镜速度，增加耗体，最高 40 kg。风暴清弹并攻击 26 米内无遮挡敌人。木板可穿透，混凝土挡弹，烟雾阻挡视野。</p>';
+    reference+='<p><b>街机</b>　B 自由切换 14 把枪，无限备弹，过波恢复，脱战回盾，青色十字回血。二段跳，Shift 冲刺，风暴全图打击。</p>';
+    reference+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['战术 / 背包 · 治疗','Tab 或 B · K'],['侧挂开关','N'],['街机 / 快捷切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
+    reference+='<p>战术模式下狙击枪需要逐发点击。无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，拖动开火键跟枪，点闪电圆环释放风暴，点 ··· 展开战术操作。</p>';
+    words+=fieldGuide.render(reference)
   }
   if(id==='pause'&&s.mode!=='classic')words+=pauseMode();
   else if(id==='pause'){
@@ -82,13 +95,14 @@ function openScreen(id){
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
+    words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',true)+'<details class="uxReport"><summary>成绩与战报</summary>';
     words+=dossier.summary(manifest.data.book.reports[0]?.id===s.run.id?manifest.data.book.reports[0]:s.freeze)+'<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
     if(s.tactical){
       const r=G.counts;
       words+=rows([['搜箱数 / 拾取次数 / 丢弃次数',r.search+' / '+r.pick+' / '+r.drop],['治疗 / 维修',r.heal+' / '+r.repair],['护甲吸收',r.absorbed],['携带估值',burden('value')]])
     }
-    words+=btn('restart','再来一次',true)+btn('menu','返回主菜单')
+    words+='</details>'+btn('restart','再来一次')+btn('menu','返回主菜单')
   }
   if(id==='error'){
     words+='<p>'+escapeText(start.issue||'请用支持 WebGL 的浏览器，开启硬件加速后重新载入。')+'</p>'+btn('menu','返回主菜单');
@@ -178,7 +192,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
+  if(fieldGuide.action(key)||dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }
@@ -326,6 +340,7 @@ function stormButton(e){
 }
 document.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='touch')return;
+  touchPointer=true;
   document.body.classList.add('touch');
   // A keyboard shortcut may have closed a modal and reacquired the mouse.
   // Release it without sending the active touch session back into pause.
@@ -391,6 +406,22 @@ $$('[data-touch]').forEach(button=>{
   })
 });
 let samples=0,cost=0,rescaleAfter=0;
+// Allow the browser to dispatch input and present changes to the HTML
+// controls separately from the live 3D backdrop. One outstanding job,
+// consuming the latest time and selection, with no queued stale frames.
+let bayTask=false;
+function presentBase(now){
+  if(!front.classList.contains('live')||!window.requestIdleCallback){
+    lobby.frame(now);
+    return
+  }
+  if(bayTask||modal.open||$('#rack').open||document.hidden)return;
+  bayTask=true;
+  requestIdleCallback(()=>{
+    bayTask=false;
+    if(state==='menu')lobby.frame(performance.now())
+  },{timeout:100})
+}
 function loop(now){
   const elapsed=max(0,(now-lastFrame)*.001);lastFrame=now;
   const dt=min(.13,elapsed);
@@ -408,7 +439,7 @@ function loop(now){
       }
     }
   }
-  if(state==='menu')lobby.frame(now);
+  if(state==='menu')presentBase(now);
   Sound.exertion(state==='play'?p.sprint:0,p.stamina??100,p.breath||0);
   Sound.tick(dt,state==='play',s.wave||1,p.move||0,!!p.dash,(p.hp||0)/100);
   requestAnimationFrame(loop)
@@ -449,8 +480,10 @@ function showCover(){
     e.stopPropagation();
     if(entering)return;
     entering=true;
+    try{if(!history.state?.skybreak)history.pushState({skybreak:true},'')}catch{}
     button.disabled=true;
     gate.classList.add('leaving');
+    Sound.warm();
     requestAnimationFrame(loop);
     setTimeout(()=>{
       window.removeEventListener('keydown',key,true);

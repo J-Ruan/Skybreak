@@ -47,11 +47,14 @@ const lobby=(()=>{
     if(refresh&&!manifest.held){
       refresh=false;manifest.refresh().then(ok=>{ready=true;note=ok?'':'清单占用 · 在仓库刷新';update()})
     }
-    if(!initial&&!front.inert&&now>390){
+    // The loop starts on a deliberate activation. Decode the operator and
+    // build shared resources during the existing cover transition. Never
+    // expose a live bay or receive commands until the cover has left.
+    if(!initial&&(!front.inert||$('#introGate')?.classList.contains('leaving'))){
       initial=true;portraits.preload(manifest.data.operator);
       prepareBay().then(()=>{bayReady=true}).catch(()=>{error='3D 不可用 · 仍可在仓库备份';update()})
     }
-    if(!bayReady||error||now-last<(pref.reduced?100:low?65:16))return;
+    if(front.inert||!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
     try{
       const dt=min(.12,(now-last)*.001);last=now;
       if(!hangar)hangar=makeHangar();

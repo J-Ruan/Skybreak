@@ -134,3 +134,15 @@
 @media (orientation:landscape) and (min-width:740px){
  #front #navigation .secondary{display:flex}
 }
+#fieldGuide summary,.stockOptions summary,.uxReport summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;border-top:1px solid #415462;padding:.45em 0;color:#ecfaff;font-weight:700}
+:is(#fieldGuide details,.stockOptions,.uxReport)>summary:after{content:'＋';color:#83fded;margin-left:8px}
+:is(#fieldGuide details,.stockOptions,.uxReport)[open]>summary:after{content:'−'}
+#modal #fieldGuide>details[open]>summary,#modal .stockOptions[open]>summary{color:#91fff6}
+#modal #fieldGuide p{margin:0 0 1em;line-height:1.65;color:#ddeef5}
+#modal #fieldGuide .btn{margin-top:5px}
+#modal .depot .stockOptions.danger summary,#modal .depot .danger button{color:#ffc599}
+#modal .depot .danger button{min-height:44px;border-color:#de8158}
+#modal .stockOptions input{width:100%;user-select:text}
+#modal .uxScroll .uxGoal small{font-size:1em}
+#modal .uxScroll .uxGear summary:after{content:'＋';margin-left:auto;color:#74e4de}
+#modal .uxScroll .uxGear[open] summary:after{content:'−'}

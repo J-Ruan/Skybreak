@@ -155,14 +155,14 @@ function battleMixer(engine,reports){
     const ctx=v.src.context;
     const channel=v.stereo;
     if(channel){
-      const value=clamp(pan+v.offset,-1,1);
+      const value=Math.fround(clamp(pan+v.offset,-1,1));
       if(channel.value!==value){
         if(channel.value==null)channel.pan.pan.value=value;
         else channel.pan.pan.setTargetAtTime(value,v.src.context.currentTime,.017);
         channel.value=value
       }
     }
-    const hz=min(cutoff*v.brightness,ctx.sampleRate*.48),amplitude=v.level*gain;
+    const hz=Math.fround(min(cutoff*v.brightness,ctx.sampleRate*.48)),amplitude=Math.fround(v.level*gain);
     if(hz!==v.frequency){
       if(v.set)v.filter.frequency.setTargetAtTime(hz,ctx.currentTime,.017);
       else v.filter.frequency.value=hz;

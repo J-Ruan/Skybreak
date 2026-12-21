@@ -6,7 +6,11 @@ function makeBay(){
   // Share the harbor sky and its filtered environment, not the city geometry.
   sc.environment=harborScene.environment;
   const sky=harborScene.children.find(o=>o.renderOrder===5&&o.material?.uniforms?.pano);
-  if(sky)sc.add(new T.Mesh(sky.geometry,sky.material));
+  if(sky){
+    const backdrop=new T.Mesh(sky.geometry,sky.material);
+    backdrop.renderOrder=sky.renderOrder;
+    sc.add(backdrop)
+  }
   sc.background=new T.Color(0xfac28d);sc.fog=new T.FogExp2(0x91a6ba,.005);
   sc.add(new T.HemisphereLight(0xfff5e9,0x91b9e2,2.1));
   const key=new T.DirectionalLight(0xffd7ac,3.1);key.position.set(-8,9,5);sc.add(key);

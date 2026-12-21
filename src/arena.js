@@ -286,22 +286,25 @@ function teamHUD({c,b,w,head,vertical,text,box}){
 function gunPicker(action,selected,k9=false){
   return '<div class="items">'+guns.slice(0,k9?15:14).map((g,id)=>'<button data-do="'+action+id+'" class="'+(id===selected?'chosen':'')+'">'+itemPicture('w'+id)+'<b>'+g.name+'</b></button>').join('')+'</div>'
 }
-function teamSetup(dead=false){
+let chosenGun,chosenMod;
+function teamSetup(dead=false,editing=false){
+  if(!editing){chosenGun=teamChoice;chosenMod=teamMod}
   let last='';
   try{
     const r=manifest.data.team;
     if(r&&[r.kills,r.assists,r.deaths].every(Number.isFinite))last='上局淘汰 / 阵亡 / 助攻　'+r.kills+' / '+r.deaths+' / '+r.assists
   }catch{}
   sheet(dead?'respawn':'teamSetup','团队竞技　/　离线人机 5 v 5','<p>六分钟先得 40 分，平局加时 30 秒。无友伤，三秒复活。'+last+'</p>'+
-    gunPicker('arenaGun',teamChoice)+'<p>双方使用同一枪库与一级防护，配 K9。配置在下次出生生效。</p>'+
-    '<div class="tabs">'+btn('arenaMods',teamMod?'改装配置':'原厂配置')+btn('fight',dead?'确认 · 等待复活':'使用此配置',true)+btn(dead?'continue':'menu','返回')+'</div>')
+    gunPicker('arenaGun',chosenGun)+'<p>双方使用同一枪库与一级防护，配 K9。配置在下次出生生效。</p>'+
+    '<div class="tabs">'+btn('arenaMods',chosenMod?'改装配置':'原厂配置')+btn('fight',dead?'确认 · 等待复活':'使用此配置',true)+btn(dead?'continue':'menu','返回')+'</div>')
 }
 function teamAction(k){
   const dead=panel==='respawn';
   if(k==='roster'){sheet('roster','双方战绩',teamTable()+btn('continue','继续',true));return true}
-  if(k.startsWith('arenaGun')){teamChoice=+k.slice(8);teamSetup(dead);return true}
-  if(k==='arenaMods'){teamMod=!teamMod;teamSetup(dead);return true}
+  if(k.startsWith('arenaGun')){chosenGun=+k.slice(8);teamSetup(dead,true);return true}
+  if(k==='arenaMods'){chosenMod=!chosenMod;teamSetup(dead,true);return true}
   if(k==='fight'||s.team&&k==='restart'){
+    if(k==='fight'&&(dead||panel==='teamSetup')){teamChoice=chosenGun;teamMod=chosenMod}
     if(dead){s.team.me.next=teamChoice;s.team.me.mod=teamMod;proceed()}
     else if(panel==='teamSetup')home();else start('team');
     return true

@@ -10,7 +10,7 @@ const primaryMode=m=>['team','classic'].includes(m)?m:'raid';
 let menuMode=primaryMode(pref.lastMode),harborScene,harborImpacts,savedDrop=0,selection=[],contract=0,seedText='',viewAsset=-1;
 const clockText=n=>floor(max(0,ceil(n))/60)+':'+String(max(0,ceil(n))%60).padStart(2,'0');
 const signed=n=>n>0?'+'+n:String(n);
-const modeGuide='<p><b>风暴港　/　0VERSION_NUMBER</b>　气象预报在出发清单。V 为车辆，长按 O 上车，W S 前进和制动倒车，A D 转向，空格手刹，T 视角，N 车灯，停稳按 O 离车。雨地提前刹车，浓雾放慢。斜纹栅栏可撞破，红桶会爆炸。靶场按 B 进入免费试驾。</p><p><b>港区基地</b>　拖动角色旋转，滚轮或双指缩放。也可用方向键。点枪进工坊，点防具进仓库。干员页可试用能力。撤离按 U 或点能力键，部署类再按一次确认，Esc 或取消键撤销。竞技、经典和标准试射无能力。</p><p><b>仓库与市场</b>　按编号认领实物，双击装备，选择两格合堆。工坊只存方案，仓库中补齐才装到自有枪。借用物与应急弹不可售。正式死亡、超时返还投保枪身或剩余防具。手填种子只做复试。换文件前到仓库的账单页导出备份。</p><p><b>黑潮撤离</b>　M 查看本局路线，L 使用终端，长按 F 搜箱。背包中借 / 获 / 自有代表来源。选中单件收藏或配件存入安全箱。进入绿圈按 F 或点接应，站立或蹲伏坚持 8 秒，可开火。离圈或被隔断要重新启动。刷新视为放弃。</p><p><b>团队竞技</b>　先取 40 分。青色菱形标记友方，按住 Tab 看战报，阵亡按 B 切换下次配置。无友伤，保护开枪即消失。</p><p><b>训练靶场</b>　B 试装，Tab 看命中报告。可调距离、防具和遮挡，保存样本后换装对照。保存蓝图须手动点选。</p>';
+const modeGuide='<p><b>风暴港</b>　气象预报在出发清单。V 为车辆，长按 O 上车，W S 前进和制动倒车，A D 转向，空格手刹，T 视角，N 车灯，停稳按 O 离车。雨地提前刹车，浓雾放慢。斜纹栅栏可撞破，红桶会爆炸。靶场按 B 进入免费试驾。</p><p><b>港区基地</b>　拖动角色旋转，滚轮或双指缩放。也可用方向键。点枪进入枪械改装，点防具进仓库。干员页可试用能力。撤离按 U 或点能力键，部署类再按一次确认，Esc 或取消键撤销。竞技、经典和标准试射无能力。</p><p><b>仓库与市场</b>　按编号认领实物，双击装备，选择两格合堆。枪械改装只存方案，仓库中补齐才装到自有枪。借用物与应急弹不可售。正式死亡、超时返还投保枪身或剩余防具。在练习局可以指定编号。换文件前到仓库的账单页导出备份。</p><p><b>黑潮撤离</b>　M 查看本局路线，L 使用终端，长按 F 搜箱。背包中借 / 获 / 自有代表来源。选中单件收藏或配件存入安全箱。进入绿圈按 F 或点接应，站立或蹲伏坚持 8 秒，可开火。离圈或被隔断要重新启动。刷新视为放弃。</p><p><b>团队竞技</b>　先取 40 分。青色菱形标记友方，按住 Tab 看战报，阵亡按 B 切换下次配置。无友伤，保护开枪即消失。</p><p><b>训练靶场</b>　B 试装，Tab 看命中报告。可调距离、防具和遮挡，保存样本后换装对照。保存蓝图须手动点选。</p>';
 function syncMode(){
   const cards=[
     ['raid','搜物资，10 分钟内撤离','准备出发'],
@@ -54,7 +54,12 @@ function finishPanel(title,html){
   state='result';unlock();resetInput();flights.length=0;
   if(pouch.open)pouch.close();
   const retry=html.includes('retrySave')||html.includes('d7:retry');
-  if(!retry&&s.mode!=='raid')html+=btn('prepare7','原模式整备');
+  if(!retry&&s.mode!=='raid'&&s.mode!=='range'){
+    const r=manifest.data.book.reports[0],practice=s.run?.practice;
+    const line=practice?'练习结束 · 不计成长，库存不变':r?.id===s.run?.id?'成长 +'+(r.xp||0)+' XP · 不消耗仓库':'本局结束 · 请查阅档案';
+    html='<p>'+line+'</p>'+btn('prepare7','原模式整备',true)+btn('menu','返回基地')+
+      '<details class="uxReport"><summary>本局详情与战报</summary>'+html+'</details>'
+  }
   sheet('debrief',title,html)
 }
 function pauseMode(){
@@ -69,15 +74,20 @@ function cardsOf(items,selectable=false){
     itemPicture(o.key)+'<b>'+def(o).name+'</b><small>'+(o.locked?'锁定 · ':'')+(o.mods?o.rounds+' 发 · 改 '+Object.keys(o.mods).length+(o.chamber?' · 待上膛':''):def(o).max?'耐久 '+o.hp:'×'+o.n)+'</small></button>').join('')+'</div>'
 }
 async function outfit(draft=null){
+  if(outfit.opening)return;
+  outfit.opening=true;
+  try{
   if(!manifest.held&&!await manifest.acquire()){
     sheet('blocked','其他标签正在使用清单','<p>请先结束另一页的撤离行动或退出出发装备页。</p>'+btn('menu','返回'));return
   }
   if(!manifest.recover()){
-    sheet('blocked','中断记录未写入','<p>请释放空间后重试。不会重复发放资产。</p>'+btn('menu','返回'));return
+    manifest.free();sheet('blocked','中断记录未写入','<p>请释放空间后重试。不会重复发放资产。</p>'+btn('menu','返回'));return
   }
   const ch=manifest.data.book.track;if(ch>=2&&ch<=4)contract=ch-2;
   portUI.plan();
-  selection=(draft?.ids||manifest.data.kit).filter(id=>manifest.data.stock.some(o=>o.pid===id&&!o.locked));viewAsset=draft?.view||-1;dispatchUI.init(draft)
+  selection=(draft?.ids||manifest.data.kit).slice();
+  viewAsset=draft?.view||-1;dispatchUI.init(draft)
+  }finally{outfit.opening=false}
 }
 const shortId=o=>'#'+o.pid.slice(-8);
 function itemLabel(o){
@@ -95,14 +105,14 @@ function modePanel(code){
   $('#scores').hidden=code==='touch'?!$('#scores').hidden:false;scorePanel()
 }
 function modeAction(k){
-  if(k==='prepare7'&&panel==='debrief'&&!manifest.data.active&&!manifest.data.flight){
+  if(k==='prepare7'&&['debrief','victory','lost'].includes(panel)&&!manifest.data.active&&!manifest.data.flight){
     const mode=s.mode,trial=!!(s.raid?.practice||s.match?.practice),n=s.match?.n;
     home();
     if(expedition(mode))dispatchUI.extra(mode,trial,n);
     else if(mode==='range')$('[data-do=warmup]').focus();
     else{
       modeAction('mode-'+mode);
-      if(mode==='raid')outfit({practice:trial});else $('#start').focus()
+      if(mode==='raid')outfit({practice:trial});else act('configure')
     }
     return true
   }
@@ -119,7 +129,7 @@ function modeAction(k){
   if(k==='start'&&menuMode!=='classic'){
     if(menuMode==='raid')outfit();else start('team');return true
   }
-  if(k==='outfit'){const practice=!!s.raid?.practice;if(state==='result')home();modeAction('mode-raid');outfit({practice});return true}
+  if(k==='outfit'){const practice=!!s.raid?.practice||panel==='blocked'&&dispatchUI.practice;if(state==='result')home();modeAction('mode-raid');outfit({practice});return true}
   if(s.raid){
     if(k.startsWith('go-')){s.raid.navigate=k.slice(3);raidGuide();proceed();return true}
     if(k==='retrySave'){settleRaid(s.raid.receipt.reason);return true}

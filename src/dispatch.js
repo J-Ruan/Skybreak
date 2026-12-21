@@ -56,7 +56,7 @@ const dispatchUI=(()=>{
   }
   function extras(){
     show('extras','更多',(!$('#navigation .secondary').getClientRects().length?btn('guide','玩法指南')+btn('settings','游戏设置'):'')+btn('compare','六种模式对照')+
-      
+
       [['report','基地简报'],['motion',pref.reduced?'恢复标准动态':'启用低动态'],['inspect','检视'],['turn','转身'],['portrait','近看'],['reset','复位'],['weapon','枪械改装'],['armor','防具'],['store','仓库与备份']].map(([k,t])=>'<button class="btn" data-base="'+k+'">'+t+'</button>').join(''))
   }
   function plan(ids){
@@ -84,13 +84,13 @@ const dispatchUI=(()=>{
     const name=guns[i].name+' + '+(w?guns[primaryGun()].name+' + ':'')+'K9';
     show('outfit','黑潮撤离',split()+
       (problem?'<p class="warn" role="alert">'+escapeText(problem)+'</p>':'')+
-      '<div class="uxGoal"><b>进绿圈呼叫接应，守住 8 秒</b><small>黑潮港 · 限时 10 分钟 · '+dims[pref.difficulty]+'</small></div>'+
+      '<div class="uxGoal"><b>进绿圈呼叫接应，守住 8 秒</b><small>黑潮港 · 限时 10 分钟 · '+dims[pref.difficulty]+' · <span id="uxWeather">'+portUI.outlook().initial+'</span></small></div>'+
       '<details class="uxGear"><summary>'+itemPicture('w'+i)+'<span>'+name+'<small>'+(w?'自有主枪 · 另借备用枪及 K9':'免费借用 · 离场归还')+'</small></span></summary>'+planDetails7(items)+'</details>'+
       part('<span>自带物资<small>'+(items.length?items.map(o=>line(o,d)).join('、'):'只用免费装备')+'</small></span><b>调整 〉</b>','adjustLoad','uxLoad')+
       (practice?field('seed')+portUI.override():'')+
       (!practice&&track&&track!==6?'<p>追踪 · '+career.stories[track-1][1]+'</p>':'')+
       '<details><summary>额外任务 · '+job[0]+'</summary>'+(fixed?'<p>已匹配主线。到档案取消追踪可更换。</p>':'')+
-      group(contracts.map(([name],i)=>['job'+i,name,i]),contract)+'<p>'+job[1]+'。'+(practice?'练习不发放奖励。':'成功额外获得'+catalog[job[2]].name+'，估值 '+catalog[job[2]].value+'。')+'</p></details>'+
+      (fixed?'':group(contracts.map(([name],i)=>['job'+i,name,i]),contract))+'<p>'+job[1]+'。'+(practice?'练习不发放奖励。':'成功额外获得'+catalog[job[2]].name+'，估值 '+catalog[job[2]].value+'。')+'</p></details>'+
       '<details><summary>天气过程与撤离条件</summary>'+portUI.forecast()+'<p>地图查看常开撤离点和条件撤离点。进入绿圈呼叫接应，站立或蹲下守住 8 秒。离圈中断。</p></details>'+
       '<details><summary>保险与安全箱 · '+d.safeSize+' 格</summary><p>余额 '+d.coins+'。'+(practice?'练习不扣款。':covered.map(o=>label(o)+' 保费 '+premium(o)).join('、')+' 保险仅按保单返还符合条件的枪身或防具，不含配件和弹药。')+'</p><p>阵亡、超时、刷新或放弃，未带入物和安全箱内物资保留。安全箱仅收单件非任务、非借用的收藏品或配件。</p></details>',
       foot(risk(items,fee),'launchRaid',practice?'开始练习':items.length||fee?'确认带入并出发':'免费出发'));
@@ -128,7 +128,7 @@ const dispatchUI=(()=>{
     if(state!=='menu')return false;
     if(k==='creative'){creative();return true}
     if(k==='extras'){extras();return true}
-    
+
     if(k==='configure'){if(menuMode==='team')teamSetup();else rules();return true}
     if(panel==='rulesUI'&&/^(tactical|arcade|advance|hold|difficulty-\d)$/.test(k)){
       if(k.startsWith('difficulty-'))pref.difficulty=+k.at(-1);
@@ -177,7 +177,7 @@ const dispatchUI=(()=>{
     return false
   }
   function back(){
-    if(panel==='packUI'){paint();return true}
+    if(panel==='packUI'){paint();$('[data-do=adjustLoad]').focus();return true}
     if(panel==='brief9'){creative();$('[data-do=mode-'+secondary+']').focus();return true}
     if(['rulesUI','extras','creative'].includes(panel)){home();return true}
     return false
@@ -186,5 +186,72 @@ const dispatchUI=(()=>{
     practice=!!data?.practice;seedText=practice?data?.seedText||'':'';forecast=data?.forecast??-1;
     if(data?.draft){draft=data.draft;edit()}else paint()
   }
-  return {action,extra,init,back,remember,get practice(){return practice}}
+  return {action,extra,init,back,remember,get practice(){return practice},get forecast(){return forecast}}
 })();
+
+// One actionable question at a time. Input choice is local to this visit.
+const fieldGuide=(()=>{
+  let mode,mobile;
+  const pair=(a,b)=>mobile?b:a;
+  function questions(){
+    return {
+      raid:[
+        ['去哪撤离？',pair('按 M','点「地图」')+'找常开撤离点，进绿圈后'+pair('按 F','点「接应」')+'，站着或蹲着守住 8 秒。'],
+        ['怎么搜物资？','靠近补给箱，'+pair('按住 F','按住「搜索」')+'。'+pair('按 B','点「背包」')+'查看已拿到的物资。'],
+        ['会损失什么？','借用物离场归还。正式局阵亡、超时、退出或刷新，可能丢失自带装备。保险范围看出发清单。练习不扣费也不带回。']
+      ],
+      team:[
+        ['怎样获胜？','人机 5 对 5，先得 40 分或 6 分钟结束时领先。平分加时 30 秒，先淘汰对手的一方获胜。'],
+        ['可以换枪吗？','在基地点枪名，或阵亡后'+pair('按 B','点「配置」')+'选择下一次出生的装备。']
+      ],
+      classic:[
+        ['先做什么？',pref.advance?'跟随青色指引，在信标圈坚守 1.65 秒。清除五波敌人，先打掉保护首领的紫线目标。':'坚守部署点，击退五波敌人。先摧毁首领护卫。'],
+        ['怎样补给？',pref.tactical?pair('靠近补给按住 F，B 管理背包。','靠近补给按住「补给」，点「背包」整理。'):'街机模式无限备弹，过波恢复。']
+      ],
+      range:[['如何换装？',pair('按 B 打开试装，Tab 看靶纸。','点「试装」，暂停后点靶场报告。')+'可调整距离、护甲和遮挡，不消耗实物。'],['如何试驾？','在靶场选择港区试驾，练习上下车和制动。']],
+      defuse:[['如何攻守？','攻方进标线，'+pair('按住 F','按住部署键')+' 3 秒。守方靠近装置，'+pair('按住 F','按住解除键')+' 5 秒。操作时保持静止。'],['如何购买？',pair('按 B','点「购买」')+'打开采购，使用本局额度。4 局后换边，先得 5 分。']],
+      royale:[['怎么离机？',pair('按空格离机，WASD 调整滑翔。','点「离机」，摇杆调整滑翔。')+'自动开伞。落地后搜装备，及时进圈。'],['如何取物？',pair('按 F 快取，B 打开背包。','点「互动」快取，点「背包」选择物品。')+'橙架武器，蓝柜护甲，红柜救护，绿箱弹药。']]
+    }[mode]
+  }
+  function render(reference){
+    if(panel!=='guide'){mobile=touch();mode=state==='menu'?menuMode:s.mode}
+    const choices=(list,key)=>'<div class="uxSwitch">'+list.map(([k,t])=>'<button data-do="help-'+k+'" aria-pressed="'+(k===key)+'">'+t+'</button>').join('')+'</div>';
+    return '<section id="fieldGuide"><b>'+modeList[mode][0]+'</b>'+choices([['mouse','键鼠'],['touch','触屏']],mobile?'touch':'mouse')+
+      questions().map(([q,a],i)=>'<details name="topic" '+(!i?'open':'')+'><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+
+      '<details><summary>六种模式对照</summary>'+Object.entries(briefing.descriptions).map(([k,[place,goal,risk]])=>
+        '<p><b>'+modeList[k][0]+' · '+place+'</b><br>'+goal+' '+risk+'</p>'+btn('help-'+k,'查看'+modeList[k][0])).join('')+'</details>'+
+      '<details><summary>完整规则与按键表</summary>'+reference+'</details>'+
+      btn('help-tips',pref.coach?'关闭情境提示':'重新开启情境提示')+(state==='menu'?btn('warmup','去训练靶场'):'')+btn('back','返回')+'</section>'
+  }
+  function action(k){
+    if(panel!=='guide'||!k.startsWith('help-'))return false;
+    const id=k.slice(5);
+    if(id==='tips'){pref.coach=!pref.coach;save()}
+    else if(Object.hasOwn(formats,id))mode=id;
+    else mobile=id==='touch';
+    openScreen('guide');return true
+  }
+  function hint(touching){
+    const r=s.raid;
+    if(!pref.coach||!r||!G.counts.pick||p.supply||p.aim||s.msgT>0||s.driver||s.marker||Sound.subtitle()||p.pain||r.holding||r.near)return '';
+    if(!r.packSeen)return touching?'点「背包」查看物资':'按 B 查看物资';
+    if(!r.mapSeen)return touching?'点「地图」找撤离点':'按 M 找撤离点';
+    return ''
+  }
+  return {render,action,hint}
+})();
+
+// Keep one browser back entry while inside the game. Native dialog cancel,
+// on-screen return and history traversal use the same layer handlers.
+window.addEventListener('popstate',()=>{
+  if($('#introGate'))return;
+  const layout=$('#layout7');
+  if(layout?.open)layout.dispatchEvent(new Event('cancel',{cancelable:true}));
+  else if($('#rack').open)$('#rack').dispatchEvent(new Event('cancel',{cancelable:true}));
+  else if(pouch.open)closePack();
+  else if(modal.open)back();
+  else if(state==='play')pause();
+  else if(front.classList.contains('gallery'))lobby.reset();
+  else if(state==='menu')return;
+  try{history.pushState({skybreak:true},'')}catch{}
+});

@@ -8,9 +8,16 @@ const portUI=(()=>{
    '</div><button id="ride8" data-car="ride">上车</button><button id="yard8" data-car="yard">试驾</button>';
  $('#overlay').append(shell);
  function plan(){roll=crypto.getRandomValues(new Uint32Array(1))[0]%1000000000;overrideId=-1}
+ function outlook(){
+   const choice=dispatchUI.practice?dispatchUI.forecast:-1;
+   const n=climate.names.length;
+   const k=choice>=0?choice:n+climate.trend(seedText===''?roll:+seedText);
+   const labels=(k<n?[k]:climate.sequences[k-n]).map(i=>climate.names[i]);
+   return {initial:labels[0],title:climate.label(k),route:labels.length>1?labels.join('　→　'):'固定天气'}
+ }
  function forecast(){
-   const seed=seedText===''?roll:+seedText,k=climate.trend(seed);
-   return '<section class="portBrief"><small>港口气象　 /　'+(dispatchUI.practice?'练习':'正式航次')+'</small><b>'+climate.titles[k]+'</b><span>'+climate.sequences[k].map(i=>climate.names[i]).join('　→　')+'</span></section>'
+   const {title,route}=outlook();
+   return '<section class="portBrief"><small>港口气象　 /　'+(dispatchUI.practice?'练习':'正式航次')+'</small><b>'+title+'</b><span>'+route+'</span></section>'
  }
  function override(){
    return '<label class="row" id="trialSky" >练习天气<select id="weather8"><option value="-1">按种子</option>'+climate.options()+'</select></label>'
@@ -18,8 +25,8 @@ const portUI=(()=>{
  function selected(){return +($('#weather8')?.value??overrideId)}
  document.addEventListener('input',e=>{
    if(e.target.id==='weather8')overrideId=selected();
-   if(e.target.id!=='seed')return;
-   dispatchUI.remember();$('.portBrief').outerHTML=forecast()
+   if(!['seed','weather8'].includes(e.target.id)||!$('.portBrief'))return;
+   dispatchUI.remember();$('.portBrief').outerHTML=forecast();$('#uxWeather').textContent=outlook().initial
  });
  function place(){
    scene=harborScene;impacts=harborImpacts;
@@ -96,5 +103,5 @@ const portUI=(()=>{
      ctx.fillStyle='#75ffdc';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(car.name+' '+round(d)+'m',x,y+3);ctx.restore()
    }
  }
- return {reset:()=>active.clear(),draw,yard,place,command,plan,forecast,override,selected,get seed(){return roll}}
+ return {reset:()=>active.clear(),draw,yard,place,command,plan,outlook,forecast,override,selected,get seed(){return roll}}
 })();

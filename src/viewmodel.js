@@ -70,8 +70,9 @@ window.createRig = function createRig(){
           }
         }
       }
-      if(count===src.length)return;
+      // Mark changes even on a temporary return to the original buffer.
       dirtyStream(filtered,lo,hi);
+      if(count===src.length)return;
       g.index=filtered;g.drawRange.count=count
     };
     node.onAfterRender=(renderer,world,cam,g)=>{

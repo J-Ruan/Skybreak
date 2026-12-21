@@ -58,11 +58,11 @@ const briefing=(()=>{
       return true
     }
     if(k.startsWith('pick7-')&&Object.hasOwn(descriptions,k.slice(6))){
-      home();modeAction('mode-'+k.slice(6));if(!modal.open)launch.focus();return true
+      home();if(k==='pick7-range')$('[data-do=warmup]').focus();else{modeAction('mode-'+k.slice(6));if(!modal.open)launch.focus()}return true
     }
     return false
   }
-  return {sync,paint,action}
+  return {sync,paint,action,descriptions}
 })();
 
 const options7=(()=>{
@@ -230,7 +230,8 @@ const navigation7=(()=>{
       const veil=modal.querySelector('.veil');
       for(const c of modal.querySelectorAll('.depot>:not(.veil),.files7>:not(.veil)'))c.inert=!!veil&&!c.contains(veil);
       if(modal.open&&keyboard&&!modal.contains(document.activeElement.closest('button,input,select'))){
-        put(veil||modal,prior===now?panelKey:'')
+        put(veil||modal,prior===now?panelKey:'');
+        if(modal.contains(document.activeElement))document.activeElement.scrollIntoView({block:'nearest',inline:'nearest'})
       }
       prior=now
     });
@@ -250,14 +251,14 @@ function planDetails7(chosen){
   const all=[...chosen,...plan.kit],weapons=all.filter(o=>o.mods),ammo=all.filter(o=>def(o).kind==='ammo');
   const label=o=>(chosen.includes(o)?'自有 ':'借用 ')+def(o).name;
   const roles=['主枪','备用','副武器'];
-  const fee=chosen.filter(o=>d.insured.includes(o.pid)).reduce((sum,o)=>sum+premium(o),0);
+  const mods=o=>Object.values(o.mods).map(m=>def(m).name).join('、')||'原厂';
   const gear=all.filter(o=>['head','body','plate'].includes(def(o).kind)).map(o=>label(o)+' '+o.hp+'/'+def(o).max);
   const tier=plan.kg>32?3:plan.kg>24?2:plan.kg>16?1:0;
   return '<section class="load7"><b>'+operator[0]+' · '+operator[2]+'</b><small>'+operator[4]+'</small>'+
     weapons.map((o,i)=>{
       const id=def(o).gun,k=caliber(id);
       const stock=ammo.filter(a=>a.key===k).reduce((n,a)=>n+a.n,0);
-      return '<span>'+(id===14?'副武器':roles[i])+'　'+label(o)+' · '+o.rounds+' 发 / '+def({key:k}).name+' '+stock+'</span>'
+      return '<span>'+(id===14?'副武器':roles[i])+'　'+label(o)+' · '+o.rounds+' 发 / '+def({key:k}).name+' '+stock+' · '+mods(o)+'</span>'
     }).join('')+'<small>相同口径共享备弹。借用物品离场收回。</small><span>'+gear.join('　')+'</span>'+
     '<b>'+plan.kg.toFixed(2)+' / 40 kg · '+['轻装','负重','重装','超重'][tier]+' · 移速 '+[100,95,86,72][tier]+'%</b>'+
     (plan.error?'<strong>'+escapeText(plan.error)+'</strong>':'')+

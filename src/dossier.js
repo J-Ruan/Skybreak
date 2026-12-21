@@ -178,6 +178,7 @@ const dossier=(()=>{
   function retry(){finishPanel('写入失败 · 结算待重试','<p>保留原收据，请释放空间后重试。</p>'+actionBtn('retry','重试结算',true))}
   function launch(m){
     home();modeAction('mode-'+(m==='all'?'classic':m));
+    if(m==='range'||expedition(m))return;
     if(menuMode==='raid'){seedText='';return outfit()}
     if(menuMode==='team')return teamSetup();
     return start('classic')

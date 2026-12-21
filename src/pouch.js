@@ -177,6 +177,7 @@ function paintPack(message=''){
 }
 function openPack(focus=null){
   if(!s.tactical||state!=='play')return;
+  if(s.raid&&G.counts.pick)s.raid.packSeen=true;
   state='paused';panel='pouch';unlock();resetInput();G.focus=focus;selectedCell='';dragCell='';
   p.interact=0;G.hold=null;paintPack();pouch.showModal()
 }

@@ -4,7 +4,9 @@
 
 [**下载修订版 ZIP**](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.html) · [三条试玩路线与实机对照](docs/reports/beta-7-revision/)
 
-先备份存档。修订范围含警告、触控编辑、弹药读数和小横屏行动入口。性能和设备验收仍有缺口。
+先备份存档。修订了静音警告、触控编辑、弹药读数和小横屏行动入口。38 组性能对照有 7 组超预算，保留评审状态。
+
+[修订验收](docs/reports/beta-7-revision/checklist.csv) · [原 74 项](docs/reports/beta-7-revision/crosswalk.csv) · [连续录屏](docs/reports/beta-7-revision/film/) · [帧耗与失败组](docs/reports/beta-7-revision/performance.md)
 
 **Beta 7 · 界面与操控　修订前**
 

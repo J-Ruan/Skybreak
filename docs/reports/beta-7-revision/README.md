@@ -1,10 +1,21 @@
 # 破空行动 Beta 7 修订版
 
-**当前评审候选，完整复验进行中。** [下载 ZIP](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/39487e0da6eaf412411429d23108229edbfbeebf/src) · [指纹](https://github.com/J-Ruan/test1/blob/39487e0da6eaf412411429d23108229edbfbeebf/dist/SHA256SUMS)
+**评审候选，可试玩，性能未达标。** [下载 ZIP](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/39487e0da6eaf412411429d23108229edbfbeebf/src) · [指纹](https://github.com/J-Ruan/test1/blob/39487e0da6eaf412411429d23108229edbfbeebf/dist/SHA256SUMS)
 
 [界面、操控与声画核对](controls.md) · [组别与退出码](ui/status) · [完整下载记录](package/get3.txt)
 [前后录像与操作时间表](film/README.md) · [38 组帧耗](performance.md) · [原生响应](response.md) · [复测脚本](replay.md)
-主操作与静音警告已修复。步战雷达避让暂停及地图键，竖屏行动提示避开两侧按钮。已完成原件六组预算复测、静态批次背面剔除和重复音频调度优化。本版 38 组帧耗 31 组通过，7 组超线。常规和快速两组均可进入种子框，进基地有一次耗时 19.27 秒。长时返厅和历史套件复核中，真机与真人听辨待外测。
+主操作与静音警告已修复。步战雷达避让暂停及地图键，竖屏行动提示避开两侧按钮。已完成原件六组预算复测、静态批次背面剔除和重复音频调度优化。本版 38 组帧耗 31 组通过，7 组超线。常规和快速两组均可进入种子框，进基地有一次耗时 19.27 秒。长时返厅、真人听辨与实体设备等仍有待补项。
+
+## 验收结论
+
+[修订表 28 项](checklist.csv) · [原 74 项逐项对照](crosswalk.csv) · [完整回归](regression.md) · [返厅与内存](memory.md) · [外测办法](external.md)
+
+本版为 39487e0，沿用 6987231 的最新评审游戏 395748d。合入 9d80069 的交接资料后核对游戏树，未退回 2389280。先留原件四个失败信号，再提交 d51bd9e 修补包，随后优化渲染和音频、修正雷达和按压热区。首包下方另存，不与本版计时混用。主程序、素材和发行包自 39487e0 后未变。
+
+- P0 功能修订通过。静音警告不再被自定义键覆盖，合法落点保留，旧冲突局部纠正，底栏可重新拖动，P90 实弹从 50 到 49 再换弹回到 50。568×320 经典五波首屏无需滚动，旧件首次点击误改难度有连续录屏对照。
+- **B7R-17 至 20 失败。** 七批超线分别为 B5 开声十人确认、B5 静音爆破、B6 开声雨战、B6 静音桥面与群岛、同包开关声集镇、同包开关声十人确认。判定见[原表](final.csv)，首批和确认不可抵扣。
+- **待补验** 包括 B7R-13 系统大字号与其余图标极端背景，B7R-21 长时堆增长归因，B7R-22 原生响应稳定性，B7R-23 至 26 真人听辨、实体手机、独显和真实 file 直开。125% 与 150% 原生浏览器缩放、静音警告 30 帧取色、开关声各两批返厅、匿名盲听音轨和离线刷新均有记录。受管浏览器明确阻止本地导航。
+- 57 条历史与声音回归命令中 53 条直接通过。三条旧命令混用键盘与隐藏触控键，按真实手势切换后等价复测通过。另一条为上述文件协议阻拦。保留[原始报错与对应判断](regression.md)。
 
 [下载原件与失败复测](original/) · [修订中的反例](iteration/) · [修后探针](smoke/probe/result.json) · [九条短屏进退](smoke/short/runs.json) · [触控与雷达](smoke/guards/) · [旧档读入](smoke/inherit/) · [浏览器缩放](smoke/zoom/) · [对比度取样](smoke/contrast/) · [干净重建](package/clean.txt)
 **首包存档。** [ZIP 下载](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/src) · [文件校验值](https://github.com/J-Ruan/test1/blob/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/SHA256SUMS)

@@ -2,8 +2,8 @@
 
 请先读最新 main 上的 AGENTS.md 和项目负责人交接书
 https://github.com/J-Ruan/test1/blob/main/docs/handoff/lead/README.md
-再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/beta-3-lead-check.md、docs/reports/beta-3-closeout.md、docs/reports/beta-4-lead/README.md、docs/reports/beta-5-lead/README.md、docs/reports/beta-6-lead/README.md、docs/reports/beta-7-lead/README.md、docs/reports/beta-7-revision-lead/README.md、docs/handoff/beta-7/ 和 docs/handoff/beta-7-revision/ 原要求及 docs/handoff/beta-7-final/ 下的任务书、FIXES.md、TESTS.md、checklist.csv。开发目录里的 START.txt 供执行者使用。
+再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/beta-7-final-lead/README.md、docs/handoff/player-experience/ 全套资料及原 B7、B7R、B7F 要求。开发目录中的 START.txt 供开发者执行。较早的分轮评审和交接均在对应索引中。
 
-接任先做只读核查。派发 Beta 7 最终修订任务时正式版 Beta 2，review 为 4f31709，受审游戏 39487e0。原三例通过，重点复查左手雷达与短屏、新增的全局和逐键透明度、38 组性能与追加确认、返厅与真机听辨、两份缺失日志和 16 行指纹勘误。跟进 32 项终验及上次 28 项与原 74 项。没有真机或真人证据时不得代签。保持七轮规划，不新增 Beta 8，勿重复派发。先查 GitHub 最新 main、develop、review、Release、实际包哈希和新增报告。若无法联网标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
+接任先做只读核查。派发玩家体验重构时正式版 Beta 2，review 为 6b98ca0，游戏 2b9e511。请核对最新主分支、开发分支、评审分支、实际游戏指纹、Release 和新报告，勿重复派发。保持七轮规划。重点独立重放三主模式分流、资产与练习保护、首次体验盲测、五组性能超线、启动与返厅、真机听辨和本地运行。原 74 项、修订 28 项、最终修订 32 项和本次 44 项均需核查。不得用原型替代游戏、模拟器替代真人或用开发者自评代签。若联网受限标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
 
 报告正式版、候选变化、实际验证范围、未测风险、能否通过和下一步三项建议。附提交与证据链接，区分亲测、开发方报告和推断。保留原“进入游戏”封面、离线单 HTML、旧档与单机方向，不做第十阶段联网。仅接任时不改游戏、不推送或发布。后续按我的具体请求继续。

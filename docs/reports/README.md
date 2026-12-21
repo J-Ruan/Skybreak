@@ -1,4 +1,11 @@
 # 破空行动 · 评审、测试与已知问题
+> **最新复核 · Beta 7 最终修订与玩家体验重构**
+>
+> [负责人复核范围](beta-7-final-lead/README.md) · [38 组复算](../handoff/player-experience/baseline/budget.csv) · [任务书](../handoff/player-experience/README.md) · [四页设计提案](../handoff/player-experience/Skybreak-UX.pdf) · [验收方法](../handoff/player-experience/TESTS.md)
+>
+> 评审提交 6b98ca0，游戏 2b9e511。五组超线，响应和稳定性仍需处理。玩家首见与资产理解列为正式验收条件。原型演示界面流程，未签收新游戏。
+>
+> 下方按历史提交保留各轮记录。标题中的「最新」均指当时版本。
 
 **Beta 7 最终修订 · 评审候选，38 批中 5 批超线，未签收**
 

@@ -1,6 +1,6 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 7 修订版的 `review` 继续修订，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。玩家体验重构从已含 Beta 7 最终修订候选的 `review` 接续，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
@@ -8,7 +8,17 @@
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 本轮任务 · Beta 7 最终修订版
+## 当前任务 · 玩家体验重构
+
+[**玩家体验重构任务书**](player-experience/README.md) · [开发执行提示词](player-experience/START.txt) · [下载交互原型](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/player-experience/Skybreak-Lobby.html) · [设计提案 PDF](player-experience/Skybreak-UX.pdf) · [44 项验收表](player-experience/checklist.csv) · [完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Kit.zip)
+
+[负责人复核](../reports/beta-7-final-lead/README.md) · [界面规格](player-experience/DESIGN.md) · [性能要求](player-experience/PERFORMANCE.md) · [测试命令与签收](player-experience/TESTS.md) · [复现基线](player-experience/baseline/) · [包内指纹](player-experience/SHA256SUMS)
+
+接续包含 6b98ca0 的最新 review，实测游戏 2b9e511。三个主模式、独立靶场和角落创意工坊，缩短开局路径，明确资产风险。保留原三表，另验首见盲测、整套帧耗、启动响应和返厅稳定性。仅交 review 候选，未签收。
+
+交接包 SHA-256　`3fab8da71fa48a28fad0ee79cfea6aa140da63d04b96ea0ca307d7714cc87cd7`
+
+## 上次任务存档 · Beta 7 最终修订版
 
 [任务书](beta-7-final/README.md) · [开发执行提示词](beta-7-final/START.txt) · [修改意见](beta-7-final/FIXES.md) · [验收与命令](beta-7-final/TESTS.md) · [32 项清单](beta-7-final/checklist.csv) · [反例及基线](beta-7-final/baseline/) · [下载最终修订交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Final-Kit.zip)
 

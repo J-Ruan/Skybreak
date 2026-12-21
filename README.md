@@ -12,7 +12,13 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
-## 开发交接 · Beta 7 最终修订版
+## 开发交接 · 玩家体验重构
+
+[**玩家体验重构任务书**](docs/handoff/player-experience/README.md) · [开发执行提示词](docs/handoff/player-experience/START.txt) · [下载交互原型](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/player-experience/Skybreak-Lobby.html) · [设计提案 PDF](docs/handoff/player-experience/Skybreak-UX.pdf) · [44 项验收表](docs/handoff/player-experience/checklist.csv) · [完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Kit.zip)
+
+三大主模式、独立靶场和创意工坊，精简出发、仓库和指南。同步解决 [Beta 7 最终修订遗留项](docs/reports/beta-7-final-lead/README.md)，按[性能标准](docs/handoff/player-experience/PERFORMANCE.md)复测。原型供评审，正式下载仍为 Beta 2。
+
+## 上次任务存档 · Beta 7 最终修订版
 
 [**最终修订任务书**](docs/handoff/beta-7-final/README.md) · [开发执行提示词](docs/handoff/beta-7-final/START.txt) · [修改意见和触控截图](docs/handoff/beta-7-final/FIXES.md) · [32 项验收表](docs/handoff/beta-7-final/checklist.csv) · [下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Final-Kit.zip)
 
@@ -46,7 +52,7 @@
 
 [**负责人交接书**](docs/handoff/lead/README.md)　·　[新负责人启动提示词](docs/handoff/lead/START.txt)　·　[负责人初次交接快照](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Lead-Kit.zip)
 
-接任时先核对评审分支和[最新复核记录](docs/reports/beta-7-revision-lead/README.md)，区分已交付候选、待验项目和当前开发任务。
+接任时先核对评审分支和[最新复核记录](docs/reports/beta-7-final-lead/README.md)，区分已交付候选、待验项目和当前开发任务。
 
 ## 项目导航
 

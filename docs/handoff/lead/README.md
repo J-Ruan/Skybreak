@@ -1,6 +1,10 @@
 # 《破空行动》项目负责人交接书
 
-**当前任务为 Beta 7 最终修订。** 派发时 review 为 4f31709，受审游戏 39487e0。原三处反例通过。独立抽查复现左手预设遮挡雷达及短屏读数，38 组帧耗有 7 组超线。返厅稳定、设备与听辨仍待补验。交付审计缺两份日志，16 行指纹错列，退回 B7R-28。项目所有者追加自定义按键透明度，任务书要求全局与五键独立调节。原 74 项、上次 28 项和本次 32 项均需逐项核对。保持七轮规划，正式版仍为 Beta 2，发布另决。
+**当前任务为玩家体验重构。** 派发时 review 为 6b98ca0，游戏 2b9e511。玩家亲测后要求简化界面、突出黑潮撤离、团队竞技和经典五波，训练靶场独立，爆破与大逃杀归创意工坊。复算 38 组仍有 5 组超线，另查响应、返厅、真机及听辨。对照旧三表和 44 项新要求，检查实际交互及首次体验，不能按静态原型或开发者自测签收。正式版仍为 Beta 2，保持七轮规划。接任先看远端是否已有更新。
+
+[本次复核](../../reports/beta-7-final-lead/README.md) · [玩家体验重构任务书](../player-experience/README.md) · [交互稿](../player-experience/Skybreak-Lobby.html) · [设计 PDF](../player-experience/Skybreak-UX.pdf) · [开发提示词](../player-experience/START.txt) · [验收表](../player-experience/checklist.csv) · [完整交接包](../Skybreak-Player-Experience-Kit.zip)
+
+**Beta 7 最终修订派发快照。** 派发时 review 为 4f31709，受审游戏 39487e0。原三处反例通过。独立抽查复现左手预设遮挡雷达及短屏读数，38 组帧耗有 7 组超线。返厅稳定、设备与听辨仍待补验。交付审计缺两份日志，16 行指纹错列，退回 B7R-28。项目所有者追加自定义按键透明度，任务书要求全局与五键独立调节。原 74 项、上次 28 项和本次 32 项均需逐项核对。保持七轮规划，正式版仍为 Beta 2，发布另决。
 
 [本次复核](../../reports/beta-7-revision-lead/README.md) · [最终修订任务书](../beta-7-final/README.md) · [四项修改意见](../beta-7-final/FIXES.md) · [验收表](../beta-7-final/checklist.csv) · [开发提示词](../beta-7-final/START.txt) · [交接包](../Skybreak-Beta7-Final-Kit.zip)
 

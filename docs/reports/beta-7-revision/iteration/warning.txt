@@ -1,0 +1,6 @@
+{'capture': True, 'still': True, 'warning': True, 'move': True, 'fire': False, 'cancel': True}
+Traceback (most recent call last):
+  File "/workspace/b7r/tests/warning7r.py", line 60, in <module>
+    save();print(checks);assert all(checks.values())
+                                ^^^^^^^^^^^^^^^^^^^^
+AssertionError

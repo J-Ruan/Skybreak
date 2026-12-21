@@ -1,0 +1,30 @@
+320-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+360-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+390-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+568-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+844-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+768-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+430-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+932-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+1280-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+1280-store 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+1280-shop 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+1366-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+1366-store 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+1366-shop 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+1920-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+1920-store 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+1920-shop 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+1093-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+1093-store 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+1093-shop 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+911-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+2560-guide 7 ['help-raid', 'help-team', 'help-range', 'help-classic', 'help-defuse', 'help-royale', 'warmup']
+2560-store 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+2560-shop 12 ['fill:0', 'save:0', 'delete:0', 'fill:1', 'save:1', 'delete:1', 'fill:2', 'save:2', 'delete:2']
+issues 218
+Traceback (most recent call last):
+  File "/workspace/px/tests/experience_legacy.py", line 67, in <module>
+    exec(compile(src,'tests/'+test+'.py (new navigation)','exec'))
+  File "tests/screens7.py (new navigation)", line 111, in <module>
+AssertionError: 218

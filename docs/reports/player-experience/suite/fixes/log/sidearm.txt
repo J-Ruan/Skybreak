@@ -1,0 +1,2 @@
+python docs/handoff/beta-5/sidearm.py --out docs/reports/player-experience/suite/fixes/sidearm.json --check 
+{'html': 'c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10', 'cases': [{'id': 14, 'debit': 1, 'weapon': 14, 'flights': 1, 'mode': 14, 'gunId': 14, 'pellets': 1, 'expected': 1}, {'id': 7, 'debit': 1, 'weapon': 14, 'flights': 1, 'mode': 14, 'gunId': 14, 'pellets': 1, 'expected': 1}, {'id': 9, 'debit': 1, 'weapon': 14, 'flights': 1, 'mode': 14, 'gunId': 14, 'pellets': 1, 'expected': 1}]}

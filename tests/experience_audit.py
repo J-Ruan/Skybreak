@@ -37,6 +37,9 @@ def binding(key,row,allfiles):
   demand(rev==G,'stale candidate '+key)
  for name in paths.split('；'):require_file(name,allfiles)
  return status
+def exact_row(key,row,want,n,tracked):
+ demand(len(row)==n+7 and row[0]==key and row[:n]==want[:n],'changed requirement '+key)
+ return binding(key,row,tracked)
 def tables(tracked):
  status={}
  for folder,prefix,size,n in sets:
@@ -45,8 +48,7 @@ def tables(tracked):
   demand(len(current)==len(source)==size+1 and current[0]==source[0][:n]+'状态 结果或缺口 设备及环境 游戏提交 HTML_SHA256 证据路径 未完项责任及复验'.split(),'schema '+prefix)
   for i,(want,row) in enumerate(zip(source[1:],current[1:]),1):
    key=f'{prefix}-{i:02}'
-   demand(len(row)==n+7 and row[0]==key and row[:n]==want[:n],'changed requirement '+key)
-   status[key]=binding(key,row,tracked)
+   status[key]=exact_row(key,row,want,n,tracked)
   print(prefix,dict(Counter(v for k,v in status.items() if k.startswith(prefix+'-'))))
  return status
 def links(tracked):
@@ -114,6 +116,13 @@ def negatives(tracked,status,data):
   row=read(R/'UX.csv')[15]
   fake=row.copy();fake[-3]='0'*64
   reject('hash',lambda:binding(fake[0],fake,tracked),'false hash')
+  wrong=row.copy()
+  wrong[-4],wrong[-3]=wrong[-3],wrong[-4]
+  reject('swapped columns',lambda:exact_row(row[0],wrong,read(D/'checklist.csv')[15],7,tracked),'invalid commit')
+  wrong=row.copy()
+  wrong[-4]='2b9e511e79ecdfb41669bf12a12dba7f8c433ed6'
+  wrong[-3]=version(wrong[-4])
+  reject('old build',lambda:binding(row[0],wrong,tracked),'stale candidate')
   fake=row.copy();fake[-2]='__absent__.json'
   reject('missing file',lambda:binding(fake[0],fake,tracked),'missing evidence')
   false=dict(status);false['UX-36' if data['failed'] else 'UX-33']='通过'
@@ -125,6 +134,12 @@ def negatives(tracked,status,data):
   confirm.rename(isolated/'missing')
   reject('confirmation',lambda:measure(isolated),'missing confirmation')
   (isolated/'missing').rename(confirm)
+  batch=read(isolated/'final.csv')
+  item=batch[1]
+  item[-1]='通过' if item[-1]=='失败' else '失败'
+  write(isolated/'final.csv',batch)
+  reject('false group score',lambda:measure(isolated),'false verdict')
+  shutil.copyfile(R/'final.csv',isolated/'final.csv')
   a,b=[dst/'debt'/('opening-'+str(i)+'.json')for i in [0,2]]
   shutil.copyfile(a,b)
   reject('duplicate series',lambda:measure(isolated),'reused frame series')

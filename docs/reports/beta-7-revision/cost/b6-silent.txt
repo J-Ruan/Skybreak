@@ -1,0 +1,96 @@
+range 0 before
+range b6.html 137.3 165.8 0.0 0 [60, 6, 400, 0, 1]
+range 0 after
+range Skybreak.html 136.64999999999998 162.8 0.0 0 [60, 6, 400, 0, 1]
+range 1 after
+range Skybreak.html 137.3 203.6 0.0 0 [60, 6, 400, 0, 1]
+range 1 before
+range b6.html 137.2 200.7 0.0 0 [60, 6, 400, 0, 1]
+range 2 before
+range b6.html 139.55 216.6 0.0 0 [60, 6, 400, 0, 1]
+range 2 after
+range Skybreak.html 136.4 167.9 0.0 0 [60, 6, 400, 0, 1]
+team 0 before
+team b6.html 135.7 244.7 0.37333333333333335 29 [60, 12, 642, 29, 9]
+team 0 after
+team Skybreak.html 126.95 154 0.26166666666666666 29 [60, 12, 642, 29, 9]
+team 1 after
+team Skybreak.html 128.9 166.4 0.2983333333333333 29 [60, 12, 642, 29, 9]
+team 1 before
+team b6.html 136.4 182.5 0.3333333333333333 29 [60, 12, 642, 29, 9]
+team 2 before
+team b6.html 132.7 183.5 0.3333333333333333 29 [60, 12, 642, 29, 9]
+team 2 after
+team Skybreak.html 124.55 171.4 0.3375 29 [60, 12, 642, 29, 9]
+defuse 0 before
+defuse b6.html 53.45 76.9 0.14583333333333334 52 [21, 4, 616, 93, 6]
+defuse 0 after
+defuse Skybreak.html 53.25 79.6 0.1625 52 [21, 4, 616, 93, 6]
+defuse 1 after
+defuse Skybreak.html 52.3 68.7 0.13416666666666668 52 [21, 4, 616, 93, 6]
+defuse 1 before
+defuse b6.html 53.5 72 0.16833333333333333 52 [21, 4, 616, 93, 6]
+defuse 2 before
+defuse b6.html 53.35 66.5 0.15666666666666668 52 [21, 4, 616, 93, 6]
+defuse 2 after
+defuse Skybreak.html 52.650000000000006 82.1 0.14916666666666664 52 [21, 4, 616, 93, 6]
+royale 0 before
+royale b6.html 54.8 112.9 0.4533333333333333 54 [7, 2, 1859, 211, 20]
+royale 0 after
+royale Skybreak.html 57.1 104.1 0.37583333333333335 54 [7, 2, 1859, 211, 20]
+royale 1 after
+royale Skybreak.html 69.2 136.4 0.8049999999999999 54 [7, 2, 1859, 211, 20]
+royale 1 before
+royale b6.html 57.25 124.9 0.6458333333333334 54 [7, 2, 1859, 211, 20]
+royale 2 before
+royale b6.html 54.1 71.1 0.37416666666666665 54 [7, 2, 1859, 211, 20]
+royale 2 after
+royale Skybreak.html 57.150000000000006 108.4 0.415 54 [7, 2, 1859, 211, 20]
+opening 0 before
+opening b6.html 152.65 294.3 0.5675 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening Skybreak.html 139.1 402.4 0.6 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening Skybreak.html 132.2 196.7 0.525 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening b6.html 139.1 189 0.46 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening b6.html 138.0 186.1 0.5241666666666667 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening Skybreak.html 130.95 198 0.6575000000000001 37 [60, 8, 403, 41, 8]
+town 0 before
+town b6.html 91.4 119.6 0.33083333333333337 52 [21, 2, 1767, 216, 22]
+town 0 after
+town Skybreak.html 84.5 112.7 0.3108333333333333 52 [21, 2, 1767, 216, 22]
+town 1 after
+town Skybreak.html 88.0 109.1 0.3608333333333333 52 [21, 2, 1767, 216, 22]
+town 1 before
+town b6.html 92.05 126.6 0.39916666666666667 52 [21, 2, 1767, 216, 22]
+town 2 before
+town b6.html 86.25 126.3 0.30333333333333334 52 [21, 2, 1767, 216, 22]
+town 2 after
+town Skybreak.html 84.05000000000001 137.6 0.36166666666666664 52 [21, 2, 1767, 216, 22]
+bridge 0 before
+bridge b6.html 116.5 150.1 0.5375 104 [0, 6, 1744, 183, 18]
+bridge 0 after
+bridge Skybreak.html 115.65 196.1 0.46499999999999997 104 [0, 6, 1744, 183, 18]
+bridge 1 after
+bridge Skybreak.html 127.55000000000001 205.7 0.5441666666666667 104 [0, 6, 1744, 183, 18]
+bridge 1 before
+bridge b6.html 119.5 141.7 0.45749999999999996 104 [0, 6, 1744, 183, 18]
+bridge 2 before
+bridge b6.html 119.45 155.7 0.41000000000000003 104 [0, 6, 1744, 183, 18]
+bridge 2 after
+bridge Skybreak.html 122.75 154.2 0.46166666666666667 104 [0, 6, 1744, 183, 18]
+raid 0 before
+raid b6.html 189.8 350.7 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 133.85 209.4 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid Skybreak.html 132.2 188.8 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid b6.html 136.2 193.7 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid b6.html 134.8 173.1 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid Skybreak.html 134.4 186.7 0.0 17 [50, 0, 0, 0, 1]

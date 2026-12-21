@@ -20,7 +20,7 @@ with sync_playwright() as pw:
  def watch():js("released.push(new WeakRef(document.querySelector('#content').lastElementChild))")
  for i in range(60):
   tap('mode-'+['team','classic','raid'][i%3])
-  t.tap('#navigation [data-base=store]');t.wait_for_selector('.depot');watch();t.tap('[data-stock=close]')
+  t.tap('#navigation [data-base=store]');t.wait_for_selector('.depot').dispose();watch();t.tap('[data-stock=close]')
   tap('guide');watch();tap('back')
   tap('creative');tap('mode-'+('defuse' if i%2 else 'royale'));watch();tap('back');tap('back')
   r=js("""()=>({mode:menuMode,t:performance.now(),clock:Sound.stats().clock,assets:[manifest.data.coins,manifest.data.stock.length,manifest.data.book.serial],game:!!s.match,live:front.classList.contains('live'),state,panel,held:heldPointers.size,open:modal.open,errors:display.getContext().getError(),info:display.info.memory,programs:display.info.programs.length,dom:document.querySelectorAll('*').length})""")

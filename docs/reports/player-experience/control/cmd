@@ -1,3 +1,5 @@
 python tests/experience_coach.py docs/reports/player-experience/control/lesson 2
 python tests/experience_coach.py docs/reports/player-experience/control/held 2
 python tests/experience_state.py docs/reports/player-experience/control/state --film
+python tests/experience_owners.py docs/reports/player-experience/control/owners
+python tests/experience_owners.py docs/reports/player-experience/control/dispose

@@ -118,7 +118,12 @@ const lobby=(()=>{
   }
   document.addEventListener('click',e=>{const b=e.target.closest('[data-base]');if(b&&(front.contains(b)||panel==='extras')){if(panel==='extras')closeModal();actionBase(b.dataset.base)}});
   area.onpointerdown=e=>{
-    Sound.unlock();area.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);turned=pointers.size>1;pinch=0
+    // Another press can land on the turntable between closing the
+    // deployment dialog and entering the world. Pointer Lock and pointer
+    // capture are mutually exclusive, even during that transition.
+    if(state!=='menu'||document.pointerLockElement||front.inert)return;
+    area.setPointerCapture(e.pointerId);
+    Sound.unlock();pointers.set(e.pointerId,[e.clientX,e.clientY]);turned=pointers.size>1;pinch=0
   };
   area.onpointermove=e=>{
     const p=pointers.get(e.pointerId);if(!p)return;
@@ -129,10 +134,11 @@ const lobby=(()=>{
     p[0]=e.clientX;p[1]=e.clientY
   };
   area.onpointerup=e=>{
-    pointers.delete(e.pointerId);if(turned||!hangar)return;
+    if(!pointers.delete(e.pointerId)||state!=='menu'||document.pointerLockElement||turned||!hangar)return;
     const k=hangar.pick(e.clientX,e.clientY);if(k)actionBase(k)
   };
   area.onpointercancel=()=>pointers.clear();
+  area.onlostpointercapture=e=>pointers.delete(e.pointerId);
   area.onwheel=e=>{e.preventDefault();depth=clamp(depth-e.deltaY*.001,-.15,1.76)};
   window.addEventListener('keydown',e=>{
     if(state!=='menu'||modal.open||$('#rack').open)return;

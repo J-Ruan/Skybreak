@@ -72,11 +72,13 @@ for case in sys.argv[2:] or ['backup','policy','safe','block','duel','death']:
    snap('locked',True);act('applyLoad')
    assert '免费出发' in t.inner_text('#modal footer')
    act('back');store();f('pick:'+pid);f('lock');t.wait_for_function('!manifest.data.stock[0].locked')
+   unlocked=snap('unlocked')
+   assert unlocked['stock']==[dict(a['stock'][0],locked=False)]
    f('close');act('start');act('adjustLoad');act('look0');act('toggleLoad');act('trial')
    t.wait_for_function("state==='play'&&s.mode==='range'",timeout=90000)
    t.keyboard.down('j');js('advance8(16)');t.keyboard.up('j');assert js('s.bullets>0')
    t.keyboard.press('p');act('menu');t.wait_for_function("panel==='packUI'")
-   assert snap('trial',True)==a
+   assert snap('trial',True)==unlocked
    act('applyLoad');assert '确认带入并出发' in t.inner_text('#modal footer')
    continue
   f('equip');t.wait_for_selector('[data-stock=policy]')
@@ -98,7 +100,7 @@ for case in sys.argv[2:] or ['backup','policy','safe','block','duel','death']:
    t.keyboard.down('j');js('advance8(30)');t.keyboard.up('j')
    for i in range(170):
     if not js("()=>{for(let k=0;k<400&&state==='play';k++)tick(.01);return state==='play'}"):break
-   assert js("panel==='lost'||panel==='victory'")
+   assert js("state==='result'&&panel==='debrief'&&!!manifest.data.last")
   else:
    js('advance8(10)');t.keyboard.press('p');act('menu');act('abandonRun')
   d=snap('result',True)

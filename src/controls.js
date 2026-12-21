@@ -151,7 +151,7 @@ async function start(mode='classic',opts={}){
   if(expedition(mode))opts={...opts,practice:!!opts.practice||opts.seed!=null};
   if(s.registered&&manifest.data.active&&!sortie.finish('放弃'))return dossier.retry();
   if(s.registered){manifest.free();s.registered=false}
-  closeModal();state='loading';$('#start b').textContent='正在载入';
+  closeModal();state='loading';front.inert=true;$('#start b').textContent='正在载入';
   lock();
   try{
     const ranked=mode==='classic'||mode==='team'||expedition(mode)&&!opts.practice;
@@ -170,7 +170,7 @@ async function start(mode='classic',opts={}){
     if(live&&state==='menu'&&(s.raid||s.lab||s.team||s.match))leaveField();
     manifest.free()
     openScreen('error')
-  }finally{syncMode()}
+  }finally{front.inert=false;syncMode()}
 }
 function fullscreen(){
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});

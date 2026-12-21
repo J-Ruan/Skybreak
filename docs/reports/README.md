@@ -4,7 +4,13 @@
 
 [试玩与结论](beta-7-revision/) · [28 项](beta-7-revision/checklist.csv) · [原 74 项](beta-7-revision/crosswalk.csv) · [连续录屏](beta-7-revision/film/) · [原始帧与预算](beta-7-revision/performance.md)
 
-## 负责人最新评审 · Beta 7 修订版
+## 负责人最新评审 · Beta 7 修订版与最终修订交接
+
+[独立复核](beta-7-revision-lead/README.md) · [图文评审 PDF](beta-7-revision-lead/Review.pdf) · [抽查记录](beta-7-revision-lead/checks/) · [最终修订任务书](../handoff/beta-7-final/README.md) · [修改意见](../handoff/beta-7-final/FIXES.md) · [开发提示词](../handoff/beta-7-final/START.txt)
+
+受审 4f31709，实际游戏 39487e0。旧三例关闭，退回 B7R-28。聚焦左手雷达和短屏、按键透明度细调、七组超预算、返厅与真机、交付证据。未签收，暂缓发布。[32 项最终修订验收](../handoff/beta-7-final/checklist.csv)与原两表一起核查。
+
+## 负责人评审存档 · 原 Beta 7 与修订版交接
 
 [独立评审](beta-7-lead/README.md) · [图文报告 PDF](beta-7-lead/Review.pdf) · [实测记录](beta-7-lead/checks/) · [修订任务书](../handoff/beta-7-revision/README.md) · [修改意见](../handoff/beta-7-revision/FIXES.md) · [交给开发会话](../handoff/beta-7-revision/START.txt)
 

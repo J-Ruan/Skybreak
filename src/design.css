@@ -7,7 +7,8 @@ body,#world,#overlay,#front,#hud,#cover,.specks,#front:after{position:absolute;i
 svg{width:1.42em;height:1.42em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button{border:none;background:none;color:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;font:inherit;font-weight:850;gap:.56em;padding:0;transition:background-color .15s,color .15s,scale .16s,filter .16s}
 button:focus-visible{outline:3px solid #0b88ff;outline-offset:4px}
-button:active{scale:.95}
+/* Keep the hit box stationary throughout a press and its release. */
+button:active{filter:brightness(.84)}
 #front{isolation:isolate;color:white}
 #cover{object-fit:cover;object-position:53% 35%;z-index:-3}
 #front:after{content:'';z-index:-2;pointer-events:none;background:linear-gradient(90deg,#05101377,transparent 56%)}

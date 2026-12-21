@@ -1,0 +1,8 @@
+Mon Dec 21 18:53:28 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience/bounds/slot slot
+Mon Dec 21 18:53:49 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience/bounds/mass mass
+Mon Dec 21 18:54:09 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience/bounds/stacks stacks
+Mon Dec 21 18:54:24 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience/bounds/fee fee

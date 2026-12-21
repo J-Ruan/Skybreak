@@ -1,0 +1,4 @@
+Mon Dec 21 18:51:40 UTC 2026
+python tests/experience_first.py docs/reports/player-experience/first raid
+python tests/experience_first.py docs/reports/player-experience/first team
+python tests/experience_first.py docs/reports/player-experience/first classic

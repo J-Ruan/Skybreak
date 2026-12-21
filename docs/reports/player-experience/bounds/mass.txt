@@ -1,0 +1,8 @@
+mass purchased 100 11 
+mass refused 100 11 超出 40 kg，请减重 3.75 kg
+确认调整
+Traceback (most recent call last):
+  File "/workspace/pxdata/next/tests/experience_bounds.py", line 62, in <module>
+    assert js("panel==='outfit'") and snap('corrected')==a
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/pxdata/next/tests/experience_first.py", line 5, in <module>
+    out=Path(sys.argv[1]);out.mkdir(parents=True)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: 'docs/reports/player-experience/first'

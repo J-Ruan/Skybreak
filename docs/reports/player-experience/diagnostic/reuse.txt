@@ -1,0 +1,12 @@
+town 0 before
+town Skybreak.html 95.35 158.3 2.185 52 [21, 2, 1767, 216, 22]
+town 0 after
+town reuse.html 100.19999999999999 166.1 1.3099999999999998 52 [21, 2, 1767, 216, 22]
+opening 0 before
+opening Skybreak.html 144.7 252.6 1.3258333333333332 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening reuse.html 141.5 210 1.0258333333333334 37 [60, 8, 403, 41, 8]
+raid 0 before
+raid Skybreak.html 133.45 182.1 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid reuse.html 140.0 382.6 0.0 17 [50, 0, 0, 0, 1]

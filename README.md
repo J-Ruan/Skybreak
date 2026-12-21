@@ -1,5 +1,11 @@
 # 破空行动 · SKYBREAK
 
+**玩家体验重构 · 主流程首包，供评审，未签收**
+
+[下载 ZIP](https://github.com/J-Ruan/test1/raw/caf94f827a0ea005c1ccede4651f449f5e770dd4/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/caf94f827a0ea005c1ccede4651f449f5e770dd4/dist/Skybreak.html) · [试玩路线与限制](docs/reports/player-experience/early/)
+
+---
+
 **Beta 7 最终修订 · 评审候选，38 批中 5 批超线，未签收**
 
 [ZIP](https://github.com/J-Ruan/test1/raw/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/src) · [校验值](https://github.com/J-Ruan/test1/blob/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/SHA256SUMS) · [试玩路线及逐项复验](docs/reports/beta-7-final/)

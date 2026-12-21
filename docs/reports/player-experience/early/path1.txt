@@ -1,0 +1,6 @@
+preparing raid-trial
+Traceback (most recent call last):
+  File "/workspace/px/tests/experience_paths.py", line 70, in <module>
+    exec(compile(src,'tests/paths7.py (experience routes)','exec'))
+  File "tests/paths7.py (experience routes)", line 78, in <module>
+AssertionError

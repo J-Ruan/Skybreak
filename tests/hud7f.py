@@ -43,6 +43,12 @@ sample="""([hand,size,alpha,caption,cut,custom])=>{
     for(const [tag,a,b,c,d] of texts)if(a<u&&b<z&&x<c&&y<d)covered.push([tag,key]);
     buttons.push([key,x,y,u,z])
   }
+  for(let i=0;i<texts.length;i++){
+    const [name,x,y,u,z]=texts[i];
+    if(x<0||y<0||u>innerWidth||z>innerHeight)errors.push(['text-bounds',name]);
+    for(const [tag,a,b,c,d] of texts.slice(i+1))
+      if(a<u&&b<z&&x<c&&y<d)errors.push(['text-crossing',tag,name])
+  }
   if(maps.length!==(s.lab?0:1))errors.push(['count',maps.length]);
   let samples=0;
   for(const [shape,x,y,r,b] of maps){
@@ -97,4 +103,4 @@ with rig((844,390),True,game) as (t,js,_):
    print('scanned',mode,phase,len(data['rows']),flush=True);save()
   js('home()')
 assert len(data['rows'])==30*sum(4 if k=='royale' else 1 for k in modes)
-assert not any(r['errors'] or r['first']['errors'] for r in data['rows'])
+assert not any(r['covered'] or r['first']['covered'] or r['errors'] or r['first']['errors'] for r in data['rows'])

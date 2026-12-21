@@ -1,0 +1,25 @@
+raid-0 low 109293 85634 1
+raid-1 low 166734 143075 1
+raid-2 high 387862 387862 0
+raid-3 high 589268 589268 0
+raid-4 low 106758 83099 1
+raid-5 low 179470 155811 1
+raid-6 low 102858 79199 1
+royale-0 low 81924 69133 0
+royale-1 low 110272 97481 0
+royale-2 high 112715 112715 0
+royale-3 high 143450 143450 0
+royale-4 low 62572 49781 0
+royale-5 low 72870 60079 0
+royale-6 low 97212 84421 0
+defuse-0 low 73642 60851 0
+defuse-1 low 73642 60851 0
+defuse-2 high 163362 163362 0
+defuse-3 high 163362 163362 0
+defuse-4 low 73642 60851 0
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "tests/clip5.py", line 56, in <module>
+    assert not any(v['changedPixels'] for v in row['views'].values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

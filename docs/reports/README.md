@@ -1,5 +1,9 @@
 # 破空行动 · 评审、测试与已知问题
 
+**Beta 7 最终修订 · 评审候选，整批计时与设备补验进行中**
+
+[ZIP](https://github.com/J-Ruan/test1/raw/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/src) · [校验值](https://github.com/J-Ruan/test1/blob/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/SHA256SUMS) · [试玩路线及逐项复验](beta-7-final/)
+
 **Beta 7 最终修订 · 触控首包，未签收**
 
 [ZIP](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/src) · [校验值](https://github.com/J-Ruan/test1/blob/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/SHA256SUMS) · [试玩路线及逐项复验](beta-7-final/)

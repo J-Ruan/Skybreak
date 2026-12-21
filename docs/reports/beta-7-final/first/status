@@ -1,4 +1,6 @@
-guards 0
 fade 0
+guards 0
 radar 0
 probe 0
+edge 0
+inherit 0

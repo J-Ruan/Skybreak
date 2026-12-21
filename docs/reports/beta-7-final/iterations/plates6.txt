@@ -1,0 +1,8 @@
+day 18
+interior 36
+rain 54
+Traceback (most recent call last):
+  File "/workspace/b7f/tests/plates7f.py", line 66, in <module>
+    assert rows and all(r['boxes'][key][2] for r in rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

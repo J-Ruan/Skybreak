@@ -1,10 +1,16 @@
 # 破空行动 · SKYBREAK
 
-**Beta 7 · 界面与操控　评审分支**
+**Beta 7 修订版　评审候选**
+
+[**下载修订版 ZIP**](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.html) · [三条试玩路线与实机对照](docs/reports/beta-7-revision/)
+
+先备份存档。修订范围含警告、触控编辑、弹药读数和小横屏行动入口。性能和设备验收仍有缺口。
+
+**Beta 7 · 界面与操控　修订前**
 
 [**下载 Beta 7 试玩 ZIP**](https://github.com/J-Ruan/test1/raw/395748d90ad9a26ba9a3ebc52d17bee7eeed69b7/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/395748d90ad9a26ba9a3ebc52d17bee7eeed69b7/dist/Skybreak.html) · [试玩路线与报告](docs/reports/beta-7/) · [有声录像](docs/reports/beta-7/film/) · [74 项验收](docs/reports/beta-7/checklist.csv) · [性能与超限](docs/reports/beta-7/performance.md) · [备份和历史版本](docs/reports/beta-7/guide.md)
 
-[驾驶布局复验和前后图](docs/reports/beta-7/driving/) · [下载校验值](dist/SHA256SUMS)
+[驾驶布局复验和前后图](docs/reports/beta-7/driving/) · [下载校验值](https://github.com/J-Ruan/test1/blob/395748d90ad9a26ba9a3ebc52d17bee7eeed69b7/dist/SHA256SUMS)
 
 评审候选仍有三项性能检查未过。先导出存档，另建目录解压。点击「进入游戏」，在基地点「先练枪」，或从设置试听左右脚步。正式版仍为 Beta 2。
 

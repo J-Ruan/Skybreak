@@ -50,6 +50,12 @@ elif test=='screens7':
  replace("     click('[data-base='+k+']' if k in ('store','shop','archive') else '[data-do='+k+']')","""     sel='[data-base='+k+']' if k in ('store','shop','archive') else '[data-do='+k+']'
      if not t.locator(sel+':visible').count():click('[data-do=extras]')
      click(sel)""")
+ replace("     check(k)","""     if k=='guide':
+      # Closed <details> can expose stale layout rectangles in Chromium.
+      # Open the actual section and require all six controls before inspection.
+      click('#fieldGuide>details:has([data-do=help-team])>summary')
+      assert t.locator('#fieldGuide>details[open] [data-do^=help-]:visible').count()==6
+     check(k)""")
  replace("   fail=[r['name']", "   assert v['row'],scene\n   fail=[r['name']")
 elif test=='goals7':
  replace("$('#identity .next7')?.textContent","$('#dock')?.textContent")

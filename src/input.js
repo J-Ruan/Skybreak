@@ -66,7 +66,7 @@ const touchPlan=(()=>{
     strip('交互进度',min(lane,290*sc),H/2+sc*52,sc*66);
     strip('行动提示',min(lane,348*sc),H*(portrait?.58:.69),40*sc);
     strip('接应进度',260*sc,H/2-120*sc,44*sc);
-    strip('弹量与状态',portrait?W:300*sc,H-lowH/2,lowH);
+    strip('弹量栏',portrait?W:300*sc,H-lowH/2,lowH);
     strip('生命值',221*sc,H-53*sc,68*sc,116*sc);
     strip('编辑栏',W,top+h-foot/2,foot);
     guards.push({...center,label:'准星'});
@@ -169,7 +169,7 @@ const touchPlan=(()=>{
     const stage=editor.firstElementChild;
     stage.style.setProperty('--lane',r.caption.width+'px');
     for(const zone of r.guards){
-      if(!['警告字幕','弹量与状态'].includes(zone.label))continue;
+      if(!['警告字幕','弹量栏'].includes(zone.label))continue;
       const guide=document.createElement('div');
       guide.className='reserved7';guide.textContent=zone.label;
       guide.style.cssText='left:'+(zone.x+r.left-zone.w/2)+'px;top:'+(zone.y+r.top-zone.h/2)+'px;width:'+zone.w+'px;height:'+zone.h+'px';

@@ -326,7 +326,7 @@ body.touch #overlay[data-control=drive] [data-do=pause]{
  #front #sortie #start::before{content:attr(data-selection);font-size:11px;letter-spacing:0}
  #front #sortie #start svg{display:none}
  #front #sortie #start span{gap:0}
- #front #sortie #ruleSummary b::before{content:'↕ ';color:#7ff6ed}
+ #front #sortie #ruleSummary b::before{content:'↕ 滑动';display:block;color:#7ff6ed;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
  :is(#front,#modal,#rack,#pouch) *{transition:none!important;scroll-behavior:auto!important}

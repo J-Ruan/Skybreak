@@ -158,7 +158,14 @@ const manifest=(()=>{
       return true
     }catch(e){warning='写入失败 · '+e.message;return false}
   }
+  // A mode selection schedules a short preference write in this tab. Let
+  // that one writer finish before trying the existing cross-tab lock.
+  let writing=null;
   async function acquire(){
+    if(writing)await writing;
+    return tryLock()
+  }
+  async function tryLock(){
     if(releasing)await releasing;
     if(held||busy)return false;
     busy=true;
@@ -273,10 +280,14 @@ const manifest=(()=>{
     clearTimeout(timer);
     timer=setTimeout(flush,180);return !blocked&&!memory
   }
-  async function flush(){
+  function flush(){
+    if(!writing)writing=writePreferences().finally(()=>{writing=null});
+    return writing
+  }
+  async function writePreferences(){
     if(!dirty||blocked)return;
     if(held){save(structuredClone(db));return}
-    if(!await acquire()){warning='设置待保存 · 另一标签占用';return}
+    if(!await tryLock()){warning='设置待保存 · 另一标签占用';return}
     try{if(dirty)save(structuredClone(db))}finally{free()}
   }
   async function restore(next,rev){

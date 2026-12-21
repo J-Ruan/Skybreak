@@ -1,0 +1,9 @@
+Mon Dec 21 01:41:31 UTC 2026
+python tests/train7.py test-output/rev/final/ui/train
+0 0 defuse ['play', 'range', 1, False] changed []
+0 1 defuse ['play', 'range', 1, False] changed []
+0 2 defuse ['play', 'range', 1, False] changed []
+1 0 defuse ['play', 'range', 1, False] changed []
+1 1 defuse ['play', 'range', 1, False] changed []
+1 2 defuse ['play', 'range', 1, False] changed []
+Mon Dec 21 01:42:10 UTC 2026

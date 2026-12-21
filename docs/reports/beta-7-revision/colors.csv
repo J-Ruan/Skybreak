@@ -1,0 +1,6 @@
+﻿选择器,文字,底色,渐变,端点最小对比度
+#start,"rgb(36, 13, 1)","rgba(0, 0, 0, 0)","linear-gradient(107deg, rgb(255, 172, 98), rgb(255, 119, 48) 72%)",7.002
+#ruleSummary,"rgb(169, 247, 240)","rgba(0, 0, 0, 0)","linear-gradient(110deg, rgba(14, 37, 50, 0.97), rgba(12, 27, 39, 0.94))",11.9519
+#pose button,"rgb(244, 250, 255)","rgba(9, 27, 41, 0.96)",none,15.0511
+.signal7,"rgb(169, 247, 240)","rgba(0, 0, 0, 0)","linear-gradient(110deg, rgba(14, 37, 50, 0.97), rgba(12, 27, 39, 0.94))",11.9519
+#modes button,"rgb(244, 250, 255)","rgb(87, 39, 20)","linear-gradient(110deg, rgba(153, 66, 27, 0.808), rgba(39, 25, 18, 0.9))",7.1329

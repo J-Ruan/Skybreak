@@ -1,0 +1,17 @@
+Mon Dec 21 01:42:10 UTC 2026
+python tests/goals7.py test-output/rev/final/ui/goals
+fresh {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+turn {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+inspect {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+portrait {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+reset {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+skip {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': False, 'panel': '', 'state': 'menu'}
+restored {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+fold {'task': '▸ 下一步\u3000失联运输机', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+story {'task': '▾ 追踪\u3000斩首证明黑潮撤离 · 已交付 3/6。军事基地 · 亲自击败指定指挥官，从其掉落取回凭证并撤离。 返厅到档案领取。条件整备出发 ›', 'attention': '斩首证明 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 3, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+complete {'task': '▾ 下一步\u3000领取成就云港恢复通航。条件去查看', 'attention': '待领取 3 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 6, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+inbox {'task': '▾ 下一步\u3000领取成就云港恢复通航。条件去查看', 'attention': '待接收 1 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 6, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+full {'task': '▾ 下一步\u3000领取成就云港恢复通航。条件去查看', 'attention': '仓库已满 ›', 'coins': 10000, 'op': 0, 'stock': 60, 'story': 6, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+attention {'task': '▾ 下一步\u3000领取成就云港恢复通航。条件去查看', 'attention': '仓库已满 ›', 'coins': 10000, 'op': 0, 'stock': 60, 'story': 6, 'caption': '', 'coach': True, 'panel': 'summary', 'state': 'menu'}
+restoredBase {'task': '▾ 下一步\u3000失联运输机黑潮撤离 · 已交付 0/6。港区卸货点 · 核对货板编号，长按 F 收回记录仪，带出港区。 返厅到档案领取。条件整备出发 ›', 'attention': '失联运输机 ›', 'coins': 10000, 'op': 0, 'stock': 0, 'story': 0, 'caption': '', 'coach': True, 'panel': '', 'state': 'menu'}
+Mon Dec 21 01:42:41 UTC 2026

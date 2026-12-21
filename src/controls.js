@@ -129,8 +129,7 @@ function pause(){if(state==='play'){Sound.quiet(true);resetInput();openScreen('p
 let preparing;
 async function prepare(){
   if(live)return;
-  if(!preparing)preparing=Promise.all([$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode(),document.fonts.ready,new Promise(requestAnimationFrame)])
-    .then(async()=>{await build();live=true}).finally(()=>{preparing=null});
+  if(!preparing)preparing=build().then(()=>{live=true}).finally(()=>{preparing=null});
   return preparing
 }
 async function start(mode='classic',opts={}){

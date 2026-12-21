@@ -94,14 +94,14 @@ function portIndexFilter(g,material){
     dirtyStream(index,first,end)
   }
 }
-async function city(scene){
+async function city(scene,lit){
   const clip=new T.Frustum(),vp=new T.Matrix4(),filters=[];
   let seed=9981;
   const rand=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
   const pick=a=>a[floor(rand()*a.length)];
   const cube=new T.BoxGeometry(),sphere=new T.IcosahedronGeometry(1,0);
   const unit=new V(0,1,0),q=new T.Quaternion(),col=new T.Color(),v=new V(),m=new T.Matrix4(),n=new T.Matrix3();
-  const lit=lighting(scene),white=lit.metal;
+  const white=lit.metal;
   await yieldBuild();
   const gradient=new V();
   const glow=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});

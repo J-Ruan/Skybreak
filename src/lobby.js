@@ -18,7 +18,7 @@ const lobby=(()=>{
   front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
-  let pinch=0,cool=0,flightFence;
+  let pinch=0,cool=0,flightFence,bayReady=false,warming=false;
   function selected(){
     const list=menuMode==='raid'?kitOf(manifest.data):[],w=list.find(o=>o.mods),id=w?def(w).gun:primaryGun();
     if(menuMode==='team')return {list,w,id:teamChoice,cfg:teamMod?bench.read(teamChoice):{}};
@@ -49,9 +49,9 @@ const lobby=(()=>{
     }
     if(!initial&&!front.inert&&now>390){
       initial=true;portraits.preload(manifest.data.operator);
-      prepare().catch(()=>{error='3D 不可用 · 仍可在仓库备份';update()})
+      prepareBay().then(()=>{bayReady=true}).catch(()=>{error='3D 不可用 · 仍可在仓库备份';update()})
     }
-    if(!live||error||now-last<(pref.reduced?100:low?65:16))return;
+    if(!bayReady||error||now-last<(pref.reduced?100:low?65:16))return;
     try{
       const dt=min(.12,(now-last)*.001);last=now;
       if(!hangar)hangar=makeHangar();
@@ -70,6 +70,15 @@ const lobby=(()=>{
       hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:max(0,cos(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0);
       if(gl.fenceSync)flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       front.classList.add('live');
+      // Let the compositor present the actual character first. The same
+      // promise is awaited if a player deploys during background loading.
+      if(!warming&&!live){
+        warming=true;
+        const warm=()=>{if(state==='menu'&&!modal.open&&!$('#rack').open)
+          prepare().catch(e=>{console.warn(e);error='战区载入失败';update()});
+          else warming=false};
+        if(window.requestIdleCallback)requestIdleCallback(warm);else requestAnimationFrame(warm)
+      }
       if(now>cool&&cool&& !pref.mute){Sound.cue('dock');Sound.speak(8);cool=now+38000}
     }catch(e){console.warn(e);error='机库渲染中止 · 请刷新';update()}
   }

@@ -54,14 +54,14 @@ function resize(){
   W=innerWidth;H=innerHeight;
   scale=min(devicePixelRatio,2,2200/max(W,H));hud.width=round(W*scale);hud.height=round(H*scale);
   ctx.setTransform(scale,0,0,scale,0,0);
-  if(!display||!rig||!environment)return;
+  if(!display||!rig||!bayLight)return;
   const auto=pref.quality==='auto';
   const budget=pref.quality==='low'?560000:auto?(low?990000:2800000):pref.quality==='ultra'?8360000:4200000;
   let pixelTarget=devicePixelRatio;
   if(pref.quality==='ultra')pixelTarget=max(pixelTarget,1.5);
   if(pref.quality==='high'&&!display.getContext().getContextAttributes().antialias)pixelTarget=max(pixelTarget,1.16);
   const fast=pref.quality==='low'||(auto&&low);
-  environment.lit.diagnostics=environment.lit.quality();
+  bayLight.diagnostics=bayLight.quality();
   rig.setLite(fast);
   rig.scene.environment=fast?null:scene.environment;
   display.setPixelRatio(min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1));
@@ -70,8 +70,16 @@ function resize(){
 // Let dispatch, resize and painting run between large independent build phases.
 // Preparation remains a single awaited transaction. Gameplay only sees a live scene.
 const yieldBuild=()=>window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0));
-async function build(){
-  if(live&&display&&rig)return;
+// Only lighting, the renderer and shared weapon models belong on the
+// first frame's critical path. The port is not part of the hangar scene.
+let bayLight,bayPromise;
+function prepareBay(){
+  if(!bayPromise)bayPromise=Promise.all([
+    $('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode(),document.fonts.ready
+  ]).then(buildBay).catch(error=>{bayPromise=null;throw error});
+  return bayPromise
+}
+async function buildBay(){
   // The MSAA flag is immutable once the drawing surface is allocated.
   // Probe on a separate, short-lived WebGL context before choosing it.
   const probe=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'});
@@ -83,13 +91,20 @@ async function build(){
   if(!gl)throw Error('WebGL');
   display=new T.WebGLRenderer({canvas:cv,context:gl});display.autoClear=false;
   scene=new T.Scene();camera=new T.PerspectiveCamera(68,1,.055,480);camera.rotation.order='YXZ';
-  environment=await city(scene);
+  bayLight=lighting(scene);
   await yieldBuild();rig=createRig();
   glyph=canvasMap(64,64,a=>{
     const f=a.createRadialGradient(32,32,1,32,32,32);
     f.addColorStop(0,'#ffffff');f.addColorStop(.34,'#ffffff8c');f.addColorStop(1,'#ffffff00');
     a.fillStyle=f;a.fillRect(0,0,64,64)
   });
+  resize()
+}
+async function build(){
+  await prepareBay();
+  if(live)return;
+  environment=await city(scene,bayLight);
+  await yieldBuild();
   vfx=makeVFX();impacts=makeImpacts(scene);
   const cell=vfx.cell(),mount=vfx.mount();
   for(let [x,y,z] of [[-14,0,-2],[14,0,2],[0,0,-20],[0,0,22.7],

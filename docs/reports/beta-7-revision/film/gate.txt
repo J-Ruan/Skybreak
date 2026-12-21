@@ -1,0 +1,5 @@
+KeyG [754.5, 32.5]
+KeyB [89.5, 140.5]
+KeyG [754.5, 32.5]
+PASS gate, selection, held input, blockers, equipment, burden, motion, rain and shutter snapshots
+gate 236 64 59.39974403381348

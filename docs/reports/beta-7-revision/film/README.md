@@ -21,3 +21,13 @@
 
 - [旧件经典首次超时](before-classic.txt) 持续等待 90 秒，未生成完整视频。保留[实录时序](before-classic/live.json)与[按钮抬高](before-classic/00120.jpg)、[回弹](before-classic/00133.jpg)、[仍在基地](before-classic/00440.jpg)的原帧。补录追加捕获阶段监听，保留重试。旧件第一次按下与松开均指向 start，滚动从 110 变成 50，按钮上沿从约 173.56 移到 233.56，click 落在 lower，难度从 1 变为 0。第二次点击才开局。[修前事件](before-retap/live.json) · [修后事件](after-retap/live.json)。本版滚动保持 0，按钮上沿 234，点击一次开局，未触发难度操作。
 - 靶场两边各点射一次，弹量 50、49、49、取匣时 0、装填后 50。原件弹量行与 fire 相交，修后无相交。修订版重开后另录了从中心拖动、撤销和取消。[原件读数](before-bottom/live.json) · [本版读数](after-bottom/live.json) · [原件无损](before-bottom/tap.flac) · [本版无损](after-bottom/tap.flac)。
+
+## 连续进退、接管与交互
+
+|记录|方式|建议时点|
+|---|---|---|
+|[先练枪、爆破、再练、返厅](repeat/aligned.mp4)|自然循环，实声，[动作](repeat/live.json) · [时钟](repeat/mapped.json) · [无损总线](repeat/tap.flac)|25 秒靶场、38 秒爆破、42 秒重新整备、48 秒返厅|
+|[568×320 六模式九条路径](short/actions.mp4)|固定模拟时钟，触摸操作，[事件](short/clock.json) · [账目及战报](short/checks/runs.json) · [初始可见性](short/checks/entry.json)|3 秒撤离练习、11 秒爆破练习、13 秒大逃杀练习、17 秒靶场、19 秒团队、20 秒经典、24 至 28 秒另三场正式部署|
+|[门口、遗物、阻挡与背包](gate/actions.mp4)|固定互动现场，[按键及指针](gate/clock.json) · [状态](gate/checks/edges.json)|3.6 秒键盘 G、4.3 秒 F、21.5 秒背包、26.7 秒切触控、27.9 秒切目标、28.8 秒互动、55.9 秒背包|
+
+后两段以浏览器合成器实际画面连续采集，不配音。使用 [routes7r](../../../../tests/routes7r.py) 在原检查上附加录制，门口每次固定步推进或读取后绘制并短暂停留，保留拾取、防夹与负重断言。该局面由 fixtures4 安排，非完整对局。交互录得 236 个合成器帧、64 条输入事件，短屏录得 247 帧、183 条事件。两份 clock.json 保留到达顺序。合成器通知各有三处、一处约 17 至 33 ms 的乱序，编码时按采集时间排序，15 fps 展示，未插入其他局面。视频时长不能用来计算原生帧率或战术计时。[退出码](routes-status) · [交互日志](gate.txt) · [九条进退日志](short.txt)

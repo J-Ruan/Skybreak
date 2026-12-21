@@ -33,7 +33,7 @@
 - **触控**。按手型规划仪表及按钮，圆图、方图、提示字框和世界标记分开校验，短屏字幕及交互提示分行。只调整触控底板透明度，独立五键可恢复跟随，沿用原偏好存储与并发保护。九视区、两手与战场状态共 270 组。系统字号和真机安全区仍待验。
 - **渲染与声音**。静态批次按视锥更新索引，第一人称仅过滤安全背面，保留切线附近的面。共享不需要独立包络的增益节点，减少逐声部临时分配。固定机位世界画面一致，声音事件相同，PCM 有非零差异。原 7 批超线中 5 批本次达标，仍有集镇首批及十人确认失败，另有集镇确认、雨战首批与静音群岛确认超线。38 批共 114 对，两侧共 34,200 帧，按未舍入值逐批判定。**33 批通过，5 批失败**。
 - **状态与响应**。十批 1,230 次返厅未见旧对局和池外模型残留，60 次落地实弹共 120 发。浏览器 Performance 持有的长任务记录增长仍待长时补证。首轮常规进入、设置首声与冷响应、快速暖设置共四项三对都慢，追加时间线显示常规进入后的中心可点时间仍三对都慢。真机、独显、真人听辨、系统最大字号及 file 直开未验。
-- **可追溯性**。补证两份遗漏日志，按实际历史提交纠正 16 行指纹，保留原资料、出错记录及[试制迭代](iterations/README.md)。[交接校验](before/integration.txt) · [历史原错](history/failure.txt) · [脚本](../../../tests/audit7final.py) · [证据校验](SHA256SUMS)。
+- **可追溯性**。补证两份遗漏日志，按实际历史提交纠正 16 行指纹，保留原资料、出错记录及[试制迭代](iterations/README.md)。[交接校验](before/integration.txt) · [历史原错](history/failure.txt) · [脚本](../../../tests/audit7final.py) · [证据校验](SHA256SUMS) · [干净检出和六个反例](audit/README.md)。
 
 ## 版本与记录
 
@@ -52,4 +52,3 @@
 [ZIP](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/src) · [校验值](https://github.com/J-Ruan/test1/blob/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/SHA256SUMS)
 
 游戏提交 `c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7`。请先在云港档案导出备份。将 ZIP 解压到独立目录，打开 Skybreak.html。回退请用[受审原件](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.zip)，保留原文件及存档路径。旧版只识别全局不透明度。
-

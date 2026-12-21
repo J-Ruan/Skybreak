@@ -12,7 +12,7 @@ for path in dist/Skybreak.html dist/Skybreak.zip dist/SHA256SUMS README.md docs/
  "$R"/{README.md,B7.csv,B7R.csv,B7F.csv,SHA256SUMS,performance.md,final.csv,memory.md,regression.md,external.md,replay.md,film.md,controls.md,response.md} \
  "$R"/history/{README.md,corrections.csv,mapped.txt} "$R"/extra/{before,after}/aligned.mp4 \
  "$R"/extra/{before,after}/tap.flac "$R"/extra/{before,after}-warning/warning.mp4 "$R"/extra/repeat/aligned.mp4 \
- "$R"/suite/blind/{trials.flac,listening.csv}
+ "$R"/audit/{README.md,tables.txt,positive.txt,negative.txt} "$R"/suite/blind/{trials.flac,listening.csv}
 do
   file="$dest/$path"
   mkdir -p "$(dirname "$file")"

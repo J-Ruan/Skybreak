@@ -1,0 +1,7 @@
+Mon Dec 21 18:52:29 UTC 2026
+python tests/relay7.py edges6 docs/reports/player-experience/ui/gate3 
+KeyG [754.5, 32.5]
+KeyB [89.5, 140.5]
+KeyG [754.5, 32.5]
+PASS gate, selection, held input, blockers, equipment, burden, motion, rain and shutter snapshots
+Mon Dec 21 18:53:39 UTC 2026

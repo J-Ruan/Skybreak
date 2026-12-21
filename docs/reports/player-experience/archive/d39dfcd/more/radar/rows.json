@@ -1,0 +1,98 @@
+[
+  {
+    "clips": [
+      {
+        "x": 787.2849696271005,
+        "y": 38.760000851040786,
+        "radius": 32.75999975204468,
+        "total": 3366,
+        "under": {}
+      }
+    ],
+    "mode": "classic",
+    "state": "play",
+    "bar": "walk",
+    "hand": "left",
+    "sha": "c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10"
+  },
+  {
+    "clips": [
+      {
+        "x": 787.2849696271005,
+        "y": 38.760000851040786,
+        "radius": 32.75999975204468,
+        "total": 3366,
+        "under": {}
+      }
+    ],
+    "mode": "team",
+    "state": "play",
+    "bar": "walk",
+    "hand": "left",
+    "sha": "c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10"
+  },
+  {
+    "clips": [
+      {
+        "x": 787.2849696271005,
+        "y": 38.760000851040786,
+        "radius": 32.75999975204468,
+        "total": 3366,
+        "under": {}
+      }
+    ],
+    "mode": "raid",
+    "state": "play",
+    "bar": "walk",
+    "hand": "left",
+    "sha": "c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10"
+  },
+  {
+    "clips": [
+      {
+        "x": 56.715000715142196,
+        "y": 38.760000851040786,
+        "radius": 32.75999975204468,
+        "total": 3366,
+        "under": {}
+      }
+    ],
+    "mode": "classic",
+    "state": "play",
+    "bar": "walk",
+    "hand": "right",
+    "sha": "c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10"
+  },
+  {
+    "clips": [
+      {
+        "x": 56.715000715142196,
+        "y": 38.760000851040786,
+        "radius": 32.75999975204468,
+        "total": 3366,
+        "under": {}
+      }
+    ],
+    "mode": "team",
+    "state": "play",
+    "bar": "walk",
+    "hand": "right",
+    "sha": "c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10"
+  },
+  {
+    "clips": [
+      {
+        "x": 56.715000715142196,
+        "y": 38.760000851040786,
+        "radius": 32.75999975204468,
+        "total": 3366,
+        "under": {}
+      }
+    ],
+    "mode": "raid",
+    "state": "play",
+    "bar": "walk",
+    "hand": "right",
+    "sha": "c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10"
+  }
+]

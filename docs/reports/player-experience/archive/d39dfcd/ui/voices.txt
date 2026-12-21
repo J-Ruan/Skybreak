@@ -1,0 +1,4 @@
+Mon Dec 21 18:50:35 UTC 2026
+python tests/voices7r.py docs/reports/player-experience/ui/voices /workspace/pxdata/Skybreak.html 
+{'sameEvents': True, 'eventCount': [1482, 1482], 'sameActions': True, 'residual': {'peak': 0.03916850686073303, 'rms': [0.0015820468632834976, 0.0015825982750658383], 'mono': 0.0015823125873418512}, 'rmsDb': np.float64(-56.014099415983964), 'before': {'peak': 0.8504535555839539, 'rms': [0.17744346377743345, 0.1807893778103016], 'mono': 0.17520593106746674}, 'after': {'peak': 0.8504534959793091, 'rms': [0.1774351707690675, 0.1807807862676785], 'mono': 0.1751973181962967}}
+Mon Dec 21 18:51:11 UTC 2026

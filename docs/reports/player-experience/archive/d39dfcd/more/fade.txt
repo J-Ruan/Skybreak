@@ -1,0 +1,10 @@
+example [55, 0, 20, 20, 20, 20]
+drag 0
+saved {'landscape': {'hand': 'left', 'size': 1.15, 'alpha': 0.63, 'positions': {}, 'overrides': {'use': 1}}}
+rotated {'landscape': {'hand': 'left', 'size': 1.15, 'alpha': 0.63, 'positions': {}, 'overrides': {'use': 1}}, 'portrait': {'hand': 'right', 'size':
+quota 未保存 · 写入失败，请检查空间或档案后重试
+contention 未保存 · 另一标签占用，请稍后重试
+reloaded {'landscape': {'hand': 'left', 'size': 1.15, 'alpha': 0.63, 'positions': {}, 'overrides': {'use': 1}}, 'portrait': {'hand': 'right', 'size':
+assetsEqual True
+legacy [[10, {'use': 1}], [30, {'use': 1}], [55, {'use': 1}], [0, {'use': 1}], [60, {'use': 1}], [10, {'use': 1}], [10, {'use': 1}], [10, {'use': 1
+pass True

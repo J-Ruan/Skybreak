@@ -1,0 +1,114 @@
+enter team
+team [3.9999999999999587, 'play', '', 1, 0, 100, 1, False, None]
+team [44.11999999999979, 'play', '', 1, 0, 100, 2, False, None]
+team outcome [79.32000000000367, 'result', 'debrief', 1, 0, 100, 3, False, None, None, '898a8bb015f6bd25fd4e2d07cee86ea0'] 团队竞技　/　战败
+
+成长 +0 XP · 不消耗仓库
+
+原模式整备
+返回基地
+本局详情与战报
+enter classic
+classic [3.9999999999999587, 'play', '', 1, 0, 56, None, None, None]
+classic outcome [8.709999999999859, 'paused', 'lost', 1, 0, 0, None, None, None, None, '0d9fb82b7391cab6f615ee1f3d7a5f03'] 行动失败
+
+本局装备不带回 · 仓库无消耗
+
+调整五波
+成绩与战报
+再来一次
+返回主菜单
+enter raid
+raid [3.9999999999999587, 'play', '', 1, 0, 100, None, None, None]
+raid outcome [26.240000000001302, 'result', 'debrief', 1, 0, 0, None, None, None, None, '6b3c6f968e1d5b4200d7e07c097bde47'] 阵亡
+0 净变化
+
+物资 0 · 钱包 0（保费 0）
+
+重新整备
+返回基地
+入库 · 去仓库
+账单与战报
+enter defuse-test
+defuse-test [3.9999999999999587, 'play', '', 0, 0, 100, None, None, 'buy']
+defuse-test [43.999999999999815, 'play', '', 0, 0, 100, None, None, 'action']
+defuse-test [84.00000000000607, 'play', '', 0, 0, 100, None, None, 'action']
+defuse-test [124.00000000002653, 'play', '', 0, 0, 100, None, None, 'buy']
+defuse-test [163.99999999999582, 'play', '', 0, 0, 100, None, None, 'action']
+defuse-test [203.99999999995944, 'play', '', 0, 0, 100, None, None, 'action']
+defuse-test [243.99999999992306, 'play', '', 0, 0, 100, None, None, 'action']
+defuse-test [283.9999999998867, 'play', '', 0, 0, 100, None, None, 'action']
+defuse-test [323.99999999985033, 'play', '', 0, 0, 100, None, None, 'action']
+defuse-test [363.99999999981395, 'play', '', 0, 0, 100, None, None, 'brief']
+defuse-test [403.9999999997776, 'play', '', 0, 0, 100, None, None, 'signal']
+defuse-test [443.9999999997412, 'play', '', 0, 0, 100, None, None, 'buy']
+defuse-test [483.9999999997048, 'play', '', 0, 0, 100, None, None, 'signal']
+defuse-test outcome [508.7399999996823, 'result', 'debrief', 0, 0, 100, None, None, 'brief', None, '602d2d7499fd2a0f984e05caa0598804'] 爆破模式 · 战败
+
+练习结束 · 不计成长，库存不变
+
+原模式整备
+返回基地
+本局详情与战报
+enter royale-test
+royale-test [3.9999999999999587, 'play', '', 0, 0, 100, None, None, 'flight']
+royale-test [43.999999999999815, 'play', '', 0, 0, 62, None, None, 'wait']
+royale-test [84.00000000000607, 'play', '', 0, 0, 0, None, None, 'wait']
+royale-test [124.00000000002653, 'play', '', 0, 0, 0, None, None, 'closing']
+royale-test [163.99999999999582, 'play', '', 0, 0, 0, None, None, 'wait']
+royale-test [203.99999999995944, 'play', '', 0, 0, 0, None, None, 'closing']
+royale-test [243.99999999992306, 'play', '', 0, 0, 0, None, None, 'closing']
+royale-test [283.9999999998867, 'play', '', 0, 0, 0, None, None, 'closing']
+royale-test [323.99999999985033, 'play', '', 0, 0, 0, None, None, 'closing']
+royale-test outcome [345.52999999983075, 'result', 'debrief', 0, 0, 0, None, None, 'wait', None, '46e0b819cf65b9d3f9bfc04a5c0791a8'] 大逃杀 · 战败
+
+练习结束 · 不计成长，库存不变
+
+原模式整备
+返回基地
+本局详情与战报
+enter raid-test
+raid-test [3.9999999999999587, 'play', '', 1, 0, 91, None, None, None]
+raid-test outcome [8.429999999999865, 'result', 'debrief', 1, 0, 0, None, None, None, None, 'c26cc101e8e29ed2da1e0a881bc11d2b'] 练习 · 阵亡
+
+库存、余额和成长不变，练习物资不带回。
+
+再练一次
+返回基地
+本局详情
+enter defuse
+defuse [3.9999999999999587, 'play', '', 0, 0, 100, None, None, 'buy']
+defuse [43.999999999999815, 'play', '', 0, 0, 100, None, None, 'signal']
+defuse [84.00000000000607, 'play', '', 0, 0, 100, None, None, 'buy']
+defuse [124.00000000002653, 'play', '', 0, 0, 100, None, None, 'signal']
+defuse [163.99999999999582, 'play', '', 0, 0, 100, None, None, 'action']
+defuse [203.99999999995944, 'play', '', 0, 0, 100, None, None, 'action']
+defuse [243.99999999992306, 'play', '', 0, 0, 100, None, None, 'brief']
+defuse [283.9999999998867, 'play', '', 0, 0, 100, None, None, 'signal']
+defuse [323.99999999985033, 'play', '', 0, 0, 100, None, None, 'action']
+defuse outcome [351.48999999982533, 'result', 'debrief', 0, 0, 100, None, None, 'brief', None, 'b5d61e1784bc5291bdaa96bc1fd91226'] 爆破模式 · 战败
+
+成长 +10 XP · 不消耗仓库
+
+原模式整备
+返回基地
+本局详情与战报
+enter royale
+royale [3.9999999999999587, 'play', '', 0, 0, 100, None, None, 'flight']
+royale [43.999999999999815, 'play', '', 0, 0, 67, None, None, 'wait']
+royale [84.00000000000607, 'play', '', 0, 0, 0, None, None, 'wait']
+royale [124.00000000002653, 'play', '', 0, 0, 0, None, None, 'closing']
+royale [163.99999999999582, 'play', '', 0, 0, 0, None, None, 'wait']
+royale [203.99999999995944, 'play', '', 0, 0, 0, None, None, 'closing']
+royale [243.99999999992306, 'play', '', 0, 0, 0, None, None, 'closing']
+royale [283.9999999998867, 'play', '', 0, 0, 0, None, None, 'closing']
+royale [323.99999999985033, 'play', '', 0, 0, 0, None, None, 'closing']
+royale [363.99999999981395, 'play', '', 0, 0, 0, None, None, 'closing']
+royale outcome [381.4599999997981, 'result', 'debrief', 0, 0, 0, None, None, 'closing', None, '42bf8538c09460bb344037a19d168a41'] 大逃杀 · 战败
+
+成长 +0 XP · 不消耗仓库
+
+原模式整备
+返回基地
+本局详情与战报
+completed 8

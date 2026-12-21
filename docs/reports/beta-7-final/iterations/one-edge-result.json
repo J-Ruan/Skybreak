@@ -1,0 +1,394 @@
+{
+ "html": "12752a289050246640ce95492b69cf873bb199347e5db1617e6ffc04bdd24dd9",
+ "rows": [
+  {
+   "view": [
+    844,
+    390
+   ],
+   "button": {
+    "center": [
+     695.4609375,
+     326
+    ],
+    "rect": [
+     560.421875,
+     304,
+     270.078125,
+     44
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     }
+    ]
+   },
+   "mode": "classic",
+   "left": "left",
+   "radar": [
+    {
+     "x": 787.2849696271005,
+     "y": 38.760000851040786,
+     "target": null
+    }
+   ],
+   "pause": {
+    "center": [
+     32.5,
+     32.5
+    ],
+    "rect": [
+     6,
+     6,
+     53,
+     53
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     }
+    ]
+   },
+   "more": {
+    "center": [
+     32.5,
+     89.5
+    ],
+    "rect": [
+     6,
+     63,
+     53,
+     53
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     }
+    ]
+   },
+   "hits": [],
+   "afterTap": [
+    "play",
+    ""
+   ]
+  },
+  {
+   "view": [
+    568,
+    320
+   ],
+   "button": {
+    "center": [
+     468.046875,
+     256
+    ],
+    "rect": [
+     377.171875,
+     234,
+     181.75,
+     44
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     }
+    ]
+   },
+   "mode": "classic",
+   "left": "left",
+   "radar": [
+    {
+     "x": 512.2599790329405,
+     "y": 38.760000851040786,
+     "target": null
+    }
+   ],
+   "pause": {
+    "center": [
+     28,
+     28
+    ],
+    "rect": [
+     6,
+     6,
+     44,
+     44
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     }
+    ]
+   },
+   "more": {
+    "center": [
+     28,
+     76
+    ],
+    "rect": [
+     6,
+     54,
+     44,
+     44
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     }
+    ]
+   },
+   "hits": []
+  },
+  {
+   "view": [
+    320,
+    568
+   ],
+   "button": {
+    "center": [
+     229.4453125,
+     503
+    ],
+    "rect": [
+     148.5,
+     481,
+     161.890625,
+     44
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     },
+     {
+      "ok": true,
+      "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" aria-label=\"经典五波 · 开始行动\" tit"
+     }
+    ]
+   },
+   "mode": "classic",
+   "left": "left",
+   "radar": [
+    {
+     "x": 269.74999237060547,
+     "y": 117.50000381469727,
+     "target": null
+    }
+   ],
+   "pause": {
+    "center": [
+     28,
+     100
+    ],
+    "rect": [
+     6,
+     78,
+     44,
+     44
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     },
+     {
+      "ok": true,
+      "target": "<button class=\"round placed7\" data-do=\"pause\" aria-label=\"暂停\" data-face=\"pause\" style"
+     }
+    ]
+   },
+   "more": {
+    "center": [
+     28,
+     148
+    ],
+    "rect": [
+     6,
+     126,
+     44,
+     44
+    ],
+    "points": [
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     },
+     {
+      "ok": true,
+      "target": "<button data-touch=\"more\" aria-label=\"战术操作\" data-face=\"more\" class=\"placed7\" style=\"-"
+     }
+    ]
+   },
+   "hits": []
+  }
+ ],
+ "move": "与区域与任务冲突，已撤回。",
+ "overlap": {
+  "fire": {
+   "x": 222,
+   "y": 376,
+   "width": 44,
+   "height": 44,
+   "top": 376,
+   "right": 266,
+   "bottom": 420,
+   "left": 222
+  },
+  "message": {
+   "x": 57.6015625,
+   "y": 164.71875,
+   "width": 204.796875,
+   "height": 33.78125,
+   "top": 164.71875,
+   "right": 262.3984375,
+   "bottom": 198.5,
+   "left": 57.6015625
+  },
+  "value": {
+   "portrait": {
+    "hand": "right",
+    "size": 1,
+    "alpha": 0.9,
+    "positions": {}
+   }
+  }
+ }
+}

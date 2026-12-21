@@ -1,5 +1,9 @@
 # 破空行动 · SKYBREAK
 
+**Beta 7 最终修订 · 触控首包，未签收**
+
+[ZIP](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/src) · [校验值](https://github.com/J-Ruan/test1/blob/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/SHA256SUMS) · [试玩路线及逐项复验](docs/reports/beta-7-final/)
+
 **Beta 7 修订版　评审候选**
 
 [**下载修订版 ZIP**](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.html) · [三条试玩路线与实机对照](docs/reports/beta-7-revision/)

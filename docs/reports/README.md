@@ -1,5 +1,9 @@
 # 破空行动 · 评审、测试与已知问题
 
+**Beta 7 最终修订 · 触控首包，未签收**
+
+[ZIP](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/src) · [校验值](https://github.com/J-Ruan/test1/blob/c343ae0b7b2818fabf75c1c9a4fcf1fa3d4fe1e7/dist/SHA256SUMS) · [试玩路线及逐项复验](beta-7-final/)
+
 ## Beta 7 修订候选 · 开发复验
 
 [试玩与结论](beta-7-revision/) · [28 项](beta-7-revision/checklist.csv) · [原 74 项](beta-7-revision/crosswalk.csv) · [连续录屏](beta-7-revision/film/) · [原始帧与预算](beta-7-revision/performance.md)

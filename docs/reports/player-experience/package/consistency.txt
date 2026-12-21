@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/pxdata/clean2/tests/experience_audit.py", line 219, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/pxdata/clean2/tests/experience_audit.py", line 213, in main
+    status=tables(tracked);demand(len(status)==178,'count')
+           ^^^^^^^^^^^^^^^
+  File "/workspace/pxdata/clean2/tests/experience_audit.py", line 44, in tables
+    current=read(R/(prefix+'.csv'))
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/pxdata/clean2/tests/experience_audit.py", line 23, in read
+    with f.open(encoding='utf-8-sig',newline='') as src:return list(csv.reader(src,strict=True))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'docs/reports/player-experience/B7.csv'

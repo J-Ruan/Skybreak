@@ -1,6 +1,12 @@
 # 破空行动 · SKYBREAK
 
-**玩家体验重构 · 评审候选，软件渲染 40 批有 7 批超线，未签收**
+**玩家体验重构 · 重复点击修补，阶段候选，未签收**
+
+[下载 ZIP](https://github.com/J-Ruan/test1/raw/697b6947d02f4d9539629313dc1fba89fe5a0bcb/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/697b6947d02f4d9539629313dc1fba89fe5a0bcb/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/697b6947d02f4d9539629313dc1fba89fe5a0bcb/src) · [投保出发和试枪复测](docs/reports/player-experience/early/protection/)
+
+本包修复出发后重复按下与鼠标锁定冲突。下方性能数据属于此前版本。本包尚无整套预算结论。
+
+**玩家体验重构 · 前一评审候选，软件渲染 40 批有 7 批超线，未签收**
 
 [下载 ZIP](https://github.com/J-Ruan/test1/raw/d39dfcd12e22567b6cb68eda6167623d3707b8f6/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/d39dfcd12e22567b6cb68eda6167623d3707b8f6/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/d39dfcd12e22567b6cb68eda6167623d3707b8f6/src) · [性能与响应](docs/reports/player-experience/performance.md) · [校验值](https://github.com/J-Ruan/test1/blob/d39dfcd12e22567b6cb68eda6167623d3707b8f6/dist/SHA256SUMS)
 

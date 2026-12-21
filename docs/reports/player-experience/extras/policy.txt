@@ -1,0 +1,66 @@
+begin policy
+buy 购买
+
+AKM ×1 @ 1718　−1718
+
+净占格 +1　出战 9.41 kg
+余额 10,000 → 8,282
+
+◈ -1718
+取消
+确认购买
+purchase 8282 [] [] 0
+save:0 保存整备
+
+AKM #0fc3a3bb ×1 · 0 发 · 原厂 · 估值 1520
+
+保存整备 #1
+
+净占格 0　出战 13.11 kg
+余额 8,282 → 8,282
+
+◈ 0
+取消
+确认保存整备
+basic 改用免费包
+
+AKM #0fc3a3bb ×1 · 0 发 · 原厂 · 估值 1520
+
+净占格 0　出战 9.41 kg
+余额 8,282 → 8,282
+
+◈ 0
+取消
+确认改用免费包
+basic 8282 [] [] 0
+fill:0 补齐并穿戴
+
+AKM #0fc3a3bb ×1 · 0 发 · 原厂 · 估值 1520
+
+复用 AKM #0fc3a3bb ×1 · 0 发 · 原厂 · 估值 1520
+
+仅补缺件，余弹保持实数。可取消后手动选替代品。保险需重
+restored 8282 ['fbf9dbec8de1a0dae04208d90fc3a3bb'] [] 0
+policy 单局保险
+
+AKM #0fc3a3bb ×1 · 0 发 · 原厂 · 估值 1520
+
+正式入场扣 230 · 死亡或超时，下次回基地返还原编号空枪身或剩余耐久防具。附件、弹药、主动丢下、放弃及中断不赔。
+
+净占格 0　出战 1
+insured 8282 ['fbf9dbec8de1a0dae04208d90fc3a3bb'] ['fbf9dbec8de1a0dae04208d90fc3a3bb'] 0
+ready 8282 ['fbf9dbec8de1a0dae04208d90fc3a3bb'] ['fbf9dbec8de1a0dae04208d90fc3a3bb'] 0
+deploy 8052 [] [] 0
+result 8052 [] [] 1
+reload 8052 [] [] 1
+["InvalidStateError: Failed to execute 'setPointerCapture' on 'Element': InvalidStateError\n    at area.onpointerdown (https://storm.test/:20408:25)"]
+Traceback (most recent call last):
+  File "/workspace/px/tests/experience_deals.py", line 10, in <module>
+    with rig((1366,768),False,source,auto=False) as(t,js,_):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/workspace/px/tests/rig8.py", line 37, in rig
+    assert not errors,errors[:3]
+           ^^^^^^^^^^
+AssertionError: ["InvalidStateError: Failed to execute 'setPointerCapture' on 'Element': InvalidStateError\n    at area.onpointerdown (https://storm.test/:20408:25)"]

@@ -1,0 +1,78 @@
++ date -u
+Mon Dec 21 13:36:57 UTC 2026
++ git rev-parse HEAD origin/review origin/main
+3bb2dc5e0a9f74df150167336b89c1e30c09383b
+6b98ca07873b25f1b2404b73d60994e226ab52dc
+a830ecea8330cbcec6831bbe2a8ce94d99414bc9
++ git merge-base --is-ancestor 6b98ca0 HEAD
++ git diff --exit-code 6b98ca0 HEAD -- src assets build.py dist tests
++ git diff --exit-code 2b9e511 6b98ca0 -- src assets build.py dist
++ sha256sum /workspace/pxdata/kit.zip
+3fab8da71fa48a28fad0ee79cfea6aa140da63d04b96ea0ca307d7714cc87cd7  /workspace/pxdata/kit.zip
++ git show origin/main:docs/handoff/Skybreak-Player-Experience-Kit.zip
++ cmp - /workspace/pxdata/kit.zip
++ cd /workspace/pxdata/kit
++ sha256sum -c SHA256SUMS
+DESIGN.md: OK
+PERFORMANCE.md: OK
+README.md: OK
+START.txt: OK
+Skybreak-Lobby.html: OK
+Skybreak-UX.pdf: OK
+TESTS.md: OK
+baseline/budget.csv: OK
+baseline/game.sha256: OK
+baseline/inspect_ui.py: OK
+baseline/interface.txt: OK
+baseline/prototype.txt: OK
+baseline/radar.json: OK
+baseline/response.csv: OK
+blind.csv: OK
+checklist.csv: OK
+gate.py: OK
+lobby.jpg: OK
+prototype.py: OK
++ diff -qr docs/handoff/player-experience /workspace/pxdata/kit
++ git worktree add -q --detach /workspace/pxdata/base 6b98ca0
++ cd /workspace/pxdata/base
++ for f in Skybreak.html Skybreak.zip
++ curl -fsSL --retry 2 https://github.com/J-Ruan/test1/raw/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/Skybreak.html -o /workspace/pxdata/Skybreak.html
++ cmp /workspace/pxdata/Skybreak.html dist/Skybreak.html
++ for f in Skybreak.html Skybreak.zip
++ curl -fsSL --retry 2 https://github.com/J-Ruan/test1/raw/2b9e511e79ecdfb41669bf12a12dba7f8c433ed6/dist/Skybreak.zip -o /workspace/pxdata/Skybreak.zip
++ cmp /workspace/pxdata/Skybreak.zip dist/Skybreak.zip
++ cd dist
++ sha256sum -c /workspace/pxdata/kit/baseline/game.sha256
+Skybreak.html: OK
+Skybreak.zip: OK
++ run verify python tests/verify.py
++ local name=verify rc=0
++ shift
++ python tests/verify.py
++ echo 'verify 0'
++ run build python build.py
++ local name=build rc=0
++ shift
++ python build.py
++ echo 'build 0'
++ git diff --exit-code -- dist
++ run gate python /workspace/pxdata/kit/gate.py before
++ local name=gate rc=0
++ shift
++ python /workspace/pxdata/kit/gate.py before
++ rc=1
++ echo 'gate 1'
++ run interface python /workspace/pxdata/kit/baseline/inspect_ui.py
++ local name=interface rc=0
++ shift
++ python /workspace/pxdata/kit/baseline/inspect_ui.py
++ echo 'interface 0'
++ run radar python docs/handoff/beta-7-final/radar.py /workspace/px/docs/reports/player-experience/before/radar dist/Skybreak.html
++ local name=radar rc=0
++ shift
++ python docs/handoff/beta-7-final/radar.py /workspace/px/docs/reports/player-experience/before/radar dist/Skybreak.html
++ echo 'radar 0'
++ cd /workspace/px
++ python docs/handoff/player-experience/gate.py init
++ date -u
+Mon Dec 21 13:38:27 UTC 2026

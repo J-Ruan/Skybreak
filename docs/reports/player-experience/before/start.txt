@@ -1,0 +1,31 @@
+## fix/beta7-final
+## feature/beta3-feedback
+/workspace/test1             2e6f6ef [feature/beta3-feedback]
+/tmp/b6check-FZsgU           afe97e0 (detached HEAD)
+/tmp/cleanb6-osu1h           4b29385 (detached HEAD)
+/tmp/finverify               95280a1 (detached HEAD)
+/tmp/fixbase                 bb0337a (detached HEAD)
+/workspace/b4                db843c7 [feature/beta4-tactics]
+/workspace/b4-check          a8a1c56 (detached HEAD)
+/workspace/b4-fix            958b213 (detached HEAD)
+/workspace/b4-rebuilt        ddffd41 (detached HEAD)
+/workspace/b4-verify         db843c7 (detached HEAD)
+/workspace/b5                987162c [feature/beta5-maps]
+/workspace/b5ship            a69cd6c [fix/beta5-safe-rotation]
+/workspace/b6                3cde495 [feature/beta6-sound]
+/workspace/b7                6987231 [feature/beta7-ui]
+/workspace/b7-check          2389280 (detached HEAD)
+/workspace/b7f               6b98ca0 [fix/beta7-final]
+/workspace/b7f-data/original 4f31709 (detached HEAD)
+/workspace/b7r               4f31709 [fix/beta7-revision]
+/workspace/b7r-original      6987231 (detached HEAD)
+From https://github.com/J-Ruan/test1
+   4995726..a830ece  main       -> origin/main
+   4995726..a830ece  develop    -> origin/develop
+a830ece 调整负责人复核索引，保留评审分支新增记录并消除交接合并冲突
+ac845e2 派发玩家体验重构任务书、交互原型和设计提案，纳入 Beta 7 性能复测与 44 项验收
+4995726 派发 Beta 7 最终修订任务书，补入触控透明度、四项收尾和 32 项验收
+6b98ca0 docs(b7f): attach clean-clone verdicts and six rejected evidence mutations
+452f634 docs(b7f): bind 134 verdicts to downloads and evidence, keep five budget failures and external gaps
+59b7a8b test(b7f): capture paired live footage, audio, extra input traces, six render profiles and UI regressions
+3817737 test(b7f): replay 57 checks, retain four original errors, measure audio and per-step trigger hits

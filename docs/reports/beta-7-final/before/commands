@@ -1,0 +1,7 @@
+python /workspace/b7f-data/kit/inspect_results.py /workspace/b7f-data/before/old.json
+cmp /workspace/b7f-data/before/old.csv /workspace/b7f-data/kit/baseline/performance.csv
+python tests/pairs6.py /workspace/b7f-data/Skybreak.html /workspace/b7f-data/Skybreak.html /workspace/b7f-data/kit/baseline/paired
+python tests/audit7r.py
+python /workspace/b7f-data/kit/radar.py /workspace/b7f-data/before/radar /workspace/b7f-data/Skybreak.html
+python docs/handoff/beta-7-revision/probe.py /workspace/b7f-data/Skybreak.html /workspace/b7f-data/before/probe --check
+python /workspace/b7f-data/kit/edge.py /workspace/b7f-data/before/edge /workspace/b7f-data/Skybreak.html

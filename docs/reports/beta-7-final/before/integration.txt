@@ -1,0 +1,70 @@
++ T=/workspace/b7f-data
++ D=docs/handoff/beta-7-final
++ BASE=4f3170981501a77365906f3593b863271de339e7
++ git diff --exit-code origin/review HEAD -- src assets build.py dist tests
++ git diff --exit-code 39487e0 HEAD -- src assets build.py dist
++ git diff --exit-code origin/main HEAD -- docs/handoff/beta-7-final docs/reports/beta-7-revision-lead
++ git worktree add --detach /workspace/b7f-data/original 4f3170981501a77365906f3593b863271de339e7
+Preparing worktree (detached HEAD 4f31709)
+HEAD is now at 4f31709 docs(review): finalize Beta 7 revision evidence, 28 and 74 item verdicts, and reproducible download checks
++ git rev-parse HEAD 'HEAD^1' 'HEAD^2'
+7f271f9a0284ac49465881c15c1d4e4785af80e9
+4f3170981501a77365906f3593b863271de339e7
+49957265a0f2c6d7545398f92fa2176174938507
++ curl -fsSL --retry 2 https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Final-Kit.zip -o /workspace/b7f-data/kit.zip
++ echo 'c81337ae16b560e70303ef63d4c9b528523b4473d678d5cd7f873c95fa06fb06  /workspace/b7f-data/kit.zip'
++ sha256sum -c -
+/workspace/b7f-data/kit.zip: OK
++ cmp /workspace/b7f-data/kit.zip docs/handoff/Skybreak-Beta7-Final-Kit.zip
++ unzip -q /workspace/b7f-data/kit.zip -d /workspace/b7f-data/kit
++ cd /workspace/b7f-data/kit
++ sha256sum -c SHA256SUMS
+FIXES.md: OK
+README.md: OK
+START.txt: OK
+TESTS.md: OK
+baseline/320-left.png: OK
+baseline/568-left.png: OK
+baseline/844-left.png: OK
+baseline/844-tap.png: OK
+baseline/audit-independent.json: OK
+baseline/audit.txt: OK
+baseline/edge.json: OK
+baseline/game.sha256: OK
+baseline/history.txt: OK
+baseline/links.txt: OK
+baseline/paired/town-0.json: OK
+baseline/paired/town-1.json: OK
+baseline/paired/town-2.json: OK
+baseline/pairs.txt: OK
+baseline/performance.csv: OK
+baseline/radar.json: OK
+baseline/revision-right-classic.jpg: OK
+baseline/rows.json: OK
+baseline/timing.txt: OK
+budget38.py: OK
+checklist.csv: OK
+complete38.sh: OK
+edge.py: OK
+inspect_results.py: OK
+radar.py: OK
+tables.py: OK
++ diff -qr docs/handoff/beta-7-final /workspace/b7f-data/kit
++ for f in Skybreak.html Skybreak.zip
++ curl -fsSL --retry 2 https://github.com/J-Ruan/test1/raw/4f3170981501a77365906f3593b863271de339e7/dist/Skybreak.html -o /workspace/b7f-data/Skybreak.html
++ cmp /workspace/b7f-data/Skybreak.html /workspace/b7f-data/original/dist/Skybreak.html
++ for f in Skybreak.html Skybreak.zip
++ curl -fsSL --retry 2 https://github.com/J-Ruan/test1/raw/4f3170981501a77365906f3593b863271de339e7/dist/Skybreak.zip -o /workspace/b7f-data/Skybreak.zip
++ cmp /workspace/b7f-data/Skybreak.zip /workspace/b7f-data/original/dist/Skybreak.zip
++ cd /workspace/b7f-data
++ sha256sum -c kit/baseline/game.sha256
+Skybreak.html: OK
+Skybreak.zip: OK
++ cd /workspace/b7f-data/original
++ python tests/verify.py
+PASS release hashes and offline archive
++ python build.py
+/workspace/b7f-data/original/dist/Skybreak.html 13400086
++ git diff --exit-code -- dist
++ git status -sb
+## HEAD (no branch)

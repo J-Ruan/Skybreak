@@ -1,0 +1,21 @@
+set -euxo pipefail
+T=/workspace/b7f-data;D=docs/handoff/beta-7-final;BASE=4f3170981501a77365906f3593b863271de339e7
+git merge --no-edit origin/develop
+git diff --exit-code origin/review HEAD -- src assets build.py dist tests
+git diff --exit-code 39487e0 HEAD -- src assets build.py dist
+git diff --exit-code origin/main HEAD -- "$D" docs/reports/beta-7-revision-lead
+git worktree add --detach "$T/original" "$BASE"
+git rev-parse HEAD HEAD^1 HEAD^2
+curl -fsSL --retry 2 https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Final-Kit.zip -o "$T/kit.zip"
+echo "c81337ae16b560e70303ef63d4c9b528523b4473d678d5cd7f873c95fa06fb06  $T/kit.zip"|sha256sum -c -
+cmp "$T/kit.zip" docs/handoff/Skybreak-Beta7-Final-Kit.zip
+unzip -q "$T/kit.zip" -d "$T/kit"
+(cd "$T/kit" && sha256sum -c SHA256SUMS)
+diff -qr "$D" "$T/kit"
+for f in Skybreak.html Skybreak.zip;do curl -fsSL --retry 2 "https://github.com/J-Ruan/test1/raw/$BASE/dist/$f" -o "$T/$f";cmp "$T/$f" "$T/original/dist/$f";done
+(cd "$T" && sha256sum -c kit/baseline/game.sha256)
+cd "$T/original"
+python tests/verify.py
+python build.py
+git diff --exit-code -- dist
+git status -sb

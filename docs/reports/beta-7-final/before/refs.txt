@@ -1,0 +1,25 @@
+## fix/beta7-revision
+## feature/beta3-feedback
+From https://github.com/J-Ruan/test1
+   9d80069..4995726  main       -> origin/main
+   9d80069..4995726  develop    -> origin/develop
+4995726 派发 Beta 7 最终修订任务书，补入触控透明度、四项收尾和 32 项验收
+4995726 派发 Beta 7 最终修订任务书，补入触控透明度、四项收尾和 32 项验收
+ docs/reports/beta-7-revision-lead/Review.pdf       |  Bin 0 -> 2599205 bytes
+ docs/reports/beta-7-revision-lead/SHA256SUMS       |   14 +
+ .../reports/beta-7-revision-lead/checks/direct.txt |   23 +
+ .../beta-7-revision-lead/checks/inputs.json        |    1 +
+ .../beta-7-revision-lead/checks/matrix.json        |    1 +
+ .../beta-7-revision-lead/checks/offline.txt        |    4 +
+ .../beta-7-revision-lead/checks/package.txt        |   39 +
+ .../beta-7-revision-lead/checks/pixels.json        |  753 ++++++++
+ .../beta-7-revision-lead/checks/priority.json      |  101 ++
+ .../reports/beta-7-revision-lead/checks/probe.json |  213 +++
+ docs/reports/beta-7-revision-lead/checks/race.json |    1 +
+ docs/reports/beta-7-revision-lead/checks/runs.json |    1 +
+ docs/reports/beta-7-revision-lead/checks/status    |   10 +
+ .../reports/beta-7-revision-lead/checks/voices.txt |    1 +
+ 52 files changed, 4964 insertions(+), 8 deletions(-)
+49957265a0f2c6d7545398f92fa2176174938507
+49957265a0f2c6d7545398f92fa2176174938507
+4f3170981501a77365906f3593b863271de339e7

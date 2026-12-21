@@ -1,0 +1,20 @@
+set -eu
+T=/workspace/b7f-data;V=$T/before;cd "$T/original";mkdir "$V"
+run(){
+ local tag=$1 rc=0; shift
+ printf '%q ' "$@" >> "$V/commands";printf '\n' >> "$V/commands"
+ "$@" > "$V/$tag.txt" 2>&1||rc=$?
+ echo "$tag $rc"|tee -a "$V/status"
+}
+run inspect python "$T/kit/inspect_results.py" "$V/old.json"
+rc=0;python "$T/kit/budget38.py" docs/reports/beta-7-revision/cost "$T/Skybreak.html" >"$V/old.csv" 2>"$V/budget.txt"||rc=$?
+echo "budget $rc" >> "$V/status"
+run compare cmp "$V/old.csv" "$T/kit/baseline/performance.csv"
+run pairs python tests/pairs6.py "$T/Skybreak.html" "$T/Skybreak.html" "$T/kit/baseline/paired"
+run audit python tests/audit7r.py
+run radar python "$T/kit/radar.py" "$V/radar" "$T/Skybreak.html" &
+one=$!
+run edge python "$T/kit/edge.py" "$V/edge" "$T/Skybreak.html" &
+two=$!
+run probe python docs/handoff/beta-7-revision/probe.py "$T/Skybreak.html" "$V/probe" --check
+wait $one;wait $two

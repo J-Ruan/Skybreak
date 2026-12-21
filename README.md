@@ -2,7 +2,7 @@
 
 **Beta 7 修订版　评审候选**
 
-[**下载修订版 ZIP**](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.html) · [三条试玩路线与实机对照](docs/reports/beta-7-revision/)
+[**下载修订版 ZIP**](https://github.com/J-Ruan/test1/raw/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/Skybreak.html) · [三条试玩路线与实机对照](docs/reports/beta-7-revision/)
 
 先备份存档。修订范围含警告、触控编辑、弹药读数和小横屏行动入口。性能和设备验收仍有缺口。
 

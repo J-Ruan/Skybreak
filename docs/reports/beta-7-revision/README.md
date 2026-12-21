@@ -1,6 +1,11 @@
 # 破空行动 Beta 7 修订版
 
-**首包供试玩，仍在复验。** [ZIP 下载](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/src) · [文件校验值](https://github.com/J-Ruan/test1/blob/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/SHA256SUMS)
+**当前评审候选，完整复验进行中。** [下载 ZIP](https://github.com/J-Ruan/test1/raw/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/src) · [指纹](https://github.com/J-Ruan/test1/blob/0c8f5c9ff6ad7fb27d1ecdcb2b15f2be3e965d46/dist/SHA256SUMS)
+
+主操作与静音警告已修复。步战雷达避让暂停及地图键，竖屏行动提示避开两侧按钮。已完成原件六组预算复测、静态批次背面剔除和重复音频调度优化。最终完整帧耗、长时返厅与原生响应尚在核对，真机与真人听辨仍待外测。
+
+[下载原件与失败复测](original/) · [修订中的反例](iteration/) · [修后探针](smoke/probe/result.json) · [九条短屏进退](smoke/short/runs.json) · [触控与雷达](smoke/guards/) · [旧档读入](smoke/inherit/) · [浏览器缩放](smoke/zoom/) · [对比度取样](smoke/contrast/) · [干净重建](package/clean.txt)
+**首包存档。** [ZIP 下载](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/src) · [文件校验值](https://github.com/J-Ruan/test1/blob/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/SHA256SUMS)
 
 ## 三条试玩路线
 

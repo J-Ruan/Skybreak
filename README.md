@@ -12,7 +12,13 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
-## 开发交接 · Beta 7 修订版
+## 开发交接 · Beta 7 最终修订版
+
+[**最终修订任务书**](docs/handoff/beta-7-final/README.md) · [开发执行提示词](docs/handoff/beta-7-final/START.txt) · [修改意见和触控截图](docs/handoff/beta-7-final/FIXES.md) · [32 项验收表](docs/handoff/beta-7-final/checklist.csv) · [下载交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Final-Kit.zip)
+
+[负责人独立复核](docs/reports/beta-7-revision-lead/README.md) · [图文报告 PDF](docs/reports/beta-7-revision-lead/Review.pdf)。继续修复左手雷达与短屏遮挡，支持按键透明度逐键细调，复验性能、长期运行及设备，补齐交付证据。正式下载仍为 Beta 2。
+
+## 上次任务存档 · Beta 7 修订版
 
 [**修订任务书**](docs/handoff/beta-7-revision/README.md)　·　[执行提示词](docs/handoff/beta-7-revision/START.txt)　·　[修改意见与截图](docs/handoff/beta-7-revision/FIXES.md)　·　[28 项修订验收表](docs/handoff/beta-7-revision/checklist.csv)　·　[下载修订交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Revision-Kit.zip)
 
@@ -40,7 +46,7 @@
 
 [**负责人交接书**](docs/handoff/lead/README.md)　·　[新负责人启动提示词](docs/handoff/lead/START.txt)　·　[负责人初次交接快照](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Lead-Kit.zip)
 
-接任时先核对评审分支和[最新复核记录](docs/reports/beta-7-lead/README.md)，区分已交付候选、待验项目和当前开发任务。
+接任时先核对评审分支和[最新复核记录](docs/reports/beta-7-revision-lead/README.md)，区分已交付候选、待验项目和当前开发任务。
 
 ## 项目导航
 

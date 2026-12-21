@@ -1,6 +1,6 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 7 的 `review` 继续修订，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本轮从已含 Beta 7 修订版的 `review` 继续修订，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
@@ -8,7 +8,15 @@
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 本轮任务 · Beta 7 修订版
+## 本轮任务 · Beta 7 最终修订版
+
+[任务书](beta-7-final/README.md) · [开发执行提示词](beta-7-final/START.txt) · [修改意见](beta-7-final/FIXES.md) · [验收与命令](beta-7-final/TESTS.md) · [32 项清单](beta-7-final/checklist.csv) · [反例及基线](beta-7-final/baseline/) · [下载最终修订交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Final-Kit.zip)
+
+先读[负责人复核](../reports/beta-7-revision-lead/README.md)。从含 4f31709 的最新 review 接手，受审游戏为 39487e0。修好左右手 HUD 与短屏布局，增加全局及逐键透明度，完成 38 组性能与新增确认、长时及实机补验、干净检出审计。保留原 74 项和修订 28 项。仅交 review 候选。
+
+交接包 SHA-256　`c81337ae16b560e70303ef63d4c9b528523b4473d678d5cd7f873c95fa06fb06`
+
+## 上次任务存档 · Beta 7 修订版
 
 [任务书](beta-7-revision/README.md) · [执行提示词](beta-7-revision/START.txt) · [修改意见](beta-7-revision/FIXES.md) · [28 项验收](beta-7-revision/checklist.csv) · [复验方法](beta-7-revision/TESTS.md) · [原始样本](beta-7-revision/baseline/) · [下载修订交接包](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Beta7-Revision-Kit.zip)
 

@@ -8,4 +8,4 @@ a07149a，844×390，Chromium 156 断网，默认偏好，模拟触摸，真实�
 |团队竞技|团队竞技、开始行动|[事件](team.json)|[1 发](team-after.jpg)|
 |经典五波|经典五波、开始行动|[事件](classic.json)|[1 发](classic-after.jpg)|
 
-初次驱动创建同名目录，在进入浏览器前退出。[保留堆栈](../diagnostic/first-driver/)。修正创建目录方式后见[命令](commands)及[返回值](status)。此处无真人首见计时。
+初次驱动创建同名目录，在进入浏览器前退出。[保留堆栈](../../../diagnostic/first-driver/)。修正创建目录方式后见[命令](commands)及[返回值](status)。此处无真人首见计时。

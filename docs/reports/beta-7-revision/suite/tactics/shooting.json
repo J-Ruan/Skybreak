@@ -1,0 +1,563 @@
+{
+  "html_sha256": "58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118",
+  "seed": 41,
+  "step_ms": 10,
+  "distance_m": 10,
+  "cases": [
+    {
+      "id": 0,
+      "name": "P90",
+      "rpm": 1000,
+      "stop_ms": 100,
+      "ads95_ms": 170,
+      "return90_ms": 230,
+      "pitch_delta_rad": 0.002322,
+      "velocities": [
+        [
+          -0.2747518,
+          -7.9088706,
+          -183.8297426
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 32,
+      "marks_m": [
+        [
+          -0.0144578,
+          0.0702527
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "name": "AUG",
+      "rpm": 750,
+      "stop_ms": 120,
+      "ads95_ms": 190,
+      "return90_ms": 260,
+      "pitch_delta_rad": 0.0027091,
+      "velocities": [
+        [
+          -0.3230998,
+          -10.6785712,
+          -240.7630863
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 41,
+      "marks_m": [
+        [
+          -0.0129814,
+          0.0636762
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "AKM",
+      "rpm": 600,
+      "stop_ms": 120,
+      "ads95_ms": 200,
+      "return90_ms": 270,
+      "pitch_delta_rad": 0.0062351,
+      "velocities": [
+        [
+          -0.1809167,
+          -9.1851769,
+          -212.8017852
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 48,
+      "marks_m": [
+        [
+          -0.0082238,
+          0.0726573
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "SCAR-L",
+      "rpm": 625,
+      "stop_ms": 120,
+      "ads95_ms": 190,
+      "return90_ms": 260,
+      "pitch_delta_rad": 0.00258,
+      "velocities": [
+        [
+          -0.0335327,
+          -10.2756264,
+          -233.7742723
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 41,
+      "marks_m": [
+        [
+          -0.0013875,
+          0.0669586
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "M249",
+      "rpm": 800,
+      "stop_ms": 160,
+      "ads95_ms": 250,
+      "return90_ms": 340,
+      "pitch_delta_rad": 0.0038705,
+      "velocities": [
+        [
+          0.0818429,
+          -10.0991261,
+          -230.7791172
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 44,
+      "marks_m": [
+        [
+          0.0034304,
+          0.0685795
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "ARX",
+      "rpm": 820,
+      "stop_ms": 120,
+      "ads95_ms": 190,
+      "return90_ms": 260,
+      "pitch_delta_rad": 0.0041711,
+      "velocities": [
+        [
+          0.2045377,
+          -10.1835119,
+          -236.781026
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 42,
+      "marks_m": [
+        [
+          0.008356,
+          0.076361
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "ACE32",
+      "rpm": 680,
+      "stop_ms": 130,
+      "ads95_ms": 210,
+      "return90_ms": 280,
+      "pitch_delta_rad": 0.0047301,
+      "velocities": [
+        [
+          0.2957515,
+          -9.9560462,
+          -223.7784388
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 46,
+      "marks_m": [
+        [
+          0.0127845,
+          0.0608801
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "name": "AA12",
+      "rpm": 300,
+      "stop_ms": 140,
+      "ads95_ms": 230,
+      "return90_ms": 310,
+      "pitch_delta_rad": 0.0098906,
+      "velocities": [
+        [
+          0.2174102,
+          -6.2656755,
+          -145.8653284
+        ],
+        [
+          -1.7549226,
+          -8.4695,
+          -145.7435687
+        ],
+        [
+          4.3812216,
+          -5.8458094,
+          -145.8171163
+        ],
+        [
+          -3.8880359,
+          -3.1975712,
+          -145.913189
+        ],
+        [
+          1.3201061,
+          -12.0673135,
+          -145.4944579
+        ],
+        [
+          3.6964666,
+          -0.6408459,
+          -145.9517915
+        ],
+        [
+          -6.7535451,
+          -8.224367,
+          -145.611639
+        ],
+        [
+          7.2023139,
+          -9.7701914,
+          -145.4945705
+        ],
+        [
+          -2.749366,
+          1.5530701,
+          -145.9658486
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 5,
+      "hp_loss": 97,
+      "marks_m": [
+        [
+          -0.1865547,
+          0.5817269
+        ],
+        [
+          0.0885742,
+          -0.3327814
+        ],
+        [
+          0.2961978,
+          0.0813104
+        ],
+        [
+          -0.1172432,
+          -0.0887339
+        ],
+        [
+          0.014418,
+          0.0619313
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Uzi",
+      "rpm": 1200,
+      "stop_ms": 90,
+      "ads95_ms": 140,
+      "return90_ms": 190,
+      "pitch_delta_rad": 0.002021,
+      "velocities": [
+        [
+          0.2106107,
+          -7.0508067,
+          -157.8424587
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 26,
+      "marks_m": [
+        [
+          0.0129077,
+          0.0489501
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "name": "AMR",
+      "rpm": 68,
+      "stop_ms": 180,
+      "ads95_ms": 280,
+      "return90_ms": 380,
+      "pitch_delta_rad": 0.0197851,
+      "velocities": [
+        [
+          1.0549789,
+          -12.2361344,
+          -311.758182
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 100,
+      "marks_m": [
+        [
+          0.0327518,
+          0.116153
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "name": "M24",
+      "rpm": 46,
+      "stop_ms": 140,
+      "ads95_ms": 220,
+      "return90_ms": 300,
+      "pitch_delta_rad": 0.0124706,
+      "velocities": [
+        [
+          0.7612489,
+          -13.6337813,
+          -299.6890731
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 79,
+      "marks_m": [
+        [
+          0.0245734,
+          0.0554746
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "name": "M338",
+      "rpm": 610,
+      "stop_ms": 170,
+      "ads95_ms": 270,
+      "return90_ms": 370,
+      "pitch_delta_rad": 0.0068814,
+      "velocities": [
+        [
+          0.1219411,
+          -11.4605235,
+          -263.7510977
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 58,
+      "marks_m": [
+        [
+          0.0044722,
+          0.0736801
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "name": "PKM",
+      "rpm": 650,
+      "stop_ms": 160,
+      "ads95_ms": 260,
+      "return90_ms": 350,
+      "pitch_delta_rad": 0.0051607,
+      "velocities": [
+        [
+          0.0684915,
+          -9.7306177,
+          -227.7922527
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 51,
+      "marks_m": [
+        [
+          0.0029085,
+          0.0784039
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "name": "MG3",
+      "rpm": 660,
+      "stop_ms": 160,
+      "ads95_ms": 250,
+      "return90_ms": 350,
+      "pitch_delta_rad": 0.0038705,
+      "velocities": [
+        [
+          0.0114554,
+          -10.1963853,
+          -228.7728865
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 40,
+      "marks_m": [
+        [
+          0.0004844,
+          0.0605778
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "name": "MG3",
+      "rpm": 990,
+      "stop_ms": 160,
+      "ads95_ms": 250,
+      "return90_ms": 350,
+      "pitch_delta_rad": 0.0047995,
+      "velocities": [
+        [
+          -0.0461589,
+          -9.7690098,
+          -228.7915303
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 40,
+      "marks_m": [
+        [
+          -0.0019516,
+          0.0786743
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "name": "K9",
+      "rpm": 425,
+      "stop_ms": 80,
+      "ads95_ms": 130,
+      "return90_ms": 180,
+      "pitch_delta_rad": 0.00387,
+      "velocities": [
+        [
+          -0.1588501,
+          -7.4646833,
+          -168.8349883
+        ]
+      ],
+      "ammo_used": 1,
+      "shots": 1,
+      "hits": 1,
+      "pellet_hits": 1,
+      "hp_loss": 36,
+      "marks_m": [
+        [
+          -0.0091012,
+          0.0559397
+        ]
+      ]
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "cover": [
+    {
+      "cover": 0,
+      "shots": 1,
+      "hits": 1,
+      "hp_loss": 48,
+      "marks_m": [
+        [
+          -0.0117264,
+          0.0769508
+        ]
+      ],
+      "effects": [
+        "cloth"
+      ],
+      "marker": true,
+      "penetration": false
+    },
+    {
+      "cover": 1,
+      "shots": 1,
+      "hits": 1,
+      "hp_loss": 23,
+      "marks_m": [
+        [
+          0.0129015,
+          0.0799492
+        ]
+      ],
+      "effects": [
+        "wood",
+        "cloth"
+      ],
+      "marker": true,
+      "penetration": true
+    },
+    {
+      "cover": 2,
+      "shots": 1,
+      "hits": 0,
+      "hp_loss": 0,
+      "marks_m": [],
+      "effects": [
+        "steel"
+      ],
+      "marker": false,
+      "penetration": false
+    }
+  ],
+  "legacy_arc": {
+    "right": {
+      "hp": 95,
+      "pain": 0.43,
+      "angles_rad": []
+    },
+    "rested": {
+      "hp": 95,
+      "pain": 0,
+      "angles_rad": []
+    },
+    "fall": {
+      "hp": 75,
+      "pain": 0.37,
+      "angles_rad": []
+    }
+  }
+}

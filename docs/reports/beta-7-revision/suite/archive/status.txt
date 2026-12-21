@@ -1,0 +1,17 @@
+guard4 0
+assets4 0
+intro4 0
+local 1
+directions 0
+firecheck 0
+feedback_checks 0
+feedback_wall 0
+feedback_controls 0
+feedback_edges 0
+test_file9 0
+test_entry8 0
+test_game 0
+articulation 0
+modes 0
+test_upgrade_b15 0
+compare 0

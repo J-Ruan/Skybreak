@@ -1,0 +1,4 @@
+python tests/port5.py test-output/rev/final/suite/port/power --power
+[0, 63, True, False] 撤离成功 True power True 352 9.4 100 ['pouch', 'pouch', '', '撤离成功']
+[1, 70, True, False] 撤离成功 True power True 380 9.4 93 ['pouch', 'pouch', '', '撤离成功']
+[2, 56, True, False] 撤离成功 True power True 347 9.4 95 ['pouch', 'pouch', '', '撤离成功']

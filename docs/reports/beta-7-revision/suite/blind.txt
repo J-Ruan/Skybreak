@@ -1,0 +1,1 @@
+python tests/blind6.py test-output/rev/final/suite/space6 test-output/rev/final/suite/blind

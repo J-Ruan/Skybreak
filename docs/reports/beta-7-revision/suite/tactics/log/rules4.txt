@@ -1,0 +1,9 @@
+python tests/rules4.py test-output/rev/final/suite/tactics
+PASS deadlines
+PASS handoff
+PASS player
+PASS lastWindow
+PASS orders
+PASS routes
+PASS occlusion
+PASS hiddenPair

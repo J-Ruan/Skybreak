@@ -3,8 +3,8 @@
 **当前评审候选，完整复验进行中。** [下载 ZIP](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/39487e0da6eaf412411429d23108229edbfbeebf/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/39487e0da6eaf412411429d23108229edbfbeebf/src) · [指纹](https://github.com/J-Ruan/test1/blob/39487e0da6eaf412411429d23108229edbfbeebf/dist/SHA256SUMS)
 
 [界面、操控与声画核对](controls.md) · [组别与退出码](ui/status) · [完整下载记录](package/get3.txt)
-[前后录像与操作时间表](film/README.md)
-主操作与静音警告已修复。步战雷达避让暂停及地图键，竖屏行动提示避开两侧按钮。已完成原件六组预算复测、静态批次背面剔除和重复音频调度优化。最终完整帧耗、长时返厅与原生响应尚在核对，真机与真人听辨仍待外测。
+[前后录像与操作时间表](film/README.md) · [38 组帧耗](performance.md) · [原生响应](response.md) · [复测脚本](replay.md)
+主操作与静音警告已修复。步战雷达避让暂停及地图键，竖屏行动提示避开两侧按钮。已完成原件六组预算复测、静态批次背面剔除和重复音频调度优化。本版 38 组帧耗 31 组通过，7 组超线。常规和快速两组均可进入种子框，进基地有一次耗时 19.27 秒。长时返厅和历史套件复核中，真机与真人听辨待外测。
 
 [下载原件与失败复测](original/) · [修订中的反例](iteration/) · [修后探针](smoke/probe/result.json) · [九条短屏进退](smoke/short/runs.json) · [触控与雷达](smoke/guards/) · [旧档读入](smoke/inherit/) · [浏览器缩放](smoke/zoom/) · [对比度取样](smoke/contrast/) · [干净重建](package/clean.txt)
 **首包存档。** [ZIP 下载](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/Skybreak.html) · [游戏源码](https://github.com/J-Ruan/test1/tree/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/src) · [文件校验值](https://github.com/J-Ruan/test1/blob/d51bd9e159be75d86fd48b9b46cc732b7c1cd206/dist/SHA256SUMS)

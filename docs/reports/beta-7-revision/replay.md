@@ -64,4 +64,6 @@ python docs/handoff/beta-7/measure.py docs/handoff/beta-6/baseline/mix.wav docs/
 python tests/audit7r.py
 cp -r docs/reports/beta-7-revision "$V/copy"
 python tests/summarize7r.py "$V/copy"
+python tests/tails7r.py "$V/copy/cost" "$V/recomputed-tails.csv"
+cmp "$V/recomputed-tails.csv" "$V/copy/tails.csv"
 ```

@@ -1,0 +1,13 @@
+assets 6fa9f4a5343e09b9465a086989477f34c1781471023a62477d09ef35b40e9f17
+cancel-drag 53
+cancel-restored 10
+blur-drag 53
+blur-restored 10
+rotate-drag 53
+rotate-restored 10
+directions {'portrait': {'hand': 'right', 'size': 1, 'alpha': 0.4, 'positions': {}}, 'landscape': {'hand': 'right', 'size': 1, 'alpha': 0.9, 'positions': {}, 'overrides': 
+download 8015a724f461cda1cbf3c26648aa86991b2c6fa101a7f8c973c015409129c217
+truncated 未导入 · Unterminated string in JSON at position 80 (line 1 column 81)
+cancelImport True
+restored {'portrait': {'hand': 'right', 'size': 1, 'alpha': 0.4, 'positions': {}}, 'landscape': {'hand': 'right', 'size': 1, 'alpha': 0.9, 'positions': {}, 'overrides': 
+importedAssets 6fa9f4a5343e09b9465a086989477f34c1781471023a62477d09ef35b40e9f17

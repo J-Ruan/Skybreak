@@ -1,6 +1,12 @@
 # 破空行动 · 评审、测试与已知问题
 
-## 负责人最新评审 · Beta 6 与第七轮交接
+## 负责人最新评审 · Beta 7 修订版
+
+[独立评审](beta-7-lead/README.md) · [图文报告 PDF](beta-7-lead/Review.pdf) · [实测记录](beta-7-lead/checks/) · [修订任务书](../handoff/beta-7-revision/README.md) · [修改意见](../handoff/beta-7-revision/FIXES.md) · [交给开发会话](../handoff/beta-7-revision/START.txt)
+
+受审 6987231，游戏 395748d。可试玩，暂缓发布。保留开发方原 74 项自检，另列 [28 项修订验收](../handoff/beta-7-revision/checklist.csv)。
+
+## 负责人评审存档 · Beta 6 与第七轮交接
 
 [独立评审](beta-6-lead/README.md) · [71 项判定](beta-6-lead/checklist.csv) · [修改意见](../handoff/beta-7/FIXES.md) · [第七轮任务书](../handoff/beta-7/README.md) · [交给开发会话](../handoff/beta-7/START.txt)
 

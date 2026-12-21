@@ -1,0 +1,5 @@
+Driving, warning, training, entry and return verified
+on1 48->60 net bytes 27312 minus code approx 2844 end DOM {'documents': 1, 'nodes': 978, 'jsEventListeners': 242}
+on2 48->60 net bytes 51428 minus code approx 3312 end DOM {'documents': 1, 'nodes': 978, 'jsEventListeners': 242}
+off1 48->60 net bytes 33192 minus code approx 1500 end DOM {'documents': 1, 'nodes': 978, 'jsEventListeners': 242}
+off2 48->60 net bytes 684 minus code approx 1624 end DOM {'documents': 1, 'nodes': 978, 'jsEventListeners': 242}

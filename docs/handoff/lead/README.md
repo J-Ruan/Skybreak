@@ -1,6 +1,10 @@
 # 《破空行动》项目负责人交接书
 
-**当前任务为 Beta 7 界面与操控，先做 Beta 6 收尾。** 正式版仍为 Beta 2。派发时 review 为 3cde495，实际游戏为 afe97e0。第六轮负责人判定 62 项通过、4 项失败、5 项待补验。F1 至 F3 的旧例关闭，F4 十人开局跨批有差异。优先处理无声时紧急字幕抢占、开声性能和返厅稳定性。后续先查新提交，避免重复派发。
+**当前任务为 Beta 7 修订。** 派发时 review 为 6987231，实际游戏 395748d，正式版仍为 Beta 2。保持七轮规划。原开发自检 63 项通过、3 项失败、8 项待补验。负责人复测另发现自定义布局遮挡与短屏入口问题，退回 B7-51、58，扩大 B7-41、46、52 复测。性能原矩阵属于 2389280，复核修订时按最终包重新取证。只交评审候选，发布另决。
+
+[修订任务书](../beta-7-revision/README.md) · [修改意见](../beta-7-revision/FIXES.md) · [负责人复核](../../reports/beta-7-lead/README.md) · [修订验收](../beta-7-revision/checklist.csv) · [开发提示词](../beta-7-revision/START.txt) · [交接包](../Skybreak-Beta7-Revision-Kit.zip)
+
+**原第七轮派发快照。** 正式版仍为 Beta 2。派发时 review 为 3cde495，实际游戏为 afe97e0。第六轮负责人判定 62 项通过、4 项失败、5 项待补验。F1 至 F3 的旧例关闭，F4 十人开局跨批有差异。优先处理无声时紧急字幕抢占、开声性能和返厅稳定性。后续先查新提交，避免重复派发。
 
 [第七轮任务书](../beta-7/README.md) · [修改意见](../beta-7/FIXES.md) · [第六轮独立评审](../../reports/beta-6-lead/README.md) · [复验说明](../beta-7/TESTS.md) · [交接包](../Skybreak-Beta7-Kit.zip)
 
@@ -118,7 +122,7 @@ python tests/firecheck.py 2 0 4 10
 
 ## 7　后续路线建议
 
-以下是[原优化路线第 05 节](https://github.com/J-Ruan/test1/blob/skybreak-handoff-beta-2/handoff/Skybreak-Beta1-Handoff.md)的延续。**Beta 4 至 6 候选已交，第七轮包含第六轮收尾。**旧样本只用于提出问题，先在最新基线复现。
+以下是[原优化路线第 05 节](https://github.com/J-Ruan/test1/blob/skybreak-handoff-beta-2/handoff/Skybreak-Beta1-Handoff.md)的延续。**Beta 4 至 7 候选已交，当前在第七轮内修订。**旧样本只用于提出问题，先在最新基线复现。
 
 | 建议轮次 | 先做的判断 | 如何验证 |
 | --- | --- | --- |

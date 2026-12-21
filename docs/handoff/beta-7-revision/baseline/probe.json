@@ -1,0 +1,227 @@
+{
+  "sha256": "23a3585cede505271a75e9546cc2f23ce6188c936a962e6c9d87d397d001971a",
+  "default": {
+    "state": {
+      "caption": "最后五秒！",
+      "mute": true,
+      "mode": "defuse",
+      "positions": null
+    },
+    "notes": [],
+    "lines": [
+      {
+        "text": "最后五秒！",
+        "bounds": [
+          384.8301172502448,
+          107.17874918878078,
+          450.34992449359345,
+          122.29874907433987
+        ],
+        "hits": []
+      }
+    ]
+  },
+  "custom": {
+    "state": {
+      "caption": "最后五秒！",
+      "mute": true,
+      "mode": "defuse",
+      "positions": {
+        "fire": [
+          0.46634615384615385,
+          0.28835978835978837
+        ],
+        "reload": [
+          0.5336538461538461,
+          0.28835978835978837
+        ]
+      }
+    },
+    "notes": [
+      "已移动开火，保存后生效。",
+      "已移动换弹，保存后生效。"
+    ],
+    "lines": [
+      {
+        "text": "最后五秒！",
+        "bounds": [
+          384.8301172502448,
+          107.17874918878078,
+          450.34992449359345,
+          122.29874907433987
+        ],
+        "hits": [
+          "reload",
+          "fire"
+        ]
+      }
+    ]
+  },
+  "native": {
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "classic": {
+      "center": [
+        468.046875,
+        305.5625
+      ],
+      "rect": [
+        377.171875,
+        283.5625,
+        181.75,
+        44
+      ],
+      "points": [
+        {
+          "ok": false,
+          "target": null
+        },
+        {
+          "ok": false,
+          "target": null
+        },
+        {
+          "ok": false,
+          "target": "<button data-base=\"motion\">标准动态</button>"
+        },
+        {
+          "ok": false,
+          "target": null
+        },
+        {
+          "ok": false,
+          "target": null
+        }
+      ],
+      "scroll": 0
+    },
+    "swiped": {
+      "center": [
+        468.046875,
+        195.5625
+      ],
+      "rect": [
+        377.171875,
+        173.5625,
+        181.75,
+        44
+      ],
+      "points": [
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" aria-label=\"经典五波 · 开始行动\" title=\"有限备弹 · 体力管理 · 翻越滑铲"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" aria-label=\"经典五波 · 开始行动\" title=\"有限备弹 · 体力管理 · 翻越滑铲"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" aria-label=\"经典五波 · 开始行动\" title=\"有限备弹 · 体力管理 · 翻越滑铲"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" aria-label=\"经典五波 · 开始行动\" title=\"有限备弹 · 体力管理 · 翻越滑铲"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" aria-label=\"经典五波 · 开始行动\" title=\"有限备弹 · 体力管理 · 翻越滑铲"
+        }
+      ],
+      "scroll": 110
+    },
+    "message": "已移动开火，保存后生效。",
+    "reopen": {
+      "center": [
+        425,
+        357.5
+      ],
+      "rect": [
+        398.5,
+        331,
+        53,
+        53
+      ],
+      "points": [
+        {
+          "ok": false,
+          "target": "<button data-edit=\"alpha\">透明度 10%</button>"
+        },
+        {
+          "ok": false,
+          "target": "<button data-edit=\"alpha\">透明度 10%</button>"
+        },
+        {
+          "ok": false,
+          "target": "<button data-edit=\"alpha\">透明度 10%</button>"
+        },
+        {
+          "ok": true,
+          "target": "<button class=\"placed7\" data-move=\"fire\" style=\"--px: 398.50000000000006px; --py: 331"
+        },
+        {
+          "ok": false,
+          "target": "<button data-edit=\"alpha\">透明度 10%</button>"
+        }
+      ]
+    },
+    "ammo": [
+      {
+        "text": "P90   50 / ∞  连发",
+        "bounds": [
+          377.2532800730956,
+          364.70155973963085,
+          467.3767808252911,
+          377.3015596442634
+        ],
+        "hits": [
+          "fire"
+        ]
+      }
+    ],
+    "fire": {
+      "center": [
+        425,
+        357.5
+      ],
+      "rect": [
+        398.5,
+        331,
+        53,
+        53
+      ],
+      "points": [
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" class=\"placed7\" style=\"--px: 398.5000000000"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" class=\"placed7\" style=\"--px: 398.5000000000"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" class=\"placed7\" style=\"--px: 398.5000000000"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" class=\"placed7\" style=\"--px: 398.5000000000"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" class=\"placed7\" style=\"--px: 398.5000000000"
+        }
+      ]
+    },
+    "shots": 1
+  },
+  "checks": {
+    "default": true,
+    "custom": false,
+    "editor": false,
+    "ammo": false,
+    "fire": true,
+    "start": false,
+    "noPageErrors": true
+  }
+}

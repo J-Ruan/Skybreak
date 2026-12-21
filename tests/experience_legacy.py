@@ -18,6 +18,18 @@ if test=='modes':
     click(page,'mode-'+mode);page.click('#start')
     if mode=='raid':click(page,'launchRaid')
 """+src[b:]
+elif test=='test_entry8':
+ replace("==='classic,defuse,raid,range,royale,team'", """==='classic,raid,team'&&document.querySelectorAll('#dispatch [data-do=warmup]').length===1&&document.querySelectorAll('#front [data-do=creative]').length===1""")
+ replace("  t.click('[data-base=archive]')","""  t.click('[data-do=creative]')
+  assert js("[...$$('#modal .storyCard')].map(e=>e.dataset.do).join()==='mode-defuse,mode-royale'")
+  t.keyboard.press('Escape');assert js('!modal.open')
+  t.click('[data-base=archive]')""")
+elif test=='test_game':
+ replace("    page.click('[data-do=arcade]')","    page.click('#ruleSummary')\n    page.click('[data-do=arcade]')")
+ replace("    page.click('#start')","    page.locator('#modal [data-do=back]:visible').last.click()\n    page.click('#start')")
+elif test=='feedback_edges':
+ # The hangar no longer builds the entire world before its first frame.
+ replace(""" t.wait_for_function("live||document.querySelector('#dock [data-base=store]')")""", ' t.wait_for_function("()=>{lobby.frame(performance.now()+1000);return !!lobby.view?.actor||document.querySelector(\'#dock [data-base=store]\')}")\n if js(\'!!lobby.view?.actor\'):js(\'prepare()\')\n assert js("live||document.querySelector(\'#dock [data-base=store]\')")')
 elif test=='screens7':
  a=src.index("    for mode in ['classic'")
  b=src.index("    click('[data-base=roles]",a)

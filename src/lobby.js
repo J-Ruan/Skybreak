@@ -49,7 +49,7 @@ const lobby=(()=>{
     if(refresh&&!manifest.held){
       refresh=false;manifest.refresh().then(ok=>{ready=true;note=ok?'':'清单占用 · 在仓库刷新';update()})
     }
-    if(!initial&&now>390){
+    if(!initial&&!front.inert&&now>390){
       initial=true;portraits.preload(manifest.data.operator);
       prepare().catch(()=>{error='3D 不可用 · 仍可在仓库备份';update()})
     }

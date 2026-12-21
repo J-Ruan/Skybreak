@@ -54,7 +54,7 @@ function resize(){
   W=innerWidth;H=innerHeight;
   scale=min(devicePixelRatio,2,2200/max(W,H));hud.width=round(W*scale);hud.height=round(H*scale);
   ctx.setTransform(scale,0,0,scale,0,0);
-  if(!display)return;
+  if(!display||!rig||!environment)return;
   const auto=pref.quality==='auto';
   const budget=pref.quality==='low'?560000:auto?(low?990000:2800000):pref.quality==='ultra'?8360000:4200000;
   let pixelTarget=devicePixelRatio;
@@ -67,7 +67,10 @@ function resize(){
   display.setPixelRatio(min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1));
   display.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()
 }
-function build(){
+// Let dispatch, resize and painting run between large independent build phases.
+// Preparation remains a single awaited transaction. Gameplay only sees a live scene.
+const yieldBuild=()=>window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0));
+async function build(){
   if(live&&display&&rig)return;
   // The MSAA flag is immutable once the drawing surface is allocated.
   // Probe on a separate, short-lived WebGL context before choosing it.
@@ -80,7 +83,8 @@ function build(){
   if(!gl)throw Error('WebGL');
   display=new T.WebGLRenderer({canvas:cv,context:gl});display.autoClear=false;
   scene=new T.Scene();camera=new T.PerspectiveCamera(68,1,.055,480);camera.rotation.order='YXZ';
-  environment=city(scene);rig=createRig();
+  environment=await city(scene);
+  await yieldBuild();rig=createRig();
   glyph=canvasMap(64,64,a=>{
     const f=a.createRadialGradient(32,32,1,32,32,32);
     f.addColorStop(0,'#ffffff');f.addColorStop(.34,'#ffffff8c');f.addColorStop(1,'#ffffff00');

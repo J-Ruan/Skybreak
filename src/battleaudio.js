@@ -101,12 +101,13 @@ function battleMixer(engine,reports){
     return data
   }
   function placement(ev,ear,route){
-    const v=ev.source.clone().sub(ear.at),d=ev.local?0:v.length();
+    const x=ev.source.x-ear.at.x,y=ev.source.y-ear.at.y,z=ev.source.z-ear.at.z;
+    const d=ev.local?0:sqrt(x*x+y*y+z*z);
     const {loss,space,kind}=route;
     const dx=cos(ear.yaw),dz=sin(ear.yaw);
-    const side=d?clamp((dx*v.x+dz*v.z)/d,-1,1):0;
-    const back=d?clamp((dx*v.z-dz*v.x)/d):0;
-    const up=d?clamp(v.y/d,-1,1):0;
+    const side=d?clamp((dx*x+dz*z)/d,-1,1):0;
+    const back=d?clamp((dx*z-dz*x)/d):0;
+    const up=d?clamp(y/d,-1,1):0;
     const wet=s.climate?.rain||0;
     const cutoff=clamp((ev.quiet?4400:13300)*exp(-2.84*loss-.74*back+.31*up-.32*abs(up)-.011*d-.13*wet),370,15600);
     const gain=(1-.18*back)*(1-.13*abs(up))*exp(-1.42*loss-.002*d*wet)/(1+d/(ev.quiet?5:9));
@@ -151,12 +152,7 @@ function battleMixer(engine,reports){
   }
   function point(v,pos){
     const {pan,cutoff,gain}=pos;
-    const update=(param,value,key)=>{
-      if(v[key]===value)return;
-      if(v.set)param.setTargetAtTime(value,v.src.context.currentTime,.017);
-      else param.value=value;
-      v[key]=value
-    };
+    const ctx=v.src.context;
     const channel=v.stereo;
     if(channel){
       const value=clamp(pan+v.offset,-1,1);
@@ -166,8 +162,18 @@ function battleMixer(engine,reports){
         channel.value=value
       }
     }
-    update(v.filter.frequency,min(cutoff*v.brightness,v.src.context.sampleRate*.48),'frequency');
-    update(v.vol.gain,v.level*gain,'amplitude');v.set=true
+    const hz=min(cutoff*v.brightness,ctx.sampleRate*.48),amplitude=v.level*gain;
+    if(hz!==v.frequency){
+      if(v.set)v.filter.frequency.setTargetAtTime(hz,ctx.currentTime,.017);
+      else v.filter.frequency.value=hz;
+      v.frequency=hz
+    }
+    if(amplitude!==v.amplitude){
+      if(v.set)v.vol.gain.setTargetAtTime(amplitude,ctx.currentTime,.017);
+      else v.vol.gain.value=amplitude;
+      v.amplitude=amplitude
+    }
+    v.set=true
   }
   function voice(e,ev,pos,name,priority,level,rate=1,delay=0,offset=0,brightness=1){
     const {ctx,bank,fx}=e;

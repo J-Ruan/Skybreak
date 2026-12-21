@@ -327,6 +327,7 @@
     make('heart', .21, t => exp(-22*t)*sin(tau*(63*t+.39*(1-exp(-28*t)))));
   }
   const usable=()=>ctx&&!document.hidden&&(ctx.state==='running'||ctx.startRendering);
+  const levels=new WeakMap();
   function note(out, id, at, level, rate = 1, length = 0) {
     const src = ctx.createBufferSource();
     src.channel=out===voice?'voice':[left,right,drum,low,mid,high,wide].includes(out)?'score':'fx';
@@ -337,8 +338,23 @@
     pending.add(src);
     src.buffer = bank[id];
     src.playbackRate.value = rate;
-    const env = gain(out, level);
-    src.addEventListener('ended',()=>{pending.delete(src);src.disconnect();env.disconnect()},{once:true});
+    // Only simultaneous constant-gain notes with identical routing can
+    // share a bus. Keep a distinct scheduled source for every note.
+    let buses,slot;
+    if(!length){
+      buses=levels.get(out);
+      if(!buses){buses=new Map();levels.set(out,buses)}
+      slot=buses.get(level);
+      if(!slot){slot={node:gain(out,level),users:0};buses.set(level,slot)}
+      slot.users++
+    }
+    const env=slot?slot.node:gain(out,level);
+    src.addEventListener('ended',()=>{
+      pending.delete(src);src.disconnect();
+      if(slot&&--slot.users)return;
+      if(buses)buses.delete(level);
+      env.disconnect()
+    },{once:true});
     src.connect(env);
     src.start(at);
     if (length) {

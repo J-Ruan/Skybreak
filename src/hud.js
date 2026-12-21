@@ -68,9 +68,43 @@ function drawHUD(){
     text(line,c,y,size,urgent?'#ffdfae':white,'center',true);
     a.restore()
   }
+  const plan=mob&&touchPlan.caption();
+  const map=plan&&(s.driver?plan.driveMap:plan.radar);
+  // Keep the point in world space. Relocate only a covered caption, with
+  // a short leader to the original projection. No layout reads per frame.
+  const labels=[];
+  function marker(name,x,y,size,col){
+    if(!plan){text(name,x,y,size,col,'center',true,true);return}
+    const half=(name.length*size*.5+3)*sc,tx=x*sc,ty=y*sc;
+    const edge=vertical?94:64*sc;
+    const fits=(u,v)=>u>=plan.left+half&&u<=plan.right-half&&v>=plan.top+81*sc&&
+      v<plan.bottomY-edge-8&&
+      !(abs(u-W/2)<half+plan.width/2&&(abs(v-plan.y)<28||abs(v-plan.hintY)<21))&&
+      !(u+half>map.x&&u-half<map.x+map.size&&v<map.y+map.size+20)&&
+      !labels.some(q=>abs(u-q.x)<q.w+half&&abs(v-q.y)<18)&&
+      !plan.keys.some(q=>abs(u-q.x)<q.w/2+half&&abs(v-q.y)<q.h/2+12);
+    function place(u,v){
+      if(!fits(u,v))return false;
+      labels.push({x:u,y:v,w:half});
+      if(u!==tx||v!==ty){
+        a.save();a.strokeStyle=col;a.lineWidth=1;a.globalAlpha=.55;
+        a.beginPath();a.moveTo(x,y);a.lineTo(u/sc,v/sc);a.stroke();a.restore()
+      }
+      text(name,u/sc,v/sc,size,col,'center',true,true);return true
+    }
+    if(place(tx,ty))return;
+    for(let r=16;r<max(W,H);r+=16){
+      if(place(tx,ty-r)||place(tx,ty+r)||place(tx-r,ty)||place(tx+r,ty)||
+         place(tx-r,ty-r)||place(tx+r,ty-r)||place(tx-r,ty+r)||place(tx+r,ty+r))return
+    }
+    // A corner can have no free slot directly along the eight axes.
+    for(let v=plan.top+83*sc;v<plan.bottomY-edge;v+=18)
+      for(let u=plan.left+half;u<=plan.right-half;u+=18)if(place(u,v))return;
+    text(name,x,y,size,col,'center',true,true)
+  }
   if(s.match){
     if(!s.driver&&!s.match.me.dead&&!s.match.me.air)reticle();
-    hud9(s.match,{a,w,h,c,b,box,ring,text,project,vertical,mob});
+    hud9(s.match,{a,w,h,c,b,box,ring,text,marker,project,vertical,mob});
     dispatchLine();a.restore();return
   }
   if(s.skill?.mark&&s.skill.life){
@@ -114,7 +148,7 @@ function drawHUD(){
     const [x,y,back]=project(pos);
     if(back||x<25||x>w-25||y<85||y>h-110||hypot(x-c,y-b)<56)continue;
     const color=bin.type==='safe'||bin.type==='vault'?'#ffca62':bin.open?'#cae2ec':'#77edd9';
-    text((bin.open?'◇ ':'◆ ')+bin.name+'  '+ceil(dist)+' m',x,y,13,color,'center',true,true)
+    marker((bin.open?'◇ ':'◆ ')+bin.name+'  '+ceil(dist)+' m',x,y,13,color)
   }
   const captions=[];
   for(let e of enemies){
@@ -144,7 +178,7 @@ function drawHUD(){
          !captions.some(([u,v])=>abs(u-x)<114&&abs(v-top)<29)){
         const label=(e.elite?'目标 · 精英指挥官':roster[e.code][0])+(detail&&(!mob||p.aim>.3)?'  ·  '+detail:'');
         const color=e.repaired||e.aid||e.tool?'#63ffd3':underFire?'#ffca80':'#f6fbff';
-        text(label,x,top-18,mob?15:13,color,'center',true,true);
+        marker(label,x,top-18,mob?15:13,color);
         captions.push([x,top])
       }
       if(e.role==='sniper'&&underFire){
@@ -164,8 +198,6 @@ function drawHUD(){
   }
   a.globalAlpha=1;
   // Compass mini-radar, locked to heading
-  const plan=mob&&touchPlan.caption();
-  const map=plan&&(s.driver?plan.driveMap:plan.radar);
   const radius=vertical?clamp(w*.25-74,31,45):small?52:65;
   const rad=map?min(radius,(map.size/sc-(vertical?0:25))/2):radius;
   const cx=map?(map.x+map.size/2)/sc:rad+26,cy=map?map.y/sc+rad:rad+24;
@@ -415,7 +447,7 @@ function drawHUD(){
     text('手榴弹    '+(grenade.fuse-grenade.age).toFixed(1)+' s',c,b+77,17,white,'center',true)
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
-  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-(p.supply||p.reload?20:0))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
+  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
   if(s.clear>0||s.banner>0){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);

@@ -167,8 +167,9 @@ function atlas9(m){
   if(wide)sceneryObjects(()=>{
     for(const r of w.rooms){
       const name='house-details';
-      const fixtures=portArt.batch(name,emit=>{for(const a of r.fittings)emit(...a)},finish.paint);
+      const fixtures=portArt.batch(name,emit=>{for(const a of r.fittings)emit(...a)},finish.paint,true);
       portArt.forget(name);own(fixtures.geometry);scene.add(fixtures);
+      r.filter=portIndexFilter(fixtures.geometry,fixtures.material);
       r.fittings=null;r.fixtures=fixtures;fixtures.renderOrder=-1
     }
     ground.renderOrder=2
@@ -197,10 +198,9 @@ function atlas9(m){
     if(wide){
       const eye=camera.position;
       const water=pref.quality!=='low'&&abs(eye.x-180)<66&&eye.y<23;
-      // MSAA on the dense island has an appreciable cost even for hidden
-      // samples. Keep the original frustum for mirrors, upper floors,
-      // thresholds, and the lightweight non-MSAA path.
-      if(!water&&pref.quality!=='low'&&eye.y>.18&&eye.y<3.27){
+      // Both door apertures are conservative in the single-view path too.
+      // Keep every sector for water mirrors, roofs and thresholds.
+      if(!water&&eye.y>.18&&eye.y<3.27){
         const room=w.rooms.find(r=>abs(eye.x-r.x)<7.42&&abs(eye.z-r.z)<5.46);
         if(room)aperture=roomAperture(room,eye)
       }
@@ -212,6 +212,7 @@ function atlas9(m){
         const dist=hypot(eye.x-r.x,eye.y-2,eye.z-r.z);
         r.inRange=dist<zoom*(r.inRange!==false?120:108);
         r.fixtures.visible=r.inRange&&(!aperture||aperture(r.x,r.z,10))
+        if(r.fixtures.visible)r.filter(mainOnly?frustum:null)
       }
     }
     if(pending.length){
@@ -231,7 +232,9 @@ function atlas9(m){
       const {min:a,max:b}=box;
       mesh.visible=!aperture||aperture((a.x+b.x)/2,(a.z+b.z)/2,max(b.x-a.x,b.z-a.z)*.5);
       // Mirrors and shadow views must see the entire original sector.
-      filter(mainOnly?frustum:null)
+      // Hidden sectors need no index upload. On re-entry the last
+      // submitted mask is compared against the current frustum.
+      if(mesh.visible)filter(mainOnly?frustum:null)
     }
     w.verge?.(aperture,mainOnly?frustum:null);
     for(const o of rotors)if(range(camera.position,o.position)<170)o.rotation.z=s.time*.69;

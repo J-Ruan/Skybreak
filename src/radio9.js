@@ -142,7 +142,7 @@ function plot9(a,m,left,top,size,full=false){
   a.beginPath();a.moveTo(0,-46*f);a.lineTo(-18*f,-17*f);a.lineTo(18*f,-17*f);a.fill();
   a.restore();return {x,z,scale}
 }
-function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
+function hud9(m,{a,w,h,c,b,box,ring,text,marker,project,vertical,mob}){
   const {wide,me,phase,bomb:q,world:map}=m,small=vertical||w<1010,fg='#ebf7fa',blue='#56ebf1',amber='#ffae54',bg='#061825da';
   const label=(v,x,y,n=16,col=fg,align='center')=>text(v,x,y,n,col,align,true,true);
   const badge=(v,x,y,col=fg,n=16)=>{
@@ -162,7 +162,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   function mark(pos,name,col){
     const [x,y,off]=project(pos);
     if(off||x<0||x>w||y<85||y>h-65)return;
-    label(name,x,y,15,col)
+    marker(name,x,y,15,col)
   }
   let hint='';
   if(!wide){

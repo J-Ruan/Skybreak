@@ -1594,12 +1594,13 @@ function battleMixer(engine,reports){
     return data
   }
   function placement(ev,ear,route){
-    const v=ev.source.clone().sub(ear.at),d=ev.local?0:v.length();
+    const x=ev.source.x-ear.at.x,y=ev.source.y-ear.at.y,z=ev.source.z-ear.at.z;
+    const d=ev.local?0:sqrt(x*x+y*y+z*z);
     const {loss,space,kind}=route;
     const dx=cos(ear.yaw),dz=sin(ear.yaw);
-    const side=d?clamp((dx*v.x+dz*v.z)/d,-1,1):0;
-    const back=d?clamp((dx*v.z-dz*v.x)/d):0;
-    const up=d?clamp(v.y/d,-1,1):0;
+    const side=d?clamp((dx*x+dz*z)/d,-1,1):0;
+    const back=d?clamp((dx*z-dz*x)/d):0;
+    const up=d?clamp(y/d,-1,1):0;
     const wet=s.climate?.rain||0;
     const cutoff=clamp((ev.quiet?4400:13300)*exp(-2.84*loss-.74*back+.31*up-.32*abs(up)-.011*d-.13*wet),370,15600);
     const gain=(1-.18*back)*(1-.13*abs(up))*exp(-1.42*loss-.002*d*wet)/(1+d/(ev.quiet?5:9));
@@ -1644,12 +1645,7 @@ function battleMixer(engine,reports){
   }
   function point(v,pos){
     const {pan,cutoff,gain}=pos;
-    const update=(param,value,key)=>{
-      if(v[key]===value)return;
-      if(v.set)param.setTargetAtTime(value,v.src.context.currentTime,.017);
-      else param.value=value;
-      v[key]=value
-    };
+    const ctx=v.src.context;
     const channel=v.stereo;
     if(channel){
       const value=clamp(pan+v.offset,-1,1);
@@ -1659,8 +1655,18 @@ function battleMixer(engine,reports){
         channel.value=value
       }
     }
-    update(v.filter.frequency,min(cutoff*v.brightness,v.src.context.sampleRate*.48),'frequency');
-    update(v.vol.gain,v.level*gain,'amplitude');v.set=true
+    const hz=min(cutoff*v.brightness,ctx.sampleRate*.48),amplitude=v.level*gain;
+    if(hz!==v.frequency){
+      if(v.set)v.filter.frequency.setTargetAtTime(hz,ctx.currentTime,.017);
+      else v.filter.frequency.value=hz;
+      v.frequency=hz
+    }
+    if(amplitude!==v.amplitude){
+      if(v.set)v.vol.gain.setTargetAtTime(amplitude,ctx.currentTime,.017);
+      else v.vol.gain.value=amplitude;
+      v.amplitude=amplitude
+    }
+    v.set=true
   }
   function voice(e,ev,pos,name,priority,level,rate=1,delay=0,offset=0,brightness=1){
     const {ctx,bank,fx}=e;
@@ -2249,6 +2255,7 @@ function battleMixer(engine,reports){
     make('heart', .21, t => exp(-22*t)*sin(tau*(63*t+.39*(1-exp(-28*t)))));
   }
   const usable=()=>ctx&&!document.hidden&&(ctx.state==='running'||ctx.startRendering);
+  const levels=new WeakMap();
   function note(out, id, at, level, rate = 1, length = 0) {
     const src = ctx.createBufferSource();
     src.channel=out===voice?'voice':[left,right,drum,low,mid,high,wide].includes(out)?'score':'fx';
@@ -2259,8 +2266,23 @@ function battleMixer(engine,reports){
     pending.add(src);
     src.buffer = bank[id];
     src.playbackRate.value = rate;
-    const env = gain(out, level);
-    src.addEventListener('ended',()=>{pending.delete(src);src.disconnect();env.disconnect()},{once:true});
+    // Only simultaneous constant-gain notes with identical routing can
+    // share a bus. Keep a distinct scheduled source for every note.
+    let buses,slot;
+    if(!length){
+      buses=levels.get(out);
+      if(!buses){buses=new Map();levels.set(out,buses)}
+      slot=buses.get(level);
+      if(!slot){slot={node:gain(out,level),users:0};buses.set(level,slot)}
+      slot.users++
+    }
+    const env=slot?slot.node:gain(out,level);
+    src.addEventListener('ended',()=>{
+      pending.delete(src);src.disconnect();
+      if(slot&&--slot.users)return;
+      if(buses)buses.delete(level);
+      env.disconnect()
+    },{once:true});
     src.connect(env);
     src.start(at);
     if (length) {
@@ -4431,54 +4453,49 @@ window.createRig = function createRig(){
   // frustum, never a screen-size heuristic. The original index is still
   // used for the armory, character clones and every other camera.
   const clipMatrix=new T.Matrix4(),clipVolume=new T.Frustum();
+  const localEye=new T.Vector3(),toLocal=new T.Matrix4();
   function clipPanels(node){
-    const size=96;
-    let original,blocks,visible,filtered,changed,oldCount;
+    const size=48;
+    let original,blocks,filtered,planes;
     function prepareIndex(g){
       original=g.index;
       const a=original.array,pos=g.attributes.position;
-      const count=Math.ceil(a.length/size);
-      blocks=new Array(count);visible=new Uint8Array(count);
-      for(let i=0;i<count;i++){
-        const bounds=new T.Box3(),v=new T.Vector3(),end=min(a.length,(i+1)*size);
+      planes=facingPlanes(pos,a);
+      blocks=new Array(Math.ceil(a.length/size));
+      const v=new T.Vector3();
+      for(let i=0;i<blocks.length;i++){
+        const bounds=new T.Box3(),end=min(a.length,(i+1)*size);
         for(let t=i*size;t<end;t++)bounds.expandByPoint(v.fromBufferAttribute(pos,a[t]));
         blocks[i]=bounds.expandByScalar(.0002)
       }
-      filtered=new T.BufferAttribute(new a.constructor(a.length),1);
-      filtered.setUsage(T.DynamicDrawUsage);
-      changed=true
+      filtered=new T.BufferAttribute(a.slice(),1).setUsage(T.DynamicDrawUsage)
     }
     node.onBeforeRender=(renderer,world,cam,g,material)=>{
-      if(cam!==camera||material!==lite||!g.index||g.drawRange.start||g.drawRange.count!==Infinity)return;
+      if(cam!==camera||material!==lite||material.side!==T.FrontSide||!g.index||
+         g.drawRange.start||g.drawRange.count!==Infinity)return;
       if(original!==g.index)prepareIndex(g);
       clipMatrix.multiplyMatrices(cam.matrixWorldInverse,node.matrixWorld).premultiply(cam.projectionMatrix);
       clipVolume.setFromProjectionMatrix(clipMatrix);
-      let count=0;
+      // Faces are rigid in this space. Test geometric planes only, never
+      // shading normals. Retain silhouettes, degenerate faces and ties.
+      toLocal.copy(node.matrixWorld).invert();
+      localEye.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(toLocal);
+      const {x,y,z}=localEye,src=original.array,dst=filtered.array;
+      let count=0,lo=src.length,hi=0;
       for(let i=0;i<blocks.length;i++){
-        const keep=+clipVolume.intersectsBox(blocks[i]);
-        if(keep!==visible[i]){visible[i]=keep;changed=true}
-        count+=keep
-      }
-      if(count===blocks.length)return;
-      if(changed){
-        const a=original.array;
-        let start=-1,end=0;
-        for(let i=0;i<=blocks.length;i++){
-          if(visible[i]){
-            if(start<0)start=i*size
-          }else if(start>=0){
-            const stop=min(i*size,a.length);
-            filtered.array.set(a.subarray(start,stop),end);
-            end+=stop-start;start=-1
+        if(!clipVolume.intersectsBox(blocks[i]))continue;
+        const stop=min(src.length,(i+1)*size);
+        for(let j=i*size,k=i*64;j<stop;j+=3,k+=4){
+          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.05)continue;
+          for(let m=j;m<j+3;m++,count++){
+            if(dst[count]===src[m])continue;
+            lo=min(lo,count);hi=count+1;dst[count]=src[m]
           }
         }
-        oldCount=end;changed=false;
-        if(end){
-          filtered.clearUpdateRanges();filtered.addUpdateRange(0,end);
-          filtered.needsUpdate=true
-        }
       }
-      g.index=filtered;g.drawRange.count=oldCount
+      if(count===src.length)return;
+      dirtyStream(filtered,lo,hi);
+      g.index=filtered;g.drawRange.count=count
     };
     node.onAfterRender=(renderer,world,cam,g)=>{
       if(filtered&&g.index===filtered){g.index=original;g.drawRange.count=Infinity}
@@ -4612,7 +4629,7 @@ window.createRig = function createRig(){
         geo.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));
         geo.setIndex(b.idx);
         const part=mesh(parent,geo,material);
-        if(material===metal&&b.idx.length>=3072)clipPanels(part);
+        if(material===metal&&b.idx.length>=768)clipPanels(part);
       }
       batches.clear()
     }
@@ -10801,7 +10818,7 @@ function portIndexFilter(g,material){
     dirtyStream(index,first,end)
   }
 }
-function city(scene){
+async function city(scene){
   const clip=new T.Frustum(),vp=new T.Matrix4(),filters=[];
   let seed=9981;
   const rand=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
@@ -10809,6 +10826,7 @@ function city(scene){
   const cube=new T.BoxGeometry(),sphere=new T.IcosahedronGeometry(1,0);
   const unit=new V(0,1,0),q=new T.Quaternion(),col=new T.Color(),v=new V(),m=new T.Matrix4(),n=new T.Matrix3();
   const lit=lighting(scene),white=lit.metal;
+  await yieldBuild();
   const gradient=new V();
   const glow=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
   const shadeMask=document.createElement('canvas');
@@ -11210,6 +11228,7 @@ function city(scene){
   }
   bake();
   // AO and shadows are painted together on the deck texture, including in low quality.
+  await yieldBuild();
   const deck=canvasMap(2048,2048,(a,W,H)=>{
     const scale=W/54;
     a.translate(W/2,H/2);a.scale(scale,scale);
@@ -11265,7 +11284,9 @@ function city(scene){
     a.drawImage(shadeMask,0,0,W,H);a.restore()
   });
 
+  await yieldBuild();
   const stream=buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch});
+  await yieldBuild();
   installFixtures();indexPort();resetPort();
   lit.plates=sceneryObjects(dockPlates);
   lit.addDeck(deck,portPaint());
@@ -14086,7 +14107,7 @@ function resize(){
   W=innerWidth;H=innerHeight;
   scale=min(devicePixelRatio,2,2200/max(W,H));hud.width=round(W*scale);hud.height=round(H*scale);
   ctx.setTransform(scale,0,0,scale,0,0);
-  if(!display)return;
+  if(!display||!rig||!environment)return;
   const auto=pref.quality==='auto';
   const budget=pref.quality==='low'?560000:auto?(low?990000:2800000):pref.quality==='ultra'?8360000:4200000;
   let pixelTarget=devicePixelRatio;
@@ -14099,7 +14120,10 @@ function resize(){
   display.setPixelRatio(min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1));
   display.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()
 }
-function build(){
+// Let dispatch, resize and painting run between large independent build phases.
+// Preparation remains a single awaited transaction. Gameplay only sees a live scene.
+const yieldBuild=()=>window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0));
+async function build(){
   if(live&&display&&rig)return;
   // The MSAA flag is immutable once the drawing surface is allocated.
   // Probe on a separate, short-lived WebGL context before choosing it.
@@ -14112,7 +14136,8 @@ function build(){
   if(!gl)throw Error('WebGL');
   display=new T.WebGLRenderer({canvas:cv,context:gl});display.autoClear=false;
   scene=new T.Scene();camera=new T.PerspectiveCamera(68,1,.055,480);camera.rotation.order='YXZ';
-  environment=city(scene);rig=createRig();
+  environment=await city(scene);
+  await yieldBuild();rig=createRig();
   glyph=canvasMap(64,64,a=>{
     const f=a.createRadialGradient(32,32,1,32,32,32);
     f.addColorStop(0,'#ffffff');f.addColorStop(.34,'#ffffff8c');f.addColorStop(1,'#ffffff00');
@@ -15413,9 +15438,43 @@ function drawHUD(){
     text(line,c,y,size,urgent?'#ffdfae':white,'center',true);
     a.restore()
   }
+  const plan=mob&&touchPlan.caption();
+  const map=plan&&(s.driver?plan.driveMap:plan.radar);
+  // Keep the point in world space. Relocate only a covered caption, with
+  // a short leader to the original projection. No layout reads per frame.
+  const labels=[];
+  function marker(name,x,y,size,col){
+    if(!plan){text(name,x,y,size,col,'center',true,true);return}
+    const half=(name.length*size*.5+3)*sc,tx=x*sc,ty=y*sc;
+    const edge=vertical?94:64*sc;
+    const fits=(u,v)=>u>=plan.left+half&&u<=plan.right-half&&v>=plan.top+81*sc&&
+      v<plan.bottomY-edge-8&&
+      !(abs(u-W/2)<half+plan.width/2&&(abs(v-plan.y)<28||abs(v-plan.hintY)<21))&&
+      !(u+half>map.x&&u-half<map.x+map.size&&v<map.y+map.size+20)&&
+      !labels.some(q=>abs(u-q.x)<q.w+half&&abs(v-q.y)<18)&&
+      !plan.keys.some(q=>abs(u-q.x)<q.w/2+half&&abs(v-q.y)<q.h/2+12);
+    function place(u,v){
+      if(!fits(u,v))return false;
+      labels.push({x:u,y:v,w:half});
+      if(u!==tx||v!==ty){
+        a.save();a.strokeStyle=col;a.lineWidth=1;a.globalAlpha=.55;
+        a.beginPath();a.moveTo(x,y);a.lineTo(u/sc,v/sc);a.stroke();a.restore()
+      }
+      text(name,u/sc,v/sc,size,col,'center',true,true);return true
+    }
+    if(place(tx,ty))return;
+    for(let r=16;r<max(W,H);r+=16){
+      if(place(tx,ty-r)||place(tx,ty+r)||place(tx-r,ty)||place(tx+r,ty)||
+         place(tx-r,ty-r)||place(tx+r,ty-r)||place(tx-r,ty+r)||place(tx+r,ty+r))return
+    }
+    // A corner can have no free slot directly along the eight axes.
+    for(let v=plan.top+83*sc;v<plan.bottomY-edge;v+=18)
+      for(let u=plan.left+half;u<=plan.right-half;u+=18)if(place(u,v))return;
+    text(name,x,y,size,col,'center',true,true)
+  }
   if(s.match){
     if(!s.driver&&!s.match.me.dead&&!s.match.me.air)reticle();
-    hud9(s.match,{a,w,h,c,b,box,ring,text,project,vertical,mob});
+    hud9(s.match,{a,w,h,c,b,box,ring,text,marker,project,vertical,mob});
     dispatchLine();a.restore();return
   }
   if(s.skill?.mark&&s.skill.life){
@@ -15459,7 +15518,7 @@ function drawHUD(){
     const [x,y,back]=project(pos);
     if(back||x<25||x>w-25||y<85||y>h-110||hypot(x-c,y-b)<56)continue;
     const color=bin.type==='safe'||bin.type==='vault'?'#ffca62':bin.open?'#cae2ec':'#77edd9';
-    text((bin.open?'◇ ':'◆ ')+bin.name+'  '+ceil(dist)+' m',x,y,13,color,'center',true,true)
+    marker((bin.open?'◇ ':'◆ ')+bin.name+'  '+ceil(dist)+' m',x,y,13,color)
   }
   const captions=[];
   for(let e of enemies){
@@ -15489,7 +15548,7 @@ function drawHUD(){
          !captions.some(([u,v])=>abs(u-x)<114&&abs(v-top)<29)){
         const label=(e.elite?'目标 · 精英指挥官':roster[e.code][0])+(detail&&(!mob||p.aim>.3)?'  ·  '+detail:'');
         const color=e.repaired||e.aid||e.tool?'#63ffd3':underFire?'#ffca80':'#f6fbff';
-        text(label,x,top-18,mob?15:13,color,'center',true,true);
+        marker(label,x,top-18,mob?15:13,color);
         captions.push([x,top])
       }
       if(e.role==='sniper'&&underFire){
@@ -15509,8 +15568,6 @@ function drawHUD(){
   }
   a.globalAlpha=1;
   // Compass mini-radar, locked to heading
-  const plan=mob&&touchPlan.caption();
-  const map=plan&&(s.driver?plan.driveMap:plan.radar);
   const radius=vertical?clamp(w*.25-74,31,45):small?52:65;
   const rad=map?min(radius,(map.size/sc-(vertical?0:25))/2):radius;
   const cx=map?(map.x+map.size/2)/sc:rad+26,cy=map?map.y/sc+rad:rad+24;
@@ -15760,7 +15817,7 @@ function drawHUD(){
     text('手榴弹    '+(grenade.fuse-grenade.age).toFixed(1)+' s',c,b+77,17,white,'center',true)
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
-  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-(p.supply||p.reload?20:0))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
+  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
   if(s.clear>0||s.banner>0){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);
@@ -20105,7 +20162,7 @@ const lobby=(()=>{
     if(refresh&&!manifest.held){
       refresh=false;manifest.refresh().then(ok=>{ready=true;note=ok?'':'清单占用 · 在仓库刷新';update()})
     }
-    if(!initial&&now>390){
+    if(!initial&&!front.inert&&now>390){
       initial=true;portraits.preload(manifest.data.operator);
       prepare().catch(()=>{error='3D 不可用 · 仍可在仓库备份';update()})
     }
@@ -20424,7 +20481,7 @@ const portArt=(()=>{
     `)
   };
   const cube=new T.BoxGeometry(),rounds=new Map();
-  function batch(key,build,material=opaque,indexed=false){
+  function batch(key,build,material=opaque,indexed=material===opaque){
     if(!cache.has(key)){
       const P=[],N=[],C=[],B=[],indices=[],point=new V(),axis=new V(),tint=new T.Color(),m=new T.Matrix4();
       function part(x,y,z,w,h,d,color,rx=0,ry=0,rz=0,n=0){
@@ -21932,8 +21989,9 @@ function atlas9(m){
   if(wide)sceneryObjects(()=>{
     for(const r of w.rooms){
       const name='house-details';
-      const fixtures=portArt.batch(name,emit=>{for(const a of r.fittings)emit(...a)},finish.paint);
+      const fixtures=portArt.batch(name,emit=>{for(const a of r.fittings)emit(...a)},finish.paint,true);
       portArt.forget(name);own(fixtures.geometry);scene.add(fixtures);
+      r.filter=portIndexFilter(fixtures.geometry,fixtures.material);
       r.fittings=null;r.fixtures=fixtures;fixtures.renderOrder=-1
     }
     ground.renderOrder=2
@@ -21962,10 +22020,9 @@ function atlas9(m){
     if(wide){
       const eye=camera.position;
       const water=pref.quality!=='low'&&abs(eye.x-180)<66&&eye.y<23;
-      // MSAA on the dense island has an appreciable cost even for hidden
-      // samples. Keep the original frustum for mirrors, upper floors,
-      // thresholds, and the lightweight non-MSAA path.
-      if(!water&&pref.quality!=='low'&&eye.y>.18&&eye.y<3.27){
+      // Both door apertures are conservative in the single-view path too.
+      // Keep every sector for water mirrors, roofs and thresholds.
+      if(!water&&eye.y>.18&&eye.y<3.27){
         const room=w.rooms.find(r=>abs(eye.x-r.x)<7.42&&abs(eye.z-r.z)<5.46);
         if(room)aperture=roomAperture(room,eye)
       }
@@ -21977,6 +22034,7 @@ function atlas9(m){
         const dist=hypot(eye.x-r.x,eye.y-2,eye.z-r.z);
         r.inRange=dist<zoom*(r.inRange!==false?120:108);
         r.fixtures.visible=r.inRange&&(!aperture||aperture(r.x,r.z,10))
+        if(r.fixtures.visible)r.filter(mainOnly?frustum:null)
       }
     }
     if(pending.length){
@@ -21996,7 +22054,9 @@ function atlas9(m){
       const {min:a,max:b}=box;
       mesh.visible=!aperture||aperture((a.x+b.x)/2,(a.z+b.z)/2,max(b.x-a.x,b.z-a.z)*.5);
       // Mirrors and shadow views must see the entire original sector.
-      filter(mainOnly?frustum:null)
+      // Hidden sectors need no index upload. On re-entry the last
+      // submitted mask is compared against the current frustum.
+      if(mesh.visible)filter(mainOnly?frustum:null)
     }
     w.verge?.(aperture,mainOnly?frustum:null);
     for(const o of rotors)if(range(camera.position,o.position)<170)o.rotation.z=s.time*.69;
@@ -24115,7 +24175,7 @@ function plot9(a,m,left,top,size,full=false){
   a.beginPath();a.moveTo(0,-46*f);a.lineTo(-18*f,-17*f);a.lineTo(18*f,-17*f);a.fill();
   a.restore();return {x,z,scale}
 }
-function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
+function hud9(m,{a,w,h,c,b,box,ring,text,marker,project,vertical,mob}){
   const {wide,me,phase,bomb:q,world:map}=m,small=vertical||w<1010,fg='#ebf7fa',blue='#56ebf1',amber='#ffae54',bg='#061825da';
   const label=(v,x,y,n=16,col=fg,align='center')=>text(v,x,y,n,col,align,true,true);
   const badge=(v,x,y,col=fg,n=16)=>{
@@ -24135,7 +24195,7 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   function mark(pos,name,col){
     const [x,y,off]=project(pos);
     if(off||x<0||x>w||y<85||y>h-65)return;
-    label(name,x,y,15,col)
+    marker(name,x,y,15,col)
   }
   let hint='';
   if(!wide){
@@ -24571,7 +24631,7 @@ const touchPlan=(()=>{
     }
     const side=max(left,W-left-w);
     const lane=min(W-16,portrait?max(180,min(W-112,320)):min(W-6*d-2*side,344));
-    const alertY=portrait?min(H*.37,H/2-60):min(H/2-46,182*sc);
+    const alertY=portrait?min(H*.37,H/2-92):min(H/2-46,182*sc);
     // Keep the map opposite Pause. With two short columns the map and bag
     // buttons would otherwise sit across its lower rows. Move just those
     // two fixed controls to a column between the map and the clock.
@@ -24789,6 +24849,8 @@ const touchPlan=(()=>{
     dirty=false;
     const v=read(orientation()),r=compute(v);
     caption={...r.caption,W:innerWidth,H:innerHeight};
+    // Static screen-space exclusions, refreshed only at a layout change.
+    caption.keys=Object.values(r.points).map(q=>({...q,x:q.x+r.left,y:q.y+r.top}));
     const sign=$('#roadSign');
     if(sign){
       const classic=s.mode==='classic';
@@ -25076,7 +25138,7 @@ let preparing;
 async function prepare(){
   if(live)return;
   if(!preparing)preparing=Promise.all([$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode(),document.fonts.ready,new Promise(requestAnimationFrame)])
-    .then(()=>{build();live=true}).finally(()=>{preparing=null});
+    .then(async()=>{await build();live=true}).finally(()=>{preparing=null});
   return preparing
 }
 async function start(mode='classic',opts={}){

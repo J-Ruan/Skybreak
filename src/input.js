@@ -62,7 +62,7 @@ const touchPlan=(()=>{
     }
     const side=max(left,W-left-w);
     const lane=min(W-16,portrait?max(180,min(W-112,320)):min(W-6*d-2*side,344));
-    const alertY=portrait?min(H*.37,H/2-60):min(H/2-46,182*sc);
+    const alertY=portrait?min(H*.37,H/2-92):min(H/2-46,182*sc);
     // Keep the map opposite Pause. With two short columns the map and bag
     // buttons would otherwise sit across its lower rows. Move just those
     // two fixed controls to a column between the map and the clock.
@@ -280,6 +280,8 @@ const touchPlan=(()=>{
     dirty=false;
     const v=read(orientation()),r=compute(v);
     caption={...r.caption,W:innerWidth,H:innerHeight};
+    // Static screen-space exclusions, refreshed only at a layout change.
+    caption.keys=Object.values(r.points).map(q=>({...q,x:q.x+r.left,y:q.y+r.top}));
     const sign=$('#roadSign');
     if(sign){
       const classic=s.mode==='classic';

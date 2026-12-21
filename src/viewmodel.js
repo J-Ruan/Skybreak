@@ -30,54 +30,49 @@ window.createRig = function createRig(){
   // frustum, never a screen-size heuristic. The original index is still
   // used for the armory, character clones and every other camera.
   const clipMatrix=new T.Matrix4(),clipVolume=new T.Frustum();
+  const localEye=new T.Vector3(),toLocal=new T.Matrix4();
   function clipPanels(node){
-    const size=96;
-    let original,blocks,visible,filtered,changed,oldCount;
+    const size=48;
+    let original,blocks,filtered,planes;
     function prepareIndex(g){
       original=g.index;
       const a=original.array,pos=g.attributes.position;
-      const count=Math.ceil(a.length/size);
-      blocks=new Array(count);visible=new Uint8Array(count);
-      for(let i=0;i<count;i++){
-        const bounds=new T.Box3(),v=new T.Vector3(),end=min(a.length,(i+1)*size);
+      planes=facingPlanes(pos,a);
+      blocks=new Array(Math.ceil(a.length/size));
+      const v=new T.Vector3();
+      for(let i=0;i<blocks.length;i++){
+        const bounds=new T.Box3(),end=min(a.length,(i+1)*size);
         for(let t=i*size;t<end;t++)bounds.expandByPoint(v.fromBufferAttribute(pos,a[t]));
         blocks[i]=bounds.expandByScalar(.0002)
       }
-      filtered=new T.BufferAttribute(new a.constructor(a.length),1);
-      filtered.setUsage(T.DynamicDrawUsage);
-      changed=true
+      filtered=new T.BufferAttribute(a.slice(),1).setUsage(T.DynamicDrawUsage)
     }
     node.onBeforeRender=(renderer,world,cam,g,material)=>{
-      if(cam!==camera||material!==lite||!g.index||g.drawRange.start||g.drawRange.count!==Infinity)return;
+      if(cam!==camera||material!==lite||material.side!==T.FrontSide||!g.index||
+         g.drawRange.start||g.drawRange.count!==Infinity)return;
       if(original!==g.index)prepareIndex(g);
       clipMatrix.multiplyMatrices(cam.matrixWorldInverse,node.matrixWorld).premultiply(cam.projectionMatrix);
       clipVolume.setFromProjectionMatrix(clipMatrix);
-      let count=0;
+      // Faces are rigid in this space. Test geometric planes only, never
+      // shading normals. Retain silhouettes, degenerate faces and ties.
+      toLocal.copy(node.matrixWorld).invert();
+      localEye.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(toLocal);
+      const {x,y,z}=localEye,src=original.array,dst=filtered.array;
+      let count=0,lo=src.length,hi=0;
       for(let i=0;i<blocks.length;i++){
-        const keep=+clipVolume.intersectsBox(blocks[i]);
-        if(keep!==visible[i]){visible[i]=keep;changed=true}
-        count+=keep
-      }
-      if(count===blocks.length)return;
-      if(changed){
-        const a=original.array;
-        let start=-1,end=0;
-        for(let i=0;i<=blocks.length;i++){
-          if(visible[i]){
-            if(start<0)start=i*size
-          }else if(start>=0){
-            const stop=min(i*size,a.length);
-            filtered.array.set(a.subarray(start,stop),end);
-            end+=stop-start;start=-1
+        if(!clipVolume.intersectsBox(blocks[i]))continue;
+        const stop=min(src.length,(i+1)*size);
+        for(let j=i*size,k=i*64;j<stop;j+=3,k+=4){
+          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.05)continue;
+          for(let m=j;m<j+3;m++,count++){
+            if(dst[count]===src[m])continue;
+            lo=min(lo,count);hi=count+1;dst[count]=src[m]
           }
         }
-        oldCount=end;changed=false;
-        if(end){
-          filtered.clearUpdateRanges();filtered.addUpdateRange(0,end);
-          filtered.needsUpdate=true
-        }
       }
-      g.index=filtered;g.drawRange.count=oldCount
+      if(count===src.length)return;
+      dirtyStream(filtered,lo,hi);
+      g.index=filtered;g.drawRange.count=count
     };
     node.onAfterRender=(renderer,world,cam,g)=>{
       if(filtered&&g.index===filtered){g.index=original;g.drawRange.count=Infinity}
@@ -211,7 +206,7 @@ window.createRig = function createRig(){
         geo.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));
         geo.setIndex(b.idx);
         const part=mesh(parent,geo,material);
-        if(material===metal&&b.idx.length>=3072)clipPanels(part);
+        if(material===metal&&b.idx.length>=768)clipPanels(part);
       }
       batches.clear()
     }

@@ -50,7 +50,7 @@ const portArt=(()=>{
     `)
   };
   const cube=new T.BoxGeometry(),rounds=new Map();
-  function batch(key,build,material=opaque,indexed=false){
+  function batch(key,build,material=opaque,indexed=material===opaque){
     if(!cache.has(key)){
       const P=[],N=[],C=[],B=[],indices=[],point=new V(),axis=new V(),tint=new T.Color(),m=new T.Matrix4();
       function part(x,y,z,w,h,d,color,rx=0,ry=0,rz=0,n=0){

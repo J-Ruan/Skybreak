@@ -1,0 +1,4 @@
+Mon Dec 21 01:53:30 UTC 2026
+python tests/timeline7.py test-output/rev/final/film/before-bottom
+test-output/rev/final/film/before-bottom 213 44.21489882469177 14.562206029891968 43.375598629633586
+Mon Dec 21 01:53:33 UTC 2026

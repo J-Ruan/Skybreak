@@ -1,0 +1,25 @@
+Mon Dec 21 01:54:38 UTC 2026
+python tests/live7r.py test-output/rev/final/film/after-bottom dist/Skybreak.html bottom
+cover [1797818086042, 'menu', '', 'raid', None, None, None, ''] 22
+#enterGame [1797818092161, 'menu', '', 'raid', None, None, None, ''] 52
+base [1797818095870, 'menu', '', 'raid', None, None, None, ''] 60
+[data-do="settings"] [1797818101528, 'menu', 'settings', 'raid', None, None, 0.784, ''] 79
+[data-do="layout"] [1797818102049, 'menu', 'settings', 'raid', None, None, 1.304, ''] 87
+与弹量栏冲突，已撤回。 [1797818104231, 'menu', 'settings', 'raid', None, None, 3.477333333333333, ''] 114
+[data-edit=save] [1797818104743, 'menu', 'settings', 'raid', None, None, 4, ''] 116
+[data-do="layout"] [1797818105251, 'menu', 'settings', 'raid', None, None, 4.501333333333333, ''] 117
+reopened [1797818105720, 'menu', 'settings', 'raid', None, None, 4.962666666666666, ''] 117
+与警告字幕冲突，已撤回。 [1797818107798, 'menu', 'settings', 'raid', None, None, 7.034666666666666, ''] 147
+与警告字幕冲突，已撤回。 [1797818109863, 'menu', 'settings', 'raid', None, None, 9.106666666666667, ''] 167
+已移动开火，保存后生效。 [1797818111821, 'menu', 'settings', 'raid', None, None, 11.034666666666666, ''] 184
+[data-edit=undo] [1797818112401, 'menu', 'settings', 'raid', None, None, 11.565333333333333, ''] 185
+undo [1797818112832, 'menu', 'settings', 'raid', None, None, 12.005333333333333, ''] 185
+[data-edit=cancel] [1797818113370, 'menu', 'settings', 'raid', None, None, 12.528, ''] 186
+[data-do="back"] [1797818114411, 'menu', '', 'raid', 'classic', None, 13.538666666666666, ''] 188
+[data-do="warmup"] [1797818121889, 'play', '', 'raid', 'range', 0, 20.653333333333332, ''] 202
+range [1797818123065, 'play', '', 'raid', 'range', 0, 21.786666666666665, ''] 206
+fired [1797818125906, 'play', '', 'raid', 'range', 1, 24.432, ''] 221
+release [1797818126904, 'play', '', 'raid', 'range', 1, 25.405333333333335, ''] 239
+reload [1797818133738, 'play', '', 'raid', 'range', 1, 31.997333333333334, ''] 260
+full [1797818138746, 'play', '', 'raid', 'range', 1, 36.83733333333333, ''] 282
+Mon Dec 21 01:55:48 UTC 2026

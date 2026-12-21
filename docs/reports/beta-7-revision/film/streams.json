@@ -1,0 +1,128 @@
+{
+ "after-bottom/aligned.mp4": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 844,
+    "height": 390,
+    "duration": "53.300000",
+    "nb_frames": "1066"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "53.290000",
+    "nb_frames": "2499"
+   }
+  ]
+ },
+ "after-classic/aligned.mp4": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 568,
+    "height": 320,
+    "duration": "21.050000",
+    "nb_frames": "421"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "21.034000",
+    "nb_frames": "987"
+   }
+  ]
+ },
+ "after-retap/aligned.mp4": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 568,
+    "height": 320,
+    "duration": "23.450000",
+    "nb_frames": "469"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "23.445000",
+    "nb_frames": "1100"
+   }
+  ]
+ },
+ "after-warning/warning.mp4": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 844,
+    "height": 390,
+    "duration": "2.800000",
+    "nb_frames": "28"
+   }
+  ]
+ },
+ "before-bottom/aligned.mp4": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 844,
+    "height": 390,
+    "duration": "43.550000",
+    "nb_frames": "871"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "43.541000",
+    "nb_frames": "2042"
+   }
+  ]
+ },
+ "before-retap/aligned.mp4": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 568,
+    "height": 320,
+    "duration": "37.450000",
+    "nb_frames": "749"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "duration": "37.440000",
+    "nb_frames": "1756"
+   }
+  ]
+ },
+ "before-warning/warning.mp4": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 844,
+    "height": 390,
+    "duration": "2.800000",
+    "nb_frames": "28"
+   }
+  ]
+ }
+}

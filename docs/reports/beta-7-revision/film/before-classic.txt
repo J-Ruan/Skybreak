@@ -1,0 +1,32 @@
+Mon Dec 21 01:50:33 UTC 2026
+python tests/live7r.py test-output/rev/final/film/before-classic test-output/rev/Skybreak.html classic
+cover [1797817839301, 'menu', '', 'raid', None, None, None, ''] 26
+#enterGame [1797817845309, 'menu', '', 'raid', None, None, None, ''] 55
+base [1797817847695, 'menu', '', 'raid', None, None, None, ''] 63
+[data-do="mode-classic"] [1797817851899, 'menu', '', 'classic', None, None, 1.064, ''] 91
+first-view [1797817853555, 'menu', '', 'classic', None, None, 2.696, ''] 97
+scroll [1797817860063, 'menu', '', 'classic', None, None, 9, ''] 120
+start [1797817861931, 'menu', '', 'classic', None, None, 10.794666666666666, ''] 134
+Traceback (most recent call last):
+  File "/workspace/b7r/tests/live7r.py", line 42, in <module>
+    exec(compile(src,'tests/live7.py','exec'))
+  File "tests/live7.py", line 66, in <module>
+    act('mode-defuse');act('warmup');t.wait_for_function("state==='play'")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 12761, in wait_for_function
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 1151, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 940, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 90000ms exceeded.
+Mon Dec 21 01:52:32 UTC 2026

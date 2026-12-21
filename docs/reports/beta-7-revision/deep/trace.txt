@@ -1,0 +1,14 @@
+Mon Dec 21 01:55:52 UTC 2026
+opening 0 before
+opening Skybreak.html 131.95 198.7 0.5558333333333334 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening Skybreak.html 133.65 177.7 1.02 37 [60, 8, 403, 41, 8]
+town 0 before
+town Skybreak.html 85.44999999999999 142.1 0.31166666666666665 52 [21, 2, 1767, 216, 22]
+town 0 after
+town Skybreak.html 90.25 117.4 1.1241666666666668 52 [21, 2, 1767, 216, 22]
+raid 0 before
+raid Skybreak.html 127.55 171.7 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 131.64999999999998 176.6 0.0 17 [50, 0, 0, 0, 1]
+Mon Dec 21 01:59:16 UTC 2026

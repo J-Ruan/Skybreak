@@ -1,0 +1,12 @@
+raid 0 before
+raid b5.html 121.5 150.4 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 117.15 258.4 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid Skybreak.html 115.5 140.6 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid b5.html 123.75 160.2 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid b5.html 122.3 148.2 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid Skybreak.html 116.35 155.4 0.0 17 [50, 0, 0, 0, 1]

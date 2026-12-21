@@ -1,5 +1,11 @@
 # 破空行动 · SKYBREAK
 
+**玩家体验重构 · 评审候选，软件渲染 40 批有 7 批超线，未签收**
+
+[下载 ZIP](https://github.com/J-Ruan/test1/raw/d39dfcd12e22567b6cb68eda6167623d3707b8f6/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/d39dfcd12e22567b6cb68eda6167623d3707b8f6/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/d39dfcd12e22567b6cb68eda6167623d3707b8f6/src) · [性能与响应](docs/reports/player-experience/performance.md) · [校验值](https://github.com/J-Ruan/test1/blob/d39dfcd12e22567b6cb68eda6167623d3707b8f6/dist/SHA256SUMS)
+
+解压后打开 Skybreak.html，点「进入游戏」。新档选「准备出发」核对零自带和零扣款，再点「免费出发」。想先练习可直接点训练靶场。爆破与大逃杀在创意工坊。
+
 **玩家体验重构 · 主流程首包，供评审，未签收**
 
 [下载 ZIP](https://github.com/J-Ruan/test1/raw/caf94f827a0ea005c1ccede4651f449f5e770dd4/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/caf94f827a0ea005c1ccede4651f449f5e770dd4/dist/Skybreak.html) · [试玩路线与限制](docs/reports/player-experience/early/)

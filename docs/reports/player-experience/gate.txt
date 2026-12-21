@@ -1,0 +1,14 @@
+full 0
+confirm 0
+b5-on-opening 0
+b5-on-opening.summary 1
+b5-silent-raid 0
+b5-silent-raid.summary 0
+b6-silent-town 0
+b6-silent-town.summary 0
+switch-opening.summary 0
+budget 1
+dist/Skybreak.html: OK
+/workspace/pxdata/b4.html: OK
+/workspace/pxdata/b5.html: OK
+/workspace/pxdata/b6.html: OK

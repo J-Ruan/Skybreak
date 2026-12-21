@@ -1,14 +1,14 @@
 """Isolated program-variant experiment. No gate samples, no modified distribution."""
 from pathlib import Path
-import tempfile,sys,json,hashlib
+import subprocess,tempfile,sys,json,hashlib
 dst=Path(sys.argv[1])
-base=Path('dist/Skybreak.html')
-source=base.read_bytes()
+source=subprocess.check_output(['git','show','d39dfcd:dist/Skybreak.html'])
 current=b'glow.visible=near<18;glow.intensity=3+13*s.climate.night'
 stable=b'glow.visible=lamps.length>0;glow.intensity=near<18?3+13*s.climate.night:0'
 assert source.count(current)==1
 # Use the standard fixed-clock approach, add frame-by-frame shader program and light counts.
 with tempfile.TemporaryDirectory() as td:
+ base=Path(td)/'original.html';base.write_bytes(source)
  alt=Path(td)/'stable.html';alt.write_bytes(source.replace(current,stable))
  sys.argv=[sys.argv[0],str(base),str(alt),str(dst),'town']
  src=Path('tests/cost5.py').read_text().replace('range(int(extra),3)','range(1)')

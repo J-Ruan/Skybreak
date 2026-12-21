@@ -24,3 +24,9 @@
 [包 D 复测](d/clips/pixels.json)恢复原容差后全部 19 次比较一致。另保留[包 E 快速部署](e/rapid/after-0.json)的启动超时，保留混合输入。正式计时沿用原件的共同输入直至二次背包退出，两端统一按 P 暂停再触摸返厅，单独用 --mixed 测触屏暂停，避免在已知旧版输入阻断之后丢失全部配对。场景驱动使用 tests/experience_response.py，--rapid --mixed --pilot 仅为修补检查，不入门槛。
 
 用 bash tests/experience_diagnostic.sh 新目录 check 可重建中间件 dev、C、D、深度、分组、增益与平移回收、场景分组实验，核对 [SHA-256](rebuild.txt)。基于现有发行文件生成隔离副本，不改 dist。传入新的空目录，不要把实验文件用作发布物。
+
+## 集镇灯光断点与操作复测
+
+- 对 d39dfcd 固定场景只改路灯进入和离开有效范围时的 PointLight 分支。[插桩数据](light-variants/raw/)和[控制台](light-variants/console.txt)记录 150 帧轨迹、灯光、绘制和程序链接。旧版在第 110 帧离开范围时链接 6 个程序，保留槽位并在范围外将强度设零后该帧无链接。14 次完整 RGBA 读回哈希逐帧一致。这里只看调用和像素，不用并行诊断的时长裁决预算。复现命令为 python tests/experience_lamps.py 新空目录。
+- 47c5258 保持灯光数量稳定，并在每次声场更新中复用监听者条件和临时向量，背包相同内容保留原节点，切换模式仅更新相关摘要。[该次试验](pre-release/pilotF/)保留 19 个机位、声音、九条路径及界面检查。a07149a 再将指南控件加大到至少 44 像素。
+- [初次映射](pre-release/pilotG/mapped/)在预设与扩容折叠时读取内部控件，留下零尺寸误报。[展开后复测](pre-release/pilotG/open/)分别在商店和仓库查看真实按钮中心，14 种尺寸未检出问题。保留原映射结论。上述检查不代替最终性能、完整流程或真人首见。

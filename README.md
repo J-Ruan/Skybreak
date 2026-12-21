@@ -1,5 +1,11 @@
 # 破空行动 · SKYBREAK
 
+**玩家体验重构 · 操作与集镇灯光修补，评审中，未签收**
+
+[下载 ZIP](https://github.com/J-Ruan/test1/raw/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/src) · [校验值](https://github.com/J-Ruan/test1/blob/a07149aacf1a5b9ee9d51d4be24974f467ace7b2/dist/SHA256SUMS)
+
+解压打开 Skybreak.html。点「进入游戏」后先试「准备出发」核对费用和自带资产，或打开玩法指南（窄屏在「更多」中）查看六模式对照。进入基地仓库后，可展开预设和扩容区。建议再进一次集镇观察路灯、雨声和拾取后背包响应。整套性能正在复测。
+
 **玩家体验重构 · 重复点击修补，阶段候选，未签收**
 
 [下载 ZIP](https://github.com/J-Ruan/test1/raw/697b6947d02f4d9539629313dc1fba89fe5a0bcb/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/697b6947d02f4d9539629313dc1fba89fe5a0bcb/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/697b6947d02f4d9539629313dc1fba89fe5a0bcb/src) · [投保出发和试枪复测](docs/reports/player-experience/early/protection/)

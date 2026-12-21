@@ -5,8 +5,9 @@ mkdir "$T"
 R=docs/reports/player-experience/diagnostic
 git show 2b9e511:dist/Skybreak.html > "$T/Skybreak.html"
 python tests/experience_isolate.py "$T"
-patch -o "$T/dev.html" dist/Skybreak.html < "$R/dev.patch"
-for k in c d;do patch -o "$T/$k.html" dist/Skybreak.html < "$R/$k.patch";done
+git show d39dfcd:dist/Skybreak.html >"$T/candidate.html"
+patch -o "$T/dev.html" "$T/candidate.html" < "$R/dev.patch"
+for k in c d;do patch -o "$T/$k.html" "$T/candidate.html" < "$R/$k.patch";done
 for k in depth gun;do patch -o "$T/$k.html" "$T/dev.html" < "$R/$k.patch";done
 sha256sum "$T"/*.html
 if [[ ${2:-} == check ]];then exit;fi

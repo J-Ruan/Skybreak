@@ -1,0 +1,4 @@
+1366 768 ['raid', 'menu']
+844 390 ['raid', 'menu']
+568 320 ['raid', 'menu']
+320 568 ['raid', 'menu']

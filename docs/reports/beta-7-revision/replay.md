@@ -40,6 +40,8 @@ python tests/timeline7.py "$V/film/before-retap"
 python tests/timeline7.py "$V/film/after-retap"
 python tests/repeat7.py "$V/repeat" "$G" repeat
 python tests/timeline7.py "$V/repeat"
+python tests/routes7r.py "$V/gate-video" gate
+python tests/routes7r.py "$V/short-video" short
 ```
 
 帧耗组独占同机顺序运行。确保 CPUSET 为本机允许的同一组核。查 matrix/status、full、confirm、budget.log 和 final.csv。对于超线的组保留判定，独立确认也必须通过。未插桩组和诊断组分开。报告中的历史 2389280 只用于按原表复算。执行时间较长，建议按以下独立命令逐段保留日志。
@@ -65,5 +67,14 @@ python tests/audit7r.py
 cp -r docs/reports/beta-7-revision "$V/copy"
 python tests/summarize7r.py "$V/copy"
 python tests/tails7r.py "$V/copy/cost" "$V/recomputed-tails.csv"
+python tests/retention7r.py "$V/copy/deep" "$V/recomputed-retention.csv"
+cmp "$V/recomputed-retention.csv" "$V/copy/retention.csv"
 cmp "$V/recomputed-tails.csv" "$V/copy/tails.csv"
+```
+
+历史版本仅查询公开元数据，制品指纹取自 Git 树。独立延长实验单独输出，不能替换先前六批内存数据。
+
+```sh
+python tests/history7.py "$V/history"
+python tests/bounded7r.py "$V/bounded" on "$G" edit
 ```

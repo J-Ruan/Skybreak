@@ -1,0 +1,8 @@
+python tests/test_entry8.py
+PASS 1366 768 Enter cover ms 14071.5 entry to live ms 13174.90000000596
+PASS 390 844 tap cover ms 5934.70000000298 entry to live ms 22405.30000001192
+PASS 844 390 double cover ms 5788.20000000298 entry to live ms 11688.79999999702
+PASS 1600 900 Space cover ms 4341 entry to live ms 8885.29999999702
+['PASS duplicate real previous day & quota failure', 2]
+['PASS double tab, retry, restore x2', 10100, 150]
+PASS in-flight recovery after entry only, two reloads

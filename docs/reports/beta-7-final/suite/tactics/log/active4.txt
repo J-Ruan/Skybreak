@@ -1,0 +1,11 @@
+python tests/active4.py /workspace/b7f-data/final/suite/tactics/active4
+41 0 0 [1, 5] 99
+73 1 0 [2, 5] 206
+43 0 1 [1, 5] 105
+79 1 1 [1, 5] 129
+touch 0 [0, 17, [2.709999999999986, False, 1, 1]]
+Traceback (most recent call last):
+  File "/workspace/b7f/tests/active4.py", line 76, in <module>
+    points=[] if i else [{'x':box['x']+box['width']/2,'y':box['y']+box['height']/2}]
+                              ~~~^^^^^
+TypeError: 'NoneType' object is not subscriptable

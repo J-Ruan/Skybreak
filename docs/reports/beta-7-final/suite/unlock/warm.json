@@ -1,0 +1,371 @@
+{
+ "html": "3e63b990f0ad3c42c4702c4220093bce64ffadc2c7a51aab8c94c392b0f5d8cc",
+ "attempts": [
+  [
+   {
+    "prior": false,
+    "call": 335.90000000596046,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.24090702947845805,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.24090702947845805,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.20000000298023224,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.4005442176870748,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.4005442176870748,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.20000000298023224,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.531156462585034,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.531156462585034,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.09999999403953552,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.6617687074829932,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.6617687074829932,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   }
+  ],
+  [
+   {
+    "prior": false,
+    "call": 328.30000001192093,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.2612244897959184,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.2612244897959184,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 1.800000011920929,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.4527891156462585,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.4527891156462585,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.10000000894069672,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.592108843537415,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.592108843537415,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.20000000298023224,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.6907936507936508,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.6907936507936508,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   }
+  ],
+  [
+   {
+    "prior": false,
+    "call": 533.5,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.4614965986394558,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.4614965986394558,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.19999998807907104,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.6501587301587302,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.6501587301587302,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.09999999403953552,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.7923809523809524,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.7923809523809524,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.20000000298023224,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.9607256235827665,
+    "out": 0.032,
+    "stats": {
+     "state": "running",
+     "clock": 0.9607256235827665,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   }
+  ]
+ ]
+}

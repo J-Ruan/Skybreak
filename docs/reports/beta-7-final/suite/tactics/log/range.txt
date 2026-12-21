@@ -1,0 +1,7 @@
+python docs/handoff/beta-4/range_check.py --expect after --out /workspace/b7f-data/final/suite/tactics/range.json
+木板防具 HP loss 0 miss counts [0, 0]
+钢板防具 HP loss 0 miss counts [1, 1]
+无遮挡防具 HP loss 1 miss counts [0, 0]
+木板人体 HP loss 2 miss counts [0, 0]
+无遮挡人体 HP loss 4 miss counts [0, 0]
+PASS after fixture and report checks. Inspect points, labels and mixed shots separately.

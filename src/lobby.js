@@ -9,7 +9,10 @@ const lobby=(()=>{
   for(const b of $$('.secondary button')){b.title=b.textContent;b.setAttribute('aria-label',b.textContent)}
   const record=rail.querySelector('#funds');
   record.insertAdjacentHTML('beforebegin',action('archive','云港档案'));
-  const pane=document.createElement('div');pane.id='sortie';front.append(pane);pane.append($('#modes'),$('#deploy'),$('.rules'),$('#level'),$('#start'),$('.best'));
+  const pane=document.createElement('div');pane.id='sortie';front.append(pane);const choices=document.createElement('div');
+  choices.id='sortieOptions';
+  choices.append($('#modes'),$('#deploy'),$('.rules'),$('#level'));
+  pane.append(choices,$('#start'),$('.best'));
   front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();

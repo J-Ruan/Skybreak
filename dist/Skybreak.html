@@ -982,6 +982,8 @@ body.touch.driving #roadControls{display:block}
 #front #identity{left:var(--x)}
 #front #sortie,#front #recruit{right:var(--x)}
 #front #recruit button{flex:none}
+#sortieOptions{display:contents}
+#sortieOptions>*{flex:none}
 #front #sortie{gap:clamp(4px,.65vh,10px)}
 #front #sortie #modes{gap:clamp(3px,.53vh,8px)}
 #front #sortie #modes button{height:clamp(42px,7.35dvh,96px);background-color:#0c1d29}
@@ -1122,10 +1124,6 @@ body.touch.driving #roadControls{display:block}
  #front #sortie #deploy,#front #sortie .rules{font-size:11px;line-height:1.25;min-height:36px}
  #front #sortie .rules button{padding:0 1px;letter-spacing:0;min-width:0;flex:1}
 }
-@media(orientation:landscape) and (max-height:365px){
- #front #sortie:has(.rules:not([hidden])) #start{position:sticky;bottom:0;z-index:2}
-}
-
 /* Compound dialogs always own their scroller. Avoid a close target on top
    of a scrolled input. */
 #modal,#pouch,#rack{overscroll-behavior:contain;color-scheme:dark;scrollbar-color:#69bac5 #0a1d27}
@@ -1260,10 +1258,26 @@ body.touch #overlay[data-control=drive] [data-do=pause]{
  #modal .briefing{display:block}
  #modal .briefing section{width:100%;overflow:visible;max-height:none}
 }
-@media(max-height:370px) and (orientation:landscape){
- #front #sortie:has(.rules:not([hidden])){overflow:auto}
- #front #sortie:has(.rules:not([hidden])) #start{position:static}
+/* Only options scroll in a short landscape viewport. The action owns a
+   separate row so neither scrolling nor keyboard focus can put it on top of a choice. */
+@media(orientation:landscape) and (max-height:440px){
+ #front #sortie,#front #sortie:has(.rules:not([hidden])){
+   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 44px;
+   height:var(--space);overflow:visible
+ }
+ #front #sortieOptions{
+   overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7bced5 #102331;
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px;
+   min-height:0;scroll-padding-block:3px
+ }
+ #front #sortieOptions>*{grid-column:1/-1}
+ #front #sortie:has(.rules:not([hidden])) #sortieOptions :is(#deploy,.rules){grid-column:auto}
  #front #sortie:has(.rules:not([hidden])) #ruleSummary{display:flex}
+ #front #sortie #start{display:flex;align-items:center;justify-content:space-around;font-size:14px;gap:2px;padding:0 3px}
+ #front #sortie #start::before{content:attr(data-selection);font-size:11px;letter-spacing:0}
+ #front #sortie #start svg{display:none}
+ #front #sortie #start span{gap:0}
+ #front #sortie #ruleSummary b::before{content:'↕ ';color:#7ff6ed}
 }
 @media(prefers-reduced-motion:reduce){
  :is(#front,#modal,#rack,#pouch) *{transition:none!important;scroll-behavior:auto!important}
@@ -1281,6 +1295,17 @@ body.touch #overlay[data-control=drive] [data-do=pause]{
 @media(orientation:portrait){
  .touch:not(.driving) #roadSign,.touch:has(.southpaw):not(.driving) #roadSign{top:calc(25% + var(--north));left:50%;right:auto;transform:translateX(-50%)}
 }
+
+/* Keep the preview in the same safe rectangle as play. */
+#layout7 .reserved7{
+ position:absolute;display:grid;place-items:center;pointer-events:none;
+ color:#a8d4dc;border:1px dashed #508390;background:#152e395c;
+ font-size:12px;letter-spacing:.12em
+}
+#layout7 .layoutTools{background:#0c202c}
+#layout7 .layoutTools button:focus-visible,#layout7 [data-move]:focus-visible{outline:2px solid #ffe899;outline-offset:1px}
+#layout7 output{background:#0c202c;color:#d9fbff;line-height:1.3}
+#layout7 .layoutStage button.conflict{background:#ac1743}
 </style>
 </head>
 <body>
@@ -15231,7 +15256,7 @@ function radarContact(e){
 function drawHUD(){
   touchPlan.frame();
   const a=ctx,mob=touch(),vertical=W<H,small=H<540;
-  const sc=clamp(min(W/1370,H/789),vertical?.75:.63,1.75),w=W/sc,h=H/sc,c=w/2,b=h/2;
+  const sc=instrumentScale(W,H),w=W/sc,h=H/sc,c=w/2,b=h/2;
   const aqua='#57f7ff',orange='#ff551a',white='#fff',red='#ff244d',dark='#071b24da',thin='#b3cdf0';
   function text(txt,x,y,size,col=white,align='center',zh=false,shade=false){
     a.textAlign=align;a.textBaseline='middle';a.font=zh?'900 '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif':size+'px Russo, sans-serif';
@@ -15275,8 +15300,10 @@ function drawHUD(){
   function dispatchLine(){
     const line=Sound.subtitle();
     if(!line)return;
-    const urgent=Sound.urgent(),size=min(ceil(15*pref.captionSize/sc),floor((w-32)/line.length));
-    const y=s.match?min(b-46/max(sc,.63),vertical?h*.24:182):h*.34;
+    const band=mob&&touchPlan.caption();
+    const limit=band?band.width/sc-24:w-32;
+    const urgent=Sound.urgent(),size=min(ceil(15*pref.captionSize/sc),floor(limit/line.length));
+    const y=band?band.y/sc:s.match?min(b-46/max(sc,.63),vertical?h*.24:182):h*.34;
     const width=line.length*size+24,height=size+14;
     a.save();a.globalAlpha=1;
     box(c-width*.5,y-height*.5,width,height,pref.opaque?'#06141e':'#06141ef2');
@@ -19882,7 +19909,10 @@ const lobby=(()=>{
   for(const b of $$('.secondary button')){b.title=b.textContent;b.setAttribute('aria-label',b.textContent)}
   const record=rail.querySelector('#funds');
   record.insertAdjacentHTML('beforebegin',action('archive','云港档案'));
-  const pane=document.createElement('div');pane.id='sortie';front.append(pane);pane.append($('#modes'),$('#deploy'),$('.rules'),$('#level'),$('#start'),$('.best'));
+  const pane=document.createElement('div');pane.id='sortie';front.append(pane);const choices=document.createElement('div');
+  choices.id='sortieOptions';
+  choices.append($('#modes'),$('#deploy'),$('.rules'),$('#level'));
+  pane.append(choices,$('#start'),$('.best'));
   front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
@@ -24041,6 +24071,7 @@ const briefing=(()=>{
   function sync(){
     const [zone,,,cost]=descriptions[menuMode];
     detail.innerHTML='<span>'+zone+' · '+cost+'</span><b>对比 ›</b>';
+    launch.dataset.selection=modeList[menuMode][0];
     launch.setAttribute('aria-label',modeList[menuMode][0]+' · '+launch.textContent)
   }
   function paint(d,gallery,note){
@@ -24316,6 +24347,11 @@ function result7(r){
 <script>
 // Coordinates in each orientation are normalized centers in the safe rect.
 // Editor and actual gameplay share the same resolver and minimum hit sizes.
+// CSS pixels, independent of the WebGL scale. Reserve space for the
+// largest caption even when radio is quiet, before any pointer is captured.
+function instrumentScale(width,height){
+  return clamp(min(width/1370,height/789),width<height?.75:.63,1.75)
+}
 const touchPlan=(()=>{
   const keys={fire:'开火',aim:'瞄准',reload:'换弹',use:'互动',skill:'技能'};
   const fixed={pad:'#pad',jump:'[data-touch=jump]',crouch:'[data-touch=crouch]',swap:'[data-touch=swap]',
@@ -24344,7 +24380,7 @@ const touchPlan=(()=>{
   const valid=(q,list)=>!list.some(p=>overlaps(q,p));
   function compute(v){
     const metrics=$('#safe7').getBoundingClientRect(),{left,top,width:w,height:h}=metrics;
-    const portrait=w<h,flip=v.hand==='left',points={};
+    const portrait=orientation()==='portrait',flip=v.hand==='left',points={};
     const gap=4,unit=max(44,min(floor(min(w/(portrait?6.2:9),(h-96)/4))-gap,round((portrait?min(60,w*.14):min(64,h*.139))*v.size)));
     const d=unit+gap,pad=min(2*d-5,max(68,w*.28)),foot=portrait?94:47;
     const at=(k,x,y,width=unit,height=width)=>{
@@ -24362,7 +24398,28 @@ const touchPlan=(()=>{
     at('pause',edge,other);at('more',edge,other+d);
     // Place optional actions in the closest available edge slot, accounting
     // for compact landscape screens with two separate top corners.
-    const center={x:w/2,y:h/2,w:52,h:48};
+    const W=innerWidth,H=innerHeight,sc=instrumentScale(W,H);
+    const center={x:W/2-left,y:H/2-top,w:56,h:56};
+    const guards=[];
+    function strip(label,width,y,height,x=W/2){
+      guards.push({label,x:x-left,y:y-top,w:width,h:height})
+    }
+    const lane=min(W-16,portrait?max(180,min(W-112,320)):max(204,min(W-6*d-32,344)));
+    const alertY=portrait?min(H*.37,H/2-60):min(H/2-46,182*sc);
+    const caption={width:lane,y:alertY};
+    const headH=max(60,115*sc),lowH=(portrait?151:77)*sc;
+    strip('计时与任务',max(lane,(portrait?282:408)*sc),headH/2,headH);
+    strip('警告字幕',lane,alertY,24+18*sc);
+    strip('交互进度',min(lane,290*sc),H/2+sc*52,sc*66);
+    strip('行动提示',min(lane,348*sc),H*(portrait?.58:.69),40*sc);
+    strip('接应进度',260*sc,H/2-120*sc,44*sc);
+    strip('弹量与状态',portrait?W:300*sc,H-lowH/2,lowH);
+    strip('生命值',221*sc,H-53*sc,68*sc,116*sc);
+    strip('编辑栏',W,top+h-foot/2,foot);
+    guards.push({...center,label:'准星'});
+    const side=portrait?118:161;
+    strip('雷达',side*sc,(side/2+(portrait?96:15))*sc,side*sc,(side/2+15)*sc);
+
     const within=q=>q.x>=q.w/2&&q.x<=w-q.w/2&&q.y>=q.h/2&&q.y<=h-q.h/2;
     function edgeSlot(k,right){
       const used=Object.values(points);
@@ -24374,14 +24431,32 @@ const touchPlan=(()=>{
     }
     edgeSlot('gate',true);edgeSlot('station',false);edgeSlot('abort',true);// Trial driving is exclusive with facilities in the training bay.
     points.yard={...points.map};
-    const keep={...points},wanted={...points};
+    // Reconcile old layouts locally. Keep a valid simultaneous swap, and
+    // only fall back for keys that collide or depend on a rejected move.
+    const keep={...points},wanted={...points},rejected={};
+    function conflict(k,q,set){
+      if(!within(q))return '屏幕边缘';
+      const zone=guards.find(b=>overlaps(q,b));
+      if(zone)return zone.label;
+      const other=Object.keys(set).find(id=>id!==k&&overlaps(q,set[id]));
+      return other?(keys[other]||names[other]):''
+    }
     for(const [k,[x,y]] of Object.entries(v.positions)){
       const q=wanted[k];
       wanted[k]={...q,x:clamp(x*w,q.w/2,w-q.w/2),y:clamp(y*h,q.h/2,h-q.h/2)}
     }
-    const invalid=Object.keys(keys).some(k=>!within(wanted[k])||
-      !valid(wanted[k],[center,...Object.values(wanted).filter(q=>q!==wanted[k])]));
-    return {left,top,w,h,unit,points:invalid?keep:wanted,invalid,center}
+    for(let pass=0;pass<5;pass++){
+      let changed=false;
+      for(const k of Object.keys(keys)){
+        if(wanted[k]===keep[k])continue;
+        const reason=conflict(k,wanted[k],wanted);
+        if(!reason)continue;
+        rejected[k]=reason;wanted[k]=keep[k];changed=true
+      }
+      if(!changed)break
+    }
+    return {left,top,w,h,unit,points:wanted,invalid:!!Object.keys(rejected).length,
+            center,guards,caption,rejected,reason:(k,q)=>conflict(k,q,wanted)}
   }
   function position(el,q,r,alpha){
     if(!el||!q)return;
@@ -24391,7 +24466,7 @@ const touchPlan=(()=>{
     css.setProperty('--pw',q.w+'px');css.setProperty('--ph',q.h+'px');
     css.setProperty('--opacity',alpha)
   }
-  let dirty=true,previous='',editor,working,record,drag,dir,lastBar;
+  let caption,dirty=true,previous='',editor,working,record,drag,dir,lastBar;
   function mark(){dirty=true}
   function frame(){
     if(!touch())return;
@@ -24408,6 +24483,7 @@ const touchPlan=(()=>{
     if(!dirty)return;
     dirty=false;
     const v=read(orientation()),r=compute(v);
+    caption=r.caption;
     overlay.classList.toggle('southpaw',v.hand==='left');
     for(const [k,sel] of Object.entries({...fixed,...editable})){
       for(const el of $$(sel)){
@@ -24424,7 +24500,11 @@ const touchPlan=(()=>{
   }
   function paint(hint=''){
     const v=working,r=compute(v);
-    if(r.invalid){v.positions={};hint='尺寸或位置冲突，本方向已预览安全布局。保存后生效。'}
+    if(r.invalid){
+      for(const k of Object.keys(r.rejected))delete v.positions[k];
+      const k=Object.keys(r.rejected)[0];
+      hint=keys[k]+'与'+r.rejected[k]+'冲突，已预览修正，取消不写入。'
+    }
     editor.innerHTML='<div class="layoutStage"></div><div class="layoutTools">'+
       '<strong>'+(dir==='portrait'?'竖屏':'横屏')+'布局</strong>'+
       '<button data-edit="hand">'+(v.hand==='left'?'左手':'右手')+'</button>'+
@@ -24434,6 +24514,14 @@ const touchPlan=(()=>{
       '<button data-edit="reset">本方向默认</button><button data-edit="cancel">取消</button>'+
       '<button data-edit="save">保存</button></div><output aria-live="polite"></output>';
     const stage=editor.firstElementChild;
+    stage.style.setProperty('--lane',r.caption.width+'px');
+    for(const zone of r.guards){
+      if(!['警告字幕','弹量与状态'].includes(zone.label))continue;
+      const guide=document.createElement('div');
+      guide.className='reserved7';guide.textContent=zone.label;
+      guide.style.cssText='left:'+(zone.x+r.left-zone.w/2)+'px;top:'+(zone.y+r.top-zone.h/2)+'px;width:'+zone.w+'px;height:'+zone.h+'px';
+      stage.append(guide)
+    }
     for(const [k,q] of Object.entries(r.points)){
       const el=document.createElement(keys[k]?'button':'span');
       el.textContent=keys[k]||names[k];stage.append(el);position(el,q,r,v.alpha);
@@ -24447,10 +24535,14 @@ const touchPlan=(()=>{
       };
       const place=(x,y,finish)=>{
         const next={...q,x:clamp(x,q.w/2,r.w-q.w/2),y:clamp(y,q.h/2,r.h-q.h/2)};
-        const ok=valid(next,[r.center,...Object.values(r.points).filter(p=>p!==q)]);
+        const reason=r.reason(k,next),ok=!reason;
+        editor.querySelector('output').textContent=ok?'松手放置'+keys[k]:'请避开'+reason;
         position(el,next,r,1);el.classList.toggle('conflict',!ok);
         if(!finish)return;
-        if(!ok){paint('这里会挡住其他操作或准星，已撤回。');return}
+        if(!ok){
+          paint('与'+reason+'冲突，已撤回。');
+          editor.querySelector('[data-move='+k+']').focus({preventScroll:true});return
+        }
         stash();working.positions[k]=[next.x/r.w,next.y/r.h];paint('已移动'+keys[k]+'，保存后生效。');
         editor.querySelector('[data-move='+k+']').focus({preventScroll:true})
       };
@@ -24467,7 +24559,10 @@ const touchPlan=(()=>{
   function stash(){record.push(structuredClone(working));if(record.length>30)record.shift()}
   function close(save){
     if(save){
-      const data={portrait:read('portrait'),landscape:read('landscape')};data[dir]=working;
+      const data={...pref.layout7};
+      const r=compute(working);
+      if(r.invalid){paint();return}
+      data[dir]=structuredClone(working);
       pref.layout7=data;options7.saveChange()
     }
     drag=null;editor.close();editor.replaceChildren();mark();resetInput();
@@ -24490,15 +24585,26 @@ const touchPlan=(()=>{
       }
       paint()
     };
-    window.addEventListener('resize',()=>{
+    // Safe area and zoom can change without a window orientation event.
+    const geometry=()=>{
+      const b=$('#safe7').getBoundingClientRect();
+      return [innerWidth,innerHeight,b.x,b.y,b.width,b.height].join('/')
+    };
+    let last=geometry();
+    const reflow=()=>{
+      const size=geometry();if(last===size)return;
+      last=size;
       mark();
       if(!editor.open)return;
       drag=null;
       if(dir!==orientation()){dir=orientation();working=read(dir);record=[];paint('方向已改变，已载入该方向上次保存的布局。')}
       else paint()
-    })
+    };
+    window.addEventListener('resize',reflow);
+    new ResizeObserver(reflow).observe($('#safe7'))
+
   }
-  return {mark,clear,setup,frame,open,read,compute}
+  return {mark,clear,setup,frame,open,read,compute,caption:()=>caption}
 })();
 
 </script>

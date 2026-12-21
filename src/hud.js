@@ -7,7 +7,7 @@ function radarContact(e){
 function drawHUD(){
   touchPlan.frame();
   const a=ctx,mob=touch(),vertical=W<H,small=H<540;
-  const sc=clamp(min(W/1370,H/789),vertical?.75:.63,1.75),w=W/sc,h=H/sc,c=w/2,b=h/2;
+  const sc=instrumentScale(W,H),w=W/sc,h=H/sc,c=w/2,b=h/2;
   const aqua='#57f7ff',orange='#ff551a',white='#fff',red='#ff244d',dark='#071b24da',thin='#b3cdf0';
   function text(txt,x,y,size,col=white,align='center',zh=false,shade=false){
     a.textAlign=align;a.textBaseline='middle';a.font=zh?'900 '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif':size+'px Russo, sans-serif';
@@ -51,8 +51,10 @@ function drawHUD(){
   function dispatchLine(){
     const line=Sound.subtitle();
     if(!line)return;
-    const urgent=Sound.urgent(),size=min(ceil(15*pref.captionSize/sc),floor((w-32)/line.length));
-    const y=s.match?min(b-46/max(sc,.63),vertical?h*.24:182):h*.34;
+    const band=mob&&touchPlan.caption();
+    const limit=band?band.width/sc-24:w-32;
+    const urgent=Sound.urgent(),size=min(ceil(15*pref.captionSize/sc),floor(limit/line.length));
+    const y=band?band.y/sc:s.match?min(b-46/max(sc,.63),vertical?h*.24:182):h*.34;
     const width=line.length*size+24,height=size+14;
     a.save();a.globalAlpha=1;
     box(c-width*.5,y-height*.5,width,height,pref.opaque?'#06141e':'#06141ef2');

@@ -31,6 +31,8 @@
 #front #identity{left:var(--x)}
 #front #sortie,#front #recruit{right:var(--x)}
 #front #recruit button{flex:none}
+#sortieOptions{display:contents}
+#sortieOptions>*{flex:none}
 #front #sortie{gap:clamp(4px,.65vh,10px)}
 #front #sortie #modes{gap:clamp(3px,.53vh,8px)}
 #front #sortie #modes button{height:clamp(42px,7.35dvh,96px);background-color:#0c1d29}
@@ -171,10 +173,6 @@
  #front #sortie #deploy,#front #sortie .rules{font-size:11px;line-height:1.25;min-height:36px}
  #front #sortie .rules button{padding:0 1px;letter-spacing:0;min-width:0;flex:1}
 }
-@media(orientation:landscape) and (max-height:365px){
- #front #sortie:has(.rules:not([hidden])) #start{position:sticky;bottom:0;z-index:2}
-}
-
 /* Compound dialogs always own their scroller. Avoid a close target on top
    of a scrolled input. */
 #modal,#pouch,#rack{overscroll-behavior:contain;color-scheme:dark;scrollbar-color:#69bac5 #0a1d27}
@@ -309,10 +307,26 @@ body.touch #overlay[data-control=drive] [data-do=pause]{
  #modal .briefing{display:block}
  #modal .briefing section{width:100%;overflow:visible;max-height:none}
 }
-@media(max-height:370px) and (orientation:landscape){
- #front #sortie:has(.rules:not([hidden])){overflow:auto}
- #front #sortie:has(.rules:not([hidden])) #start{position:static}
+/* Only options scroll in a short landscape viewport. The action owns a
+   separate row so neither scrolling nor keyboard focus can put it on top of a choice. */
+@media(orientation:landscape) and (max-height:440px){
+ #front #sortie,#front #sortie:has(.rules:not([hidden])){
+   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 44px;
+   height:var(--space);overflow:visible
+ }
+ #front #sortieOptions{
+   overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7bced5 #102331;
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px;
+   min-height:0;scroll-padding-block:3px
+ }
+ #front #sortieOptions>*{grid-column:1/-1}
+ #front #sortie:has(.rules:not([hidden])) #sortieOptions :is(#deploy,.rules){grid-column:auto}
  #front #sortie:has(.rules:not([hidden])) #ruleSummary{display:flex}
+ #front #sortie #start{display:flex;align-items:center;justify-content:space-around;font-size:14px;gap:2px;padding:0 3px}
+ #front #sortie #start::before{content:attr(data-selection);font-size:11px;letter-spacing:0}
+ #front #sortie #start svg{display:none}
+ #front #sortie #start span{gap:0}
+ #front #sortie #ruleSummary b::before{content:'↕ ';color:#7ff6ed}
 }
 @media(prefers-reduced-motion:reduce){
  :is(#front,#modal,#rack,#pouch) *{transition:none!important;scroll-behavior:auto!important}
@@ -330,3 +344,14 @@ body.touch #overlay[data-control=drive] [data-do=pause]{
 @media(orientation:portrait){
  .touch:not(.driving) #roadSign,.touch:has(.southpaw):not(.driving) #roadSign{top:calc(25% + var(--north));left:50%;right:auto;transform:translateX(-50%)}
 }
+
+/* Keep the preview in the same safe rectangle as play. */
+#layout7 .reserved7{
+ position:absolute;display:grid;place-items:center;pointer-events:none;
+ color:#a8d4dc;border:1px dashed #508390;background:#152e395c;
+ font-size:12px;letter-spacing:.12em
+}
+#layout7 .layoutTools{background:#0c202c}
+#layout7 .layoutTools button:focus-visible,#layout7 [data-move]:focus-visible{outline:2px solid #ffe899;outline-offset:1px}
+#layout7 output{background:#0c202c;color:#d9fbff;line-height:1.3}
+#layout7 .layoutStage button.conflict{background:#ac1743}

@@ -18,6 +18,7 @@ const briefing=(()=>{
   function sync(){
     const [zone,,,cost]=descriptions[menuMode];
     detail.innerHTML='<span>'+zone+' · '+cost+'</span><b>对比 ›</b>';
+    launch.dataset.selection=modeList[menuMode][0];
     launch.setAttribute('aria-label',modeList[menuMode][0]+' · '+launch.textContent)
   }
   function paint(d,gallery,note){

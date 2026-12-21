@@ -149,8 +149,12 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     n=min(n,floor((w-32)/max(1,v.length)));
     const l=min(w-12,max(80,v.length*n+20));box(x-l/2,y-15,l,30,bg);label(v,x,y,n,col)
   };
-  const L=vertical?118:161,offset=vertical?96:15;
-  if(p.aim<.65)plot9(a,m,15,offset,L);
+  const band=mob&&!s.driver&&touchPlan.caption(),mapBox=band?.radar;
+  const pixelScale=W/w;
+  if(p.aim<.65){
+    if(mapBox)plot9(a,m,mapBox.x/pixelScale,mapBox.y/pixelScale,mapBox.size/pixelScale);
+    else plot9(a,m,15,vertical?96:15,vertical?118:161)
+  }
   drawIncoming(a,c,b,text);
   const width=vertical?282:408;
   box(c-width/2,13,width,65,bg);box(c-width/2,13,width*.5,3,blue);box(c,13,width*.5,3,amber);
@@ -209,7 +213,10 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门'+(wide&&m.targets?.length>1?' · G 切换':'');
   if(mob)hint=hint.replace('B　购买 / 指令','点购买 / 指令').replace('空格　离机','点离机').replace('空格切换','点切换').replace('Enter 结算','点结算').replace('WASD','摇杆').replace('M 标点','地图标点')
     .replace('G 交给队友','点交接').replace('G 切换','点切换').replace('长按 F','长按互动').replace('F　','互动 · ');
-  if(hint)badge(hint,c,mob&&vertical?h*.58:h*.69,amber,small?16:17);
+  if(hint){
+    const limit=band?floor((band.width/pixelScale-20)/hint.length):Infinity;
+    badge(hint,c,band?band.hintY/pixelScale:mob&&vertical?h*.58:h*.69,amber,min(small?16:17,limit))
+  }
   if(s.msgT&&s.msg!==hint&&!s.driver&&!Sound.urgent())badge(s.msg,c,vertical?h*.31:143);
   if(!pref.simple&&!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
   if(!me.dead&&!s.driver&&!me.air){

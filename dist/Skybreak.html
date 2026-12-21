@@ -794,6 +794,10 @@ p{font-size:14px;font-weight:550;color:#c6d5d9;line-height:1.73}
 #introGate h1{margin:0 0 14%;width:100%}
 #introGate .cn{display:flex;font-size:min(2.15vw,3.85vh)}
 #introGate button{height:clamp(48px,min(5.45vw,9.8vh),104px);width:65%;margin:auto;background:linear-gradient(100deg,#ff5c17,#f43b04);transform:skew(-11deg);font-size:clamp(19px,min(1.9vw,3.45vh),39px);letter-spacing:.15em;box-shadow:0 7px 32px #fa41072b,inset -6px 0 #fff4;border-radius:3px}
+/* Keep the original artwork and skew. Extend the hit area to the
+   straight edges of the visual bounds, including at browser zoom. */
+#introGate button{overflow:visible;position:relative}
+#introGate button::after{content:'';position:absolute;inset:0 -11px;transform:skew(11deg);pointer-events:auto}
 #introGate button:hover{background:#ff631e}
 #introGate button span{display:flex;align-items:center;gap:.55em;transform:skew(11deg)}
 #introGate button svg{height:1.05em;width:1.05em}
@@ -24028,8 +24032,12 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     n=min(n,floor((w-32)/max(1,v.length)));
     const l=min(w-12,max(80,v.length*n+20));box(x-l/2,y-15,l,30,bg);label(v,x,y,n,col)
   };
-  const L=vertical?118:161,offset=vertical?96:15;
-  if(p.aim<.65)plot9(a,m,15,offset,L);
+  const band=mob&&!s.driver&&touchPlan.caption(),mapBox=band?.radar;
+  const pixelScale=W/w;
+  if(p.aim<.65){
+    if(mapBox)plot9(a,m,mapBox.x/pixelScale,mapBox.y/pixelScale,mapBox.size/pixelScale);
+    else plot9(a,m,15,vertical?96:15,vertical?118:161)
+  }
   drawIncoming(a,c,b,text);
   const width=vertical?282:408;
   box(c-width/2,13,width,65,bg);box(c-width/2,13,width*.5,3,blue);box(c,13,width*.5,3,amber);
@@ -24088,7 +24096,10 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
   }else if(m.door&&!m.used&&!m.near)hint='F　'+(m.door.b.off?'关闭':'开启')+'卷门'+(wide&&m.targets?.length>1?' · G 切换':'');
   if(mob)hint=hint.replace('B　购买 / 指令','点购买 / 指令').replace('空格　离机','点离机').replace('空格切换','点切换').replace('Enter 结算','点结算').replace('WASD','摇杆').replace('M 标点','地图标点')
     .replace('G 交给队友','点交接').replace('G 切换','点切换').replace('长按 F','长按互动').replace('F　','互动 · ');
-  if(hint)badge(hint,c,mob&&vertical?h*.58:h*.69,amber,small?16:17);
+  if(hint){
+    const limit=band?floor((band.width/pixelScale-20)/hint.length):Infinity;
+    badge(hint,c,band?band.hintY/pixelScale:mob&&vertical?h*.58:h*.69,amber,min(small?16:17,limit))
+  }
   if(s.msgT&&s.msg!==hint&&!s.driver&&!Sound.urgent())badge(s.msg,c,vertical?h*.31:143);
   if(!pref.simple&&!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
   if(!me.dead&&!s.driver&&!me.air){
@@ -24467,28 +24478,48 @@ const touchPlan=(()=>{
     }
     const lane=min(W-16,portrait?max(180,min(W-112,320)):max(204,min(W-6*d-32,344)));
     const alertY=portrait?min(H*.37,H/2-60):min(H/2-46,182*sc);
-    const caption={width:lane,y:alertY};
+    // Keep the map opposite Pause. With two short columns the map and bag
+    // buttons would otherwise sit across its lower rows. Move just those
+    // two fixed controls to a column between the map and the clock.
+    const sideEdge=flip?W-left-w:left;
+    const mapTop=max(top,(portrait?116:15)*sc);
+    let mapSize=(portrait?118:161)*sc;
+    if(!portrait&&mapTop+mapSize+2>top+points.map.y-unit/2){
+      const column=W/2-204*sc-unit-3-sideEdge;
+      if(column>unit&&2*d<=start-unit/2){
+        at('map',column+unit/2,other);at('pack',column+unit/2,other+d);
+        mapSize=min(mapSize,column-3,top+start-unit/2-mapTop-3)
+      }
+    }
+    const mapX=flip?W-sideEdge-mapSize:sideEdge;
+    const radar={x:mapX,y:mapTop,size:mapSize};
+    const hintY=portrait&&H*.58+17*sc>=top+min(points.use.y,points.pack.y)-unit/2
+      ?H/2-40:H*(portrait?.58:.69);
+    const caption={width:lane,y:alertY,radar,hintY};
     const headH=max(60,115*sc),lowH=(portrait?151:77)*sc;
     strip('计时与任务',max(lane,(portrait?282:408)*sc),headH/2,headH);
     strip('警告字幕',lane,alertY,24+18*sc);
     strip('交互进度',min(lane,290*sc),H/2+sc*52,sc*66);
-    strip('行动提示',min(lane,348*sc),H*(portrait?.58:.69),40*sc);
+    strip('行动提示',lane,hintY,40*sc);
     strip('接应进度',260*sc,H/2-120*sc,44*sc);
     strip('弹量栏',portrait?W:300*sc,H-lowH/2,lowH);
     strip('生命值',221*sc,H-53*sc,68*sc,116*sc);
     strip('编辑栏',W,top+h-foot/2,foot);
     guards.push({...center,label:'准星'});
-    const side=portrait?118:161;
-    strip('雷达',side*sc,(side/2+(portrait?96:15))*sc,side*sc,(side/2+15)*sc);
+    strip('雷达',mapSize,mapTop+mapSize/2,mapSize,mapX+mapSize/2);
 
     const within=q=>q.x>=q.w/2&&q.x<=w-q.w/2&&q.y>=q.h/2&&q.y<=h-q.h/2;
     function edgeSlot(k,right){
       const used=Object.values(points);
+      let fallback;
       for(let col=0;col<floor(w/d);col++)for(let row=0;row<floor(h/d);row++){
         const x=right?edge-col*d:other+col*d;
         const q={x:flip?w-x:x,y:other+row*d,w:unit,h:unit};
-        if(valid(q,[center,...used])){points[k]=q;return}
+        if(!valid(q,[center,...used]))continue;
+        if(valid(q,guards)){points[k]=q;return}
+        fallback??=q
       }
+      if(fallback)points[k]=fallback
     }
     edgeSlot('gate',true);edgeSlot('station',false);edgeSlot('abort',true);// Trial driving is exclusive with facilities in the training bay.
     points.yard={...points.map};

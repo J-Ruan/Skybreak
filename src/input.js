@@ -59,28 +59,48 @@ const touchPlan=(()=>{
     }
     const lane=min(W-16,portrait?max(180,min(W-112,320)):max(204,min(W-6*d-32,344)));
     const alertY=portrait?min(H*.37,H/2-60):min(H/2-46,182*sc);
-    const caption={width:lane,y:alertY};
+    // Keep the map opposite Pause. With two short columns the map and bag
+    // buttons would otherwise sit across its lower rows. Move just those
+    // two fixed controls to a column between the map and the clock.
+    const sideEdge=flip?W-left-w:left;
+    const mapTop=max(top,(portrait?116:15)*sc);
+    let mapSize=(portrait?118:161)*sc;
+    if(!portrait&&mapTop+mapSize+2>top+points.map.y-unit/2){
+      const column=W/2-204*sc-unit-3-sideEdge;
+      if(column>unit&&2*d<=start-unit/2){
+        at('map',column+unit/2,other);at('pack',column+unit/2,other+d);
+        mapSize=min(mapSize,column-3,top+start-unit/2-mapTop-3)
+      }
+    }
+    const mapX=flip?W-sideEdge-mapSize:sideEdge;
+    const radar={x:mapX,y:mapTop,size:mapSize};
+    const hintY=portrait&&H*.58+17*sc>=top+min(points.use.y,points.pack.y)-unit/2
+      ?H/2-40:H*(portrait?.58:.69);
+    const caption={width:lane,y:alertY,radar,hintY};
     const headH=max(60,115*sc),lowH=(portrait?151:77)*sc;
     strip('计时与任务',max(lane,(portrait?282:408)*sc),headH/2,headH);
     strip('警告字幕',lane,alertY,24+18*sc);
     strip('交互进度',min(lane,290*sc),H/2+sc*52,sc*66);
-    strip('行动提示',min(lane,348*sc),H*(portrait?.58:.69),40*sc);
+    strip('行动提示',lane,hintY,40*sc);
     strip('接应进度',260*sc,H/2-120*sc,44*sc);
     strip('弹量栏',portrait?W:300*sc,H-lowH/2,lowH);
     strip('生命值',221*sc,H-53*sc,68*sc,116*sc);
     strip('编辑栏',W,top+h-foot/2,foot);
     guards.push({...center,label:'准星'});
-    const side=portrait?118:161;
-    strip('雷达',side*sc,(side/2+(portrait?96:15))*sc,side*sc,(side/2+15)*sc);
+    strip('雷达',mapSize,mapTop+mapSize/2,mapSize,mapX+mapSize/2);
 
     const within=q=>q.x>=q.w/2&&q.x<=w-q.w/2&&q.y>=q.h/2&&q.y<=h-q.h/2;
     function edgeSlot(k,right){
       const used=Object.values(points);
+      let fallback;
       for(let col=0;col<floor(w/d);col++)for(let row=0;row<floor(h/d);row++){
         const x=right?edge-col*d:other+col*d;
         const q={x:flip?w-x:x,y:other+row*d,w:unit,h:unit};
-        if(valid(q,[center,...used])){points[k]=q;return}
+        if(!valid(q,[center,...used]))continue;
+        if(valid(q,guards)){points[k]=q;return}
+        fallback??=q
       }
+      if(fallback)points[k]=fallback
     }
     edgeSlot('gate',true);edgeSlot('station',false);edgeSlot('abort',true);// Trial driving is exclusive with facilities in the training bay.
     points.yard={...points.map};

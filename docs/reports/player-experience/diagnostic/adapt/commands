@@ -1,0 +1,10 @@
+Mon Dec 21 22:07:10 UTC 2026
+python tests/experience_adapt.py short docs/reports/player-experience/diagnostic/adapt/short dist/Skybreak.html
+Mon Dec 21 22:07:38 UTC 2026
+python tests/experience_adapt.py press docs/reports/player-experience/diagnostic/adapt/press dist/Skybreak.html
+Mon Dec 21 22:07:49 UTC 2026
+python tests/experience_adapt.py guards docs/reports/player-experience/diagnostic/adapt/guards dist/Skybreak.html
+Mon Dec 21 22:08:31 UTC 2026
+python tests/experience_adapt.py edge docs/reports/player-experience/diagnostic/adapt/edge dist/Skybreak.html
+Mon Dec 21 22:09:22 UTC 2026
+python tests/experience_adapt.py probe dist/Skybreak.html docs/reports/player-experience/diagnostic/adapt/probe --check

@@ -78,3 +78,18 @@ cmp "$V/recomputed-tails.csv" "$V/copy/tails.csv"
 python tests/history7.py "$V/history"
 python tests/bounded7r.py "$V/bounded" on "$G" edit
 ```
+
+在含完整历史的最终副本中，取新的空闲路径回下载。脚本只读指定提交，逐文件与 Git 比较，保留各自相对路径，避免不同录像同名混淆。
+
+```sh
+bash tests/retrieve7r.sh "$(git rev-parse HEAD)" "$V/download"
+```
+
+开声返厅再用以下两条脚本验证战场声部。第一条是保留的失败实验，原空降现场预期结束时因缺战场声部而断言失败。第二条改为先落地并通过输入实际射击再检查，单独记录。补充实验有并发，仅用于引用和资源释放诊断。
+
+```sh
+python tests/mixheap7r.py "$V/mixheap" on "$G"
+python tests/fireheap7r.py "$V/fireheap" on "$G"
+python tests/extraheap7r.py "$V/copy/deep" "$V/recomputed-extra.csv"
+cmp "$V/recomputed-extra.csv" "$V/copy/extra.csv"
+```

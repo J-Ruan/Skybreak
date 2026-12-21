@@ -25,6 +25,17 @@ for group in ['on1','off1','on2','off2','plain','edit']:
  d=read(here/'deep'/group/'heap.json')
  assert d['html']==sha(game) and len(d['rows'])==(90 if group in ['plain','edit'] else 60)
  assert all('heap' in d['rows'][n-1] for n in [6,12,24,36,48,60])
+# The in-air voice experiment deliberately remains a captured failure.
+for group,count,rc in [('bounded',150,0),('mixheap',60,1),('fireheap',60,0)]:
+ d=read(here/'deep'/group/'heap.json')
+ assert d['html']==sha(game) and len(d['rows'])==count
+ assert int((here/'deep'/(group+'.status')).read_text())==rc
+ for r in d['rows']:
+  assert r['retained']['outside']==0
+  assert not any(r['home']['mixer'][k] for k in ['live','queued','pending','paths','radio'])
+  if group=='fireheap':assert r['active']['shots']>0 and r['active']['mixer']['live']>0
+  if group=='mixheap':assert not r['active']['mixer']['live']
+assert len(rows(here/'extra.csv'))==271
 for sub in ['raf','rapid']:
  for label,digest in [('before',hashlib.sha256(git('show','395748d:dist/Skybreak.html')).hexdigest()),('after',sha(game))]:
   for n in range(3):

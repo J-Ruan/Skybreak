@@ -1,0 +1,8 @@
+on1 0
+off1 0
+on2 0
+off2 0
+plain 0
+edit 0
+dist/Skybreak.html: OK
+dist/Skybreak.zip: OK

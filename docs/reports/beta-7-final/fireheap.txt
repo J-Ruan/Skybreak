@@ -1,0 +1,120 @@
+active 2 12 4
+1 20666888 243 {'model': 1, 'unique': 1, 'pool': 31, 'outside': 0}
+active 2 12 4
+2 20889452 243 {'model': 2, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+3 21089368 243 {'model': 3, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+4 21227036 243 {'model': 4, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+5 21410356 243 {'model': 5, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+6 21504980 243 {'model': 6, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+7 21567996 243 {'model': 7, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+8 21626740 243 {'model': 8, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+9 21987368 243 {'model': 9, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+10 22011548 243 {'model': 10, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+11 22023964 243 {'model': 11, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+12 22038084 243 {'model': 12, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+13 22038320 243 {'model': 13, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+14 22043396 243 {'model': 14, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+15 22088620 243 {'model': 15, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+16 22101812 243 {'model': 16, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+17 22106432 243 {'model': 17, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+18 22120052 243 {'model': 18, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+19 22125096 243 {'model': 19, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+20 22128372 243 {'model': 20, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+21 22194772 243 {'model': 21, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+22 22189244 243 {'model': 22, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+23 22195444 243 {'model': 23, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+24 22223568 243 {'model': 24, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+25 22218340 243 {'model': 25, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+26 22220936 243 {'model': 26, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+27 22232640 243 {'model': 27, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+28 22188632 243 {'model': 28, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+29 22192932 243 {'model': 29, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+30 22239456 243 {'model': 30, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+31 22261132 243 {'model': 31, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+32 22263204 243 {'model': 32, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+33 22297880 243 {'model': 33, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+34 22285592 243 {'model': 34, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+35 22288236 243 {'model': 35, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+36 22294244 243 {'model': 36, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+37 22305160 243 {'model': 37, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+38 22289264 243 {'model': 38, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+39 22300968 243 {'model': 39, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+40 22297048 243 {'model': 40, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+41 22297872 243 {'model': 41, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+42 22308844 243 {'model': 42, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+43 22450052 243 {'model': 43, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+44 22452544 243 {'model': 44, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+45 22460652 243 {'model': 45, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+46 22456880 243 {'model': 46, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+47 22457820 243 {'model': 47, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+48 22479796 243 {'model': 48, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+49 22461032 243 {'model': 49, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+50 22460548 243 {'model': 50, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+51 22468012 243 {'model': 51, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+52 22465728 243 {'model': 52, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+53 22469168 243 {'model': 53, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+54 22476632 243 {'model': 54, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+55 22468840 243 {'model': 55, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+56 22435628 243 {'model': 56, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+57 22435568 243 {'model': 57, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+58 22473964 243 {'model': 58, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+59 22483292 243 {'model': 59, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+60 22474920 243 {'model': 60, 'unique': 2, 'pool': 31, 'outside': 0}

@@ -24992,7 +24992,7 @@ const fieldGuide=(()=>{
   }
   function hint(touching){
     const r=s.raid;
-    if(!pref.coach||!r||!G.counts.pick||p.supply||p.aim||s.msgT>0||s.driver||s.marker||Sound.subtitle()||p.pain||r.holding||r.near)return '';
+    if(!pref.coach||!r||!G.counts.pick||p.supply||p.zoom||input.aim||p.aim>.01||s.msgT>0||s.driver||s.marker||Sound.subtitle()||p.pain||r.holding||r.near)return '';
     if(!r.packSeen)return touching?'点「背包」查看物资':'按 B 查看物资';
     if(!r.mapSeen)return touching?'点「地图」找撤离点':'按 M 找撤离点';
     return ''

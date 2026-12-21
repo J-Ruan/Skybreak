@@ -1,0 +1,33 @@
+Mon Dec 21 21:33:59 UTC 2026
+defuse 0 before
+defuse b5.html 48.75 57.2 0.14333333333333334 52 [21, 4, 616, 93, 6]
+defuse 0 after
+defuse Skybreak.html 45.150000000000006 55.5 0.14250000000000002 52 [21, 4, 616, 93, 6]
+defuse 1 after
+defuse Skybreak.html 45.0 53.6 0.13833333333333334 52 [21, 4, 616, 93, 6]
+defuse 1 before
+defuse b5.html 48.4 61.6 0.13333333333333333 52 [21, 4, 616, 93, 6]
+defuse 2 before
+defuse b5.html 49.0 57.5 0.13499999999999998 52 [21, 4, 616, 93, 6]
+defuse 2 after
+defuse Skybreak.html 45.6 75.6 0.14416666666666667 52 [21, 4, 616, 93, 6]
+Mon Dec 21 21:35:46 UTC 2026
+raid 0 before
+raid b6.html 123.2 157.5 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 115.0 135.2 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid Skybreak.html 114.65 145.2 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid b6.html 123.3 151.3 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid b6.html 122.35 145.2 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid Skybreak.html 115.2 134.9 0.0 17 [50, 0, 0, 0, 1]
+already measured: b6-silent bridge
+already measured: b6-silent royale
+dist/Skybreak.html: OK
+/workspace/pxdata/pass2/b4.html: OK
+/workspace/pxdata/pass2/b5.html: OK
+/workspace/pxdata/pass2/b6.html: OK
+Mon Dec 21 21:38:49 UTC 2026

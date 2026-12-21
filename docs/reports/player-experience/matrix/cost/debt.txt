@@ -1,0 +1,24 @@
+royale 0 before
+royale b4.html 61.0 114.3 0.26416666666666666 29 [7, 5, 2149, 174, 13]
+royale 0 after
+royale Skybreak.html 48.4 60.2 0.3525 54 [7, 2, 1859, 211, 20]
+royale 1 after
+royale Skybreak.html 49.849999999999994 74.4 0.38166666666666665 54 [7, 2, 1859, 211, 20]
+royale 1 before
+royale b4.html 62.4 97.1 0.29083333333333333 29 [7, 5, 2149, 174, 13]
+royale 2 before
+royale b4.html 62.7 101.6 0.3475 29 [7, 5, 2149, 174, 13]
+royale 2 after
+royale Skybreak.html 49.7 80.4 0.3958333333333333 54 [7, 2, 1859, 211, 20]
+opening 0 before
+opening b4.html 134.25 193.5 0.4841666666666667 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening Skybreak.html 118.5 202 0.5566666666666666 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening Skybreak.html 115.55 154 0.5233333333333333 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening b4.html 133.95 195.7 0.4683333333333334 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening b4.html 133.14999999999998 172.9 0.41750000000000004 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening Skybreak.html 114.15 147.2 0.5366666666666667 37 [60, 8, 403, 41, 8]

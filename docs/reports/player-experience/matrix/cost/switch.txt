@@ -1,0 +1,36 @@
+opening 0 before
+opening Skybreak.html 189.8 262.7 0.7858333333333333 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening Skybreak.html 198.45 262.2 1.555 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening Skybreak.html 201.7 302.5 1.3150000000000002 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening Skybreak.html 119.85 143.8 0.4975 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening Skybreak.html 121.25 162.5 0.4683333333333334 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening Skybreak.html 123.55 140.3 0.9858333333333333 37 [60, 8, 403, 41, 8]
+town 0 before
+town Skybreak.html 78.7 106.6 0.3525 52 [21, 2, 1767, 216, 22]
+town 0 after
+town Skybreak.html 86.19999999999999 106.1 1.2258333333333333 52 [21, 2, 1767, 216, 22]
+town 1 after
+town Skybreak.html 84.9 116 1.5241666666666667 52 [21, 2, 1767, 216, 22]
+town 1 before
+town Skybreak.html 77.15 104.1 0.8483333333333334 52 [21, 2, 1767, 216, 22]
+town 2 before
+town Skybreak.html 83.2 122.1 0.4358333333333333 52 [21, 2, 1767, 216, 22]
+town 2 after
+town Skybreak.html 92.6 139.1 1.7858333333333334 52 [21, 2, 1767, 216, 22]
+raid 0 before
+raid Skybreak.html 122.8 184.1 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 121.0 163.1 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid Skybreak.html 130.6 206.7 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid Skybreak.html 119.7 145.6 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid Skybreak.html 118.85 154 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid Skybreak.html 130.89999999999998 187.4 0.0 17 [50, 0, 0, 0, 1]

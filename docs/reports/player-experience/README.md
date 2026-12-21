@@ -18,3 +18,5 @@ a07149a [受控反例](archive/a07149a/control/reason/timeline.json)使用练习
 - [三个新档实际开火](first/)使用页面原生时钟。三个存档相互隔离。
 - [负重](bounds/mass/purchases.json)、[叠数](bounds/stacks/purchases.json)、[保费](bounds/fee/purchases.json)、[同部位](bounds/slot/purchases.json)只用匿名新档和原市场。使用受控时钟，从购买到拒绝、减重和取消都核资产。选 M249 买 1650 发步枪弹，超重 3.75 公斤，减一叠仍超 1.20 公斤，再减一叠通过。保费例余额 50、报价 230，放回枪改用免费借用后可继续。14 叠改为 13 叠后确认成功。
 - [战备快照](control/state/cases.json)与[控件变化](control/state/states.mp4)使用受控模拟及测试物品，不计作市场购买。[原件](control/warnings/before/warning.mp4)与[候选](control/warnings/after/warning.mp4)是有意静音的最后五秒对照，采样时钟固定。另有[真实触点与逐帧字幕](control/warnings/after/events.json)。这两组仅用于诊断。
+
+[冻结版 38 批、响应与剩余问题](milestone.md)。2ce317c 的集镇第 110 帧尖峰已消除，整套 38 批有 8 批失败，原生响应尚有退步。保留全部超线样本。

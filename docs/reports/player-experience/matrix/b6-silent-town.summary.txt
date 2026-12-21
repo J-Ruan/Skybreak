@@ -1,0 +1,13 @@
+97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b | 3b050e2ac7943080c95b651c17612f3a9b168f2b551603e7144ca445d0096daf
+bridge-0 119.65 217.9 113.15 144 first play delta None
+bridge-1 116.35 224.3 112.35 157.9 first play delta None
+bridge-2 111.7 138 109.9 130 first play delta None
+bridge 3 -3.44% -29.60% PASS
+royale-0 50.650000000000006 78.7 50.349999999999994 65.1 first play delta None
+royale-1 49.95 67.5 51.45 73.5 first play delta None
+royale-2 50.55 77.4 51.2 67.2 first play delta None
+royale 3 1.29% -13.18% PASS
+town-0 82.7 125.8 71.69999999999999 90.9 first play delta None
+town-1 79.75 112.5 71.80000000000001 100.5 first play delta None
+town-2 77.5 104.8 75.9 144 first play delta None
+town 3 -9.97% -10.67% PASS

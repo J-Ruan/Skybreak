@@ -7,7 +7,7 @@ P=$V/more
 G=dist/Skybreak.html
 D=docs/handoff/beta-7-final
 mkdir "$P"
-git show 39487e0:dist/Skybreak.html >"$T/legacy.html"
+git show 395748d:dist/Skybreak.html >"$T/legacy.html"
 sha256sum "$G" "$T"/{Skybreak,legacy}.html >"$P/inputs"
 run(){
  local id=$1 rc=0;shift
@@ -51,5 +51,10 @@ one=$!
 } &
 two=$!
 wait "$one";wait "$two"
+for name in guards press edge;do
+ run mapped-$name python tests/experience_adapt.py "$name" "$P/mapped-$name" "$G"
+done
+run mapped-probe python tests/experience_adapt.py probe "$G" "$P/mapped-probe" --check
+run mapped-short python tests/experience_adapt.py short "$P/mapped-short" "$G"
 sha256sum -c "$P/inputs"
 date -u >>"$P/commands"

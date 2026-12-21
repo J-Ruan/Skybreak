@@ -137,6 +137,69 @@ def negatives(tracked,status,data):
   rows=[[f'fixture-{i}',version(G),'fixture',mode,mode,'5000']+['fixture','通过']*3 for i,mode in enumerate(modes)]
   rows[0][4]='其他';write(temp,[header]+rows);demand(people(temp)==0,'80% boundary')
   rows[1][4]='其他';write(temp,[header]+rows);demand(people(temp)==1,'accepted 60%');print('rejected misclicks')
+def check_samples(status):
+ def j(path):return json.loads((R/path).read_bytes())
+ sha=version(G);orig=version('2b9e511e79ecdfb41669bf12a12dba7f8c433ed6')
+ for mode in ('raid','classic','team'):
+  d=j('first/'+mode+'.json')
+  demand(d['sha']==sha and d['initial']==['raid',10000,0,0] and d['mode']==mode and d['steps']==2 and not d['errors'],'bad fresh profile')
+  demand(d['combat'][0]==mode and d['combat'][1]>0 and d['combat'][4]==10000 and all(e[-1]for e in d['events']),'missing player shot')
+ for key in ('slot','mass','stacks','fee'):
+  z=j('bounds/'+key+'/purchases.json')
+  account={label:q for label,q,_ in z['cases'][key]}
+  demand(z['sha']==sha and account['purchased']==account['refused']==account['corrected']==account['cancelled'],'charge before launch '+key)
+  if key=='mass':demand(account['still-heavy']==account['refused'],'insufficient correction')
+ for rev,tag in [(orig,'before'),(sha,'after')]:
+  d=j(f'control/warnings/{tag}/events.json')
+  demand(d['html']==rev and len(d['checks'])==6 and all(d['checks'].values()) and len(d['rows'])==28 and all(q['mute']for q in d['rows']),'warning conflict')
+ d=j('more/windows/points.json')
+ demand(d['html']==sha and len(set((x,y)for x,y,*_ in d['rows']))==19 and not d['issues'],'layout coverage')
+ for w,h,k,elements in d['rows']:
+  demand(elements and all(z[-1] and all(z[-2])and min(z[3:5])>=(44 if z[0] in ('warmup','start','mode-raid','mode-classic','mode-team')else 32) for z in elements),'layout coordinates '+str((w,h,k)))
+ d=j('ui/drive/matrix.json')
+ demand(d['html']==sha and len(d['views'])==18 and d['exit']==[False,'walk',0],'driver')
+ demand(sum(sum(sum(b['hits'])for b in a['buttons'])for a in d['views'])==900 and not any(a['errors']for a in d['views']),'driver targets')
+ d=j('ui/pixels/pixels.json')
+ demand(d['before']['html']==orig and d['after']['html']==sha and len(d['after']['views'])==19,'views')
+ for k,v in d['after']['views'].items():
+  demand(not v['changedPixels'] and all(v[prop]==d['before']['views'][k][prop] for prop in ['w','h','eye','rotation','quality','sha256']),'pixel drift '+k)
+ v=j('ui/voices/delta.json')
+ demand(v['sameEvents'] and v['sameActions'] and v['eventCount'][0]==v['eventCount'][1]>0,'sound events')
+ guns=read(R/'suite/guns.csv')[1:]
+ demand(len({s[1]for s in guns})==15 and {s[0]for s in guns}=={'player','friend','enemy'},'audio sources')
+ peaks=read(R/'suite/levels.csv')[1:]
+ demand({r[0]for r in peaks}=={'default','max','mono','live'} and all(float(r[2])<=-1 and 0<=float(r[6])<10**(-70/20) for r in peaks),'mix threshold')
+ dist={r[0]:float(r[4])for r in read(R/'suite/distance.csv')[1:]if float(r[1])==30}
+ demand(len(dist)==4 and min(dist.values())>=6 and abs(j('balance.json')[-1]['swapDelta'])<=3,'distance or simultaneous fire')
+ demand(len(read(R/'suite/blind/listening.csv'))==55,'blank test form')
+ for k,n in [('heap/on1',60),('heap/on2',60),('heap/off1',60),('heap/off2',60),('heap/edit',90),('heap/plain',90),
+             ('bounded',150),('fireheap',60),('plain',300),('edit',300)]:
+  doc=j(k+'/heap.json')
+  demand(doc['html']==sha and len(doc['rows'])==n,'return samples '+k)
+  for i,row in enumerate(doc['rows'],1):
+   h=row['home'];r=row['retained'];m=h['mixer']
+   demand(row['cycle']==i and not r['outside'] and h['state']=='menu' and not h['commands'] and not h['errors'] and not h['live'],'return '+k)
+   demand(not any(m[t]for t in ['queued','paths','pending','live','radio']),'battle residue '+k)
+   if k=='fireheap':demand(row['active']['shots']>0 and row['active']['mixer']['live']>0,'no live shots')
+ d=j('more/gallery/rounds.json')
+ demand(d['html']==sha and len(d['rounds'])==60 and all(not any(x[k]for k in ('held','open','game','errors'))for x in d['rounds']),'hub')
+ for v,b in [('394',version('39487e0da6eaf412411429d23108229edbfbeebf')),('Skybreak',orig)]:
+  for tag,ref in [('before',b),('after',sha)]:
+   for speed in ('raf','rapid'):
+    for i in range(3):
+     r=j(f'native/{v}/response/{speed}/{tag}-{i}.json')
+     demand(r['html']==ref and r['events'] and r['frames'] and r['marks'][-1][0]=='home','native coverage')
+     for act in ('start','launchRaid','abandonRun'):
+      demand(sum(tuple(e[:2])==('click',act)for e in r['events'])==1,'repeat '+act)
+  if any(r[-1]=='True'for r in read(R/f'native/{v}/table/paired.csv')[1:]):
+   demand(status['UX-38']=='失败','response regression')
+ clips=read(R/'media.csv')[1:]
+ demand(len(clips)==len({v[0]for v in clips})==8,'film count')
+ for row in clips:
+  k,h,rev=row[:3]
+  demand(rev==(orig if k.startswith('before')else sha) and digest((R/'film'/(k+'.mp4')).read_bytes())==h and int(row[8])>0 and int(row[9])>0,'clip '+k)
+ print('source, first inputs, ledger boundaries, warnings, 19 layouts, 900 driver points, 19 pixel pairs, audio, exits, native interactions and clips checked')
+
 def main():
  if not __debug__:raise RuntimeError('disable -O')
  a=argparse.ArgumentParser();a.add_argument('--negative',action='store_true')
@@ -150,7 +213,7 @@ def main():
  status=tables(tracked);demand(len(status)==178,'count')
  links(tracked)
  data=measure(R)
- verdicts(status,data);check_assets(data);check_routes(status)
+ verdicts(status,data);check_assets(data);check_routes(status);check_samples(status)
  if args.negative:negatives(tracked,status,data)
  print('Consistency only. Not acceptance.',len(status),dict(Counter(status.values())),len(data['groups']),data['failed'])
 if __name__=='__main__':main()

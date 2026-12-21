@@ -1,0 +1,33 @@
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4 | 3e63b990f0ad3c42c4702c4220093bce64ffadc2c7a51aab8c94c392b0f5d8cc
+bridge-0 127.95 232.7 119.25 149.7 first play delta None
+bridge-1 122.6 173 118.95 171.5 first play delta None
+bridge-2 121.75 146.5 119.5 195.1 first play delta None
+bridge 3 -2.98% -0.87% PASS
+defuse-0 52.95 66.9 52.4 85.7 first play delta None
+defuse-1 58.349999999999994 118.6 52.05 65.5 first play delta None
+defuse-2 53.5 70.8 51.25 65.8 first play delta None
+defuse 3 -4.21% -7.06% PASS
+opening-0 141.55 190.2 127.89999999999999 179.4 first play delta None
+opening-1 196.05 284.2 148.8 244 first play delta None
+opening-2 137.2 173.3 125.65 152.7 first play delta None
+opening 3 -9.64% -11.89% PASS
+raid-0 128.5 203.2 122.95 181.9 first play delta None
+raid-1 129.1 185.7 122.7 181.8 first play delta None
+raid-2 127.85 163.7 120.9 163.5 first play delta None
+raid 3 -4.96% -2.10% PASS
+range-0 138.4 204.8 141.65 207 first play delta None
+range-1 162.15 316.6 151.5 235.1 first play delta None
+range-2 140.45 181.4 150.7 281.2 first play delta None
+range 3 2.35% 1.07% PASS
+royale-0 69.0 114.5 53.55 91.9 first play delta None
+royale-1 68.75 99.8 53.4 80.5 first play delta None
+royale-2 74.4 172.4 56.05 102.3 first play delta None
+royale 3 -22.39% -19.74% PASS
+team-0 135.85000000000002 201.3 142.7 316.6 first play delta None
+team-1 139.35000000000002 204.2 121.75 169.7 first play delta None
+team-2 128.64999999999998 210.9 117.35 191.7 first play delta None
+team 3 -8.78% -9.10% PASS
+town-0 130.64999999999998 277.4 83.15 130.7 first play delta None
+town-1 112.85 144.5 105.75 249.6 first play delta None
+town-2 117.05000000000001 178.5 81.25 137.7 first play delta None
+town 3 -30.59% -22.86% PASS

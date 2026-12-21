@@ -1,0 +1,12 @@
+opening 0 before
+opening Skybreak.html 137.45 200.5 0.5475 37 [60, 8, 403, 41, 8]
+opening 0 after
+opening Skybreak.html 143.05 234.6 1.025 37 [60, 8, 403, 41, 8]
+opening 1 after
+opening Skybreak.html 142.7 245.4 1.0891666666666666 37 [60, 8, 403, 41, 8]
+opening 1 before
+opening Skybreak.html 134.55 166 0.5508333333333333 37 [60, 8, 403, 41, 8]
+opening 2 before
+opening Skybreak.html 141.75 260.3 0.7591666666666667 37 [60, 8, 403, 41, 8]
+opening 2 after
+opening Skybreak.html 157.45 233.2 1.0225 37 [60, 8, 403, 41, 8]

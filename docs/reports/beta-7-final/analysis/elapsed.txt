@@ -1,0 +1,81 @@
+Mon Dec 21 06:47:00 UTC 2026
+usage_usec 139053927944
+user_usec 117482307640
+system_usec 21571620303
+nice_usec 22789908
+nr_periods 614303
+nr_throttled 138826
+throttled_usec 9416425696
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/matrix7r.sh /workspace/b7f-data /workspace/b7f-data/final/matrix dist/Skybreak.html 
+Mon Dec 21 08:46:41 UTC 2026
+usage_usec 159484693107
+user_usec 135223491570
+system_usec 24261201537
+nice_usec 22789908
+nr_periods 686110
+nr_throttled 141965
+throttled_usec 9492158739
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 08:46:41 UTC 2026
+usage_usec 159484712295
+user_usec 135223500787
+system_usec 24261211507
+nice_usec 22789908
+nr_periods 686110
+nr_throttled 141965
+throttled_usec 9492158739
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash docs/handoff/beta-7-final/complete38.sh /workspace/b7f-data /workspace/b7f-data/final/matrix dist/Skybreak.html 
+Mon Dec 21 08:59:04 UTC 2026
+usage_usec 161542989590
+user_usec 137006813433
+system_usec 24536176157
+nice_usec 22789908
+nr_periods 693537
+nr_throttled 142223
+throttled_usec 9498707432
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 08:59:06 UTC 2026
+usage_usec 161545254755
+user_usec 137008540688
+system_usec 24536714067
+nice_usec 22789908
+nr_periods 693560
+nr_throttled 142223
+throttled_usec 9498707432
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/replay7r.sh /workspace/b7f-data /workspace/b7f-data/final/response raf 
+Mon Dec 21 09:15:50 UTC 2026
+usage_usec 164926331886
+user_usec 140066683052
+system_usec 24859648833
+nice_usec 22789908
+nr_periods 703599
+nr_throttled 148373
+throttled_usec 9859386892
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+Mon Dec 21 09:15:50 UTC 2026
+usage_usec 164926343372
+user_usec 140066685405
+system_usec 24859657967
+nice_usec 22789908
+nr_periods 703599
+nr_throttled 148373
+throttled_usec 9859386892
+nr_bursts 0
+burst_usec 0
+thermal sensor unavailable
+bash tests/replay7r.sh /workspace/b7f-data /workspace/b7f-data/final/heap heap 

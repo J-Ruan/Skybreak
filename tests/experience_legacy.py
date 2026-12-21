@@ -55,7 +55,16 @@ elif test=='screens7':
       # Open the actual section and require all six controls before inspection.
       click('#fieldGuide>details:has([data-do=help-team])>summary')
       assert t.locator('#fieldGuide>details[open] [data-do^=help-]:visible').count()==6
-     check(k)""")
+     if k in ('store','shop'):
+      if t.locator('[data-stock="tab:1"]:visible').count():
+       check(k+'-items')
+       click('[data-stock="tab:1"]')
+      for btn in ('save:0','expand'):
+       click('details.stockOptions:has([data-stock="'+btn+'"])>summary')
+      assert t.locator('.stockOptions[open] button:visible').count()==12
+     check(k)
+     if k in ('store','shop') and t.locator('[data-stock="tab:0"]:visible').count():
+      click('[data-stock="tab:0"]')""")
  replace("   fail=[r['name']", "   assert v['row'],scene\n   fail=[r['name']")
 elif test=='goals7':
  replace("$('#identity .next7')?.textContent","$('#dock')?.textContent")

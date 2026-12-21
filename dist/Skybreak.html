@@ -1694,6 +1694,9 @@ function battleMixer(engine,reports){
     }
     return null
   }
+  // Lateral samples and the ray walker have disjoint scratch vectors.
+  // Neither the event nor any retained route ever refers to them.
+  let edgeA,edgeB,lateral;
   const damp={shutter:.79,glass:.31,wood:.55,car:.72,steel:.89,armor:.89,floor:.98,deck:.94,concrete:1};
   function path(ev,ear){
     const at=ear.at,o=ev.source,d=at.distanceTo(o);
@@ -1701,18 +1704,19 @@ function battleMixer(engine,reports){
     const old=recent.get(key);
     if(old&&old.rev===navVersion&&s.time-old.time<.056&&s.time>=old.time&&
        at.distanceToSquared(old.at)<.04&&o.distanceToSquared(old.o)<.04)return old;
-    const room=indoors(at),inside=ev.local?room:indoors(o);
+    const room=ear.indoor??=indoors(at),inside=ev.local?room:indoors(o);
     let kind=null,loss=0,open=0;
     if(!ev.local&&d>.12){
       life.queries++;kind=ray(at,o);
       loss=kind?(damp[kind]??.83):0;
       if(d<55||kind){
         // Short lateral apertures on both sides soften grazing intersections.
-        const offset=new V(o.z-at.z,0,at.x-o.x);
+        if(!lateral){lateral=new V();edgeA=new V();edgeB=new V()}
+        const offset=lateral.set(o.z-at.z,0,at.x-o.x);
         if(offset.lengthSq()<.001)offset.x=1;
         offset.setLength(.37);
         for(const k of [-1,1]){
-          const other=ray(at.clone().addScaledVector(offset,k),o.clone().addScaledVector(offset,k));
+          const other=ray(edgeA.copy(at).addScaledVector(offset,k),edgeB.copy(o).addScaledVector(offset,k));
           if(!other)open++;
           loss+=other?(damp[other]??.83)*.21:0
         }
@@ -1730,7 +1734,7 @@ function battleMixer(engine,reports){
     const x=ev.source.x-ear.at.x,y=ev.source.y-ear.at.y,z=ev.source.z-ear.at.z;
     const d=ev.local?0:sqrt(x*x+y*y+z*z);
     const {loss,space,kind}=route;
-    const dx=cos(ear.yaw),dz=sin(ear.yaw);
+    const dx=ear.dx??=cos(ear.yaw),dz=ear.dz??=sin(ear.yaw);
     const side=d?clamp((dx*x+dz*z)/d,-1,1):0;
     const back=d?clamp((dx*z-dz*x)/d):0;
     const up=d?clamp(y/d,-1,1):0;
@@ -16635,8 +16639,11 @@ function socketButton(slot,label,key){
     itemPicture(key||socketDefaults[slot])+'<span><small>'+label+'</small>'+name+'</span>'+(key?'×':'')+'</button>'
 }
 const actBtn=(action,label,css='')=>'<button class="'+css+'" data-bag="'+action+'">'+label+'</button>';
+// A quick second look can use the current cells. Compare the entire
+// freshly computed UI, never the inventory reference or a frame timer.
+let packMarkup='';
 function paintPack(message=''){
-  const prev=$('.packBody')?.scrollTop||0,near=$('.vicinity')?.scrollTop||0;
+  const prev=pouch.open&&$('.packBody')?.scrollTop,near=pouch.open&&$('.vicinity')?.scrollTop;
   const r=cellRef(selectedCell),o=r?.item,d=o&&def(o),cfg=configOf(activeGun());
   const buttons=[];
   if(o){
@@ -16662,7 +16669,7 @@ function paintPack(message=''){
     const v=transact(selectedCell,target);
     return v.error||((target[0]==='e'?'替换 ':target==='take'?'拾取 ':'丢弃 ')+(v.diff>0?'+':'')+v.diff.toFixed(2)+' kg → '+v.kg.toFixed(2)+' kg')
   };
-  pouch.innerHTML='<header><strong>战术背包</strong><span>'+sectorAt(p.pos).name+'　/　'+(p.pos.y<0?'B1':p.pos.y>7?'RF':p.pos.y>3?'L2':'L1')+'</span><b>生命 '+p.hp+(s.raid?'　可带出 '+raidValue():'　·　估值 '+burden('value'))+'</b>'+actBtn('close','返回　×')+'</header>'+
+  const markup='<header><strong>战术背包</strong><span>'+sectorAt(p.pos).name+'　/　'+(p.pos.y<0?'B1':p.pos.y>7?'RF':p.pos.y>3?'L2':'L1')+'</span><b>生命 '+p.hp+(s.raid?'　可带出 '+raidValue():'　·　估值 '+burden('value'))+'</b>'+actBtn('close','返回　×')+'</header>'+
     '<div class="packBody"><section><h3>穿戴装备 <small>青框为手持枪</small></h3><div class="cells worn">'+Object.entries(mounts).map(([k,n])=>renderCell('e'+k,G.slots[k],n)).join('')+'</div>'+
     '<h3>'+guns[p.mode].name+'　/　改装 <small>点按拆卸</small></h3><div class="sockets">'+links+'</div></section>'+
     '<section class="bagPanel"><h3>背包　'+space+' / 18 <small>'+loadNames[G.tier]+'　'+G.kg.toFixed(2)+' / 40 kg</small></h3>'+
@@ -16672,7 +16679,15 @@ function paintPack(message=''){
     (nearby.length?nearby.map(b=>'<h4>'+b.name+'　'+range(p.pos,b.pos).toFixed(1)+' m</h4><div class="cells">'+b.items.map(v=>renderCell('n'+v.uid,v)).join('')+'</div>').join(''):'<p>靠近物资，长按 F 或触摸搜索。<br>隔墙或跨层无法取物。</p>')+
     '<div class="discard" data-cell="drop">拖到这里丢弃</div></section></div>'+
     '<footer><div class="selection">'+(o?itemPicture(o.key):'')+'<div><strong>'+(o?(o.task?'任务专件':sourceName(o))+' '+d.name+'　'+grades[d.grade]+' · '+itemCost(o).toFixed(2)+' kg · '+(s.raid?'可带出 '+estimate(collectAssets([o]).items):'估值 '+itemCost(o,'value')):'选择一件物品')+'</strong><p>'+(o?desc(o):'拖放或点选两个格位来移动、合并与交换。点击已选格取消。')+'</p><output>'+(message||(o?projected(r.bin&&['head','body','plate'].includes(d.kind)?'e'+d.kind:r.bin?'take':'drop'):'战斗暂停 · Tab / Esc 返回'))+'</output></div></div><nav>'+buttons.join('')+'</nav></footer>';
-  $('.packBody').scrollTop=prev;$('.vicinity').scrollTop=near
+  if(packMarkup!==markup){
+    pouch.innerHTML=markup;
+    packMarkup=markup;
+    if(prev)$('.packBody').scrollTop=prev;
+    if(near)$('.vicinity').scrollTop=near
+  }else if(!pouch.open){
+    $('.packBody').scrollTop=0;
+    $('.vicinity').scrollTop=0
+  }
 }
 function openPack(focus=null){
   if(!s.tactical||state!=='play')return;
@@ -16727,6 +16742,7 @@ function previewTransfer(key){
   const from=dragCell||selectedCell;
   if(!from||!key||from===key||!['take','drop'].includes(key)&&!cellRef(key))return;
   const v=transact(from,key);
+  packMarkup='';
   $('#pouch output').textContent=v.error||'预计 '+v.kg.toFixed(2)+' kg （'+(v.diff>0?'+':'')+v.diff.toFixed(2)+'）'
 }
 pouch.onmouseover=e=>previewTransfer(e.target.closest('[data-cell],[data-bag]')?.dataset.cell||e.target.closest('[data-bag]')?.dataset.bag);
@@ -19197,7 +19213,7 @@ function modeAction(k){
     const mode=k.slice(5);
     if(expedition(mode))dispatchUI.extra(mode);
     else if(mode==='range')start('range');
-    else{menuMode=primaryMode(mode);pref.lastMode=menuMode;save();sync();lobby.update()}
+    else{menuMode=primaryMode(mode);pref.lastMode=menuMode;save();syncMode();lobby.refreshChoice()}
     return true
   }
   if(k==='start'&&menuMode!=='classic'){
@@ -20321,12 +20337,17 @@ const lobby=(()=>{
     front.classList.toggle('gallery',gallery);pane.hidden=gallery;$('#recruit').hidden=!gallery;
     for(const b of $$('#navigation [data-base]'))b.classList.toggle('chosen',b.dataset.base===(gallery?'roles':'base'));
     dossier.hud(d,gallery);
-    const a=d.last;
+    refreshChoice();
+    stamp=[index,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join()
+  }
+  // A card selection affects the summary, prompt and next 3D preview.
+  // Leave the focused control, eight roster entries and audio graph intact.
+  function refreshChoice(){
+    const d=manifest.data;
     $('#dock').innerHTML=error?action('retry3d','重试 3D')+action('store','档案救援')+'<span>'+error+'</span>':
       (d.inbox.length?action('inbox','待接收 '+d.inbox.length):'')+
       (note?'<button data-do="attention">'+escapeText(note)+'</button>':'<span>'+(!ready?'正在检查存储':'')+'</span>');
-    briefing.paint(d,gallery,error||note);briefing.sync();
-    stamp=[index,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join()
+    briefing.paint(d,gallery,error||note);briefing.sync()
   }
   function frame(now){
     if(document.hidden||modal.open||$('#rack').open||state!=='menu')return;
@@ -20456,7 +20477,7 @@ const lobby=(()=>{
       })
     }finally{front.classList.remove('leaving')}
   }
-  return {frame,update,get view(){return hangar},reset(){refresh=true;roster(false)},depart}
+  return {frame,update,refreshChoice,get view(){return hangar},reset(){refresh=true;roster(false)},depart}
 })();
 
 </script>
@@ -20946,7 +20967,11 @@ const portDamage=(()=>{
     if(beacons)beacons.visible=s.climate.night>.12||s.climate.rain>.35;
     const spot=environment.lit.uniforms.service8.value;
     if(near<18)spot.copy(glow.position);else spot.set(0,-100,0);
-    glow.visible=near<18;glow.intensity=3+13*s.climate.night
+    // Removing the last point light makes Three link another variant of
+    // every lit material when we cross the service light radius.
+    // Keep one slot on maps with lamps. Outside its range it contributes zero.
+    glow.visible=lamps.length>0;
+    glow.intensity=near<18?3+13*s.climate.night:0
   }
   function impact(b,n,at,actor){
     if(b.part)hit(b.part,n,'shot',actor);
@@ -24477,11 +24502,12 @@ const briefing=(()=>{
     const tip=raid?(load.length?'自带 '+load.length+' 件':'可免费借用装备'):team?'不消耗仓库':'装备限本局';
     detail.innerHTML='<b>'+setup+' 〉</b><span>'+tip+'</span>';
     launch.dataset.selection=modeList[menuMode][0];
+    launch.title=menuMode!=='classic'?modeList[menuMode][1]:pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
     launch.setAttribute('aria-label',modeList[menuMode][0]+' · '+launch.textContent)
   }
   function paint(d,gallery,note){
     const entry=$('[data-base=archive] b');
-    entry.insertAdjacentHTML('beforeend','<span class="short7">档案</span>');
+    if(!entry.querySelector('.short7'))entry.insertAdjacentHTML('beforeend','<span class="short7">档案</span>');
     if(gallery)return;
     const b=d.book,n=b.track||b.story+1;
     const reason=note||d.flight||d.active?note||'核对上局':manifest.blocked||manifest.memory||/失败|占用/.test(manifest.status())?'存档提示':
@@ -25436,7 +25462,6 @@ function sync(){
   Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music,pref.mute?0:pref.voice,pref.dynamics);
   const audio=$('[data-do=sound]');
   audio.innerHTML=icon(pref.mute?'silent':'sound');audio.setAttribute('aria-label',pref.mute?'开启声音':'静音');
-  $('#start').title=menuMode!=='classic'?modeList[menuMode][1]:pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
   $('[data-do=full]').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
 }
 const heldPointers=new Map();

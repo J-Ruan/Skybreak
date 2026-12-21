@@ -123,7 +123,7 @@ function modeAction(k){
     const mode=k.slice(5);
     if(expedition(mode))dispatchUI.extra(mode);
     else if(mode==='range')start('range');
-    else{menuMode=primaryMode(mode);pref.lastMode=menuMode;save();sync();lobby.update()}
+    else{menuMode=primaryMode(mode);pref.lastMode=menuMode;save();syncMode();lobby.refreshChoice()}
     return true
   }
   if(k==='start'&&menuMode!=='classic'){

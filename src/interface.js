@@ -21,11 +21,12 @@ const briefing=(()=>{
     const tip=raid?(load.length?'自带 '+load.length+' 件':'可免费借用装备'):team?'不消耗仓库':'装备限本局';
     detail.innerHTML='<b>'+setup+' 〉</b><span>'+tip+'</span>';
     launch.dataset.selection=modeList[menuMode][0];
+    launch.title=menuMode!=='classic'?modeList[menuMode][1]:pref.tactical?'有限备弹 · 体力管理 · 翻越滑铲':'无限备弹 · 二段跳 · 瞬间冲刺';
     launch.setAttribute('aria-label',modeList[menuMode][0]+' · '+launch.textContent)
   }
   function paint(d,gallery,note){
     const entry=$('[data-base=archive] b');
-    entry.insertAdjacentHTML('beforeend','<span class="short7">档案</span>');
+    if(!entry.querySelector('.short7'))entry.insertAdjacentHTML('beforeend','<span class="short7">档案</span>');
     if(gallery)return;
     const b=d.book,n=b.track||b.story+1;
     const reason=note||d.flight||d.active?note||'核对上局':manifest.blocked||manifest.memory||/失败|占用/.test(manifest.status())?'存档提示':

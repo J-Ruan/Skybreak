@@ -68,6 +68,9 @@ function battleMixer(engine,reports){
     }
     return null
   }
+  // Lateral samples and the ray walker have disjoint scratch vectors.
+  // Neither the event nor any retained route ever refers to them.
+  let edgeA,edgeB,lateral;
   const damp={shutter:.79,glass:.31,wood:.55,car:.72,steel:.89,armor:.89,floor:.98,deck:.94,concrete:1};
   function path(ev,ear){
     const at=ear.at,o=ev.source,d=at.distanceTo(o);
@@ -75,18 +78,19 @@ function battleMixer(engine,reports){
     const old=recent.get(key);
     if(old&&old.rev===navVersion&&s.time-old.time<.056&&s.time>=old.time&&
        at.distanceToSquared(old.at)<.04&&o.distanceToSquared(old.o)<.04)return old;
-    const room=indoors(at),inside=ev.local?room:indoors(o);
+    const room=ear.indoor??=indoors(at),inside=ev.local?room:indoors(o);
     let kind=null,loss=0,open=0;
     if(!ev.local&&d>.12){
       life.queries++;kind=ray(at,o);
       loss=kind?(damp[kind]??.83):0;
       if(d<55||kind){
         // Short lateral apertures on both sides soften grazing intersections.
-        const offset=new V(o.z-at.z,0,at.x-o.x);
+        if(!lateral){lateral=new V();edgeA=new V();edgeB=new V()}
+        const offset=lateral.set(o.z-at.z,0,at.x-o.x);
         if(offset.lengthSq()<.001)offset.x=1;
         offset.setLength(.37);
         for(const k of [-1,1]){
-          const other=ray(at.clone().addScaledVector(offset,k),o.clone().addScaledVector(offset,k));
+          const other=ray(edgeA.copy(at).addScaledVector(offset,k),edgeB.copy(o).addScaledVector(offset,k));
           if(!other)open++;
           loss+=other?(damp[other]??.83)*.21:0
         }
@@ -104,7 +108,7 @@ function battleMixer(engine,reports){
     const x=ev.source.x-ear.at.x,y=ev.source.y-ear.at.y,z=ev.source.z-ear.at.z;
     const d=ev.local?0:sqrt(x*x+y*y+z*z);
     const {loss,space,kind}=route;
-    const dx=cos(ear.yaw),dz=sin(ear.yaw);
+    const dx=ear.dx??=cos(ear.yaw),dz=ear.dz??=sin(ear.yaw);
     const side=d?clamp((dx*x+dz*z)/d,-1,1):0;
     const back=d?clamp((dx*z-dz*x)/d):0;
     const up=d?clamp(y/d,-1,1):0;

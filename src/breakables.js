@@ -325,7 +325,11 @@ const portDamage=(()=>{
     if(beacons)beacons.visible=s.climate.night>.12||s.climate.rain>.35;
     const spot=environment.lit.uniforms.service8.value;
     if(near<18)spot.copy(glow.position);else spot.set(0,-100,0);
-    glow.visible=near<18;glow.intensity=3+13*s.climate.night
+    // Removing the last point light makes Three link another variant of
+    // every lit material when we cross the service light radius.
+    // Keep one slot on maps with lamps. Outside its range it contributes zero.
+    glow.visible=lamps.length>0;
+    glow.intensity=near<18?3+13*s.climate.night:0
   }
   function impact(b,n,at,actor){
     if(b.part)hit(b.part,n,'shot',actor);

@@ -34,12 +34,17 @@ const lobby=(()=>{
     front.classList.toggle('gallery',gallery);pane.hidden=gallery;$('#recruit').hidden=!gallery;
     for(const b of $$('#navigation [data-base]'))b.classList.toggle('chosen',b.dataset.base===(gallery?'roles':'base'));
     dossier.hud(d,gallery);
-    const a=d.last;
+    refreshChoice();
+    stamp=[index,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join()
+  }
+  // A card selection affects the summary, prompt and next 3D preview.
+  // Leave the focused control, eight roster entries and audio graph intact.
+  function refreshChoice(){
+    const d=manifest.data;
     $('#dock').innerHTML=error?action('retry3d','重试 3D')+action('store','档案救援')+'<span>'+error+'</span>':
       (d.inbox.length?action('inbox','待接收 '+d.inbox.length):'')+
       (note?'<button data-do="attention">'+escapeText(note)+'</button>':'<span>'+(!ready?'正在检查存储':'')+'</span>');
-    briefing.paint(d,gallery,error||note);briefing.sync();
-    stamp=[index,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join()
+    briefing.paint(d,gallery,error||note);briefing.sync()
   }
   function frame(now){
     if(document.hidden||modal.open||$('#rack').open||state!=='menu')return;
@@ -169,5 +174,5 @@ const lobby=(()=>{
       })
     }finally{front.classList.remove('leaving')}
   }
-  return {frame,update,get view(){return hangar},reset(){refresh=true;roster(false)},depart}
+  return {frame,update,refreshChoice,get view(){return hangar},reset(){refresh=true;roster(false)},depart}
 })();

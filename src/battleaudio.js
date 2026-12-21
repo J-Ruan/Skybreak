@@ -116,6 +116,9 @@ function battleMixer(engine,reports){
   // spend the live voice budget or compete with a later attack. Use only
   // the audio clock and the actual, constant playbackRate of these sources.
   const life={created:0,ended:0,retired:0,cut:0,panSaved:0,queries:0};
+  // Listener-local sounds never change pan. One output per active offset
+  // retains each source's own filter, envelope, scheduling and priority.
+  const localStereo=new Map();
   let firstEnd=Infinity;
   function release(v,how){
     if(!active.delete(v))return false;
@@ -125,6 +128,7 @@ function battleMixer(engine,reports){
     v.src.disconnect();v.filter.disconnect();v.vol.disconnect();
     if(v.stereo&&!--v.stereo.refs){
       v.stereo.pan.disconnect();
+      if(v.ev.local)localStereo.delete(v.offset);
       if(v.ev.stereo===v.stereo)v.ev.stereo=null
     }
     return true
@@ -182,13 +186,14 @@ function battleMixer(engine,reports){
     src.buffer=bank[name];src.playbackRate.value=rate;
     src.connect(filter);filter.connect(vol);
     // A footfall's layers can share the same stereo output. No sharing
-    // of filters or envelopes, no mixing of different events or offsets.
-    let stereo=ev.stereo;
+    // of filters or envelopes. Moving emitters keep independent outputs.
+    let stereo=ev.local?localStereo.get(offset):ev.stereo;
     if(stereo&&stereo.offset===offset)life.panSaved++;
     else if(ctx.createStereoPanner){
       stereo={offset,pan:ctx.createStereoPanner(),refs:0};
       stereo.pan.connect(fx);
-      if(!ev.stereo)ev.stereo=stereo
+      if(ev.local)localStereo.set(offset,stereo);
+      else if(!ev.stereo)ev.stereo=stereo
     }else stereo=null;
     if(stereo){vol.connect(stereo.pan);stereo.refs++}else vol.connect(fx);
     const at=ev.when+delay;

@@ -98,6 +98,12 @@ const touchPlan=(()=>{
       const q=wanted[k];
       wanted[k]={...q,x:clamp(x*w,q.w/2,w-q.w/2),y:clamp(y*h,q.h/2,h-q.h/2)}
     }
+    // An invalid legacy key must not displace a neighbouring legal one
+    // before its own HUD conflict has been discarded.
+    for(const k of Object.keys(v.positions)){
+      const reason=conflict(k,wanted[k],{});
+      if(reason){rejected[k]=reason;wanted[k]=keep[k]}
+    }
     for(let pass=0;pass<5;pass++){
       let changed=false;
       for(const k of Object.keys(keys)){
@@ -149,7 +155,7 @@ const touchPlan=(()=>{
   function open(){
     Sound.stopPreview();resetInput();
     editor=$('#layout7');dir=orientation();working=read(dir);record=[];drag=null;
-    editor.showModal();paint('拖动橙框，灰色位置为其他操作预留。')
+    editor.showModal();paint('拖动橙框，避开字幕、弹量与灰色按键。')
   }
   function paint(hint=''){
     const v=working,r=compute(v);
@@ -167,17 +173,22 @@ const touchPlan=(()=>{
       '<button data-edit="reset">本方向默认</button><button data-edit="cancel">取消</button>'+
       '<button data-edit="save">保存</button></div><output aria-live="polite"></output>';
     const stage=editor.firstElementChild;
-    stage.style.setProperty('--lane',r.caption.width+'px');
+    const footer=r.guards.find(g=>g.label==='编辑栏');
     for(const zone of r.guards){
       if(!['警告字幕','弹量栏'].includes(zone.label))continue;
+      const y=zone.y-zone.h/2;
+      const height=min(zone.h,footer.y-footer.h/2-y);
+      if(height<18)continue;
       const guide=document.createElement('div');
       guide.className='reserved7';guide.textContent=zone.label;
-      guide.style.cssText='left:'+(zone.x+r.left-zone.w/2)+'px;top:'+(zone.y+r.top-zone.h/2)+'px;width:'+zone.w+'px;height:'+zone.h+'px';
+      guide.style.cssText='left:'+(zone.x+r.left-zone.w/2)+'px;top:'+(y+r.top)+'px;width:'+zone.w+'px;height:'+height+'px';
       stage.append(guide)
     }
     for(const [k,q] of Object.entries(r.points)){
+      // Map and test drive are mutually exclusive and share a slot.
+      if(k==='yard')continue;
       const el=document.createElement(keys[k]?'button':'span');
-      el.textContent=keys[k]||names[k];stage.append(el);position(el,q,r,v.alpha);
+      el.textContent=k==='map'?'地图 / 试驾':keys[k]||names[k];stage.append(el);position(el,q,r,v.alpha);
       if(!keys[k])continue;
       el.dataset.move=k;
       el.onpointerdown=e=>{
@@ -236,7 +247,9 @@ const touchPlan=(()=>{
         if(k==='size')working.size=working.size===1?1.15:working.size===1.15?.9:1;
         if(k==='alpha')working.alpha=working.alpha>.8?.7:working.alpha>.5?.45:1
       }
-      paint()
+      paint();
+      const next=editor.querySelector('[data-edit='+k+']');
+      (next.disabled?editor.querySelector('[data-edit=reset]'):next).focus({preventScroll:true})
     };
     // Safe area and zoom can change without a window orientation event.
     const geometry=()=>{

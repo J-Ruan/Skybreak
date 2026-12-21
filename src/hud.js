@@ -1,3 +1,9 @@
+// Avoid invalidating hit-test/layout state and replacing unchanged text
+// nodes every frame. Control contents may also change outside the HUD.
+function hudControl(el,hidden,text){
+  if(hidden!==undefined&&el.hidden!==!!hidden)el.hidden=!!hidden;
+  if(text!==undefined&&el.textContent!==text)el.textContent=text
+}
 function radarContact(e){
   if(!s.team&&!s.lab&&s.climate?.visibility<.999&&range(p.eye,e.pos)>climate.sight(p.eye,e.pos,62))return false;
   if(s.raid||s.team||s.lab)return !e.hidden&&(e.player?.side===0||s.raid?.scan>0&&range(p.pos,e.pos)<42||clearLine(p.eye,e.pos));
@@ -326,8 +332,7 @@ function drawHUD(){
   if(mob){
     const gate=$('[data-touch=gate]');
     gate.hidden=!lift;if(gate.textContent!==action)gate.textContent=action;
-    $('#packKey').hidden=!s.tactical;
-    $('#packKey').textContent=s.team?(s.team.me.dead?'配置':'战绩'):s.lab?'试装':'背包';
+    hudControl($('#packKey'),!s.tactical,s.team?(s.team.me.dead?'配置':'战绩'):s.lab?'试装':'背包');
     $('[data-touch=medicine]').hidden=!s.tactical||!!s.team||!!s.lab;
     if(s.team||s.lab)$('[data-touch=station]').hidden=true;
     $('[data-touch=rail]').hidden=!wield().cfg.rail;

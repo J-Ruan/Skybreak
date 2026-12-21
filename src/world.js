@@ -23,39 +23,70 @@ function dirtyStream(index,first,end){
   index.needsUpdate=true
 }
 
-// Large static port batches span both sides of the player. Cull small runs
-// of complete triangles without reordering surfaces or splitting draws.
-function portIndexFilter(g,step=108){
-  const dst=g.index.array,src=dst.slice();
+// Only world-space, front-sided opaque batches use this path. Store a
+// triangle plane, not an interpolated shading normal. Degenerate triangles
+// are retained. A tolerance also keeps near-silhouette faces on the GPU.
+function facingPlanes(xyz,src){
+  const planes=new Float32Array(src.length/3*4),a=new V(),u=new V(),v=new V();
+  for(let i=0,j=0;i<src.length;i+=3,j+=4){
+    a.fromBufferAttribute(xyz,src[i]);
+    u.fromBufferAttribute(xyz,src[i+1]).sub(a);
+    v.fromBufferAttribute(xyz,src[i+2]).sub(a);
+    u.cross(v).normalize();u.toArray(planes,j);planes[j+3]=-u.dot(a)
+  }
+  return planes
+}
+
+// Cull 12-triangle runs first, then back faces in those which remain.
+// Preserve primitive order and update only the dirty subrange of the
+// compact stream. Mirrors and shadows still receive the unabridged mesh.
+function portIndexFilter(g,material){
+  const step=36,dst=g.index.array,src=dst.slice();
   const xyz=g.attributes.position,pt=new V(),boxes=[];
+  const planes=material.side===T.FrontSide&&!material.transparent?facingPlanes(xyz,src):null;
   for(let i=0;i<src.length;i+=step){
     const box=new T.Box3(),end=min(i+step,src.length);
     for(let j=i;j<end;j++)box.expandByPoint(pt.fromBufferAttribute(xyz,src[j]));
     boxes.push(box.expandByScalar(.05))
   }
   const index=g.index.setUsage(T.DynamicDrawUsage);
-  const shown=new Uint8Array(boxes.length).fill(1);
+  const shown=new Uint16Array(boxes.length).fill(4095);
+  const lengths=new Uint8Array(boxes.length).fill(step);
+  lengths[lengths.length-1]=src.length%step||step;
   let full=true;
   return frustum=>{
     if(!frustum){
       if(!full){
         dst.set(src);dirtyStream(index,0,src.length);g.setDrawRange(0,src.length);
-        shown.fill(1);full=true
+        shown.fill(4095);lengths.fill(step);lengths[lengths.length-1]=src.length%step||step;
+        full=true
       }
       return
     }
+    const eye=camera.position,check=planes&&camera.isPerspectiveCamera&&material.side===T.FrontSide;
     let changed=false,count=0,first=src.length,end=0;
     for(let i=0;i<boxes.length;i++){
-      const keep=frustum.intersectsBox(boxes[i])?1:0;
-      if(keep!==shown[i]){changed=true;shown[i]=keep}
-      if(!keep)continue;
+      let mask=0;
       const start=i*step,last=min(start+step,src.length);
-      // The compacted prefix is still valid up to the first changed run.
-      if(!changed){count+=last-start;continue}
-      for(let j=start;j<last;j++,count++){
-        if(dst[count]===src[j])continue;
-        dst[count]=src[j];first=min(first,count);end=count+1
+      if(frustum.intersectsBox(boxes[i])){
+        if(check){
+          let k=i*48;
+          for(let j=start,bit=1;j<last;j+=3,bit<<=1,k+=4){
+            if(planes[k]*eye.x+planes[k+1]*eye.y+planes[k+2]*eye.z+planes[k+3]>=-.05)mask|=bit
+          }
+        }else mask=4095
       }
+      if(mask!==shown[i]){changed=true;shown[i]=mask}
+      if(!changed){count+=lengths[i];continue}
+      const previous=count;
+      for(let j=start;mask&&j<last;j+=3,mask>>>=1){
+        if(!(mask&1))continue;
+        for(let k=j;k<j+3;k++,count++){
+          if(dst[count]===src[k])continue;
+          dst[count]=src[k];first=min(first,count);end=count+1
+        }
+      }
+      lengths[i]=count-previous
     }
     if(!changed)return;
     full=count===src.length;
@@ -136,9 +167,9 @@ function city(scene){
     // One box per run for fixed district architecture. Never filter
     // dynamic transforms, shadow copies or arbitrary child meshes.
     if(staticDistrict&&index.length>=1080){
-      const clipBatch=portIndexFilter(g,36);
+      const clipBatch=portIndexFilter(g,material);
       filters.push(f=>{if(!f||parent.visible)clipBatch(f)})
-    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g,36));
+    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g,material));
     // Architectural shells first, skyline last. Preserve all silhouette ranges.
     if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh

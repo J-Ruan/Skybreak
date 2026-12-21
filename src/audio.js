@@ -36,7 +36,17 @@
     node.connect(parent);
     return node;
   }
+  // Setting an identical exponential target with the same time constant
+  // continues exactly the existing curve. Explicit cancellation invalidates it.
+  const targets=new WeakMap();
+  function cancelGlide(param){
+    targets.delete(param);param.cancelScheduledValues(ctx.currentTime)
+  }
   function glide(param, v, duration = .035) {
+    const last=targets.get(param);
+    if(last&&last.value===v&&last.duration===duration)return;
+    if(last){last.value=v;last.duration=duration}
+    else targets.set(param,{value:v,duration});
     param.setTargetAtTime(v, ctx.currentTime, duration);
   }
   // Reusable mono buffers keep even a crowd of effects independent of render FPS.
@@ -364,7 +374,7 @@
     nextBeat=nextBreath=0;
     if(ctx){
       for(const param of [wind.level,rush.level,danger.gain,lungs.gain]){
-        param.cancelScheduledValues(ctx.currentTime);glide(param,0,.01)
+        cancelGlide(param);glide(param,0,.01)
       }
     }
     for(const a of clips)a.stop();
@@ -513,7 +523,7 @@
     if(!voiceLevel){hush();field.silenceRadio();stopNotes('voice')}
     if(!(fxLevel||musicLevel||voiceLevel))quiet(true);
     const adjust=(param,value)=>{
-      param.cancelScheduledValues(ctx.currentTime);
+      cancelGlide(param);
       glide(param,value,.008)
     };
     adjust(master.threshold,preset==='night'?-23:-12);

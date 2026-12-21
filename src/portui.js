@@ -66,10 +66,10 @@ const portUI=(()=>{
  function draw(){
    const w=s.climate,v=s.driver,l=s.lab;
    const near=fleet.closest(),ride=$('#ride8'),yard=$('#yard8');
-   ride.hidden=!near&&!v;ride.textContent=v?'离车':s.board?round(s.board*100)+'%':'长按上车';
-   yard.hidden=!l||!!l.training||!!v;yard.textContent=l?.yard?'试驾设置':'港区试驾';
+   hudControl(ride,!near&&!v,v?'离车':s.board?round(s.board*100)+'%':'长按上车');
+   hudControl(yard,!l||l.training||v,l?.yard?'试驾设置':'港区试驾');
    const sign=$('#roadSign');
-   sign.hidden=!!(s.team||s.match&&!v&&!near||l&&!l.yard);
+   hudControl(sign,s.team||s.match&&!v&&!near||l&&!l.yard);
    if(!w||sign.hidden)return;
    const compact=W<870;
    let line=climate.names[w.id];

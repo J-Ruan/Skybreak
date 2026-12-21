@@ -221,11 +221,10 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     if(!mob)label(wide?'M 战区图　 B 背包　 K 治疗　 F 搜集　 O 载具':'B 装备 / 指令　 4 · 5 集合 A / B　 6 固守　 7 跟随',c,h-14,13);
   }
   const buttons=m.bar.children;
-  buttons[1].textContent=me.dead?'切换':me.air?'离机':wide?'互动':m.armed&&m.attack?'解除':'互动';
-  buttons[2].hidden=!!(me.air||me.dead||s.driver);
-  buttons[2].textContent=wide?'背包':phase==='buy'?'购买':'指令';
-  if(wide)buttons[4].hidden=!!(me.air||me.dead||s.driver||!(m.targets?.length>1));
-  buttons[3].hidden=wide?!me.dead:q.owner!==me;
+  hudControl(buttons[1],undefined,me.dead?'切换':me.air?'离机':wide?'互动':m.armed&&m.attack?'解除':'互动');
+  hudControl(buttons[2],me.air||me.dead||s.driver,wide?'背包':phase==='buy'?'购买':'指令');
+  if(wide)hudControl(buttons[4],me.air||me.dead||s.driver||!(m.targets?.length>1));
+  hudControl(buttons[3],wide?!me.dead:q.owner!==me);
   if(touch()){
     $('[data-touch=medicine]').hidden=!wide;
     $('[data-touch=rail]').hidden=!wield().cfg.rail

@@ -1559,6 +1559,9 @@ function battleMixer(engine,reports){
   // spend the live voice budget or compete with a later attack. Use only
   // the audio clock and the actual, constant playbackRate of these sources.
   const life={created:0,ended:0,retired:0,cut:0,panSaved:0,queries:0};
+  // Listener-local sounds never change pan. One output per active offset
+  // retains each source's own filter, envelope, scheduling and priority.
+  const localStereo=new Map();
   let firstEnd=Infinity;
   function release(v,how){
     if(!active.delete(v))return false;
@@ -1568,6 +1571,7 @@ function battleMixer(engine,reports){
     v.src.disconnect();v.filter.disconnect();v.vol.disconnect();
     if(v.stereo&&!--v.stereo.refs){
       v.stereo.pan.disconnect();
+      if(v.ev.local)localStereo.delete(v.offset);
       if(v.ev.stereo===v.stereo)v.ev.stereo=null
     }
     return true
@@ -1625,13 +1629,14 @@ function battleMixer(engine,reports){
     src.buffer=bank[name];src.playbackRate.value=rate;
     src.connect(filter);filter.connect(vol);
     // A footfall's layers can share the same stereo output. No sharing
-    // of filters or envelopes, no mixing of different events or offsets.
-    let stereo=ev.stereo;
+    // of filters or envelopes. Moving emitters keep independent outputs.
+    let stereo=ev.local?localStereo.get(offset):ev.stereo;
     if(stereo&&stereo.offset===offset)life.panSaved++;
     else if(ctx.createStereoPanner){
       stereo={offset,pan:ctx.createStereoPanner(),refs:0};
       stereo.pan.connect(fx);
-      if(!ev.stereo)ev.stereo=stereo
+      if(ev.local)localStereo.set(offset,stereo);
+      else if(!ev.stereo)ev.stereo=stereo
     }else stereo=null;
     if(stereo){vol.connect(stereo.pan);stereo.refs++}else vol.connect(fx);
     const at=ev.when+delay;
@@ -1903,7 +1908,17 @@ function battleMixer(engine,reports){
     node.connect(parent);
     return node;
   }
+  // Setting an identical exponential target with the same time constant
+  // continues exactly the existing curve. Explicit cancellation invalidates it.
+  const targets=new WeakMap();
+  function cancelGlide(param){
+    targets.delete(param);param.cancelScheduledValues(ctx.currentTime)
+  }
   function glide(param, v, duration = .035) {
+    const last=targets.get(param);
+    if(last&&last.value===v&&last.duration===duration)return;
+    if(last){last.value=v;last.duration=duration}
+    else targets.set(param,{value:v,duration});
     param.setTargetAtTime(v, ctx.currentTime, duration);
   }
   // Reusable mono buffers keep even a crowd of effects independent of render FPS.
@@ -2231,7 +2246,7 @@ function battleMixer(engine,reports){
     nextBeat=nextBreath=0;
     if(ctx){
       for(const param of [wind.level,rush.level,danger.gain,lungs.gain]){
-        param.cancelScheduledValues(ctx.currentTime);glide(param,0,.01)
+        cancelGlide(param);glide(param,0,.01)
       }
     }
     for(const a of clips)a.stop();
@@ -2380,7 +2395,7 @@ function battleMixer(engine,reports){
     if(!voiceLevel){hush();field.silenceRadio();stopNotes('voice')}
     if(!(fxLevel||musicLevel||voiceLevel))quiet(true);
     const adjust=(param,value)=>{
-      param.cancelScheduledValues(ctx.currentTime);
+      cancelGlide(param);
       glide(param,value,.008)
     };
     adjust(master.threshold,preset==='night'?-23:-12);
@@ -10665,39 +10680,70 @@ function dirtyStream(index,first,end){
   index.needsUpdate=true
 }
 
-// Large static port batches span both sides of the player. Cull small runs
-// of complete triangles without reordering surfaces or splitting draws.
-function portIndexFilter(g,step=108){
-  const dst=g.index.array,src=dst.slice();
+// Only world-space, front-sided opaque batches use this path. Store a
+// triangle plane, not an interpolated shading normal. Degenerate triangles
+// are retained. A tolerance also keeps near-silhouette faces on the GPU.
+function facingPlanes(xyz,src){
+  const planes=new Float32Array(src.length/3*4),a=new V(),u=new V(),v=new V();
+  for(let i=0,j=0;i<src.length;i+=3,j+=4){
+    a.fromBufferAttribute(xyz,src[i]);
+    u.fromBufferAttribute(xyz,src[i+1]).sub(a);
+    v.fromBufferAttribute(xyz,src[i+2]).sub(a);
+    u.cross(v).normalize();u.toArray(planes,j);planes[j+3]=-u.dot(a)
+  }
+  return planes
+}
+
+// Cull 12-triangle runs first, then back faces in those which remain.
+// Preserve primitive order and update only the dirty subrange of the
+// compact stream. Mirrors and shadows still receive the unabridged mesh.
+function portIndexFilter(g,material){
+  const step=36,dst=g.index.array,src=dst.slice();
   const xyz=g.attributes.position,pt=new V(),boxes=[];
+  const planes=material.side===T.FrontSide&&!material.transparent?facingPlanes(xyz,src):null;
   for(let i=0;i<src.length;i+=step){
     const box=new T.Box3(),end=min(i+step,src.length);
     for(let j=i;j<end;j++)box.expandByPoint(pt.fromBufferAttribute(xyz,src[j]));
     boxes.push(box.expandByScalar(.05))
   }
   const index=g.index.setUsage(T.DynamicDrawUsage);
-  const shown=new Uint8Array(boxes.length).fill(1);
+  const shown=new Uint16Array(boxes.length).fill(4095);
+  const lengths=new Uint8Array(boxes.length).fill(step);
+  lengths[lengths.length-1]=src.length%step||step;
   let full=true;
   return frustum=>{
     if(!frustum){
       if(!full){
         dst.set(src);dirtyStream(index,0,src.length);g.setDrawRange(0,src.length);
-        shown.fill(1);full=true
+        shown.fill(4095);lengths.fill(step);lengths[lengths.length-1]=src.length%step||step;
+        full=true
       }
       return
     }
+    const eye=camera.position,check=planes&&camera.isPerspectiveCamera&&material.side===T.FrontSide;
     let changed=false,count=0,first=src.length,end=0;
     for(let i=0;i<boxes.length;i++){
-      const keep=frustum.intersectsBox(boxes[i])?1:0;
-      if(keep!==shown[i]){changed=true;shown[i]=keep}
-      if(!keep)continue;
+      let mask=0;
       const start=i*step,last=min(start+step,src.length);
-      // The compacted prefix is still valid up to the first changed run.
-      if(!changed){count+=last-start;continue}
-      for(let j=start;j<last;j++,count++){
-        if(dst[count]===src[j])continue;
-        dst[count]=src[j];first=min(first,count);end=count+1
+      if(frustum.intersectsBox(boxes[i])){
+        if(check){
+          let k=i*48;
+          for(let j=start,bit=1;j<last;j+=3,bit<<=1,k+=4){
+            if(planes[k]*eye.x+planes[k+1]*eye.y+planes[k+2]*eye.z+planes[k+3]>=-.05)mask|=bit
+          }
+        }else mask=4095
       }
+      if(mask!==shown[i]){changed=true;shown[i]=mask}
+      if(!changed){count+=lengths[i];continue}
+      const previous=count;
+      for(let j=start;mask&&j<last;j+=3,mask>>>=1){
+        if(!(mask&1))continue;
+        for(let k=j;k<j+3;k++,count++){
+          if(dst[count]===src[k])continue;
+          dst[count]=src[k];first=min(first,count);end=count+1
+        }
+      }
+      lengths[i]=count-previous
     }
     if(!changed)return;
     full=count===src.length;
@@ -10778,9 +10824,9 @@ function city(scene){
     // One box per run for fixed district architecture. Never filter
     // dynamic transforms, shadow copies or arbitrary child meshes.
     if(staticDistrict&&index.length>=1080){
-      const clipBatch=portIndexFilter(g,36);
+      const clipBatch=portIndexFilter(g,material);
       filters.push(f=>{if(!f||parent.visible)clipBatch(f)})
-    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g,36));
+    }else if(parent===scene&&index.length>30000)filters.push(portIndexFilter(g,material));
     // Architectural shells first, skyline last. Preserve all silhouette ranges.
     if(material===lit.facade)mesh.renderOrder=3;
     uvs=[];pos=[];norm=[];colors=[];index=[];return mesh
@@ -15247,6 +15293,12 @@ function lootTick(dt){
 
 </script>
 <script>
+// Avoid invalidating hit-test/layout state and replacing unchanged text
+// nodes every frame. Control contents may also change outside the HUD.
+function hudControl(el,hidden,text){
+  if(hidden!==undefined&&el.hidden!==!!hidden)el.hidden=!!hidden;
+  if(text!==undefined&&el.textContent!==text)el.textContent=text
+}
 function radarContact(e){
   if(!s.team&&!s.lab&&s.climate?.visibility<.999&&range(p.eye,e.pos)>climate.sight(p.eye,e.pos,62))return false;
   if(s.raid||s.team||s.lab)return !e.hidden&&(e.player?.side===0||s.raid?.scan>0&&range(p.pos,e.pos)<42||clearLine(p.eye,e.pos));
@@ -15575,8 +15627,7 @@ function drawHUD(){
   if(mob){
     const gate=$('[data-touch=gate]');
     gate.hidden=!lift;if(gate.textContent!==action)gate.textContent=action;
-    $('#packKey').hidden=!s.tactical;
-    $('#packKey').textContent=s.team?(s.team.me.dead?'配置':'战绩'):s.lab?'试装':'背包';
+    hudControl($('#packKey'),!s.tactical,s.team?(s.team.me.dead?'配置':'战绩'):s.lab?'试装':'背包');
     $('[data-touch=medicine]').hidden=!s.tactical||!!s.team||!!s.lab;
     if(s.team||s.lab)$('[data-touch=station]').hidden=true;
     $('[data-touch=rail]').hidden=!wield().cfg.rail;
@@ -21134,10 +21185,10 @@ const portUI=(()=>{
  function draw(){
    const w=s.climate,v=s.driver,l=s.lab;
    const near=fleet.closest(),ride=$('#ride8'),yard=$('#yard8');
-   ride.hidden=!near&&!v;ride.textContent=v?'离车':s.board?round(s.board*100)+'%':'长按上车';
-   yard.hidden=!l||!!l.training||!!v;yard.textContent=l?.yard?'试驾设置':'港区试驾';
+   hudControl(ride,!near&&!v,v?'离车':s.board?round(s.board*100)+'%':'长按上车');
+   hudControl(yard,!l||l.training||v,l?.yard?'试驾设置':'港区试驾');
    const sign=$('#roadSign');
-   sign.hidden=!!(s.team||s.match&&!v&&!near||l&&!l.yard);
+   hudControl(sign,s.team||s.match&&!v&&!near||l&&!l.yard);
    if(!w||sign.hidden)return;
    const compact=W<870;
    let line=climate.names[w.id];
@@ -21841,7 +21892,7 @@ function atlas9(m){
         const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)},finish.paint,true);
         if(wide)mesh.renderOrder=-2;
         mesh.geometry.computeBoundingBox();
-        sectors.push({mesh,box:mesh.geometry.boundingBox,filter:portIndexFilter(mesh.geometry,36)})
+        sectors.push({mesh,box:mesh.geometry.boundingBox,filter:portIndexFilter(mesh.geometry,mesh.material)})
         mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
       }
     }
@@ -24049,11 +24100,10 @@ function hud9(m,{a,w,h,c,b,box,ring,text,project,vertical,mob}){
     if(!mob)label(wide?'M 战区图　 B 背包　 K 治疗　 F 搜集　 O 载具':'B 装备 / 指令　 4 · 5 集合 A / B　 6 固守　 7 跟随',c,h-14,13);
   }
   const buttons=m.bar.children;
-  buttons[1].textContent=me.dead?'切换':me.air?'离机':wide?'互动':m.armed&&m.attack?'解除':'互动';
-  buttons[2].hidden=!!(me.air||me.dead||s.driver);
-  buttons[2].textContent=wide?'背包':phase==='buy'?'购买':'指令';
-  if(wide)buttons[4].hidden=!!(me.air||me.dead||s.driver||!(m.targets?.length>1));
-  buttons[3].hidden=wide?!me.dead:q.owner!==me;
+  hudControl(buttons[1],undefined,me.dead?'切换':me.air?'离机':wide?'互动':m.armed&&m.attack?'解除':'互动');
+  hudControl(buttons[2],me.air||me.dead||s.driver,wide?'背包':phase==='buy'?'购买':'指令');
+  if(wide)hudControl(buttons[4],me.air||me.dead||s.driver||!(m.targets?.length>1));
+  hudControl(buttons[3],wide?!me.dead:q.owner!==me);
   if(touch()){
     $('[data-touch=medicine]').hidden=!wide;
     $('[data-touch=rail]').hidden=!wield().cfg.rail
@@ -24456,6 +24506,12 @@ const touchPlan=(()=>{
       const q=wanted[k];
       wanted[k]={...q,x:clamp(x*w,q.w/2,w-q.w/2),y:clamp(y*h,q.h/2,h-q.h/2)}
     }
+    // An invalid legacy key must not displace a neighbouring legal one
+    // before its own HUD conflict has been discarded.
+    for(const k of Object.keys(v.positions)){
+      const reason=conflict(k,wanted[k],{});
+      if(reason){rejected[k]=reason;wanted[k]=keep[k]}
+    }
     for(let pass=0;pass<5;pass++){
       let changed=false;
       for(const k of Object.keys(keys)){
@@ -24507,7 +24563,7 @@ const touchPlan=(()=>{
   function open(){
     Sound.stopPreview();resetInput();
     editor=$('#layout7');dir=orientation();working=read(dir);record=[];drag=null;
-    editor.showModal();paint('拖动橙框，灰色位置为其他操作预留。')
+    editor.showModal();paint('拖动橙框，避开字幕、弹量与灰色按键。')
   }
   function paint(hint=''){
     const v=working,r=compute(v);
@@ -24525,17 +24581,22 @@ const touchPlan=(()=>{
       '<button data-edit="reset">本方向默认</button><button data-edit="cancel">取消</button>'+
       '<button data-edit="save">保存</button></div><output aria-live="polite"></output>';
     const stage=editor.firstElementChild;
-    stage.style.setProperty('--lane',r.caption.width+'px');
+    const footer=r.guards.find(g=>g.label==='编辑栏');
     for(const zone of r.guards){
       if(!['警告字幕','弹量栏'].includes(zone.label))continue;
+      const y=zone.y-zone.h/2;
+      const height=min(zone.h,footer.y-footer.h/2-y);
+      if(height<18)continue;
       const guide=document.createElement('div');
       guide.className='reserved7';guide.textContent=zone.label;
-      guide.style.cssText='left:'+(zone.x+r.left-zone.w/2)+'px;top:'+(zone.y+r.top-zone.h/2)+'px;width:'+zone.w+'px;height:'+zone.h+'px';
+      guide.style.cssText='left:'+(zone.x+r.left-zone.w/2)+'px;top:'+(y+r.top)+'px;width:'+zone.w+'px;height:'+height+'px';
       stage.append(guide)
     }
     for(const [k,q] of Object.entries(r.points)){
+      // Map and test drive are mutually exclusive and share a slot.
+      if(k==='yard')continue;
       const el=document.createElement(keys[k]?'button':'span');
-      el.textContent=keys[k]||names[k];stage.append(el);position(el,q,r,v.alpha);
+      el.textContent=k==='map'?'地图 / 试驾':keys[k]||names[k];stage.append(el);position(el,q,r,v.alpha);
       if(!keys[k])continue;
       el.dataset.move=k;
       el.onpointerdown=e=>{
@@ -24594,7 +24655,9 @@ const touchPlan=(()=>{
         if(k==='size')working.size=working.size===1?1.15:working.size===1.15?.9:1;
         if(k==='alpha')working.alpha=working.alpha>.8?.7:working.alpha>.5?.45:1
       }
-      paint()
+      paint();
+      const next=editor.querySelector('[data-edit='+k+']');
+      (next.disabled?editor.querySelector('[data-edit=reset]'):next).focus({preventScroll:true})
     };
     // Safe area and zoom can change without a window orientation event.
     const geometry=()=>{

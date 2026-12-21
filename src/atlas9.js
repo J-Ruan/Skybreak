@@ -221,7 +221,7 @@ function atlas9(m){
         const mesh=portArt.batch('layout'+key,f=>{for(const a of data)f(...a)},finish.paint,true);
         if(wide)mesh.renderOrder=-2;
         mesh.geometry.computeBoundingBox();
-        sectors.push({mesh,box:mesh.geometry.boundingBox,filter:portIndexFilter(mesh.geometry,36)})
+        sectors.push({mesh,box:mesh.geometry.boundingBox,filter:portIndexFilter(mesh.geometry,mesh.material)})
         mesh.layers.disable(1);own(mesh.geometry);portArt.forget('layout'+key);scene.add(mesh);pending.splice(i,1)
       }
     }

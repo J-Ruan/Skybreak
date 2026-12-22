@@ -499,6 +499,7 @@
       rush = breeze(718,.87,.763);
       danger = gain(fx,0);
       lungs = gain(space[6],0);
+      field.prepareBus();
     }
     if(ctx.state==='suspended'&&!ctx.startRendering){
       try{ctx.resume().catch(()=>{})}catch{}

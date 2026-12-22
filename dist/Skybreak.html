@@ -1844,6 +1844,85 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 })(rendererMath);
 </script>
 <script>
+// One persistent output for the 64-slot spatial bus. Independent voices,
+// unchanged sample bank, delays, pitch, stereo placement and room response.
+// Devices without the Worklet, WASM or Blob facilities keep Web Audio nodes.
+function harborDSP(){
+  class Pier extends AudioWorkletProcessor{
+    constructor(){
+      super();
+      const slots=new Map();this.slots=slots;
+      this.port.onmessage=({data:q})=>{
+        switch(q[0]){
+          case 'bank':{
+            const engine=this.engine=new WebAssembly.Instance(q[2]).exports;
+            const buffer=engine.memory.buffer,at=engine.init(sampleRate,Math.exp(-1/(.017*sampleRate)));
+            const table=this.table=q[1];
+            let cursor=0;
+            for(const b of Object.values(table)){
+              new Float32Array(buffer,at+cursor*4,b.pcm.length).set(b.pcm);
+              b.start=cursor;b.size=b.pcm.length;cursor+=b.size+1;b.pcm=null
+            }
+            this.events=new Uint32Array(buffer,engine.events(),64);
+            this.left=new Float32Array(buffer,engine.channels(),1024);
+            this.right=new Float32Array(buffer,engine.channels()+4096,1024);
+            this.port.postMessage('ready');break
+          }
+          case 'add':{
+            const [,id,key,at,rate,pan,hz,amp]=q,b=this.table[key];
+            const slot=this.engine.add(id,b.start,b.size,at*sampleRate,b.rate*rate/sampleRate,pan,hz,amp);
+            if(!slot)throw Error('Spatial bus capacity');
+            slots.set(id,slot);break
+          }
+          case 'stop':this.engine.stop(slots.get(q[1]));slots.delete(q[1]);break;
+          case 'pose':
+            for(let i=1;i<q.length;i+=4)this.engine.pose(slots.get(q[i]),q[i+1],q[i+2],q[i+3]);
+            break
+        }
+      }
+    }
+    process(inputs,outputs){
+      if(!this.slots.size)return true;
+      const L=outputs[0][0],R=outputs[0][1],n=L.length;
+      const done=this.engine.render(currentFrame,n);
+      if(done<0)throw Error('Unexpected audio block size');
+      for(let j=0;j<n;j++){L[j]=this.left[j];R[j]=this.right[j]}
+      for(let i=0;i<done;i++){
+        const id=this.events[i];this.slots.delete(id);this.port.postMessage(id)
+      }
+      return true
+    }
+  }
+  registerProcessor('skybreak-field',Pier)
+}
+const compilePortMix=()=>WebAssembly.compile(Uint8Array.from(atob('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'),c=>c.charCodeAt(0)));
+async function portMixer(ctx,bank,fx,done,failed){
+  const url=URL.createObjectURL(new Blob(['(',harborDSP.toString(),')()'],{type:'text/javascript'}));
+  let module;
+  try{
+    [module]=await Promise.all([compilePortMix(),ctx.audioWorklet.addModule(url)])
+  }finally{URL.revokeObjectURL(url)}
+  const table={},transfer=[];
+  let length=0;
+  for(const [id,b] of Object.entries(bank)){
+    if(id.startsWith('call')||b.numberOfChannels!==1)continue;
+    const pcm=b.getChannelData(0).slice();length+=pcm.length+1;
+    table[id]={pcm,rate:b.sampleRate};transfer.push(pcm.buffer)
+  }
+  if(length>2097152)throw Error('Sound bank exceeds mixer storage');
+  const node=new AudioWorkletNode(ctx,'skybreak-field',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
+  return new Promise((resolve,reject)=>{
+    node.onprocessorerror=()=>{node.disconnect();failed();reject(Error('audio processor failed'))};
+    node.port.onmessage=e=>{
+      if(e.data==='ready'){node.connect(fx);resolve(node)}
+      else done(e.data)
+    };
+    node.port.postMessage(['bank',table,module],transfer)
+  })
+}
+
+</script>
+<script>
 // Player presentation only. No actor is followed after it emits a sound.
 // In particular, this layer never feeds line of sight, patrols or RNG.
 function battleMixer(engine,reports){
@@ -1971,10 +2050,27 @@ function battleMixer(engine,reports){
   // Listener-local sounds never change pan. One output per active offset
   // retains each source's own filter, envelope, scheduling and priority.
   const localStereo=new Map();
-  let firstEnd=Infinity;
+  let firstEnd=Infinity,bus=null,ticket=0;
+  const dispatched=new Map();
+  async function prepareBus(){
+    const {ctx,fx,bank}=engine();
+    if(!ctx.audioWorklet||!ctx.createStereoPanner||typeof AudioWorkletNode!=='function'||ctx.startRendering||bus)return;
+    const done=id=>{const v=dispatched.get(id);if(v)release(v,'ended')};
+    try{
+      bus=await portMixer(ctx,bank,fx,done,()=>{
+        bus=null;
+        for(const v of dispatched.values())release(v,'cut')
+      })
+    }catch(e){console.warn('保留原生音效节点',e)}
+  }
   function release(v,how){
     if(!active.delete(v))return false;
     life[how]++;
+    if(v.ticket){
+      if(how!=='ended')bus?.port.postMessage(['stop',v.ticket]);
+      dispatched.delete(v.ticket);
+      return true
+    }
     v.src.onended=null;
     if(how==='cut')v.src.stop();
     v.src.disconnect();v.filter.disconnect();v.vol.disconnect();
@@ -2036,6 +2132,19 @@ function battleMixer(engine,reports){
       for(const a of active)if(!victim||a.rank<victim.rank)victim=a;
       if(victim.rank>=rank){reason(ev,'capacity-'+name);return}
       kill(victim,'replace-'+victim.name)
+    }
+    if(bus&&bank[name].numberOfChannels===1&&!name.startsWith('call')){
+      const at=ev.when+delay;
+      const hz=Math.fround(min(pos.cutoff*brightness,ctx.sampleRate*.48));
+      const pan=Math.fround(clamp(pos.pan+offset,-1,1)),amplitude=Math.fround(level*pos.gain);
+      const v={ticket:++ticket,ev,name,rank,level,offset,brightness,at,pan,frequency:hz,amplitude};
+      const when=max(at,ctx.currentTime),pitch=Math.fround(rate);
+      v.end=when+bank[name].duration/pitch+256/ctx.sampleRate;
+      firstEnd=min(firstEnd,v.end);active.add(v);dispatched.set(v.ticket,v);
+      peak=max(peak,active.size);life.created++;
+      bus.port.postMessage(['add',v.ticket,name,when,pitch,pan,hz,amplitude]);
+      if(witness)log('voice',ev,{at,name,level,rate,rank,active:active.size});
+      return
     }
     const src=ctx.createBufferSource(),vol=ctx.createGain();
     const filter=ctx.createBiquadFilter();
@@ -2261,7 +2370,7 @@ function battleMixer(engine,reports){
     if(!active.size)return;
     let ear;
     const now=ctx.currentTime;
-    let far=3;
+    let far=3,poses;
     for(const v of active){
       const ev=v.ev;
       if(ev.local)continue;
@@ -2279,15 +2388,24 @@ function battleMixer(engine,reports){
           log('refresh',ev,{...ev.current,ear:ear.at.toArray(),yaw:ear.yaw})
         }
       }
-      point(v,ev.current)
+      if(!v.ticket){point(v,ev.current);continue}
+      const pos=ev.current;
+      const pan=Math.fround(clamp(pos.pan+v.offset,-1,1));
+      const hz=Math.fround(min(pos.cutoff*v.brightness,ctx.sampleRate*.48));
+      const amp=Math.fround(v.level*pos.gain);
+      if(v.pan!==pan||v.frequency!==hz||v.amplitude!==amp){
+        (poses??=['pose']).push(v.ticket,pan,hz,amp);
+        v.pan=pan;v.frequency=hz;v.amplitude=amp
+      }
     }
+    if(poses)bus.port.postMessage(poses)
   }
   function stats(){
     const e=engine();
-    return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
+    return {worklet:!!bus,dispatched:dispatched.size,state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       life:{...life},cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {warningClip:()=>clip('last',engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
+  return {prepareBus,warningClip:()=>clip('last',engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
     subtitle:()=>caption&&caption.until>s.time?caption.text:'',
     urgent:()=>!!(caption&&caption.until>s.time&&caption.priority>=8)}
 }
@@ -2795,6 +2913,7 @@ function battleMixer(engine,reports){
       rush = breeze(718,.87,.763);
       danger = gain(fx,0);
       lungs = gain(space[6],0);
+      field.prepareBus();
     }
     if(ctx.state==='suspended'&&!ctx.startRendering){
       try{ctx.resume().catch(()=>{})}catch{}

@@ -7,9 +7,10 @@ from pathlib import Path
 from rig8 import rig
 src,out=map(Path,sys.argv[1:3])
 out.mkdir(parents=True,exist_ok=False)
-def timed():
+def timed(browser):
  samples={}
- for path in Path('/proc').glob('[0-9]*/task/*/stat'):
+ ids=browser.send('SystemInfo.getProcessInfo')['processInfo']
+ for path in (p for row in ids for p in Path('/proc',str(row['id']),'task').glob('*/stat')):
   try:
    line=path.read_text()
    pid,name=line.split(' (',1);name,fields=name.rsplit(') ',1)
@@ -49,10 +50,10 @@ for level in [0,1,2]:
    window.AudioContext=function(){return window.real6=new window.NativeAC()};
    let rng=41;Math.random=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/4294967296);""")
   page.reload();page.keyboard.press('Enter');page.wait_for_selector('#introGate',state='detached')
-  meta=js(setup,['town',level])
-  before=timed();rows=[]
+  meta=js(setup+"}",['town',level])
+  browser=page.context.browser.new_browser_cdp_session();before=timed(browser);rows=[]
   for _ in range(15):rows.extend(js('batch4()'))
-  after=timed();cpu={}
+  after=timed(browser);cpu={}
   for k,(name,n) in after.items():
    if k in before and n>before[k][1] and any(z in name.lower() for z in ('chrome','chromium','thread','swift','audio','render','worker','compositor','webrtc')):
     cpu[name]=cpu.get(name,0)+n-before[k][1]

@@ -125,10 +125,27 @@ function battleMixer(engine,reports){
   // Listener-local sounds never change pan. One output per active offset
   // retains each source's own filter, envelope, scheduling and priority.
   const localStereo=new Map();
-  let firstEnd=Infinity;
+  let firstEnd=Infinity,bus=null,ticket=0;
+  const dispatched=new Map();
+  async function prepareBus(){
+    const {ctx,fx,bank}=engine();
+    if(!ctx.audioWorklet||!ctx.createStereoPanner||typeof AudioWorkletNode!=='function'||ctx.startRendering||bus)return;
+    const done=id=>{const v=dispatched.get(id);if(v)release(v,'ended')};
+    try{
+      bus=await portMixer(ctx,bank,fx,done,()=>{
+        bus=null;
+        for(const v of dispatched.values())release(v,'cut')
+      })
+    }catch(e){console.warn('保留原生音效节点',e)}
+  }
   function release(v,how){
     if(!active.delete(v))return false;
     life[how]++;
+    if(v.ticket){
+      if(how!=='ended')bus?.port.postMessage(['stop',v.ticket]);
+      dispatched.delete(v.ticket);
+      return true
+    }
     v.src.onended=null;
     if(how==='cut')v.src.stop();
     v.src.disconnect();v.filter.disconnect();v.vol.disconnect();
@@ -190,6 +207,19 @@ function battleMixer(engine,reports){
       for(const a of active)if(!victim||a.rank<victim.rank)victim=a;
       if(victim.rank>=rank){reason(ev,'capacity-'+name);return}
       kill(victim,'replace-'+victim.name)
+    }
+    if(bus&&bank[name].numberOfChannels===1&&!name.startsWith('call')){
+      const at=ev.when+delay;
+      const hz=Math.fround(min(pos.cutoff*brightness,ctx.sampleRate*.48));
+      const pan=Math.fround(clamp(pos.pan+offset,-1,1)),amplitude=Math.fround(level*pos.gain);
+      const v={ticket:++ticket,ev,name,rank,level,offset,brightness,at,pan,frequency:hz,amplitude};
+      const when=max(at,ctx.currentTime),pitch=Math.fround(rate);
+      v.end=when+bank[name].duration/pitch+256/ctx.sampleRate;
+      firstEnd=min(firstEnd,v.end);active.add(v);dispatched.set(v.ticket,v);
+      peak=max(peak,active.size);life.created++;
+      bus.port.postMessage(['add',v.ticket,name,when,pitch,pan,hz,amplitude]);
+      if(witness)log('voice',ev,{at,name,level,rate,rank,active:active.size});
+      return
     }
     const src=ctx.createBufferSource(),vol=ctx.createGain();
     const filter=ctx.createBiquadFilter();
@@ -415,7 +445,7 @@ function battleMixer(engine,reports){
     if(!active.size)return;
     let ear;
     const now=ctx.currentTime;
-    let far=3;
+    let far=3,poses;
     for(const v of active){
       const ev=v.ev;
       if(ev.local)continue;
@@ -433,15 +463,24 @@ function battleMixer(engine,reports){
           log('refresh',ev,{...ev.current,ear:ear.at.toArray(),yaw:ear.yaw})
         }
       }
-      point(v,ev.current)
+      if(!v.ticket){point(v,ev.current);continue}
+      const pos=ev.current;
+      const pan=Math.fround(clamp(pos.pan+v.offset,-1,1));
+      const hz=Math.fround(min(pos.cutoff*v.brightness,ctx.sampleRate*.48));
+      const amp=Math.fround(v.level*pos.gain);
+      if(v.pan!==pan||v.frequency!==hz||v.amplitude!==amp){
+        (poses??=['pose']).push(v.ticket,pan,hz,amp);
+        v.pan=pan;v.frequency=hz;v.amplitude=amp
+      }
     }
+    if(poses)bus.port.postMessage(poses)
   }
   function stats(){
     const e=engine();
-    return {state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
+    return {worklet:!!bus,dispatched:dispatched.size,state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       life:{...life},cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {warningClip:()=>clip('last',engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
+  return {prepareBus,warningClip:()=>clip('last',engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
     subtitle:()=>caption&&caption.until>s.time?caption.text:'',
     urgent:()=>!!(caption&&caption.until>s.time&&caption.priority>=8)}
 }

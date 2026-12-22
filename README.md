@@ -12,7 +12,13 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
-## 开发交接 · 玩家体验重构专项修订
+## 开发交接 · 全局美术重构 · 风暴初霁
+
+[**风暴初霁开发任务书**](docs/handoff/afterstorm/README.md) · [交给开发会话](docs/handoff/afterstorm/START.txt) · [七张概念图](docs/handoff/afterstorm/art/) · [交互原型](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/afterstorm/Skybreak-Afterstorm.html) · [设计说明](docs/handoff/afterstorm/DESIGN.md) · [下载完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Afterstorm-Kit.zip)
+
+以黑潮港雨后机库为视觉基准，统一七页和其余界面，保留真实 3D 交互，解决战斗帧耗和启动响应。[比稿规范](docs/handoff/afterstorm/ART.md) · [验收方法](docs/handoff/afterstorm/TESTS.md) · [复核报告](docs/reports/afterstorm-lead/README.md)。概念稿仅供开发参考，正式下载仍为 Beta 2。
+
+## 上次任务存档 · 玩家体验重构专项修订
 
 [**专项修订任务书**](docs/handoff/player-experience-revision/README.md) · [开发执行提示词](docs/handoff/player-experience-revision/START.txt) · [修改意见与复现截图](docs/handoff/player-experience-revision/FIXES.md) · [独立评审 PDF](docs/handoff/player-experience-revision/Review.pdf) · [下载完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Revision-Kit.zip)
 

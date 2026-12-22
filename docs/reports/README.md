@@ -1,6 +1,12 @@
 # 破空行动 · 评审、测试与已知问题
 > **最新复核 · 玩家体验重构专项修订**
 >
+> [风暴初霁派发前复核](afterstorm-lead/README.md) · [独立实测 PDF](../handoff/afterstorm/Review.pdf) · [性能证据](../handoff/afterstorm/PERFORMANCE.md) · [风暴初霁任务书](../handoff/afterstorm/README.md)
+>
+> 交付 197d790，游戏 11b3e82。触控和估值复验通过。战斗帧耗、启动与首次操作未通过。保留原 178 项，新增 18 项专项。概念图与实机分别审查，未签收。
+
+> **上次复核 · 专项修订派发前**
+>
 > [负责人独立复核](player-experience-lead/README.md) · [评审 PDF](../handoff/player-experience-revision/Review.pdf) · [修改意见](../handoff/player-experience-revision/FIXES.md) · [专项任务书](../handoff/player-experience-revision/README.md)
 >
 > 评审 fc32ead，游戏 2ce317c。大厅保留，8 批帧耗、操作响应、误触和重复估值退修。39 条重点复查，仍按 178 项验收。未签收。

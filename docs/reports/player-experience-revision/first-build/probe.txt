@@ -1,0 +1,5 @@
+geometry 52 []
+taps 640 560 [['creative', 135, 510, True]]
+taps 600 560 [['creative', 133, 510, True]]
+taps 640 360 [['creative', 116, 327, True]]
+7dfbee7d53b161470baaa1bc5fcb4f4c1a6d580a2ebf12d9115f3aa824f32ec7 []

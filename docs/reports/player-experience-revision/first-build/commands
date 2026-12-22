@@ -1,0 +1,10 @@
+Tue Dec 22 03:12:14 UTC 2026
+bash /workspace/pxr/build 
+Tue Dec 22 03:12:18 UTC 2026
+python docs/handoff/player-experience-revision/probe.py dist/Skybreak.html docs/reports/player-experience-revision/first-build/probe 
+Tue Dec 22 03:13:16 UTC 2026
+python -B -c import\ sys\,json\,hashlib\;sys.path.insert\(0\,\'docs/handoff/player-experience-revision\'\)\;import\ gate\;sys.exit\(gate.ui\(json.load\(open\(\'docs/reports/player-experience-revision/first-build/probe/probe.json\'\)\)\,hashlib.sha256\(open\(\'dist/Skybreak.html\'\,\'rb\'\).read\(\)\).hexdigest\(\)\)\) 
+Tue Dec 22 03:13:16 UTC 2026
+python tests/experience_first.py docs/reports/player-experience-revision/first-build/first raid 
+Tue Dec 22 03:13:36 UTC 2026
+python tests/experience_risk.py docs/reports/player-experience-revision/first-build/risk 

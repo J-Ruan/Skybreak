@@ -1,4 +1,11 @@
 # 破空行动 · 评审、测试与已知问题
+
+**玩家体验重构 · 专项修订首包，评审候选，未签收**
+
+[试玩 ZIP](https://github.com/J-Ruan/test1/raw/3f0f7675241f273e80a98b8a63a71ea573fc9622/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/3f0f7675241f273e80a98b8a63a71ea573fc9622/dist/Skybreak.html) · [三条试玩路线、测试与回退](player-experience-revision/first-build/)
+
+修补工坊右缘误触、短竖屏主卡热区和重复估值。请先用临时档试玩。完整帧耗和响应仍在复测，外测与独立复核尚未完成。
+
 > **最新复核 · 玩家体验重构专项修订**
 >
 > [负责人独立复核](player-experience-lead/README.md) · [评审 PDF](../handoff/player-experience-revision/Review.pdf) · [修改意见](../handoff/player-experience-revision/FIXES.md) · [专项任务书](../handoff/player-experience-revision/README.md)

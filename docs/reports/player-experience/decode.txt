@@ -1,0 +1,8 @@
+before-1920x1080 seconds 108.65 shot counter 5 peak 7055
+after-1920x1080 seconds 55.55 shot counter 5 peak 6494
+before-844x390 seconds 64.6 shot counter 11 peak 14114
+after-844x390 seconds 41.65 shot counter 7 peak 13562
+before-568x320 seconds 47.8 shot counter 13 peak 19222
+after-568x320 seconds 34.7 shot counter 16 peak 18136
+before-320x568 seconds 41.55 shot counter 17 peak 20101
+after-320x568 seconds 32.05 shot counter 17 peak 20510

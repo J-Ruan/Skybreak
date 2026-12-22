@@ -176,6 +176,20 @@ function makeHangar(){
       for(const o of overlays)o.visible=true
     }
   }
+  // The briefing chip and range action sometimes span the operator's
+  // helmet in a shallow landscape. Fit the portrait under the real controls,
+  // including a safe inset. Keep the camera fixed while the crew breathes.
+  function headroom(portrait){
+    // Re-evaluate after font decode, selection and safe-area changes too.
+    let edge=0;
+    const x=(portrait?.5:.317)*W;
+    for(const selector of ['#dock .signal7','#dispatch header button','#creative']){
+      const r=$(selector)?.getBoundingClientRect();
+      if(r?.width&&r.top<H*.43&&x+.084*H>r.left&&x-.084*H<r.right)
+        edge=max(edge,r.bottom+max(7,H*.014))
+    }
+    return edge
+  }
   function paint(t,yaw,zoom,inspect,depart){
     const ratio=W/H,portrait=ratio<.9,focus=clamp((zoom-1)/.76);
     zoom=min(1,zoom);
@@ -198,7 +212,17 @@ function makeHangar(){
     const shift=full*clamp(0,max(a,b)/scale-right,min(a,b)/scale-left);
     if(scale>1)cam.zoom=1/scale;
     const offset=portrait?shift-.157*focus:front.classList.contains('gallery')?shift:.183+shift*.35;
-    if(scale>1||offset||portrait)cam.setViewOffset(W,H,W*offset,portrait&&!front.classList.contains('gallery')?H*(.039+focus*.17):0,W,H);
+    let up=portrait&&!front.classList.contains('gallery')?H*(.039+focus*.17):0;
+    if(!front.classList.contains('gallery')&&full>0){
+      const edge=headroom(portrait);
+      const top=point.set(0,2.09,.105).project(cam).y*.5;
+      const base=point.set(0,0,.125).project(cam).y*.5;
+      const room=(H*.936-edge)/H;
+      if(!portrait&&edge>0&&room>0)cam.zoom=mix(cam.zoom,min(cam.zoom,room/(top-base)),1-clamp(zoom*1.6));
+      const dy=H*(.5-top*cam.zoom)-edge;
+      up=mix(up,min(up,dy),full)
+    }
+    if(cam.zoom!==1||offset||portrait||up)cam.setViewOffset(W,H,W*offset,up,W,H);
     ['ankle.R','ankle.L'].forEach((s,i)=>{actor.getObjectByName(s).getWorldPosition(point);contacts[i].position.set(point.x,.021,point.z+.047)});
     dock.tick(pref.reduced?1.26:t);
     haze.material.opacity=.21+(pref.reduced?0:.025*sin(t*.59));

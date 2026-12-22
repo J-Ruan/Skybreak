@@ -420,11 +420,14 @@ function presentBase(now){
     lobby.frame(now);
     return
   }
-  if(bayTask||modal.open||$('#rack').open||document.hidden)return;
+  if(bayTask||modal.open||$('#rack').open||document.hidden||outfit.opening)return;
   bayTask=true;
   requestIdleCallback(()=>{
     bayTask=false;
-    if(state==='menu')lobby.frame(performance.now())
+    // Do not start a costly GL submission in the middle of a button press
+    // or while the departure sheet is waiting for its inventory lease.
+    if(state==='menu'&&!outfit.opening&&!front.querySelector('button:active')&&
+       !navigator.scheduling?.isInputPending?.())lobby.frame(performance.now())
   },{timeout:100})
 }
 function loop(now){

@@ -56,7 +56,11 @@ const portStudio=(()=>{
           if(g<0.)lit=c;
           if(g>1.1){
             vec3 reflection=mix(vec3(.045,.092,.12),vec3(.43,.52,.61),smoothstep(-.1,.64,r.y));
-            lit=mix(lit,reflection,.51)+.44*amber*pow(max(dot(r,key),0.),9.);
+            float lintel=exp(-abs(r.y-.45+.11*r.x)*63.);
+            float openings=smoothstep(.03,.18,abs(fract(r.x*2.31+r.z)-.5));
+            reflection+=openings*(amber*(.15+.41*lintel)+cool*lintel*.31);
+            lit=mix(lit,reflection,.57)+.55*amber*pow(max(dot(r,key),0.),9.);
+            lit+=.082*rim+.061*(salt-.4);
           }
           float fog=smoothstep(9.,125.,length(cameraPosition-P));
           gl_FragColor=vec4(mix(lit,vec3(.50,.55,.63),fog*.68),1.);
@@ -240,7 +244,7 @@ const portStudio=(()=>{
   function rescue(parent){
     const frame=new T.Group();parent.add(frame);
     frame.position.set(-2.76,0,-6.76);frame.rotation.y=.563;
-    const coat=0x414649,glass=0x1a2834;
+    const coat=0x555961,glass=0x243344;
     batch(frame,'SAR 17 • airframe',({box,oval,rod,wire,at,put})=>{
       // Longitudinal frame stations. The nose drops below the cockpit glass.
       const stations=[[-3.2,.27,.28,1.44],[-2.27,.76,.68,1.27],[-1.43,.88,.82,1.22],[.9,.87,.79,1.2],[1.84,.82,.75,1.17],[2.27,.73,.58,1.10],[2.79,.54,.32,.94],[3.05,.34,.215,.92],[3.13,.095,.11,.95]];
@@ -263,6 +267,11 @@ const portStudio=(()=>{
       box(0,2.13,-7.22,2.84,.076,.64,iron);
       box(0,1.53,-.39,1.27,1.16,2.86,coat);
       for(const k of [-1,1]){
+        // Bright edge catches and inspection plates break up the cockpit.
+        rod([k*.128,1.904,2.06],[k*.709,1.811,1.975],.014,0xf5b673,.92);
+        for(let j=0;j<11;j++){
+          rod([k*.955,1.18,-1.644+.29*j],[k*.961,1.18,-1.644+.29*j],.013,alloy,.81)
+        }
         oval(.467*k,2.01,-.74,.37,.34,1.37,coat);
         rod([.52*k,2,-.68],[.52*k,2,.53],.276,iron);
         rod([.52*k,2,.54],[.52*k,2,.56],.249,rubber);
@@ -297,14 +306,23 @@ const portStudio=(()=>{
           rod([1.17*k,.25,z],[1.176*k,.25,z],.084,iron);
           box(1.041*k,.063,z+.274,.23,.117,.136,0xb47728,.16,.31)
         }
+        rod([.042*k,1.875,2.055],[.752*k,1.77,1.939],.026,alloy);
+        rod([.777*k,.989,2.38],[.867*k,1.39,2.126],.022,alloy);
+        rod([.47*k,.91,2.846],[.49*k,.915,2.928],.078,iron);
+        rod([.49*k,.915,2.928],[.493*k,.916,2.941],.049,warm,-1);
+        for(let i=0;i<9;i++)box(k*(.517+.039*i),.992+.008*i,2.806-i*.062,.016,.018,.019,alloy);
         box(k*.735,.925,2.481,.062,.062,.138,warm,-1);
         rod([.821*k,.541,.81],[.821*k,.541,-1.53],.039,iron);
         box(.865*k,1.14,-1.54,.241,.11,.23,k<0?0xef4819:0x72ffca,-1)
       }
-      for(const [r,y,h] of [[.183,2.19,.23],[.086,2.35,.33],[.231,2.48,.08],[.099,2.54,.09]]){
+      for(const [r,y,h] of [[.25,2.24,.36],[.163,2.45,.34],[.191,2.58,.075],[.092,2.83,.55],[.213,2.89,.081],[.235,3.062,.108],[.101,3.15,.133]]){
         rod([0,y-h/2,-.22],[0,y+h/2,-.22],r,iron)
       }
-      for(let j=-2;j<=2;j++)rod([j*.076,2.09,-.44],[j*.129,2.464,-.36],.018,alloy);
+      for(let j=-2;j<=2;j++)rod([j*.076,2.09,-.44],[j*.129,2.577,-.36],.018,alloy);
+      for(let j=0;j<5;j++){
+        const u=tau*j/5;
+        rod([.164*cos(u),2.586,.164*sin(u)-.22],[.196*cos(u+.28),2.963,.196*sin(u+.28)-.22],.016,alloy)
+      }
       box(0,1.86,1.896,.22,.16,.18,navy);
       // Wipers, centre mullion, weathered anti-slip strip, door rails.
       rod([0,1.19,2.57],[0,1.886,2.091],.027,alloy);
@@ -325,13 +343,13 @@ const portStudio=(()=>{
         box(4.78,-.091,0,.081,.041,.231,0xd7ae71)
       })
     });
-    rotor.position.copy(frame.localToWorld(new V(0,2.521,-.22)));
+    rotor.position.copy(frame.localToWorld(new V(0,3.104,-.22)));
     const glint=flare(frame,-.76,.94,2.495,.463,.34,0xff8f2a);
     const nav=flare(frame,-1,1.167,-1.54,.81,.68,0xff4116);
     for(const lamp of [glint,nav])parent.attach(lamp);
     return {frame,rotor,glint,nav,tick(t){
       // The rescue craft is parked nose upwind, with a slight disc cant.
-      rotor.rotation.set(-.076,t*.276+.341,.199,'ZXY');
+      rotor.rotation.set(.174,t*.276+.341,.187,'ZXY');
       nav.material.opacity=.19+.75*max(0,sin(t*3.2))**12;
       glint.material.opacity=.72+.123*cos(t*.81)
     }}
@@ -438,7 +456,15 @@ const portStudio=(()=>{
           float gloss=smoothstep(.16,.51,grain*.67+dist*.56);
           light+=vec3(1.,.59,.24)*(.61*exp(-abs(v+.184)*32.)+.26*exp(-abs(beam)*53.));
           float gleam=(.23+.69*wet+.29*grain)*(.43+.89*gloss);
-          vec3 c=base*(.92+.39*dist)+light*gleam*(.59+1.54*salt);
+          // Low patches catch broken strips of amber from the open doors.
+          // The seams interrupt the reflection even at a grazing angle.
+          float pooling=smoothstep(.25,.47,height*.53+salt*.25+dist*.29);
+          float streak=abs(v+.167+(dist-.36)*.16);
+          float sparkle=smoothstep(.37,.69,grain*.29+dist*.44+salt*.37);
+          light+=vec3(1.,.51,.19)*exp(-11.*streak)*(.42+sparkle);
+          float glaze=mix(.49,1.31,pooling)*(.74+.26*smoothstep(.001,.005+aa,seam));
+          vec3 c=base*(.92+.39*dist)+light*gleam*glaze*(.57+1.56*salt);
+          c+=sparkle*pooling*vec3(.35,.49,.59)*exp(-40.*abs(edge));
           if(polish){
             vec2 uv=gl_FragCoord.xy/size;
             uv.y=1.-uv.y+(grain-.39)*.049;
@@ -506,7 +532,16 @@ function repairStation(stage){
     box(.189,.82,-.79,.956,.027,.056,0xcfebff,-1);
     for(let j=0;j<4;j++)box(1.02+j*.097,0,-.932,.069,2,.27,grey,.67);
     for(let j=0;j<13;j++)box(.573,.89-j*.1,-.991,.54,.088,.046,j%3?0x526275:0x3c495d);
+    // Backlit vent, rain tracks, a copper sill and the foot of the rack.
+    box(1.523,.21,-1.116,.401,1.56,.016,0x995537,.47);
+    for(let j=0;j<12;j++){
+      box(1.521,.82-.11*j,-1.092,.348,.012,.004,j%3?0xf8be74:0xffdfad,-1);
+      const x=1.344+portRand(j,259)*.32,h=.038+.23*portRand(j,265);
+      box(x,.75-.091*j,-1.076,.003,h,.003,0xe2c5a5,.95)
+    }
+    box(1.539,.16,-1.046,.042,1.52,.039,ink);
     box(0,-.817,-.447,6,.341,1.53,0x202832);
+    box(0,-.651,-.288,5.99,.017,.07,0x987450,.72);
     for(let j=0;j<3;j++)portStudio.trunk(b,-1.53+.114*j,-.64+j*.322,-.616,.773,.301,.48,grey);
     wire([[.274,.935,-.962],[.514,.59,-.811],[.891,.214,-.836],[1.31,.582,-.686]],.019,ink)
   });

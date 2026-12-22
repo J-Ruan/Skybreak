@@ -73,7 +73,7 @@ const locker=(()=>{
     if(cv.width!==floor(w*ratio)||cv.height!==floor(h*ratio)){
       display.setPixelRatio(ratio);display.setSize(w,h,false)
     }
-    const padding=foe&&w<410?max(1.28,h/max(100,h-74)):foe?1.28:1.32;
+    const padding=foe&&w<410?max(1.28,h/max(100,h-74)):foe?1.28:w>700&&w/h>1.57?1.216:1.32;
     const frame=max(extent.y*padding,extent.x*(foe?1.18:1.13)*h/w)/zoom;
     cam.top=frame/2;cam.bottom=-cam.top;cam.right=cam.top*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();
     station(cam.right*2,frame,extent,!foe&&zoom===1&&Math.abs(pivot.rotation.y-1.36)<.001);

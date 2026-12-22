@@ -45,7 +45,11 @@ function harborDSP(){
       const L=outputs[0][0],R=outputs[0][1],n=L.length;
       const done=this.engine.render(currentFrame,n);
       if(done<0)throw Error('Unexpected audio block size');
-      for(let j=0;j<n;j++){L[j]=this.left[j];R[j]=this.right[j]}
+      // Reuse the two exact windows for the device's render quantum.
+      if(this.size!==n){
+        this.size=n;this.l=this.left.subarray(0,n);this.r=this.right.subarray(0,n)
+      }
+      L.set(this.l);R.set(this.r)
       for(let i=0;i<done;i++){
         const id=this.events[i];this.slots.delete(id);this.port.postMessage(id)
       }

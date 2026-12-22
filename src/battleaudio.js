@@ -48,6 +48,7 @@ function battleMixer(engine,reports){
     // guaranteed segment, stopping just inside that guard. Only the audio
     // query uses this traversal. Lab geometry is already one flat list.
     const ax=abs(dir.x),az=abs(dir.z);
+    const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
     for(let remain=d-.086;remain>0;){
       let step=remain;
       if(!s.lab){
@@ -61,7 +62,8 @@ function battleMixer(engine,reports){
         }
       }
       // Occlusion uses material only, never a hit normal or exit wound.
-      const wall=materialHit(o,dir,step,null,false,nearby(o),true);
+      const candidates=s.lab?nearby(o):bins.get(cellId(o.x,o.z));
+      const wall=candidates?.length&&acousticWall(o,dir,step,candidates,ix,iy,iz);
       if(wall)return wall.car?'car':wall.floor?'floor':wall.shutter?'shutter':
         s.match&&!wall.material?'concrete':wall.part?wall.material:wall.dynamic?'armor':wall.material||'steel';
       remain-=step;
@@ -74,11 +76,12 @@ function battleMixer(engine,reports){
   let edgeA,edgeB,lateral;
   const damp={shutter:.79,glass:.31,wood:.55,car:.72,steel:.89,armor:.89,floor:.98,deck:.94,concrete:1};
   function path(ev,ear){
-    const at=ear.at,o=ev.source,d=at.distanceTo(o);
-    const key=ev.actor+':'+ev.kind;
+    const at=ear.at,o=ev.source;
+    const key=ev.routeKey??=ev.actor+':'+ev.kind;
     const old=recent.get(key);
     if(old&&old.rev===navVersion&&s.time-old.time<.056&&s.time>=old.time&&
        at.distanceToSquared(old.at)<.04&&o.distanceToSquared(old.o)<.04)return old;
+    const d=at.distanceTo(o);
     const room=ear.indoor??=indoors(at),inside=ev.local?room:indoors(o);
     let kind=null,loss=0,open=0;
     if(!ev.local&&d>.12){
@@ -466,7 +469,8 @@ function battleMixer(engine,reports){
     const e=engine(),ctx=e.ctx;
     if(caption||queue.length)advanceRadio(e);
     if(!online(ctx)){if(active.size)cut();return}
-    retire(ctx.currentTime);
+    const clock=ctx.currentTime;
+    if(clock>=firstEnd)together(()=>retire(clock));
     if(!active.size)return;
     let ear;
     const now=ctx.currentTime;

@@ -6,7 +6,7 @@ const portraits=(()=>{
   let source='/*CAST_DATA*/',buffer;
   const maps=new Map(),loader=new T.TextureLoader(),pending=new Set();
   const ready=()=>Promise.all(pending);
-  function preload(i){for(const [key] of layout[i])texture(key)}
+  function preload(i){sceneryObjects(()=>{for(const [key] of layout[i])texture(key)})}
   function texture(id){
     if(!maps.has(id)){
       let t;
@@ -18,7 +18,7 @@ const portraits=(()=>{
     return maps.get(id)
   }
   const looks=[
-    [0xeac6a8,0xe1b68d,.65,0],[0xffe4d1,0xcc9960,0,1],
+    [0xe1cab9,0xe1b68d,.71,0],[0xffe4d1,0xcc9960,0,1],
     [0xffeadb,0x997379,0,0],[0xe2c1af,0xffefcd,.89,0],
     [0xfac5ac,0xcaad98,.55,0],[0xffdfd5,0x8b7582,0,2],
     [0xf8ccaf,0xe3986b,.37,0],[0xe0bf9e,0xfffffe,.82,3]
@@ -56,6 +56,13 @@ const portraits=(()=>{
         float scar=band(pt.x-5.1+.26*h+grit*.042,.094)*band(h-1.23,2.19);
         skin*=mix(vec3(1.),vec3(1.35,.94,.98),scar*front);
       }
+      // Greying stubble belongs only to the piermaster. The cheek and
+      // brow detail stays in bind space and follows head/eyelid animation.
+      if(beard>1.){
+        float fleck=smoothstep(.38,.83,grit);
+        skin+=vec3(.071,.079,.085)*shadowBeard*(.31+fleck*.64);
+        skin*=1.-.18*band(h+1.63-.08*u,.16)*band(u-4.6,2.1)*front;
+      }
       float eyes=band(h+.08,1.89)*band(u-3.6,2.8)*front;
       skin*=mix(vec3(1.),vec3(.73,.68,.66),eyes);
       // Soft contact from the ear seals at the temples and jaw.
@@ -73,14 +80,19 @@ const portraits=(()=>{
       float cheek=exp(-.052*dot(vec2(u-4.,h+3.),vec2(u-4.,h+3.)))*front;
       outgoingLight*=mix(vec3(1.),vec3(1.06,.924,.91),cheek);
       outgoingLight+=vec3(.165,.037,.017)*diffuseColor.rgb*ear;
-      outgoingLight+=vec3(.021,.013,.01)*front*skin*(1.-eyes);
+      outgoingLight+=vec3(.016,.022,.034)*front*skin*(1.-eyes);
+      vec3 bounceDir=normalize(normalize(vViewPosition)+normalize(vec3(-.68,.29,.78)));
+      float cheekRim=pow(max(dot(normal,bounceDir),0.),23.);
+      outgoingLight+=vec3(.023,.024,.026)*cheekRim*front*(.57+grit*.64*detail);
       #include <opaque_fragment>
     `)
   }
   function cornea(shader){
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 windowLight=normalize(normalize(vViewPosition)+normalize(vec3(-.37,.41,1.)));
-      float wet=pow(max(0.,dot(windowLight,normal)),430.);
+      float wet=pow(max(0.,dot(windowLight,normal)),284.);
+      vec3 strip=normalize(normalize(vViewPosition)+normalize(vec3(.26,.18,.92)));
+      wet+=.51*pow(max(0.,dot(strip,normal)),175.);
       vec2 center=vMapUv.x<.5?vec2(.294,.29):vec2(.705,.706);
       float beacon=1.-smoothstep(.002,.009,length(vMapUv-center-vec2(-.015,.018)));
       wet+=.79*beacon+.21*(1.-smoothstep(.002,.013,length(vMapUv-center-vec2(.013,.009))));

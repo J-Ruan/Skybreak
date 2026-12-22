@@ -192,7 +192,41 @@ function shoot(carry=0){
   p.heat=min(1,p.heat+.19);p.chain++
 }
 // Swept segments prevent tunneling at slow frame rates and retain time of flight.
+// One inverse direction per ray, including its successive padded bins.
+// Compute the near/far slab directly from the sign. Preserve list order,
+// ties and car-local tests. Acoustic queries need only the nearest object.
+function acousticWall(o,dir,length,items,ix,iy,iz){
+  let distance=length+.0001,wall=null;
+  const x=o.x,y=o.y,z=o.z;
+  for(let i=0;i<items.length;i++){
+    const b=items[i];
+    if(b.off||b.sea)continue;
+    if(b.car){
+      const hit=fleet.ray(b,o,dir,distance);
+      if(hit){wall=b;distance=hit.distance}
+      continue
+    }
+    const top=((iy>0?b.h:b.lo)-y)*iy;
+    if(top<0)continue;
+    let near=((iy>0?b.lo:b.h)-y)*iy;
+    if(near>=distance)continue;
+    const dx=ix>0?b.w:-b.w;
+    const right=(b.x+dx-x)*ix;
+    if(right<0)continue;
+    near=max(near,(b.x-dx-x)*ix,0);
+    const far=min(right,top);
+    if(near>far||near>=distance)continue;
+    const dz=iz>0?b.d:-b.d;
+    near=max(near,(b.z-dz-z)*iz);
+    if(near>far||near>(b.z+dz-z)*iz||near>=distance)continue;
+    distance=near;wall=b;
+    if(!near)break
+  }
+  return wall
+}
 function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||s.lab?nearby(origin):walls,wallOnly=false){
+  if(wallOnly&&!ignored&&!fast)
+    return acousticWall(origin,dir,length,candidates,1/(dir.x||1e-8),1/(dir.y||1e-8),1/(dir.z||1e-8));
   let distance=length+.0001,wall=null,exit=0,normal=null;
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){

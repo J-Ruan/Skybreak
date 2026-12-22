@@ -304,6 +304,11 @@ function outerRidges(w){
         gl_FragColor=vec4(mix(grade(rock),haze+flash*.21,veil),1.);
       }`
   }));
+  // This ring surrounds the entire island. Its bounding sphere alone
+  // can never reject the ridges behind the viewer. Keep both windings
+  // and restore the full strip for frames with a second camera.
+  const filter=portIndexFilter(g,m);
+  w.compact.push((volume,water)=>filter(water?null:volume));
   scene.add(new T.Mesh(g,m))
 }
 

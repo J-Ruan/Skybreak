@@ -62,10 +62,51 @@
     yield;
     weatherBank()
   }
-  let cursor,warming=false;
+  let cursor,warming=false,producer,primed=false;
+  // Reuse the actual generators. PCM and the terminal PRNG state must travel
+  // together so the first acoustic event uses exactly the same stream.
+  function inWorker(){
+    if(!window.Worker||!window.Blob||!URL.createObjectURL)return false;
+    const code=[
+      "'use strict';const {PI,sin,floor,exp,tanh,min,max,abs}=Math;",
+      'const tau=2*PI,step=15/170,sr='+sr+',reports='+JSON.stringify(reports)+';',
+      'let rng='+rng+';const bank={},random='+random+',tri='+tri+',saw='+saw+',unit='+unit+';',
+      'const mono=n=>{const a=new Float32Array(n);return {getChannelData:()=>a}};',
+      samples,make,instruments,effects,arsenal,resonator,foley,weatherBank,
+      'for(const phase of samples()){}',
+      'const pcm={};for(const k in bank)pcm[k]=bank[k].getChannelData(0);',
+      'postMessage([rng,pcm],Object.values(pcm).map(v=>v.buffer));'
+    ].join('\n');
+    const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    try{producer=new Worker(url)}finally{URL.revokeObjectURL(url)}
+    const task=producer;
+    task.onerror=()=>{
+      task.terminate();
+      if(task!==producer)return;
+      producer=null;warmSlices()
+    };
+    task.onmessage=({data:[seed,pcm]})=>{
+      task.terminate();
+      if(task!==producer||ctx)return;
+      producer=null;
+      try{
+        const staged={};
+        for(const key in pcm){
+          const buffer=mono(pcm[key].length);
+          buffer.getChannelData(0).set(pcm[key]);staged[key]=buffer
+        }
+        Object.assign(bank,staged);rng=seed;primed=true
+      }catch{warmSlices()}
+    };
+    return true
+  }
   function warm(){
     if(ctx||warming||!window.AudioBuffer)return;
     warming=true;
+    try{if(inWorker())return}catch{}
+    warmSlices()
+  }
+  function warmSlices(){
     cursor??=samples();
     const run=()=>{
       const end=performance.now()+24;
@@ -492,8 +533,11 @@
       delay.delayTime.value = step*3;
       wide.connect(delay);
       delay.connect(filter(gain(right,.24),'lowpass',2900));
-      cursor??=samples();
-      while(!cursor.next().done){}
+      if(producer){producer.terminate();producer=null}
+      if(!primed){
+        cursor??=samples();
+        while(!cursor.next().done){}
+      }
       soundscape();
       wind = breeze(485,.63,1);
       rush = breeze(718,.87,.763);

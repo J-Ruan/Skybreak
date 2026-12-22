@@ -111,7 +111,7 @@ const harborRooms=(()=>{
       origin=unit(14,8,22);look=unit(-1.5,3.1,-4);ox=.339;span=.52;cam.fov=47
     }else if(key==='shop'){
       animate=trader(root);
-      origin=unit(-.067,1.43,1.981);look=unit(.03,1.30,0);ox=.195;span=.51
+      origin=unit(-.067,1.43,1.82);look=unit(.03,1.31,0);ox=.187;span=.55
     }else if(key==='casefile'){
       animate=chart(root,+detail);
       origin=unit(.73,.73,1.74);look=unit(-.13,.221,-.08);ox=.666;span=.47;cam.fov=35
@@ -171,16 +171,26 @@ const harborRooms=(()=>{
   });
   function windowBay(root,market=false){
     const windowPlane=new T.Mesh(new T.PlaneGeometry(9,4),new T.ShaderMaterial({
-      uniforms:{sky:{value:bayLight.uniforms.pano.value},grit:{value:bayLight.uniforms.dust.value},t:{value:0}},
+      uniforms:{sky:{value:bayLight.uniforms.pano.value},grit:{value:bayLight.uniforms.dust.value},t:{value:0},
+        exposure:{value:new T.Vector3(...(market?[.62,.70,.78]:[.87,.87,.94]))}},
       vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:`varying vec2 u;uniform sampler2D sky,grit;uniform float t;
+      fragmentShader:`varying vec2 u;uniform sampler2D sky,grit;uniform float t;uniform vec3 exposure;
       void main(){
         vec2 uv=u*vec2(1.,.47)+vec2(-.11,.34);
         float glass=texture2D(grit,u*vec2(6.,2.)+vec2(.0,t*.009)).r;
-        vec3 c=texture2D(sky,uv+glass*.009).rgb;
+        vec2 q=u*vec2(225.,69.);
+        vec2 pane=floor(q);
+        float bead=fract(52.982*fract(dot(pane,vec2(.06711,.005838))));
+        vec2 delta=fract(q)-vec2(.25+.46*bead,.39+.17*sin(17.*bead));
+        delta.y*=.58;
+        float film=(1.-smoothstep(.032,.141,length(delta)))*smoothstep(.65,.91,bead);
+        float path=exp(-46.*abs(delta.x))*smoothstep(.04,.17,delta.y)*bead;
+        vec3 c=texture2D(sky,uv+glass*.009+film*delta*.25).rgb;
+        c=mix(c,c*vec3(.56,.67,.81),.34*film+.24*path);
+        c+=vec3(.74,.88,1.)*(.22*path+film*smoothstep(-.04,.05,-delta.y)*.39);
         float port=u.y-.41;
         c=mix(c,vec3(.23,.29,.355)+.13*glass,1.-smoothstep(-.03,.04,port));
-        gl_FragColor=vec4(c*vec3(.87,.87,.94),1.);
+        gl_FragColor=vec4(c*exposure,1.);
       }`
     }));
     windowPlane.scale.x=1.51;windowPlane.position.set(0,1.59,-4);root.add(windowPlane);
@@ -229,9 +239,12 @@ const harborRooms=(()=>{
   function medicine(b,x,y,z,size,opened){
     b.at(x,y,z,0,.12,0,()=>{
       const {box,oval,wire}=b;
-      box(0,0,0,size,.62*size,.45*size,khaki,.17);
+      const cloth=opened?0xa92c27:khaki;
+      box(0,0,0,size,.62*size,.45*size,cloth,.17);
       for(let k of [-1,1]){
-        oval(k*.492*size,0,0,.117*size,.309*size,.226*size,khaki,.23);
+        oval(k*.492*size,0,0,.117*size,.309*size,.226*size,cloth,.23);
+        box(k*.44*size,.146*size,.241*size,.037*size,.226*size,.019*size,ink);
+        for(let j=-5;j<=5;j++)box(j*size*.075,k*.256*size,.229*size,.039*size,.006*size,.007*size,0xd8bf94,.13);
         box(.36*k*size,0,.022*size,.059*size,.657*size,.46*size,0x343829,.14)
       }
       box(0,.257*size,0,1.053*size,.052*size,.487*size,ink,.372);
@@ -282,7 +295,7 @@ const harborRooms=(()=>{
           box(x,.384,.037,.039,.137,.009,0xffcf36,.42,0,0,-.41)
         }
       }else if(kind==='med'){
-        medicine(b,0,.393,-.19,.522);
+        medicine(b,0,.424,-.19,.522,true);
         for(let j=0;j<2;j++){
           rod([-.33+j*.22,.308,.017],[-.33+j*.22,.308,.216],.08,white);
           for(let i=0;i<18;i++)rod([-.33+j*.22,.308,.02+i*.01],[-.33+j*.22,.308,.023+i*.01],.081,0xb8b2a7)
@@ -336,7 +349,13 @@ const harborRooms=(()=>{
         mesh.material.userData.beard=1.28
       }
     }
-    batch(head,'Piermaster • watch cap',({oval,rod,wire})=>{
+    batch(head,'Piermaster • watch cap',({oval,rod,wire,box})=>{
+      for(const y of [.024,.031,.082,.087]){
+        const seam=Array.from({length:29},(_,j)=>[.119*cos(j*tau/28),y,.129*sin(j*tau/28)-.003]);
+        wire(seam,.0019,0x41505b,.23)
+      }
+      box(.046,.055,.117,.028,.033,.006,0xaf6039,.18,0,.42);
+      box(.047,.055,.121,.015,.003,.003,0xefb070,.2,0,.42);
       oval(0,.096,-.008,.113,.087,.129,0x162232,.13);
       rod([0,.02,.001],[0,.089,.001],.117,blue,.151);
       for(let j=0;j<75;j++){
@@ -401,6 +420,9 @@ const harborRooms=(()=>{
       rod([-.294,1.211,.58],[-.294,1.211,.591],.073,white);
       rod([-.294,1.211,.592],[-.31,1.26,.593],.003,ink)
     });
+    shadow(root,-.199,1.005,.473,.661,.39);
+    shadow(root,.295,1.005,.472,.451,.283);
+    shadow(root,.041,1.008,.318,.89,.47,.68);
     flare(root,.319,1.763,.002,.44,.44,amber,.55);
     return (t,reduced)=>{
       pane(t);
@@ -430,6 +452,7 @@ const harborRooms=(()=>{
         c.restore()
       }
       c.strokeStyle='#efefcf54';
+      c.lineWidth=1.2;
       for(let j=0;j<31;j++){
         c.strokeRect(0,0,58*j,h);c.strokeRect(0,0,w,58*j);
         c.fillStyle='#ffffdb83';c.font='13px monospace';c.fillText('Y-'+(330+j),36+j*58,288)
@@ -439,6 +462,51 @@ const harborRooms=(()=>{
     });
     const sheet=new T.Mesh(new T.PlaneGeometry(2.38,1.653),new T.MeshBasicMaterial({map}));
     sheet.rotation.x=-PI/2;sheet.position.y=.004;root.add(sheet);
+    // Paper prints sit on the chart, behind the recorder. Draw a local
+    // emulsion with labelled evidence instead of magnifying the HUD.
+    for(let k=0;k<2;k++){
+      const print=canvasMap(384,240,(c,w,h)=>{
+        c.fillStyle='#e3d4b9';c.fillRect(0,0,w,h);
+        const sky=c.createLinearGradient(0,0,0,h);
+        sky.addColorStop(0,'#49515c');sky.addColorStop(.63,'#cfb99c');sky.addColorStop(1,'#615952');
+        c.fillStyle=sky;c.fillRect(10,10,364,194);c.save();c.beginPath();c.rect(10,10,364,194);c.clip();
+        for(let layer=0;layer<3;layer++){
+          c.fillStyle=['#747370','#514f49','#383b3c'][layer];c.beginPath();c.moveTo(0,h);
+          for(let j=0;j<31;j++)c.lineTo(13*j,141+layer*24+17*sin(j*.46+layer*1.6)+11*portRand(23+layer,j));
+          c.lineTo(w,h);c.fill()
+        }
+        c.fillStyle='#17202b';c.strokeStyle='#17202b';
+        if(k){
+          for(let j=0;j<3;j++){
+            c.save();c.translate(59+112*j,148);c.scale(1-j*.11,1-j*.11);
+            c.fillRect(0,-92,7,142);c.fillRect(26,-92,5,142);c.fillRect(-14,-92,112,6);
+            c.lineWidth=3;c.beginPath();c.moveTo(-8,-91);c.lineTo(14,-125);c.lineTo(90,-92);
+            c.moveTo(81,-88);c.lineTo(81,-33);c.stroke();c.restore()
+          }
+          for(let j=0;j<6;j++)for(let i=0;i<=j%3;i++){
+            c.fillStyle=['#433938','#686c6a','#25323d'][(i+j)%3];
+            c.fillRect(16+59*j,192-19*i,57,18)
+          }
+        }else{
+          c.translate(199,103);c.rotate(-.085);
+          c.beginPath();c.moveTo(-129,0);
+          for(const [x,y] of [[-119,-9],[-101,-15],[-24,-14],[46,-44],[66,-44],[3,-13],[89,-9],[123,-49],[136,-49],[131,0],[77,6],[-1,14],[62,58],[33,58],[-56,13],[-104,12]])c.lineTo(x,y);
+          c.fill();c.fillStyle='#abaeaa';c.fillRect(-106,-10,18,4);
+          c.fillStyle='#171c22';c.lineWidth=3;
+          for(let j=0;j<2;j++){
+            const x=-43+j*37;c.fillRect(x,18+j*16,27,10);c.fillRect(x-1,8+j*16,2,32)
+          }
+        }
+        c.restore();
+        for(let j=0;j<2350;j++){
+          c.fillStyle=j%2?'#f0c99538':'#080d1121';c.fillRect(portRand(611,j)*w,portRand(731,j)*h,2,1)
+        }
+        c.fillStyle='#4d4136';c.font='bold 15px monospace';c.fillText((k?'QUAY':'FLIGHT')+'    /    0'+n+'    '+(k?'B':'A'),15,227)
+      });
+      const card=new T.Mesh(new T.PlaneGeometry(.398,.249),new T.MeshBasicMaterial({map:print}));
+      card.position.set(k?.013:-.558,.012,k?.411:-.082);
+      card.rotation.set(-PI/2,k?-.38:.36,0,'YXZ');root.add(card)
+    }
     batch(root,'Signal desk • chapter '+n,b=>{
       const {box,oval,rod,at}=b;
       box(0,-.062,0,3.6,.12,1.9,0x694e37);
@@ -446,24 +514,24 @@ const harborRooms=(()=>{
       rod([-.66,.03,-.39],[-.66,.71,-.39],.017,steel);
       rod([-.66,.71,-.39],[-.44,.62,-.31],.022,steel);
       lamp(b,-.44,.477,-.31,1.03);
-      rod([-.206,.026,.537],[.392,.026,.31],.012,0xb47e36);
+      rod([-.206,.031,.537],[.392,.026,.31],.012,0xb47e36);
       rod([-.205,.026,.537],[-.242,.026,.554],.007,ink);
-      // Mount a relief miniature on each contact print.
-      for(let k=0;k<2;k++)at(-.547+.528*k,.011,-.057+.463*k,0,.36-.74*k,0,()=>{
-        box(0,0,0,.324,.002,.213,0xdfcdb6);
-        box(0,.002,0,.309,.001,.183,0x827364);
-        if(k){
-          for(let i=0;i<4;i++)box(.109-i*.066,.005,-.023+.015*(i%2),.051,.002,.079,iron)
-        }else{
-          oval(0,.005,0,.121,.003,.012,ink);box(0,.007,0,.036,.002,.143,ink,.1,0,.21);
-          box(-.091,.007,0,.024,.003,.062,ink)
-        }
-      });
       if(n===1||n===4){
         const paint=n===1?0xcd4f18:0x64533c;
         at(0,.156,-.053,0,.08,0,()=>{
           box(0,0,0,.63,.281,.338,paint,.6);
           box(0,.042,.17,.412,.112,.009,0xb84a11);
+          box(0,.143,0,.391,.007,.264,0x722b15,.57);
+          box(0,.148,0,.375,.005,.251,paint,.43);
+          for(let i=0;i<23;i++){
+            const x=portRand(i,716)*.347-.174,z=portRand(i,754)*.221-.111;
+            box(x,.151,z,.002+portRand(i,712)*.024,.001,.0014,i%3?0x61372a:steel,.77,0,i*.722);
+            box(x,-.064+.041*portRand(i,904),.169,.012,.002,.001,0x4d301e,.45,0,0,i*.429)
+          }
+          for(let k of [-1,1])for(let j of [-1,1]){
+            rod([k*.173,.15,j*.108],[k*.173,.155,j*.108],.007,steel,.86);
+            rod([k*.173,.15,j*.108],[k*.173,.157,j*.108],.003,ink,.4)
+          }
           for(const k of [-1,1])for(let j=0;j<13;j++){
             box(k*.201,-.094+j*.014,.171,.014,.007,.002,0x542a18)
           }
@@ -580,30 +648,43 @@ const harborRooms=(()=>{
         varying vec3 pt;
         uniform float time,light;
         uniform sampler2D noise;
+        // Short wind waves fan across the channel. Filter crests that
+        // are smaller than the current surface footprint, including the
+        // far banks when the view is compressed on a portrait screen.
+        float gust(vec2 q){
+          vec2 i=floor(q),f=fract(q);
+          vec4 z=fract((i.xyxy+vec4(0.,0.,1.,1.))*vec4(.1031,.0973,.1031,.0973));
+          vec4 r=z.xxzz+z.ywyw*1.37;
+          r=fract((r+.19)*r*193.17);
+          f=f*f*(3.-2.*f);
+          return mix(mix(r.x,r.z,f.x),mix(r.y,r.w,f.x),f.y);
+        }
         void main(){
-          vec2 uv=pt.xz*vec2(.14,.36);
-          float a=texture2D(noise,uv+.042*time).r;
-          float b=texture2D(noise,uv*vec2(.7,1.3)-.016*time).r;
-          // Elongate reflected lights along each sight line. Break the
-          // paths on independent short waves, not stripes in world space.
           vec2 eye=normalize(cameraPosition.xz-pt.xz);
           vec2 perp=vec2(-eye.y,eye.x);
-          float noiseA=(a-b)*1.61+.157*sin(5.74*pt.z+time*2.37);
-          float chop=texture2D(noise,vec2(pt.x*.47,pt.z*2.1)-time*.047).r;
-          float scatter=smoothstep(.19,.78,chop+.19*sin(pt.z*17.3+time));
+          vec2 uv=pt.xz;
+          float wind=gust(uv*vec2(.18,.47)-time*vec2(.092,.264));
+          float cap=gust(vec2(uv.x+uv.y*.37,uv.y-uv.x*.22)*vec2(.73,2.8)+wind*1.42-vec2(.21,.66)*time);
+          vec2 crest=vec2(uv.x-uv.y*.24,uv.y+uv.x*.071)*vec2(2.4,11.)+vec2(wind,cap)*1.44;
+          float resolved=1.-smoothstep(.6,3.,length(fwidth(crest)));
+          float chop=mix(.5,gust(crest-vec2(.46,1.34)*time),resolved);
+          float grain=texture2D(noise,uv*vec2(.048,.23)-time*.046).r-.5;
+          float scatter=.21*wind+.34*cap+.45*chop+.27*grain;
+          float offset=(scatter-.5)*3.9+(cap-.5)*.44;
           float gold=0.;
           for(int i=0;i<6;i++){
-            vec2 L=vec2(-1.93,8.-4.*float(i))-pt.xz;
-            float d=dot(perp,L)+noiseA;
-            gold+=exp(-abs(d)*1.92)*smoothstep(.0,3.,-dot(eye,L))*.81;
+            vec2 L=vec2(-1.93,8.-4.*float(i))-uv;
+            float d=dot(perp,L)+offset;
+            gold+=exp(-abs(d)*2.15)*smoothstep(.0,3.,-dot(eye,L))*.84;
           }
-          float trail=abs(dot(perp,vec2(7.,-4.)-pt.xz)+noiseA*.93);
-          float ship=exp(-1.33*trail)*smoothstep(-5.,.0,pt.z);
-          float farLights=pow(max(0.,cos(dot(perp,vec2(0.,-32.)-pt.xz)*1.43+noiseA)),6.);
-          vec3 water=light*vec3(.147,.276,.392)*(.61+.55*a+.33*b);
-          float ripple=scatter*(.97+.38*cos(pt.x*1.6-pt.z*6.1+a*4.+time));
-          vec3 lights=vec3(1.,.56,.19)*(gold+ship+.25*farLights);
-          gl_FragColor=vec4(water+lights*(.15+ripple*1.56)+ripple*.051,1.);
+          float trail=abs(dot(perp,vec2(7.,-4.)-uv)+offset*.93);
+          float ship=exp(-1.33*trail)*smoothstep(-5.,.0,uv.y);
+          float farLights=gust(vec2(dot(perp,vec2(0.,-32.)-uv)*.57+offset,.79));
+          float ripple=smoothstep(.17,.69,scatter);
+          vec3 water=light*vec3(.167,.289,.412)*(.57+.62*wind+.39*cap+.13*grain);
+          vec3 lights=vec3(1.,.577,.233)*(gold+ship)+vec3(.43,.69,.97)*.18*farLights*farLights;
+          float glint=smoothstep(.63,.82,scatter);
+          gl_FragColor=vec4(water+lights*(.082+ripple*ripple*1.73)+glint*(.086+lights*.73),1.);
         }`
     }));water.rotation.x=-PI/2;root.add(water);
     let curtain,bolt;

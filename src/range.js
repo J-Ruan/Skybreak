@@ -96,6 +96,33 @@ function makeBay(){
   blocks.forEach(([x,y,z,w,h,d,tint],i)=>{
     batch.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));batch.setColorAt(i,new T.Color(tint))
   });sc.add(batch);
+  // Long aisles: most of the fixed gutter lights and roof beams are
+  // outside the optic. Compact only whole instances strictly outside the
+  // frustum. Keep the original transforms, colours, draw order and colliders.
+  batch.computeBoundingSphere();
+  const transforms=batch.instanceMatrix.array.slice(),tints=batch.instanceColor.array.slice();
+  const order=blocks.map((_,i)=>i),vp=new T.Matrix4(),volume=new T.Frustum();
+  const bounds=blocks.map(([x,y,z,w,h,d])=>new T.Box3(
+    new V(x-w*.5,y-h*.5,z-d*.5),new V(x+w*.5,y+h*.5,z+d*.5)).expandByScalar(.05));
+  batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  batch.instanceColor.setUsage(T.DynamicDrawUsage);
+  function fit(cam){
+    volume.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+    let count=0,lo=bounds.length,hi=0;
+    for(let i=0;i<bounds.length;i++){
+      if(!volume.intersectsBox(bounds[i]))continue;
+      if(order[count]!==i){
+        order[count]=i;
+        for(let k=0;k<16;k++)batch.instanceMatrix.array[count*16+k]=transforms[i*16+k];
+        for(let k=0;k<3;k++)batch.instanceColor.array[count*3+k]=tints[i*3+k];
+        lo=min(lo,count);hi=count+1
+      }
+      count++
+    }
+    batch.count=count;
+    dirtyStream(batch.instanceMatrix,lo*16,hi*16);
+    dirtyStream(batch.instanceColor,lo*3,hi*3)
+  }
   const screen=new T.Mesh(cube,new T.MeshStandardMaterial());sc.add(screen);
   const barrier={x:0,z:6,w:1.25,d:.1,lo:0,h:2.2,off:true};boxes.push(barrier);
   const targets=[];
@@ -122,7 +149,7 @@ function makeBay(){
     const plate=part(0,1.26,.25,.39,.41,.08,steel);
     targets.push({group,core,kit,helmet,plate})
   }
-  return {scene:sc,boxes,barrier,screen,targets,impacts:makeImpacts(sc)}
+  return {scene:sc,boxes,barrier,screen,targets,fit,impacts:makeImpacts(sc)}
 }
 function labContext(opts){
   return {...opts,id:opts.id??primaryGun(),cfg:{...(opts.cfg||bench.read(opts.id??primaryGun()))},

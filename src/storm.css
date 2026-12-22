@@ -45,3 +45,9 @@
  #rack:not(.editing,.intelMode) #inventory b{font:clamp(13px,1.1vw,21px) Russo;margin:0}
  #rack:not(.editing,.intelMode) #nextArm{display:block;position:absolute;bottom:2.2%;right:2.9%;height:17%;width:max(44px,3.2vw);background:#132939;color:white;font-size:2em;border:var(--line)}
 }
+
+/* Preserve the label over the moving reflected work light. */
+#rack #slot{background:rgba(6,20,33,.89);padding:4px 8px;border-bottom:1px solid #63808c}
+@media(orientation:landscape) and (max-height:400px){
+  #front #dock .signal7{padding-inline:3px}
+}

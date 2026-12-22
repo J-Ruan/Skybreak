@@ -182,6 +182,12 @@ function fitUniform(root,id,batch,part,mat){
           for(let j=0;j<12;j++)box(bolt,x+k*.01,.041,.046-j*.011,.008,.023,.007,.002);
           for(const z of [.05,-.07])cyl(alloy,x+k*.014,.041,z,.005,.004,'x');
           hose(dark,.003,[k*.026,.051,.143],[k*.073,.051,.119],[k*.104,.053,.076],[x,.051,.05]);
+          // Rescue orange retroreflective trim on the two curved cheek rails.
+          if(id===0)sceneryObjects(()=>{
+            const rail=[[.031,.061,.139],[.061,.061,.123],[.089,.061,.091],[.105,.061,.057]];
+            for(const dy of [-.005,0,.005])hose(accent,.0037,...rail.map(([x,y,z])=>[k*x,y+dy,z]));
+            for(const [x,y,z] of rail.slice(1))box(thread,k*x,y+.007,z+.002,.004,.002,.004)
+          });
           hose(tape,.005,[k*.03,.025,.144],[k*.038,.096,.111],[k*.04,.128,.047],[k*.036,.13,-.052],[k*.032,.094,-.111],[k*.031,.034,-.141]);
           for(let i=0;i<3;i++)box(accent,k*.067,.037-i*.006,.127,.023,.003,.004);
           cyl(bolt,x+.006*k,.042,-.016,.019,.036,'x',24);

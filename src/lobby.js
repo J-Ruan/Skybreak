@@ -21,8 +21,16 @@ const lobby=(()=>{
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
   let pinch=0,cool=0,flightFence,bayReady=false,warming=false;
+  let submitted=0,settleUntil=0;
+  // A cold driver can block the compositor for a full shader compilation.
+  // After a long first presentation reserve one input turn before the next
+  // speculative redraw. Navigation, rotation and inspection always preempt it.
+  let changed=false;
+  for(const kind of ['pointerdown','wheel','keydown','resize']){
+    window.addEventListener(kind,()=>{if(hangar)changed=true},{passive:true,capture:true})
+  }
   // GL objects and sync handles are invalid across a context generation.
-  cv.addEventListener('webglcontextlost',()=>{flightFence=null});
+  cv.addEventListener('webglcontextlost',()=>{flightFence=null;submitted=settleUntil=0});
   function selected(){
     const list=menuMode==='raid'?kitOf(manifest.data):[],w=list.find(o=>o.mods),id=w?def(w).gun:primaryGun();
     if(menuMode==='team')return {list,w,id:teamChoice,cfg:teamMod?bench.read(teamChoice):{}};
@@ -72,8 +80,15 @@ const lobby=(()=>{
       if(gl.isContextLost())return;
       if(flightFence){
         if(gl.clientWaitSync(flightFence,0,0)===gl.TIMEOUT_EXPIRED)return;
-        gl.deleteSync(flightFence);flightFence=null
+        gl.deleteSync(flightFence);flightFence=null;
+        if(submitted){
+          const blocked=now-submitted;
+          submitted=0;
+          if(blocked>120)settleUntil=now+min(360,blocked*.36)
+        }
       }
+      if(!changed&&now<settleUntil)return;
+      changed=false;settleUntil=0;
       const d=manifest.data,{list,id,cfg}=selected();
       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
       hangar.show(d.operator,id,cfg,list);
@@ -83,14 +98,17 @@ const lobby=(()=>{
       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
       hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:.48*max(0,sin(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0);
-      if(gl.fenceSync)flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+      if(gl.fenceSync){
+        flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+        if(!front.classList.contains('live'))submitted=now
+      }
       front.classList.add('live');
       // Let the compositor present the actual character first. The same
       // promise is awaited if a player deploys during background loading.
       // Measure idle time from actual GPU progress, not submission.
       if(!warming&&!live&&!cold){
         warming=true;
-        const warm=()=>{if(state==='menu'&&(!modal.open||panel==='outfit')&&!$('#rack').open)
+        const warm=()=>{if(state==='menu'&&!outfit.opening&&(!modal.open||panel==='outfit')&&!$('#rack').open)
           prepare().catch(e=>{console.warn(e);error='战区载入失败';update()});
           else warming=false};
         // A short idle window buys the first gesture priority; the launch

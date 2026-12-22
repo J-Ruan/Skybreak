@@ -1,0 +1,1 @@
+python tests/experience_weather.py docs/reports/player-experience/control/weather1 => 0

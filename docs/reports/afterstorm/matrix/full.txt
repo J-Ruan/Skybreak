@@ -1,0 +1,52 @@
+Tue Dec 22 13:00:23 UTC 2026
+Linux x86_64
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+400000 100000
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Tue Dec 22 13:00:23 UTC 2026
+debt 0
+opening 3 -13.41% -7.11% PASS
+royale 3 -15.52% 6.47% PASS
+Tue Dec 22 13:05:34 UTC 2026
+b5-silent 0
+bridge 3 -3.76% -11.46% PASS
+defuse 3 -6.98% -7.05% PASS
+opening 3 -11.13% -14.57% PASS
+raid 3 -8.18% -13.54% PASS
+range 3 -6.81% -20.54% PASS
+royale 3 -22.47% -36.70% PASS
+team 3 -10.26% -25.13% PASS
+town 3 -24.41% -10.78% PASS
+Tue Dec 22 13:28:04 UTC 2026
+b5-on 0
+opening 3 -8.61% -1.60% PASS
+raid 3 -5.22% -3.19% PASS
+town 3 -19.67% -23.73% PASS
+Tue Dec 22 13:36:44 UTC 2026
+b6-silent 1
+bridge 3 2.82% 19.04% FAIL
+defuse 3 -5.03% -15.31% PASS
+opening 3 -10.15% 2.42% PASS
+raid 3 -5.76% -8.77% PASS
+range 3 -6.45% 1.43% PASS
+royale 3 -3.00% -23.26% PASS
+team 3 -8.97% -3.99% PASS
+town 3 -5.17% -17.25% PASS
+Tue Dec 22 13:57:34 UTC 2026
+b6-on 0
+opening 3 -13.33% -22.55% PASS
+raid 3 -6.34% -9.88% PASS
+town 3 -14.55% 5.24% PASS
+Tue Dec 22 14:06:43 UTC 2026
+switch 1
+opening 3 3.47% 2.61% PASS
+raid 3 3.57% 22.05% FAIL
+town 3 7.40% 0.00% FAIL
+Tue Dec 22 14:15:22 UTC 2026
+debt-check 0
+opening 3 -14.70% 3.11% PASS
+Tue Dec 22 14:18:48 UTC 2026
+switch-check 1
+raid 3 4.23% 7.26% PASS
+town 3 7.90% -12.61% FAIL
+Tue Dec 22 14:25:05 UTC 2026

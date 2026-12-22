@@ -1,0 +1,45 @@
+Tue Dec 22 14:39:12 UTC 2026
+defuse 0 before
+defuse b5.html 46.05 55.4 0.12000000000000001 52 [21, 4, 616, 93, 6]
+defuse 0 after
+defuse Skybreak.html 44.05 63 0.15 52 [21, 4, 616, 93, 6]
+defuse 1 after
+defuse Skybreak.html 45.150000000000006 54.5 0.1325 52 [21, 4, 616, 93, 6]
+defuse 1 before
+defuse b5.html 48.150000000000006 67.5 0.14166666666666666 52 [21, 4, 616, 93, 6]
+defuse 2 before
+defuse b5.html 48.7 64.6 0.1375 52 [21, 4, 616, 93, 6]
+defuse 2 after
+defuse Skybreak.html 44.150000000000006 56.6 0.125 52 [21, 4, 616, 93, 6]
+Tue Dec 22 14:40:56 UTC 2026
+raid 0 before
+raid b6.html 123.6 175.6 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 112.69999999999999 125.8 0.0 18 [50, 0, 0, 0, 1]
+raid 1 after
+raid Skybreak.html 110.05 127.4 0.0 18 [50, 0, 0, 0, 1]
+raid 1 before
+raid b6.html 119.3 149 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid b6.html 119.05 153.6 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid Skybreak.html 113.5 197 0.0 18 [50, 0, 0, 0, 1]
+already measured: b6-silent bridge
+Tue Dec 22 14:43:57 UTC 2026
+royale 0 before
+royale b6.html 47.8 75.9 0.5025000000000001 54 [7, 2, 1859, 211, 20]
+royale 0 after
+royale Skybreak.html 47.8 79.3 0.38833333333333336 54 [7, 2, 1859, 211, 20]
+royale 1 after
+royale Skybreak.html 45.7 59.8 0.3983333333333333 54 [7, 2, 1859, 211, 20]
+royale 1 before
+royale b6.html 46.849999999999994 61.1 0.36916666666666664 54 [7, 2, 1859, 211, 20]
+royale 2 before
+royale b6.html 47.0 73.5 0.465 54 [7, 2, 1859, 211, 20]
+royale 2 after
+royale Skybreak.html 45.95 57.1 0.3608333333333333 54 [7, 2, 1859, 211, 20]
+dist/Skybreak.html: OK
+/workspace/storm/ref/b4.html: OK
+/workspace/storm/ref/b5.html: OK
+/workspace/storm/ref/b6.html: OK
+Tue Dec 22 14:45:57 UTC 2026

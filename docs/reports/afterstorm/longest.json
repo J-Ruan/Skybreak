@@ -1,0 +1,90 @@
+[
+ {
+  "run": "trace",
+  "html": "417d7061960b159356f7277deb042ab89f50cfc72cfbd8bee535d5b3a379f105",
+  "task": [
+   4690.4000000059605,
+   2704
+  ],
+  "stacks": [
+   [
+    "makeHangar",
+    4693.9000000059605,
+    4783.4000000059605,
+    "Error\n    at eval (eval at evaluate (:311:30), <anonymous>:16:69)\n    at Object.frame (https://base.test/:21929:22)\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:13:23)\n    at presentBase (https://base.test/:27441:11)\n    at loop (https://base.test/:27468:46)"
+   ],
+   [
+    "lobby.frame",
+    4693.800000011921,
+    6220.700000017881,
+    "Error\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:16:69)\n    at presentBase (https://base.test/:27441:11)\n    at loop (https://base.test/:27468:46)"
+   ]
+  ],
+  "loaf": [
+   [
+    4678.5999999940395,
+    1544,
+    4690.5,
+    6221.0999999940395,
+    [
+     [
+      "FrameRequestCallback",
+      "loop",
+      21748,
+      4693.700000017881,
+      1527.199999988079,
+      0
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "run": "free",
+  "html": "417d7061960b159356f7277deb042ab89f50cfc72cfbd8bee535d5b3a379f105",
+  "task": [
+   4824.9000000059605,
+   2936
+  ],
+  "stacks": [
+   [
+    "makeHangar",
+    4830.800000011921,
+    4926.100000023842,
+    "Error\n    at eval (eval at evaluate (:311:30), <anonymous>:16:69)\n    at Object.frame (https://base.test/:21929:22)\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:13:23)\n    at presentBase (https://base.test/:27441:11)\n    at loop (https://base.test/:27468:46)"
+   ],
+   [
+    "lobby.frame",
+    4830.800000011921,
+    6511.9000000059605,
+    "Error\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:16:69)\n    at presentBase (https://base.test/:27441:11)\n    at loop (https://base.test/:27468:46)"
+   ]
+  ],
+  "loaf": [
+   [
+    4820.100000023842,
+    1694.3999999761581,
+    4825,
+    6512.300000011921,
+    [
+     [
+      "FrameRequestCallback",
+      "",
+      -1,
+      4825.5,
+      5.100000023841858,
+      4.5
+     ],
+     [
+      "FrameRequestCallback",
+      "loop",
+      21748,
+      4830.600000023842,
+      1681.5,
+      0
+     ]
+    ]
+   ]
+  ]
+ }
+]

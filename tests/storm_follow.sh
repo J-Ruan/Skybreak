@@ -1,0 +1,69 @@
+#!/bin/bash
+# After the frame/latency gates. Isolate heavy trials. Keep previous reports
+# read-only, using their drivers with the same checks on the pinned HTML.
+set -euo pipefail
+T=$(realpath "$1")
+GAME=$2
+V=docs/reports/afterstorm
+G=dist/Skybreak.html
+P=$V/control
+mkdir -p "$P"
+export CPUSET=0-3 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+git show "$GAME:dist/Skybreak.html"|cmp - "$G"
+git show 11b3e82:dist/Skybreak.html|cmp - "$T/download.html"
+pin=$(sha256sum "$G"|cut -d' ' -f1)
+run(){
+ local tag=$1 rc=0;shift
+ git diff --exit-code "$GAME" -- src assets build.py dist
+ test ! -e "$P/$tag.txt"
+ bash tests/storm_run.sh "$tag" control '补充专项，复用对应路径与旧命令' "$@" || rc=$?
+ echo "$tag $rc"|tee -a "$P/status"
+}
+adapt(){
+ local name=$1;shift
+ local file="$P/$name.sh"
+ sed -e "s@docs/reports/player-experience@$V@g" "$@" "tests/experience_${name}.sh" >"$file"
+ run "$name" bash "$file" "$T"
+}
+case ${3:?group} in
+ diagnostics)
+  run process python tests/revision_process.py "$V/process" "$G" "$pin"
+  run counts bash -c 'python tests/experience_process_check.py "$1/process" >"$1/process.csv"' _ "$V"
+  run draw python tests/revision_draw.py "$G" "$V/draw" town raid opening bridge royale
+  run rays python tests/revision_rays.py "$V/rays"
+  run dsp python tests/storm_transfer.py "$G" "$V/transfer"
+  run owners python tests/experience_owners.py "$P/owners" --retain
+  run dispose python tests/experience_owners.py "$P/dispose"
+  run balance python docs/handoff/beta-7/measure.py "$V/suite/fixes/mix/mix.wav"
+  run memory python tests/storm_memory.py
+  ;;
+ art)
+  for size in 1600x900 320x568 568x320 844x390; do
+   run "crew-$size" python tests/storm_geometry.py "$V/crew/$size" "$G" "$size"
+  done
+  run restore python tests/storm_context.py "$V/restore" "$G"
+  run drill python tests/storm_drill.py "$V/drill" "$G" 1280x720
+  run retail python tests/storm_room.py "$V/retail" "$G" 1366x768
+  ;;
+ regression)
+  run state python tests/experience_state.py "$P/state" --film
+  run held python tests/experience_coach.py "$P/held" 2
+  run clicks python tests/experience_clicks.py "$P/clicks1"
+  run weather python tests/experience_weather.py "$P/weather1"
+  run versions python tests/experience_versions.py "$P/versions.csv"
+  run history python tests/history7.py "$V/history"
+  for c in mass slot stacks fee;do run "$c" python tests/experience_bounds.py "$V/bounds/$c" "$c";done
+  adapt extras -e '/^run local /d' -e '/^run offline /d'
+  adapt overlay
+  adapt warning -e 's/2b9e511/11b3e82/g;s@/Skybreak.html;git@/download.html;git@'
+  run replay bash tests/experience_replay.sh "$V/replay" feedback_edges test_game test_entry8 modes goals7 screens7
+  ;;
+ paths)
+  adapt follow -e '/^run risk /d' -e 's/^for size in .*;do$/for size in 1280x720 1920x1080;do/' \
+    -e 's/--switch opening town raid royale/--switch opening town raid royale bridge/' \
+    -e 's@tests/experience_return.py@tests/storm_laps.py@' \
+    -e 's@tests/experience_views.py@tests/revision_views.py@'
+  ;;
+ *) exit 2;;
+esac
+git diff --exit-code "$GAME" -- src assets build.py dist

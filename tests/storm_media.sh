@@ -5,8 +5,11 @@ set -euo pipefail
 T=$(realpath "$1"); V=docs/reports/afterstorm/film
 G=dist/Skybreak.html
 mkdir -p "$V"
-for size in 568x320 320x568 844x390 1920x1080;do
- for tag in before after; do
+if [[ $# == 1 ]];then set -- "$T" 568x320 320x568 844x390 1920x1080 inspect;fi
+for size in "${@:2}";do
+ modes="before after";driver=storm_film
+ if [[ $size == inspect ]];then modes=inspect;size=1280x720;driver=storm_inspect;fi
+ for tag in $modes; do
   key=$tag-$size
   src=$G
   if [[ "$tag" == before ]]; then
@@ -18,7 +21,7 @@ for size in 568x320 320x568 844x390 1920x1080;do
     local label=$1;shift
     bash tests/storm_run.sh "$key-$label" film '同路线原声与合成帧，一次采集' "$@"
   }
-  if ! test -f "$D/tap.flac";then run live python tests/storm_film.py "$D" "$src" "$tag" "$size";fi
+  if ! test -f "$D/tap.flac";then run live python "tests/$driver.py" "$D" "$src" "$tag" "$size";fi
   python - "$D" "$src" <<'PY'
 from pathlib import Path
 import hashlib,sys,json

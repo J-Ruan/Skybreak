@@ -1,0 +1,5 @@
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4 | 417d7061960b159356f7277deb042ab89f50cfc72cfbd8bee535d5b3a379f105
+opening-0 124.65 150 118.75 169.9 first play delta 0
+opening-1 127.8 174.4 114.0 146.7 first play delta 0
+opening-2 126.65 145.2 113.8 148 first play delta 0
+opening 3 -10.15% 1.93% PASS

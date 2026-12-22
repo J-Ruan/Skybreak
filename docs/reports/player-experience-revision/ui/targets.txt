@@ -1,0 +1,17 @@
+Tue Dec 22 07:43:52 UTC 2026
+python tests/targets7.py docs/reports/player-experience-revision/ui/targets 
+844 right []
+{'k': 'KeyG', 'label': '切换', 'x': 728, 'y': 6, 'w': 53, 'h': 53, 'hits': [1, 1, 1, 1, 1], 'style': 'auto'}
+{'time': 0.02, 'open': False, 'target': '遗物', 'bag': 12, 'items': [['w14', 1], ['light', 12]], 'msg': '', 'pitch': -0.08, 'kg': 1.138}
+844 left []
+320 right []
+320 left []
+568 right []
+568 left []
+390 right []
+390 left []
+768 right []
+768 left []
+360 right []
+360 left []
+Tue Dec 22 07:44:18 UTC 2026

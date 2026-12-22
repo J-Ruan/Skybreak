@@ -1,0 +1,3 @@
+python docs/handoff/beta-6/doors.py --out docs/reports/player-experience-revision/suite/fixes/doors.json --screens docs/reports/player-experience-revision/suite/fixes/doors 
+occupied False opened 24 / 24
+occupied True opened 24 / 24

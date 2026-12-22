@@ -1,0 +1,6 @@
+python tests/matches4.py docs/reports/player-experience-revision/suite/tactics 
+PASS solo
+PASS team
+PASS classic
+PASS raid
+PASS cleanup

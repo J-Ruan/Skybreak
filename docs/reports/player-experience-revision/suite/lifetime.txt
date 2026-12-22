@@ -1,0 +1,14 @@
+python tests/lifetime6.py docs/reports/player-experience-revision/suite/lifetime 
+0 战败 {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 18728840
+1 胜利 {'documents': 1, 'nodes': 977, 'jsEventListeners': 256} 9 21639912
+2 战败 {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 19252136
+3 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 20906904
+4 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21068404
+5 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21142780
+6 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21192420
+7 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21299128
+8 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21375844
+9 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21406036
+10 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21431592
+11 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21719744
+12 None {'documents': 1, 'nodes': 962, 'jsEventListeners': 247} 9 21728200

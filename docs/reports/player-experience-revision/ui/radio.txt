@@ -1,0 +1,15 @@
+Tue Dec 22 07:40:59 UTC 2026
+python tests/radio7.py docs/reports/player-experience-revision/ui/radio dist/Skybreak.html --check 
+A-voice-50 最后五秒！ 最后五秒！ 信号生效。
+A-voice-100 最后五秒！ 最后五秒！ 信号生效。
+A-voice-500 最后五秒！ 最后五秒！ 信号生效。
+A-mute-50 最后五秒！ 最后五秒！ 信号生效。
+A-mute-100 最后五秒！ 最后五秒！ 信号生效。
+A-mute-500 最后五秒！ 最后五秒！ 信号生效。
+B-voice-50 最后五秒！ 最后五秒！ 信号生效。
+B-voice-100 最后五秒！ 最后五秒！ 信号生效。
+B-voice-500 最后五秒！ 最后五秒！ 信号生效。
+B-mute-50 最后五秒！ 最后五秒！ 信号生效。
+B-mute-100 最后五秒！ 最后五秒！ 信号生效。
+B-mute-500 最后五秒！ 最后五秒！ 信号生效。
+Tue Dec 22 07:41:36 UTC 2026

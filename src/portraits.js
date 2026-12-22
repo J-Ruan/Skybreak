@@ -69,7 +69,11 @@ const portraits=(()=>{
       float spots=smoothstep(.956,1.,grit)*band(h+2.6,2.15)*band(u-4.2,3.)*detail;
       diffuseColor.rgb=skin*(1.-.31*spots+.105*(grit-.5)*detail);
     `).replace('#include <opaque_fragment>',`
-      outgoingLight+=vec3(.093,.023,.014)*diffuseColor.rgb*(1.-max(dot(normal,normalize(vViewPosition)),0.));
+      float ear=1.-max(dot(normal,normalize(vViewPosition)),0.);
+      float cheek=exp(-.052*dot(vec2(u-4.,h+3.),vec2(u-4.,h+3.)))*front;
+      outgoingLight*=mix(vec3(1.),vec3(1.06,.924,.91),cheek);
+      outgoingLight+=vec3(.165,.037,.017)*diffuseColor.rgb*ear;
+      outgoingLight+=vec3(.021,.013,.01)*front*skin*(1.-eyes);
       #include <opaque_fragment>
     `)
   }

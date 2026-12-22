@@ -22,9 +22,10 @@
     function mesh(geom,coat,x=0,y=0,z=0,sx=1,sy=1,sz=1){
       const P=geom.attributes.position,N=geom.attributes.normal,start=xyz.length/3;
       c.setHex(coat[0]);
+      const size=V(sx,sy,sz),offset=V(x,y,z);
       for(let i=0;i<P.count;i++){
-        p.fromBufferAttribute(P,i).multiply(V(sx,sy,sz)).add(V(x,y,z)).applyMatrix4(frame);
-        n.fromBufferAttribute(N,i).divide(V(sx,sy,sz)).transformDirection(frame);
+        p.fromBufferAttribute(P,i).multiply(size).add(offset).applyMatrix4(frame);
+        n.fromBufferAttribute(N,i).divide(size).transformDirection(frame);
         xyz.push(p.x,p.y,p.z); normal.push(n.x,n.y,n.z);
         material.push(c.r,c.g,c.b,coat[1]);shade.push(1)
       }
@@ -107,24 +108,34 @@
     // Voxel density estimates ambient occlusion around folds, pockets and fittings.
     const bounds=new T.Box3().setFromArray(xyz),density=50;
     const size=bounds.getSize(V()).multiplyScalar(density).ceil().addScalar(12),w=size.x,wh=w*size.y;
-    const field=new Float32Array(wh*size.z),tmp=new Float32Array(field.length),samples=[];
-    for(let j=0;j<xyz.length;j+=3){
-      const v=V().fromArray(xyz,j).sub(bounds.min).multiplyScalar(density).addScalar(6);samples.push(v)
+    const field=new Float32Array(wh*size.z),tmp=new Float32Array(field.length);
+    // Keep the precise original JS double samples and operation order.
+    // Flat scratch avoids tens of thousands of Vector3s on a cold outfit.
+    const q=new Float64Array(xyz.length);
+    for(let i=0;i<q.length;i+=3){
+      q[i]=(xyz[i]-bounds.min.x)*density+6;
+      q[i+1]=(xyz[i+1]-bounds.min.y)*density+6;
+      q[i+2]=(xyz[i+2]-bounds.min.z)*density+6
     }
-    const offset=v=>(v.x|0)+(v.y|0)*w+(v.z|0)*wh;
-    const u=V(),v=V();
     for(let i=0;i<index.length;i+=3){
-      const a=samples[index[i]];
-      u.subVectors(samples[index[i+1]],a);v.subVectors(samples[index[i+2]],a);
-      const steps=Math.ceil(max(u.length(),v.length(),1));
-      for(let j=0;j<=steps;j++)for(let l=0;l<=steps-j;l++)
-        field[offset(p.copy(a).addScaledVector(u,j/steps).addScaledVector(v,l/steps))]=1
+      const a=index[i]*3,b=index[i+1]*3,c=index[i+2]*3;
+      const x=q[a],y=q[a+1],z=q[a+2];
+      const u=q[b]-x,v=q[b+1]-y,r=q[b+2]-z;
+      const U=q[c]-x,VY=q[c+1]-y,R=q[c+2]-z;
+      const steps=Math.ceil(max(Math.sqrt(u*u+v*v+r*r),Math.sqrt(U*U+VY*VY+R*R),1));
+      for(let j=0;j<=steps;j++)for(let l=0;l<=steps-j;l++){
+        const t=j/steps,f=l/steps;
+        field[(x+u*t+U*f|0)+(y+v*t+VY*f|0)*w+(z+r*t+R*f|0)*wh]=1
+      }
     }
     for(const d of [1,w,wh]){
       for(let i=d;i<field.length-d;i++)tmp[i]=.5*field[i]+.25*(field[i-d]+field[i+d]);
       for(let i=d;i<field.length-d;i++)field[i]=.5*tmp[i]+.25*(tmp[i-d]+tmp[i+d])
     }
-    samples.forEach((v,i)=>shade[i]=max(.18,min(1,1.13-1.55*field[offset(v.addScaledVector(n.fromArray(normal,3*i),1.57))])));
+    for(let i=0;i<q.length;i+=3){
+      const offset=(q[i]+normal[i]*1.57|0)+(q[i+1]+normal[i+1]*1.57|0)*w+(q[i+2]+normal[i+2]*1.57|0)*wh;
+      shade[i/3]=max(.18,min(1,1.13-1.55*field[offset]))
+    }
     const g=new T.BufferGeometry();
     for(const [key,items,len] of [['position',xyz,3],['normal',normal,3],['finish',material,4],['ao',shade,1]])
       g.setAttribute(key,new T.Float32BufferAttribute(items,len));
@@ -132,7 +143,8 @@
     if(detail.length){
       const far=new T.BufferGeometry();let cursor=0,ix=[];
       for(const [at,n,replacement] of detail){
-        ix=ix.concat(index.slice(cursor,at),replacement);cursor=at+n
+        for(;cursor<at;cursor++)ix.push(index[cursor]);
+        for(const k of replacement)ix.push(k);cursor=at+n
       }
       far.setIndex(ix.concat(index.slice(cursor)));
       far.attributes={...g.attributes};far.boundingSphere=g.boundingSphere;
@@ -684,7 +696,9 @@
   window.makeInfantry=(role='rifle',operator=-1)=>{
     if(!['rifle','medic','heavy','sniper','shield','commander','engineer','scout'].includes(role))role='rifle';
     resource ||= materials();
-    const rig=loadout(role);
+    // The lobby mounts the real carry model. Only a field actor needs
+    // the AI carbine and base fatigues. The riot shield is still issued.
+    const rig=operator<0||role==='shield'?loadout(role):null;
     const root=new T.Group(),mat=armor(resource.grain,role);
     const bone=(name,parent,x=0,y=0,z=0)=>{
       const j=new T.Bone();j.name=name;parent.add(j);j.position.set(x,y,z);return j
@@ -700,7 +714,7 @@
     const muzzle=bone('muzzle',gun,0,.009,sniper?1.43:heavy?1.21:1.012);
     if(operator<0)part(pelvis,resource.hips);
     if(operator<0){part(chest,rig.torso);part(head,rig.helmet)}
-    part(gun,rig.carbine);part(mag,rig.magazine);
+    if(operator<0){part(gun,rig.carbine);part(mag,rig.magazine)}
     const shield=role==='shield'?bone('riot shield',chest):null;
     if(shield)part(shield,rig.shield);
     const legs=[],arms=[];
@@ -726,7 +740,7 @@
     if(operator>=0){
       fitUniform(root,operator,batch,part,mat);
       animateFace=portraits.create(head,operator);
-      baseGun.visible=mag.visible=false;
+      mag.visible=false;
       const cloth=mat.uniforms.roleTint.value;
       cloth.setHex([0xd9c3ab,0x73aed3,0xeeffff,0x91a2be,0xda7856,0x253044,0xfbc97c,0xdedfa0][operator]);
       root.userData.mount=(copy,id,cfg)=>{
@@ -863,8 +877,8 @@
         head.rotation.set(-.026+.018*v+.314*a,.185+look+.035*w-.085*a,-.005+.033*a+.024*w);
         animateFace(t,a,m);
         const small=carry.id===14;
-        gun.position.set(small?-.073:-.106,.085+.011*v+.177*a+.121*m,small?.485:.356+.007*w+.036*a);
-        gun.rotation.set(.49-.28*a-.35*m,small?.56:1.4-.24*m+.037*w,-.258+.25*a-.022*v,'ZXY');
+        gun.position.set(small?-.073:-.106,.071+.011*v+.119*a+.121*m,small?.485:.356+.007*w+.036*a);
+        gun.rotation.set(.49-.28*a-.35*m,small?.56:1.59-.24*m+.037*w,-.258+.25*a-.022*v,'ZXY');
         if(state.salute){
           const tilt=a*(.17+.05*cos(t*2+operator));
           spine.rotation.y+=tilt;gun.rotation.z+=tilt;gun.rotation.y+=tilt*.7;

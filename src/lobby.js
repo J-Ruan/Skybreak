@@ -79,7 +79,7 @@ const lobby=(()=>{
       const speed=pref.reduced?1:1-exp(-10*dt);
       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
-      hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:max(0,cos(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0);
+      hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:.48*max(0,sin(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0);
       if(gl.fenceSync)flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
       front.classList.add('live');
       // Let the compositor present the actual character first. The same
@@ -98,7 +98,7 @@ const lobby=(()=>{
     }catch(e){console.warn(e);error='机库渲染中止 · 请刷新';update()}
   }
   function roster(active){
-    gallery=active;depth=active&&!pref.reduced?1.45:0;target=-.13;update()
+    gallery=active;depth=active?1.45:0;inspect=0;target=-.13;update()
   }
   async function actionBase(k){
     if(state!=='menu')return;
@@ -119,7 +119,7 @@ const lobby=(()=>{
     else if(k==='turn'){target+=1.571;Sound.cue('land')}
     else if(k==='inspect'){inspect=2.4;Sound.cue('switch')}
     else if(k==='portrait'){depth=depth>1.56?(gallery&&!pref.reduced?1.45:0):1.76;target=-.23;inspect=0}
-    else if(k==='reset'){target=-.13;depth=gallery&&!pref.reduced?1.45:0}
+    else if(k==='reset'){target=-.13;depth=gallery?1.45:0;inspect=0}
     else if(k==='motion'){pref.reduced=!pref.reduced;save();update()}
     else if(k==='archive')await dossier.open();
     else if(k==='report'){

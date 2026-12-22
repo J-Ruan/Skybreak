@@ -26,7 +26,7 @@ const locker=(()=>{
   const waveTag=document.createElement('span');
   waveTag.id='intelWave';waveTag.hidden=true;viewport.append(waveTag);
   stats.setAttribute('aria-live','polite');
-  let stage,cam,pivot,selected,gunId,foe,origin,zoom,drag,extent,model,enemyId=0,dirty=false;
+  let station,stage,cam,pivot,selected,gunId,foe,origin,zoom,drag,extent,model,enemyId=0,dirty=false;
   const foes=new Map();
   let editing=false,draft={},socket='sight';
   function dossier(code){
@@ -55,20 +55,8 @@ const locker=(()=>{
   function init(){
     stage=new T.Scene();
     stage.environment=scene.environment;
-    stage.background=canvasMap(1024,640,(c,w,h)=>{
-      const g=c.createRadialGradient(485,255,12,485,320,575);
-      g.addColorStop(0,'#51606a');g.addColorStop(.61,'#243441');g.addColorStop(1,'#111f29');
-      c.fillStyle=g;c.fillRect(0,0,w,h);
-      for(let i=0;i<32000;i++){
-        c.fillStyle=i%2?'#f3f6ff09':'#0b0b1010';c.fillRect(random()*w,random()*h,1,1)
-      }
-      c.fillStyle='#a3cfdd0c';
-      for(let i=0;i<w;i+=48)c.fillRect(i,0,1,h);
-      for(let i=0;i<h;i+=48)c.fillRect(0,i,w,1);
-      const shadow=c.createRadialGradient(512,0,1,512,0,392);
-      shadow.addColorStop(0,'#0409108a');shadow.addColorStop(1,'#03090900');
-      c.translate(0,541);c.scale(1,.095);c.fillStyle=shadow;c.fillRect(0,-400,w,800)
-    });
+    stage.background=new T.Color(0x102333);
+    station=sceneryObjects(()=>repairStation(stage));
     cam=new T.OrthographicCamera(-2,2,1,-1,.01,30);cam.position.z=7;
     pivot=new T.Group();stage.add(pivot);
     stage.add(new T.HemisphereLight(0xd4e8ff,0xb5a390,1.64));
@@ -88,6 +76,7 @@ const locker=(()=>{
     const padding=foe&&w<410?max(1.28,h/max(100,h-74)):foe?1.28:1.32;
     const frame=max(extent.y*padding,extent.x*(foe?1.18:1.13)*h/w)/zoom;
     cam.top=frame/2;cam.bottom=-cam.top;cam.right=cam.top*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();
+    station(cam.right*2,frame,extent,!foe&&zoom===1&&Math.abs(pivot.rotation.y-1.36)<.001);
     display.clear();display.render(stage,cam)
   }
   function request(){
@@ -101,7 +90,7 @@ const locker=(()=>{
     const code=codes[selected],type=foe?roster[code][1]:-1;
     // The long rotor, tracked hulls and shouldered rifles need different
     // viewing angles. A shallow angle keeps both drone wings in view.
-    const [tilt,yaw]=!foe?[.148,1.31]:type===4?[.08,code==='d'?-.27:code==='s'?.91:.68]:
+    const [tilt,yaw]=!foe?[.136,1.36]:type===4?[.08,code==='d'?-.27:code==='s'?.91:.68]:
       type===5?[.24,-.88]:type===6?[.18,-.89]:type===7?[.21,-1.05]:[.14,-.41];
     pivot.rotation.set(tilt,yaw,foe?0:-.072,'YXZ');
     request()
@@ -154,10 +143,15 @@ const locker=(()=>{
       '<div class="meters">'+values.map(([n,val,k])=>'<div><span data-short="'+n.slice(-2)+'">'+n+'</span><strong>'+val+'</strong><i style="--fraction:'+clamp(k)+'"></i></div>').join('')+'</div>';
     waveTag.hidden=!foe||wave<0;
     if(!waveTag.hidden)waveTag.textContent='首次出现 · 第 '+(wave+1)+' 波';
-    $('#equip').textContent=foe?'返回军械库':origin==='menu'?'设为开局武器':s.tactical?'只读图鉴 · 返回':'装备并继续';
+    $('#equip').textContent=foe?'返回军械库':origin==='menu'?(i===primaryGun()?'已装备 · 返回基地':'设为开局武器'):s.tactical?'只读图鉴 · 返回':'装备并继续';
     $('#slot').textContent=(foe?'INTEL':'ARMORY')+'    /    '+pad(i+1)+' – '+total;
     Array.from(items.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
     stats.parentElement.scrollTop=0;
+    const current=items.children[i];
+    if(current&&items.scrollWidth>items.clientWidth){
+      if(current.offsetLeft<items.scrollLeft||current.offsetLeft+current.offsetWidth>items.scrollLeft+items.clientWidth)
+        current.scrollIntoView({block:'nearest',inline:'center'})
+    }
     showModel()
   }
   function tab(enemy){
@@ -171,7 +165,7 @@ const locker=(()=>{
       const equipped=!foe&&(origin==='menu'?primaryGun():p.mode)===i;
       const name=foe?roster[item][0]:item.name;
       const info=foe?briefing[item][0]:equipped?'已装备':item.kind;
-      return '<button data-id="'+i+'"><small>'+(foe?pad(i+1):item.key)+'</small><b>'+name+'</b><span>'+info+'</span></button>'
+      return '<button data-id="'+i+'">'+(foe?'':itemPicture('w'+i))+'<small>'+(foe?pad(i+1):item.key)+'</small><b>'+name+'</b><span>'+info+'</span></button>'
     }).join('');
     pick(foe?enemyId:gunId)
   }
@@ -201,7 +195,7 @@ const locker=(()=>{
     $('#equip').disabled=true;
     closeModal();host.showModal();$('#slot').textContent='载入模型…';
     try{
-      await prepare();
+      await prepareBay();
       if(!host.open)return;
       if(!stage)init();
       rig.setLite(false);
@@ -263,6 +257,10 @@ const locker=(()=>{
     if(foe)tab(false);else leave(origin==='menu'||!s.tactical)
   };
   $('#arms').onclick=()=>{if(stage)tab(false)};
+  const page=document.createElement('button');
+  page.id='nextArm';page.textContent='›';page.setAttribute('aria-label','翻动枪架');
+  page.onclick=()=>{items.scrollLeft=items.scrollLeft>items.scrollWidth-items.clientWidth-64?0:items.scrollLeft+items.clientWidth*.94};
+  host.append(page);
   $('#intel').onclick=()=>{if(stage)tab(true)};
   items.onclick=e=>{
     if(editing){

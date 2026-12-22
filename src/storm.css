@@ -1,0 +1,47 @@
+/* 黑潮港 · 风暴初霁. Preserve all safe-area and touch geometry in dispatch. */
+:root{--deep:#071825;--spray:#88f4ef;--amber:#ffb36b;--action:linear-gradient(107deg,#ffb36b,#ff7835);--line:1px solid #a7dbef40}
+#front.live #navigation,#rack header{background:linear-gradient(105deg,#04111dfc,#0b2131fa 60%,#071621fa);border-bottom:var(--line)}
+#front #navigation button.chosen,#rack header button[aria-pressed=true]{background:linear-gradient(0deg,#46c0b935,transparent);color:var(--spray);box-shadow:inset 0 -3px var(--spray)}
+#front #navigation h1{filter:none}
+#front #identity h2{font-weight:950;letter-spacing:.055em;font-style:italic;color:#f1f7fa;text-shadow:0 3px 8px #06141d}
+#front.gallery #identity{background:linear-gradient(90deg,#04121bd1,transparent);text-shadow:0 1px 4px #031520}
+#front.gallery #identity small{color:var(--spray);letter-spacing:.15em}
+#front.gallery #recruit{background:linear-gradient(90deg,transparent,#07182597)}
+#front.gallery #recruit button[data-base^=role]{border:var(--line);border-radius:0;background:#071825df}
+#front.gallery #recruit button[aria-pressed=true]{color:var(--spray);border-color:var(--spray);background:#13515ae8}
+#front.gallery #recruit [aria-pressed=true]::after{content:"✓";color:var(--spray)}
+#front #dispatch #start,#front #recruit [data-base=base],#rack #equip:not(:disabled),#modal .btn.hot:not(:disabled){background:var(--action);color:#230f07;border:0;border-radius:0;box-shadow:inset 0 1px #ffdaad7a}
+#front.live #dispatch header,#front.live #identity,#front #pose{isolation:isolate}
+#front #dispatch #modes [aria-pressed=true]{border-color:var(--spray)}
+#front #dispatch #modes i{mask-image:linear-gradient(92deg,#0000,#0004 34%,#000e)}
+#front #pose button,#front #creative,#front #identity button,#front #dispatch header button{background:#071825df;border:var(--line);border-radius:1px}
+#front #pose button:hover,#front #creative:hover,#front #dispatch header button:hover,#front #identity button:hover{border-color:var(--spray);color:var(--spray)}
+#nextArm,#inventory .itemPicture{display:none}
+#rack #inventory button[aria-pressed=true],#rack.editing #inventory button.lit{box-shadow:inset 0 0 0 1px var(--spray);background:linear-gradient(130deg,#194758,#122633);color:var(--spray)}
+#rack .meters i::before,#rack .meters i:before{background:linear-gradient(90deg,#7cd7e0,#c7fffb)}
+#rack #slot{color:#cffefa;text-shadow:0 1px 3px black}
+#rack #slot:before{background:var(--spray);box-shadow:.6em 0 var(--spray)}
+#rack .zoom{background:#081a28d9;border:var(--line);padding-inline:.6em}
+#rack .zoom button{pointer-events:auto;min-height:34px;min-width:34px}
+#rack #specs .role{color:var(--spray)}
+#rack aside{background:linear-gradient(120deg,#0d2433,#05121e)}
+@media(min-width:960px) and (min-height:610px){
+ #front #navigation h1{margin-right:1.2vw}
+ #front #identity h2{font-size:clamp(36px,4.8vw,92px)}
+ #front.gallery #identity{padding:1.2em 0}
+ #front.gallery #identity h4{font-size:1.32em}
+ #front.gallery #recruit{max-width:25vw}
+ #front.gallery #recruit button[data-base^=role]{min-height:5.7dvh}
+ #rack[open]{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border:0;border-radius:0;background:var(--deep)}
+ #rack[open]:not(.editing,.intelMode){grid-template-columns:minmax(0,1fr) 28%;grid-template-rows:8.5% minmax(0,1fr) 21%}
+ #rack header{padding-inline:4vw}
+ #rack #specs h2{font:clamp(32px,4.2vw,84px) Russo,sans-serif}
+ #rack:not(.editing,.intelMode) #inventory{display:grid;position:relative;grid-template-columns:none;grid-auto-columns:calc((100% - 6 * clamp(5px,.65vw,14px)) / 7);grid-template-rows:1fr;grid-auto-flow:column;gap:clamp(5px,.65vw,14px);overflow-x:auto;scroll-snap-type:x proximity;margin:1.5vh 7vw 1.5vh 3vw;padding:0;scrollbar-color:#70cfc6 #0c232f}
+ #rack:not(.editing,.intelMode) #inventory button{isolation:isolate;align-items:center;justify-content:flex-end;scroll-snap-align:start;padding:0 0 .52em;background:linear-gradient(120deg,#1c3346,#0b2030);border:var(--line)}
+ #rack:not(.editing,.intelMode) #inventory button[aria-pressed=true]{background:linear-gradient(120deg,#20555d,#122d3b)}
+ #rack #inventory .itemPicture{position:absolute;display:block;top:2%;left:8%;width:84%;height:69%;max-height:none;max-width:none;aspect-ratio:auto;transform:none;filter:drop-shadow(1px 4px 4px #020911a3);pointer-events:none}
+ #rack:not(.editing,.intelMode) #inventory small{position:absolute;top:.36em;left:.6em;display:block;font:1em Russo;color:white}
+ #rack:not(.editing,.intelMode) #inventory span{position:absolute;right:4px;top:5px;color:#d4f5fa;font-size:clamp(10px,.72vw,15px)}
+ #rack:not(.editing,.intelMode) #inventory b{font:clamp(13px,1.1vw,21px) Russo;margin:0}
+ #rack:not(.editing,.intelMode) #nextArm{display:block;position:absolute;bottom:2.2%;right:2.9%;height:17%;width:max(44px,3.2vw);background:#132939;color:white;font-size:2em;border:var(--line)}
+}

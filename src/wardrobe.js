@@ -9,8 +9,8 @@ function fitUniform(root,id,batch,part,mat){
     varying float shadow;
     void main(){
       vec3 v=normalize(cameraPosition-P),n=normalize(N);
-      vec3 key=normalize(vec3(-.62,.82,.76)),sun=normalize(vec3(-.72,.49,-.89));
-      vec3 cool=normalize(vec3(.8,.58,-.36));
+      vec3 key=normalize(vec3(-.62,.82,.76)),sun=normalize(vec3(.67,.39,-.89));
+      vec3 cool=normalize(vec3(-.84,.58,-.29));
       float keyLight=max(0.,dot(n,key)),rim=max(0.,dot(n,sun)),fill=max(0.,dot(n,cool));
       float edge=pow(clamp(1.-dot(n,v),0.,1.),3.);
       float gloss=clamp(F.w,0.,1.);
@@ -29,7 +29,7 @@ function fitUniform(root,id,batch,part,mat){
       // on the face shield, the radio housings and anodised latches.
       float weave=1.-smoothstep(.04,.37,gloss);
       surface*=1.+.078*weave*(grit.g-.55);
-      vec3 c=surface*(bounce+vec3(1.,.92,.8)*keyLight*.89+1.96*warm*rim+.85*blue*fill);
+      vec3 c=surface*(bounce+vec3(1.,.92,.8)*keyLight*.89+2.34*warm*rim+.59*blue*fill);
       float shine=14.+124.*gloss;
       vec3 reflected=reflect(-v,n);
       c+=vec3(.95,.88,.78)*pow(max(dot(key,reflected),0.),shine)*(.027+.49*gloss);
@@ -38,7 +38,10 @@ function fitUniform(root,id,batch,part,mat){
       c+=surface*weave*.32*edge*(.58+fill);
       c+=vec3(.83,.91,1.)*gloss*gloss*.38*pow(max(reflected.y,0.),54.);
       c+=grit.b*gloss*vec3(.12);
-      c*=shadow*(.52+.48*shadow);
+      // The roof flags the key. Warm bounce grazes exposed weave and
+      // machined edges, with a foot-to-chest ambient occlusion gradient.
+      c+=edge*warm*rim*(.19+gloss*.61);
+      c*=shadow*(.49+.51*shadow)*(.75+.25*smoothstep(.18,1.39,P.y));
       if(F.w>1.5)c=F.rgb*1.32;
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>

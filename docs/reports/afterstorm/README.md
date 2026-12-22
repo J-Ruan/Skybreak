@@ -1,6 +1,6 @@
 # 风暴初霁 · 评审候选，未签收
 
-## 七页冻结包
+## 七页初测包 · [38 组实测及修订原因](b912ef1b/frozen.md)
 
 [游戏 b912ef1b](https://github.com/J-Ruan/test1/tree/b912ef1be3479f0553952b4a008d129f021ebe0d)　[下载 ZIP](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.zip)　[下载 HTML](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.html)　[校验值](https://github.com/J-Ruan/test1/blob/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/SHA256SUMS)　[开发试验与反例](trial/)　[运行索引](runs.tsv)
 

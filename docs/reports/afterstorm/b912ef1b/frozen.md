@@ -1,6 +1,6 @@
 # 七页候选 b912ef1b 的同机复算
 
-游戏 b912ef1be3479f0553952b4a008d129f021ebe0d。HTML SHA-256 为 417d7061960b159356f7277deb042ab89f50cfc72cfbd8bee535d5b3a379f105。[下载回验](trial/download-freeze.txt) · [主机和工具](host.txt) · [执行记录](runs.tsv) · [开发试验](trial/)。这里只记录该游戏的开发自测，仍未签收。
+游戏 b912ef1be3479f0553952b4a008d129f021ebe0d。HTML SHA-256 为 417d7061960b159356f7277deb042ab89f50cfc72cfbd8bee535d5b3a379f105。[下载回验](../trial/download-freeze.txt) · [主机和工具](host.txt) · [执行记录](../runs.tsv) · [开发试验](../trial/)。这里只记录该游戏的开发自测，仍未签收。
 
 ## 战斗
 
@@ -30,3 +30,7 @@
 ## 已完成的交互抽检
 
 [界面探针](probe/probe.json)、[旋转断点](edges/)、[上一版临时档升级与结算](upgrade/)、[风险](risk/)、[库存](stock/)、[新档](first/)、[九种触屏尺寸](paths/)、[鼠标](mouse/)、[键盘](keyboard/)的原脚本均返回 0。外测、现场体验和画质比稿需分开判定。
+
+## 修订前停止排队
+
+开关声各两轮 60 次、普通与编辑各 90 次实测[原始记录](heap/)与[退出码](heap/status)保留。发现 M24 的延时声部没有旧音源节点，触发动作中断时读取空引用。已跑完当前任务，未开始的工单[停止排队](cancelled.tsv)，[状态](status)的 125 专指未启动，不能作为测试成绩。新版本须从头独立验收。

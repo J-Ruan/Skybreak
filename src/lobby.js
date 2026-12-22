@@ -64,7 +64,8 @@ const lobby=(()=>{
     if(front.inert||!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
     try{
       const dt=min(.12,(now-last)*.001);last=now;
-      if(!hangar)hangar=makeHangar();
+      const cold=!hangar;
+      if(cold)hangar=makeHangar();
       const gl=display.getContext();
       if(flightFence){
         if(gl.clientWaitSync(flightFence,0,0)===gl.TIMEOUT_EXPIRED)return;
@@ -73,7 +74,9 @@ const lobby=(()=>{
       const d=manifest.data,{list,id,cfg}=selected();
       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
       hangar.show(d.operator,id,cfg,list);
-      if(portraits.pending.size)return;
+      // Separate first mesh construction from first shader compilation.
+      // Keep the cover state until the real bay has been drawn.
+      if(cold||portraits.pending.size)return;
       const speed=pref.reduced?1:1-exp(-10*dt);
       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
       inspect=max(0,inspect-dt);departure=max(0,departure-dt);

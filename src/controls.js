@@ -160,6 +160,7 @@ async function start(mode='classic',opts={}){
     // Until the first complete frame exists, stock remains the sole owner.
     // The simulation receives a detached preview under the same writer lease.
     resetGame(mode,opts);render(.016);
+    if(s.tactical&&!s.match&&!s.team&&!s.lab)primePack();
     if(mode==='raid'&&!opts.practice&&!manifest.begin(opts.load.map(o=>o.pid),opts.id))throw Error('出发写入失败');
     if(ranked&&!manifest.enter(s.run))throw Error('档案写入失败');
     s.registered=ranked;proceed()

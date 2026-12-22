@@ -186,6 +186,12 @@ function paintPack(message=''){
     $('.vicinity').scrollTop=0
   }
 }
+// Prepare actual loadout cells before the first interaction. Opening always
+// recomputes the full markup: walking, shots and looting may invalidate it.
+function primePack(){
+  selectedCell=dragCell='';
+  paintPack()
+}
 function openPack(focus=null){
   if(!s.tactical||state!=='play')return;
   if(s.raid&&G.counts.pick)s.raid.packSeen=true;

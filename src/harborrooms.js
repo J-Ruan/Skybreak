@@ -7,6 +7,49 @@ const harborRooms=(()=>{
     khaki=0x56543d,mustard=0xb0793b,copper=0xb35226,white=0xe4ecdc,amber=0xffb461,
     ice=0xccedfa,orange=0xed6a23,canvas=0x323d46;
   let room,sign='',pose=0,deal=-100,chapter=1,last=0,fence,dirty=true;
+  // An opaque, full-resolution color+depth surface for asynchronous
+  // presentation. Avoid the browser blocking dispatch on a half-rendered
+  // canvas. There is at most one submitted frame, shared by all rooms.
+  let surface,ready=false;
+  function freeSurface(){
+    if(!surface)return;
+    const {gl,fbo,depth,colour}=surface;
+    gl.deleteFramebuffer(fbo);gl.deleteRenderbuffer(depth);gl.deleteRenderbuffer(colour);
+    surface=null;ready=false
+  }
+  function acquire(gl){
+    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+    if(surface&&(surface.w!==w||surface.h!==h||surface.gl!==gl))freeSurface();
+    if(surface)return surface;
+    if(!w||!h||w*h>2800000||!gl.fenceSync||!gl.blitFramebuffer||gl.getContextAttributes()?.antialias)return null;
+    const fbo=gl.createFramebuffer();
+    if(!fbo)return null;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+    function attach(point,fmt){
+      const b=gl.createRenderbuffer();
+      if(!b)return null;
+      gl.bindRenderbuffer(gl.RENDERBUFFER,b);
+      gl.renderbufferStorage(gl.RENDERBUFFER,fmt,w,h);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER,point,gl.RENDERBUFFER,b);
+      return b
+    }
+    const colour=attach(gl.COLOR_ATTACHMENT0,gl.RGBA8);
+    const depth=attach(gl.DEPTH_ATTACHMENT,gl.DEPTH_COMPONENT24);
+    surface={gl,w,h,fbo,colour,depth};
+    const ok=colour&&depth&&gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
+    gl.bindRenderbuffer(gl.RENDERBUFFER,null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    if(!ok)freeSurface();
+    return surface
+  }
+  function present(){
+    const {gl,w,h,fbo}=surface;ready=false;
+    if(w!==gl.drawingBufferWidth||h!==gl.drawingBufferHeight){freeSurface();dirty=true;return}
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER,fbo);
+    gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);
+    if(document.body.dataset.station!==room.key)document.body.dataset.station=room.key
+  }
   function view(){
     if(!modal.open||state!=='menu'||$('#rack').open||!display||!bayLight||!glyph)return '';
     if(panel==='depot'){
@@ -35,6 +78,7 @@ const harborRooms=(()=>{
     exposed=false;
     if(pending){cancelIdleCallback(pending);pending=0}
     if(fence){display?.getContext().deleteSync(fence);fence=null}
+    freeSurface();
     if(!room)return;
     const used=new Set(),saved=new Set(portraits.maps.values());
     // Clear Three's list for the outgoing view without purging shared programs.
@@ -86,14 +130,14 @@ const harborRooms=(()=>{
       cam.setViewOffset(W,H,W*(.5-center),portrait?H*(key==='casefile'?.19:key==='port'?.395:.374):small?-H*.03:H*(key==='case'?.061:0),W,H);
       animate(reduced?1.91:now*.001,reduced);
       root.rotation.y=reduced?0:.023*sin(now*.00033)+.063*pose;
-      display.setRenderTarget(null);display.clear();display.render(scene,cam)
+      display.clear();display.render(scene,cam)
     }}
   }
   function frame(now){
     if(!room&&!modal.open)return;
     const name=view();
     if(name!==sign)release();
-    if(!name||document.hidden)return;
+    if(!name||document.hidden||display.getContext().isContextLost())return;
     if(!room){
       exposed=true;room=sceneryObjects(()=>build(name));sign=name;dirty=true;pose=0;
       if(portraits.pending.size){
@@ -101,20 +145,30 @@ const harborRooms=(()=>{
         portraits.ready().then(()=>{if(room===actual)dirty=true},()=>{})
       }
     }
-    if(!dirty&&(pref.reduced||now-last<40))return;
+    if(!ready&&!dirty&&(pref.reduced||now-last<40))return;
     const gl=display.getContext();
     if(gl.isContextLost())return;
     if(fence){
       if(gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED)return;
       gl.deleteSync(fence);fence=null
     }
-    room.draw(now);last=now;dirty=false;
-    if(document.body.dataset.station!==room.key)document.body.dataset.station=room.key;
-    if(gl.fenceSync)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)
+    if(ready){present();return}
+    display.setRenderTarget(null);
+    const target=acquire(gl);
+    if(target)gl.bindFramebuffer(gl.FRAMEBUFFER,target.fbo);
+    try{room.draw(now)}finally{if(target)gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+    last=now;dirty=false;
+    if(gl.fenceSync)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    if(target){ready=true;gl.flush()}
+    else if(document.body.dataset.station!==room.key)document.body.dataset.station=room.key
   }
   window.addEventListener('pointermove',e=>{if(room&&!pref.reduced)pose=clamp(e.clientX/W*2-1,-1,1)},{passive:true});
   window.addEventListener('resize',()=>dirty=true);
-  cv.addEventListener('webglcontextrestored',release);
+  cv.addEventListener('webglcontextlost',()=>{
+    // The driver owns the lost GPU allocations. Release the room before
+    // Three recreates its property lists, never delete old syncs on restore.
+    fence=surface=null;ready=false;release()
+  });
   function windowBay(root,market=false){
     const windowPlane=new T.Mesh(new T.PlaneGeometry(9,4),new T.ShaderMaterial({
       uniforms:{sky:{value:bayLight.uniforms.pano.value},grit:{value:bayLight.uniforms.dust.value},t:{value:0}},

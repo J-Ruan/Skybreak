@@ -21,6 +21,8 @@ const lobby=(()=>{
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
   let pinch=0,cool=0,flightFence,bayReady=false,warming=false;
+  // GL objects and sync handles are invalid across a context generation.
+  cv.addEventListener('webglcontextlost',()=>{flightFence=null});
   function selected(){
     const list=menuMode==='raid'?kitOf(manifest.data):[],w=list.find(o=>o.mods),id=w?def(w).gun:primaryGun();
     if(menuMode==='team')return {list,w,id:teamChoice,cfg:teamMod?bench.read(teamChoice):{}};
@@ -67,6 +69,7 @@ const lobby=(()=>{
       const cold=!hangar;
       if(cold)hangar=makeHangar();
       const gl=display.getContext();
+      if(gl.isContextLost())return;
       if(flightFence){
         if(gl.clientWaitSync(flightFence,0,0)===gl.TIMEOUT_EXPIRED)return;
         gl.deleteSync(flightFence);flightFence=null

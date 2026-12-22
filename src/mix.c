@@ -13,7 +13,11 @@ static Voice field[COUNT];
 static float pcm[RAM],out[CHUNK*2];
 static unsigned ended[COUNT],finished;
 static double rate,decay;
-EXPORT float *init(double sr,double e){rate=sr;decay=e;return pcm;}
+#define GRID 2048
+typedef struct {double s,c;} Pair;
+static Pair anglesTable[GRID+1];
+static void angles(void);
+EXPORT float *init(double sr,double e){rate=sr;decay=e;angles();return pcm;}
 EXPORT unsigned *events(void){return ended;}
 EXPORT float *channels(void){return out;}
 EXPORT int add(unsigned id,unsigned offset,unsigned size,double start,double step,double pan,double hz,double amp) {
@@ -33,9 +37,24 @@ EXPORT void pose(int i,double pan,double hz,double amp){
 }
 // Arguments for cosine and sine are in [0,pi/2]. Horner expansion through
 // x^15 avoids a transcendental call per channel and intermediate rounding.
-static inline double sn(double x){
+static double series(double x){
   double a=x*x;
   return x*(1.-a*(1./6.-a*(1./120.-a*(1./5040.-a*(1./362880.-a*(1./39916800.-a*(1./6227020800.-a/1307674368000.)))))));
+}
+// Both the equal-power pan and lowpass use quadrature pairs. Rotate
+// the nearest grid pair by the same small residual. At most pi/8192
+// radians; the third-order remainder is below 1e-11 per coefficient.
+static void angles(void){
+  for(int j=0;j<=GRID;j++){
+    const double u=PI*.5/GRID;
+    anglesTable[j]=(Pair){series(j*u),series((GRID-j)*u)};
+  }
+}
+static inline Pair quadrature(double phase){
+  const unsigned j=(unsigned)(phase*(GRID*2./PI)+.5);
+  const Pair v=anglesTable[j>GRID?GRID:j];
+  const double r=phase-j*(PI*.5/GRID),m=1.-.5*r*r;
+  return (Pair){v.s*m+v.c*r,v.c*m-v.s*r};
 }
 EXPORT int render(double frame,unsigned n){
   if(n>CHUNK)return -1;
@@ -57,11 +76,12 @@ EXPORT int render(double frame,unsigned n){
     for(unsigned j=begin;j<n&&f<v->size;j++,f+=step){
       if(h!=oh){
         // Web Audio lowpass at -1 dB Q, bilinear transform with prewarping.
-        const double w=h*(PI/rate),s=sn(w),c=sn(PI*.5-w),d=1.1220184543019633*s*c;
+        const Pair vq=quadrature(h*(PI/rate));
+        const double s=vq.s,c=vq.c,d=1.1220184543019633*s*c;
         const double norm=1./(1.+d);
         b=s*s*norm;a1=2.*(s*s-c*c)*norm;a2=(1.-d)*norm;oh=h;
       }
-      if(p!=op){ll=sn((1.-p)*(PI*.25));rr=sn((1.+p)*(PI*.25));op=p;}
+      if(p!=op){const Pair pq=quadrature((1.+p)*(PI*.25));ll=pq.c;rr=pq.s;op=p;}
       const unsigned k=(unsigned)f;
       double x=samples[k]+((double)samples[k+1]-samples[k])*(f-k);
       double y=b*(x+2.*x1+x2)-a1*y1-a2*y2;

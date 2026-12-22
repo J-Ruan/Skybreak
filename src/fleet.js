@@ -482,6 +482,9 @@ const fleet=(()=>{
          a.position.x+=s.climate.gust*t*.77;a.scale.setScalar(.38+.87*sin(PI*t))
        }
      }
+     // Opaque cockpit ahead of distant opaque blocks. Keep transparent
+     // panels, decals and surroundings in their original render lists.
+     v.chassis.renderOrder=v===s.driver?-3:0;
      v.screen.visible=v.glass>0;v.damage.visible=v.hp<v.max*.48;
      v.bulb.visible=v.lights;
      v.wheelArt.rotation.z=-v.steer*2.16;

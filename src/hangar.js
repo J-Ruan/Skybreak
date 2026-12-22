@@ -102,7 +102,10 @@ function makeHangar(){
     }
     cache=previous=null
   }
-  cv.addEventListener('webglcontextrestored',()=>{cache=previous=null;unsupported=false});
+  cv.addEventListener('webglcontextlost',()=>{
+    cache=previous=null;unsupported=false;
+    if(target){target.dispose();target=null;wet.value=null}
+  });
   function allocate(gl,w,h){
     let complete=true;
     function layer(){

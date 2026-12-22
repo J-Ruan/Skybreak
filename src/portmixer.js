@@ -6,7 +6,7 @@ function harborDSP(){
     constructor(){
       super();
       const slots=new Map();this.slots=slots;
-      this.port.onmessage=({data:q})=>{
+      const command=q=>{
         switch(q[0]){
           case 'bank':{
             const engine=this.engine=new WebAssembly.Instance(q[2]).exports;
@@ -33,6 +33,11 @@ function harborDSP(){
             for(let i=1;i<q.length;i+=4)this.engine.pose(slots.get(q[i]),q[i+1],q[i+2],q[i+3]);
             break
         }
+      };
+      this.port.onmessage=({data:q})=>{
+        if(q[0]==='group'){
+          for(let i=1;i<q.length;i++)command(q[i])
+        }else command(q)
       }
     }
     process(inputs,outputs){

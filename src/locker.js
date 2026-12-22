@@ -294,5 +294,8 @@ const locker=(()=>{
     await open();if(!host.open)return;
     gunId=copy.id;socket=copy.socket;$('#forge').click();draft={...copy.cfg};refresh()
   }
-  return {open,key,request,resume}
+  function relight(texture){
+    if(stage){stage.environment=texture;if(host.open)request()}
+  }
+  return {open,key,request,resume,relight}
 })();

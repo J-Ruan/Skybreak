@@ -1,5 +1,12 @@
 // Cloudport lighting. The panorama, reflection and the cast-shadow projection
 // all share a sun axis. Surface microdetail remains in metres at every FOV.
+function restoreReflections(texture){
+  for(const world of [scene,harborScene,labWorld?.scene,lobby.view?.bay,harborRooms.scene]){
+    if(world)world.environment=texture
+  }
+  if(rig?.scene.environment)rig.scene.environment=texture;
+  locker.relight(texture)
+}
 function lighting(scene){
   const axis=new V(-.58,.44,-.81).normalize();
   const sun=new T.DirectionalLight(0xffd49f,3.35);
@@ -15,9 +22,23 @@ function lighting(scene){
   // Filter a reduced copy of the panorama once, not once per frame.
   const env=canvasMap(512,256,a=>a.drawImage(pano.image,0,0,512,256));
   env.mapping=T.EquirectangularReflectionMapping;
-  const filter=new T.PMREMGenerator(display);
-  scene.environment=filter.fromEquirectangular(env).texture;
-  filter.dispose();env.dispose();
+  // A render-target texture has no CPU image to upload after a loss.
+  // Refill it once from the same source and rebind cached consumers.
+  let filtered;
+  function illuminate(){
+    const filter=new T.PMREMGenerator(display);
+    try{
+      env.needsUpdate=true;
+      filtered=filter.fromEquirectangular(env);
+      scene.environment=filtered.texture
+    }finally{filter.dispose();env.dispose()}
+  }
+  illuminate();
+  cv.addEventListener('webglcontextlost',()=>{filtered?.dispose();filtered=null});
+  cv.addEventListener('webglcontextrestored',()=>{
+    illuminate();
+    restoreReflections(scene.environment)
+  });
   const contacts=contactBatch();
   const uniforms={wearB:{value:texture('wearB')},exposureB:{value:1},beam8:{value:new T.Vector4()},service8:{value:new V()},frontWeather:{value:new T.Vector4(0,0,0,0)},rainFilm:{value:0},noon:{value:0},cabin:{value:0},lampAxis:{value:new V()},gridPower:{value:1},pano:{value:pano},hull:{value:hull},dust:{value:grit},sun:{value:axis},clock:{value:0}};
   const common=`

@@ -138,11 +138,28 @@ function battleMixer(engine,reports){
       })
     }catch(e){console.warn('保留原生音效节点',e)}
   }
+  // A report, its reflections and mechanism (or the two layers of a
+  // footstep) share one synchronous dispatch. Keep all stop/add commands
+  // in their original order, even when the 64th slot is being replaced.
+  let commands=null;
+  function send(cmd){
+    if(commands)commands.push(cmd);
+    else bus?.port.postMessage(cmd)
+  }
+  function together(fn){
+    if(!bus||commands)return fn();
+    commands=['group'];
+    try{return fn()}
+    finally{
+      const done=commands;commands=null;
+      if(done.length>1)bus.port.postMessage(done)
+    }
+  }
   function release(v,how){
     if(!active.delete(v))return false;
     life[how]++;
     if(v.ticket){
-      if(how!=='ended')bus?.port.postMessage(['stop',v.ticket]);
+      if(how!=='ended')send(['stop',v.ticket]);
       dispatched.delete(v.ticket);
       return true
     }
@@ -217,7 +234,7 @@ function battleMixer(engine,reports){
       v.end=when+bank[name].duration/pitch+256/ctx.sampleRate;
       firstEnd=min(firstEnd,v.end);active.add(v);dispatched.set(v.ticket,v);
       peak=max(peak,active.size);life.created++;
-      bus.port.postMessage(['add',v.ticket,name,when,pitch,pan,hz,amplitude]);
+      send(['add',v.ticket,name,when,pitch,pan,hz,amplitude]);
       if(witness)log('voice',ev,{at,name,level,rate,rank,active:active.size});
       return
     }
@@ -271,29 +288,31 @@ function battleMixer(engine,reports){
     events.set(shot,ev);
     const state=start(ev);
     if(!state)return;
-    const {e,pos}=state,[,,,,pitch,gain,send]=reports[i],d=pos.d;
-    const take=takes[i]^=1;
-    const level=gain*(ev.quiet?.38:cfg.muzzle==='brake'?1.09:1);
-    const rate=(ev.quiet?.81:cfg.muzzle==='brake'?1.055:cfg.muzzle==='hider'?.965:1)*(take?1.013:.987);
-    const play=(...args)=>voice(e,ev,pos,...args);
-    play('report'+i+'-'+take,local?110:92,level,rate);
-    const response={field:[.087,.41,.92],street:[.034,.68,1.06],tunnel:[.026,1.18,.73],
-      hall:[.046,1.02,.87],room:[.014,.93,1.32],doorway:[.028,.72,.98]}[pos.space];
-    const [delay,reflection,tone]=response;
-    const tail=send*reflection*(ev.quiet?.18:1)*(.61+.46*min(d/34,1));
-    play('return'+take,31,tail,tone*(.82+.18*pitch),delay,take?.38:-.38,.65);
-    if(d<20)play('return'+(1-take),18,tail*.61,tone*.89,delay+.034,take?-.48:.48,.61);
-    if(i===14||i===15||d>24)return;
-    const close=local?1:.59/(1+d/9);
-    if(i===10){
-      play('metal',54,.34*close,.93,.39,.22);
-      play('slide',47,.26*close,.84,.53,.18);
-      play('metal',53,.29*close,1.14,.63,.22)
-    }else{
-      play('metal',54,.21*close,1.24*pitch,.024/pitch,.16);
-      if([4,11,12,13].includes(i))play('links',28,close*.117,ev.rapid?1.28:pitch,.058,-.2)
-    }
-    if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
+    together(()=>{
+      const {e,pos}=state,[,,,,pitch,gain,send]=reports[i],d=pos.d;
+      const take=takes[i]^=1;
+      const level=gain*(ev.quiet?.38:cfg.muzzle==='brake'?1.09:1);
+      const rate=(ev.quiet?.81:cfg.muzzle==='brake'?1.055:cfg.muzzle==='hider'?.965:1)*(take?1.013:.987);
+      const play=(...args)=>voice(e,ev,pos,...args);
+      play('report'+i+'-'+take,local?110:92,level,rate);
+      const response={field:[.087,.41,.92],street:[.034,.68,1.06],tunnel:[.026,1.18,.73],
+        hall:[.046,1.02,.87],room:[.014,.93,1.32],doorway:[.028,.72,.98]}[pos.space];
+      const [delay,reflection,tone]=response;
+      const tail=send*reflection*(ev.quiet?.18:1)*(.61+.46*min(d/34,1));
+      play('return'+take,31,tail,tone*(.82+.18*pitch),delay,take?.38:-.38,.65);
+      if(d<20)play('return'+(1-take),18,tail*.61,tone*.89,delay+.034,take?-.48:.48,.61);
+      if(i===14||i===15||d>24)return;
+      const close=local?1:.59/(1+d/9);
+      if(i===10){
+        play('metal',54,.34*close,.93,.39,.22);
+        play('slide',47,.26*close,.84,.53,.18);
+        play('metal',53,.29*close,1.14,.63,.22)
+      }else{
+        play('metal',54,.21*close,1.24*pitch,.024/pitch,.16);
+        if([4,11,12,13].includes(i))play('links',28,close*.117,ev.rapid?1.28:pitch,.058,-.2)
+      }
+      if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
+    })
   }
   function spot(kind,source,id,gain,rate=1,u=null,priority=61,local=false){
     if(!witness&&(!engine().fxLevel||!engine().ctx))return;
@@ -314,10 +333,12 @@ function battleMixer(engine,reports){
     const {e,pos}=info;
     const power=(quiet?.34:1)*clamp(velocity/5,.48,1.38)*(land?1.6:1)*(local?.83:1.6);
     const rate=(quiet?.81:.93)+.12*sequence,side=local?(sequence?.14:-.14):0;
-    voice(e,ev,pos,'boot'+sequence,65,power*.29,rate,0,side);
-    voice(e,ev,pos,grass?'cloth':type+sequence,58,power*(grass?.31:.216),grass?rate*1.38:rate,.007,side);
-    if(floor>.2&&room)voice(e,ev,pos,'wood8',45,power*.11,.72,.026);
-    sequence^=1
+    together(()=>{
+      voice(e,ev,pos,'boot'+sequence,65,power*.29,rate,0,side);
+      voice(e,ev,pos,grass?'cloth':type+sequence,58,power*(grass?.31:.216),grass?rate*1.38:rate,.007,side);
+      if(floor>.2&&room)voice(e,ev,pos,'wood8',45,power*.11,.72,.026);
+      sequence^=1
+    })
   }
   function stride(u,from,to,dt){
     const moved=range(from,to);
@@ -429,7 +450,11 @@ function battleMixer(engine,reports){
     begin(q,e)
   }
   function releaseBolt(){
-    for(const v of active)if(v.ev.local&&v.ev.weapon===10&&v.at>v.src.context.currentTime&&
+    // Bus voices have a ticket rather than an AudioBufferSourceNode.
+    // Both paths schedule on the context which owns this mix.
+    if(!active.size)return;
+    const now=engine().ctx.currentTime;
+    for(const v of active)if(v.ev.local&&v.ev.weapon===10&&v.at>now&&
        ['metal','slide','brass'].includes(v.name))kill(v,'action-interrupted')
   }
   function cut(){

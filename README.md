@@ -1,10 +1,14 @@
 # 破空行动 · SKYBREAK
 
-**玩家体验重构 · 拾取提示修补，评审中，未签收**
+**玩家体验重构 · 评审候选，未签收**
 
 [试玩 ZIP](https://github.com/J-Ruan/test1/raw/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/dist/Skybreak.zip) · [离线 HTML](https://github.com/J-Ruan/test1/raw/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/src) · [SHA-256](https://github.com/J-Ruan/test1/blob/2ce317c6350e26aac1a32d943ebfeeae138b5e6a/dist/SHA256SUMS) · [评审记录](docs/reports/player-experience/)
 
-解压后打开 Skybreak.html，点「进入游戏」。新档直接选「准备出发」和「免费出发」。练习可选编号 2，开镜交火、搜索附近补给，拾取后离开箱子，按背包与地图提示行动。也可直接选择团队竞技或经典五波，再点主按钮。完整复验在进行中，下面保留历次阶段包。
+解压后打开 Skybreak.html，点「进入游戏」。新档直接选「准备出发」和「免费出发」。练习可选编号 2，开镜交火、搜索附近补给，拾取后离开箱子，按背包与地图提示行动。也可直接选择团队竞技或经典五波，再点主按钮。软件渲染 38 批有 8 批超线，交互时延仍有退步。真机、真人和文件直开等证据待补。
+
+[验收结果与限制](docs/reports/player-experience/README.md) · [新旧画面和八段有声实录](docs/reports/player-experience/film.md) · [性能与复测](docs/reports/player-experience/performance.md) · [回退与备份](docs/reports/player-experience/external.md)
+
+以下保留历次阶段包与当时的说明。
 
 **玩家体验重构 · 操作与集镇灯光修补，评审中，未签收**
 

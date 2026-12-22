@@ -10,7 +10,7 @@ sys.path.insert(0,str(base.resolve()))
 import gate,response
 R=old.R=Path('docs/reports/afterstorm')
 old.sets=old.sets+(('afterstorm','ART',18,7),)
-G=old.G='b912ef1be3479f0553952b4a008d129f021ebe0d'
+G=old.G='32820bd31eccc39fd6a4dd654d34a6e83dbf68fa'
 git=old.git
 pin=old.version(G)
 for version,paths in [('HEAD',['tests',str(R)]),(G,['src','assets','build.py','dist']),('197d790',['docs/reports/player-experience-revision','docs/reports/player-experience','docs/reports/beta-7-final'])]:

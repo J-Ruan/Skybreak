@@ -23,7 +23,7 @@ adapt(){
  local name=$1;shift
  local file="$P/$name.sh"
  sed -e "s@docs/reports/player-experience@$V@g" "$@" "tests/experience_${name}.sh" >"$file"
- run "$name" bash "$file" "$T"
+ run "$name" bash tests/storm_serial.sh "$file" "$T"
 }
 case ${3:?group} in
  diagnostics)
@@ -31,6 +31,7 @@ case ${3:?group} in
   run counts bash -c 'python tests/experience_process_check.py "$1/process" >"$1/process.csv"' _ "$V"
   run draw python tests/revision_draw.py "$G" "$V/draw" town raid opening bridge royale
   run rays python tests/revision_rays.py "$V/rays"
+  run bolt python tests/storm_bolt.py "$G" "$V/bolt"
   run dsp python tests/storm_transfer.py "$G" "$V/transfer"
   run owners python tests/experience_owners.py "$P/owners" --retain
   run dispose python tests/experience_owners.py "$P/dispose"

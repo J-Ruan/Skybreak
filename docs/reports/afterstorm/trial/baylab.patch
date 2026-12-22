@@ -1,0 +1,82 @@
+--- a/src/hangar.js
++++ b/src/hangar.js
+@@ -127,7 +127,21 @@
+     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+     if(!complete){unsupported=true;release()}
+   }
+-  function drawBay(glossy){
++  // After the live entrance, use the existing colour surface as a
++  // one-frame mailbox. Never synchronously present a pending GPU draw on
++  // a UI gesture. Discard pending pixels on scene/selection change.
++  const revision=()=>[lastId,gunKey,manifest.data.rev,menuMode,pref.quality,
++    pref.reduced,front.classList.contains('gallery')].join('|');
++  function present(){
++    if(!cache?.pending)return;
++    const {gl,w,h,pending}=cache;
++    cache.pending=null;
++    if(w!==gl.drawingBufferWidth||h!==gl.drawingBufferHeight||pending!==revision())return;
++    gl.bindFramebuffer(gl.READ_FRAMEBUFFER,cache.pair[1].buffer);
++    gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
++    gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null)
++  }
++  function drawBay(glossy,defer){
+     const gl=display.getContext();
+     const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+ 
+@@ -165,7 +179,8 @@
+       bay.background=null;
+       for(const o of solids)o.visible=false;
+       display.render(bay,cam);
+-      copy(out.buffer,null,gl.COLOR_BUFFER_BIT)
++      if(defer&&gl.fenceSync)cache.pending=revision();
++      else copy(out.buffer,null,gl.COLOR_BUFFER_BIT)
+     }finally{
+       gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+       bay.background=background;actor.visible=true;
+@@ -173,7 +188,7 @@
+       for(const o of overlays)o.visible=true
+     }
+   }
+-  function paint(t,yaw,zoom,inspect,depart){
++  function paint(t,yaw,zoom,inspect,depart,defer=false){
+     const ratio=W/H,portrait=ratio<.9,focus=clamp((zoom-1)/.76);
+     zoom=min(1,zoom);
+     cam.zoom=1;cam.clearViewOffset();cam.aspect=ratio;cam.fov=portrait?38:31;
+@@ -211,7 +226,7 @@
+       wet.value=target.texture
+     }
+     polish.value=glossy;
+-    drawBay(glossy)
++    drawBay(glossy,defer)
+   }
+   function pick(x,y){
+     ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam);
+@@ -223,5 +238,5 @@
+     for(let n=hit.object;n;n=n.parent)if(n===actor.userData.hold.copy)return 'weapon';
+     return 'armor'
+   }
+-  return {show,paint,pick,release,get actor(){return actor},bay,cam}
++  return {show,paint,present,pick,release,get actor(){return actor},bay,cam}
+ }
+--- a/src/lobby.js
++++ b/src/lobby.js
+@@ -74,13 +74,17 @@
+       const d=manifest.data,{list,id,cfg}=selected();
+       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
+       hangar.show(d.operator,id,cfg,list);
++      hangar.present();
+       // Submit the first fully textured frame as soon as the entrance is available.
+       if(portraits.pending.size)return;
+       const speed=pref.reduced?1:1-exp(-10*dt);
+       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
+       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
+-      hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:.48*max(0,sin(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0);
+-      if(gl.fenceSync)flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
++      hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:.48*max(0,sin(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0,front.classList.contains("live"));
++      if(gl.fenceSync){
++        flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
++        gl.flush()
++      }
+       front.classList.add('live');
+       // Let the compositor present the actual character first. The same
+       // promise is awaited if a player deploys during background loading.

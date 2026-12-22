@@ -1,5 +1,13 @@
 # 风暴初霁 · 评审候选，未签收
 
+## 当前修订候选 32820bd3
+
+[离线 ZIP](https://github.com/J-Ruan/test1/raw/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/dist/Skybreak.html) · [完整源码](https://github.com/J-Ruan/test1/tree/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa) · [构建校验](freeze/local.txt) · [七页操作与渲染](engineering.md) · [原始运行索引](runs.tsv)
+
+本包修复 M24 开枪后中断动作时的异常，调整出发页绘制与空间混音，恢复图形上下文时重新生成环境反射。以下旧包只用作对照。开发试验包含超线、驱动超时、设备错误和未采用的黑屏实验。全量复验和独立比稿进行中。没有真人及实体设备签收。请按下方三条路线试用，勿将临时档覆盖到自己的正式档。
+
+**回退**　导出备份，完全退出当前文件，从独立目录启用[接手原件](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip)。如浏览器隔离不同目录的存储，先在临时用户配置下验证导入并核对账本与待结算，再切换。不并行运行多个版本。
+
 ## 七页初测包 · [38 组实测及修订原因](b912ef1b/frozen.md)
 
 [游戏 b912ef1b](https://github.com/J-Ruan/test1/tree/b912ef1be3479f0553952b4a008d129f021ebe0d)　[下载 ZIP](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.zip)　[下载 HTML](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.html)　[校验值](https://github.com/J-Ruan/test1/blob/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/SHA256SUMS)　[开发试验与反例](trial/)　[运行索引](runs.tsv)

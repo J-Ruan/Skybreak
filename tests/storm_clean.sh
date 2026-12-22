@@ -15,7 +15,7 @@ run(){
 }
 run package bash -ec 'cd dist && sha256sum -c SHA256SUMS && unzip -p Skybreak.zip|cmp - Skybreak.html'
 if [[ ${2:-all} == audit ]];then
- run unchanged git diff --exit-code b912ef1be3479f0553952b4a008d129f021ebe0d HEAD -- src assets build.py dist
+ run unchanged git diff --exit-code 32820bd31eccc39fd6a4dd654d34a6e83dbf68fa HEAD -- src assets build.py dist
 else
  run verify-input python tests/verify.py
  run build python build.py

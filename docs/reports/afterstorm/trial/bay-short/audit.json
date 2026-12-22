@@ -1,0 +1,151 @@
+{
+ "view": [
+  320,
+  568
+ ],
+ "html": "e2c8e7382c7597886e6c5c8f52b25d34523dc7d989438bd921872d0068c598d4",
+ "errors": [],
+ "warnings": [
+  "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "[.WebGL-0x3784001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x3784001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x3784001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x3784001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "frames": {
+  "01": {
+   "now": 9630.200000017881,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 79,
+    "triangles": 119610
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  }
+ },
+ "events": [
+  [
+   3771.4000000059605,
+   3781.9000000059605,
+   "pointerdown",
+   true,
+   "enterGame",
+   159.99000549316406,
+   449.44000244140625
+  ],
+  [
+   3771.5,
+   3782.4000000059605,
+   "pointerup",
+   true,
+   "enterGame",
+   159.99000549316406,
+   449.44000244140625
+  ],
+  [
+   3771.5,
+   3785.5,
+   "click",
+   true,
+   "enterGame",
+   160,
+   449
+  ],
+  [
+   9914.40000000596,
+   9982.300000011921,
+   "pointerdown",
+   true,
+   "roles",
+   76.12000274658203,
+   235.72000122070312
+  ],
+  [
+   9914.40000000596,
+   9985,
+   "pointerdown",
+   true,
+   null,
+   126.12000274658203,
+   235.72000122070312
+  ],
+  [
+   10284.300000011921,
+   10297.600000023842,
+   "pointerup",
+   true,
+   "roles",
+   -2.880000114440918,
+   235.72000122070312
+  ],
+  [
+   10284.300000011921,
+   10297.700000017881,
+   "pointerup",
+   true,
+   null,
+   205.1199951171875,
+   235.72000122070312
+  ]
+ ],
+ "browser": "156.0.8078.79",
+ "points": [
+  {
+   "x": 12.796875,
+   "y": 514.921875,
+   "w": 294.40625,
+   "h": 44,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#start",
+   "limit": 44
+  },
+  {
+   "x": 208.0625,
+   "y": 83,
+   "w": 99.140625,
+   "h": 36,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#creative",
+   "limit": 32
+  }
+ ],
+ "operators": [],
+ "guns": []
+}

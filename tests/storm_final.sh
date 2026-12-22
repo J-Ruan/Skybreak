@@ -25,7 +25,7 @@ done
 {
  echo "$GAME";date -u;uname -sm;chromium --version;python --version;lscpu;taskset -cp $$;cat /sys/fs/cgroup/cpu.max
  sha256sum "$T"/{b4,b5,b6,394,Skybreak,px,download}.html "$G"
- git ls-files -co --exclude-standard tests docs/handoff/afterstorm |grep -E '\.(py|js|sh|html)$'|sort|xargs sha256sum
+ git ls-files -co --exclude-standard tests docs/handoff/afterstorm |grep -E '\.(py|js|sh|html)$|^tests/storm_browser/chromium$'|sort|xargs sha256sum
 } >"$R/host.txt"
 run(){
  local tag="$1" rc=0;shift
@@ -70,8 +70,8 @@ run heap-run bash tests/replay7r.sh "$T" "$R/heap" heap
 run bounded python tests/bounded7r.py "$R/bounded" on "$G" edit
 run fireheap python tests/fireheap7r.py "$R/fireheap" on "$G"
 for name in plain edit;do run "$name" python tests/revision_endurance.py "$R/$name" on "$G" "$name" 360;done
-run suite-run bash tests/regression7.sh "$R/suite"
-run ui-run bash tests/replay7r.sh "$T" "$R/ui" ui
+run suite-run bash tests/storm_serial.sh tests/regression7.sh "$R/suite"
+run ui-run bash tests/storm_serial.sh tests/replay7r.sh "$T" "$R/ui" ui
 run pixel python tests/storm_pixels.py "$T/download.html" "$G" "$R/pixels"
 git diff --exit-code "$GAME" -- src assets dist build.py
 date -u

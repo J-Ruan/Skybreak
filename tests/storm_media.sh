@@ -31,7 +31,7 @@ assert not d['errors'] and d['html']==hashlib.sha256(Path(sys.argv[2]).read_byte
 assert '09' in d['views'] and d['inputs'] and all(a[3] or (a[2]=='input' and a[4]=='weather8') for a in d['inputs'])
 assert len(d['frames'])>20 and d['chunks']>1
 PY
-  if ! test -e "$D/mapped.json";then run map python tests/timeline7.py "$D";fi
+  if ! test -e "$D/mapped.json";then run map python tests/storm_map.py "$D";fi
   if ! test -e "$V/$key.mp4";then run mux python tests/mux7f.py "$D" "$V/$key.mp4";fi
   if ! test -e "$V/$key-test.txt";then run test ffprobe -v error -show_entries stream=codec_name,codec_type,width,height,duration,nb_frames "$V/$key.mp4"; fi
   if ! test -e "$V/$key-volume.txt";then run volume ffmpeg -nostdin -hide_banner -i "$V/$key.mp4" -vn -af volumedetect -f null -;fi

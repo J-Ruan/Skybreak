@@ -1,0 +1,10 @@
+low first [844, 390] False 10 0
+low rotate [390, 844] False 13 0
+low port [844, 390] False 17 0
+low restored [844, 390] False 29 0
+low home [844, 390] False 13 0
+auto first [1326, 746] False 3 0
+auto rotate [746, 1326] False 11 0
+auto port [1326, 746] False 15 0
+auto restored [1326, 746] False 25 0
+auto home [1326, 746] False 6 0

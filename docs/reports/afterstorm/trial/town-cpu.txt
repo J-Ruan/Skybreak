@@ -1,0 +1,36 @@
+2 {'frame': 81.884, 'sim': 3.13, 'submit': 6.002, 'glWait': 72.752, 'audioCalls': 1.226, 'targets': 2.625, 'compile': 0, 'bufferBytes': 279802.4, 'live': 39.917} [('Thread<04>', 900), ('Thread<01>', 886), ('Thread<02>', 774), ('Thread<00>', 726), ('Thread<03>', 639), ('chromium', 591), ('ThreadPoolForeg', 151), ('Realtime AudioW', 142), ('Chrome_ChildIOT', 22)]
+34765 readPixels 0
+1508 texSubImage2D 0
+1402 getProgramInfoLog 0
+239 (program) 0
+233 updateMatrixWorld 1871
+197 node.onBeforeRender 5053
+184 getError 0
+140 fillRect 0
+139 traceBody 14428
+130 (idle) 0
+121  78
+118 compose 1871
+106 postMessage 0
+106 batch 8845
+103 sphere 14430
+103 Zt 1871
+96  1871
+94 plot9 26002
+92 render 15358
+85  11411
+82 intersectsBox 1871
+82 multiplyMatrices 1871
+79 updateMatrix 1871
+73 strokeText 0
+69 hud9 26042
+68 clearRect 0
+56 step 24333
+54 renderBufferDirect 1871
+53 Sound.<computed> 65
+52 dot 1871
+50 draw 23896
+48 rounds 14468
+45 update 1871
+45 getShaderInfoLog 0
+44 bufferSubData 0

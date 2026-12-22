@@ -28,8 +28,13 @@ exec(base+'''
   point('#start',True);point('#creative')
   snap('01')
   c=t.context.new_cdp_session(t)
+  # Portrait has its Change operator button over the old landscape
+  # coordinates. Both fingers must begin on the live turntable.
+  px,py=(w*.53,h*.344) if h>w else (w*.316,h*.415)
+  info['origins']=js("""([x,y])=>[-25,25].map(d=>document.elementFromPoint(x+d,y)?.id)""",[px,py])
+  assert info['origins']==['turntable']*2,info['origins']
   def pinch(name,space):
-   points=[dict(id=i,x=w*.316+space*(2*i-1),y=h*.415) for i in (0,1)]
+   points=[dict(id=i,x=px+space*(2*i-1),y=py) for i in (0,1)]
    c.send("Input.dispatchTouchEvent",dict(type="touch"+name,touchPoints=points if space else []))
   pinch('Start',25);pinch('Move',34);pinch('Move',104);pinch('End',0)
   wait('lobby.view.cam.position.z<5.1')

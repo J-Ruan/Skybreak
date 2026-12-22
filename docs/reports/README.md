@@ -1,5 +1,11 @@
 # 破空行动 · 评审、测试与已知问题
 
+**风暴初霁 · 修订候选　评审候选，未签收**
+
+[试玩 ZIP](https://github.com/J-Ruan/test1/raw/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/src) · [校验值](https://github.com/J-Ruan/test1/blob/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/dist/SHA256SUMS) · [实机与缺口](afterstorm/)
+
+解压后用支持 WebGL 2 的浏览器打开 Skybreak.html。建议用独立临时档。进入游戏后，在基地检视雷霆，到军械库选择 P90，返回后点「准备出发」。免费包也可进入正式局，演练时请先选练习局。
+
 **风暴初霁 · 七页冻结候选　评审候选，未签收**
 
 [试玩 ZIP](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/b912ef1be3479f0553952b4a008d129f021ebe0d/src) · [校验值](https://github.com/J-Ruan/test1/blob/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/SHA256SUMS) · [实机与缺口](afterstorm/)

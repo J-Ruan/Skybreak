@@ -1,0 +1,14 @@
+0 {'frame': 77.058, 'sim': 1.747, 'submit': 5.702, 'glWait': 69.608, 'audioCalls': 0.069, 'targets': 0, 'compile': 0, 'bufferBytes': 279802.4, 'live': 0} [('Thread<04>', 961), ('Thread<02>', 915), ('Thread<03>', 814), ('Thread<00>', 710), ('Thread<01>', 611), ('chromium', 506), ('ThreadPoolForeg', 146), ('Compositor', 22), ('Chrome_ChildIOT', 20)]
+1 {'frame': 81.826, 'sim': 1.821, 'submit': 5.713, 'glWait': 74.292, 'audioCalls': 0.089, 'targets': 0.375, 'compile': 0, 'bufferBytes': 279802.4, 'live': 0} [('Thread<04>', 993), ('Thread<03>', 971), ('Thread<01>', 946), ('Thread<02>', 634), ('Thread<00>', 623), ('chromium', 555), ('ThreadPoolForeg', 159), ('Realtime AudioW', 72), ('Compositor', 30)]
+2 {'frame': 83.721, 'sim': 2.271, 'submit': 5.847, 'glWait': 75.603, 'audioCalls': 0.173, 'targets': 0, 'compile': 0, 'bufferBytes': 279802.4, 'live': 0} [('Thread<02>', 1032), ('Thread<03>', 955), ('Thread<00>', 821), ('Thread<04>', 772), ('Thread<01>', 689), ('chromium', 560), ('ThreadPoolForeg', 163), ('Compositor', 40), ('VizCompositorTh', 32)]
+['The AudioContext encountered an error from the audio device or the WebAudio renderer.']
+Traceback (most recent call last):
+  File "/workspace/storm/work/tests/storm_mix.py", line 48, in <module>
+    with rig((480,270),source=src,auto=False) as (page,js,_):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/workspace/storm/work/tests/rig8.py", line 37, in rig
+    assert not errors,errors[:3]
+           ^^^^^^^^^^
+AssertionError: ['The AudioContext encountered an error from the audio device or the WebAudio renderer.']

@@ -1,0 +1,10 @@
+high first [1280, 720] True 4 0
+high rotate [720, 1280] True 16 0
+high port [1280, 720] True 23 0
+high restored [1280, 720] True 26 0
+high home [1280, 720] True 12 0
+ultra first [2880, 1620] True 2 0
+ultra rotate [1620, 2880] True 12 0
+ultra port [2880, 1620] True 22 0
+ultra restored [2880, 1620] True 27 0
+ultra home [2880, 1620] True 13 0

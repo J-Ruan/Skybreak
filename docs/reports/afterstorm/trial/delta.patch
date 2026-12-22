@@ -1,0 +1,195 @@
+--- a/src/mix.c
++++ b/src/mix.c
+@@ -14,7 +14,8 @@
+ static unsigned ended[COUNT],finished;
+ static double rate,decay;
+ #define GRID 2048
+-static double sine[GRID+2];
++typedef struct {double s,c;} Pair;
++static Pair anglesTable[GRID+1];
+ static void angles(void);
+ EXPORT float *init(double sr,double e){rate=sr;decay=e;angles();return pcm;}
+ EXPORT unsigned *events(void){return ended;}
+@@ -40,19 +41,20 @@
+   double a=x*x;
+   return x*(1.-a*(1./6.-a*(1./120.-a*(1./5040.-a*(1./362880.-a*(1./39916800.-a*(1./6227020800.-a/1307674368000.)))))));
+ }
+-// Second-order local interpolation on [0,pi/2]. Preserve both smoothing
+-// and the per-sample coefficient update, without four long polynomial
+-// evaluations per moving voice per sample. The interpolation remainder
+-// is below 3e-11 for unit-amplitude sin on this grid.
++// Both the equal-power pan and lowpass use quadrature pairs. Rotate
++// the nearest grid pair by the same small residual. At most pi/8192
++// radians; the third-order remainder is below 1e-11 per coefficient.
+ static void angles(void){
+-  for(int j=0;j<GRID+2;j++)sine[j]=series(j*(PI*.5/GRID));
++  for(int j=0;j<=GRID;j++){
++    const double u=PI*.5/GRID;
++    anglesTable[j]=(Pair){series(j*u),series((GRID-j)*u)};
++  }
+ }
+-static inline double sn(double phase){
+-  double u=phase*(GRID*2./PI);
+-  unsigned j=(unsigned)u;
+-  if(j>=GRID)return 1.;
+-  double x=u-j,a=sine[j],b=sine[j+1],c=sine[j+2];
+-  return a+x*((b-a)+.5*(x-1.)*(c-2.*b+a));
++static inline Pair quadrature(double phase){
++  const unsigned j=(unsigned)(phase*(GRID*2./PI)+.5);
++  const Pair v=anglesTable[j>GRID?GRID:j];
++  const double r=phase-j*(PI*.5/GRID),m=1.-.5*r*r;
++  return (Pair){v.s*m+v.c*r,v.c*m-v.s*r};
+ }
+ EXPORT int render(double frame,unsigned n){
+   if(n>CHUNK)return -1;
+@@ -74,11 +76,12 @@
+     for(unsigned j=begin;j<n&&f<v->size;j++,f+=step){
+       if(h!=oh){
+         // Web Audio lowpass at -1 dB Q, bilinear transform with prewarping.
+-        const double w=h*(PI/rate),s=sn(w),c=sn(PI*.5-w),d=1.1220184543019633*s*c;
++        const Pair vq=quadrature(h*(PI/rate));
++        const double s=vq.s,c=vq.c,d=1.1220184543019633*s*c;
+         const double norm=1./(1.+d);
+         b=s*s*norm;a1=2.*(s*s-c*c)*norm;a2=(1.-d)*norm;oh=h;
+       }
+-      if(p!=op){ll=sn((1.-p)*(PI*.25));rr=sn((1.+p)*(PI*.25));op=p;}
++      if(p!=op){const Pair pq=quadrature((1.+p)*(PI*.25));ll=pq.c;rr=pq.s;op=p;}
+       const unsigned k=(unsigned)f;
+       double x=samples[k]+((double)samples[k+1]-samples[k])*(f-k);
+       double y=b*(x+2.*x1+x2)-a1*y1-a2*y2;
+--- a/src/battleaudio.js
++++ b/src/battleaudio.js
+@@ -138,11 +138,28 @@
+       })
+     }catch(e){console.warn('保留原生音效节点',e)}
+   }
++  // A report, its reflections and mechanism (or the two layers of a
++  // footstep) share one synchronous dispatch. Keep all stop/add commands
++  // in their original order, even when the 64th slot is being replaced.
++  let commands=null;
++  function send(cmd){
++    if(commands)commands.push(cmd);
++    else bus?.port.postMessage(cmd)
++  }
++  function together(fn){
++    if(!bus||commands)return fn();
++    commands=['group'];
++    try{return fn()}
++    finally{
++      const done=commands;commands=null;
++      if(done.length>1)bus.port.postMessage(done)
++    }
++  }
+   function release(v,how){
+     if(!active.delete(v))return false;
+     life[how]++;
+     if(v.ticket){
+-      if(how!=='ended')bus?.port.postMessage(['stop',v.ticket]);
++      if(how!=='ended')send(['stop',v.ticket]);
+       dispatched.delete(v.ticket);
+       return true
+     }
+@@ -217,7 +234,7 @@
+       v.end=when+bank[name].duration/pitch+256/ctx.sampleRate;
+       firstEnd=min(firstEnd,v.end);active.add(v);dispatched.set(v.ticket,v);
+       peak=max(peak,active.size);life.created++;
+-      bus.port.postMessage(['add',v.ticket,name,when,pitch,pan,hz,amplitude]);
++      send(['add',v.ticket,name,when,pitch,pan,hz,amplitude]);
+       if(witness)log('voice',ev,{at,name,level,rate,rank,active:active.size});
+       return
+     }
+@@ -271,29 +288,31 @@
+     events.set(shot,ev);
+     const state=start(ev);
+     if(!state)return;
+-    const {e,pos}=state,[,,,,pitch,gain,send]=reports[i],d=pos.d;
+-    const take=takes[i]^=1;
+-    const level=gain*(ev.quiet?.38:cfg.muzzle==='brake'?1.09:1);
+-    const rate=(ev.quiet?.81:cfg.muzzle==='brake'?1.055:cfg.muzzle==='hider'?.965:1)*(take?1.013:.987);
+-    const play=(...args)=>voice(e,ev,pos,...args);
+-    play('report'+i+'-'+take,local?110:92,level,rate);
+-    const response={field:[.087,.41,.92],street:[.034,.68,1.06],tunnel:[.026,1.18,.73],
+-      hall:[.046,1.02,.87],room:[.014,.93,1.32],doorway:[.028,.72,.98]}[pos.space];
+-    const [delay,reflection,tone]=response;
+-    const tail=send*reflection*(ev.quiet?.18:1)*(.61+.46*min(d/34,1));
+-    play('return'+take,31,tail,tone*(.82+.18*pitch),delay,take?.38:-.38,.65);
+-    if(d<20)play('return'+(1-take),18,tail*.61,tone*.89,delay+.034,take?-.48:.48,.61);
+-    if(i===14||i===15||d>24)return;
+-    const close=local?1:.59/(1+d/9);
+-    if(i===10){
+-      play('metal',54,.34*close,.93,.39,.22);
+-      play('slide',47,.26*close,.84,.53,.18);
+-      play('metal',53,.29*close,1.14,.63,.22)
+-    }else{
+-      play('metal',54,.21*close,1.24*pitch,.024/pitch,.16);
+-      if([4,11,12,13].includes(i))play('links',28,close*.117,ev.rapid?1.28:pitch,.058,-.2)
+-    }
+-    if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
++    together(()=>{
++      const {e,pos}=state,[,,,,pitch,gain,send]=reports[i],d=pos.d;
++      const take=takes[i]^=1;
++      const level=gain*(ev.quiet?.38:cfg.muzzle==='brake'?1.09:1);
++      const rate=(ev.quiet?.81:cfg.muzzle==='brake'?1.055:cfg.muzzle==='hider'?.965:1)*(take?1.013:.987);
++      const play=(...args)=>voice(e,ev,pos,...args);
++      play('report'+i+'-'+take,local?110:92,level,rate);
++      const response={field:[.087,.41,.92],street:[.034,.68,1.06],tunnel:[.026,1.18,.73],
++        hall:[.046,1.02,.87],room:[.014,.93,1.32],doorway:[.028,.72,.98]}[pos.space];
++      const [delay,reflection,tone]=response;
++      const tail=send*reflection*(ev.quiet?.18:1)*(.61+.46*min(d/34,1));
++      play('return'+take,31,tail,tone*(.82+.18*pitch),delay,take?.38:-.38,.65);
++      if(d<20)play('return'+(1-take),18,tail*.61,tone*.89,delay+.034,take?-.48:.48,.61);
++      if(i===14||i===15||d>24)return;
++      const close=local?1:.59/(1+d/9);
++      if(i===10){
++        play('metal',54,.34*close,.93,.39,.22);
++        play('slide',47,.26*close,.84,.53,.18);
++        play('metal',53,.29*close,1.14,.63,.22)
++      }else{
++        play('metal',54,.21*close,1.24*pitch,.024/pitch,.16);
++        if([4,11,12,13].includes(i))play('links',28,close*.117,ev.rapid?1.28:pitch,.058,-.2)
++      }
++      if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
++    })
+   }
+   function spot(kind,source,id,gain,rate=1,u=null,priority=61,local=false){
+     if(!witness&&(!engine().fxLevel||!engine().ctx))return;
+@@ -314,10 +333,12 @@
+     const {e,pos}=info;
+     const power=(quiet?.34:1)*clamp(velocity/5,.48,1.38)*(land?1.6:1)*(local?.83:1.6);
+     const rate=(quiet?.81:.93)+.12*sequence,side=local?(sequence?.14:-.14):0;
+-    voice(e,ev,pos,'boot'+sequence,65,power*.29,rate,0,side);
+-    voice(e,ev,pos,grass?'cloth':type+sequence,58,power*(grass?.31:.216),grass?rate*1.38:rate,.007,side);
+-    if(floor>.2&&room)voice(e,ev,pos,'wood8',45,power*.11,.72,.026);
+-    sequence^=1
++    together(()=>{
++      voice(e,ev,pos,'boot'+sequence,65,power*.29,rate,0,side);
++      voice(e,ev,pos,grass?'cloth':type+sequence,58,power*(grass?.31:.216),grass?rate*1.38:rate,.007,side);
++      if(floor>.2&&room)voice(e,ev,pos,'wood8',45,power*.11,.72,.026);
++      sequence^=1
++    })
+   }
+   function stride(u,from,to,dt){
+     const moved=range(from,to);
+--- a/src/portmixer.js
++++ b/src/portmixer.js
+@@ -6,7 +6,7 @@
+     constructor(){
+       super();
+       const slots=new Map();this.slots=slots;
+-      this.port.onmessage=({data:q})=>{
++      const command=q=>{
+         switch(q[0]){
+           case 'bank':{
+             const engine=this.engine=new WebAssembly.Instance(q[2]).exports;
+@@ -33,6 +33,11 @@
+             for(let i=1;i<q.length;i+=4)this.engine.pose(slots.get(q[i]),q[i+1],q[i+2],q[i+3]);
+             break
+         }
++      };
++      this.port.onmessage=({data:q})=>{
++        if(q[0]==='group'){
++          for(let i=1;i<q.length;i++)command(q[i])
++        }else command(q)
+       }
+     }
+     process(inputs,outputs){

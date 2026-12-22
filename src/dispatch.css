@@ -8,6 +8,7 @@
 #front #identity [data-base=roles],#front #creative,#dispatch header button{
  background:#071c2ccc;border:1px solid #85afc363;padding:0 14px;color:#f4fbff;height:clamp(38px,5.5dvh,54px);font-size:max(12px,.86em);gap:.6em
 }
+#bayActions{display:contents}
 #front #creative{position:absolute;left:var(--x);bottom:calc(var(--south) + 5dvh);height:clamp(44px,6.2dvh,64px);font-weight:700}
 #front.gallery #creative,#front.gallery #dock{display:none}
 #front #pose{bottom:calc(var(--south) + 5dvh);left:34%}
@@ -46,6 +47,20 @@
  #front #navigation>button,#front #navigation #rackLaunch{padding-inline:.68em}
  #front #dispatch{width:42vw}
 }
+/* Reserve the space left of dispatch. The four poses are also in More. */
+@media (orientation:landscape) and (height > 550px), (width > 950px) and (height > 550px){
+ #front:not(.gallery) #bayActions{
+  container:bay-actions / inline-size;position:absolute;left:var(--x);right:calc(42vw + var(--x) + 12px);
+  bottom:calc(var(--south) + 5dvh);display:flex;gap:12px;align-items:flex-end;pointer-events:none
+ }
+ #front:not(.gallery) #bayActions #creative,#front:not(.gallery) #bayActions #pose{
+  position:static;transform:none;flex:none;pointer-events:auto
+ }
+ #front:not(.gallery) #bayActions #pose{margin-inline:auto;display:none}
+ @container bay-actions (min-width:30em){
+  #front:not(.gallery) #bayActions #pose{display:flex}
+ }
+}
 @media(orientation:portrait) and (max-width:950px){
  #front{--header:78px;--side:4vw}
  #front #navigation{display:grid;grid-template-columns:1fr 1fr 1.32fr 1fr 1fr 1.2fr;grid-template-rows:36px 38px;gap:2px}
@@ -55,14 +70,14 @@
  #front #navigation #tools{grid-column:3/5;justify-content:center}
  #front #navigation .secondary{display:none}
  #front #navigation [data-do=extras]{grid-column:5/7;height:34px}
- #front #dispatch{width:auto;inset:auto var(--x) calc(var(--south) + 1.6dvh);transform:none;height:min(51dvh,calc(100dvh - var(--t) - var(--south) - 132px));gap:4px;grid-template-rows:44px 1fr 34px clamp(44px,6dvh,60px)}
+ #front #dispatch{width:auto;inset:auto var(--x) calc(var(--south) + 1.6dvh);transform:none;height:max(274px,min(51dvh,calc(100dvh - var(--t) - var(--south) - 132px)));gap:4px;grid-template-rows:44px minmax(140px,1fr) 34px clamp(44px,6dvh,60px)}
  #front #dispatch #modes{gap:4px}
  #front #dispatch #modes b{font-size:clamp(16px,2.55dvh,28px)}
  #front #dispatch #modes small{font-size:clamp(12px,1.78dvh,18px);margin:.11em 0 0}
  #front #creative{top:calc(var(--t) + 5px);left:auto;right:var(--x);height:36px;padding:0 8px;font-size:12px}
  #front #dock{top:calc(var(--t) + 5px);max-width:50%}
  #front #pose{display:none}
- #front:not(.gallery) #identity{bottom:calc(54dvh + var(--south));width:auto;max-width:32%;left:var(--x);padding:0}
+ #front:not(.gallery) #identity{bottom:calc(max(54dvh, 280px + 1.6dvh) + var(--south));width:auto;max-width:32%;left:var(--x);padding:0}
  #front #identity [data-base=roles]{padding:0 7px;height:34px}
 }
 @media(orientation:landscape) and (max-height:550px){

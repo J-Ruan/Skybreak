@@ -14,8 +14,10 @@ const lobby=(()=>{
   pane.innerHTML='<header><strong>选择模式</strong><button data-do="warmup">⌖　训练靶场</button></header>';
   pane.append($('#modes'),$('#start'));
   rail.insertAdjacentHTML('beforeend','<button data-do="extras">更多</button>');
-  front.insertAdjacentHTML('beforeend','<button id="creative" data-do="creative"><b>⊞</b> 创意工坊　›</button>');
-  front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div><footer id="dock"></footer>');
+  front.insertAdjacentHTML('beforeend',
+    '<div id="bayActions"><button id="creative" data-do="creative"><b>⊞</b> 创意工坊　›</button>'+
+    '<div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div></div>'+
+    '<aside id="identity"></aside><aside id="recruit" hidden></aside><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
   let pinch=0,cool=0,flightFence,bayReady=false,warming=false;

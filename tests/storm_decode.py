@@ -16,7 +16,7 @@ sizes=['1920x1080','844x390','568x320','320x568']
 sections=['基地','干员','军械库','仓库','市场','档案','出发']
 concepts=['lobby','operator','armory','store','market','archive','raid']
 title='|尺寸|连续原声|基地|干员|枪械|市场|入库|档案|雷暴|进入实战|开火后|返厅|'
-lines=['# 从头盔到黑潮港','','在 Linux 的 Chromium 156、SwiftShader 和默认自动画质下，使用触控模拟和键盘。每段使用新档，输入、实际画面及 Web Audio 输出同次采集。浏览器录屏有采集开销。按观测到的音频时钟映射画面，以 20 fps 封装。画面稀疏处保持上一帧，不用视频帧率推断游戏性能。','','按时间顺序先取消枪械购买，再购药、核对库存，进入练习编号 73。时间单位为片内秒，记录标记在截图前，暂停与回厅之间走实际退出确认。天气菜单使用浏览器选择命令，单列非可信 input。其余操作核对浏览器分发记录。','',title,'|---|---|'+'---:|'*10]
+lines=['# 从头盔到黑潮港','','在 Linux 的 Chromium 156、SwiftShader 和默认自动画质下，使用触控模拟和键盘。每段使用新档，输入、实际画面及 Web Audio 输出同次采集。浏览器录屏有采集开销。按观测到的音频时钟映射画面，以 20 fps 封装。画面稀疏处保持上一帧，不用视频帧率推断游戏性能。','','按时间顺序先取消枪械购买，再购药、核对库存，进入练习编号 73。时间单位为片内秒，记录标记在截图前，暂停与回厅之间走实际退出确认。天气菜单使用浏览器选择命令，单列非可信 input。其余操作核对浏览器分发记录。检视段试射返回时游戏自动恢复改装页，三次内部点击不计玩家输入。见[首次检查失败](film/origin-first.txt)、[事件](film/inspect-1280x720.json)和[来源核对](../../../tests/storm_origin.py)。','',title,'|---|---|'+'---:|'*10]
 rows=[['录制','视频SHA256','游戏SHA256','视频帧','采集帧','视频秒','声音秒','解码绝对峰值','战斗段绝对峰值','射击数','页面异常','最大采样帧间隔秒','间隔开始秒']]
 def verify(k,size,version):
  a=read(k);b=read(k+'-clock');f=P/(k+'.mp4')
@@ -24,7 +24,8 @@ def verify(k,size,version):
  assert a['html']==version and a['viewport']==[w,h] and not a['errors']
  assert len(a['frames'])==len(b['frames'])>20 and a['chunks']>1
  assert sorted(b['order'])==list(range(len(a['frames'])))
- assert a['inputs'] and all(t[3] or t[2:5]==['input',False,'weather8'] for t in a['inputs'])
+ from storm_origin import validate
+ validate(a,k.startswith('inspect-'))
  moments=dict(b['actions'])
  assert all(math.isfinite(v) and v>=0 for v in moments.values())
  assert all(v['gl']==0 and (P/k/(key+'.jpg')).stat().st_size for key,v in a['views'].items())

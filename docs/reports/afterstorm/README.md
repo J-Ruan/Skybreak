@@ -17,7 +17,7 @@
 | 568x320 | [实录](film/before-568x320.mp4) | [实录](film/after-568x320.mp4) | [七页与出发返厅](film/after-568x320/) |
 | 320x568 | [实录](film/before-320x568.mp4) | [实录](film/after-320x568.mp4) | [七页与出发返厅](film/after-320x568/) |
 
-[帧耗历次分组](history-cost.md) · [同输入回放](pixels/) · [实体设备和真人复验办法](external.md)
+[帧耗历次分组](history-cost.md) · [同输入回放](pixels/) · [实体设备和真人复验办法](external.md) · [逐页差异](visual.csv) · [短屏、随机序列、切面与性能隔离试验](isolation/)
 
 **回退**　导出备份，完全退出当前文件，从独立目录启用[接手原件](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip)。如浏览器隔离不同目录的存储，先在临时用户配置下验证导入并核对账本与待结算，再切换。不并行运行多个版本。
 

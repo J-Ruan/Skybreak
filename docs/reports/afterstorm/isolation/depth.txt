@@ -1,0 +1,9 @@
+range 0 before
+range Skybreak.html 116.9 158.8 0.0 0 [60, 6, 400, 0, 1]
+range 0 after
+range depth.html 136.95 190.9 0.0 0 [60, 6, 400, 0, 1]
+Traceback (most recent call last):
+  File "/workspace/storm/work/tests/storm_depth_check.py", line 17, in <module>
+    assert all(m[8:13]+m[14:16]+m[20:21]==n[8:13]+n[14:16]+n[20:21] for m,n in zip(x,y))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

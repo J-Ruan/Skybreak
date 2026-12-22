@@ -1,0 +1,66 @@
+--- a/src/hangar.js
++++ b/src/hangar.js
+@@ -176,6 +176,21 @@
+       for(const o of overlays)o.visible=true
+     }
+   }
++  // The briefing chip and range action sometimes span the operator's
++  // helmet in a shallow landscape. Fit the portrait under the real controls,
++  // including a safe inset. Keep the camera fixed while the crew breathes.
++  let edgeW=0,edgeH=0,edge=0;
++  function headroom(portrait){
++    if(edgeW===W&&edgeH===H)return edge;
++    edgeW=W;edgeH=H;edge=0;
++    const x=(portrait?.5:.317)*W;
++    for(const selector of ['#dock .signal7','#dispatch header button','#creative']){
++      const r=$(selector)?.getBoundingClientRect();
++      if(r?.width&&r.top<H*.43&&x+.105*H>r.left&&x-.105*H<r.right)
++        edge=max(edge,r.bottom+max(7,H*.014))
++    }
++    return edge
++  }
+   function paint(t,yaw,zoom,inspect,depart){
+     const ratio=W/H,portrait=ratio<.9,focus=clamp((zoom-1)/.76);
+     zoom=min(1,zoom);
+@@ -198,7 +213,17 @@
+     const shift=full*clamp(0,max(a,b)/scale-right,min(a,b)/scale-left);
+     if(scale>1)cam.zoom=1/scale;
+     const offset=portrait?shift-.157*focus:front.classList.contains('gallery')?shift:.183+shift*.35;
+-    if(scale>1||offset||portrait)cam.setViewOffset(W,H,W*offset,portrait&&!front.classList.contains('gallery')?H*(.039+focus*.17):0,W,H);
++    let up=portrait&&!front.classList.contains('gallery')?H*(.039+focus*.17):0;
++    if(!front.classList.contains('gallery')&&full>0){
++      const edge=headroom(portrait);
++      const top=point.set(0,2.09,.105).project(cam).y*.5;
++      const base=point.set(0,0,.125).project(cam).y*.5;
++      const room=(H*.936-edge)/H;
++      if(!portrait&&edge>0&&room>0)cam.zoom=mix(cam.zoom,min(cam.zoom,room/(top-base)),1-zoom);
++      const dy=H*(.5-top*cam.zoom)-edge;
++      up=mix(up,min(up,dy),full)
++    }else edgeW=0;
++    if(cam.zoom!==1||offset||portrait||up)cam.setViewOffset(W,H,W*offset,up,W,H);
+     ['ankle.R','ankle.L'].forEach((s,i)=>{actor.getObjectByName(s).getWorldPosition(point);contacts[i].position.set(point.x,.021,point.z+.047)});
+     dock.tick(pref.reduced?1.26:t);
+     haze.material.opacity=.21+(pref.reduced?0:.025*sin(t*.59));
+--- a/src/locker.js
++++ b/src/locker.js
+@@ -73,7 +73,7 @@
+     if(cv.width!==floor(w*ratio)||cv.height!==floor(h*ratio)){
+       display.setPixelRatio(ratio);display.setSize(w,h,false)
+     }
+-    const padding=foe&&w<410?max(1.28,h/max(100,h-74)):foe?1.28:1.32;
++    const padding=foe&&w<410?max(1.28,h/max(100,h-74)):foe?1.28:w>700&&w/h>1.57?1.216:1.32;
+     const frame=max(extent.y*padding,extent.x*(foe?1.18:1.13)*h/w)/zoom;
+     cam.top=frame/2;cam.bottom=-cam.top;cam.right=cam.top*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();
+     station(cam.right*2,frame,extent,!foe&&zoom===1&&Math.abs(pivot.rotation.y-1.36)<.001);
+--- a/src/storm.css
++++ b/src/storm.css
+@@ -45,3 +45,9 @@
+  #rack:not(.editing,.intelMode) #inventory b{font:clamp(13px,1.1vw,21px) Russo;margin:0}
+  #rack:not(.editing,.intelMode) #nextArm{display:block;position:absolute;bottom:2.2%;right:2.9%;height:17%;width:max(44px,3.2vw);background:#132939;color:white;font-size:2em;border:var(--line)}
+ }
++
++/* Preserve the label over the moving reflected work light. */
++#rack #slot{background:rgba(6,20,33,.89);padding:4px 8px;border-bottom:1px solid #63808c}
++@media(orientation:landscape) and (max-height:400px){
++  #front #dock .signal7{padding-inline:3px}
++}

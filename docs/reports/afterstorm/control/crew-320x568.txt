@@ -1,0 +1,26 @@
+01 9489.40000000596 {'gl': 0, 'calls': 79, 'triangles': 119610}
+pinch 11107.199999988079 {'gl': 0, 'calls': 79, 'triangles': 155792}
+role-1 15953.59999999404 {'gl': 0, 'calls': 68, 'triangles': 170450}
+role-0 18950.19999998808 {'gl': 0, 'calls': 69, 'triangles': 169672}
+turn 21211.09999999404 {'gl': 0, 'calls': 55, 'triangles': 133178}
+inspect 23332 {'gl': 0, 'calls': 56, 'triangles': 133190}
+portrait 25265 {'gl': 0, 'calls': 59, 'triangles': 163036}
+reset 27842.5 {'gl': 0, 'calls': 66, 'triangles': 169576}
+weapon-0 30316.69999998808 {'gl': 0, 'calls': 17, 'triangles': 46574}
+reverse-0 31281.09999999404 {'gl': 0, 'calls': 16, 'triangles': 46210}
+parts-0 31865 {'gl': 0, 'calls': 14, 'triangles': 38424}
+weapon-4 32671.09999999404 {'gl': 0, 'calls': 19, 'triangles': 56308}
+reverse-4 33781.69999998808 {'gl': 0, 'calls': 18, 'triangles': 55944}
+parts-4 34360 {'gl': 0, 'calls': 17, 'triangles': 53330}
+weapon-10 35000.19999998808 {'gl': 0, 'calls': 17, 'triangles': 51352}
+reverse-10 35915.30000001192 {'gl': 0, 'calls': 16, 'triangles': 50988}
+parts-10 36415.59999999404 {'gl': 0, 'calls': 13, 'triangles': 32744}
+intel 36826.90000000596 {'gl': 0, 'calls': 23, 'triangles': 29200}
+chapter-1 39894.90000000596 {'gl': 0, 'calls': 20, 'triangles': 20552}
+chapter-2 40206.90000000596 {'gl': 0, 'calls': 20, 'triangles': 17604}
+chapter-3 40515.69999998808 {'gl': 0, 'calls': 20, 'triangles': 18472}
+chapter-4 40799.09999999404 {'gl': 0, 'calls': 20, 'triangles': 20576}
+chapter-5 41156.09999999404 {'gl': 0, 'calls': 20, 'triangles': 17696}
+chapter-6 41480.90000000596 {'gl': 0, 'calls': 20, 'triangles': 17608}
+bad []
+[]

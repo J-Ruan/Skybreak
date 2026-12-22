@@ -1,0 +1,8 @@
+home [1797973361446, 'menu', '', 'raid', 'classic', 1, 111.352, ''] 507
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError
+review media inspect
+
+5013834f tests/storm_media.sh
+assert '09' in d['views'] and d['inputs'] and all(a[3] or (a[2]=='input' and a[4]=='weather8') for a in d['inputs'])

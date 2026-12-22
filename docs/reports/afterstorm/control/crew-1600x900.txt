@@ -1,0 +1,34 @@
+01 10967.59999999404 {'gl': 0, 'calls': 80, 'triangles': 119612}
+pinch 14006.199999988079 {'gl': 0, 'calls': 89, 'triangles': 155914}
+role-1 26428.09999999404 {'gl': 0, 'calls': 77, 'triangles': 165582}
+role-2 37322.5 {'gl': 0, 'calls': 79, 'triangles': 163166}
+role-3 48221.19999998808 {'gl': 0, 'calls': 70, 'triangles': 130462}
+role-4 55681.30000001192 {'gl': 0, 'calls': 69, 'triangles': 133258}
+role-5 63641.40000000596 {'gl': 0, 'calls': 69, 'triangles': 121526}
+role-6 71821.90000000596 {'gl': 0, 'calls': 67, 'triangles': 128964}
+role-7 79227.80000001192 {'gl': 0, 'calls': 68, 'triangles': 132258}
+role-0 88264.90000000596 {'gl': 0, 'calls': 68, 'triangles': 127954}
+turn 95105.40000000596 {'gl': 0, 'calls': 68, 'triangles': 122342}
+inspect 101583.40000000596 {'gl': 0, 'calls': 67, 'triangles': 122270}
+portrait 106663.19999998808 {'gl': 0, 'calls': 65, 'triangles': 139196}
+reset 112798.30000001192 {'gl': 0, 'calls': 74, 'triangles': 152936}
+weapon-0 120300.19999998808 {'gl': 0, 'calls': 17, 'triangles': 46574}
+reverse-0 127961.40000000596 {'gl': 0, 'calls': 16, 'triangles': 46210}
+parts-0 132005.90000000596 {'gl': 0, 'calls': 14, 'triangles': 38424}
+weapon-2 135254.69999998808 {'gl': 0, 'calls': 13, 'triangles': 25848}
+weapon-4 137779.19999998808 {'gl': 0, 'calls': 19, 'triangles': 56308}
+reverse-4 146273.30000001192 {'gl': 0, 'calls': 18, 'triangles': 55944}
+parts-4 150463.90000000596 {'gl': 0, 'calls': 17, 'triangles': 53330}
+weapon-10 158336.09999999404 {'gl': 0, 'calls': 17, 'triangles': 51352}
+reverse-10 165587.09999999404 {'gl': 0, 'calls': 16, 'triangles': 50988}
+parts-10 168236.80000001192 {'gl': 0, 'calls': 13, 'triangles': 32744}
+weapon-13 172738.09999999404 {'gl': 0, 'calls': 14, 'triangles': 46548}
+intel 173409.30000001192 {'gl': 0, 'calls': 23, 'triangles': 29200}
+chapter-1 179460.80000001192 {'gl': 0, 'calls': 17, 'triangles': 20546}
+chapter-2 179997.19999998808 {'gl': 0, 'calls': 17, 'triangles': 17598}
+chapter-3 180383.90000000596 {'gl': 0, 'calls': 17, 'triangles': 18466}
+chapter-4 180834.19999998808 {'gl': 0, 'calls': 17, 'triangles': 20570}
+chapter-5 181295.40000000596 {'gl': 0, 'calls': 17, 'triangles': 17690}
+chapter-6 181701.09999999404 {'gl': 0, 'calls': 17, 'triangles': 17602}
+bad []
+[]

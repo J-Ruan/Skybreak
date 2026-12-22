@@ -1,0 +1,8 @@
+practice-0 37261.09999999404 {'gl': 0, 'calls': 17, 'triangles': 24067}
+practice-1 67129.69999998808 {'gl': 0, 'calls': 18, 'triangles': 24077}
+practice-2 96235.59999999404 {'gl': 0, 'calls': 17, 'triangles': 24067}
+practice-3 121372.40000000596 {'gl': 0, 'calls': 18, 'triangles': 24077}
+practice-4 145928.40000000596 {'gl': 0, 'calls': 17, 'triangles': 24067}
+practice-5 167604.59999999404 {'gl': 0, 'calls': 17, 'triangles': 24067}
+practice-6 190588.30000001192 {'gl': 0, 'calls': 17, 'triangles': 24067}
+practice-7 213068.5 {'gl': 0, 'calls': 17, 'triangles': 24067}

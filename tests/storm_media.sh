@@ -28,7 +28,10 @@ import hashlib,sys,json
 D=Path(sys.argv[1])
 d=json.loads((D/'live.json').read_bytes())
 assert not d['errors'] and d['html']==hashlib.sha256(Path(sys.argv[2]).read_bytes()).hexdigest()
-assert '09' in d['views'] and d['inputs'] and all(a[3] or (a[2]=='input' and a[4]=='weather8') for a in d['inputs'])
+assert '09' in d['views']
+sys.path.insert(0,'tests')
+from storm_origin import validate
+validate(d,D.name.startswith('inspect-'))
 assert len(d['frames'])>20 and d['chunks']>1
 PY
   if ! test -e "$D/mapped.json";then run map python tests/storm_map.py "$D";fi

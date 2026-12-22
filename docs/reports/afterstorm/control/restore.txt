@@ -1,0 +1,23 @@
+low first [844, 390] False 4 0
+low rotate [390, 844] False 14 0
+low Page.wait_for_function: Target crashed 
+auto first [1326, 746] False 3 0
+auto rotate [746, 1326] False 8 0
+auto port [1326, 746] False 15 0
+auto restored [1326, 746] False 26 0
+auto home [1326, 746] False 9 0
+high first [1280, 720] True 4 0
+high rotate [720, 1280] True 18 0
+high port [1280, 720] True 24 0
+high restored [1280, 720] True 27 0
+high home [1280, 720] True 12 0
+ultra first [2880, 1620] True 4 0
+ultra rotate [1620, 2880] True 12 0
+ultra port [2880, 1620] True 23 0
+ultra restored [2880, 1620] True 25 0
+ultra home [2880, 1620] True 11 0
+Traceback (most recent call last):
+  File "/workspace/storm/work/tests/storm_context.py", line 82, in <module>
+    assert not main['errors'] and not any('error'in o for o in main['cases'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

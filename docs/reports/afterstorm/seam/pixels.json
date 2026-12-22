@@ -1,0 +1,529 @@
+{
+ "before": {
+  "html": "3e63b990f0ad3c42c4702c4220093bce64ffadc2c7a51aab8c94c392b0f5d8cc",
+  "views": {
+   "raid-0": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.12,
+     -1.5707963267948966,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 142,
+    "triangles": 86302,
+    "sha256": "bfc1fa5743d78f28256338cb43bd1de62ca5dd27fbad3fb8367423cbc656d896"
+   },
+   "raid-1": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.22,
+     2.54,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 225,
+    "triangles": 143743,
+    "sha256": "5b7b2ed9ba82700b112fd347181c0f8eb4c96ee34c2d0b1fe61944c26dd971dc"
+   },
+   "raid-2": {
+    "eye": [
+     0,
+     1.72,
+     -95
+    ],
+    "rotation": [
+     0.04,
+     -0.0,
+     0,
+     "YXZ"
+    ],
+    "quality": "high",
+    "w": 556,
+    "h": 313,
+    "calls": 454,
+    "triangles": 387862,
+    "sha256": "10bc7f817e1ea244f03afb608e54be501b1fd82cb665cd3a10c87f47c80bb100"
+   },
+   "raid-3": {
+    "eye": [
+     0,
+     1.72,
+     -95
+    ],
+    "rotation": [
+     -0.28,
+     -3.1,
+     0,
+     "YXZ"
+    ],
+    "quality": "high",
+    "w": 556,
+    "h": 313,
+    "calls": 665,
+    "triangles": 589268,
+    "sha256": "9080b37615c5462ce9ee708eec8d5fe26b366571b710f1f04a8a2ef06c23317b"
+   },
+   "raid-4": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.12,
+     -0.59,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 142,
+    "triangles": 83767,
+    "sha256": "0125a4bc161bb42c573c82a57ab6700b0bb9d2dc0218d948cb3d3c43a45baa12"
+   },
+   "raid-5": {
+    "eye": [
+     0,
+     9.72,
+     -106
+    ],
+    "rotation": [
+     -0.22,
+     -2.75,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 247,
+    "triangles": 156479,
+    "sha256": "9b6496b4b40cbcf639d884cf4726366735809206bee09a850ef5b0c0bd8c137d"
+   },
+   "raid-6": {
+    "eye": [
+     -40,
+     1.72,
+     -102
+    ],
+    "rotation": [
+     0.02,
+     -0.51,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 158,
+    "triangles": 79867,
+    "sha256": "5ddedd8d7e5595f0c282f8cb8cde30e773bd54fb516cbc70dba5c3f8340a1878"
+   }
+  }
+ },
+ "after": {
+  "html": "dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0",
+  "views": {
+   "raid-0": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.12,
+     -1.5707963267948966,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 142,
+    "triangles": 85631,
+    "sha256": "9143bf3877aa3c2163163c3f1bff85fb88c24794f3dd26453b3a984ef6ea1a7e",
+    "changedPixels": 1,
+    "changesXY": [
+     [
+      351,
+      234,
+      [
+       136,
+       96,
+       60,
+       255
+      ],
+      [
+       131,
+       85,
+       47,
+       255
+      ]
+     ]
+    ]
+   },
+   "raid-1": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.22,
+     2.54,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 225,
+    "triangles": 143072,
+    "sha256": "f67bd55a72fbd46c298199d7b2b3bbcb5d0dca7ecebd4ab2ba0f22bd867db23c",
+    "changedPixels": 1,
+    "changesXY": [
+     [
+      351,
+      234,
+      [
+       136,
+       96,
+       60,
+       255
+      ],
+      [
+       131,
+       85,
+       47,
+       255
+      ]
+     ]
+    ]
+   },
+   "raid-2": {
+    "eye": [
+     0,
+     1.72,
+     -95
+    ],
+    "rotation": [
+     0.04,
+     -0.0,
+     0,
+     "YXZ"
+    ],
+    "quality": "high",
+    "w": 556,
+    "h": 313,
+    "calls": 454,
+    "triangles": 387862,
+    "sha256": "10bc7f817e1ea244f03afb608e54be501b1fd82cb665cd3a10c87f47c80bb100",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-3": {
+    "eye": [
+     0,
+     1.72,
+     -95
+    ],
+    "rotation": [
+     -0.28,
+     -3.1,
+     0,
+     "YXZ"
+    ],
+    "quality": "high",
+    "w": 556,
+    "h": 313,
+    "calls": 665,
+    "triangles": 589268,
+    "sha256": "9080b37615c5462ce9ee708eec8d5fe26b366571b710f1f04a8a2ef06c23317b",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-4": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.12,
+     -0.59,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 142,
+    "triangles": 83096,
+    "sha256": "98b403cbda502ebdc470374cd440f8d7ee36d3062df99f604549fae6497faa36",
+    "changedPixels": 1,
+    "changesXY": [
+     [
+      351,
+      234,
+      [
+       136,
+       96,
+       60,
+       255
+      ],
+      [
+       131,
+       85,
+       47,
+       255
+      ]
+     ]
+    ]
+   },
+   "raid-5": {
+    "eye": [
+     0,
+     9.72,
+     -106
+    ],
+    "rotation": [
+     -0.22,
+     -2.75,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 247,
+    "triangles": 155808,
+    "sha256": "dc420e0ebd03517c8877962e80cb46bae258410ccc5c0e0644cc3e7c3e83c2c1",
+    "changedPixels": 1,
+    "changesXY": [
+     [
+      351,
+      234,
+      [
+       136,
+       96,
+       60,
+       255
+      ],
+      [
+       131,
+       85,
+       47,
+       255
+      ]
+     ]
+    ]
+   },
+   "raid-6": {
+    "eye": [
+     -40,
+     1.72,
+     -102
+    ],
+    "rotation": [
+     0.02,
+     -0.51,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 158,
+    "triangles": 79196,
+    "sha256": "22cf3a1fcb23373759fb88ee8a1895dcb16a0efe18f02102b22a526072caeff6",
+    "changedPixels": 1,
+    "changesXY": [
+     [
+      351,
+      234,
+      [
+       136,
+       96,
+       60,
+       255
+      ],
+      [
+       131,
+       85,
+       47,
+       255
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "trial": {
+  "html": "45f490822347474af305a3bd66ba12cd87aa7ffc9c8b78ab0cef13f29ce8b882",
+  "views": {
+   "raid-0": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.12,
+     -1.5707963267948966,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 142,
+    "triangles": 85700,
+    "sha256": "bfc1fa5743d78f28256338cb43bd1de62ca5dd27fbad3fb8367423cbc656d896",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-1": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.22,
+     2.54,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 225,
+    "triangles": 143141,
+    "sha256": "5b7b2ed9ba82700b112fd347181c0f8eb4c96ee34c2d0b1fe61944c26dd971dc",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-2": {
+    "eye": [
+     0,
+     1.72,
+     -95
+    ],
+    "rotation": [
+     0.04,
+     -0.0,
+     0,
+     "YXZ"
+    ],
+    "quality": "high",
+    "w": 556,
+    "h": 313,
+    "calls": 454,
+    "triangles": 387862,
+    "sha256": "10bc7f817e1ea244f03afb608e54be501b1fd82cb665cd3a10c87f47c80bb100",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-3": {
+    "eye": [
+     0,
+     1.72,
+     -95
+    ],
+    "rotation": [
+     -0.28,
+     -3.1,
+     0,
+     "YXZ"
+    ],
+    "quality": "high",
+    "w": 556,
+    "h": 313,
+    "calls": 665,
+    "triangles": 589268,
+    "sha256": "9080b37615c5462ce9ee708eec8d5fe26b366571b710f1f04a8a2ef06c23317b",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-4": {
+    "eye": [
+     5,
+     5.72,
+     -106
+    ],
+    "rotation": [
+     -0.12,
+     -0.59,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 142,
+    "triangles": 83165,
+    "sha256": "0125a4bc161bb42c573c82a57ab6700b0bb9d2dc0218d948cb3d3c43a45baa12",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-5": {
+    "eye": [
+     0,
+     9.72,
+     -106
+    ],
+    "rotation": [
+     -0.22,
+     -2.75,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 247,
+    "triangles": 155877,
+    "sha256": "9b6496b4b40cbcf639d884cf4726366735809206bee09a850ef5b0c0bd8c137d",
+    "changedPixels": 0,
+    "changesXY": []
+   },
+   "raid-6": {
+    "eye": [
+     -40,
+     1.72,
+     -102
+    ],
+    "rotation": [
+     0.02,
+     -0.51,
+     0,
+     "YXZ"
+    ],
+    "quality": "low",
+    "w": 480,
+    "h": 270,
+    "calls": 158,
+    "triangles": 79265,
+    "sha256": "5ddedd8d7e5595f0c282f8cb8cde30e773bd54fb516cbc70dba5c3f8340a1878",
+    "changedPixels": 0,
+    "changesXY": []
+   }
+  }
+ }
+}

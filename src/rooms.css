@@ -1,0 +1,156 @@
+/* The scene is the original canvas. Dialog controls always own their
+   pointer targets, including when the scene has not been built yet. */
+body[data-station] #front{visibility:hidden}
+#modal:is([data-screen=depot],[data-screen=outfit]),#modal[data-screen=archive]:has(.files7[data-tab="1"]){
+ width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;inset:0;border:none;border-radius:0;box-shadow:none;padding:0;background:transparent;overflow:hidden
+}
+#modal:is([data-screen=depot],[data-screen=outfit])::backdrop,#modal[data-screen=archive]:has(.files7[data-tab="1"])::backdrop{background:#04101d0d;backdrop-filter:none}
+#modal .depot header,#modal .files7 header,#modal #content:has(>.uxScroll)>h2{background:#071825f5;border-bottom:var(--line)}
+#modal :is(.depot,.files7,[class^=ux]) button{border-radius:0;min-width:32px;min-height:32px}
+#modal :is(.depot,.files7) strong,.depot .on,.depot .actions button.on,.files7 nav .d7b.live,.files7 .storyPages .live{color:var(--spray)}
+.files7 nav .d7b.live,.files7 .storyPages .live{box-shadow:inset 0 -3px var(--spray);background:#113d48}
+#modal .depot header{padding-top:calc(var(--north) + 8px)}
+#modal .depot section,#modal .depot aside{background:#071825ed}
+#modal .depot header [data-stock=tools]{display:none}
+#modal .depot button{min-height:36px}
+#modal .depot #tiles .tile{background:linear-gradient(123deg,#193244db,#0c1c2aea);border:1px solid #445761;border-bottom:2px solid var(--tone)}
+#modal .depot .tile.active{outline:2px solid var(--spray);outline-offset:-2px;box-shadow:inset 21px 0 65px #50f7df1e}
+#modal .depot .tile.active:before{content:"✓";position:absolute;right:3px;top:2px;background:#88f4ef;color:#042230;font-weight:900;padding:1px 4px}
+#modal .depot .tile .itemPicture{filter:brightness(1.19) drop-shadow(0 4px 5px #0007)}
+#modal .depot button:is([data-stock=buy],[data-stock=equip],[data-stock=confirm]){background:var(--action);color:#201003;font-weight:850;min-height:44px}
+#modal .depot .veil{z-index:8}
+#modal .depot #quantity{width:6em}
+#modal .depot #subtotal{color:#ffd497}
+@media(min-width:1001px) and (height>510px){
+ #modal .depot{grid-template-columns:52% 1fr;grid-template-rows:auto minmax(0,1fr) min(28dvh,249px);padding-bottom:var(--south)}
+ #modal .depot[data-shop=yes]{grid-template-columns:43% 1fr}
+ #modal .depot[data-shop=yes] section{grid-area:2/2}
+ #modal .depot section{grid-area:2/1;padding:1.08em 2vw .45em}
+ #modal .depot header{padding-inline:3vw}
+ #modal .depot header [data-stock=tools]{display:inline-flex}
+ #modal .depot aside:first-of-type{display:none}
+ #modal .depot.showKit aside:first-of-type{display:block;grid-area:2/2/4/3;z-index:2;background:#0b2332fc;border-left:1px solid #97c8d874}
+ #modal .depot.showKit[data-shop=yes] aside:first-of-type{grid-area:2/1/4/2}
+ #modal .depot #tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:.48em;grid-auto-rows:minmax(112px,14.8dvh)}
+ #modal .depot .tile{justify-content:center}
+ #modal .depot #tiles .tile .itemPicture{width:min(93%,15dvh)}
+ #modal .depot aside:last-of-type{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px 16px;grid-area:3/1/4/3;border-top:var(--line);padding:1.04em 2vw}
+ #modal .depot[data-shop=yes] aside:last-of-type{grid-area:3/2}
+ #modal .depot aside:last-of-type>h3{font-size:1.32em;gap:1.1em;border:0;padding:0;margin:0}
+ #modal .depot aside:last-of-type>p{margin:0;line-height:1.51}
+ #modal .depot aside:last-of-type>p:has(+.actions){color:#ffd698}
+ #modal .depot aside:last-of-type>.itemPicture{order:-1;max-width:8.4em;margin:0}
+ #modal .depot aside:last-of-type>.actions{width:100%;margin-top:5px}
+ #modal .depot aside:last-of-type>.actions button{padding-inline:1.1em}
+ #modal .depot aside:last-of-type .stockOptions{min-width:15em}
+ #modal .depot.showKit[data-shop=no] aside:last-of-type{grid-area:3/1}
+}
+@media(width<=1000px),(height<=510px){
+ #modal .depot{width:69vw;margin-left:auto;padding-bottom:var(--south)}
+ #modal .depot[data-shop=no]{margin-left:0}
+ #modal .depot .mobileBins{background:#0a2530f7}
+ #modal .depot header b{margin-left:0}
+ #modal .depot header{padding-block:calc(3px + var(--north)) 4px}
+ #modal .depot :is(.statusLine,nav,header){font-size:12px}
+ #modal .depot nav [data-stock],#modal .depot header button{min-height:32px;padding:2px 5px}
+ #modal .depot header strong{display:none}
+}
+@media(orientation:portrait){
+ #modal .depot{width:100%;height:77dvh;margin-top:23dvh}
+}
+@media(height<385px){
+ #modal .depot header b{display:none}
+ #modal .depot section{overflow-y:auto;display:block}
+ #modal .depot #tiles{height:auto;min-height:100px;overflow:visible}
+}
+/* The six physical clues correspond to the six existing journal entries. */
+#modal .files7[data-tab="1"]{background:linear-gradient(90deg,#041420fc 0%,#071825de 33%,#07182511 63%);padding-top:var(--north);padding-bottom:var(--south)}
+#modal .files7[data-tab="1"] nav{background:#071825e8}
+#modal .files7[data-tab="1"] .paper7{width:44%;display:flex;flex-direction:column;gap:1.2em;padding:2.2dvh 2.5vw;align-items:stretch}
+#modal .files7 .storyPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.34em}
+#modal .storyPages .d7b{margin:0;padding:.45em .2em;font-size:clamp(12px,.98vw,18px)}
+#modal .files7 .evidence{display:none}
+#modal .files7 .evidence.current{display:block;background:transparent;box-shadow:none;border:0;padding:.42em 0}
+#modal .files7 .evidence h3{margin:.34em 0;font-size:clamp(28px,3.6vw,76px);font-weight:950;line-height:1.24}
+#modal .files7 .evidence ol{padding-left:1.5em;font-weight:bold;line-height:2.25}
+#modal .files7 .evidence.current button{min-height:44px}
+#modal .files7 .evidence.current [data-do^="d7:start"]{background:var(--action);color:#260f04;padding-inline:2.25em;font-weight:800}
+#modal .files7 .filetile:not(.evidence){flex:none}
+@media(max-width:900px){
+ #modal .files7[data-tab="1"] .paper7{width:54%;background:#061728d1}
+ #modal .files7 .storyPages{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:portrait){
+ #modal .files7[data-tab="1"]{background:transparent}
+ #modal .files7[data-tab="1"] .paper7{width:100%;margin-top:18dvh;background:#061728f5}
+}
+/* Stable layout on the first click, even during GL linking or rescue. */
+#modal[data-screen=outfit]{display:none}
+#modal[data-screen=outfit][open]{display:flex;align-items:center;justify-content:flex-end;background:linear-gradient(0deg,#05152492,transparent 65%)}
+#modal[data-screen=outfit] #content:has(>.uxScroll){width:clamp(440px,32vw,720px);margin-right:max(4vw,var(--east));max-height:min(85dvh,calc(100dvh - var(--north) - var(--south) - 16px));background:#071825f2;box-shadow:0 6px 40px #00142455;border:var(--line)}
+#modal[data-screen=outfit] #content .uxGear .itemPicture{filter:brightness(1.3)}
+#modal[data-screen=outfit] .briefArt{position:absolute;left:max(var(--west),4vw);bottom:12dvh;color:white;font-weight:bold;text-shadow:0 1px 5px #031121,0 0 14px #06121bd1;pointer-events:none}
+#modal .briefArt strong{display:block;font-size:clamp(37px,4.46vw,90px);margin-top:.13em;font-weight:950;letter-spacing:.05em;line-height:1.17}
+#modal .briefArt small{color:var(--spray);font-weight:800}
+#modal .briefArt p{color:white;margin:1em 0 0}
+#modal[data-screen=outfit] .uxGoal{display:none}
+@media(min-width:740px) and (width<=1100px), (height<670px){
+ #modal[data-screen=outfit] #content:has(>.uxScroll){width:min(54vw,590px);margin-right:max(2vw,var(--east));max-height:calc(100dvh - var(--north) - var(--south) - 6px)}
+}
+@media(width<740px),(orientation:portrait){
+ #modal[data-screen=outfit] #content:has(>.uxScroll){width:min(70vw,600px);margin-right:var(--east)}
+ #modal[data-screen=outfit] .briefArt{display:none}
+ #modal[data-screen=outfit] .uxGoal{display:flex}
+}
+@media(orientation:portrait){
+ #modal[data-screen=outfit][open]{align-items:end}
+ #modal[data-screen=outfit] #content:has(>.uxScroll){width:100%;max-height:calc(88dvh - var(--south));margin-bottom:var(--south)}
+}
+#modal :is(summary,.d7b,.actions button){min-height:32px}
+#modal :is(summary,.d7b,button):focus-visible{outline:3px solid #ffd48e;outline-offset:-3px}
+#modal:not([data-screen=depot]) .btn.hot:not(:disabled),#modal .uxSwitch [aria-pressed=true],#modal .scenario input:focus-visible{border-radius:0}
+#modal .uxSwitch [aria-pressed=true]{background:#154552;color:var(--spray);box-shadow:inset 0 -2px var(--spray)}
+#pouch .cell,#modal .cell,#modal .guideCard{border-radius:1px}
+#modal .files7 .storyPages .d7b.live,#modal .files7 nav .d7b.live{color:#adfffa;background:#123843;border-color:#7fd8d5}
+#modal .files7 .storyPages button:not(.live){color:#e3edf5}
+#modal .depot .tile.active:before{left:4px;right:auto}
+#modal .depot .tile.active small{padding-left:1.4em}
+#modal .depot #tiles button.tile,#modal .depot #tiles .emptyBin{height:100%;min-height:0}
+#modal .depot #tiles button.tile .itemPicture{flex:1 1 auto;min-height:0;max-height:62%}
+#modal .depot #tiles button.tile :is(small,span,b){flex:none}
+#modal .depot #tiles button.tile b{font-weight:800}
+#modal .depot .tile em{width:32px;height:32px}
+#modal .depot .tile:has(em) small{padding-right:24px}
+@media(min-width:1001px) and (height>510px){
+ #modal .depot{grid-template-rows:auto minmax(0,1fr) min(24dvh,239px)}
+ #modal .depot[data-shop=yes] aside:last-of-type{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;padding:.65em 1.3vw}
+ #modal .depot[data-shop=yes] aside:last-of-type>.itemPicture{max-width:5em}
+ #modal .depot[data-shop=yes] aside:last-of-type>p{font-size:.94em}
+ #modal .depot[data-shop=yes] aside:last-of-type>.actions{grid-column:1/-1;justify-content:flex-end}
+ #modal .depot[data-shop=yes] aside:last-of-type>#subtotal{grid-column:1/-1}
+ #modal .depot #tiles{grid-auto-rows:clamp(137px,16dvh,232px)}
+}
+@media(width<=1000px),(height<=510px){
+ #modal .depot #tiles{grid-auto-rows:minmax(128px,auto)}
+}
+#modal .depot .sale{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;width:100%;border-bottom:var(--line);padding:0 0 .65em}
+#modal .depot .sale :is(label,p){margin:0}
+#modal .depot .sale .actions{justify-content:flex-end}
+#modal .depot .sale [data-stock=buy]{min-width:8em;justify-content:center}
+#modal .depot .stockSpecs{display:flex;align-items:center;flex-wrap:wrap;gap:.45em 1.14em}
+#modal .depot .stockSpecs :is(p,h3){font-size:.88em;margin:0}
+#modal .depot .stockSpecs h3{display:none}
+#modal .depot .stockSpecs .itemPicture{width:6em}
+#modal .depot .stockSpecs .actions{margin:0}
+#modal .depot[data-shop=yes] aside:last-of-type:has(.sale){display:block;overflow:auto}
+#modal .depot[data-shop=yes][data-page="0"] .tile .itemPicture{max-height:55%}
+@media(width<=1000px),(height<=510px){
+ #modal .depot[data-shop=yes]:not([data-page="2"]) aside:last-of-type:has(.sale){display:none}
+ #modal .depot .sale [data-stock=buy]{min-width:88px}
+ #modal .depot header button[data-stock=close]{min-height:44px;min-width:44px}
+}
+@media(orientation:portrait){
+ #modal .depot .sale{grid-template-columns:1fr}
+ #modal .depot .sale [data-stock=buy]{width:100%}
+}
+body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit],[data-screen=archive]:has(.files7[data-tab="1"])){background:#071825}

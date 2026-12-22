@@ -112,7 +112,7 @@ function openScreen(id){
   modal.scrollTop=0;modal.focus();
   if(id==='settings')options7.sample()
 }
-function closeModal(){Sound.stopPreview();modal.close();panel=''}
+function closeModal(){harborRooms.release();Sound.stopPreview();modal.close();panel=''}
 function home(){
   if(s.registered&&manifest.data.active&&!sortie.finish('放弃'))return dossier.retry();
   touchPlan.clear();if(live)leaveField();manifest.free();
@@ -444,7 +444,7 @@ function loop(now){
       }
     }
   }
-  if(state==='menu')presentBase(now);
+  if(state==="menu"){harborRooms.update(now);presentBase(now)}
   Sound.exertion(state==='play'?p.sprint:0,p.stamina??100,p.breath||0);
   Sound.tick(dt,state==='play',s.wave||1,p.move||0,!!p.dash,(p.hp||0)/100);
   requestAnimationFrame(loop)
@@ -481,9 +481,16 @@ function showCover(){
     }
   };
   window.addEventListener('keydown',key,true);
-  // Idle work can synthesise immutable PCM only. The cover never creates
-  // an AudioContext, writes player state or advances game simulation.
-  if(window.requestIdleCallback)requestIdleCallback(()=>Sound.warm());
+  // Decode the immutable operator and material atlases while the user
+  // is reading the cover. Never start a session, write saves or unlock
+  // sound. A click uses the same pending resources without a timer.
+  if(window.requestIdleCallback)requestIdleCallback(()=>{
+    Sound.warm();
+    if(!entering&&!document.hidden){
+      portraits.preload(manifest.data.operator);
+      for(const id of ['backdrop','hull','grit','wearB'])document.getElementById(id).decode().catch(()=>{})
+    }
+  });
   button.addEventListener('click',e=>{
     e.stopPropagation();
     if(entering)return;

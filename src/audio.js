@@ -412,6 +412,7 @@
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
   function quiet(keepText=false){
+    stopPier();
     stopPreview();
     if(keepText){field.cut();field.silenceRadio()}else field.reset();
     stopNotes();hush();
@@ -592,6 +593,30 @@
     fatigue=unit(1-stamina*.01);
     hold=unit(held);
   }
+  // Only one short positional detail at a time in addition to the menu
+  // wind. No new transport, gameplay event, random stream or music bus.
+  let portCue,portZone='',nextCue=0;
+  function stopPier(){
+    if(portCue){portCue.stop();portCue.disconnect();pending.delete(portCue);portCue=null}
+    portZone=''
+  }
+  function pier(now){
+    const area=state!=='menu'||!fxLevel?'':$('#rack').open?'bench':modal.open?harborRooms.active.split('/')[0]:front.classList.contains('live')?'apron':'';
+    if(area!==portZone){
+      stopPier();portZone=area;nextCue=now+1.13
+    }
+    const storm=area==='port'&&/暴雨|雷暴/.test(harborRooms.active);
+    const roof=area==='casefile'||area==='case'||area==='bench';
+    glide(wind.level,!area?0:storm?.076:roof?.021:.055,.3);
+    glide(wind.freq,(roof?139:storm?502:260)+54*sin(now*.32),.4);
+    if(!area||pref.reduced||audition||portCue||now<nextCue)return;
+    nextCue=now+5.7+2.27*sin(now*.192);
+    const [slot,name,amplitude,rate]=area==='bench'?[2,'metal',.048,.79]:area==='shop'?[10,'plink8',.052,.69]:
+      area==='casefile'?[10,'drop8',.041,.61]:area==='case'?[2,'rattle',.053,.61]:
+      storm?[8,'thunder',.058,.87]:[9,'plop8',.073,.81];
+    const source=portCue=note(space[slot],name,now,amplitude,rate);
+    source.onended=()=>{if(portCue===source)portCue=null}
+  }
   function tick(dt, playing, wave, move, run, health) {
     if(document.hidden)return;field.update();if(!usable())return;mixPort(playing);
     const now = ctx.currentTime;
@@ -612,7 +637,8 @@
         nextBreath=0;effort=0;exertion();
       }
     }
-    if (!active) {glide(wind.level,state==='menu'&&!document.hidden?.055:0,.3);glide(wind.freq,260+54*sin(now*.32),.4);return}
+    if (!active){pier(now);return}
+    if(portZone)stopPier();
     // Schedule in the audio clock domain; drop missed beats after a long frame.
     position=max(position, Math.ceil((now-.028-transport)/step));
     while (transport+position*step<now+.19) {
@@ -771,6 +797,7 @@
   // the tactical scheduler, music transport, shot sequence or HUD.
   let audition,previewId=0;
   function stopPreview(){
+    if(portCue)stopPier();
     previewId++;
     if(!audition)return;
     const {source,amp,side}=audition;

@@ -62,16 +62,21 @@ const dossier=(()=>{
       tile('本机奖励　/　未领取',career.prizes(b).length+' 项',career.prizes(b).map(o=>'<p>'+o.name+' '+grant(o.id,b,o.xp?o.xp+' XP':o.coins?'100 币':'徽章')+'</p>').join('')||'<p>完成主线、每日或成就即可领取。</p>')+
       tile('行动标识',txt(g.badge||'未佩戴徽章'),badge(g.badge)+(b.claims.veteran?toggle('veteran','归港老兵',g.badge==='归港老兵'):'')+actionBtn('tab:3','选择徽章')+actionBtn('reset','恢复默认外观'))
   }
+  let chapter=0;
   function stories(b){
     const sec=b.secret;
-    return career.stories.map(([name,desc,xp,reward],i)=>{
+    if(!chapter)chapter=b.track||min(6,b.story+1);
+    harborRooms.select(chapter);
+    const selectors='<div class="storyPages">'+career.stories.map(([name],i)=>actionBtn('chapter:'+(i+1),'0'+(i+1)+'　'+name,chapter===i+1)).join('')+'</div>';
+    return selectors+career.stories.map(([name,desc,xp,reward],i)=>{
       const n=i+1,done=n<=b.story,live=n===b.track,id='c'+n;
       const trophy=n===1||n===4||n===6;
       return tile('0'+n+' / 06　'+(done?'已交付':n>b.story+1?'未解锁':live?'追踪中':'可接取'),name,
-        '<p>'+desc+'</p><p>'+xp+' XP　·　'+reward+'</p>'+
+        (n===1?'<p>黑潮撤离　·　港区卸货点</p><ol><li>核对货板编号</li><li>长按 '+(touch()?'互动':'F')+' 收回记录仪</li><li>带着记录仪撤离</li></ol>':'<p>'+escapeText(desc)+'</p>')+
+        '<p>奖励　'+xp+' XP　·　'+reward+'</p>'+
         (done?trophy?award(id,b,reward,n===6?'title':'badge'):grant(id,b,reward):'')+
         (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,'整备 ›',live):'')+
-        (done&&n===6?'<p>终章回执 · 失联机组获救，航道重新开放。</p>':''),live?'prime':'')
+        (done&&n===6?'<p>终章回执 · 失联机组获救，航道重新开放。</p>':''),'evidence '+(chapter===n?'current ':'')+(live?'prime':''))
     }).join('')+tile('加密频道　/　'+sec.docs.length+' 份','潮线之下','<p>商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。</p><p>保险库 '+(sec.vault?'已发现':'未知')+'　文件 '+(sec.docs.join(' / ')||'—')+'　实验室 '+(sec.lab?'已归档':'未知')+'</p>')
   }
   function daily(b){
@@ -162,7 +167,7 @@ const dossier=(()=>{
   function render(keep=false){
     const d=db(),b=book(),prev=keep?$('.paper7')?.scrollTop||0:0;
     const body=[()=>overview(d,b),()=>stories(b),()=>daily(b),()=>feats(b),()=>armory(b),()=>crew(d,b),()=>history(b),()=>storage(d,b)][tab]();
-    sheet('archive','', '<section class="files7"><header>'+badge(b.gear.badge)+'<div><small>SKYBREAK　/　0VERSION_NUMBER</small><strong>云港档案</strong></div><span>Lv.'+career.level(b.xp)+'　'+b.xp+' XP　◈ '+money(d.coins)+'</span>'+actionBtn('close','返回基地 ×')+'</header>'+
+    sheet('archive','', '<section class="files7" data-tab="'+tab+'"><header>'+badge(b.gear.badge)+'<div><small>SKYBREAK　/　0VERSION_NUMBER</small><strong>云港档案</strong></div><span>Lv.'+career.level(b.xp)+'　'+b.xp+' XP　◈ '+money(d.coins)+'</span>'+actionBtn('close','返回基地 ×')+'</header>'+
       '<nav>'+nav.map((name,i)=>actionBtn('tab:'+i,name,i===tab)).join('')+'</nav><div class="paper7">'+body+'</div>'+
       (confirm?'<div class="filequote">'+tile('确认购买',confirm.label,'<p>'+txt(confirm.lines.join(' · '))+'</p>'+actionBtn('cancel','取消')+actionBtn('buy','支付 '+(-confirm.delta),true))+'</div>':'')+
       '<footer><span>'+txt(note||(career.day()<b.daily.key?'本地时间回拨 · 已冻结新日刷新':manifest.status()))+'</span>'+actionBtn('claim:all','全部领取　'+career.prizes(b).length,true)+'</footer></section>');
@@ -170,7 +175,7 @@ const dossier=(()=>{
     if(confirm){for(const n of $$('.files7>:not(.filequote)'))n.inert=true;$('.filequote button').focus()}
   }
   async function open(page=0){
-    tab=page;note='';detail=0;confirm=null;clearAsk=false;
+    chapter=0;tab=page;note='';detail=0;confirm=null;clearAsk=false;
     if(!await manifest.refresh())note='只读 · '+(manifest.blocked?manifest.status():'其他窗口占用，请刷新');
     render()
   }
@@ -229,6 +234,7 @@ const dossier=(()=>{
         if(k==='read'){detail=n;render()}return
       }
       if(k==='close')return close();
+      if(k==='chapter'){chapter=n;render();$('.storyPages .live')?.focus();return}
       if(k==='tab'){tab=n;detail=0;clearAsk=false;return render()}
       if(k==='refresh')return open(tab);
       if(k==='listen')return Sound.speak(n+9);

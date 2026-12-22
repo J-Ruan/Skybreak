@@ -16,7 +16,7 @@ const depot=(()=>{
     draw()
   }
   let quote=null,restore=null,busy=false,lastPick='',lastTap=0,readOnly=false,failed=[],drag=null,focusGun='';
-  const shops=['武器商','配件商','军需商','医疗商','回收商'],bins=['全部','枪械','防具','配件','弹药','医疗','收藏品','★','待接收'];
+  const shops=['购买枪械','配件','弹药与防具','医疗','出售'],bins=['全部','枪械','防具','配件','弹药','医疗','收藏品','★','待接收'];
   const button=(k,label,on=false)=>'<button data-stock="'+k+'"'+(on?' class="on"':'')+'>'+label+'</button>';
   const db=()=>manifest.data,shop=()=>market&&filter<4;
   const owned=()=>db().stock.concat(db().inbox);
@@ -84,7 +84,9 @@ const depot=(()=>{
     }
     if(shop()){
       const a=listing(d,v.key);
-      return text+'<p>单价 ◈ '+a.cost+'　库存 '+(isFinite(a.left)?a.left:'充足')+'</p>'+count(qty)+'<p id="subtotal"></p><div class="actions">'+button('buy','预览购买',true)+(filter===2?button('armor','去维修'):'')+'</div>'
+      const card='<div class="sale"><div><b>'+v.name+'</b>　单价 ◈ '+money(a.cost)+'　库存 '+(isFinite(a.left)?a.left:'充足')+'</div>'+
+        count(qty)+'<p id="subtotal" role="status"></p><div class="actions">'+button('buy','预览购买',true)+(filter===2?button('armor','去维修'):'')+'</div></div>';
+      return card+'<div class="stockSpecs">'+text+'</div>'
     }
     const box=d.inbox.includes(o),equipped=equip(o);
     text+='<div class="actions">'+(!box?button('star',o.favorite?'★ 已收藏':'☆ 收藏')+(!equipped?button('lock',o.locked?'解锁':'锁定'):''):'');
@@ -116,10 +118,12 @@ const depot=(()=>{
   document.addEventListener('focusin',e=>{if(e.target.matches?.('[data-copy]'))e.target.select()});
   function draw(reset=false){
     const open=reset?[]:Array.from($$('.depot .stockOptions[open]:not(.danger)'),e=>e.firstChild.textContent);
+    const expanded=$('.depot')?.classList.contains('showKit');
     if(reset)scroll=0;
     const d=db(),tabs=market?shops:bins;
-    sheet('depot','', '<div class="depot" data-page="'+page+'"><header><strong>'+(market?'离线市场':'基地仓库')+'</strong>'+
-      button('switch',market?'去仓库':'去市场')+button('journal','账单 / 备份')+button('refresh','刷新')+'<b>◈ '+money(d.coins)+'　▦ '+d.stock.length+'/'+d.capacity+'</b>'+button('close','返回 ×')+'</header>'+
+    const pick=target();
+    sheet('depot','', '<div class="depot" data-shop="'+(market?'yes':'no')+'" data-item="'+(pick?.key||'')+(pick?.mods?':'+pick.pid+':'+JSON.stringify(configOf(pick)).replaceAll('&','&amp;').replaceAll('"','&quot;'):'')+'" data-page="'+page+'"><header><strong>'+(market?'港区市场':'基地仓库')+'</strong>'+
+      button('switch',market?'去仓库':'去市场')+button('tools',market?'港务商人':'整备与预设')+button('journal','账单 / 备份')+button('refresh','刷新')+'<b>◈ '+money(d.coins)+'　▦ '+d.stock.length+'/'+d.capacity+'</b>'+button('close','返回 ×')+'</header>'+
       '<nav class="mobileBins">'+['物品',market?'港务商人':'出战','详情'].map((a,i)=>button('tab:'+i,a,page===i)).join('')+'</nav>'+
       '<aside>'+kitPanel()+'</aside><section><nav>'+tabs.map((a,i)=>i===8&&!d.inbox.length&&filter!==8?'':button('filter:'+i,a+(i===8&&d.inbox.length?' '+d.inbox.length:''),filter===i)).join('')+
       '</nav><nav><input type="search" placeholder="名称 / 编号" id="find" value="'+escapeText(search)+'"><select id="sort">'+['格位','时间 ↓','价值 ↓','耐久 ↑','适配 '+guns[gunId()].name].map((s,i)=>'<option '+(i===sort?'selected':'')+'>'+s+'</option>').join('')+'</select>'+
@@ -127,6 +131,8 @@ const depot=(()=>{
       '<p class="statusLine">'+escapeText(message||(readOnly?'只读 · 请刷新或在账单页备份':manifest.memory?'临时存储 · 离开前请导出备份':moving?'请选择目标格 · 再点原物取消':market?'正式撤出、死亡或超时后更新报价。':'总估值 '+money(manifest.value(d))+(d.inbox.length?'　待接收 '+d.inbox.length:'')))+'</p><div id="tiles">'+grid()+'</div></section>'+
       '<aside>'+((readOnly||manifest.memory)?'<p role="alert">'+(readOnly?'只读 · 请刷新或在账单页备份':'临时存储 · 离开前请导出备份')+'</p>':'')+detail()+'</aside>'+review()+'</div>');
     for(const el of $$('.depot .stockOptions'))if(open.includes(el.firstChild.textContent))el.open=true;
+    if(expanded&&!reset)$('.depot').classList.add('showKit');
+    $('.depot [data-stock=tools]').setAttribute('aria-expanded',String(!!expanded&&!reset));
     $('#tiles').scrollTop=scroll;subtotal();
     if(quote||restore){
       for(const n of $$('.depot>:not(.veil)'))n.inert=true;
@@ -137,7 +143,7 @@ const depot=(()=>{
     if(!$('#subtotal'))return;
     try{
       const n=+$('#quantity').value,q=quoteDeal({op:'buy',key:selected,n});
-      $('#subtotal').textContent='合计 '+(-q.delta)+' · 占 '+q.space+' 格 · 新增 '+(catalog[selected].kg*n).toFixed(2)+' kg'
+      $('#subtotal').textContent='合计 '+(-q.delta)+' · 占 '+q.space+' 格 · 新增 '+(catalog[selected].kg*n).toFixed(2)+' kg · 购买后余额 ◈ '+money(db().coins+q.delta)
     }catch(err){$('#subtotal').textContent=err.message}
   }
   function journal(){
@@ -148,9 +154,10 @@ const depot=(()=>{
     selected=id;market=false;filter=db().inbox.some(o=>o.pid===id)?8:0;search='';sort=0;page=2;qty=target()?.n||1
   }
   async function open(trade=false,tab=0,id='',resume=false){
-    lastPick='';if(!resume){market=trade;filter=tab;search='';sort=0;selected=id;page=id?2:0;batch.clear();qty=1;scroll=0}
+    lastPick='';if(!resume){market=trade;filter=tab;search='';sort=0;selected=id||(trade&&!tab?'w0':'');page=id?2:0;batch.clear();qty=1;scroll=0}
     message=moving='';quote=restore=null;
     readOnly=!await manifest.refresh();if(readOnly)message='另一标签占用或记录未保存 · 只读，请刷新';
+    if(!resume&&!selected&&!market)selected=items()[0]?.pid||'';
     draw()
   }
   function backStore(){
@@ -193,6 +200,14 @@ const depot=(()=>{
         if(o?.pid)focusGun=o.pid;
         await open(true,op==='ammo'?2:1,op==='ammo'?caliber(o?def(o).gun:gunId()):'');sort=4;return draw()
       }
+      if(op==='tools'){
+        const d=$('.depot');
+        const visible=d.classList.toggle('showKit');
+        const control=d.querySelector('[data-stock=tools]');
+        control.setAttribute('aria-expanded',String(visible));
+        if(visible)d.querySelector('aside button')?.focus();else control.focus();
+        return
+      }
       if(op==='tab'){page=+x;return draw()}
       if(op==='filter'){filter=+x;selected=moving=search='';qty=1;sort=0;return draw(true)}
       if(op==='clear'){batch.clear();return draw()}
@@ -224,7 +239,10 @@ const depot=(()=>{
           if(!replacing&&(count(db())||db().rev>1||manifest.blocked)){replacing=true;return draw()}
           if(replacing&&op!=='replace')return;
           await manifest.restore(restore,restoreRev);restore=null;readOnly=false
-        }else await confirmDeal(quote);
+        }else{
+          await confirmDeal(quote);
+          if(market)harborRooms.receipt()
+        }
         quote=null;batch.clear();message='已确认 · '+manifest.status()
       }else{
         if(['buy','split','sell','trash'].includes(op))Object.assign(c,{key:o.key,n:qty});

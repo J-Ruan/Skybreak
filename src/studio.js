@@ -11,16 +11,19 @@ const portStudio=(()=>{
       uniforms:{metal:{value:bayLight.uniforms.hull.value},dust:{value:bayLight.uniforms.dust.value}},
       vertexShader:`
         attribute vec4 enamel;
+        attribute vec3 local;
         varying vec3 P,N;
         varying vec4 tint;
+        varying vec3 side;
         void main(){
           vec4 p=modelMatrix*vec4(position,1.);
-          N=mat3(modelMatrix)*normal;P=p.xyz;tint=enamel;
+          N=mat3(modelMatrix)*normal;P=p.xyz;tint=enamel;side=local;
           gl_Position=projectionMatrix*viewMatrix*p;
         }`,
       fragmentShader:`
         varying vec3 P,N;
         varying vec4 tint;
+        varying vec3 side;
         uniform sampler2D metal,dust;
         void main(){
           vec3 n=normalize(N),v=normalize(cameraPosition-P);
@@ -34,12 +37,22 @@ const portStudio=(()=>{
           float edge=pow(clamp(1.-dot(n,v),0.,1.),3.);
           vec3 r=reflect(-v,n);
           vec3 amber=vec3(1.,.584,.28),cool=vec3(.56,.78,1.);
-          float grime=.7+.38*s+.28*patina;
+          // Distance to the next two edges on a rectangular plate. The
+          // remaining axis is the flat face. Filter highlights below a pixel.
+          vec3 border=abs(side);
+          float bevel=max(min(border.x,border.y),min(border.z,max(border.x,border.y)));
+          float area=fwidth(bevel);
+          float rim=smoothstep(.948,.998,bevel)*(1.-smoothstep(.06,.39,area));
+          float micro=texture2D(metal,uv*4.36).r;
+          float salt=texture2D(dust,uv*1.39).r;
+          float grime=clamp(.48+.64*s+.52*patina+.34*(salt-micro),.39,1.26);
           vec3 lit=c*grime*(vec3(.37,.45,.54)+.23*n.y+.32*b*cool+a*amber*1.33);
           lit+=g*(.19*cool*max(0.,r.y)+amber*(.10+.48*edge)*a);
           lit+=g*grime*(cool*pow(max(0.,dot(r,white)),18.)*.36+amber*pow(max(0.,dot(r,key)),36.)*1.3);
           lit+=edge*(.09+.24*g)*mix(cool,amber,clamp(.3+.6*r.x+.4*a,0.,1.));
           lit*=.64+.36*smoothstep(0.,.28,P.y);
+          lit+=rim*(.066+g*.21)*(.42+patina*.91+salt*.63)*mix(cool,amber,a);
+          lit+=.14*(micro-.44)*g*edge;
           if(g<0.)lit=c;
           if(g>1.1){
             vec3 reflection=mix(vec3(.045,.092,.12),vec3(.43,.52,.61),smoothstep(-.1,.64,r.y));
@@ -52,7 +65,7 @@ const portStudio=(()=>{
     return coating
   }
   function batch(parent,name,build,material=stock()){
-    const xyz=[],nrm=[],tint=[],ix=[],c=new T.Color(),m=new T.Matrix4(),stack=new T.Matrix4(),nm=new T.Matrix3(),q=new T.Quaternion(),p=new V(),s=new V(),e=new T.Euler();
+    const xyz=[],nrm=[],tint=[],side=[],ix=[],c=new T.Color(),m=new T.Matrix4(),stack=new T.Matrix4(),nm=new T.Matrix3(),q=new T.Quaternion(),p=new V(),s=new V(),e=new T.Euler();
     function at(x,y,z,rx,ry,rz,draw){
       const before=stack.clone();
       stack.multiply(m.makeRotationFromEuler(e.set(rx,ry,rz,'YXZ')).setPosition(x,y,z));draw();stack.copy(before)
@@ -65,7 +78,9 @@ const portStudio=(()=>{
       for(let i=0;i<position.count;i++){
         p.fromBufferAttribute(position,i).applyMatrix4(m).toArray(xyz,xyz.length);
         p.fromBufferAttribute(normal,i).applyNormalMatrix(nm).toArray(nrm,nrm.length);
-        tint.push(c.r,c.g,c.b,g)
+        tint.push(c.r,c.g,c.b,g);
+        if(geo===unit)side.push(2*position.getX(i),2*position.getY(i),2*position.getZ(i));
+        else side.push(0,0,0)
       }
       if(geo.index){for(const i of geo.index.array)ix.push(start+i)}
       else for(let i=0;i<position.count;i++)ix.push(start+i)
@@ -85,6 +100,7 @@ const portStudio=(()=>{
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
     geo.setAttribute('normal',new T.Float32BufferAttribute(nrm,3));
+    geo.setAttribute('local',new T.Float32BufferAttribute(side,3));
     geo.setAttribute('enamel',new T.Float32BufferAttribute(tint,4));geo.setIndex(ix);
     const mesh=new T.Mesh(geo,material);mesh.name=name;parent.add(mesh);return mesh
   }
@@ -305,7 +321,7 @@ const portStudio=(()=>{
     for(const lamp of [glint,nav])parent.attach(lamp);
     return {frame,rotor,glint,nav,tick(t){
       // The rescue craft is parked nose upwind, with a slight disc cant.
-      rotor.rotation.set(-.048,t*.276+.341,.142,'ZXY');
+      rotor.rotation.set(-.076,t*.276+.341,.199,'ZXY');
       nav.material.opacity=.19+.75*max(0,sin(t*3.2))**12;
       glint.material.opacity=.72+.123*cos(t*.81)
     }}

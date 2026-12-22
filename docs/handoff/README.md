@@ -1,6 +1,6 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。玩家体验重构从已含 Beta 7 最终修订候选的 `review` 接续，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本次专项修订从已含玩家体验重构候选的 `review` 接续，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
@@ -8,7 +8,17 @@
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 当前任务 · 玩家体验重构
+## 当前任务 · 玩家体验重构专项修订
+
+[**专项修订任务书**](player-experience-revision/README.md) · [开发执行提示词](player-experience-revision/START.txt) · [修改意见与复现截图](player-experience-revision/FIXES.md) · [独立评审 PDF](player-experience-revision/Review.pdf) · [下载完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Revision-Kit.zip)
+
+[复核摘要](../reports/player-experience-lead/README.md) · [39 条重点复查](player-experience-revision/focus.csv) · [178 项索引](player-experience-revision/checklist.csv) · [验收步骤](player-experience-revision/TESTS.md) · [包内校验值](player-experience-revision/SHA256SUMS)
+
+接续包含 fc32ead 的最新 review，受测游戏 2ce317c。保留大厅、玩法与资产，优先解决 8 批帧耗超线和工坊误触，复验操作响应、物资详情、稳定性与外测。新报告写入 docs/reports/player-experience-revision/。
+
+交接包 SHA-256　`c098b0b3b65651de9a6f25e7d99a2c5343174bb83e24e5f293d0419d80e51208`
+
+## 上次任务存档 · 玩家体验重构
 
 [**玩家体验重构任务书**](player-experience/README.md) · [开发执行提示词](player-experience/START.txt) · [下载交互原型](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/player-experience/Skybreak-Lobby.html) · [设计提案 PDF](player-experience/Skybreak-UX.pdf) · [44 项验收表](player-experience/checklist.csv) · [完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Kit.zip)
 

@@ -1,6 +1,10 @@
 # 《破空行动》项目负责人交接书
 
-**当前任务为玩家体验重构。** 派发时 review 为 6b98ca0，游戏 2b9e511。玩家亲测后要求简化界面、突出黑潮撤离、团队竞技和经典五波，训练靶场独立，爆破与大逃杀归创意工坊。复算 38 组仍有 5 组超线，另查响应、返厅、真机及听辨。对照旧三表和 44 项新要求，检查实际交互及首次体验，不能按静态原型或开发者自测签收。正式版仍为 Beta 2，保持七轮规划。接任先看远端是否已有更新。
+**当前任务为玩家体验重构专项修订。** 派发时 review 为 fc32ead，实测游戏 2ce317c。先核对后继提交和远端实包。原四表 141 / 13 / 24，负责人另查出工坊误触、极短屏主卡偏小和物品估值重复。复核 38 组及新增确认，重放 8 个超线批次和 3 种操作退步。检查 52 个窗口、资产、长时运行、玩家盲测和真机证据。未签收，正式版仍为 Beta 2。
+
+[独立复核](../../reports/player-experience-lead/README.md) · [修订任务书](../player-experience-revision/README.md) · [重点清单](../player-experience-revision/focus.csv) · [测试与签收](../player-experience-revision/TESTS.md) · [交接包](../Skybreak-Player-Experience-Revision-Kit.zip)
+
+**玩家体验重构派发快照。** 派发时 review 为 6b98ca0，游戏 2b9e511。玩家亲测后要求简化界面、突出黑潮撤离、团队竞技和经典五波，训练靶场独立，爆破与大逃杀归创意工坊。复算 38 组仍有 5 组超线，另查响应、返厅、真机及听辨。对照旧三表和 44 项新要求，检查实际交互及首次体验，不能按静态原型或开发者自测签收。正式版仍为 Beta 2，保持七轮规划。接任先看远端是否已有更新。
 
 [本次复核](../../reports/beta-7-final-lead/README.md) · [玩家体验重构任务书](../player-experience/README.md) · [交互稿](../player-experience/Skybreak-Lobby.html) · [设计 PDF](../player-experience/Skybreak-UX.pdf) · [开发提示词](../player-experience/START.txt) · [验收表](../player-experience/checklist.csv) · [完整交接包](../Skybreak-Player-Experience-Kit.zip)
 

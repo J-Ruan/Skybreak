@@ -1,5 +1,11 @@
 # 破空行动 · 评审、测试与已知问题
-> **最新复核 · Beta 7 最终修订与玩家体验重构**
+> **最新复核 · 玩家体验重构专项修订**
+>
+> [负责人独立复核](player-experience-lead/README.md) · [评审 PDF](../handoff/player-experience-revision/Review.pdf) · [修改意见](../handoff/player-experience-revision/FIXES.md) · [专项任务书](../handoff/player-experience-revision/README.md)
+>
+> 评审 fc32ead，游戏 2ce317c。大厅保留，8 批帧耗、操作响应、误触和重复估值退修。39 条重点复查，仍按 178 项验收。未签收。
+
+> **上次复核 · Beta 7 最终修订与玩家体验重构**
 >
 > [负责人复核范围](beta-7-final-lead/README.md) · [38 组复算](../handoff/player-experience/baseline/budget.csv) · [任务书](../handoff/player-experience/README.md) · [四页设计提案](../handoff/player-experience/Skybreak-UX.pdf) · [验收方法](../handoff/player-experience/TESTS.md)
 >

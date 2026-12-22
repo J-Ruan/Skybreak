@@ -1,0 +1,26 @@
+cover [1797928774949, 'menu', '', 'raid', None, None, None, ''] 12
+#enterGame [1797928776006, 'menu', '', 'raid', None, None, None, ''] 32
+base [1797928784802, 'menu', '', 'raid', None, None, None, ''] 35
+[data-do="mode-team"] [1797928796279, 'menu', '', 'team', None, None, 2.034666666666667, ''] 50
+[data-do="mode-classic"] [1797928800070, 'menu', '', 'classic', None, None, 5.493333333333333, ''] 57
+[data-do="mode-raid"] [1797928804842, 'menu', '', 'raid', None, None, 9.802666666666667, ''] 66
+[data-base=store] [1797928809590, 'menu', 'depot', 'raid', None, None, 14.272, ''] 77
+[data-stock=close] [1797928810879, 'menu', '', 'raid', 'classic', None, 15.514666666666667, ''] 79
+[data-do="guide"] [1797928814550, 'menu', 'guide', 'raid', 'classic', None, 18.850666666666665, ''] 84
+[data-do="back"] [1797928816457, 'menu', '', 'raid', 'classic', None, 20.685333333333332, ''] 87
+[data-do="creative"] [1797928820911, 'menu', 'creative', 'raid', 'classic', None, 24.864, ''] 96
+[data-do="mode-defuse"] [1797928821529, 'menu', 'brief9', 'raid', 'classic', None, 25.474666666666668, ''] 100
+[data-do="back"] [1797928822196, 'menu', 'creative', 'raid', 'classic', None, 26.14666666666667, ''] 103
+[data-do="back"] [1797928823160, 'menu', '', 'raid', 'classic', None, 27.037333333333333, ''] 104
+[data-do="start"] [1797928826037, 'menu', 'outfit', 'raid', 'classic', None, 29.722666666666665, ''] 112
+[data-do="practice"] [1797928826883, 'menu', 'outfit', 'raid', 'classic', None, 30.576, ''] 115
+.scenario summary [1797928827427, 'menu', 'outfit', 'raid', 'classic', None, 31.117333333333335, ''] 117
+practice [1797928827882, 'menu', 'outfit', 'raid', 'classic', None, 31.568, ''] 119
+[data-do="launchRaid"] [1797928832714, 'play', '', 'raid', 'raid', 0, 36.346666666666664, '合约生效，查看撤离点。'] 120
+combat [1797928834419, 'play', '', 'raid', 'raid', 0, 37.94133333333333, '合约生效，查看撤离点。'] 123
+shot [1797928837140, 'play', '', 'raid', 'raid', 5, 40.42666666666667, '合约生效，查看撤离点。'] 133
+[data-do="pause"] [1797928845853, 'paused', 'pause', 'raid', 'raid', 5, 48.57333333333333, ''] 149
+[data-do="menu"] [1797928846354, 'paused', 'abandon', 'raid', 'raid', 5, 49.074666666666666, ''] 150
+[data-do="abandonRun"] [1797928846851, 'result', 'debrief', 'raid', 'raid', 5, 49.565333333333335, ''] 151
+[data-do="menu"] [1797928847872, 'menu', '', 'raid', 'classic', 5, 50.48533333333334, ''] 151
+home [1797928849791, 'menu', '', 'raid', 'classic', 5, 52.28, ''] 154

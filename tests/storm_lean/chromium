@@ -4,8 +4,10 @@
 # renderer, GPU, audio and all original feature switches.
 import os,sys
 args=sys.argv[1:]
-if '--no-sandbox' in args:
- args.extend(['--no-zygote','--disable-crashpad-for-testing'])
+# No change to graphics API, antialiasing, Web Audio or game settings.
+# In-process GPU applies only to functional captures, never measurements.
+if os.getenv('STORM_COMPACT')=='1':
+ args.append('--in-process-gpu')
 for i,v in enumerate(args):
  if v.startswith('--enable-features='):
   args[i]+=',NetworkServiceInProcess'

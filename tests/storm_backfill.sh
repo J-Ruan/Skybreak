@@ -11,6 +11,14 @@ job(){
  bash tests/storm_run.sh "$key" repair '原进程中断，单独接续未完成的功能样本' "$@" || rc=$?
  echo "$key $rc"|tee -a "$R/repair/status"
 }
+for name in screens targets keyboard options fingers drive paths train;do
+ # The first eight functional launches ended in BrowserContext.new_page,
+ # before loading the game. Keep their separate status and error logs.
+ grep -q "BrowserContext.new_page:" "$R/ui/$name.txt"
+ test -z "$(ls -A "$R/ui/$name")"
+ mv "$R/ui/$name" "$T/failed-launch-$name"
+ job "$name" python "tests/${name}7.py" "$R/ui/$name"
+done
 for wh in 360x800 390x844; do
  p=$R/paths/$wh
  test ! -e "$p/runs.json"
@@ -18,6 +26,9 @@ for wh in 360x800 390x844; do
  job "$wh" python tests/experience_paths.py "$p" "$wh" touch "$G"
 done
 job twins python tests/storm_twins.py "$R/repair/twins" "$T/download.html"
+for i in 1 2 3 4 5;do
+ job "gate$i" python tests/relay7.py edges6 "$R/repair/gate$i"
+done
 job footsteps python tests/field6.py "$R/repair/field" walk trajectory thin
 for tag in live lifetime heap unlock;do
  if grep -q "^$tag [1-9]" "$R/suite/status" || { [[ "$tag" == heap ]] && grep -q '"state": "suspended"' "$R/suite/heap/heap.json"; };then

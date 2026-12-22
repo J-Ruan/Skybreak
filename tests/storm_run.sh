@@ -21,12 +21,17 @@ case "$scope/$key" in
    export PATH="$PWD/tests/storm_lean:$PATH"
    why="$why · 功能采集，合用网络服务进程" ;;
 esac
+case "$scope/$key" in
+ film/*|repair/*|control/crew-*|control/drill|control/retail|control/state|control/held|control/clicks|control/weather|control/extras|control/overlay|control/warning|control/replay|control/mass|control/slot|control/stacks|control/fee)
+   export STORM_COMPACT=1
+   why="$why · 同进程图形服务，仅功能与媒体" ;;
+esac
 stamp=$(date -u +%FT%TZ)
 fingerprint=$(sha256sum dist/Skybreak.html|cut -d' ' -f1)
 game=$(git log -1 --format=%H -- dist/Skybreak.html)
 if ! git diff --quiet HEAD -- dist/Skybreak.html; then game="trial@$game";fi
 if [[ -n ${STORM_PROBE:-} ]];then fingerprint=$(sha256sum "$STORM_PROBE"|cut -d" " -f1); game="lab@$game";fi
-meta=$(git ls-files -co --exclude-standard tests docs/handoff/afterstorm | grep -E '\.(py|js|sh|html)$|^tests/storm_(browser|lean)/chromium$' |sort |xargs sha256sum |sha256sum|cut -d' ' -f1)
+meta=$(git ls-files -co --exclude-standard tests docs/handoff/afterstorm | grep -E '\.(py|js|sh|html)$|^tests/storm_(browser|lean)/(chromium|ffmpeg)$' |sort |xargs sha256sum |sha256sum|cut -d' ' -f1)
 cmd=$(printf '%q ' "$@")
 rc=0
 python -B tests/storm_supervise.py taskset -c "$CPUSET" "$@" >"$base.txt" 2>&1 || rc=$?

@@ -27,6 +27,8 @@ adapt(){
 }
 case ${3:?group} in
  diagnostics)
+  run random python tests/storm_rng.py "$V/random" "$T/download.html"
+  run seam python tests/storm_seam.py "$V/seam" "$T/Skybreak.html"
   if [[ -s "$T/preempt.html" ]];then
    STORM_PROBE="$T/preempt.html" bash tests/storm_run.sh preempt isolation 'F2 只测世界构建分片，未并入游戏，默认首击单对' python docs/handoff/afterstorm/startup.py "$T/px.html" "$T/preempt.html" "$V/isolation/first" --pilot || echo "review preempt"
   fi
@@ -49,6 +51,7 @@ case ${3:?group} in
   for size in 1600x900 320x568 568x320 844x390; do
    run "crew-$size" python tests/storm_geometry.py "$V/crew/$size" "$G" "$size"
   done
+  run headroom env STORM_COMPACT=1 python tests/storm_headroom.py "$V/isolation/headroom" "$T/clearance.html"
   run restore python tests/storm_context.py "$V/restore" "$G"
   run drill python tests/storm_drill.py "$V/drill" "$G" 1280x720
   run retail python tests/storm_room.py "$V/retail" "$G" 1366x768
@@ -67,7 +70,8 @@ case ${3:?group} in
   run replay bash tests/experience_replay.sh "$V/replay" feedback_edges test_game test_entry8 modes goals7 screens7
   ;;
  paths)
-  adapt follow -e '/^run risk /d' -e 's/^for size in .*;do$/for size in 1280x720 1920x1080;do/' \
+  adapt follow -e '/^run keys /i export STORM_COMPACT=1' -e '/^run gallery /i unset STORM_COMPACT' \
+    -e '/^run ui /i export STORM_COMPACT=1' -e '/^run risk /d' -e 's/^for size in .*;do$/for size in 1280x720 1920x1080;do/' \
     -e 's/--switch opening town raid royale/--switch opening town raid royale bridge/' \
     -e 's@tests/experience_return.py@tests/storm_laps.py@' \
     -e 's@tests/experience_views.py@tests/revision_views.py@'

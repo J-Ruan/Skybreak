@@ -43,3 +43,11 @@ Linux 容器进程数紧张。性能采集按同一配置串行。重试仅用�
 [首次输出采集](suite/output.txt)在等待页面时进程崩溃。[脚步组](suite/field.txt)在 walk 写入 FLAC 时系统无法创建工作线程，保留未完成的文件。此前的房间、隐蔽移动、特殊事件、安全区、合约和电台分组各自有原始事件与音轨。
 
 首次有声模拟的[原始错误](suite/live.txt)显示音频设备或 WebAudio 渲染器报错，第一组时钟为 0，未达到有效发声要求。[三局加十次切场](suite/lifetime.txt)首次试验在第 1 次返厅时音频时钟仍为 0。不能把无活动声部当作成功清理。这两个失败与[独立实弹 60 次](fireheap/heap.json)分别记账。
+
+## 原脚本统计
+
+首次[全套调度](logs/suite-run.txt)的五个子目录和[根状态](suite/status)共 57 项，40 项退出 0，17 项异常。其中音频 7 项包括输出、脚步、不同音量模拟、切场、[堆记录](suite/heap.txt)、[解锁](suite/unlock.txt)和缺少默认输出原件导致的[表格汇总错误](suite/report.txt)。36 次堆试验的音频上下文挂起，不能当作有效有声长测。
+
+[界面调度](ui/status)共 27 项，10 项退出 0，17 项异常。为减少进程数试用的 Chromium 启动参数导致最初八项在创建页面时失败。去掉 no-zygote 和 disable-crashpad-for-testing 后继续，旧目标引导在执行中崩溃。五次卷门操作存在设备报错、线程不足或崩溃。输出等待超时。[固定机位像素断言失败](ui/pixels.txt)见[画质核查](performance.md)。旧状态控制器依赖 showStock，后续以可见入口检验。
+
+[按住和释放](ui/hold.txt)、[四场主动操作及触控切换](ui/active.txt)、[接管、负重与 K9](ui/relay.txt)、[警告优先级](ui/priority.txt)、[语音和静音](ui/radio.txt)、[十二种移动监听](ui/hearing.txt)、[卷门](ui/doors.txt)、[重量压力](ui/stress.txt)、[试听](ui/audition.txt)、[声音事件对照](ui/voices.txt)十项单列。功能补采和录像使用浏览器进程内的图形服务以留出音频、截图和编码线程，保持实际 WebGL 和 Web Audio。未把这些条件应用到战斗和启动计分。

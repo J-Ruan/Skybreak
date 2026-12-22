@@ -17,8 +17,8 @@ function makeHangar(){
     const a=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:glyph,color,transparent:true,opacity,depthWrite:false,blending:color===0x00030a?T.NormalBlending:T.AdditiveBlending}));
     a.rotation.x=-PI/2;a.position.set(x,.018,z);bay.add(a);return a
   }
-  shadow(-3.31,-4.94,6.23,3.8,1).rotation.z=.63;
-  shadow(-2.56,-3.31,1.56,1.1,.91);
+  shadow(-2.76,-6.61,5.6,3.9,1).rotation.z=.63;
+  shadow(-2.84,-4.96,1.56,1.1,.91);
   for(const k of [-1,1]){
     shadow(k*1.35,-1.17,.51,10,.38,0xff923b);
     shadow(k*1.53,.17,.18,4,.37,0x67ecff);

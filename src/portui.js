@@ -27,7 +27,7 @@ const portUI=(()=>{
    if(e.target.id==='weather8')overrideId=selected();
    if(!['seed','weather8'].includes(e.target.id)||!$('.portBrief'))return;
    dispatchUI.remember();$('.portBrief').outerHTML=forecast();$('#uxWeather').textContent=outlook().initial;
-   const tag=$('.weatherTag');if(tag)tag.textContent=outlook().initial
+
  });
  function place(){
    scene=harborScene;impacts=harborImpacts;

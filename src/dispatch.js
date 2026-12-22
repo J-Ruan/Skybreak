@@ -84,7 +84,6 @@ const dispatchUI=(()=>{
     const name=guns[i].name+' + '+(w?guns[primaryGun()].name+' + ':'')+'K9';
     show('outfit','<span class="prepTitle">出发准备</span>',split()+
       (problem?'<p class="warn" role="alert">'+escapeText(problem)+'</p>':'')+
-      '<div class="uxGoal"><b>进绿圈呼叫接应，守住 8 秒</b><small>黑潮港 · 限时 10 分钟 · '+dims[pref.difficulty]+' · <span id="uxWeather">'+portUI.outlook().initial+'</span></small></div>'+
       '<details class="uxGear"><summary>'+itemPicture('w'+i)+'<span>'+name+'<small>'+(w?'自有主枪 · 另借备用枪及 K9':'免费借用 · 离场归还')+'</small></span></summary>'+planDetails7(items)+'</details>'+
       part('<span>自带物资<small>'+(items.length?items.map(o=>line(o,d)).join('、'):'只用免费装备')+'</small></span><b>调整 〉</b>','adjustLoad','uxLoad')+
       (practice?field('seed')+portUI.override():'')+
@@ -94,7 +93,7 @@ const dispatchUI=(()=>{
       '<details><summary>天气过程与撤离条件</summary>'+portUI.forecast()+'<p>地图查看常开撤离点和条件撤离点。进入绿圈呼叫接应，站立或蹲下守住 8 秒。离圈中断。</p></details>'+
       '<details><summary>保险与安全箱 · '+d.safeSize+' 格</summary><p>余额 '+d.coins+'。'+(practice?'练习不扣款。':covered.map(o=>label(o)+' 保费 '+premium(o)).join('、')+' 保险仅按保单返还符合条件的枪身或防具，不含配件和弹药。')+'</p><p>阵亡、超时、刷新或放弃，未带入物和安全箱内物资保留。安全箱仅收单件非任务、非借用的收藏品或配件。</p></details>',
       foot(risk(items,fee),'launchRaid',practice?'开始练习':items.length||fee?'确认带入并出发':'免费出发'));
-    content.insertAdjacentHTML('afterbegin','<div class="briefArt"><small>黑潮港　/　'+dims[pref.difficulty]+'</small><strong>黑潮撤离</strong><p>限时 10 分钟　<span class="weatherTag">'+portUI.outlook().initial+'</span></p><p>⌖　进绿圈呼叫接应，守住 8 秒</p></div>');
+    content.insertAdjacentHTML('afterbegin','<div class="briefArt"><small>黑潮港　/　'+dims[pref.difficulty]+'</small><strong>黑潮撤离</strong><p>限时 10 分钟　<span class="weatherTag" id="uxWeather">'+portUI.outlook().initial+'</span></p><p>⌖　进绿圈呼叫接应，守住 8 秒</p></div>');
     if($('#weather8'))$('#weather8').value=forecast
   }
   function edit(note=''){

@@ -195,12 +195,12 @@ const portStudio=(()=>{
       const {box}=b;
       for(let j=-66;j<66;j++){
         const x=j*.94,z=-70+portRand(21,j)*6,h=.9+portRand(88,j)*3.1;
-        box(x,h/2-5,z,.91,h,1.4,0x444c60);
-        for(let i=0;i<6;i++)box(x+(i%2?-.23:.14),-4.95+portRand(j,i)*h,z+.71,.17,.094,.08,i%3?warm:cold,-1)
+        box(x,h/2-1,z,.91,h,1.4,0x444c60);
+        for(let i=0;i<6;i++)box(x+(i%2?-.23:.14),-.89+portRand(j,i)*h,z+.71,.17,.094,.08,i%3?warm:cold,-1)
       }
-      cableBridge(b,17,-.76,-51,.65);
-      for(const x of [-12,3.52,6.7])crane(b,x,-4.67,-32,.69)
-      box(0,-5,-33,83,.78,1.3,navy)
+      cableBridge(b,17,.47,-51,.595);
+      for(const x of [-12,2.81,5.16])crane(b,x,-.52,-36,.437)
+      box(0,-.89,-36,83,.78,1.3,navy)
     });
     const ship=batch(parent,'MV Yungang',({box})=>{
       box(0,0,0,5.78,.82,1.04,navy);box(0,-.33,0,5.78,.096,1.09,oxide);
@@ -223,7 +223,7 @@ const portStudio=(()=>{
         gl_FragColor=vec4(pool+vec3(1.,.64,.3)*(.73*sun+.26*light)*smoothstep(.27,.79,wave*.75+ripple*.45),1.);
       }`
     }));
-    sea.rotation.x=-PI/2;sea.position.set(0,-5.19,-42);sea.name='Tide';parent.add(sea);
+    sea.rotation.x=-PI/2;sea.position.set(0,-.97,-46);sea.name='Tide';parent.add(sea);
     const flight=batch(parent,'Return flight',({box})=>{
       box(0,0,0,1.12,.15,.17,navy);box(0,0,0,.24,.09,1.45,iron,.8,0,.28);
       box(-.48,.12,0,.12,.29,.08,navy,.53,0,0,.36);
@@ -232,15 +232,15 @@ const portStudio=(()=>{
     const signal=flare(flight,.1,.07,0,.44,.44,warm);
     return {moving:[ship,flight,sea],tick(t){
       sea.material.uniforms.t.value=t;
-      ship.position.set(7.56+1.71*sin(t*.032),-4.89+.048*sin(t*1.21),-24);
-      flight.position.set(18+(t*.92+50)%108-50,6.7+1.74*sin(.11*t),-68);
+      ship.position.set(5.93+1.32*sin(t*.036),-.84+.038*sin(t*1.21),-27);ship.scale.setScalar(.72);
+      flight.position.set(7+(t*.92+50)%108-50,6.7+1.74*sin(.11*t),-68);
       signal.material.opacity=.12+.74*max(0,sin(t*4.1))**7
     }}
   }
   function rescue(parent){
     const frame=new T.Group();parent.add(frame);
-    frame.position.set(-3.43,0,-5.04);frame.rotation.y=.946;
-    const coat=0x313943,glass=0x14202a;
+    frame.position.set(-2.76,0,-6.76);frame.rotation.y=.563;
+    const coat=0x414649,glass=0x1a2834;
     batch(frame,'SAR 17 • airframe',({box,oval,rod,wire,at,put})=>{
       // Longitudinal frame stations. The nose drops below the cockpit glass.
       const stations=[[-3.2,.27,.28,1.44],[-2.27,.76,.68,1.27],[-1.43,.88,.82,1.22],[.9,.87,.79,1.2],[1.84,.82,.75,1.17],[2.27,.73,.58,1.10],[2.79,.54,.32,.94],[3.05,.34,.215,.92],[3.13,.095,.11,.95]];
@@ -305,7 +305,17 @@ const portStudio=(()=>{
         rod([0,y-h/2,-.22],[0,y+h/2,-.22],r,iron)
       }
       for(let j=-2;j<=2;j++)rod([j*.076,2.09,-.44],[j*.129,2.464,-.36],.018,alloy);
-      box(0,1.86,1.896,.22,.16,.18,navy)
+      box(0,1.86,1.896,.22,.16,.18,navy);
+      // Wipers, centre mullion, weathered anti-slip strip, door rails.
+      rod([0,1.19,2.57],[0,1.886,2.091],.027,alloy);
+      for(const k of [-1,1]){
+        rod([k*.767,1.19,2.379],[k*.77,1.84,1.924],.031,alloy);
+        rod([0,1.19,2.57],[k*.767,1.19,2.379],.022,alloy);
+        rod([0,1.886,2.091],[k*.77,1.84,1.924],.022,alloy);
+        box(k*.946,1.053,-.23,.021,.058,2.96,alloy);
+        box(k*.961,.936,-.37,.021,.044,1.63,0xbc6924);
+        for(let j=0;j<21;j++)box(.969*k,1.038,1.13-.127*j,.013,.015,.014,0xa89f92)
+      }
     });
     placard(frame,-.951,.915,-.18,.791,.253,'A - 17',-PI/2);
     const rotor=batch(parent,'SAR 17 • rotor',({box,at})=>{
@@ -330,6 +340,14 @@ const portStudio=(()=>{
     batch(parent,'Hangar • lintel, catwalk & rigging',b=>{
       const {box,rod,wire}=b;
       box(0,3.997,-4.12,16,1.447,.183,navy);
+      // Rain gutter and lamp line hang just below the upper bay door.
+      for(let j=-6;j<8;j++){
+        box(j*.653,3.006,-4,.659,.095,.226,iron);
+        box(j*.653,2.962,-3.88,.642,.035,.038,navy);
+        box(j*.653,2.935,-3.893,.043,.089,.077,alloy);
+        if(j%3===0)box(j*.653+.167,2.926,-3.845,.078,.03,.045,0xff862b,-1)
+      }
+      box(.853,2.961,-3.821,.731,.041,.087,cold,-1);
       box(0,3.325,-4.01,15,.13,.351,iron);
       box(0,3.166,-4.03,16,.066,.16,navy);
       for(let i=-14;i<15;i++){
@@ -347,7 +365,7 @@ const portStudio=(()=>{
         }
       }
       for(const k of [-1,1]){
-        const x=k*2.508;
+        const x=k*(k===-1?3.98:2.508);
         box(x*1.52,1.68,-4.06,2.832,3.31,.147,navy);
         for(let j=0;j<7;j++)box(x+k*j*.1,1.58,-3.886,.056,3.28,.174,j%2?iron:rubber);
         box(x,1.61,-3.837,.053,3.07,.092,alloy);
@@ -401,7 +419,8 @@ const portStudio=(()=>{
           float salt=texture2D(enamel,q*.52).r;
           float height=texture2D(grit,q*.215).r;
           vec2 n=texture2D(grit,q*vec2(1.6,4.)).rg-.43;
-          float wet=smoothstep(.28,.62,height*.76+grain*.25+salt*.16);
+          float dist=texture2D(grit,q*vec2(.43,3.17)).r;
+          float wet=smoothstep(.14,.49,height*.73+grain*.27+salt*.23+dist*.17);
           float distanceZ=cameraPosition.z-p.z;
           float axis=(p.x-cameraPosition.x)/max(.001,distanceZ);
           vec3 base=vec3(.094,.129,.163)*(.53+.79*grain+.73*salt);
@@ -411,13 +430,15 @@ const portStudio=(()=>{
           base+=.056*(1.-smoothstep(.0,.002+aa,abs(seam-.007)))*(.002/(aa+.002));
           vec3 light=vec3(.0);
           float v=axis+(n.x+.33*n.y)*.07;
-          float beam=v-.124;
+          float beam=v-.136;
           float edge=abs(v)-.267;
           light+=vec3(1.,.52,.22)*(.61*exp(-abs(beam)*23.)+.45*exp(-abs(edge)*76.));
           light+=vec3(.45,.77,1.)*.44*exp(-abs(abs(v)-.39)*61.);
           light+=vec3(.28,.3,.42)*.32*(1.-smoothstep(.13,.26,abs(v)));
-          float gleam=.61*wet+.38*grain;
-          vec3 c=base+light*gleam*(.4+1.53*salt);
+          float gloss=smoothstep(.16,.51,grain*.67+dist*.56);
+          light+=vec3(1.,.59,.24)*(.61*exp(-abs(v+.184)*32.)+.26*exp(-abs(beam)*53.));
+          float gleam=(.23+.69*wet+.29*grain)*(.43+.89*gloss);
+          vec3 c=base*(.92+.39*dist)+light*gleam*(.59+1.54*salt);
           if(polish){
             vec2 uv=gl_FragCoord.xy/size;
             uv.y=1.-uv.y+(grain-.39)*.049;

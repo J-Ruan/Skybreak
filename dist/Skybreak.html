@@ -1660,14 +1660,16 @@ body[data-station] #front{visibility:hidden}
 #modal .briefArt strong{display:block;font-size:clamp(37px,4.46vw,90px);margin-top:.13em;font-weight:950;letter-spacing:.05em;line-height:1.17}
 #modal .briefArt small{color:var(--spray);font-weight:800}
 #modal .briefArt p{color:white;margin:1em 0 0}
-#modal[data-screen=outfit] .uxGoal{display:none}
+
 @media(min-width:740px) and (width<=1100px), (height<670px){
  #modal[data-screen=outfit] #content:has(>.uxScroll){width:min(54vw,590px);margin-right:max(2vw,var(--east));max-height:calc(100dvh - var(--north) - var(--south) - 6px)}
 }
 @media(width<740px),(orientation:portrait){
  #modal[data-screen=outfit] #content:has(>.uxScroll){width:min(70vw,600px);margin-right:var(--east)}
- #modal[data-screen=outfit] .briefArt{display:none}
- #modal[data-screen=outfit] .uxGoal{display:flex}
+ #modal[data-screen=outfit] .briefArt{max-width:25vw;left:max(var(--west),2vw);font-size:12px;bottom:8dvh}
+ #modal[data-screen=outfit] .briefArt strong{font-size:clamp(17px,4vw,29px)}
+ #modal[data-screen=outfit] .briefArt p{margin-top:.36em;line-height:1.35}
+
 }
 @media(orientation:portrait){
  #modal[data-screen=outfit][open]{align-items:end}
@@ -1721,6 +1723,33 @@ body[data-station] #front{visibility:hidden}
  #modal .depot .sale [data-stock=buy]{width:100%}
 }
 body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit],[data-screen=archive]:has(.files7[data-tab="1"])){background:#071825}
+/* A shared language for less frequent actions. Do not override the in-match
+   touch targets or draw a colour treatment across the combat camera. */
+#modal:is([data-screen=teamSetup],[data-screen=brief9],[data-screen=rulesUI],[data-screen=packUI],[data-screen=creative],[data-screen=extras],[data-screen=settings],[data-screen=guide],[data-screen=pause],[data-screen=error],[data-screen=abandon],[data-screen=lab],[data-screen=report],[data-screen=result],[data-screen=debrief]),
+#pouch[open]{border:var(--line);border-radius:2px;color:#f1f7fb;background:linear-gradient(125deg,#102839fc,#071825fa 57%,#06121cfb);box-shadow:0 10px 42px #020b1282}
+#modal :is(h2,h3),#pouch h2{letter-spacing:.028em;font-weight:900}
+#modal:not([data-screen=outfit]) h2,#pouch h2{border-left:4px solid var(--spray);padding-inline-start:.56em;text-align:left;font-style:normal;transform:none}
+#modal :is(.btn,.d7b,.option,.filetile,.uxLoad,.trial,.match,.uxSwitch button,.uxScroll summary),
+#pouch :is(.item,.btn,button){border-radius:1px}
+#modal .btn:not(.hot,:disabled):focus-visible,#pouch button:focus-visible{outline:3px solid #ffc283;outline-offset:-3px}
+#modal [data-do=abandonRun],#modal [data-do=quit9],#modal [data-stock=trash]{color:#fff4ed;background:#79291e;border:1px solid #ff956d}
+#modal .filequote,#modal .veil{backdrop-filter:none;background:#020910bb}
+#modal .filequote article,#modal .veil article{border:var(--line);border-top:3px solid var(--amber);border-radius:0;background:#0c2031}
+#modal[data-screen=depot] .depot .tile button{white-space:normal}
+#modal .files7 .storyPages button:focus-visible{outline-color:#ffcd97}
+@media(orientation:portrait){
+ #modal[data-screen=outfit] #content:has(>.uxScroll){max-height:calc(77dvh - var(--south) - var(--north))}
+ #modal[data-screen=outfit] .briefArt{max-width:none;inset:var(--north) 0 auto;font-size:13px;padding:.61em max(14px,var(--west));background:linear-gradient(90deg,#021321e8,#02132170 61%,transparent)}
+ #modal[data-screen=outfit] .briefArt strong{font-size:1.6em}
+ #modal[data-screen=outfit] .briefArt p{margin-top:.28em}
+ #modal[data-screen=outfit] .briefArt small{float:right}
+}
+@media(prefers-contrast:more){
+ #modal .depot :is(header,section,aside),#modal .files7 .paper7,#modal[data-screen=outfit] #content{background:#071825}
+}
+/* Contain the action strip's decorative layers inside the strip, even
+   while the forecast and port camera occupy the full dialog. */
+#modal .uxScroll+footer{position:relative;isolation:isolate;overflow:clip}
 </style>
 </head>
 <body>
@@ -20443,12 +20472,12 @@ const portStudio=(()=>{
       const {box}=b;
       for(let j=-66;j<66;j++){
         const x=j*.94,z=-70+portRand(21,j)*6,h=.9+portRand(88,j)*3.1;
-        box(x,h/2-5,z,.91,h,1.4,0x444c60);
-        for(let i=0;i<6;i++)box(x+(i%2?-.23:.14),-4.95+portRand(j,i)*h,z+.71,.17,.094,.08,i%3?warm:cold,-1)
+        box(x,h/2-1,z,.91,h,1.4,0x444c60);
+        for(let i=0;i<6;i++)box(x+(i%2?-.23:.14),-.89+portRand(j,i)*h,z+.71,.17,.094,.08,i%3?warm:cold,-1)
       }
-      cableBridge(b,17,-.76,-51,.65);
-      for(const x of [-12,3.52,6.7])crane(b,x,-4.67,-32,.69)
-      box(0,-5,-33,83,.78,1.3,navy)
+      cableBridge(b,17,.47,-51,.595);
+      for(const x of [-12,2.81,5.16])crane(b,x,-.52,-36,.437)
+      box(0,-.89,-36,83,.78,1.3,navy)
     });
     const ship=batch(parent,'MV Yungang',({box})=>{
       box(0,0,0,5.78,.82,1.04,navy);box(0,-.33,0,5.78,.096,1.09,oxide);
@@ -20471,7 +20500,7 @@ const portStudio=(()=>{
         gl_FragColor=vec4(pool+vec3(1.,.64,.3)*(.73*sun+.26*light)*smoothstep(.27,.79,wave*.75+ripple*.45),1.);
       }`
     }));
-    sea.rotation.x=-PI/2;sea.position.set(0,-5.19,-42);sea.name='Tide';parent.add(sea);
+    sea.rotation.x=-PI/2;sea.position.set(0,-.97,-46);sea.name='Tide';parent.add(sea);
     const flight=batch(parent,'Return flight',({box})=>{
       box(0,0,0,1.12,.15,.17,navy);box(0,0,0,.24,.09,1.45,iron,.8,0,.28);
       box(-.48,.12,0,.12,.29,.08,navy,.53,0,0,.36);
@@ -20480,15 +20509,15 @@ const portStudio=(()=>{
     const signal=flare(flight,.1,.07,0,.44,.44,warm);
     return {moving:[ship,flight,sea],tick(t){
       sea.material.uniforms.t.value=t;
-      ship.position.set(7.56+1.71*sin(t*.032),-4.89+.048*sin(t*1.21),-24);
-      flight.position.set(18+(t*.92+50)%108-50,6.7+1.74*sin(.11*t),-68);
+      ship.position.set(5.93+1.32*sin(t*.036),-.84+.038*sin(t*1.21),-27);ship.scale.setScalar(.72);
+      flight.position.set(7+(t*.92+50)%108-50,6.7+1.74*sin(.11*t),-68);
       signal.material.opacity=.12+.74*max(0,sin(t*4.1))**7
     }}
   }
   function rescue(parent){
     const frame=new T.Group();parent.add(frame);
-    frame.position.set(-3.43,0,-5.04);frame.rotation.y=.946;
-    const coat=0x313943,glass=0x14202a;
+    frame.position.set(-2.76,0,-6.76);frame.rotation.y=.563;
+    const coat=0x414649,glass=0x1a2834;
     batch(frame,'SAR 17 • airframe',({box,oval,rod,wire,at,put})=>{
       // Longitudinal frame stations. The nose drops below the cockpit glass.
       const stations=[[-3.2,.27,.28,1.44],[-2.27,.76,.68,1.27],[-1.43,.88,.82,1.22],[.9,.87,.79,1.2],[1.84,.82,.75,1.17],[2.27,.73,.58,1.10],[2.79,.54,.32,.94],[3.05,.34,.215,.92],[3.13,.095,.11,.95]];
@@ -20553,7 +20582,17 @@ const portStudio=(()=>{
         rod([0,y-h/2,-.22],[0,y+h/2,-.22],r,iron)
       }
       for(let j=-2;j<=2;j++)rod([j*.076,2.09,-.44],[j*.129,2.464,-.36],.018,alloy);
-      box(0,1.86,1.896,.22,.16,.18,navy)
+      box(0,1.86,1.896,.22,.16,.18,navy);
+      // Wipers, centre mullion, weathered anti-slip strip, door rails.
+      rod([0,1.19,2.57],[0,1.886,2.091],.027,alloy);
+      for(const k of [-1,1]){
+        rod([k*.767,1.19,2.379],[k*.77,1.84,1.924],.031,alloy);
+        rod([0,1.19,2.57],[k*.767,1.19,2.379],.022,alloy);
+        rod([0,1.886,2.091],[k*.77,1.84,1.924],.022,alloy);
+        box(k*.946,1.053,-.23,.021,.058,2.96,alloy);
+        box(k*.961,.936,-.37,.021,.044,1.63,0xbc6924);
+        for(let j=0;j<21;j++)box(.969*k,1.038,1.13-.127*j,.013,.015,.014,0xa89f92)
+      }
     });
     placard(frame,-.951,.915,-.18,.791,.253,'A - 17',-PI/2);
     const rotor=batch(parent,'SAR 17 • rotor',({box,at})=>{
@@ -20578,6 +20617,14 @@ const portStudio=(()=>{
     batch(parent,'Hangar • lintel, catwalk & rigging',b=>{
       const {box,rod,wire}=b;
       box(0,3.997,-4.12,16,1.447,.183,navy);
+      // Rain gutter and lamp line hang just below the upper bay door.
+      for(let j=-6;j<8;j++){
+        box(j*.653,3.006,-4,.659,.095,.226,iron);
+        box(j*.653,2.962,-3.88,.642,.035,.038,navy);
+        box(j*.653,2.935,-3.893,.043,.089,.077,alloy);
+        if(j%3===0)box(j*.653+.167,2.926,-3.845,.078,.03,.045,0xff862b,-1)
+      }
+      box(.853,2.961,-3.821,.731,.041,.087,cold,-1);
       box(0,3.325,-4.01,15,.13,.351,iron);
       box(0,3.166,-4.03,16,.066,.16,navy);
       for(let i=-14;i<15;i++){
@@ -20595,7 +20642,7 @@ const portStudio=(()=>{
         }
       }
       for(const k of [-1,1]){
-        const x=k*2.508;
+        const x=k*(k===-1?3.98:2.508);
         box(x*1.52,1.68,-4.06,2.832,3.31,.147,navy);
         for(let j=0;j<7;j++)box(x+k*j*.1,1.58,-3.886,.056,3.28,.174,j%2?iron:rubber);
         box(x,1.61,-3.837,.053,3.07,.092,alloy);
@@ -20649,7 +20696,8 @@ const portStudio=(()=>{
           float salt=texture2D(enamel,q*.52).r;
           float height=texture2D(grit,q*.215).r;
           vec2 n=texture2D(grit,q*vec2(1.6,4.)).rg-.43;
-          float wet=smoothstep(.28,.62,height*.76+grain*.25+salt*.16);
+          float dist=texture2D(grit,q*vec2(.43,3.17)).r;
+          float wet=smoothstep(.14,.49,height*.73+grain*.27+salt*.23+dist*.17);
           float distanceZ=cameraPosition.z-p.z;
           float axis=(p.x-cameraPosition.x)/max(.001,distanceZ);
           vec3 base=vec3(.094,.129,.163)*(.53+.79*grain+.73*salt);
@@ -20659,13 +20707,15 @@ const portStudio=(()=>{
           base+=.056*(1.-smoothstep(.0,.002+aa,abs(seam-.007)))*(.002/(aa+.002));
           vec3 light=vec3(.0);
           float v=axis+(n.x+.33*n.y)*.07;
-          float beam=v-.124;
+          float beam=v-.136;
           float edge=abs(v)-.267;
           light+=vec3(1.,.52,.22)*(.61*exp(-abs(beam)*23.)+.45*exp(-abs(edge)*76.));
           light+=vec3(.45,.77,1.)*.44*exp(-abs(abs(v)-.39)*61.);
           light+=vec3(.28,.3,.42)*.32*(1.-smoothstep(.13,.26,abs(v)));
-          float gleam=.61*wet+.38*grain;
-          vec3 c=base+light*gleam*(.4+1.53*salt);
+          float gloss=smoothstep(.16,.51,grain*.67+dist*.56);
+          light+=vec3(1.,.59,.24)*(.61*exp(-abs(v+.184)*32.)+.26*exp(-abs(beam)*53.));
+          float gleam=(.23+.69*wet+.29*grain)*(.43+.89*gloss);
+          vec3 c=base*(.92+.39*dist)+light*gleam*(.59+1.54*salt);
           if(polish){
             vec2 uv=gl_FragCoord.xy/size;
             uv.y=1.-uv.y+(grain-.39)*.049;
@@ -20781,9 +20831,14 @@ const harborRooms=(()=>{
     if(panel==='outfit')return 'port/'+portUI.outlook().initial;
     return ''
   }
-  let pending=0;
+  let pending=0,exposed=false;
   function update(now){
-    if(!modal.open){if(room||pending)release();return}
+    if(!modal.open){if(room||pending||exposed)release();return}
+    if(!exposed){
+      // The dialog can take input immediately. Give its first frame
+      // presentation priority before compiling any workshop shaders.
+      exposed=true;return
+    }
     if(!window.requestIdleCallback)return frame(now);
     if(!pending&&!document.hidden)pending=requestIdleCallback(()=>{
       pending=0;
@@ -20791,6 +20846,7 @@ const harborRooms=(()=>{
     },{timeout:125})
   }
   function release(){
+    exposed=false;
     if(pending){cancelIdleCallback(pending);pending=0}
     if(fence){display?.getContext().deleteSync(fence);fence=null}
     if(!room)return;
@@ -20839,9 +20895,9 @@ const harborRooms=(()=>{
       const reduced=pref.reduced;
       const center=portrait?.5:small?key==='shop'?.145:ox<.5?.218:.828:ox;
       cam.clearViewOffset();cam.aspect=W/H;
-      cam.zoom=portrait?clamp(.243*W/H,.17,.25):min(1.13,max(.57,(W/H)*span))*(small&&key!=='port'?.72:1);
+      cam.zoom=portrait?(key==='port'?.63:clamp(.301*W/H,.21,.31)):min(1.13,max(.57,(W/H)*span))*(small&&key!=='port'?.72:1);
       cam.updateProjectionMatrix();
-      cam.setViewOffset(W,H,W*(.5-center),portrait?H*(key==='casefile'?.19:.37):small?-H*.03:H*(key==='case'?.061:0),W,H);
+      cam.setViewOffset(W,H,W*(.5-center),portrait?H*(key==='casefile'?.19:key==='port'?.395:.374):small?-H*.03:H*(key==='case'?.061:0),W,H);
       animate(reduced?1.91:now*.001,reduced);
       root.rotation.y=reduced?0:.023*sin(now*.00033)+.063*pose;
       display.setRenderTarget(null);display.clear();display.render(scene,cam)
@@ -20853,7 +20909,7 @@ const harborRooms=(()=>{
     if(name!==sign)release();
     if(!name||document.hidden)return;
     if(!room){
-      room=sceneryObjects(()=>build(name));sign=name;dirty=true;pose=0;
+      exposed=true;room=sceneryObjects(()=>build(name));sign=name;dirty=true;pose=0;
       if(portraits.pending.size){
         const actual=room;
         portraits.ready().then(()=>{if(room===actual)dirty=true},()=>{})
@@ -20887,7 +20943,7 @@ const harborRooms=(()=>{
         gl_FragColor=vec4(c*vec3(.87,.87,.94),1.);
       }`
     }));
-    windowPlane.position.set(0,1.59,-4);root.add(windowPlane);
+    windowPlane.scale.x=1.51;windowPlane.position.set(0,1.59,-4);root.add(windowPlane);
     batch(root,'Pier B • glazing and berth',b=>{
       const {box,rod}=b;
       cableBridge(b,.047,.84,-3.61,.078);
@@ -21256,7 +21312,19 @@ const harborRooms=(()=>{
         box(x,1,-4,1.79,1.276,1.91,copper)
       }
       box(7,1.53,-4,1.41,2.21,2.28,iron);
-      box(7,2.272,-4,1.48,.154,2.37,amber,-1)
+      // Tug, cabin windows, exhaust, bollards and mooring lines.
+      box(10.63,.32,-4,10.86,.906,2.613,ink);
+      box(10.63,.56,-4,10.89,.073,2.628,0x983e21);
+      box(7,2.272,-4,1.48,.154,2.37,iron);
+      box(7,2.69,-4,1.44,.86,1.794,white);
+      for(const k of [-1,1]){
+        box(7,2.847,-4+k*.901,1.25,.27,.06,amber,-1);
+        for(let j=0;j<15;j++)rod([5.38+j*.75,.66,-4+k*1.3],[5.38+j*.75,1.14,-4+k*1.3],.019,iron);
+        rod([5.38,1.14,-4+k*1.3],[16,1.14,-4+k*1.3],.025,iron);
+      }
+      rod([6.46,2.9,-4],[6.46,4.25,-4],.067,black);
+      box(6.46,4.31,-4,.134,.15,.134,0xff6426,-1);
+      for(let j=0;j<5;j++)for(let i=0;i<3;i++)box(10.37+j*1.02,1.01+i*.54,-4,1,.51,1.9,(i+j)%2?ink:0xa34425)
     });
     const paint=new T.ShaderMaterial({vertexShader:harbor.material.vertexShader});
     paint.uniforms=harbor.material.uniforms;
@@ -21276,14 +21344,26 @@ const harborRooms=(()=>{
           vec2 uv=pt.xz*vec2(.14,.36);
           float a=texture2D(noise,uv+.042*time).r;
           float b=texture2D(noise,uv*vec2(.7,1.3)-.016*time).r;
-          float x=pt.x-.35*pt.z+.67*(a-b);
-          float stretch=pow(max(0.,cos(x*1.26)),11.)*smoothstep(.24,.71,b);
-          float reflecting=exp(-.58*abs(pt.x-2.))+.15;
-          vec3 water=light*vec3(.147,.276,.392)*(.61+.49*a+.33*b);
-          float broken=smoothstep(.11,.54,abs(a-b)+.63*abs(sin(4.13*pt.z+22.*a)));
-          float glint=pow(max(0.,cos(pt.x*1.91-pt.z*.88+a*1.1)),13.)*broken;
-          water+=vec3(.99,.531,.175)*glint*(.42+.81*reflecting);
-          gl_FragColor=vec4(water+vec3(1.,.64,.27)*(stretch*1.13+reflecting*.58)*a*1.31,1.);
+          // Elongate reflected lights along each sight line. Break the
+          // paths on independent short waves, not stripes in world space.
+          vec2 eye=normalize(cameraPosition.xz-pt.xz);
+          vec2 perp=vec2(-eye.y,eye.x);
+          float noiseA=(a-b)*1.61+.157*sin(5.74*pt.z+time*2.37);
+          float chop=texture2D(noise,vec2(pt.x*.47,pt.z*2.1)-time*.047).r;
+          float scatter=smoothstep(.19,.78,chop+.19*sin(pt.z*17.3+time));
+          float gold=0.;
+          for(int i=0;i<6;i++){
+            vec2 L=vec2(-1.93,8.-4.*float(i))-pt.xz;
+            float d=dot(perp,L)+noiseA;
+            gold+=exp(-abs(d)*1.92)*smoothstep(.0,3.,-dot(eye,L))*.81;
+          }
+          float trail=abs(dot(perp,vec2(7.,-4.)-pt.xz)+noiseA*.93);
+          float ship=exp(-1.33*trail)*smoothstep(-5.,.0,pt.z);
+          float farLights=pow(max(0.,cos(dot(perp,vec2(0.,-32.)-pt.xz)*1.43+noiseA)),6.);
+          vec3 water=light*vec3(.147,.276,.392)*(.61+.55*a+.33*b);
+          float ripple=scatter*(.97+.38*cos(pt.x*1.6-pt.z*6.1+a*4.+time));
+          vec3 lights=vec3(1.,.56,.19)*(gold+ship+.25*farLights);
+          gl_FragColor=vec4(water+lights*(.15+ripple*1.56)+ripple*.051,1.);
         }`
     }));water.rotation.x=-PI/2;root.add(water);
     let curtain,bolt;
@@ -21334,8 +21414,8 @@ function makeHangar(){
     const a=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:glyph,color,transparent:true,opacity,depthWrite:false,blending:color===0x00030a?T.NormalBlending:T.AdditiveBlending}));
     a.rotation.x=-PI/2;a.position.set(x,.018,z);bay.add(a);return a
   }
-  shadow(-3.31,-4.94,6.23,3.8,1).rotation.z=.63;
-  shadow(-2.56,-3.31,1.56,1.1,.91);
+  shadow(-2.76,-6.61,5.6,3.9,1).rotation.z=.63;
+  shadow(-2.84,-4.96,1.56,1.1,.91);
   for(const k of [-1,1]){
     shadow(k*1.35,-1.17,.51,10,.38,0xff923b);
     shadow(k*1.53,.17,.18,4,.37,0x67ecff);
@@ -22998,7 +23078,7 @@ const portUI=(()=>{
    if(e.target.id==='weather8')overrideId=selected();
    if(!['seed','weather8'].includes(e.target.id)||!$('.portBrief'))return;
    dispatchUI.remember();$('.portBrief').outerHTML=forecast();$('#uxWeather').textContent=outlook().initial;
-   const tag=$('.weatherTag');if(tag)tag.textContent=outlook().initial
+
  });
  function place(){
    scene=harborScene;impacts=harborImpacts;
@@ -26330,7 +26410,6 @@ const dispatchUI=(()=>{
     const name=guns[i].name+' + '+(w?guns[primaryGun()].name+' + ':'')+'K9';
     show('outfit','<span class="prepTitle">出发准备</span>',split()+
       (problem?'<p class="warn" role="alert">'+escapeText(problem)+'</p>':'')+
-      '<div class="uxGoal"><b>进绿圈呼叫接应，守住 8 秒</b><small>黑潮港 · 限时 10 分钟 · '+dims[pref.difficulty]+' · <span id="uxWeather">'+portUI.outlook().initial+'</span></small></div>'+
       '<details class="uxGear"><summary>'+itemPicture('w'+i)+'<span>'+name+'<small>'+(w?'自有主枪 · 另借备用枪及 K9':'免费借用 · 离场归还')+'</small></span></summary>'+planDetails7(items)+'</details>'+
       part('<span>自带物资<small>'+(items.length?items.map(o=>line(o,d)).join('、'):'只用免费装备')+'</small></span><b>调整 〉</b>','adjustLoad','uxLoad')+
       (practice?field('seed')+portUI.override():'')+
@@ -26340,7 +26419,7 @@ const dispatchUI=(()=>{
       '<details><summary>天气过程与撤离条件</summary>'+portUI.forecast()+'<p>地图查看常开撤离点和条件撤离点。进入绿圈呼叫接应，站立或蹲下守住 8 秒。离圈中断。</p></details>'+
       '<details><summary>保险与安全箱 · '+d.safeSize+' 格</summary><p>余额 '+d.coins+'。'+(practice?'练习不扣款。':covered.map(o=>label(o)+' 保费 '+premium(o)).join('、')+' 保险仅按保单返还符合条件的枪身或防具，不含配件和弹药。')+'</p><p>阵亡、超时、刷新或放弃，未带入物和安全箱内物资保留。安全箱仅收单件非任务、非借用的收藏品或配件。</p></details>',
       foot(risk(items,fee),'launchRaid',practice?'开始练习':items.length||fee?'确认带入并出发':'免费出发'));
-    content.insertAdjacentHTML('afterbegin','<div class="briefArt"><small>黑潮港　/　'+dims[pref.difficulty]+'</small><strong>黑潮撤离</strong><p>限时 10 分钟　<span class="weatherTag">'+portUI.outlook().initial+'</span></p><p>⌖　进绿圈呼叫接应，守住 8 秒</p></div>');
+    content.insertAdjacentHTML('afterbegin','<div class="briefArt"><small>黑潮港　/　'+dims[pref.difficulty]+'</small><strong>黑潮撤离</strong><p>限时 10 分钟　<span class="weatherTag" id="uxWeather">'+portUI.outlook().initial+'</span></p><p>⌖　进绿圈呼叫接应，守住 8 秒</p></div>');
     if($('#weather8'))$('#weather8').value=forecast
   }
   function edit(note=''){

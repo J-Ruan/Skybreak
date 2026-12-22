@@ -17,9 +17,14 @@ const harborRooms=(()=>{
     if(panel==='outfit')return 'port/'+portUI.outlook().initial;
     return ''
   }
-  let pending=0;
+  let pending=0,exposed=false;
   function update(now){
-    if(!modal.open){if(room||pending)release();return}
+    if(!modal.open){if(room||pending||exposed)release();return}
+    if(!exposed){
+      // The dialog can take input immediately. Give its first frame
+      // presentation priority before compiling any workshop shaders.
+      exposed=true;return
+    }
     if(!window.requestIdleCallback)return frame(now);
     if(!pending&&!document.hidden)pending=requestIdleCallback(()=>{
       pending=0;
@@ -27,6 +32,7 @@ const harborRooms=(()=>{
     },{timeout:125})
   }
   function release(){
+    exposed=false;
     if(pending){cancelIdleCallback(pending);pending=0}
     if(fence){display?.getContext().deleteSync(fence);fence=null}
     if(!room)return;
@@ -75,9 +81,9 @@ const harborRooms=(()=>{
       const reduced=pref.reduced;
       const center=portrait?.5:small?key==='shop'?.145:ox<.5?.218:.828:ox;
       cam.clearViewOffset();cam.aspect=W/H;
-      cam.zoom=portrait?clamp(.243*W/H,.17,.25):min(1.13,max(.57,(W/H)*span))*(small&&key!=='port'?.72:1);
+      cam.zoom=portrait?(key==='port'?.63:clamp(.301*W/H,.21,.31)):min(1.13,max(.57,(W/H)*span))*(small&&key!=='port'?.72:1);
       cam.updateProjectionMatrix();
-      cam.setViewOffset(W,H,W*(.5-center),portrait?H*(key==='casefile'?.19:.37):small?-H*.03:H*(key==='case'?.061:0),W,H);
+      cam.setViewOffset(W,H,W*(.5-center),portrait?H*(key==='casefile'?.19:key==='port'?.395:.374):small?-H*.03:H*(key==='case'?.061:0),W,H);
       animate(reduced?1.91:now*.001,reduced);
       root.rotation.y=reduced?0:.023*sin(now*.00033)+.063*pose;
       display.setRenderTarget(null);display.clear();display.render(scene,cam)
@@ -89,7 +95,7 @@ const harborRooms=(()=>{
     if(name!==sign)release();
     if(!name||document.hidden)return;
     if(!room){
-      room=sceneryObjects(()=>build(name));sign=name;dirty=true;pose=0;
+      exposed=true;room=sceneryObjects(()=>build(name));sign=name;dirty=true;pose=0;
       if(portraits.pending.size){
         const actual=room;
         portraits.ready().then(()=>{if(room===actual)dirty=true},()=>{})
@@ -123,7 +129,7 @@ const harborRooms=(()=>{
         gl_FragColor=vec4(c*vec3(.87,.87,.94),1.);
       }`
     }));
-    windowPlane.position.set(0,1.59,-4);root.add(windowPlane);
+    windowPlane.scale.x=1.51;windowPlane.position.set(0,1.59,-4);root.add(windowPlane);
     batch(root,'Pier B • glazing and berth',b=>{
       const {box,rod}=b;
       cableBridge(b,.047,.84,-3.61,.078);
@@ -492,7 +498,19 @@ const harborRooms=(()=>{
         box(x,1,-4,1.79,1.276,1.91,copper)
       }
       box(7,1.53,-4,1.41,2.21,2.28,iron);
-      box(7,2.272,-4,1.48,.154,2.37,amber,-1)
+      // Tug, cabin windows, exhaust, bollards and mooring lines.
+      box(10.63,.32,-4,10.86,.906,2.613,ink);
+      box(10.63,.56,-4,10.89,.073,2.628,0x983e21);
+      box(7,2.272,-4,1.48,.154,2.37,iron);
+      box(7,2.69,-4,1.44,.86,1.794,white);
+      for(const k of [-1,1]){
+        box(7,2.847,-4+k*.901,1.25,.27,.06,amber,-1);
+        for(let j=0;j<15;j++)rod([5.38+j*.75,.66,-4+k*1.3],[5.38+j*.75,1.14,-4+k*1.3],.019,iron);
+        rod([5.38,1.14,-4+k*1.3],[16,1.14,-4+k*1.3],.025,iron);
+      }
+      rod([6.46,2.9,-4],[6.46,4.25,-4],.067,black);
+      box(6.46,4.31,-4,.134,.15,.134,0xff6426,-1);
+      for(let j=0;j<5;j++)for(let i=0;i<3;i++)box(10.37+j*1.02,1.01+i*.54,-4,1,.51,1.9,(i+j)%2?ink:0xa34425)
     });
     const paint=new T.ShaderMaterial({vertexShader:harbor.material.vertexShader});
     paint.uniforms=harbor.material.uniforms;
@@ -512,14 +530,26 @@ const harborRooms=(()=>{
           vec2 uv=pt.xz*vec2(.14,.36);
           float a=texture2D(noise,uv+.042*time).r;
           float b=texture2D(noise,uv*vec2(.7,1.3)-.016*time).r;
-          float x=pt.x-.35*pt.z+.67*(a-b);
-          float stretch=pow(max(0.,cos(x*1.26)),11.)*smoothstep(.24,.71,b);
-          float reflecting=exp(-.58*abs(pt.x-2.))+.15;
-          vec3 water=light*vec3(.147,.276,.392)*(.61+.49*a+.33*b);
-          float broken=smoothstep(.11,.54,abs(a-b)+.63*abs(sin(4.13*pt.z+22.*a)));
-          float glint=pow(max(0.,cos(pt.x*1.91-pt.z*.88+a*1.1)),13.)*broken;
-          water+=vec3(.99,.531,.175)*glint*(.42+.81*reflecting);
-          gl_FragColor=vec4(water+vec3(1.,.64,.27)*(stretch*1.13+reflecting*.58)*a*1.31,1.);
+          // Elongate reflected lights along each sight line. Break the
+          // paths on independent short waves, not stripes in world space.
+          vec2 eye=normalize(cameraPosition.xz-pt.xz);
+          vec2 perp=vec2(-eye.y,eye.x);
+          float noiseA=(a-b)*1.61+.157*sin(5.74*pt.z+time*2.37);
+          float chop=texture2D(noise,vec2(pt.x*.47,pt.z*2.1)-time*.047).r;
+          float scatter=smoothstep(.19,.78,chop+.19*sin(pt.z*17.3+time));
+          float gold=0.;
+          for(int i=0;i<6;i++){
+            vec2 L=vec2(-1.93,8.-4.*float(i))-pt.xz;
+            float d=dot(perp,L)+noiseA;
+            gold+=exp(-abs(d)*1.92)*smoothstep(.0,3.,-dot(eye,L))*.81;
+          }
+          float trail=abs(dot(perp,vec2(7.,-4.)-pt.xz)+noiseA*.93);
+          float ship=exp(-1.33*trail)*smoothstep(-5.,.0,pt.z);
+          float farLights=pow(max(0.,cos(dot(perp,vec2(0.,-32.)-pt.xz)*1.43+noiseA)),6.);
+          vec3 water=light*vec3(.147,.276,.392)*(.61+.55*a+.33*b);
+          float ripple=scatter*(.97+.38*cos(pt.x*1.6-pt.z*6.1+a*4.+time));
+          vec3 lights=vec3(1.,.56,.19)*(gold+ship+.25*farLights);
+          gl_FragColor=vec4(water+lights*(.15+ripple*1.56)+ripple*.051,1.);
         }`
     }));water.rotation.x=-PI/2;root.add(water);
     let curtain,bolt;

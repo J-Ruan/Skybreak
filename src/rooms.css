@@ -93,14 +93,16 @@ body[data-station] #front{visibility:hidden}
 #modal .briefArt strong{display:block;font-size:clamp(37px,4.46vw,90px);margin-top:.13em;font-weight:950;letter-spacing:.05em;line-height:1.17}
 #modal .briefArt small{color:var(--spray);font-weight:800}
 #modal .briefArt p{color:white;margin:1em 0 0}
-#modal[data-screen=outfit] .uxGoal{display:none}
+
 @media(min-width:740px) and (width<=1100px), (height<670px){
  #modal[data-screen=outfit] #content:has(>.uxScroll){width:min(54vw,590px);margin-right:max(2vw,var(--east));max-height:calc(100dvh - var(--north) - var(--south) - 6px)}
 }
 @media(width<740px),(orientation:portrait){
  #modal[data-screen=outfit] #content:has(>.uxScroll){width:min(70vw,600px);margin-right:var(--east)}
- #modal[data-screen=outfit] .briefArt{display:none}
- #modal[data-screen=outfit] .uxGoal{display:flex}
+ #modal[data-screen=outfit] .briefArt{max-width:25vw;left:max(var(--west),2vw);font-size:12px;bottom:8dvh}
+ #modal[data-screen=outfit] .briefArt strong{font-size:clamp(17px,4vw,29px)}
+ #modal[data-screen=outfit] .briefArt p{margin-top:.36em;line-height:1.35}
+
 }
 @media(orientation:portrait){
  #modal[data-screen=outfit][open]{align-items:end}
@@ -154,3 +156,30 @@ body[data-station] #front{visibility:hidden}
  #modal .depot .sale [data-stock=buy]{width:100%}
 }
 body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit],[data-screen=archive]:has(.files7[data-tab="1"])){background:#071825}
+/* A shared language for less frequent actions. Do not override the in-match
+   touch targets or draw a colour treatment across the combat camera. */
+#modal:is([data-screen=teamSetup],[data-screen=brief9],[data-screen=rulesUI],[data-screen=packUI],[data-screen=creative],[data-screen=extras],[data-screen=settings],[data-screen=guide],[data-screen=pause],[data-screen=error],[data-screen=abandon],[data-screen=lab],[data-screen=report],[data-screen=result],[data-screen=debrief]),
+#pouch[open]{border:var(--line);border-radius:2px;color:#f1f7fb;background:linear-gradient(125deg,#102839fc,#071825fa 57%,#06121cfb);box-shadow:0 10px 42px #020b1282}
+#modal :is(h2,h3),#pouch h2{letter-spacing:.028em;font-weight:900}
+#modal:not([data-screen=outfit]) h2,#pouch h2{border-left:4px solid var(--spray);padding-inline-start:.56em;text-align:left;font-style:normal;transform:none}
+#modal :is(.btn,.d7b,.option,.filetile,.uxLoad,.trial,.match,.uxSwitch button,.uxScroll summary),
+#pouch :is(.item,.btn,button){border-radius:1px}
+#modal .btn:not(.hot,:disabled):focus-visible,#pouch button:focus-visible{outline:3px solid #ffc283;outline-offset:-3px}
+#modal [data-do=abandonRun],#modal [data-do=quit9],#modal [data-stock=trash]{color:#fff4ed;background:#79291e;border:1px solid #ff956d}
+#modal .filequote,#modal .veil{backdrop-filter:none;background:#020910bb}
+#modal .filequote article,#modal .veil article{border:var(--line);border-top:3px solid var(--amber);border-radius:0;background:#0c2031}
+#modal[data-screen=depot] .depot .tile button{white-space:normal}
+#modal .files7 .storyPages button:focus-visible{outline-color:#ffcd97}
+@media(orientation:portrait){
+ #modal[data-screen=outfit] #content:has(>.uxScroll){max-height:calc(77dvh - var(--south) - var(--north))}
+ #modal[data-screen=outfit] .briefArt{max-width:none;inset:var(--north) 0 auto;font-size:13px;padding:.61em max(14px,var(--west));background:linear-gradient(90deg,#021321e8,#02132170 61%,transparent)}
+ #modal[data-screen=outfit] .briefArt strong{font-size:1.6em}
+ #modal[data-screen=outfit] .briefArt p{margin-top:.28em}
+ #modal[data-screen=outfit] .briefArt small{float:right}
+}
+@media(prefers-contrast:more){
+ #modal .depot :is(header,section,aside),#modal .files7 .paper7,#modal[data-screen=outfit] #content{background:#071825}
+}
+/* Contain the action strip's decorative layers inside the strip, even
+   while the forecast and port camera occupy the full dialog. */
+#modal .uxScroll+footer{position:relative;isolation:isolate;overflow:clip}

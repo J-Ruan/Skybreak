@@ -1,0 +1,63 @@
+Tue Dec 22 09:00:39 UTC 2026
+taskset -c 0-3 python tests/inspect7r.py dist/Skybreak.html dist/Skybreak.html docs/reports/player-experience-revision/more/breakdown --switch opening town raid royale bridge 
+Tue Dec 22 09:07:08 UTC 2026
+python tests/experience_keys.py docs/reports/player-experience-revision/more/keys dist/Skybreak.html 
+Tue Dec 22 09:07:24 UTC 2026
+python tests/experience_return.py docs/reports/player-experience-revision/more/gallery 
+Tue Dec 22 09:11:08 UTC 2026
+python tests/experience_ui.py docs/reports/player-experience-revision/more/windows 
+Tue Dec 22 09:11:52 UTC 2026
+python tests/revision_views.py docs/reports/player-experience-revision/views after dist/Skybreak.html 
+Tue Dec 22 09:13:00 UTC 2026
+python tests/experience_stock.py docs/reports/player-experience-revision/more/stock 
+Tue Dec 22 09:13:41 UTC 2026
+python tests/experience_results.py docs/reports/player-experience-revision/more/games 
+Tue Dec 22 09:14:28 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/more/1280x720 1280x720 keyboard dist/Skybreak.html 
+Tue Dec 22 09:15:11 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/more/1920x1080 1920x1080 mouse dist/Skybreak.html 
+Tue Dec 22 09:15:56 UTC 2026
+python tests/draw7f.py dist/Skybreak.html docs/reports/player-experience-revision/more/draw 
+Tue Dec 22 09:16:44 UTC 2026
+python docs/handoff/beta-7-final/radar.py docs/reports/player-experience-revision/more/radar dist/Skybreak.html 
+Tue Dec 22 09:16:44 UTC 2026
+python tests/archive7f.py docs/reports/player-experience-revision/more/archive dist/Skybreak.html 
+Tue Dec 22 09:17:04 UTC 2026
+python tests/controls7f.py docs/reports/player-experience-revision/more/controls dist/Skybreak.html 
+Tue Dec 22 09:17:29 UTC 2026
+python docs/handoff/beta-7-final/edge.py docs/reports/player-experience-revision/more/edge dist/Skybreak.html 
+Tue Dec 22 09:17:47 UTC 2026
+python tests/fade7f.py docs/reports/player-experience-revision/more/fade dist/Skybreak.html 
+Tue Dec 22 09:18:12 UTC 2026
+python tests/fingers7f.py docs/reports/player-experience-revision/more/fingers 
+Tue Dec 22 09:18:48 UTC 2026
+python tests/centers7f.py docs/reports/player-experience-revision/more/centers dist/Skybreak.html 
+Tue Dec 22 09:19:13 UTC 2026
+python tests/options7f.py docs/reports/player-experience-revision/more/options 
+Tue Dec 22 09:19:27 UTC 2026
+python tests/guards7r.py docs/reports/player-experience-revision/more/guards 
+Tue Dec 22 09:19:37 UTC 2026
+python docs/handoff/beta-7-revision/probe.py dist/Skybreak.html docs/reports/player-experience-revision/more/probe --check 
+Tue Dec 22 09:20:19 UTC 2026
+python tests/inherit7r.py docs/reports/player-experience-revision/more/inherit /workspace/pxr/measure/legacy.html 
+Tue Dec 22 09:20:26 UTC 2026
+python tests/zoom7r.py docs/reports/player-experience-revision/more/zoom 
+Tue Dec 22 09:21:11 UTC 2026
+python tests/press7r.py docs/reports/player-experience-revision/more/press dist/Skybreak.html 
+Tue Dec 22 09:21:22 UTC 2026
+python tests/short7.py docs/reports/player-experience-revision/more/short 
+Tue Dec 22 09:21:39 UTC 2026
+python tests/lease7r.py docs/reports/player-experience-revision/more/lease dist/Skybreak.html 
+Tue Dec 22 09:22:12 UTC 2026
+python tests/contrast7r.py docs/reports/player-experience-revision/more/contrast 
+Tue Dec 22 09:22:33 UTC 2026
+python tests/experience_adapt.py guards docs/reports/player-experience-revision/more/mapped-guards dist/Skybreak.html 
+Tue Dec 22 09:23:20 UTC 2026
+python tests/experience_adapt.py press docs/reports/player-experience-revision/more/mapped-press dist/Skybreak.html 
+Tue Dec 22 09:23:36 UTC 2026
+python tests/experience_adapt.py edge docs/reports/player-experience-revision/more/mapped-edge dist/Skybreak.html 
+Tue Dec 22 09:24:37 UTC 2026
+python tests/experience_adapt.py probe dist/Skybreak.html docs/reports/player-experience-revision/more/mapped-probe --check 
+Tue Dec 22 09:25:36 UTC 2026
+python tests/experience_adapt.py short docs/reports/player-experience-revision/more/mapped-short dist/Skybreak.html 
+Tue Dec 22 09:26:12 UTC 2026

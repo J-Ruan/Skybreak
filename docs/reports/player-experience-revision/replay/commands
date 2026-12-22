@@ -1,0 +1,12 @@
+Tue Dec 22 08:51:56 UTC 2026
+python tests/experience_legacy.py feedback_edges
+Tue Dec 22 08:52:41 UTC 2026
+python tests/experience_legacy.py test_game
+Tue Dec 22 08:53:23 UTC 2026
+python tests/experience_legacy.py test_entry8
+Tue Dec 22 08:55:45 UTC 2026
+python tests/experience_legacy.py modes
+Tue Dec 22 08:58:06 UTC 2026
+python tests/experience_legacy.py goals7 docs/reports/player-experience-revision/replay/goals7
+Tue Dec 22 08:58:26 UTC 2026
+python tests/experience_legacy.py screens7 docs/reports/player-experience-revision/replay/screens7

@@ -1,0 +1,4 @@
+save 1 [False, False, 1] 2
+save 2 [False, False, 2] 3
+save 4 [True, True, 4] 5
+开火与警告字幕冲突，已预览修正，取消不写入。 记录损坏或不兼容 · 未来版本只读 · 原件未覆盖

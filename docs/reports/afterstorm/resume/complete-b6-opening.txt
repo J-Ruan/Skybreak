@@ -1,0 +1,10 @@
+check retained docs/reports/afterstorm/matrix/cost/b6-on/opening-0.json
+check retained docs/reports/afterstorm/matrix/cost/b6-on/opening-1.json
+check retained docs/reports/afterstorm/matrix/cost/b6-on/opening-2.json
+retain opening 0 before
+retain opening 0 after
+retain opening 1 after
+retain opening 1 before
+retain opening 2 before
+opening 2 after 2026-12-22 17:52:47.070494+00:00
+opening Skybreak.html 114.7 159.9 0.6291666666666667 42 [60, 7, 406, 36, 7]

@@ -1,0 +1,14 @@
+Exceeds budget: raid, town
+dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0 | dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0
+opening-0 110.4 131 115.1 141.4 first play delta None
+opening-1 109.5 129.2 115.1 132.5 first play delta None
+opening-2 111.15 129.9 114.15 140.6 first play delta None
+opening 3 4.26% 7.94% PASS
+raid-0 184.0 244.8 235.75 319.9 first play delta None
+raid-1 118.5 148.7 123.75 149.9 first play delta None
+raid-2 116.6 163.7 120.1 238.2 first play delta None
+raid 3 4.43% 30.68% FAIL
+town-0 71.1 86.5 95.9 178.8 first play delta None
+town-1 71.8 89.1 76.9 103.8 first play delta None
+town-2 80.2 126.9 98.5 153.9 first play delta None
+town 3 22.82% 21.28% FAIL

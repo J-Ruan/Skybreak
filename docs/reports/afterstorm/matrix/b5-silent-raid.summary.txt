@@ -1,0 +1,13 @@
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4 | dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0
+defuse-0 50.75 62.4 47.55 56.4 first play delta 0
+defuse-1 50.6 63.1 47.45 59.2 first play delta 0
+defuse-2 51.4 65.3 49.349999999999994 73.1 first play delta 0
+defuse 3 -6.23% -6.18% PASS
+raid-0 119.95 143.1 112.9 221.3 first play delta 0
+raid-1 117.1 140 109.1 127.7 first play delta 0
+raid-2 118.19999999999999 154.3 110.94999999999999 138.1 first play delta 0
+raid 3 -6.13% -8.79% PASS
+range-0 125.75 154.5 119.65 135.5 first play delta 0
+range-1 123.25 144.6 119.6 144.3 first play delta 0
+range-2 126.1 177.6 117.5 133.5 first play delta 0
+range 3 -4.85% -12.30% PASS

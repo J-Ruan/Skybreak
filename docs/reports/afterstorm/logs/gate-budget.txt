@@ -1,0 +1,5 @@
+HTML dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0
+over budget 7 [('b5-silent', 'defuse'), ('b5-silent', 'range'), ('b6-silent', 'range'), ('b6-silent-extra', 'range'), ('switch', 'raid'), ('switch', 'town'), ('switch-check', 'town')]
+40 groups, 240 distinct series
+40 groups 120 pairs 240 unique sequences
+over budget 7 ['b5-silent/defuse', 'b5-silent/range', 'b6-silent/range', 'b6-silent-extra/range', 'switch/raid', 'switch/town', 'switch-check/town']

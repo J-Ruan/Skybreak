@@ -1,0 +1,10 @@
+Exceeds budget: range
+97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b | dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0
+range-0 127.69999999999999 162 117.75 246.2 first play delta 0
+range-1 120.65 127.9 116.8 154.8 first play delta 0
+range-2 121.95 135.1 129.95 192.1 first play delta 0
+range 3 -3.19% 42.19% FAIL
+town-0 77.9 123.3 72.5 87.8 first play delta 0
+town-1 83.0 98.5 74.69999999999999 124 first play delta 0
+town-2 81.55000000000001 135.7 73.55 95.6 first play delta 0
+town 3 -9.81% -28.79% PASS

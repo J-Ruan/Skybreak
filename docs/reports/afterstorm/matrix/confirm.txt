@@ -1,0 +1,7 @@
+Tue Dec 22 17:30:32 UTC 2026
+b5-silent-extra 0
+defuse 3 -6.23% -6.18% PASS
+range 3 -4.85% -12.30% PASS
+Tue Dec 22 17:35:16 UTC 2026
+b6-silent-extra 1
+range 3 -3.19% 42.19% FAIL

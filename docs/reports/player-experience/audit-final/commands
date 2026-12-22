@@ -1,0 +1,18 @@
+Tue Dec 22 00:30:40 UTC 2026
+bash -ec cd\ dist\ \&\&\ sha256sum\ -c\ SHA256SUMS\ \&\&\ unzip\ -p\ Skybreak.zip\|cmp\ -\ Skybreak.html 
+Tue Dec 22 00:30:40 UTC 2026
+python tests/verify.py 
+Tue Dec 22 00:30:40 UTC 2026
+python build.py 
+Tue Dec 22 00:30:44 UTC 2026
+git diff --exit-code -- dist 
+Tue Dec 22 00:30:44 UTC 2026
+python tests/verify.py 
+Tue Dec 22 00:30:44 UTC 2026
+python docs/handoff/player-experience/gate.py budget 
+Tue Dec 22 00:30:47 UTC 2026
+python docs/handoff/player-experience/gate.py people 
+Tue Dec 22 00:30:47 UTC 2026
+python docs/handoff/player-experience/gate.py check 
+Tue Dec 22 00:30:51 UTC 2026
+python tests/experience_audit.py --negative 

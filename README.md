@@ -1,10 +1,18 @@
 # 破空行动 · SKYBREAK
 
+**玩家体验重构 · 专项修订，评审候选，未签收**
+
+[试玩 ZIP](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/src) · [校验值](https://github.com/J-Ruan/test1/blob/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/SHA256SUMS) · [复验记录](docs/reports/player-experience-revision/)
+
+版本 `11b3e82`。解压后打开 Skybreak.html。先在匿名档试用。保留了实时基地并优化固定机位布景，修补创意工坊误触、短屏主卡热区与物资估值。
+
+
+
 **玩家体验重构 · 专项修订首包，评审候选，未签收**
 
 [试玩 ZIP](https://github.com/J-Ruan/test1/raw/3f0f7675241f273e80a98b8a63a71ea573fc9622/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/3f0f7675241f273e80a98b8a63a71ea573fc9622/dist/Skybreak.html) · [三条试玩路线、测试与回退](docs/reports/player-experience-revision/first-build/)
 
-修补工坊右缘误触、短竖屏主卡热区和重复估值。请先用临时档试玩。完整帧耗和响应仍在复测，外测与独立复核尚未完成。
+修补工坊右缘误触、短竖屏主卡热区和重复估值。请先用临时档试玩。首包只作过程参考。
 
 
 **玩家体验重构 · 评审候选，未签收**

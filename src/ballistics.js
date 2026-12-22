@@ -192,7 +192,7 @@ function shoot(carry=0){
   p.heat=min(1,p.heat+.19);p.chain++
 }
 // Swept segments prevent tunneling at slow frame rates and retain time of flight.
-function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||s.lab?nearby(origin):walls){
+function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||s.lab?nearby(origin):walls,wallOnly=false){
   let distance=length+.0001,wall=null,exit=0,normal=null;
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){
@@ -202,15 +202,21 @@ function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||
       if(h){distance=h.distance;exit=h.exit;normal=h.normal;wall=b}
       continue
     }
-    const ax=(b.x-b.w-origin.x)*ix,bx=(b.x+b.w-origin.x)*ix;
+    // A disjoint slab cannot beat the current hit. Keep the same
+    // segment, tie-break order and epsilon for bullets and acoustic rays.
     const ay=(b.lo-origin.y)*iy,by=(b.h-origin.y)*iy;
+    if(max(ay,by)<0||min(ay,by)>=distance)continue;
+    const ax=(b.x-b.w-origin.x)*ix,bx=(b.x+b.w-origin.x)*ix;
+    if(max(ax,bx)<0||min(ax,bx)>=distance)continue;
     const az=(b.z-b.d-origin.z)*iz,bz=(b.z+b.d-origin.z)*iz;
     const x=min(ax,bx),y=min(ay,by),z=min(az,bz),near=max(0,x,y,z),far=min(max(ax,bx),max(ay,by),max(az,bz));
     if(near>far||near>=distance)continue;
     if(fast){distance=near;continue}
+    if(wallOnly){wall=b;distance=near;continue}
     normal=near===x?new V(ix>0?-1:1,0,0):near===y?new V(0,iy>0?-1:1,0):new V(0,0,iz>0?-1:1);
     wall=b;distance=near;exit=far
   }
+  if(wallOnly)return wall;
   if(fast)return min(length,distance);
   return normal?{normal,wall,distance,exit,kind:wall.part||wall.car?wall.material:wall.dynamic?'armor':wall.floor&&wall.h===0&&!indoors(origin)?'deck':wall.material||'steel'}:null
 }

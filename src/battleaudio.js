@@ -60,9 +60,10 @@ function battleMixer(engine,reports){
           step=min(step,((dir.z>0?8-z:z)+3.999)/az)
         }
       }
-      const hit=materialHit(o,dir,step,null,false,nearby(o));
-      if(hit)return hit.wall.car?'car':hit.wall.floor?'floor':
-        hit.wall.shutter?'shutter':s.match&&!hit.wall.material?'concrete':hit.kind;
+      // Occlusion uses material only, never a hit normal or exit wound.
+      const wall=materialHit(o,dir,step,null,false,nearby(o),true);
+      if(wall)return wall.car?'car':wall.floor?'floor':wall.shutter?'shutter':
+        s.match&&!wall.material?'concrete':wall.part?wall.material:wall.dynamic?'armor':wall.material||'steel';
       remain-=step;
       if(remain>0)o.addScaledVector(dir,step)
     }

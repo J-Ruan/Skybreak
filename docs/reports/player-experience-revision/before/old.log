@@ -1,0 +1,31 @@
+Tue Dec 22 03:01:25 UTC 2026
+/workspace/pxr/original/dist sha256sum -c /workspace/pxr/work/docs/handoff/player-experience-revision/baseline/game.sha256
+Skybreak.html: OK
+Skybreak.zip: OK
+exit=0
+/workspace/pxr/original python tests/verify.py
+PASS release hashes and offline archive
+exit=0
+/workspace/pxr/original python build.py
+/workspace/pxr/original/dist/Skybreak.html 13529774
+exit=0
+/workspace/pxr/original git diff --exit-code -- dist
+exit=0
+/workspace/pxr/original python -B /workspace/pxr/work/docs/handoff/player-experience-revision/gate.py before
+HTML 3b050e2ac7943080c95b651c17612f3a9b168f2b551603e7144ca445d0096daf
+over budget 8 [('b5-silent-extra', 'raid'), ('b6-silent', 'bridge'), ('b6-silent', 'royale'), ('switch', 'raid'), ('switch', 'town'), ('switch-check', 'raid'), ('switch-check', 'town'), ('switch-extra', 'opening')]
+38 groups, 228 distinct series
+38 groups 114 pairs 228 unique sequences
+over budget 8 ['b5-silent-extra/raid', 'b6-silent/bridge', 'b6-silent/royale', 'switch/raid', 'switch/town', 'switch-check/raid', 'switch-check/town', 'switch-extra/opening']
+{'通过': 141, '失败': 13, '待补验': 24}
+first action 0 / 0 risk cases 0 / 0
+Original negative control reproduced: 8 overruns, review OPEN
+exit=1
+/workspace/pxr/work python /workspace/pxr/work/docs/handoff/player-experience-revision/probe.py /workspace/pxr/original/dist/Skybreak.html /workspace/pxr/old-ui
+geometry 52 [['geometry', 640, 560, 'creative'], ['geometry', 600, 560, 'creative'], ['geometry', 320, 530, 'mode-raid'], ['geometry', 320, 530, 'mode-team'], ['geometry', 320, 530, 'mode-classic'], ['geometry', 320, 512, 'mode-raid'], ['geometry', 320, 512, 'mode-team'], ['geometry', 320, 512, 'mode-classic']]
+taps 640 560 [['turn', 135, 510, True]]
+taps 600 560 [['turn', 133, 510, True]]
+taps 640 360 [['creative', 116, 327, True]]
+3b050e2ac7943080c95b651c17612f3a9b168f2b551603e7144ca445d0096daf [['geometry', 640, 560, 'creative'], ['geometry', 600, 560, 'creative'], ['geometry', 320, 530, 'mode-raid'], ['geometry', 320, 530, 'mode-team'], ['geometry', 320, 530, 'mode-classic'], ['geometry', 320, 512, 'mode-raid'], ['geometry', 320, 512, 'mode-team'], ['geometry', 320, 512, 'mode-classic'], ['tap', 640, 560, 'right'], ['tap', 600, 560, 'right'], ['valuation', '重型弹'], ['valuation', '能量饮料']]
+exit=1
+Tue Dec 22 03:02:34 UTC 2026

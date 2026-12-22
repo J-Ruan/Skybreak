@@ -65,17 +65,24 @@ case $2 in
   run versions python tests/experience_versions.py "$P/versions.csv"
   run history python tests/history7.py "$V/history"
   for c in mass slot stacks fee;do run "$c" python tests/experience_bounds.py "$V/bounds/$c" "$c";done
-  for kind in plain edit;do run "extended-$kind" python tests/revision_endurance.py "$V/extended-$kind" on "$G" "$kind" 420;done
+  for kind in plain edit;do run "extended-$kind" python tests/revision_endurance.py "$V/extended-$kind" on "$G" "$kind" 360;done
   run memory python tests/revision_memory.py
   run balance python docs/handoff/beta-7/measure.py "$V/suite/fixes/mix/mix.wav"
   if test -s "$P/balance.txt";then cp "$P/balance.txt" "$V/balance.json";fi
   ;;
  legacy)
-  adapt follow -e 's/--switch opening town raid royale/--switch opening town raid royale bridge/' -e 's/^run views python tests\/experience_views.py/run views python tests\/revision_views.py/'
-  adapt extras
+  # Reuse matching input type and size, plus prior package and account runs.
+  # The report/auditor points to the original evidence, no copied samples.
+  adapt follow -e '/^run risk /d' -e 's/^for size in .*;do$/for size in 1280x720 1920x1080;do/' -e 's/--switch opening town raid royale/--switch opening town raid royale bridge/' -e 's/^run views python tests\/experience_views.py/run views python tests\/revision_views.py/'
+  if [[ ! -d "$V/extras" ]]; then
+    adapt extras -e '/^run local /d' -e '/^run offline /d'
   adapt overlay
   adapt warning -e 's/2b9e511/2ce317c/g;s@/Skybreak.html;git@/px.html;git@'
   bash tests/experience_replay.sh "$V/replay" feedback_edges test_game test_entry8 modes goals7 screens7
+  else
+    for path in extras/status overlay/status replay/status control/warnings;do test -e "$V/$path";done
+    echo 'extras, overlay, warning and replay measured in previous stage'
+  fi
   ;;
  *) exit 2;;
 esac

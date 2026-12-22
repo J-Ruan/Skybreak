@@ -35,3 +35,7 @@
 [原件](before/live/live.json)和[修订](live/live.json)均在 8 个窗口开启 WebGL，跨方向连续调整大小，各等六次实际动画帧。640×560、600×560、320×530、320×512 使用与原件相同机位。两个短屏三卡实测均为 44 px。另在大窗口分别点[转身](live/turn.jpg)、[检视](live/inspect.jpg)、[近看](live/portrait.jpg)与[复位](live/reset.jpg)。两侧均无页面错误和 GL 错误。
 
 相关入口的专项检查见 [19 种窗口](more/windows/points.json)、[真实大厅 60 轮](more/gallery/rounds.json)、[自然结局八局](more/games/results.json)、[布局迁移补测](migration/recheck.txt)。首版旧布局测试读取时写入未完成，保留[过早读取样本](more/inherit/record.json)。同一操作等编辑器关闭后再读，版本从 4 到 5，合法瞄准位置未丢失。
+
+## 交易边界
+
+[超重](bounds/mass/purchases.json)、[同槽主枪](bounds/slot/purchases.json)、[多栈](bounds/stacks/purchases.json)和[保费不足](bounds/fee/purchases.json)都先通过实际购买造出边界，再检查阻止出发、修正和取消。余额仅 50 时，自带一件估值 1520、报价保费 230，不能出发。放回后费用回零，取消后余额仍为 50。[投保和预设](extras/policy/accounts.json)和[自然出局](extras/death/accounts.json)分别记录主动放弃与出局后的正式结算。

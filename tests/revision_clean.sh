@@ -14,10 +14,14 @@ run(){
  echo "$id $rc"|tee -a "$V/status"
 }
 run package bash -ec 'cd dist && sha256sum -c SHA256SUMS && unzip -p Skybreak.zip|cmp - Skybreak.html'
-run verify-input python tests/verify.py
-run build python build.py
-run compare git diff --exit-code -- dist
-run verify-output python tests/verify.py
+if [[ ${2:-all} == audit ]];then
+ run unchanged git diff --exit-code 11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f HEAD -- src assets build.py dist
+else
+ run verify-input python tests/verify.py
+ run build python build.py
+ run compare git diff --exit-code -- dist
+ run verify-output python tests/verify.py
+fi
 if [[ ${2:-all} == all ]];then
  run old-driver python tests/test_file9.py dist/Skybreak.zip
  run old-local python tests/test_file9.py dist/Skybreak.zip --local

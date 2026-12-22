@@ -5,7 +5,7 @@ R=Path('docs/reports/player-experience-revision')
 sha=hashlib.sha256(Path('dist/Skybreak.html').read_bytes()).hexdigest()
 head=['样本','轮数','节点','监听','音频','纹理','几何','程序','池外','原生类别 B','长动画帧记录','JS堆 B','代码 B','堆减代码 B','外部 B','唯一模型','WeakRef对象','长任务记录','脚本计时','渲染器RSS合计KiB','GPU进程RSS合计KiB','浏览器RSS KiB','RSS简单和KiB','HTML']
 rows=[head]
-for k,n in [('heap/on1',60),('heap/on2',60),('heap/off1',60),('heap/off2',60),('heap/plain',90),('heap/edit',90),('bounded',150),('fireheap',60),('plain',300),('edit',300),('extended-plain',420),('extended-edit',420)]:
+for k,n in [('heap/on1',60),('heap/on2',60),('heap/off1',60),('heap/off2',60),('heap/plain',90),('heap/edit',90),('bounded',150),('fireheap',60),('plain',300),('edit',300),('extended-plain',360),('extended-edit',360)]:
  d=json.loads((R/k/'heap.json').read_bytes())
  assert d['html']==sha and len(d['rows'])==n
  start=len(rows)

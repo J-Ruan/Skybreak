@@ -90,7 +90,7 @@ def check_routes(status):
  def get(path):return json.loads((R/path).read_bytes())
  entries=0
  for size in ['320x568','360x800','390x844','568x320','844x390','768x1024','1280x720','1366x768','1920x1080']:
-  p=R/'more'/size/'runs.json'
+  p=R/('mouse' if size=='1366x768' else ('more/' if size in ('1280x720','1920x1080') else 'paths/')+size)/'runs.json'
   if not p.is_file():
    demand(status['UX-30']!='通过','missing route '+size);continue
   d=get(p.relative_to(R))
@@ -105,7 +105,7 @@ def check_routes(status):
  print('trusted-input routes',entries)
  if status['UX-30']=='通过':demand(entries==81,'incomplete routes')
  if status['UX-15']=='通过':
-  z=get('more/risk/ledger.json');d={r[0]:r[1]for r in z['rows'] if len(r)==2}
+  z=get('risk/ledger.json');d={r[0]:r[1]for r in z['rows'] if len(r)==2}
   demand(z['sha']==version(G) and d['deployed']['flight']['stake']==714 and d['deployed']['flight']['fee']==0,'wrong transaction')
   demand(d['bought']['balance']==d['reload']['balance'] and not d['reload']['ids'],'failed persistence')
 def reject(name,fn,reason):
@@ -191,7 +191,7 @@ def check_samples(status):
  demand(len(dist)==4 and min(dist.values())>=6 and abs(j('balance.json')[-1]['swapDelta'])<=3,'distance or simultaneous fire')
  demand(len(read(R/'suite/blind/listening.csv'))==55,'blank test form')
  for k,n in [('heap/on1',60),('heap/on2',60),('heap/off1',60),('heap/off2',60),('heap/edit',90),('heap/plain',90),
-             ('bounded',150),('fireheap',60),('plain',300),('edit',300)]:
+             ('bounded',150),('fireheap',60),('plain',300),('edit',300),('extended-plain',360),('extended-edit',360)]:
   doc=j(k+'/heap.json')
   demand(doc['html']==sha and len(doc['rows'])==n,'return samples '+k)
   for i,row in enumerate(doc['rows'],1):
@@ -243,6 +243,17 @@ def extra_negatives(status,tracked):
  rolled['html']=version('2ce317c6350e26aac1a32d943ebfeeae138b5e6a')
  reject('earlier probe',lambda:probe_issues(rolled),'probe version')
 def extra_checks(status):
+ for table, n in [('focus',39),('checklist',178)]:
+  template=read(D.parent/'player-experience-revision'/(table+'.csv'))
+  completed=read(R/(table+'.csv'))
+  demand(len(completed)==len(template)==n+1,'bad index size '+table)
+  for base,entry in zip(template[1:],completed[1:]):
+   k=base[0]
+   sheet=read(R/(k.split('-')[0]+'.csv'))[int(k.split('-')[1])]
+   demand(entry==base+sheet[-7:]+['待负责人复测'],'bad index mapping '+k)
+ print('39 focus items and 178 rows mapped without reviewer signatures')
+ from revision_pixel_check import verify
+ verify(R/"pixels")
  row_keys(read(R/'UX.csv')[1:])
  probe_issues(json.loads((R/'probe/probe.json').read_bytes()))
  e=json.loads((R/'edges/edges.json').read_bytes())

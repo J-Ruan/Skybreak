@@ -18,8 +18,11 @@ run(){
  git diff --exit-code "$game" -- src assets build.py dist
 }
 run budgetAndResponse bash tests/revision_queue.sh "$T"
+# Keep each stage's script input immutable even if a later stage is edited.
 for mode in focus analysis film legacy controls;do
- run "$mode" bash tests/revision_follow.sh "$T" "$mode"
+ cp tests/revision_follow.sh "$parent/$mode-stage.sh"
+ bash -n "$parent/$mode-stage.sh"
+ run "$mode" bash "$parent/$mode-stage.sh" "$T" "$mode"
 done
 run decode python tests/revision_media.py "$R/film" "$game"
 run timing python tests/extract7f.py "$R" "$R/analysis" timing

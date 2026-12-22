@@ -1,0 +1,92 @@
+Tue Dec 22 07:49:45 UTC 2026
+bash tests/revision_trials.sh /workspace/pxr/measure 
+Tue Dec 22 07:59:07 UTC 2026
+python docs/handoff/player-experience-revision/probe.py dist/Skybreak.html docs/reports/player-experience-revision/probe 
+Tue Dec 22 07:59:51 UTC 2026
+python -B docs/handoff/player-experience-revision/gate.py ui 
+Tue Dec 22 07:59:51 UTC 2026
+python -B tests/revision_edges.py docs/reports/player-experience-revision/edges 
+Tue Dec 22 08:00:29 UTC 2026
+python tests/revision_ledger.py docs/reports/player-experience-revision/upgrade /workspace/pxr/measure/legacy.html 
+Tue Dec 22 08:01:05 UTC 2026
+python tests/revision_rays.py docs/reports/player-experience-revision/rays 
+Tue Dec 22 08:02:01 UTC 2026
+python tests/experience_first.py docs/reports/player-experience-revision/first 
+Tue Dec 22 08:03:13 UTC 2026
+python tests/experience_risk.py docs/reports/player-experience-revision/risk 
+Tue Dec 22 08:03:38 UTC 2026
+python tests/experience_batch.py docs/reports/player-experience-revision/stock 
+Tue Dec 22 08:03:53 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/320x568 320x568 touch dist/Skybreak.html 
+Tue Dec 22 08:04:20 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/360x800 360x800 touch dist/Skybreak.html 
+Tue Dec 22 08:04:48 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/390x844 390x844 touch dist/Skybreak.html 
+Tue Dec 22 08:05:16 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/568x320 568x320 touch dist/Skybreak.html 
+Tue Dec 22 08:05:43 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/844x390 844x390 touch dist/Skybreak.html 
+Tue Dec 22 08:06:12 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/768x1024 768x1024 touch dist/Skybreak.html 
+Tue Dec 22 08:06:49 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/1280x720 1280x720 touch dist/Skybreak.html 
+Tue Dec 22 08:07:21 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/1366x768 1366x768 touch dist/Skybreak.html 
+Tue Dec 22 08:07:54 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/paths/1920x1080 1920x1080 touch dist/Skybreak.html 
+Tue Dec 22 08:08:33 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/mouse 1366x768 mouse dist/Skybreak.html 
+Tue Dec 22 08:09:03 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience-revision/keyboard 1366x768 keyboard dist/Skybreak.html 
+Tue Dec 22 08:09:37 UTC 2026
+taskset -c 0-3 python tests/revision_process.py docs/reports/player-experience-revision/process dist/Skybreak.html 8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6 
+Tue Dec 22 08:15:01 UTC 2026
+taskset -c 0-3 python tests/revision_draw.py dist/Skybreak.html docs/reports/player-experience-revision/draw town raid opening bridge royale 
+Tue Dec 22 08:17:06 UTC 2026
+python tests/revision_pixels.py /workspace/pxr/measure/px.html dist/Skybreak.html docs/reports/player-experience-revision/pixels 
+Tue Dec 22 08:22:00 UTC 2026
+python tests/revision_bay.py /workspace/pxr/measure/px.html dist/Skybreak.html docs/reports/player-experience-revision/bay-frame 
+Tue Dec 22 08:22:43 UTC 2026
+taskset -c 0-3 python tests/revision_response.py docs/reports/player-experience-revision/trials/response/raf /workspace/pxr/measure/px.html /workspace/pxr/measure/isolated/cold/dist/Skybreak.html 
+Tue Dec 22 08:27:15 UTC 2026
+taskset -c 0-3 python tests/revision_response.py docs/reports/player-experience-revision/trials/response/rapid /workspace/pxr/measure/px.html /workspace/pxr/measure/isolated/cold/dist/Skybreak.html --rapid 
+Tue Dec 22 08:31:28 UTC 2026
+python tests/extract7f.py docs/reports/player-experience-revision/trials docs/reports/player-experience-revision/trials/table native 
+Tue Dec 22 08:31:29 UTC 2026
+python tests/experience_views.py docs/reports/player-experience-revision/before/views after /workspace/pxr/measure/px.html 
+Tue Dec 22 09:26:13 UTC 2026
+python tests/revision_live.py /workspace/pxr/measure/px.html docs/reports/player-experience-revision/before/live 
+Tue Dec 22 09:28:00 UTC 2026
+python tests/revision_live.py dist/Skybreak.html docs/reports/player-experience-revision/live 
+Tue Dec 22 09:29:07 UTC 2026
+python tests/experience_state.py docs/reports/player-experience-revision/control/state --film 
+Tue Dec 22 09:29:46 UTC 2026
+python tests/experience_coach.py docs/reports/player-experience-revision/control/held 2 
+Tue Dec 22 09:30:37 UTC 2026
+python tests/experience_clicks.py docs/reports/player-experience-revision/control/clicks1 
+Tue Dec 22 09:31:25 UTC 2026
+python tests/experience_weather.py docs/reports/player-experience-revision/control/weather1 
+Tue Dec 22 09:31:42 UTC 2026
+python tests/experience_owners.py docs/reports/player-experience-revision/control/owners --retain 
+Tue Dec 22 09:32:20 UTC 2026
+python tests/experience_owners.py docs/reports/player-experience-revision/control/dispose 
+Tue Dec 22 09:33:17 UTC 2026
+python tests/experience_versions.py docs/reports/player-experience-revision/control/versions.csv 
+Tue Dec 22 09:33:25 UTC 2026
+python tests/history7.py docs/reports/player-experience-revision/history 
+Tue Dec 22 09:33:34 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience-revision/bounds/mass mass 
+Tue Dec 22 09:33:50 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience-revision/bounds/slot slot 
+Tue Dec 22 09:34:04 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience-revision/bounds/stacks stacks 
+Tue Dec 22 09:34:21 UTC 2026
+python tests/experience_bounds.py docs/reports/player-experience-revision/bounds/fee fee 
+Tue Dec 22 09:34:36 UTC 2026
+python tests/revision_endurance.py docs/reports/player-experience-revision/extended-plain on dist/Skybreak.html plain 360 
+Tue Dec 22 09:57:33 UTC 2026
+python tests/revision_endurance.py docs/reports/player-experience-revision/extended-edit on dist/Skybreak.html edit 360 
+Tue Dec 22 10:19:08 UTC 2026
+python tests/revision_memory.py 
+Tue Dec 22 10:19:08 UTC 2026
+python docs/handoff/beta-7/measure.py docs/reports/player-experience-revision/suite/fixes/mix/mix.wav 

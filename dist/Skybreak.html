@@ -1363,6 +1363,7 @@ body.touch:not(.driving) #road #roadSign{
 #front #identity [data-base=roles],#front #creative,#dispatch header button{
  background:#071c2ccc;border:1px solid #85afc363;padding:0 14px;color:#f4fbff;height:clamp(38px,5.5dvh,54px);font-size:max(12px,.86em);gap:.6em
 }
+#bayActions{display:contents}
 #front #creative{position:absolute;left:var(--x);bottom:calc(var(--south) + 5dvh);height:clamp(44px,6.2dvh,64px);font-weight:700}
 #front.gallery #creative,#front.gallery #dock{display:none}
 #front #pose{bottom:calc(var(--south) + 5dvh);left:34%}
@@ -1401,6 +1402,20 @@ body.touch:not(.driving) #road #roadSign{
  #front #navigation>button,#front #navigation #rackLaunch{padding-inline:.68em}
  #front #dispatch{width:42vw}
 }
+/* Reserve the space left of dispatch. The four poses are also in More. */
+@media (orientation:landscape) and (height > 550px), (width > 950px) and (height > 550px){
+ #front:not(.gallery) #bayActions{
+  container:bay-actions / inline-size;position:absolute;left:var(--x);right:calc(42vw + var(--x) + 12px);
+  bottom:calc(var(--south) + 5dvh);display:flex;gap:12px;align-items:flex-end;pointer-events:none
+ }
+ #front:not(.gallery) #bayActions #creative,#front:not(.gallery) #bayActions #pose{
+  position:static;transform:none;flex:none;pointer-events:auto
+ }
+ #front:not(.gallery) #bayActions #pose{margin-inline:auto;display:none}
+ @container bay-actions (min-width:30em){
+  #front:not(.gallery) #bayActions #pose{display:flex}
+ }
+}
 @media(orientation:portrait) and (max-width:950px){
  #front{--header:78px;--side:4vw}
  #front #navigation{display:grid;grid-template-columns:1fr 1fr 1.32fr 1fr 1fr 1.2fr;grid-template-rows:36px 38px;gap:2px}
@@ -1410,14 +1425,14 @@ body.touch:not(.driving) #road #roadSign{
  #front #navigation #tools{grid-column:3/5;justify-content:center}
  #front #navigation .secondary{display:none}
  #front #navigation [data-do=extras]{grid-column:5/7;height:34px}
- #front #dispatch{width:auto;inset:auto var(--x) calc(var(--south) + 1.6dvh);transform:none;height:min(51dvh,calc(100dvh - var(--t) - var(--south) - 132px));gap:4px;grid-template-rows:44px 1fr 34px clamp(44px,6dvh,60px)}
+ #front #dispatch{width:auto;inset:auto var(--x) calc(var(--south) + 1.6dvh);transform:none;height:max(274px,min(51dvh,calc(100dvh - var(--t) - var(--south) - 132px)));gap:4px;grid-template-rows:44px minmax(140px,1fr) 34px clamp(44px,6dvh,60px)}
  #front #dispatch #modes{gap:4px}
  #front #dispatch #modes b{font-size:clamp(16px,2.55dvh,28px)}
  #front #dispatch #modes small{font-size:clamp(12px,1.78dvh,18px);margin:.11em 0 0}
  #front #creative{top:calc(var(--t) + 5px);left:auto;right:var(--x);height:36px;padding:0 8px;font-size:12px}
  #front #dock{top:calc(var(--t) + 5px);max-width:50%}
  #front #pose{display:none}
- #front:not(.gallery) #identity{bottom:calc(54dvh + var(--south));width:auto;max-width:32%;left:var(--x);padding:0}
+ #front:not(.gallery) #identity{bottom:calc(max(54dvh, 280px + 1.6dvh) + var(--south));width:auto;max-width:32%;left:var(--x);padding:0}
  #front #identity [data-base=roles]{padding:0 7px;height:34px}
 }
 @media(orientation:landscape) and (max-height:550px){
@@ -1686,9 +1701,10 @@ function battleMixer(engine,reports){
           step=min(step,((dir.z>0?8-z:z)+3.999)/az)
         }
       }
-      const hit=materialHit(o,dir,step,null,false,nearby(o));
-      if(hit)return hit.wall.car?'car':hit.wall.floor?'floor':
-        hit.wall.shutter?'shutter':s.match&&!hit.wall.material?'concrete':hit.kind;
+      // Occlusion uses material only, never a hit normal or exit wound.
+      const wall=materialHit(o,dir,step,null,false,nearby(o),true);
+      if(wall)return wall.car?'car':wall.floor?'floor':wall.shutter?'shutter':
+        s.match&&!wall.material?'concrete':wall.part?wall.material:wall.dynamic?'armor':wall.material||'steel';
       remain-=step;
       if(remain>0)o.addScaledVector(dir,step)
     }
@@ -13935,7 +13951,7 @@ function shoot(carry=0){
   p.heat=min(1,p.heat+.19);p.chain++
 }
 // Swept segments prevent tunneling at slow frame rates and retain time of flight.
-function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||s.lab?nearby(origin):walls){
+function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||s.lab?nearby(origin):walls,wallOnly=false){
   let distance=length+.0001,wall=null,exit=0,normal=null;
   const ix=1/(dir.x||1e-8),iy=1/(dir.y||1e-8),iz=1/(dir.z||1e-8);
   for(const b of candidates){
@@ -13945,15 +13961,21 @@ function materialHit(origin,dir,length,ignored,fast=false,candidates=length<=4||
       if(h){distance=h.distance;exit=h.exit;normal=h.normal;wall=b}
       continue
     }
-    const ax=(b.x-b.w-origin.x)*ix,bx=(b.x+b.w-origin.x)*ix;
+    // A disjoint slab cannot beat the current hit. Keep the same
+    // segment, tie-break order and epsilon for bullets and acoustic rays.
     const ay=(b.lo-origin.y)*iy,by=(b.h-origin.y)*iy;
+    if(max(ay,by)<0||min(ay,by)>=distance)continue;
+    const ax=(b.x-b.w-origin.x)*ix,bx=(b.x+b.w-origin.x)*ix;
+    if(max(ax,bx)<0||min(ax,bx)>=distance)continue;
     const az=(b.z-b.d-origin.z)*iz,bz=(b.z+b.d-origin.z)*iz;
     const x=min(ax,bx),y=min(ay,by),z=min(az,bz),near=max(0,x,y,z),far=min(max(ax,bx),max(ay,by),max(az,bz));
     if(near>far||near>=distance)continue;
     if(fast){distance=near;continue}
+    if(wallOnly){wall=b;distance=near;continue}
     normal=near===x?new V(ix>0?-1:1,0,0):near===y?new V(0,iy>0?-1:1,0):new V(0,0,iz>0?-1:1);
     wall=b;distance=near;exit=far
   }
+  if(wallOnly)return wall;
   if(fast)return min(length,distance);
   return normal?{normal,wall,distance,exit,kind:wall.part||wall.car?wall.material:wall.dynamic?'armor':wall.floor&&wall.h===0&&!indoors(origin)?'deck':wall.material||'steel'}:null
 }
@@ -16688,6 +16710,12 @@ function paintPack(message=''){
     $('.packBody').scrollTop=0;
     $('.vicinity').scrollTop=0
   }
+}
+// Prepare actual loadout cells before the first interaction. Opening always
+// recomputes the full markup: walking, shots and looting may invalidate it.
+function primePack(){
+  selectedCell=dragCell='';
+  paintPack()
 }
 function openPack(focus=null){
   if(!s.tactical||state!=='play')return;
@@ -20317,8 +20345,10 @@ const lobby=(()=>{
   pane.innerHTML='<header><strong>选择模式</strong><button data-do="warmup">⌖　训练靶场</button></header>';
   pane.append($('#modes'),$('#start'));
   rail.insertAdjacentHTML('beforeend','<button data-do="extras">更多</button>');
-  front.insertAdjacentHTML('beforeend','<button id="creative" data-do="creative"><b>⊞</b> 创意工坊　›</button>');
-  front.insertAdjacentHTML('beforeend','<aside id="identity"></aside><aside id="recruit" hidden></aside><div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div><footer id="dock"></footer>');
+  front.insertAdjacentHTML('beforeend',
+    '<div id="bayActions"><button id="creative" data-do="creative"><b>⊞</b> 创意工坊　›</button>'+
+    '<div id="pose">'+action('turn','↻ 转身')+action('inspect','检视')+action('portrait','近看')+action('reset','复位')+'</div></div>'+
+    '<aside id="identity"></aside><aside id="recruit" hidden></aside><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
   let pinch=0,cool=0,flightFence,bayReady=false,warming=false;
@@ -20365,7 +20395,8 @@ const lobby=(()=>{
     if(front.inert||!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
     try{
       const dt=min(.12,(now-last)*.001);last=now;
-      if(!hangar)hangar=makeHangar();
+      const cold=!hangar;
+      if(cold)hangar=makeHangar();
       const gl=display.getContext();
       if(flightFence){
         if(gl.clientWaitSync(flightFence,0,0)===gl.TIMEOUT_EXPIRED)return;
@@ -20374,7 +20405,9 @@ const lobby=(()=>{
       const d=manifest.data,{list,id,cfg}=selected();
       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
       hangar.show(d.operator,id,cfg,list);
-      if(portraits.pending.size)return;
+      // Separate first mesh construction from first shader compilation.
+      // Keep the cover state until the real bay has been drawn.
+      if(cold||portraits.pending.size)return;
       const speed=pref.reduced?1:1-exp(-10*dt);
       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
@@ -24860,7 +24893,7 @@ const dispatchUI=(()=>{
     const offset=panel==='packUI'?$('.uxScroll').scrollTop:0;
     show('packUI','调整自带物资',
       '<div class="uxLine">'+btn('basicLoad','全部放回')+btn('back','取消')+'</div>'+
-      (o?'<div class="uxItem">'+escapeText(itemLabel(o))+' · '+itemCost(o).toFixed(2)+' kg · 估值 '+itemCost(o,'value')+
+      (o?'<div class="uxItem">'+escapeText(itemLabel(o))+' · '+itemCost(o).toFixed(2)+' kg'+
         btn('toggleLoad',draft.includes(o.pid)?'放回':'选择带入')+(o.mods?btn('trial','试用副本'):'')+'</div>':'')+
       (d.stock.length?'<div class="uxStock">'+d.stock.map((o,i)=>part(itemPicture(o.key)+'<b>'+label(o)+'</b><small>'+(o.locked?'已锁定':draft.includes(o.pid)?'✓ 已选择':'估值 '+itemCost(o,'value'))+'</small>','look'+i,draft.includes(o.pid)?'chosen':'')).join('')+'</div>':'<p>仓库为空，可以免费借用装备。</p>'),
       foot(escapeText(note||error)||('已选 '+items.length+' 件 · 估值 '+estimate(items)+' · '+carryPlan(items).kg.toFixed(2)+' kg'),'applyLoad','确认调整'));
@@ -25614,6 +25647,7 @@ async function start(mode='classic',opts={}){
     // Until the first complete frame exists, stock remains the sole owner.
     // The simulation receives a detached preview under the same writer lease.
     resetGame(mode,opts);render(.016);
+    if(s.tactical&&!s.match&&!s.team&&!s.lab)primePack();
     if(mode==='raid'&&!opts.practice&&!manifest.begin(opts.load.map(o=>o.pid),opts.id))throw Error('出发写入失败');
     if(ranked&&!manifest.enter(s.run))throw Error('档案写入失败');
     s.registered=ranked;proceed()

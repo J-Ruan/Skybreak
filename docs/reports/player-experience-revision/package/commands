@@ -1,0 +1,18 @@
+Tue Dec 22 08:32:29 UTC 2026
+bash -ec cd\ dist\ \&\&\ sha256sum\ -c\ SHA256SUMS\ \&\&\ unzip\ -p\ Skybreak.zip\|cmp\ -\ Skybreak.html 
+Tue Dec 22 08:32:29 UTC 2026
+python tests/verify.py 
+Tue Dec 22 08:32:30 UTC 2026
+python build.py 
+Tue Dec 22 08:32:37 UTC 2026
+git diff --exit-code -- dist 
+Tue Dec 22 08:32:38 UTC 2026
+python tests/verify.py 
+Tue Dec 22 08:32:38 UTC 2026
+python tests/test_file9.py dist/Skybreak.zip 
+Tue Dec 22 08:35:09 UTC 2026
+python tests/test_file9.py dist/Skybreak.zip --local 
+Tue Dec 22 08:35:11 UTC 2026
+python tests/experience_file.py dist/Skybreak.zip 
+Tue Dec 22 08:35:43 UTC 2026
+python tests/experience_file.py dist/Skybreak.zip --local 

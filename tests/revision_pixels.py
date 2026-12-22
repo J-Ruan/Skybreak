@@ -32,13 +32,5 @@ edit('  data=rows[30:]',"""  import base64
   data=rows[30:]""")
 sys.argv[4:]=sys.argv[4:] or ['town','opening','raid','bridge','royale']
 exec(compile(src,'tests/cost5.py (separate image probe)','exec'))
-fail=[]
-for f in sorted(dest.glob('*-0.json')):
- data=json.loads(f.read_bytes())
- x,y=[v['rows'] for v in data.values()]
- assert all(m[8:13]+m[14:16]+m[20:21]==n[8:13]+n[14:16]+n[20:21] for m,n in zip(x,y))
- assert sum(bool(m[-1]) for m in x)==20
- bad=[i for i,(m,n) in enumerate(zip(x,y)) if m[-1]!=n[-1]]
- print(f.name,'different readbacks',bad)
- if bad:fail.append(f.name)
-assert not fail,fail
+from revision_pixel_check import verify
+verify(Path(sys.argv[3]))

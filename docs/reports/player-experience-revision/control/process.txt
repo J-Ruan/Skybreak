@@ -1,0 +1,27 @@
+process town off
+town Skybreak.html 80.1 118.9 0.30833333333333335 52 [21, 2, 1767, 216, 22]
+elapsed 10.27 CPU ms/frame {'browser': 0.833, 'renderer': 15.0, 'GPU': 282.5, 'network.mojom.NetworkService': 0.0, 'storage.mojom.StorageService': 0.0} P50 sim, draw 1.3499999940395355 78.54999999701977 throttled periods 10
+process town muted
+town Skybreak.html 78.4 104.8 0.43333333333333335 52 [21, 2, 1767, 216, 22]
+elapsed 9.95 CPU ms/frame {'browser': 0.583, 'renderer': 17.333, 'GPU': 277.417, 'network.mojom.NetworkService': 0.0, 'storage.mojom.StorageService': 0.0, 'audio.mojom.AudioService': 1.0} P50 sim, draw 1.4000000059604645 77.0 throttled periods 3
+process town live
+town Skybreak.html 166.45 605.4 12.389999999999999 52 [21, 2, 1767, 216, 22]
+elapsed 28.95 CPU ms/frame {'browser': 9.75, 'renderer': 183.833, 'GPU': 525.833, 'network.mojom.NetworkService': 0.167, 'storage.mojom.StorageService': 0.083, 'audio.mojom.AudioService': 34.333} P50 sim, draw 7.149999991059303 135.95000000298023 throttled periods 46
+process raid muted
+raid Skybreak.html 132.5 417 0.0 17 [50, 0, 0, 0, 1]
+elapsed 22.36 CPU ms/frame {'browser': 2.417, 'renderer': 51.917, 'GPU': 572.417, 'network.mojom.NetworkService': 0.0, 'storage.mojom.StorageService': 0.0, 'audio.mojom.AudioService': 6.833} P50 sim, draw 1.2999999970197678 131.59999999403954 throttled periods 14
+process raid live
+raid Skybreak.html 131.95 203.8 0.0 17 [50, 0, 0, 0, 1]
+elapsed 17.75 CPU ms/frame {'browser': 1.417, 'renderer': 42.417, 'GPU': 478.583, 'network.mojom.NetworkService': 0.083, 'storage.mojom.StorageService': 0.0, 'audio.mojom.AudioService': 2.333} P50 sim, draw 2.3500000089406967 128.6000000089407 throttled periods 14
+process raid off
+raid Skybreak.html 125.35 157.6 0.0 17 [50, 0, 0, 0, 1]
+elapsed 15.89 CPU ms/frame {'browser': 1.167, 'renderer': 20.333, 'GPU': 445.333, 'network.mojom.NetworkService': 0.0, 'storage.mojom.StorageService': 0.0} P50 sim, draw 1.199999988079071 124.00000001490116 throttled periods 44
+process opening live
+opening Skybreak.html 128.95 186 1.6383333333333332 37 [60, 8, 403, 41, 8]
+elapsed 16.6 CPU ms/frame {'browser': 1.25, 'renderer': 39.417, 'GPU': 457.083, 'network.mojom.NetworkService': 0.0, 'storage.mojom.StorageService': 0.0, 'audio.mojom.AudioService': 2.083} P50 sim, draw 2.4000000059604645 126.54999999701977 throttled periods 7
+process opening off
+opening Skybreak.html 121.5 154.9 0.48000000000000004 37 [60, 8, 403, 41, 8]
+elapsed 15.45 CPU ms/frame {'browser': 1.083, 'renderer': 19.333, 'GPU': 446.917, 'network.mojom.NetworkService': 0.0, 'storage.mojom.StorageService': 0.0} P50 sim, draw 1.0499999970197678 119.8500000089407 throttled periods 9
+process opening muted
+opening Skybreak.html 123.8 212.5 0.5083333333333333 37 [60, 8, 403, 41, 8]
+elapsed 16.86 CPU ms/frame {'browser': 1.583, 'renderer': 27.583, 'GPU': 469.917, 'network.mojom.NetworkService': 0.0, 'storage.mojom.StorageService': 0.0, 'audio.mojom.AudioService': 3.417} P50 sim, draw 1.2000000178813934 122.0 throttled periods 15

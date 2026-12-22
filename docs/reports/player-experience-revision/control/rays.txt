@@ -1,0 +1,7 @@
+raid {'concrete': 7466, 'miss': 12128, 'armor': 161, 'steel': 239, 'wood': 1, 'deck': 5}
+bridge {'miss': 15775, 'steel': 3162, 'glass': 1063}
+town {'miss': 17517, 'steel': 2479, 'glass': 4}
+opening {'miss': 12776, 'concrete': 2859, 'deck': 3097, 'steel': 1256, 'wood': 12}
+royale {'miss': 19761, 'steel': 239}
+defuse {'miss': 19198, 'steel': 576, 'glass': 225, 'wood': 1}
+range {'miss': 14834, 'steel': 2603, 'deck': 2563}

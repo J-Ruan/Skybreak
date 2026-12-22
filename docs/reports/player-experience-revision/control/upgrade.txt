@@ -1,0 +1,22 @@
+legacy {'coins': 9123, 'stock': [{'pid': '3abf7e8c034bb4beac8156f6d6ae9118', 'key': 'belt', 'n': 73, 'owner': 'old'}, {'pi
+upgrade {'coins': 9123, 'stock': [{'pid': '3abf7e8c034bb4beac8156f6d6ae9118', 'key': 'belt', 'n': 73, 'owner': 'old'}, {'pi
+migrate-detail 重型弹 #d6ae9118 ×73 · 估值 584 · 1.61 kg
+选择带入
+migrate-detail 能量饮料 #7c65d1e2 ×1 · 估值 130 · 0.32 kg
+选择带入
+risk 自带 2 件，估值 714。阵亡、超时或退出可能丢失。 实扣保费 0。撤离可带回。
+确认带入并出发
+trial {'coins': 9123, 'stock': [{'pid': '3abf7e8c034bb4beac8156f6d6ae9118', 'key': 'belt', 'n': 73, 'owner': 'old'}, {'pi
+trial-end {'coins': 9123, 'stock': [{'pid': '3abf7e8c034bb4beac8156f6d6ae9118', 'key': 'belt', 'n': 73, 'owner': 'old'}, {'pi
+deployed {'coins': 9123, 'stock': [], 'kit': [], 'history': [{'id': '71870158dc774f5e6e6a7a4fb352971c', 'label': '购买 能量饮料 ×1
+abandon {'coins': 9123, 'stock': [], 'kit': [], 'history': [{'id': '71870158dc774f5e6e6a7a4fb352971c', 'label': '购买 能量饮料 ×1
+reload {'coins': 9123, 'stock': [], 'kit': [], 'history': [{'id': '71870158dc774f5e6e6a7a4fb352971c', 'label': '购买 能量饮料 ×1
+split {'coins': 9706, 'stock': [{'pid': '07d7ab24b22e8b7750546f7559c95a70', 'key': 'drink', 'n': 1, 'owner': 'old'}, {'pi
+twins-detail 能量饮料 #707cc548 ×1 · 估值 130 · 0.32 kg
+选择带入
+twins-detail 能量饮料 #59c95a70 ×1 · 估值 130 · 0.32 kg
+选择带入
+both ['c4d986fbe97c47a8ea9b79ad707cc548', '07d7ab24b22e8b7750546f7559c95a70']
+one ['07d7ab24b22e8b7750546f7559c95a70']
+one-in-field {'coins': 9706, 'stock': [{'pid': 'c4d986fbe97c47a8ea9b79ad707cc548', 'key': 'drink', 'n': 1, 'owner': 'old'}], 'ki
+one-settled {'coins': 9706, 'stock': [{'pid': 'c4d986fbe97c47a8ea9b79ad707cc548', 'key': 'drink', 'n': 1, 'owner': 'old'}], 'ki

@@ -1,0 +1,1 @@
+run compare 命令的首字母丢失，bash: line 19: un: command not found，退出 127。使用独立脚本文件从头复跑。

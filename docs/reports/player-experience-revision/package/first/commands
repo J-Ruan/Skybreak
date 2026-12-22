@@ -1,0 +1,6 @@
+Tue Dec 22 08:32:13 UTC 2026
+bash -ec cd\ dist\ \&\&\ sha256sum\ -c\ SHA256SUMS\ \&\&\ unzip\ -p\ Skybreak.zip\|cmp\ -\ Skybreak.html 
+Tue Dec 22 08:32:13 UTC 2026
+python tests/verify.py 
+Tue Dec 22 08:32:14 UTC 2026
+python build.py 

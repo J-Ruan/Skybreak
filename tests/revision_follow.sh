@@ -44,6 +44,10 @@ case $2 in
   run draw taskset -c "$CPUSET" python tests/revision_draw.py "$G" "$V/draw" town raid opening bridge royale
   run pair python tests/revision_pixels.py "$T/px.html" "$G" "$V/pixels"
   run bay-frame python tests/revision_bay.py "$T/px.html" "$G" "$V/bay-frame"
+  cold="$T/isolated/cold/dist/Skybreak.html"
+  run cold-raf taskset -c "$CPUSET" python tests/revision_response.py "$V/trials/response/raf" "$T/px.html" "$cold"
+  run cold-rapid taskset -c "$CPUSET" python tests/revision_response.py "$V/trials/response/rapid" "$T/px.html" "$cold" --rapid
+  run cold-stats python tests/extract7f.py "$V/trials" "$V/trials/table" native
   ;;
  film)
   run old-views python tests/experience_views.py "$V/before/views" after "$T/px.html"
@@ -61,6 +65,10 @@ case $2 in
   run versions python tests/experience_versions.py "$P/versions.csv"
   run history python tests/history7.py "$V/history"
   for c in mass slot stacks fee;do run "$c" python tests/experience_bounds.py "$V/bounds/$c" "$c";done
+  for kind in plain edit;do run "extended-$kind" python tests/revision_endurance.py "$V/extended-$kind" on "$G" "$kind" 420;done
+  run memory python tests/revision_memory.py
+  run balance python docs/handoff/beta-7/measure.py "$V/suite/fixes/mix/mix.wav"
+  if test -s "$P/balance.txt";then cp "$P/balance.txt" "$V/balance.json";fi
   ;;
  legacy)
   adapt follow -e 's/--switch opening town raid royale/--switch opening town raid royale bridge/' -e 's/^run views python tests\/experience_views.py/run views python tests\/revision_views.py/'

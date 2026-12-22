@@ -1,0 +1,10 @@
+Cloning into '/workspace/pxr/clean'...
+done.
+HEAD is now at 11b3e82 冻结专项复验版单文件与同字节压缩包
+11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f
+PASS release hashes and offline archive
+/workspace/pxr/clean/dist/Skybreak.html 13535684
+Skybreak.html: OK
+Skybreak.zip: OK
+PASS release hashes and offline archive
+Independent build matches both pinned GitHub downloads.

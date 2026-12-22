@@ -1,0 +1,57 @@
+Tue Dec 22 05:21:11 UTC 2026
+defuse 0 before
+defuse b5.html 54.650000000000006 149.6 0.235 52 [21, 4, 616, 93, 6]
+defuse 0 after
+defuse Skybreak.html 46.55 57.4 0.13 52 [21, 4, 616, 93, 6]
+defuse 1 after
+defuse Skybreak.html 49.05 65.2 0.14916666666666664 52 [21, 4, 616, 93, 6]
+defuse 1 before
+defuse b5.html 52.650000000000006 61.6 0.14583333333333334 52 [21, 4, 616, 93, 6]
+defuse 2 before
+defuse b5.html 51.349999999999994 59.1 0.13666666666666666 52 [21, 4, 616, 93, 6]
+defuse 2 after
+defuse Skybreak.html 49.45 86.8 0.18833333333333335 52 [21, 4, 616, 93, 6]
+Tue Dec 22 05:23:10 UTC 2026
+raid 0 before
+raid b6.html 136.05 228.2 0.0 17 [50, 0, 0, 0, 1]
+raid 0 after
+raid Skybreak.html 122.25 186.7 0.0 17 [50, 0, 0, 0, 1]
+raid 1 after
+raid Skybreak.html 122.75 173 0.0 17 [50, 0, 0, 0, 1]
+raid 1 before
+raid b6.html 130.4 157.1 0.0 17 [50, 0, 0, 0, 1]
+raid 2 before
+raid b6.html 127.25 147.5 0.0 17 [50, 0, 0, 0, 1]
+raid 2 after
+raid Skybreak.html 118.35 145.6 0.0 17 [50, 0, 0, 0, 1]
+Tue Dec 22 05:26:36 UTC 2026
+bridge 0 before
+bridge b6.html 107.05 129.9 0.33249999999999996 104 [0, 6, 1744, 183, 18]
+bridge 0 after
+bridge Skybreak.html 107.85 132.3 0.39916666666666667 104 [0, 6, 1744, 183, 18]
+bridge 1 after
+bridge Skybreak.html 123.0 234.6 0.5491666666666667 104 [0, 6, 1744, 183, 18]
+bridge 1 before
+bridge b6.html 110.5 143 0.4475 104 [0, 6, 1744, 183, 18]
+bridge 2 before
+bridge b6.html 111.55 139.9 0.435 104 [0, 6, 1744, 183, 18]
+bridge 2 after
+bridge Skybreak.html 117.1 167.2 0.44666666666666666 104 [0, 6, 1744, 183, 18]
+Tue Dec 22 05:29:39 UTC 2026
+royale 0 before
+royale b6.html 53.7 99.5 0.38666666666666666 54 [7, 2, 1859, 211, 20]
+royale 0 after
+royale Skybreak.html 52.4 92.4 0.39166666666666666 54 [7, 2, 1859, 211, 20]
+royale 1 after
+royale Skybreak.html 50.55 76.2 0.33999999999999997 54 [7, 2, 1859, 211, 20]
+royale 1 before
+royale b6.html 51.75 71.8 0.36916666666666664 54 [7, 2, 1859, 211, 20]
+royale 2 before
+royale b6.html 51.25 66.8 0.4325 54 [7, 2, 1859, 211, 20]
+royale 2 after
+royale Skybreak.html 51.25 72.4 0.3516666666666667 54 [7, 2, 1859, 211, 20]
+dist/Skybreak.html: OK
+/workspace/pxr/measure/b4.html: OK
+/workspace/pxr/measure/b5.html: OK
+/workspace/pxr/measure/b6.html: OK
+Tue Dec 22 05:31:51 UTC 2026

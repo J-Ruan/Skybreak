@@ -1,0 +1,6 @@
+Exceeds budget: town
+97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b | 8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6
+town-0 81.75 106.1 78.75 120.7 first play delta None
+town-1 89.7 125.9 75.8 106.7 first play delta None
+town-2 85.05000000000001 123.2 89.25 171.9 first play delta None
+town 3 -3.67% 13.76% FAIL

@@ -22,6 +22,7 @@ adapt(){
 case $2 in
  focus)
   mkdir "$P"
+  run trials bash tests/revision_trials.sh "$T"
   run probe python docs/handoff/player-experience-revision/probe.py "$G" "$V/probe"
   run ui python -B docs/handoff/player-experience-revision/gate.py ui
   run edges python -B tests/revision_edges.py "$V/edges"

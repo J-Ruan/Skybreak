@@ -101,7 +101,7 @@ const dispatchUI=(()=>{
     const offset=panel==='packUI'?$('.uxScroll').scrollTop:0;
     show('packUI','调整自带物资',
       '<div class="uxLine">'+btn('basicLoad','全部放回')+btn('back','取消')+'</div>'+
-      (o?'<div class="uxItem">'+escapeText(itemLabel(o))+' · '+itemCost(o).toFixed(2)+' kg · 估值 '+itemCost(o,'value')+
+      (o?'<div class="uxItem">'+escapeText(itemLabel(o))+' · '+itemCost(o).toFixed(2)+' kg'+
         btn('toggleLoad',draft.includes(o.pid)?'放回':'选择带入')+(o.mods?btn('trial','试用副本'):'')+'</div>':'')+
       (d.stock.length?'<div class="uxStock">'+d.stock.map((o,i)=>part(itemPicture(o.key)+'<b>'+label(o)+'</b><small>'+(o.locked?'已锁定':draft.includes(o.pid)?'✓ 已选择':'估值 '+itemCost(o,'value'))+'</small>','look'+i,draft.includes(o.pid)?'chosen':'')).join('')+'</div>':'<p>仓库为空，可以免费借用装备。</p>'),
       foot(escapeText(note||error)||('已选 '+items.length+' 件 · 估值 '+estimate(items)+' · '+carryPlan(items).kg.toFixed(2)+' kg'),'applyLoad','确认调整'));

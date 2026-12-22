@@ -1,6 +1,10 @@
 # 《破空行动》项目负责人交接书
 
-**当前任务为玩家体验重构专项修订。** 派发时 review 为 fc32ead，实测游戏 2ce317c。先核对后继提交和远端实包。原四表 141 / 13 / 24，负责人另查出工坊误触、极短屏主卡偏小和物品估值重复。复核 38 组及新增确认，重放 8 个超线批次和 3 种操作退步。检查 52 个窗口、资产、长时运行、玩家盲测和真机证据。未签收，正式版仍为 Beta 2。
+**当前任务为全局美术重构 · 风暴初霁。** 派发时 review 为 197d790，游戏 11b3e82。负责人已复核触控与估值。6 批战斗帧耗、进基地和新档首击仍需退修。七张图是视觉目标，检查实机同机位、自由视角、数据联动、真实动作和保留功能。核查原 178 项、18 项专项、七页逐项比稿、未完成的真机与真人试验。继续七轮规划，未签收，正式版仍为 Beta 2。
+
+[独立评审](../../reports/afterstorm-lead/README.md) · [任务书](../afterstorm/README.md) · [设计](../afterstorm/ART.md) · [性能](../afterstorm/PERFORMANCE.md) · [验收](../afterstorm/TESTS.md) · [交接包](../Skybreak-Afterstorm-Kit.zip)
+
+**玩家体验重构专项修订派发快照。** 派发时 review 为 fc32ead，实测游戏 2ce317c。先核对后继提交和远端实包。原四表 141 / 13 / 24，负责人另查出工坊误触、极短屏主卡偏小和物品估值重复。复核 38 组及新增确认，重放 8 个超线批次和 3 种操作退步。检查 52 个窗口、资产、长时运行、玩家盲测和真机证据。未签收，正式版仍为 Beta 2。
 
 [独立复核](../../reports/player-experience-lead/README.md) · [修订任务书](../player-experience-revision/README.md) · [重点清单](../player-experience-revision/focus.csv) · [测试与签收](../player-experience-revision/TESTS.md) · [交接包](../Skybreak-Player-Experience-Revision-Kit.zip)
 

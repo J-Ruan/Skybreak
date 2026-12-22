@@ -1,6 +1,6 @@
 # 开发交接
 
-当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本次专项修订从已含玩家体验重构候选的 `review` 接续，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
+当前基线为 **Beta 2 经典换弹版**。后续版本尚未发布。本次风暴初霁从已含玩家体验专项修订候选的 `review` 接续，合入 `develop` 任务资料。先看 [协作约定](../../AGENTS.md)、[构建步骤](../development/README.md) 和 [已知问题](../reports/README.md)。
 
 ## 接任项目负责人
 
@@ -8,7 +8,17 @@
 
 接任时先查最新 `review` 和候选报告。下方任务书用于开发执行和评审对照，已有候选时从对应版本继续。
 
-## 当前任务 · 玩家体验重构专项修订
+## 当前任务 · 全局美术重构 · 风暴初霁
+
+[**风暴初霁开发任务书**](afterstorm/README.md) · [交给开发会话](afterstorm/START.txt) · [七张概念图](afterstorm/art/) · [交互原型](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/afterstorm/Skybreak-Afterstorm.html) · [设计说明](afterstorm/DESIGN.md) · [下载完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Afterstorm-Kit.zip)
+
+[七页 PDF](afterstorm/Skybreak-Afterstorm.pdf) · [逐页比稿](afterstorm/ART.md) · [负责人核查](../reports/afterstorm-lead/README.md) · [性能退修](afterstorm/PERFORMANCE.md) · [196 项验收方法](afterstorm/TESTS.md) · [包内校验值](afterstorm/SHA256SUMS)
+
+接续含 197d790 的最新 review，原件 11b3e82。保留七轮规划，先解决两项性能问题，再对照七图完成真实可玩场景和全局界面。只写新报告 docs/reports/afterstorm/，冻结前定向验证，终版同版验收。
+
+交接包 SHA-256　`395b6bbc0b588db4f1f903b41e0cc344319ee636fc83cdaaa5ccb305b62f65f2`
+
+## 上次任务存档 · 玩家体验重构专项修订
 
 [**专项修订任务书**](player-experience-revision/README.md) · [开发执行提示词](player-experience-revision/START.txt) · [修改意见与复现截图](player-experience-revision/FIXES.md) · [独立评审 PDF](player-experience-revision/Review.pdf) · [下载完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Revision-Kit.zip)
 

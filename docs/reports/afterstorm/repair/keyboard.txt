@@ -1,0 +1,14 @@
+Space ['menu', '', '基地\n干员\n军械库\n仓库\n市场\n档案']
+Enter ['menu', 'settings', 'back']
+Escape ['menu', '', 'settings']
+Enter ['menu', '', 'mode-raid']
+ArrowRight ['menu', '', 'mode-team']
+Enter ['menu', '', 'mode-team']
+ArrowRight ['menu', '', 'mode-classic']
+Enter ['menu', '', 'mode-classic']
+['The AudioContext encountered an error from the audio device or the WebAudio renderer.']
+Traceback (most recent call last):
+  File "/workspace/storm/work/tests/keyboard7.py", line 34, in <module>
+    assert js('menuMode')==k
+           ^^^^^^^^^^^^^^^^^
+AssertionError

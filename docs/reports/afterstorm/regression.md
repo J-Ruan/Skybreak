@@ -59,3 +59,12 @@ Linux 容器进程数紧张。性能采集按同一配置串行。重试仅用�
 [演练](drill/actions.json)按实际交互逐人进入靶场并开火，均为临时档、金币 10000、没有正式局登记。八人均各打 7 发。0、1、5 号记录技能使用，2、3、4、6 号只记录 preview。猎鹰没有取得可测距目标，不能宣称本项已经验证其技能命中。[市场与预报](retail/steps.json)的第二条独立路线购买 P90 后金币为 8531，离开检视、档案和出发准备均未生成额外扣费。
 
 [四档图形恢复](restore/result.json)检查首帧、横竖切换、港区、强制丢失恢复和回厅。自动、高画质、超清完成五步，流畅档旋转后浏览器崩溃，[总断言失败](control/restore.txt)。[七个尺寸的短屏取景试验](isolation/headroom/views/flight.json)属于另一个 HTML，不能当作 32820bd3 的无重叠证明。
+
+## 动作、声音与浏览器限制
+
+- [开局](rays/opening.json)、[集镇](rays/town.json)、[港区](rays/raid.json)、[桥面](rays/bridge.json)、[爆破](rays/defuse.json)、[靶场](rays/range.json)、[群岛](rays/royale.json)每处 20,000 支受控射线，按[原断言](../../../tests/revision_rays.py)核对材质相交路径，合计 140,000。它们检验查询，并不等同于真人听辨。[步行、轨迹和薄壁](repair/field/)为脚步任务的单独恢复记录。
+- [混音内核](transfer/transfer.json)在 44.1 和 48 kHz 下以 12 组静态和动态信号对照，最小信噪比 99.04 dB，残差峰值上界 0.00000539。[试听左右与静音](control/balance.txt)另看实际声道。测试信号不混入游戏实录。[12 次返厅](repair/lifetime/lifetime.json)和[36 次堆记录](repair/heap/heap.json)均保留内部音频状态。
+- [左右手命中](repair/targets.txt)、[双指和释放](repair/fingers.txt)、[驾驶退出](repair/drive.txt)、[360×800](paths/360x800/runs.json)、[390×844](paths/390x844/runs.json)均通过。[跨标签占用](repair/lock/bounds.json)第二页在原档占用时失败、释放后成功。
+- [第一次八项启动](ui/status)都在新建浏览器页面时终止。接续版[逐项退出码](repair/status)保留旧命令定位失效的部分。[模式按钮](repair/screens.txt)、[键盘顺序](repair/keyboard.txt)、[布局编辑](repair/options.txt)、[旧场景编号](repair/paths.txt)、[爆破入口](repair/train.txt)未全部通过。新版的爆破和求生须先进入工坊，编号要选择练习并打开指定场景。三张主卡不会通过左右键直接切到工坊或靶场。
+- 本机 Chromium 接近进程配额。计分脚本不合并 GPU 进程。部分功能与媒体脚本合并网络或图形进程，保留同一游戏、图形 API、声音与分辨率设置，详见[入口](../../../tests/storm_run.sh)与[命令记录](runs.tsv)。此类记录只用于操作和诊断。捕获崩溃、操作错误、脚本超时、未完成记录和游戏断言分别保留。
+- [洁净检出](package/revision)中[检查状态](package/status)前五项为 0，包括复建后与 dist 逐字节比较。旧版脚本等待大厅不存在的求生入口，[旧驱动](package/old-driver.txt)超时。适配后的离线拦截路线[首次标签崩溃](package/route.txt)。[旧版直开](package/old-local.txt)与[适配直开](package/local.txt)均在文件导航时被 Chromium 管理策略拒绝。没有绕过策略或把离线域名填成文件直开。

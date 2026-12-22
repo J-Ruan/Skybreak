@@ -14,6 +14,7 @@ def success(key,file):
  return key+' 0' in file.read_text().splitlines()
 if not success('output',R/'suite/status'):
  arm='ui' if success('output',R/'ui/status') else 'repair'
+ if not success('output',R/arm/'status'):arm='repair/recover'
  assert success('output',R/arm/'status')
  sources['output']=R/arm
 if not success('lifetime',R/'suite/status'):

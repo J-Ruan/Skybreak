@@ -14316,8 +14316,16 @@ function resize(){
   bayLight.diagnostics=bayLight.quality();
   rig.setLite(fast);
   rig.scene.environment=fast?null:scene.environment;
-  display.setPixelRatio(min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1));
-  display.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()
+  // The port finishes loading after the first live bay frame. Resizing
+  // the canvas even to the same dimensions discards its presented image.
+  // Commit size and ratio in one operation, only when they actually change.
+  const ratio=min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1);
+  const size=display.getSize(new T.Vector2());
+  if(size.x!==W||size.y!==H||ratio!==display.getPixelRatio()||
+     cv.width!==floor(W*ratio)||cv.height!==floor(H*ratio)){
+    display.setDrawingBufferSize(W,H,ratio)
+  }
+  camera.aspect=W/H;camera.updateProjectionMatrix()
 }
 // Let dispatch, resize and painting run between large independent build phases.
 // Preparation remains a single awaited transaction. Gameplay only sees a live scene.
@@ -20041,6 +20049,92 @@ function makeHangar(){
     });
     return actor
   }
+  // Only baked, opaque hangar meshes can be reused. Keep the sky, lights,
+  // transparent details, contact shadows and the entire operator live.
+  const solids=bay.children.filter(o=>o===aircraft||o.isMesh&&o!==haze&&o.material?.depthWrite&&!o.material.transparent);
+  const overlays=bay.children.filter(o=>!o.isLight&&!solids.includes(o));
+  // Two RGBA8 + depth24 targets. Cap scratch storage at ~32 MiB
+  // and use the original direct pass for mirrors or multisampling.
+  const maxCachePixels=2*1024*1024;
+  let cache,previous,unsupported=false;
+  function release(){
+    if(!cache)return;
+    const {gl}=cache;
+    for(const {buffer,color,depth} of cache.pair){
+      if(buffer)gl.deleteFramebuffer(buffer);
+      if(color)gl.deleteRenderbuffer(color);
+      if(depth)gl.deleteRenderbuffer(depth)
+    }
+    cache=previous=null
+  }
+  cv.addEventListener('webglcontextrestored',()=>{cache=previous=null;unsupported=false});
+  function allocate(gl,w,h){
+    let complete=true;
+    function layer(){
+      const buffer=gl.createFramebuffer();
+      if(!buffer){complete=false;return {}}
+      gl.bindFramebuffer(gl.FRAMEBUFFER,buffer);
+      function attach(format,point){
+        const b=gl.createRenderbuffer();
+        if(!b){complete=false;return null}
+        gl.bindRenderbuffer(gl.RENDERBUFFER,b);
+        gl.renderbufferStorage(gl.RENDERBUFFER,format,w,h);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER,point,gl.RENDERBUFFER,b);
+        return b
+      }
+      const color=attach(gl.RGBA8,gl.COLOR_ATTACHMENT0);
+      const depth=attach(gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT);
+      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)complete=false;
+      return {buffer,color,depth}
+    }
+    cache={gl,w,h,pair:[layer(),layer()]};
+    gl.bindRenderbuffer(gl.RENDERBUFFER,null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    if(!complete){unsupported=true;release()}
+  }
+  function drawBay(glossy){
+    const gl=display.getContext();
+    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+
+    if(cache&&(gl!==cache.gl||glossy||cache.w!==w||cache.h!==h))release();
+    const direct=()=>{display.clear();display.render(bay,cam)};
+    if(glossy||unsupported||!gl.blitFramebuffer||gl.getContextAttributes()?.antialias||!w||!h||w*h>maxCachePixels)return direct();
+    // The framing accounts for muzzle overhang. Even a subpixel shift or
+    // change in perspective must invalidate the depth and colour together.
+    cam.updateMatrixWorld();
+    const signature=[w,h,...cam.matrixWorldInverse.elements,...cam.projectionMatrix.elements].join();
+    if(previous!==signature){previous=signature;return direct()}
+    if(!cache)allocate(gl,w,h);
+    if(!cache)return direct();
+    const [back,out]=cache.pair,background=bay.background;
+    function copy(from,to,mask){
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER,from);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,to);
+      gl.blitFramebuffer(0,0,w,h,0,0,w,h,mask,gl.NEAREST)
+    }
+    try{
+      if(cache.signature!==signature){
+        gl.bindFramebuffer(gl.FRAMEBUFFER,back.buffer);
+        for(const o of overlays)o.visible=false;
+        actor.visible=false;
+        display.clear();display.render(bay,cam);
+        for(const o of overlays)o.visible=true;
+        actor.visible=true;
+        cache.signature=signature
+      }
+      copy(back.buffer,out.buffer,gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,out.buffer);
+      bay.background=null;
+      for(const o of solids)o.visible=false;
+      display.render(bay,cam);
+      copy(out.buffer,null,gl.COLOR_BUFFER_BIT)
+    }finally{
+      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+      bay.background=background;actor.visible=true;
+      for(const o of solids)o.visible=true;
+      for(const o of overlays)o.visible=true
+    }
+  }
   function paint(t,yaw,zoom,inspect,depart){
     const ratio=W/H,portrait=ratio<.9,focus=clamp((zoom-1)/.76);
     zoom=min(1,zoom);
@@ -20078,7 +20172,7 @@ function makeHangar(){
       wet.value=target.texture
     }
     floorMesh.material=glossy?polished:dry;
-    display.clear();display.render(bay,cam)
+    drawBay(glossy)
   }
   function pick(x,y){
     ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam);
@@ -20090,7 +20184,7 @@ function makeHangar(){
     for(let n=hit.object;n;n=n.parent)if(n===actor.userData.hold.copy)return 'weapon';
     return 'armor'
   }
-  return {show,paint,pick,get actor(){return actor},bay,cam}
+  return {show,paint,pick,release,get actor(){return actor},bay,cam}
 }
 
 </script>
@@ -20489,6 +20583,7 @@ const lobby=(()=>{
   });
   window.addEventListener('storage',e=>{if(e.key==='skybreak.manifest.3')refresh=true});
   async function depart(mode,opts){
+    hangar?.release();
     Sound.hush();
     if(!hangar||pref.reduced||low||!front.classList.contains('live'))return;
     const d=manifest.data,load=opts.load||[],gun=load.find(o=>o.mods),id=mode==='team'?teamChoice:gun?def(gun).gun:opts.id!=null&&mode==='range'?opts.id:primaryGun();

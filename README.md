@@ -2,9 +2,11 @@
 
 **玩家体验重构 · 专项修订，评审候选，未签收**
 
-[试玩 ZIP](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/src) · [校验值](https://github.com/J-Ruan/test1/blob/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/SHA256SUMS) · [复验记录](docs/reports/player-experience-revision/) · [八段有声实录](docs/reports/player-experience-revision/film/)
+[试玩 ZIP](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip) · [单文件 HTML](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/src) · [校验值](https://github.com/J-Ruan/test1/blob/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/SHA256SUMS) · [复验记录](docs/reports/player-experience-revision/)
 
 版本 `11b3e82`。解压后打开 Skybreak.html。先在匿名档试用。保留了实时基地并优化固定机位布景，修补创意工坊误触、短屏主卡热区与物资估值。
+
+[前后图与八段有声实录](docs/reports/player-experience-revision/film.md) · [178 项开发自测](docs/reports/player-experience-revision/checklist.csv) · [性能与缺口](docs/reports/player-experience-revision/performance.md)。141 项通过，13 项失败，24 项待补验。
 
 
 

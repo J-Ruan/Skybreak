@@ -2,6 +2,17 @@
 
 **评审候选，未签收。** 冻结游戏为 [11b3e82](https://github.com/J-Ruan/test1/commit/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f)。[试玩 ZIP](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip) · [HTML](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.html) · [双包校验](../../../dist/SHA256SUMS)
 
+**开发自测 141 项通过、13 项失败、24 项待补验。** 13 个失败行对应不同阶段的帧耗与启动门槛。38 组实测中有 6 组独立超线。没有真人答卷，设备测试与断网直开仍待补。负责人复测栏未签署。
+
+|验收表|通过|失败|待补验|
+|---|---:|---:|---:|
+|B7|65|3|6|
+|B7R|18|4|6|
+|B7F|22|4|6|
+|UX|36|2|6|
+
+[已填 178 项](checklist.csv) · [39 项重点复验](focus.csv) · [视频和前后图](film.md) · [性能失败明细](performance.md) · [证据及反例审计](audit/) · [源码](../../../src/)
+
 ## 三条试玩路线
 
 1. 新档点「进入游戏」，选择黑潮撤离，依次点「准备出发」「免费出发」。进入实战，按 B 开关背包。返厅选择经典五波，再切回黑潮立即点准备。试练习时先选练习局，再指定场景。免费正式局仍按正式规则结算。

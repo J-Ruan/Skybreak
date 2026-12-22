@@ -6,6 +6,8 @@
 
 版本 `11b3e82`。解压后打开 Skybreak.html。先在匿名档试用。保留了实时基地并优化固定机位布景，修补创意工坊误触、短屏主卡热区与物资估值。
 
+[前后图与八段有声实录](player-experience-revision/film.md) · [178 项开发自测](player-experience-revision/checklist.csv) · [性能与缺口](player-experience-revision/performance.md)。141 项通过，13 项失败，24 项待补验。
+
 
 
 **玩家体验重构 · 专项修订首包，评审候选，未签收**

@@ -158,6 +158,7 @@ const lobby=(()=>{
   });
   window.addEventListener('storage',e=>{if(e.key==='skybreak.manifest.3')refresh=true});
   async function depart(mode,opts){
+    hangar?.release();
     Sound.hush();
     if(!hangar||pref.reduced||low||!front.classList.contains('live'))return;
     const d=manifest.data,load=opts.load||[],gun=load.find(o=>o.mods),id=mode==='team'?teamChoice:gun?def(gun).gun:opts.id!=null&&mode==='range'?opts.id:primaryGun();

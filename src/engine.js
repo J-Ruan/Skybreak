@@ -64,8 +64,16 @@ function resize(){
   bayLight.diagnostics=bayLight.quality();
   rig.setLite(fast);
   rig.scene.environment=fast?null:scene.environment;
-  display.setPixelRatio(min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1));
-  display.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix()
+  // The port finishes loading after the first live bay frame. Resizing
+  // the canvas even to the same dimensions discards its presented image.
+  // Commit size and ratio in one operation, only when they actually change.
+  const ratio=min(pixelTarget,2,sqrt(budget/W/H))*(auto?density:1);
+  const size=display.getSize(new T.Vector2());
+  if(size.x!==W||size.y!==H||ratio!==display.getPixelRatio()||
+     cv.width!==floor(W*ratio)||cv.height!==floor(H*ratio)){
+    display.setDrawingBufferSize(W,H,ratio)
+  }
+  camera.aspect=W/H;camera.updateProjectionMatrix()
 }
 // Let dispatch, resize and painting run between large independent build phases.
 // Preparation remains a single awaited transaction. Gameplay only sees a live scene.

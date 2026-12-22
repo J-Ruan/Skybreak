@@ -181,6 +181,8 @@ function fullscreen(){
 function act(key){
   if(state==='loading')return;
   if(key==='layout'&&panel!=='settings')return;
+  // Start the audio graph on the trusted press below. Keyboard activation
+  // and all non-pointer paths still work without any previous press.
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
@@ -226,6 +228,9 @@ function act(key){
   if(key.startsWith('boost')&&panel==='upgrade'){upgrade(+key.slice(-1));proceed();return}
   Sound.cue('click')
 }
+document.addEventListener('pointerdown',e=>{
+  if(state==='menu'&&!front.inert&&e.target.closest('button[data-do]'))Sound.unlock()
+},{passive:true});
 document.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-do]');if(btn)act(btn.dataset.do)
 });
@@ -476,6 +481,9 @@ function showCover(){
     }
   };
   window.addEventListener('keydown',key,true);
+  // Idle work can synthesise immutable PCM only. The cover never creates
+  // an AudioContext, writes player state or advances game simulation.
+  if(window.requestIdleCallback)requestIdleCallback(()=>Sound.warm());
   button.addEventListener('click',e=>{
     e.stopPropagation();
     if(entering)return;
@@ -483,6 +491,7 @@ function showCover(){
     try{if(!history.state?.skybreak)history.pushState({skybreak:true},'')}catch{}
     button.disabled=true;
     gate.classList.add('leaving');
+    prepareBay().catch(()=>{});portraits.preload(manifest.data.operator);
     Sound.warm();
     requestAnimationFrame(loop);
     setTimeout(()=>{

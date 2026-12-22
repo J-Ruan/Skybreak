@@ -58,14 +58,20 @@
   function* samples(){
     instruments();
     yield;
-    yield* effects()
+    yield* effects();
+    yield;
+    weatherBank()
   }
-  let cursor;
+  let cursor,warming=false;
   function warm(){
-    if(ctx||!window.AudioBuffer)return;
+    if(ctx||warming||!window.AudioBuffer)return;
+    warming=true;
     cursor??=samples();
     const run=()=>{
-      if(!ctx&&!cursor.next().done)setTimeout(run,0)
+      const end=performance.now()+24;
+      while(!ctx&&!cursor.next().done){
+        if(performance.now()>=end){setTimeout(run,0);return}
+      }
     };
     setTimeout(run,0)
   }
@@ -425,6 +431,8 @@
     const vol=gain(fx,0);rev=vol.gain;
     motor=ctx.createOscillator();motor.type='sawtooth';
     motor.connect(filter(vol,'lowpass',240));motor.start();
+  }
+  function weatherBank(){
     let rumble=0;
     make('thunder',2.9,t=>exp(-1.33*t)*((rumble=rumble*.956+random()*.22)+.24*sin(tau*46*t+sin(32*t))));
     make('drop8',.08,t=>exp(-72*t)*random());

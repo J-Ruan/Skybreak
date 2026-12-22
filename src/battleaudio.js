@@ -193,6 +193,11 @@ function battleMixer(engine,reports){
     }
     const src=ctx.createBufferSource(),vol=ctx.createGain();
     const filter=ctx.createBiquadFilter();
+    // Original bank voices are all mono. Keep this chain one channel
+    // until stereo placement, including when an input has just disconnected.
+    for(const node of [filter,vol]){
+      node.channelCount=1;node.channelCountMode='explicit'
+    }
     filter.type='lowpass';filter.Q.value=-1;
     src.buffer=bank[name];src.playbackRate.value=rate;
     src.connect(filter);filter.connect(vol);
@@ -408,12 +413,17 @@ function battleMixer(engine,reports){
     if(!online(ctx)){if(active.size)cut();return}
     retire(ctx.currentTime);
     if(!active.size)return;
-    const ear=listener(),now=ctx.currentTime;
+    let ear;
+    const now=ctx.currentTime;
     let far=3;
     for(const v of active){
       const ev=v.ev;
       if(ev.local)continue;
+      // No param work if the audio clock has not left this render quantum.
+      if(ev.frame===now&&v.lastPoint===now)continue;
+      v.lastPoint=now;
       if(ev.frame!==now){
+        ear??=listener();
         ev.frame=now;
         if(ev.route.rev!==navVersion||ev.route.time<=s.time-.06&&
            (ev.source.distanceToSquared(ear.at)<900||far-->0))ev.route=path(ev,ear);

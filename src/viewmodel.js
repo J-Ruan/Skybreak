@@ -54,7 +54,9 @@ window.createRig = function createRig(){
       clipMatrix.multiplyMatrices(cam.matrixWorldInverse,node.matrixWorld).premultiply(cam.projectionMatrix);
       clipVolume.setFromProjectionMatrix(clipMatrix);
       // Faces are rigid in this space. Test geometric planes only, never
-      // shading normals. Retain silhouettes, degenerate faces and ties.
+      // shading normals. Work in metres here: a half millimetre guard
+      // encloses transform roundoff even at the rig's six metre far clip.
+      // Keep silhouettes, degenerate faces and ties.
       toLocal.copy(node.matrixWorld).invert();
       localEye.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(toLocal);
       const {x,y,z}=localEye,src=original.array,dst=filtered.array;
@@ -63,7 +65,7 @@ window.createRig = function createRig(){
         if(!clipVolume.intersectsBox(blocks[i]))continue;
         const stop=min(src.length,(i+1)*size);
         for(let j=i*size,k=i*64;j<stop;j+=3,k+=4){
-          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.05)continue;
+          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.0005)continue;
           for(let m=j;m<j+3;m++,count++){
             if(dst[count]===src[m])continue;
             lo=min(lo,count);hi=count+1;dst[count]=src[m]

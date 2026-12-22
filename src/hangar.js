@@ -275,7 +275,10 @@ function makeHangar(){
     // change in perspective must invalidate the depth and colour together.
     cam.updateMatrixWorld();
     const signature=[w,h,...cam.matrixWorldInverse.elements,...cam.projectionMatrix.elements].join();
-    if(previous!==signature){previous=signature;return direct()}
+    // Populate both surfaces on first paint to avoid a second cold deck
+    // in the input window. During camera travel retain the direct path.
+    if(previous&&previous!==signature){previous=signature;return direct()}
+    previous=signature;
     if(!cache)allocate(gl,w,h);
     if(!cache)return direct();
     const [back,out]=cache.pair,background=bay.background;

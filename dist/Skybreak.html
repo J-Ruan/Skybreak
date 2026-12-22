@@ -1834,6 +1834,11 @@ function battleMixer(engine,reports){
     }
     const src=ctx.createBufferSource(),vol=ctx.createGain();
     const filter=ctx.createBiquadFilter();
+    // Original bank voices are all mono. Keep this chain one channel
+    // until stereo placement, including when an input has just disconnected.
+    for(const node of [filter,vol]){
+      node.channelCount=1;node.channelCountMode='explicit'
+    }
     filter.type='lowpass';filter.Q.value=-1;
     src.buffer=bank[name];src.playbackRate.value=rate;
     src.connect(filter);filter.connect(vol);
@@ -2049,12 +2054,17 @@ function battleMixer(engine,reports){
     if(!online(ctx)){if(active.size)cut();return}
     retire(ctx.currentTime);
     if(!active.size)return;
-    const ear=listener(),now=ctx.currentTime;
+    let ear;
+    const now=ctx.currentTime;
     let far=3;
     for(const v of active){
       const ev=v.ev;
       if(ev.local)continue;
+      // No param work if the audio clock has not left this render quantum.
+      if(ev.frame===now&&v.lastPoint===now)continue;
+      v.lastPoint=now;
       if(ev.frame!==now){
+        ear??=listener();
         ev.frame=now;
         if(ev.route.rev!==navVersion||ev.route.time<=s.time-.06&&
            (ev.source.distanceToSquared(ear.at)<900||far-->0))ev.route=path(ev,ear);
@@ -2139,14 +2149,20 @@ function battleMixer(engine,reports){
   function* samples(){
     instruments();
     yield;
-    yield* effects()
+    yield* effects();
+    yield;
+    weatherBank()
   }
-  let cursor;
+  let cursor,warming=false;
   function warm(){
-    if(ctx||!window.AudioBuffer)return;
+    if(ctx||warming||!window.AudioBuffer)return;
+    warming=true;
     cursor??=samples();
     const run=()=>{
-      if(!ctx&&!cursor.next().done)setTimeout(run,0)
+      const end=performance.now()+24;
+      while(!ctx&&!cursor.next().done){
+        if(performance.now()>=end){setTimeout(run,0);return}
+      }
     };
     setTimeout(run,0)
   }
@@ -2506,6 +2522,8 @@ function battleMixer(engine,reports){
     const vol=gain(fx,0);rev=vol.gain;
     motor=ctx.createOscillator();motor.type='sawtooth';
     motor.connect(filter(vol,'lowpass',240));motor.start();
+  }
+  function weatherBank(){
     let rumble=0;
     make('thunder',2.9,t=>exp(-1.33*t)*((rumble=rumble*.956+random()*.22)+.24*sin(tau*46*t+sin(32*t))));
     make('drop8',.08,t=>exp(-72*t)*random());
@@ -4655,7 +4673,9 @@ window.createRig = function createRig(){
       clipMatrix.multiplyMatrices(cam.matrixWorldInverse,node.matrixWorld).premultiply(cam.projectionMatrix);
       clipVolume.setFromProjectionMatrix(clipMatrix);
       // Faces are rigid in this space. Test geometric planes only, never
-      // shading normals. Retain silhouettes, degenerate faces and ties.
+      // shading normals. Work in metres here: a half millimetre guard
+      // encloses transform roundoff even at the rig's six metre far clip.
+      // Keep silhouettes, degenerate faces and ties.
       toLocal.copy(node.matrixWorld).invert();
       localEye.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(toLocal);
       const {x,y,z}=localEye,src=original.array,dst=filtered.array;
@@ -4664,7 +4684,7 @@ window.createRig = function createRig(){
         if(!clipVolume.intersectsBox(blocks[i]))continue;
         const stop=min(src.length,(i+1)*size);
         for(let j=i*size,k=i*64;j<stop;j+=3,k+=4){
-          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.05)continue;
+          if(planes[k]*x+planes[k+1]*y+planes[k+2]*z+planes[k+3]<-.0005)continue;
           for(let m=j;m<j+3;m++,count++){
             if(dst[count]===src[m])continue;
             lo=min(lo,count);hi=count+1;dst[count]=src[m]
@@ -14329,7 +14349,13 @@ function resize(){
 }
 // Let dispatch, resize and painting run between large independent build phases.
 // Preparation remains a single awaited transaction. Gameplay only sees a live scene.
-const yieldBuild=()=>window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0));
+function yieldBuild(){
+  // A pending input wins over speculative world construction. Never queue
+  // multiple builds and do not depend on idle callbacks during deployment.
+  if(bayLight&&rig&&state==='menu'&&window.requestIdleCallback)
+    return new Promise(done=>requestIdleCallback(done,{timeout:100}));
+  return window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0))
+}
 // Only lighting, the renderer and shared weapon models belong on the
 // first frame's critical path. The port is not part of the hangar scene.
 let bayLight,bayPromise;
@@ -20103,7 +20129,10 @@ function makeHangar(){
     // change in perspective must invalidate the depth and colour together.
     cam.updateMatrixWorld();
     const signature=[w,h,...cam.matrixWorldInverse.elements,...cam.projectionMatrix.elements].join();
-    if(previous!==signature){previous=signature;return direct()}
+    // Populate both surfaces on first paint to avoid a second cold deck
+    // in the input window. During camera travel retain the direct path.
+    if(previous&&previous!==signature){previous=signature;return direct()}
+    previous=signature;
     if(!cache)allocate(gl,w,h);
     if(!cache)return direct();
     const [back,out]=cache.pair,background=bay.background;
@@ -20499,9 +20528,8 @@ const lobby=(()=>{
       const d=manifest.data,{list,id,cfg}=selected();
       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
       hangar.show(d.operator,id,cfg,list);
-      // Separate first mesh construction from first shader compilation.
-      // Keep the cover state until the real bay has been drawn.
-      if(cold||portraits.pending.size)return;
+      // Submit the first fully textured frame as soon as the entrance is available.
+      if(portraits.pending.size)return;
       const speed=pref.reduced?1:1-exp(-10*dt);
       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
@@ -20510,12 +20538,15 @@ const lobby=(()=>{
       front.classList.add('live');
       // Let the compositor present the actual character first. The same
       // promise is awaited if a player deploys during background loading.
-      if(!warming&&!live){
+      // Measure idle time from actual GPU progress, not submission.
+      if(!warming&&!live&&!cold){
         warming=true;
-        const warm=()=>{if(state==='menu'&&!modal.open&&!$('#rack').open)
+        const warm=()=>{if(state==='menu'&&(!modal.open||panel==='outfit')&&!$('#rack').open)
           prepare().catch(e=>{console.warn(e);error='战区载入失败';update()});
           else warming=false};
-        if(window.requestIdleCallback)requestIdleCallback(warm);else requestAnimationFrame(warm)
+        // A short idle window buys the first gesture priority; the launch
+        // path can start the identical promise at any time.
+        if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:500});else setTimeout(warm,0)
       }
       if(now>cool&&cool&& !pref.mute){Sound.cue('dock');Sound.speak(8);cool=now+38000}
     }catch(e){console.warn(e);error='机库渲染中止 · 请刷新';update()}
@@ -25763,6 +25794,8 @@ function fullscreen(){
 function act(key){
   if(state==='loading')return;
   if(key==='layout'&&panel!=='settings')return;
+  // Start the audio graph on the trusted press below. Keyboard activation
+  // and all non-pointer paths still work without any previous press.
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
@@ -25808,6 +25841,9 @@ function act(key){
   if(key.startsWith('boost')&&panel==='upgrade'){upgrade(+key.slice(-1));proceed();return}
   Sound.cue('click')
 }
+document.addEventListener('pointerdown',e=>{
+  if(state==='menu'&&!front.inert&&e.target.closest('button[data-do]'))Sound.unlock()
+},{passive:true});
 document.addEventListener('click',e=>{
   const btn=e.target.closest('button[data-do]');if(btn)act(btn.dataset.do)
 });
@@ -26058,6 +26094,9 @@ function showCover(){
     }
   };
   window.addEventListener('keydown',key,true);
+  // Idle work can synthesise immutable PCM only. The cover never creates
+  // an AudioContext, writes player state or advances game simulation.
+  if(window.requestIdleCallback)requestIdleCallback(()=>Sound.warm());
   button.addEventListener('click',e=>{
     e.stopPropagation();
     if(entering)return;
@@ -26065,6 +26104,7 @@ function showCover(){
     try{if(!history.state?.skybreak)history.pushState({skybreak:true},'')}catch{}
     button.disabled=true;
     gate.classList.add('leaving');
+    prepareBay().catch(()=>{});portraits.preload(manifest.data.operator);
     Sound.warm();
     requestAnimationFrame(loop);
     setTimeout(()=>{

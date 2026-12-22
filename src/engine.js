@@ -77,7 +77,13 @@ function resize(){
 }
 // Let dispatch, resize and painting run between large independent build phases.
 // Preparation remains a single awaited transaction. Gameplay only sees a live scene.
-const yieldBuild=()=>window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0));
+function yieldBuild(){
+  // A pending input wins over speculative world construction. Never queue
+  // multiple builds and do not depend on idle callbacks during deployment.
+  if(bayLight&&rig&&state==='menu'&&window.requestIdleCallback)
+    return new Promise(done=>requestIdleCallback(done,{timeout:100}));
+  return window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0))
+}
 // Only lighting, the renderer and shared weapon models belong on the
 // first frame's critical path. The port is not part of the hangar scene.
 let bayLight,bayPromise;

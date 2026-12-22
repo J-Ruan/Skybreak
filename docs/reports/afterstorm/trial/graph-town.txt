@@ -1,0 +1,12 @@
+town 0 before
+town Skybreak.html 68.55 85.9 0.26083333333333336 52 [21, 2, 1767, 216, 22]
+town 0 after
+town Skybreak.html 79.65 106 1.1458333333333333 52 [21, 2, 1767, 216, 22]
+town 1 after
+town Skybreak.html 78.30000000000001 98.8 1.1916666666666667 52 [21, 2, 1767, 216, 22]
+town 1 before
+town Skybreak.html 68.65 87.7 0.25916666666666666 52 [21, 2, 1767, 216, 22]
+town 2 before
+town Skybreak.html 73.55 94.3 0.29750000000000004 52 [21, 2, 1767, 216, 22]
+town 2 after
+town Skybreak.html 77.5 98.3 1.1966666666666665 52 [21, 2, 1767, 216, 22]

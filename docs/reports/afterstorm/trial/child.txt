@@ -1,0 +1,5 @@
+01 7394.5999999940395 {'gl': 0, 'calls': 79, 'triangles': 119610}
+07 10682.40000000596 {'gl': 0, 'calls': 24, 'triangles': 65410}
+[['CANVAS', 'world', '', 'rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box'], ['DIALOG', 'modal', '', 'rgba(0, 0, 0, 0) linear-gradient(0deg, rgba(5, 21, 36, 0.573), rgba(0, 0, 0, 0) 65%) repea'], ['DIV', '', 'briefArt', 'rgba(0, 0, 0, 0) linear-gradient(90deg, rgba(2, 19, 33, 0.91), rgba(2, 19, 33, 0.44) 61%, '], ['P', '', '', 'rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box']]
+[['DIV', 'briefArt', 0, 88, 'none'], ['H2', '', 132, 57, 'none'], ['DIV', 'uxScroll', 189, 262, 'none'], ['FOOTER', '', 450, 117, 'none']]
+[]

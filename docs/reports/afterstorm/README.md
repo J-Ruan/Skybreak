@@ -1,5 +1,15 @@
 # 风暴初霁 · 评审候选，未签收
 
+## 七页冻结包
+
+[游戏 b912ef1b](https://github.com/J-Ruan/test1/tree/b912ef1be3479f0553952b4a008d129f021ebe0d)　[下载 ZIP](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.zip)　[下载 HTML](https://github.com/J-Ruan/test1/raw/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/Skybreak.html)　[校验值](https://github.com/J-Ruan/test1/blob/b912ef1be3479f0553952b4a008d129f021ebe0d/dist/SHA256SUMS)　[开发试验与反例](trial/)　[运行索引](runs.tsv)
+
+- 从橙色「进入游戏」开始，用手指转动干员，进入干员页检视，再到军械库切换主枪、旋转和缩放。
+- 用临时档打开市场，预览枪械后取消，购买一份医疗品，再到仓库核对。打开档案，依次查看六章桌面线索。
+- 选黑潮撤离，点准备出发，改为练习局，展开指定场景，填 73，切换晴天与夜间雷暴，观察港口和预报，再出发开火。正式局会按正常规则结算，请先备份存档。
+
+冻结只锁定受测字节。首包、开发试验与冻结验收分列。实体设备与真人仍须独立复核。需要回退时先导出存档，另取[前版原件](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip)，不要混用两个页面同时写档。
+
 ## 首包
 
 固定游戏 [fc0a9898](https://github.com/J-Ruan/test1/tree/fc0a98980dd4cae3a645e040171c4c424edc58ad)　[ZIP](https://github.com/J-Ruan/test1/raw/fc0a98980dd4cae3a645e040171c4c424edc58ad/dist/Skybreak.zip)　[HTML](https://github.com/J-Ruan/test1/raw/fc0a98980dd4cae3a645e040171c4c424edc58ad/dist/Skybreak.html)　[校验](https://github.com/J-Ruan/test1/blob/fc0a98980dd4cae3a645e040171c4c424edc58ad/dist/SHA256SUMS)

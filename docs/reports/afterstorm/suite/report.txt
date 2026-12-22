@@ -1,0 +1,24 @@
+python tests/report6.py docs/reports/afterstorm/suite dist/Skybreak.html 
+player 216 102
+friend 189 99
+enemy 189 99
+11 12 22.27
+13 14 35.54
+15 17 34.985
+18 19 4.015
+20 21 9.994
+22 23 28.458
+Traceback (most recent call last):
+  File "/workspace/storm/work/tests/report6.py", line 56, in <module>
+    d=load('output/'+key);v=d['levels'];st=d.get('stats',{})
+      ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/storm/work/tests/report6.py", line 7, in load
+    d=json.loads((root/(key+'.json')).read_text())
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'docs/reports/afterstorm/suite/output/default.json'

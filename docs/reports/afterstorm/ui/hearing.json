@@ -1,0 +1,165 @@
+{
+ "html": "dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0",
+ "cases": [
+  {
+   "actor": 31,
+   "x": -1.9,
+   "rain": 0,
+   "gap": -0.1,
+   "d": 12.9,
+   "heard": [
+    [
+     1,
+     "step",
+     [
+      -0.0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "expected": true,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": -1.9,
+   "rain": 0,
+   "gap": 0,
+   "d": 13,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": -1.9,
+   "rain": 0,
+   "gap": 0.1,
+   "d": 13.1,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": -1.9,
+   "rain": 1,
+   "gap": -0.1,
+   "d": 7.7,
+   "heard": [
+    [
+     4,
+     "step",
+     [
+      -0.0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "expected": true,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": -1.9,
+   "rain": 1,
+   "gap": 0,
+   "d": 7.8,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": -1.9,
+   "rain": 1,
+   "gap": 0.1,
+   "d": 7.8999999999999995,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": 1.9,
+   "rain": 0,
+   "gap": -0.1,
+   "d": 12.9,
+   "heard": [
+    [
+     7,
+     "step",
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "expected": true,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": 1.9,
+   "rain": 0,
+   "gap": 0,
+   "d": 13,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": 1.9,
+   "rain": 0,
+   "gap": 0.1,
+   "d": 13.1,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": 1.9,
+   "rain": 1,
+   "gap": -0.1,
+   "d": 7.7,
+   "heard": [
+    [
+     10,
+     "step",
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "expected": true,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": 1.9,
+   "rain": 1,
+   "gap": 0,
+   "d": 7.8,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  },
+  {
+   "actor": 31,
+   "x": 1.9,
+   "rain": 1,
+   "gap": 0.1,
+   "d": 7.8999999999999995,
+   "heard": [],
+   "expected": false,
+   "focus": null
+  }
+ ]
+}

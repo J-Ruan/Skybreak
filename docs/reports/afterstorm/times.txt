@@ -471,3 +471,25 @@ nr_throttled 261326
 throttled_usec 16262426765
 nr_bursts 0
 burst_usec 0
+Tue Dec 22 20:36:41 UTC 2026
+ui-run
+usage_usec 426112544071
+user_usec 364040150191
+system_usec 62072393880
+nice_usec 22789908
+nr_periods 1819648
+nr_throttled 261466
+throttled_usec 16264181366
+nr_bursts 0
+burst_usec 0
+Tue Dec 22 20:44:32 UTC 2026
+pixel
+usage_usec 426806827927
+user_usec 364554030339
+system_usec 62252797588
+nice_usec 22789908
+nr_periods 1824347
+nr_throttled 261473
+throttled_usec 16264287878
+nr_bursts 0
+burst_usec 0

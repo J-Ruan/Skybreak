@@ -1,0 +1,14 @@
+--- a/src/range.js
++++ b/src/range.js
+@@ -96,6 +96,11 @@
+   blocks.forEach(([x,y,z,w,h,d,tint],i)=>{
+     batch.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));batch.setColorAt(i,new T.Color(tint))
+   });sc.add(batch);
++  const occluder=new T.InstancedMesh(cube,new T.MeshBasicMaterial({colorWrite:false}),0);
++  occluder.instanceMatrix=batch.instanceMatrix;
++  occluder.count=batch.count;
++  occluder.renderOrder=-4;
++  sc.add(occluder);
+   const screen=new T.Mesh(cube,new T.MeshStandardMaterial());sc.add(screen);
+   const barrier={x:0,z:6,w:1.25,d:.1,lo:0,h:2.2,off:true};boxes.push(barrier);
+   const targets=[];

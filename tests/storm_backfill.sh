@@ -18,6 +18,21 @@ for wh in 360x800 390x844; do
  job "$wh" python tests/experience_paths.py "$p" "$wh" touch "$G"
 done
 job twins python tests/storm_twins.py "$R/repair/twins" "$T/download.html"
+job footsteps python tests/field6.py "$R/repair/field" walk trajectory thin
+for tag in live lifetime heap unlock;do
+ if grep -q "^$tag [1-9]" "$R/suite/status" || { [[ "$tag" == heap ]] && grep -q '"state": "suspended"' "$R/suite/heap/heap.json"; };then
+  case $tag in
+   live) job live python tests/twins6.py "$R/repair/live" --live ;;
+   lifetime) job lifetime python tests/lifetime6.py "$R/repair/lifetime" ;;
+   heap) job heap python tests/heap6.py "$R/repair/heap" ;;
+   unlock) job unlock python tests/warm6.py "$R/repair/unlock" ;;
+  esac
+ fi
+done
+if ! grep -q '^output 0' "$R/ui/status";then
+ job output python tests/output6.py "$R/repair/output"
+fi
+job tables python tests/storm_audio_report.py
 job bounds python tests/storm_lasttab.py "$R/repair/lock"
 test ! -e "$R/heap/plain/heap.json"
 mv "$R/heap/plain" "$T/failed-plain"

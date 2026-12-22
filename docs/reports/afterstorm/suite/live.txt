@@ -1,0 +1,18 @@
+python tests/twins6.py docs/reports/afterstorm/suite/live --live 
+audio 9a15892cb3a0b9e03cbb4659315ec7bc82c9686888936524b835c7f2eaf4a5ad {'worklet': True, 'dispatched': 0, 'state': 'suspended', 'clock': 0, 'live': 0, 'peak': 0, 'paths': 0, 'life': {'created': 0, 'ended': 0, 'retired': 0, 'cut': 0, 'panSaved': 0, 'queries': 0}, 'cache': 0, 'queued': 0, 'radio': None, 'skipped': {}, 'pending': 0, 'buffers': 111}
+['The AudioContext encountered an error from the audio device or the WebAudio renderer.']
+Traceback (most recent call last):
+  File "/workspace/storm/work/tests/twins6.py", line 15, in <module>
+    with session() as (page,js):
+         ^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/workspace/storm/work/tests/listen6.py", line 12, in session
+    with rig(size,auto=False,source=source) as (page,js,_):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/workspace/storm/work/tests/rig8.py", line 37, in rig
+    assert not errors,errors[:3]
+           ^^^^^^^^^^
+AssertionError: ['The AudioContext encountered an error from the audio device or the WebAudio renderer.']

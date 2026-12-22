@@ -1,0 +1,25 @@
+python tests/bounds5.py docs/reports/afterstorm/suite/maps/bounds 
+blind {'a': {'plan': [[-244, 0, -56], [10, 0, 78], [-198, 0, -18], [34, 0, 96], [272, 0, 56], [40, 0, 48], [106, 0, 26], [18, 0, 98], [106, 0, 80], [32, 0
+mutual [{'seed': 73, 'cross': False, 'wall': False, 'kept': True, 'one': True, 'two': False, 'ahead': 'area0/room0/L1/0', 'behind': 'area0/room0/L1/1', 're
+car [{'weather': 0, 'mid': [198.3538199999996, 12], 'locked': True, 'hp': 135, 'end': 137.45619119999753, 'foot': {'x': 124.06671647417248, 'y': 0, 'z':
+evidence {'start': '银线救援 L1', 'full': '背包已满 · 可直接交换', 'owned': True, 'success': True, 'exit': 'A 货运通道 L1', 'drop': True, 'found': '银线救援 L1', 'left': False, '
+ledger [{'why': '撤离成功', 'before': [2, 10000, 60, 0, 0, False, 0], 'at': [3, 9790, 59, 0, 0, True, 0], 'after': [4, 9790, 60, 2, 0, False, 1], 'repeat': [4,
+Traceback (most recent call last):
+  File "/workspace/storm/work/tests/bounds5.py", line 123, in <module>
+    tab=t.context.new_page();tab.route('https://storm.test/',lambda r:r.fulfill(content_type='text/html;charset=utf-8',body=(root/'Skybreak.html').read_bytes()))
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 14531, in new_page
+    return mapping.from_impl(self._sync(self._impl_obj.new_page()))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_browser_context.py", line 347, in new_page
+    return from_channel(await self._channel.send("newPage", None))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserContext.new_page: Target crashed 

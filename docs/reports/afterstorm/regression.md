@@ -1,0 +1,45 @@
+# 冻结包回归与断点
+
+[完整游戏指纹](suite/game.txt) · [交接树与历史校准](lineage.txt) · [运行索引](runs.tsv) · [入口原测](status) · [性能门槛](performance.md) · [资源](memory.md)
+
+数据来自游戏 32820bd31eccc39fd6a4dd654d34a6e83dbf68fa。以前版本的探针、机位、时间线和首包按各自 HTML 单独识别。[版本核验程序](../../../tests/storm_lineage.py)逐文件比对上轮留存的历史反例及原提交对象。未把这些反例算作本轮实测。各批外层脚本的退出码仅表示调度状态。看项目结果时以内部状态、断言和原件为准。
+
+## 入口和资产
+
+- [三个新档](logs/first.txt)从可操作大厅经两次主动操作进入黑潮、经典或团队，再各开一枪，币余额均为 10000。早期 [切片](early/slice/flight.json)只用来展示首次交付范围。
+- [工坊与五点](probe/probe.json)和[断点](edges/edges.json)通过。触控游戏路径与[鼠标](mouse/runs.json)、[键盘](keyboard/runs.json)均保存逐局报告及资产差分。360×800 [初次崩溃](logs/touch-360x800.txt)，390×844 [初次线程不足](logs/touch-390x844.txt)。模拟触控不计实体设备。
+- [两件混合带入](risk/ledger.json)和[旧临时档升级](upgrade/ledger.json)实际购买 73 发重型弹和饮料。两项分别显示 584、130，合计 714，未投保实扣保费 0，练习不消耗，正式放弃后重开余额 9123。[最初两瓶同名场景](logs/upgrade.txt)保存截图时无法创建线程，升级场景已有完整事件。[两件批售](stock/report.json)各 78，到账 156，重开 9862。
+- [存档守卫](suite/archive/log/guard4.txt)、[八人资产](suite/archive/log/assets4.txt)、[从旧档导入、重开、收据重放和缩放](suite/archive/log/test_upgrade_b15.txt)均完成。测试均为临时档。
+- [原封面](suite/archive/log/intro4.txt)、[屏幕受击方向](suite/archive/log/directions.txt)、[15 枪开火](suite/archive/log/firecheck.txt)、[战报统计](suite/archive/log/feedback_checks.txt)、[掩体](suite/archive/log/feedback_wall.txt)、[无 WebGL 救援](suite/archive/log/feedback_controls.txt)、[手腕与人物动作](suite/archive/log/articulation.txt)通过。[经典换弹比对](suite/archive/log/compare.txt)覆盖 15 枪 × 两配置 × 两种换弹 × 401 点，24,060 个姿态一致。
+
+## 战场
+
+[地图](suite/maps/status.txt) · [港区](suite/port/status.txt) · [爆破](suite/tactics/status.txt) · [规则](suite/fixes/status.txt) · [档案及旧入口](suite/archive/status.txt)
+
+- 爆破[汇总](suite/tactics/log/summary.txt)首段是旧参考，第二段 dc87473d 才是本版。五组靶场损血 0、0、1、2、4。受控回防 96 局面中，无敌方 48 次解除，交火下 26/48。另存[八场整局](suite/tactics/rounds.json)，这些整局设定 idle，只看规则。主动输入另列。
+- [原边界](suite/fixes/boundary.json)、[回退手枪](suite/fixes/sidearm.json)、[有无遗物卷门](suite/fixes/log/doors.txt)各组断言通过。门各开 24/24。[压力组](suite/fixes/stress.json)含负重消耗、交互与转移。[地图边界](suite/maps/bounds/bounds.json)实测至收据重放，第二页打开时浏览器崩溃，[原错误](suite/maps/log/bounds5.txt)保留。
+- [港区](suite/port/log/port5.txt)、[电力](suite/port/log/power.txt)、[多档天气与表面](suite/port/log/surfaces5.txt)按原命令运行。未减少人数、改变场景或缩短交火。
+
+## 原命令和替代验证的边界
+
+| 失败入口 | 记录与处理 |
+| --- | --- |
+| [active4](suite/tactics/log/active4.txt)、[closing5](suite/fixes/log/closing.txt) | 键盘后触控条隐藏，旧驱动读空坐标。用 active7 和 relay7 先切换触控，再验证接管、背包和指针。原 [edges6](suite/fixes/log/edges.txt) 本次是浏览器崩溃，不能归入选择器错误 |
+| [feedback_edges](suite/archive/log/feedback_edges.txt) | 冻结帧驱动等整个场景构建超时。按真实首屏分别等大厅就绪及战场准备 |
+| [test_entry8](suite/archive/log/test_entry8.txt) | 原断言等六张主卡。现版核三主卡、独立靶场和工坊展开的两种玩法 |
+| [test_game](suite/archive/log/test_game.txt)、[modes](suite/archive/log/modes.txt) | 旧 arcade 和 fight 控件已迁移。保留原脚本错误，另从当前控件进入六模式 |
+| [test_file9](suite/archive/log/test_file9.txt)、[直开](suite/archive/log/local.txt) | 前者无法在主卡直接选择大逃杀，改走工坊并展开练习编号。后者导航即被浏览器策略禁止，不能靠改入口解决 |
+
+## 环境与证据复用
+
+Linux 容器进程数紧张。性能采集按同一配置串行。重试仅用于没有有效结果的功能项，保留初始退出码。功能补采的 [启动器](../../../tests/storm_lean/chromium)把浏览器网络服务与主进程合并，在 Playwright 已有无沙箱标志的环境省去备用进程。FFmpeg 限制滤镜工作线程。不更改 WebGL、音频、画质、玩法、测量阈值或时间源。功能补采的时延与步进时钟不能作为正式计时成绩。
+
+## 声音
+
+[枪声与枪口配件](suite/salvo.txt)、[射线](suite/rays.txt)、[事件](suite/events.txt)、[连续性](suite/continuity.txt)和[焦点与重叠](suite/focus.txt)保留原测。以 5 米作参考，30 米 K9、AKM、AA12、M24 分别下降 8.88、8.77、8.66、8.59 dB。36 和 38 米两侧的距离变化通过原数值断言。[数据与几何试听](suite/space6/) · [计算输出](suite/space6.txt)
+
+[54 题盲听音轨](suite/blind/trials.flac)和[空白答卷](suite/blind/listening.csv)仅供测试人员发放。不得将生成题目视为已通过听辨。先收卷再由实施人员揭晓。外测条件见[说明](external.md)。
+
+[首次输出采集](suite/output.txt)在等待页面时进程崩溃。[脚步组](suite/field.txt)在 walk 写入 FLAC 时系统无法创建工作线程，保留未完成的文件。此前的房间、隐蔽移动、特殊事件、安全区、合约和电台分组各自有原始事件与音轨。
+
+首次有声模拟的[原始错误](suite/live.txt)显示音频设备或 WebAudio 渲染器报错，第一组时钟为 0，未达到有效发声要求。[三局加十次切场](suite/lifetime.txt)首次试验在第 1 次返厅时音频时钟仍为 0。不能把无活动声部当作成功清理。这两个失败与[独立实弹 60 次](fireheap/heap.json)分别记账。

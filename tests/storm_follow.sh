@@ -27,6 +27,12 @@ adapt(){
 }
 case ${3:?group} in
  diagnostics)
+  if [[ -s "$T/preempt.html" ]];then
+   STORM_PROBE="$T/preempt.html" bash tests/storm_run.sh preempt isolation 'F2 只测世界构建分片，未并入游戏，默认首击单对' python docs/handoff/afterstorm/startup.py "$T/px.html" "$T/preempt.html" "$V/isolation/first" --pilot || echo "review preempt"
+  fi
+  if [[ -s "$T/depth.html" ]];then
+   STORM_PROBE="$T/depth.html" bash tests/storm_run.sh depth isolation 'F1 靶场静态深度预绘，孤立读回，未并入游戏' python tests/storm_depth_check.py "$G" "$T/depth.html" "$V/isolation/range" range || echo "review depth"
+  fi
   bash tests/storm_backfill.sh "$T" || echo "review incomplete recovery"
   run process python tests/revision_process.py "$V/process" "$G" "$pin"
   run counts bash -c 'python tests/experience_process_check.py "$1/process" >"$1/process.csv"' _ "$V"

@@ -12,7 +12,13 @@
 
 可选黑潮撤离、团队竞技、训练靶场、经典五波、爆破模式和大逃杀。14 把主武器与 K9 副武器沿用经典换弹节奏。
 
-## 开发交接 · 玩家体验重构
+## 开发交接 · 玩家体验重构专项修订
+
+[**专项修订任务书**](docs/handoff/player-experience-revision/README.md) · [开发执行提示词](docs/handoff/player-experience-revision/START.txt) · [修改意见与复现截图](docs/handoff/player-experience-revision/FIXES.md) · [独立评审 PDF](docs/handoff/player-experience-revision/Review.pdf) · [下载完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Revision-Kit.zip)
+
+保留三主模式和实时大厅，修复战斗帧耗、操作响应、工坊误触与重复估值。[验收清单](docs/handoff/player-experience-revision/checklist.csv) · [测试方法](docs/handoff/player-experience-revision/TESTS.md) · [负责人复核](docs/reports/player-experience-lead/README.md)。评审候选未签收，正式下载仍为 Beta 2。
+
+## 上次任务存档 · 玩家体验重构
 
 [**玩家体验重构任务书**](docs/handoff/player-experience/README.md) · [开发执行提示词](docs/handoff/player-experience/START.txt) · [下载交互原型](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/player-experience/Skybreak-Lobby.html) · [设计提案 PDF](docs/handoff/player-experience/Skybreak-UX.pdf) · [44 项验收表](docs/handoff/player-experience/checklist.csv) · [完整交接包 ZIP](https://github.com/J-Ruan/test1/raw/refs/heads/main/docs/handoff/Skybreak-Player-Experience-Kit.zip)
 

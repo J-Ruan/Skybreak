@@ -1,0 +1,4 @@
+bridge 0 before
+bridge Skybreak.html 106.45 128 0.38166666666666665 104 [0, 6, 1744, 183, 18]
+bridge 0 after
+bridge Skybreak.html 107.45 126.9 0.34750000000000003 104 [0, 6, 1744, 183, 18]

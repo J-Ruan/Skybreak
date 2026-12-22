@@ -1,0 +1,51 @@
+after-0 ['cover', 2873.100000023842, 2981.7000000178814, 431, 'menu', '', 'low', None]
+after-0 ['base', 7469.100000023842, 9360.90000000596, 382, 'menu', '', 'low', None]
+after-0 before tap settings {'x': 747.734375, 'y': 2.5, 'width': 32, 'height': 34}
+after-0 after tap settings ['menu', 'settings', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'settings', 13309.90000000596, 13655.40000000596, 13882.300000011921, 14182.700000017881], ['click', 'settings', 13310.100000023842, 13665.100000023842, 13882.300000011921, 14182.700000017881]]]
+after-0 ['settings0', 14218.800000011921, 14314.800000011921, 475, 'menu', 'settings', 'low', 0.5021315192743764]
+after-0 ['back0', 14401.700000017881, 16103.800000011921, 475, 'menu', '', 'low', 2.2900680272108844]
+after-0 before tap settings {'x': 747.734375, 'y': 2.5, 'width': 32, 'height': 34}
+after-0 after tap settings ['menu', 'settings', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'settings', 18926.100000023842, 19244, 19245.70000001788, 19577.20000001788], ['click', 'settings', 18926.20000001788, 19565.30000001192, 19577.20000001788, 19579.100000023842]]]
+after-0 ['settings1', 19597.100000023842, 19694.600000023842, 475, 'menu', 'settings', 'low', 5.880453514739229]
+after-0 ['back1', 19742.30000001192, 20754.40000000596, 475, 'menu', '', 'low', 6.942766439909297]
+after-0 before tap settings {'x': 747.734375, 'y': 2.5, 'width': 32, 'height': 34}
+after-0 after tap settings ['menu', 'settings', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'settings', 24529.100000023842, 25228.600000023842, 25230.40000000596, 25570.100000023842], ['click', 'settings', 24530, 25560.5, 25570.100000023842, 25574.5]]]
+after-0 before tap layout {'x': 57.625, 'y': 1280.328125, 'width': 193, 'height': 40}
+after-0 after tap layout ['menu', 'settings', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'layout', 25632, 25652.600000023842], ['click', 'layout', 25632.30000001192, 25656.80000001192]]]
+after-0 ['edit0', 25681.30000001192, 25823.600000023842, 508, 'menu', 'settings', 'low', 12.001814058956915]
+close 0 ['layout', '']
+after-0 ['close0', 26076.80000001192, 26177.90000000596, 475, 'menu', 'settings', 'low', 12.350113378684807]
+after-0 before tap layout {'x': 57.625, 'y': 175.328125, 'width': 193, 'height': 40}
+after-0 after tap layout ['menu', 'settings', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'layout', 26267.5, 26281.100000023842, 26295], ['click', 'layout', 26267.600000023842, 26284.80000001192, 26295]]]
+after-0 ['edit1', 26304, 26427.90000000596, 508, 'menu', 'settings', 'low', 12.611337868480726]
+close 1 ['layout', '']
+after-0 ['close1', 26688.90000000596, 26794.30000001192, 475, 'menu', 'settings', 'low', 12.97124716553288]
+after-0 before tap layout {'x': 57.625, 'y': 175.328125, 'width': 193, 'height': 40}
+after-0 after tap layout ['menu', 'settings', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'layout', 26882.20000001788, 26895.600000023842, 26912.5], ['click', 'layout', 26882.5, 26899.20000001788, 26912.5]]]
+after-0 ['edit2', 26920.80000001192, 27044.20000001788, 508, 'menu', 'settings', 'low', 13.220861678004535]
+close 2 ['layout', '']
+after-0 ['close2', 27325.40000000596, 27427.70000001788, 475, 'menu', 'settings', 'low', 13.60108843537415]
+after-0 before tap mode-classic {'x': 443.953125, 'y': 218, 'width': 379.796875, 'height': 82}
+after-0 after tap mode-classic ['menu', '', 'classic', '本机保存 · 当前浏览器与路径', [['pointerdown', 'mode-classic', 28824.70000001788, 29161.600000023842, 29166.20000001788, 29521.600000023842], ['click', 'mode-classic', 28827, 29514.80000001192, 29521.600000023842, 29530.20000001788]]]
+after-0 before tap mode-raid {'x': 443.953125, 'y': 46, 'width': 379.796875, 'height': 82}
+after-0 after tap mode-raid ['menu', '', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'mode-raid', 31621.600000023842, 32025, 32031.40000000596, 32374.40000000596], ['click', 'mode-raid', 31621.70000001788, 32028.70000001788, 32031.40000000596, 32374.40000000596]]]
+chosen ['menu', '', 'raid', 'mode-raid']
+after-0 before tap start {'x': 443.953125, 'y': 340, 'width': 379.796875, 'height': 44}
+after-0 after tap start ['menu', 'outfit', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'start', 34528.90000000596, 34882.60000002384, 34884.5, 35195.30000001192], ['click', 'start', 34529.10000002384, 35193.40000000596, 35195.30000001192, 35202.40000000596]]]
+after-0 before tap practice {'x': 424, 'y': 59.28125, 'width': 280.109375, 'height': 34}
+after-0 after tap practice ['menu', 'outfit', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'practice', 35682.20000001788, 35695.10000002384, 35711], ['click', 'practice', 35682.20000001788, 35698.5, 35711]]]
+after-0 ['plan', 35838.40000000596, 35949.90000000596, 452, 'menu', 'outfit', 'low', 22.090884353741497]
+after-0 before tap launchRaid {'x': 473.125, 'y': 333, 'width': 232.875, 'height': 44}
+after-0 after tap launchRaid ['play', '', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'launchRaid', 36132.80000001192, 36145.80000001192, 37900.20000001788, 39656.10000002384], ['click', 'launchRaid', 36132.80000001192, 36151, 37900.20000001788, 39656.10000002384]]]
+after-0 ['ready', 41049, 42494.40000000596, 610, 'play', '', 'low', 28.621496598639457]
+after-0 ['pack0', 43802.10000002384, 43911, 610, 'paused', 'pouch', 'low', 30.040816326530614]
+after-0 ['resume0', 45124.80000001192, 46614.90000000596, 610, 'play', '', 'low', 32.62113378684807]
+after-0 ['pack1', 47812.20000001788, 47910.10000002384, 610, 'paused', 'pouch', 'low', 33.921451247165535]
+after-0 ['resume1', 48927.30000001192, 50377.60000002384, 610, 'play', '', 'low', 36.3827664399093]
+after-0 before tap menu {'x': 214, 'y': 333.8125, 'width': 416, 'height': 44}
+after-0 after tap menu ['paused', 'abandon', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'menu', 51865.70000001788, 51880.70000001788, 51897.60000002384], ['click', 'menu', 51866, 51890.20000001788, 51897.60000002384]]]
+after-0 before tap abandonRun {'x': 214, 'y': 192.109375, 'width': 416, 'height': 36}
+after-0 after tap abandonRun ['result', 'debrief', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'abandonRun', 51951.20000001788, 51961.30000001192], ['click', 'abandonRun', 51951.40000000596, 51963]]]
+after-0 before tap menu {'x': 41, 'y': 216.109375, 'width': 762, 'height': 44}
+after-0 after tap menu ['menu', '', 'raid', '本机保存 · 当前浏览器与路径', [['pointerdown', 'menu', 52030.80000001192, 52047, 52062.60000002384], ['click', 'menu', 52030.90000000596, 52049.10000002384, 52062.60000002384]]]
+after-0 ['home', 52091.60000002384, 52193.40000000596, 561, 'menu', '', 'low', 38.20263038548753]

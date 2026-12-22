@@ -1,0 +1,7 @@
+legacy {'coins': 9123, 'stock': [{'pid': '3aa90dcf109e7a19e6c449adc612865b', 'key': 'belt', 'n': 73, 'owner': 'old'}, {'pi
+upgrade {'coins': 10000, 'stock': [], 'kit': [], 'history': [], 'insured': [], 'xp': 0, 'serial': 0, 'active': None, 'fligh
+Traceback (most recent call last):
+  File "/workspace/pxr/work/tests/revision_ledger.py", line 41, in <module>
+    assert js("!!document.getElementById('creative')&&menuMode==='team'") and data('upgrade')==old
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

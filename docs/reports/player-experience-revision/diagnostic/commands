@@ -1,0 +1,40 @@
+Tue Dec 22 03:14:01 UTC 2026
+python -B tests/revision_edges.py docs/reports/player-experience-revision/diagnostic/edges 
+Tue Dec 22 03:14:39 UTC 2026
+python tests/revision_ledger.py docs/reports/player-experience-revision/diagnostic/ledger /workspace/pxr/legacy.html 
+Tue Dec 22 03:14:51 UTC 2026
+python tests/revision_rays.py docs/reports/player-experience-revision/diagnostic/rays 
+Tue Dec 22 03:15:46 UTC 2026
+taskset -c 0-3 python tests/revision_response.py docs/reports/player-experience-revision/diagnostic/rapid /workspace/pxr/Skybreak.html dist/Skybreak.html --pilot --trace --rapid 
+Tue Dec 22 03:16:59 UTC 2026
+taskset -c 0-3 python tests/revision_draw.py dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/draw town raid opening bridge royale 
+Tue Dec 22 03:19:00 UTC 2026
+python tests/revision_ledger.py docs/reports/player-experience-revision/diagnostic/ledgerB /workspace/pxr/legacy.html 
+Tue Dec 22 03:19:38 UTC 2026
+taskset -c 0-3 python tests/revision_response.py docs/reports/player-experience-revision/diagnostic/stage /workspace/pxr/Skybreak.html /workspace/pxr/presentation/dist/Skybreak.html --pilot --trace --rapid 
+Tue Dec 22 03:21:13 UTC 2026
+taskset -c 0-3 python tests/experience_start.py /workspace/pxr/presentation/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/stageBoot.json 
+Tue Dec 22 03:22:48 UTC 2026
+taskset -c 0-3 python tests/experience_start.py dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/firstBoot.json 
+Tue Dec 22 03:23:06 UTC 2026
+taskset -c 0-3 python tests/inspect7r.py dist/Skybreak.html /workspace/pxr/stepmix/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/step town raid opening 
+Tue Dec 22 03:26:08 UTC 2026
+taskset -c 0-3 python tests/revision_pixels.py dist/Skybreak.html /workspace/pxr/depth/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/depth 
+Tue Dec 22 03:26:14 UTC 2026
+taskset -c 0-3 python tests/revision_response.py docs/reports/player-experience-revision/diagnostic/stage2 /workspace/pxr/Skybreak.html /workspace/pxr/stage2/dist/Skybreak.html --pilot --trace --rapid 
+Tue Dec 22 03:27:35 UTC 2026
+python tests/revision_live.py /workspace/pxr/stage2/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/stageLive 
+Tue Dec 22 03:28:22 UTC 2026
+taskset -c 0-3 python tests/experience_start.py /workspace/pxr/stage2/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/stage2Boot.json 
+Tue Dec 22 03:28:34 UTC 2026
+taskset -c 0-3 python tests/revision_response.py docs/reports/player-experience-revision/diagnostic/fixed /workspace/pxr/Skybreak.html /workspace/pxr/stage2/dist/Skybreak.html --pilot --trace --rapid --fixed 
+Tue Dec 22 03:29:45 UTC 2026
+taskset -c 0-3 python tests/revision_pixels.py dist/Skybreak.html /workspace/pxr/depth/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/depthB 
+Tue Dec 22 03:35:12 UTC 2026
+taskset -c 0-3 python tests/revision_bay.py dist/Skybreak.html /workspace/pxr/cache/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/bay 
+Tue Dec 22 03:35:53 UTC 2026
+taskset -c 0-3 python tests/revision_response.py docs/reports/player-experience-revision/diagnostic/cache /workspace/pxr/Skybreak.html /workspace/pxr/cache/dist/Skybreak.html --pilot --trace --rapid 
+Tue Dec 22 03:36:49 UTC 2026
+taskset -c 0-3 python tests/revision_pixels.py dist/Skybreak.html /workspace/pxr/car/dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/car bridge 
+Tue Dec 22 03:37:51 UTC 2026
+taskset -c 0-3 python tests/revision_pixels.py /workspace/pxr/car/dist/Skybreak.html dist/Skybreak.html docs/reports/player-experience-revision/diagnostic/reverse bridge 

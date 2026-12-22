@@ -1,0 +1,117 @@
+--- a/src/lobby.js
++++ b/src/lobby.js
+@@ -48,6 +48,50 @@
+       (note?'<button data-do="attention">'+escapeText(note)+'</button>':'<span>'+(!ready?'正在检查存储':'')+'</span>');
+     briefing.paint(d,gallery,error||note);briefing.sync()
+   }
++  // Keep in-flight work off the compositor's drawing buffer. This is
++  // just storage for one full-resolution frame, not a second scene or
++  // a copy of the character. MSAA and WebGL1 retain direct rendering.
++  let stage;
++  function releaseStage(){
++    if(!stage)return;
++    const {gl,buffer,color,depth}=stage;
++    gl.deleteFramebuffer(buffer);
++    gl.deleteRenderbuffer(color);
++    gl.deleteRenderbuffer(depth);
++    stage=null
++  }
++  function stageBay(gl){
++    if(!gl.blitFramebuffer||gl.getContextAttributes()?.antialias||!front.classList.contains('live'))return;
++    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
++    if(stage&&(stage.w!==w||stage.h!==h||stage.gl!==gl)){releaseStage();return}
++    if(stage)return stage;
++    const buffer=gl.createFramebuffer();
++    if(!buffer)return;
++    gl.bindFramebuffer(gl.FRAMEBUFFER,buffer);
++    function attach(format,point){
++      const r=gl.createRenderbuffer();
++      gl.bindRenderbuffer(gl.RENDERBUFFER,r);
++      gl.renderbufferStorage(gl.RENDERBUFFER,format,w,h);
++      gl.framebufferRenderbuffer(gl.FRAMEBUFFER,point,gl.RENDERBUFFER,r);
++      return r
++    }
++    const color=attach(gl.RGBA8,gl.COLOR_ATTACHMENT0),depth=attach(gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT);
++    const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;
++    gl.bindRenderbuffer(gl.RENDERBUFFER,null);
++    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
++    stage={gl,w,h,buffer,color,depth,ready:false};
++    if(!ok)releaseStage();
++    return stage
++  }
++  function presentBay(gl){
++    if(!stage?.ready)return;
++    stage.ready=false;
++    const {buffer,w,h}=stage;
++    if(w!==gl.drawingBufferWidth||h!==gl.drawingBufferHeight)return;
++    gl.bindFramebuffer(gl.READ_FRAMEBUFFER,buffer);
++    gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
++    gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null)
++  }
+   function frame(now){
+     if(document.hidden||modal.open||$('#rack').open||state!=='menu')return;
+     if(!manifest.held&&career.day()>manifest.data.book.daily.key)refresh=true;
+@@ -63,14 +107,15 @@
+     }
+     if(front.inert||!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
+     try{
+-      const dt=min(.12,(now-last)*.001);last=now;
++      const dt=min(.12,(now-last)*.001);
+       const cold=!hangar;
+       if(cold)hangar=makeHangar();
+       const gl=display.getContext();
+       if(flightFence){
+         if(gl.clientWaitSync(flightFence,0,0)===gl.TIMEOUT_EXPIRED)return;
+-        gl.deleteSync(flightFence);flightFence=null
++        gl.deleteSync(flightFence);flightFence=null;presentBay(gl)
+       }
++      last=now;
+       const d=manifest.data,{list,id,cfg}=selected();
+       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
+       hangar.show(d.operator,id,cfg,list);
+@@ -80,8 +125,10 @@
+       const speed=pref.reduced?1:1-exp(-10*dt);
+       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
+       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
+-      hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:max(0,cos(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0);
++      const output=stageBay(gl);
++      hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:max(0,cos(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0,output);
+       if(gl.fenceSync)flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
++      if(output)gl.flush();
+       front.classList.add('live');
+       // Let the compositor present the actual character first. The same
+       // promise is awaited if a player deploys during background loading.
+@@ -158,6 +205,7 @@
+   });
+   window.addEventListener('storage',e=>{if(e.key==='skybreak.manifest.3')refresh=true});
+   async function depart(mode,opts){
++    releaseStage();
+     Sound.hush();
+     if(!hangar||pref.reduced||low||!front.classList.contains('live'))return;
+     const d=manifest.data,load=opts.load||[],gun=load.find(o=>o.mods),id=mode==='team'?teamChoice:gun?def(gun).gun:opts.id!=null&&mode==='range'?opts.id:primaryGun();
+--- a/src/hangar.js
++++ b/src/hangar.js
+@@ -221,7 +221,7 @@
+     });
+     return actor
+   }
+-  function paint(t,yaw,zoom,inspect,depart){
++  function paint(t,yaw,zoom,inspect,depart,stage){
+     const ratio=W/H,portrait=ratio<.9,focus=clamp((zoom-1)/.76);
+     zoom=min(1,zoom);
+     cam.zoom=1;cam.clearViewOffset();cam.aspect=ratio;cam.fov=portrait?38:31;
+@@ -258,7 +258,13 @@
+       wet.value=target.texture
+     }
+     floorMesh.material=glossy?polished:dry;
+-    display.clear();display.render(bay,cam)
++    // Bind only around the final pass, after any glossy reflection.
++    // Keep the same default output transform and depth precision.
++    if(!stage){display.clear();display.render(bay,cam);return}
++    const {gl,buffer}=stage;
++    gl.bindFramebuffer(gl.FRAMEBUFFER,buffer);
++    try{display.clear();display.render(bay,cam);stage.ready=true}
++    finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+   }
+   function pick(x,y){
+     ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam);

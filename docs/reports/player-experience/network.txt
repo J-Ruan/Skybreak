@@ -1,0 +1,53 @@
+3c518b95c5859d9dbaa319c7d9c516e17a4a073e
+559fb62d55b98e13033364ce6e096b2c644009c8e3f392f4b52e6d80a66521d2  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/README.md
+942554567669b2024cfc082a73e874845719522e64ad509d893da51feead2eca  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/UX.csv
+curl: (22) The requested URL returned error: 502
+cd12d718dedda154e6e141edc0499d0e8fc9de5e77a4f5233dcb1136faa5a68a  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/B7.csv
+a1d1f7f71051020fb700e9a496f6eb146a8b4382a8d1f6a4b12e757bb05f60c2  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/B7F.csv
+curl: (22) The requested URL returned error: 502
+498c900850ea31ff357ce7f64b61376be8e47dae9b970a1eddb6eb71f82dcabc  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/B7R.csv
+f9b3ca980bffba129f872a5fab8f781005437a0fce3b282cc95eaed7d20bd3d4  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/media.csv
+e5e6f929dfac8c0cb71719d2fc30d1c7341d6681819c910e562559bb7b06acc7  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/film.md
+159fde3ed22bd9e5419ed61d3a98e7ea220a49d95424ebe0b3544bdaf667861a  /workspace/pxdata/read-3c518b95c5859d9dbaa319c7d9c516e17a4a073e/after-844x390.mp4
+package 0
+verify-input 0
+build 0
+compare 0
+verify-output 0
+budget 1
+people 1
+verdict 1
+consistency 0
+HTML 3b050e2ac7943080c95b651c17612f3a9b168f2b551603e7144ca445d0096daf
+over budget 8 [('b5-silent-extra', 'raid'), ('b6-silent', 'bridge'), ('b6-silent', 'royale'), ('switch', 'raid'), ('switch', 'town'), ('switch-check', 'raid'), ('switch-check', 'town'), ('switch-extra', 'opening')]
+38 groups, 228 distinct series
+38 groups 114 pairs 228 unique sequences
+over budget 8 ['b5-silent-extra/raid', 'b6-silent/bridge', 'b6-silent/royale', 'switch/raid', 'switch/town', 'switch-check/raid', 'switch-check/town', 'switch-extra/opening']
+{'通过': 141, '失败': 13, '待补验': 24}
+first action 0 / 0 risk cases 0 / 0
+OPEN
+B7 {'通过': 65, '失败': 3, '待补验': 6}
+B7R {'通过': 18, '待补验': 6, '失败': 4}
+B7F {'通过': 22, '待补验': 6, '失败': 4}
+UX {'通过': 36, '待补验': 6, '失败': 2}
+390 local links
+first action 0 / 0 risk cases 0 / 0
+trajectory debt royale 0 0
+trajectory debt royale 1 0
+trajectory debt royale 2 0
+trusted-input routes 81
+source, first inputs, ledger boundaries, warnings, 19 layouts, 900 driver points, 19 pixel pairs, audio, exits, native interactions and clips checked
+rejected hash false hash UX-15
+rejected swapped columns invalid commit
+rejected old build stale candidate UX-15
+rejected missing file missing evidence __absent__.json
+rejected false green false pass UX-36
+rejected confirmation missing confirmation [('debt-check', 'opening')]
+rejected false group score false verdict b5-on/opening
+rejected duplicate series reused frame series debt/opening 2 before
+first action 0 / 0 risk cases 0 / 0
+rejected empty survey
+first action 4 / 5 risk cases 15 / 15
+first action 3 / 5 risk cases 15 / 15
+rejected misclicks
+Consistency only. Not acceptance. 178 {'通过': 141, '失败': 13, '待补验': 24} 38 ['b5-silent-extra/raid', 'b6-silent/bridge', 'b6-silent/royale', 'switch/raid', 'switch/town', 'switch-check/raid', 'switch-check/town', 'switch-extra/opening']

@@ -55,3 +55,5 @@ a07149a [受控反例](archive/a07149a/control/reason/timeline.json)使用练习
 - [战备快照](control/state/cases.json)与[控件变化](control/state/states.mp4)使用受控模拟及测试物品，不计作市场购买。[原件](control/warnings/before/warning.mp4)与[候选](control/warnings/after/warning.mp4)是有意静音的最后五秒对照，采样时钟固定。另有[真实触点与逐帧字幕](control/warnings/after/events.json)。这两组仅用于诊断。
 
 [冻结版 38 批、响应与剩余问题](milestone.md)。2ce317c 的集镇第 110 帧尖峰已消除，整套 38 批有 8 批失败，原生响应尚有退步。保留全部超线样本。
+
+[追加的九次进程诊断](diagnostic/process.md)与[远端完整四表回验](network.txt)对应同一游戏。回验记录指向 3c518b9。此次补充只增加诊断和记录，四表结论不变。

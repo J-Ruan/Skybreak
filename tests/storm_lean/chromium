@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+# Non-scoring functional captures on a PID-constrained Linux runner only.
+# Playwright already starts Chromium with --no-sandbox. Keep the full
+# renderer, GPU, audio and all original feature switches.
+import os,sys
+args=sys.argv[1:]
+if '--no-sandbox' in args:
+ args.extend(['--no-zygote','--disable-crashpad-for-testing'])
+for i,v in enumerate(args):
+ if v.startswith('--enable-features='):
+  args[i]+=',NetworkServiceInProcess'
+  break
+else:args.append('--enable-features=NetworkServiceInProcess')
+launcher=os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))),'storm_browser','chromium')
+os.execv(launcher,[launcher,*args])

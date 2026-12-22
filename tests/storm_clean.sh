@@ -22,14 +22,16 @@ else
  run compare git diff --exit-code -- dist
  run verify-output python tests/verify.py
 fi
-if [[ ${2:-all} == all ]];then
+if [[ ${2:-all} != audit ]];then
  run old-driver python tests/test_file9.py dist/Skybreak.zip
  run old-local python tests/test_file9.py dist/Skybreak.zip --local
  run route python tests/experience_file.py dist/Skybreak.zip
  run local python tests/experience_file.py dist/Skybreak.zip --local
 fi
+if [[ ${2:-all} != package ]];then
 run verdict python -B "$D/gate.py" check
 run consistency python tests/storm_audit.py --negative
+fi
 git status --short --branch >"$V/working-tree.txt"
 test -z "$(git status --porcelain)"
-cat "$V"/{verdict,consistency}.txt
+if [[ ${2:-all} != package ]];then cat "$V"/{verdict,consistency}.txt;fi

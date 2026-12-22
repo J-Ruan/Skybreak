@@ -35,3 +35,8 @@ touch-1366x768 0
 touch-1920x1080 0
 mouse 0
 keyboard 0
+heap-run 0
+bounded 0
+fireheap 0
+plain 0
+edit 0

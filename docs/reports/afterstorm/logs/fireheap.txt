@@ -1,0 +1,120 @@
+active 2 12 4
+1 20251608 257 {'model': 1, 'unique': 1, 'pool': 31, 'outside': 0}
+active 2 12 4
+2 20553144 257 {'model': 2, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+3 20708912 257 {'model': 3, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+4 20842360 257 {'model': 4, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+5 21029976 257 {'model': 5, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+6 21129800 257 {'model': 6, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+7 21187652 257 {'model': 7, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+8 21238348 257 {'model': 8, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+9 21606664 257 {'model': 9, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+10 21627964 257 {'model': 10, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+11 21644240 257 {'model': 11, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+12 21659428 257 {'model': 12, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+13 21656816 257 {'model': 13, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+14 21663804 257 {'model': 14, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+15 21708116 257 {'model': 15, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+16 21721604 257 {'model': 16, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+17 21729148 257 {'model': 17, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+18 21756752 257 {'model': 18, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+19 21765080 257 {'model': 19, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+20 21768068 257 {'model': 20, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+21 21833616 257 {'model': 21, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+22 21835508 257 {'model': 22, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+23 21836132 257 {'model': 23, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+24 21863112 257 {'model': 24, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+25 21871304 257 {'model': 25, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+26 21874792 257 {'model': 26, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+27 21885784 257 {'model': 27, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+28 21835280 257 {'model': 28, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+29 21839856 257 {'model': 29, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+30 21896760 257 {'model': 30, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+31 21889684 257 {'model': 31, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+32 21876476 257 {'model': 32, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+33 21900200 257 {'model': 33, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+34 21903056 257 {'model': 34, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+35 21905560 257 {'model': 35, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+36 21915900 257 {'model': 36, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+37 21911116 257 {'model': 37, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+38 21911292 257 {'model': 38, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+39 21923628 257 {'model': 39, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+40 21923228 257 {'model': 40, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+41 21918556 257 {'model': 41, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+42 21929216 257 {'model': 42, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+43 22074208 257 {'model': 43, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+44 22073448 257 {'model': 44, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+45 22081640 257 {'model': 45, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+46 22077504 257 {'model': 46, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+47 22078480 257 {'model': 47, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+48 22083736 257 {'model': 48, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+49 22078760 257 {'model': 49, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+50 22079968 257 {'model': 50, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+51 22091828 257 {'model': 51, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+52 22088220 257 {'model': 52, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+53 22092560 257 {'model': 53, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+54 22104252 257 {'model': 54, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+55 22096228 257 {'model': 55, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+56 22053240 257 {'model': 56, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+57 22063804 257 {'model': 57, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+58 22098944 257 {'model': 58, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+59 22103084 257 {'model': 59, 'unique': 2, 'pool': 31, 'outside': 0}
+active 2 12 4
+60 22106544 257 {'model': 60, 'unique': 2, 'pool': 31, 'outside': 0}

@@ -27,6 +27,7 @@ adapt(){
 }
 case ${3:?group} in
  diagnostics)
+  bash tests/storm_backfill.sh "$T" || echo "review incomplete recovery"
   run process python tests/revision_process.py "$V/process" "$G" "$pin"
   run counts bash -c 'python tests/experience_process_check.py "$1/process" >"$1/process.csv"' _ "$V"
   run draw python tests/revision_draw.py "$G" "$V/draw" town raid opening bridge royale

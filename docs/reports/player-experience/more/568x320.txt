@@ -1,0 +1,18 @@
+preparing raid-trial
+raid-trial ['', False, 0, False, False, False] []
+preparing defuse-trial
+defuse-trial ['', False, 0, False, False, False] []
+preparing royale-trial
+royale-trial ['', False, 0, False, False, False] []
+preparing range-trial
+range-trial ['', False, 0, False, False, False] []
+preparing team-regular
+team-regular ['', False, 0, False, False, False] ['reports']
+preparing classic-regular
+classic-regular ['', False, 0, False, False, False] ['reports']
+preparing raid-regular
+raid-regular ['', False, 0, False, False, False] ['reports']
+preparing defuse-regular
+defuse-regular ['', False, 0, False, False, False] ['reports']
+preparing royale-regular
+royale-regular ['', False, 0, False, False, False] ['reports']

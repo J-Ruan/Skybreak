@@ -1,0 +1,55 @@
+﻿试次,答案,来源,从零起的事件序号,原时钟
+1,左,geometry,6,5.6
+2,左,geometry,6,5.6
+3,右,geometry,2,2.4
+4,右,geometry,2,2.4
+5,右,geometry,2,2.4
+6,左,geometry,6,5.6
+7,左,geometry,6,5.6
+8,左,geometry,6,5.6
+9,右,geometry,2,2.4
+10,右,geometry,2,2.4
+11,左,geometry,6,5.6
+12,右,geometry,2,2.4
+13,近 5m,distance2,4,4
+14,远 60m,distance2,53,43.2
+15,近 5m,distance2,3,3.2
+16,远 60m,distance2,52,42.4
+17,远 60m,distance2,51,41.6
+18,中 30m,distance2,12,10.4
+19,中 30m,distance2,13,11.2
+20,远 60m,distance2,54,44
+21,近 5m,distance2,2,2.4
+22,中 30m,distance2,11,9.6
+23,近 5m,distance2,1,1.6
+24,中 30m,distance2,14,12
+25,关,geometry,11,9.6
+26,开,geometry,12,10.4
+27,关,geometry,11,9.6
+28,关,geometry,11,9.6
+29,开,geometry,12,10.4
+30,开,geometry,12,10.4
+31,关,geometry,11,9.6
+32,开,geometry,12,10.4
+33,开,geometry,12,10.4
+34,关,geometry,11,9.6
+35,开,geometry,12,10.4
+36,关,geometry,11,9.6
+37,AA12,distance7,6,5.6
+38,M24,distance10,6,5.6
+39,K9,distance14,8,7.2
+40,M24,distance10,7,6.4
+41,AA12,distance7,8,7.2
+42,AKM,distance2,6,5.6
+43,K9,distance14,7,6.4
+44,M24,distance10,8,7.2
+45,K9,distance14,6,5.6
+46,AA12,distance7,7,6.4
+47,AKM,distance2,8,7.2
+48,AKM,distance2,7,6.4
+49,右,geometry,31,25.6
+50,左,geometry,30,24.8
+51,两侧,geometry,25,20.8
+52,右,geometry,31,25.6
+53,左,geometry,30,24.8
+54,两侧,geometry,24,20

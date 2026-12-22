@@ -1,0 +1,79 @@
+Mon Dec 21 23:47:58 UTC 2026
+taskset -c 0-3 python tests/inspect7r.py dist/Skybreak.html dist/Skybreak.html docs/reports/player-experience/more/breakdown --switch opening town raid royale 
+Mon Dec 21 23:51:24 UTC 2026
+python tests/experience_keys.py docs/reports/player-experience/more/keys dist/Skybreak.html 
+Mon Dec 21 23:51:34 UTC 2026
+python tests/experience_return.py docs/reports/player-experience/more/gallery 
+Mon Dec 21 23:57:19 UTC 2026
+python tests/experience_ui.py docs/reports/player-experience/more/windows 
+Mon Dec 21 23:57:56 UTC 2026
+python tests/experience_views.py docs/reports/player-experience/views after dist/Skybreak.html 
+Mon Dec 21 23:58:44 UTC 2026
+python tests/experience_risk.py docs/reports/player-experience/more/risk 
+Mon Dec 21 23:59:06 UTC 2026
+python tests/experience_stock.py docs/reports/player-experience/more/stock 
+Mon Dec 21 23:59:37 UTC 2026
+python tests/experience_results.py docs/reports/player-experience/more/games 
+Tue Dec 22 00:00:13 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/320x568 320x568 touch dist/Skybreak.html 
+Tue Dec 22 00:00:36 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/360x800 360x800 touch dist/Skybreak.html 
+Tue Dec 22 00:01:01 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/390x844 390x844 touch dist/Skybreak.html 
+Tue Dec 22 00:01:26 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/568x320 568x320 touch dist/Skybreak.html 
+Tue Dec 22 00:01:52 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/844x390 844x390 touch dist/Skybreak.html 
+Tue Dec 22 00:02:17 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/768x1024 768x1024 touch dist/Skybreak.html 
+Tue Dec 22 00:02:45 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/1280x720 1280x720 keyboard dist/Skybreak.html 
+Tue Dec 22 00:03:12 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/1366x768 1366x768 mouse dist/Skybreak.html 
+Tue Dec 22 00:03:42 UTC 2026
+python tests/experience_paths.py docs/reports/player-experience/more/1920x1080 1920x1080 mouse dist/Skybreak.html 
+Tue Dec 22 00:04:17 UTC 2026
+python tests/draw7f.py dist/Skybreak.html docs/reports/player-experience/more/draw 
+Tue Dec 22 00:04:57 UTC 2026
+Tue Dec 22 00:04:57 UTC 2026
+python docs/handoff/beta-7-final/radar.py docs/reports/player-experience/more/radar dist/Skybreak.html 
+python tests/archive7f.py docs/reports/player-experience/more/archive dist/Skybreak.html 
+Tue Dec 22 00:05:13 UTC 2026
+python tests/controls7f.py docs/reports/player-experience/more/controls dist/Skybreak.html 
+Tue Dec 22 00:05:27 UTC 2026
+python docs/handoff/beta-7-final/edge.py docs/reports/player-experience/more/edge dist/Skybreak.html 
+Tue Dec 22 00:05:49 UTC 2026
+python tests/fade7f.py docs/reports/player-experience/more/fade dist/Skybreak.html 
+Tue Dec 22 00:06:08 UTC 2026
+python tests/fingers7f.py docs/reports/player-experience/more/fingers 
+Tue Dec 22 00:06:35 UTC 2026
+python tests/centers7f.py docs/reports/player-experience/more/centers dist/Skybreak.html 
+Tue Dec 22 00:06:57 UTC 2026
+python tests/options7f.py docs/reports/player-experience/more/options 
+Tue Dec 22 00:07:06 UTC 2026
+python tests/guards7r.py docs/reports/player-experience/more/guards 
+Tue Dec 22 00:07:15 UTC 2026
+python docs/handoff/beta-7-revision/probe.py dist/Skybreak.html docs/reports/player-experience/more/probe --check 
+Tue Dec 22 00:07:48 UTC 2026
+python tests/inherit7r.py docs/reports/player-experience/more/inherit /workspace/pxdata/pass2/legacy.html 
+Tue Dec 22 00:07:55 UTC 2026
+python tests/zoom7r.py docs/reports/player-experience/more/zoom 
+Tue Dec 22 00:09:05 UTC 2026
+python tests/press7r.py docs/reports/player-experience/more/press dist/Skybreak.html 
+Tue Dec 22 00:09:16 UTC 2026
+python tests/short7.py docs/reports/player-experience/more/short 
+Tue Dec 22 00:09:28 UTC 2026
+python tests/lease7r.py docs/reports/player-experience/more/lease dist/Skybreak.html 
+Tue Dec 22 00:10:08 UTC 2026
+python tests/contrast7r.py docs/reports/player-experience/more/contrast 
+Tue Dec 22 00:10:25 UTC 2026
+python tests/experience_adapt.py guards docs/reports/player-experience/more/mapped-guards dist/Skybreak.html 
+Tue Dec 22 00:11:02 UTC 2026
+python tests/experience_adapt.py press docs/reports/player-experience/more/mapped-press dist/Skybreak.html 
+Tue Dec 22 00:11:13 UTC 2026
+python tests/experience_adapt.py edge docs/reports/player-experience/more/mapped-edge dist/Skybreak.html 
+Tue Dec 22 00:11:59 UTC 2026
+python tests/experience_adapt.py probe dist/Skybreak.html docs/reports/player-experience/more/mapped-probe --check 
+Tue Dec 22 00:12:51 UTC 2026
+python tests/experience_adapt.py short docs/reports/player-experience/more/mapped-short dist/Skybreak.html 
+Tue Dec 22 00:13:18 UTC 2026

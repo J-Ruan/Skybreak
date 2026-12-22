@@ -1,0 +1,753 @@
+{
+ "view": [
+  1280,
+  720
+ ],
+ "html": "d3774445f002b6bd2ad9bae39cf3c41fe80d9766bd5a3b16d8e4b8fad7552ea6",
+ "errors": [],
+ "warnings": [
+  "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "[.WebGL-0x31f402566600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x31f402566600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x31f402566600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x31f402566600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "frames": {
+  "home": {
+   "now": 11988.20000000007,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 80,
+    "triangles": 119612
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "roles": {
+   "now": 17869.900000000023,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 77,
+    "triangles": 165496
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "568x320": {
+   "now": 24979.70000000007,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 89,
+    "triangles": 157154
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "320x568": {
+   "now": 27336.20000000007,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 79,
+    "triangles": 119610
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "844x390": {
+   "now": 29161.099999999977,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 80,
+    "triangles": 119612
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "1280x720": {
+   "now": 31275,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 80,
+    "triangles": 119612
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "slot-0": {
+   "now": 34249.80000000005,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 17,
+    "triangles": 46574
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "slot-4": {
+   "now": 35820.59999999998,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 56308
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "slot-10": {
+   "now": 37386,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 17,
+    "triangles": 51352
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "sea-7": {
+   "now": 41834,
+   "state": "menu",
+   "panel": "outfit",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 31,
+    "triangles": 65422
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": "seed"
+  },
+  "sea-0": {
+   "now": 43510.30000000005,
+   "state": "menu",
+   "panel": "outfit",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 30,
+    "triangles": 65422
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": "seed"
+  }
+ },
+ "events": [
+  [
+   4520,
+   4552.20000000007,
+   "pointerdown",
+   true,
+   "enterGame",
+   327.0199890136719,
+   448.5899963378906
+  ],
+  [
+   4520.20000000007,
+   4557.70000000007,
+   "pointerup",
+   true,
+   "enterGame",
+   327.0199890136719,
+   448.5899963378906
+  ],
+  [
+   4520.20000000007,
+   4557.800000000047,
+   "click",
+   true,
+   "enterGame",
+   327,
+   448
+  ],
+  [
+   14022.900000000023,
+   14026.599999999977,
+   "pointerdown",
+   true,
+   "roles",
+   300.45001220703125,
+   30.09000015258789
+  ],
+  [
+   14023.099999999977,
+   14027.599999999977,
+   "pointerup",
+   true,
+   "roles",
+   300.45001220703125,
+   30.09000015258789
+  ],
+  [
+   14023.099999999977,
+   14027.599999999977,
+   "click",
+   true,
+   "roles",
+   300,
+   30
+  ],
+  [
+   21848.900000000023,
+   22430.400000000023,
+   "pointerdown",
+   true,
+   "base",
+   1066.25,
+   620.7100219726562
+  ],
+  [
+   21849.20000000007,
+   22431.099999999977,
+   "pointerup",
+   true,
+   "base",
+   1066.25,
+   620.7100219726562
+  ],
+  [
+   21849.20000000007,
+   22431.20000000007,
+   "click",
+   true,
+   "base",
+   1066,
+   620
+  ],
+  [
+   32244.300000000047,
+   32246.20000000007,
+   "pointerdown",
+   true,
+   "armory",
+   363.25,
+   30.09000015258789
+  ],
+  [
+   32245.300000000047,
+   32246.70000000007,
+   "pointerup",
+   true,
+   "armory",
+   363.25,
+   30.09000015258789
+  ],
+  [
+   32245.300000000047,
+   32246.800000000047,
+   "click",
+   true,
+   "armory",
+   363,
+   30
+  ],
+  [
+   33272.5,
+   33277,
+   "pointerdown",
+   true,
+   "",
+   117.0999984741211,
+   644.9000244140625
+  ],
+  [
+   33272.5,
+   33277.90000000002,
+   "pointerup",
+   true,
+   "",
+   117.0999984741211,
+   644.9000244140625
+  ],
+  [
+   33272.5,
+   33278,
+   "click",
+   true,
+   "",
+   117,
+   644
+  ],
+  [
+   34587.59999999998,
+   34589,
+   "pointerdown",
+   true,
+   "",
+   780.0999755859375,
+   644.9000244140625
+  ],
+  [
+   34587.80000000005,
+   34589.30000000005,
+   "pointerup",
+   true,
+   "",
+   780.0999755859375,
+   644.9000244140625
+  ],
+  [
+   34587.80000000005,
+   34589.30000000005,
+   "click",
+   true,
+   "",
+   780,
+   644
+  ],
+  [
+   35972.20000000007,
+   35973.80000000005,
+   "pointerdown",
+   true,
+   "",
+   614.5999755859375,
+   644.9000244140625
+  ],
+  [
+   35972.30000000005,
+   35974.09999999998,
+   "pointerup",
+   true,
+   "",
+   614.5999755859375,
+   644.9000244140625
+  ],
+  [
+   35972.30000000005,
+   35974.09999999998,
+   "click",
+   true,
+   "",
+   614,
+   644
+  ],
+  [
+   37577.80000000005,
+   37581.80000000005,
+   "pointerdown",
+   true,
+   "rackBack",
+   1206.81005859375,
+   30.09000015258789
+  ],
+  [
+   37577.90000000002,
+   37583.09999999998,
+   "pointerup",
+   true,
+   "rackBack",
+   1206.81005859375,
+   30.09000015258789
+  ],
+  [
+   37577.90000000002,
+   37583.30000000005,
+   "click",
+   true,
+   "rackBack",
+   1206,
+   30
+  ],
+  [
+   39053.5,
+   39276.20000000007,
+   "pointerdown",
+   true,
+   "start",
+   989.4500122070312,
+   626.3900146484375
+  ],
+  [
+   39054.20000000007,
+   39277.20000000007,
+   "pointerup",
+   true,
+   "start",
+   989.4500122070312,
+   626.3900146484375
+  ],
+  [
+   39054.20000000007,
+   39277.30000000005,
+   "click",
+   true,
+   "start",
+   989,
+   626
+  ],
+  [
+   39791.70000000007,
+   39816.70000000007,
+   "pointerdown",
+   true,
+   "practice",
+   1110.1099853515625,
+   181.7899932861328
+  ],
+  [
+   39791.80000000005,
+   39817.5,
+   "pointerup",
+   true,
+   "practice",
+   1110.1099853515625,
+   181.7899932861328
+  ],
+  [
+   39791.80000000005,
+   39817.5,
+   "click",
+   true,
+   "practice",
+   1110,
+   181
+  ],
+  [
+   40465.59999999998,
+   40466.80000000005,
+   "pointerdown",
+   true,
+   null,
+   1008.8099975585938,
+   349.44000244140625
+  ],
+  [
+   40465.70000000007,
+   40467.30000000005,
+   "pointerup",
+   true,
+   null,
+   1008.8099975585938,
+   349.44000244140625
+  ],
+  [
+   40465.70000000007,
+   40467.30000000005,
+   "click",
+   true,
+   null,
+   1008,
+   349
+  ]
+ ],
+ "browser": "156.0.8078.79",
+ "clearance": {
+  "home": {
+   "W": 1280,
+   "H": 720,
+   "x": 400.54300589929323,
+   "y": 183.49718442681402,
+   "radius": 46.800000000000004,
+   "lower": 96.80329013091446,
+   "under": 0,
+   "overlap": []
+  },
+  "roles": {
+   "W": 1280,
+   "H": 720,
+   "x": 622.6049372021686,
+   "y": 258.46824605421443,
+   "radius": 121.68,
+   "lower": 94.7549689231904,
+   "under": 0,
+   "overlap": []
+  },
+  "568x320": {
+   "W": 568,
+   "H": 320,
+   "x": 179.28410457870322,
+   "y": 124.74813499715354,
+   "radius": 20.8,
+   "lower": 88.13687954043161,
+   "under": 0,
+   "overlap": []
+  },
+  "320x568": {
+   "W": 320,
+   "H": 568,
+   "x": 155.46094141605525,
+   "y": 165.74169783331084,
+   "radius": 36.92,
+   "lower": 109.80130867220831,
+   "under": 0,
+   "overlap": []
+  },
+  "844x390": {
+   "W": 844,
+   "H": 390,
+   "x": 264.6839549901133,
+   "y": 133.31701606604003,
+   "radius": 25.35,
+   "lower": 85.2694508787988,
+   "under": 0,
+   "overlap": []
+  },
+  "1280x720": {
+   "W": 1280,
+   "H": 720,
+   "x": 407.61429966468074,
+   "y": 183.46168433196382,
+   "radius": 46.800000000000004,
+   "lower": 95.73637364995794,
+   "under": 0,
+   "overlap": []
+  }
+ }
+}

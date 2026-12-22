@@ -1,0 +1,5 @@
+town town
+median -5.318 7.132 36.901 median % 7.1319 OPEN
+p95 1.204 51.285 44.83 median % 44.8304 OPEN
+sim 54.167 81.818 125.0 median % 81.8182 
+render -6.271 2.964 34.538 median % 2.9641 

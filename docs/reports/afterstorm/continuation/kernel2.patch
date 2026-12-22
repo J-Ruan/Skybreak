@@ -1,0 +1,29 @@
+diff --git a/src/mix.c b/src/mix.c
+index 650b9d80..2eeb3c3b 100644
+--- a/src/mix.c
++++ b/src/mix.c
+@@ -73,7 +73,23 @@ EXPORT int render(double frame,unsigned n){
+     double ll=0,rr=0,b=0,a1=0,a2=0;
+     const double step=v->step,ht=v->hzT,pt=v->panT,gt=v->gainT;
+     const float *samples=pcm+v->offset;
+-    for(unsigned j=begin;j<n&&f<v->size;j++,f+=step){
++    // The exact recurrence also recognizes a target to within the last
++    // representable step. Never approximate a moving pan, filter or gain.
++    const int steady=p==pt+decay*(p-pt) && h==ht+decay*(h-ht) && g==gt+decay*(g-gt);
++    if(steady){
++      const Pair fc=quadrature(h*(PI/rate)),pan=quadrature((1.+p)*(PI*.25));
++      const double s=fc.s,c=fc.c,d=1.1220184543019633*s*c,norm=1./(1.+d);
++      b=s*s*norm;a1=2.*(s*s-c*c)*norm;a2=(1.-d)*norm;ll=pan.c;rr=pan.s;
++      // Same sample order and Float32 summation, with the stationary
++      // coefficients hoisted out of the loop.
++      for(unsigned j=begin;j<n&&f<v->size;j++,f+=step){
++        const unsigned k=(unsigned)f;
++        double x=samples[k]+((double)samples[k+1]-samples[k])*(f-k);
++        double y=b*(x+2.*x1+x2)-a1*y1-a2*y2;
++        out[j]+=ll*y*g;out[j+CHUNK]+=rr*y*g;
++        x2=x1;x1=x;y2=y1;y1=y;
++      }
++    }else for(unsigned j=begin;j<n&&f<v->size;j++,f+=step){
+       if(h!=oh){
+         // Web Audio lowpass at -1 dB Q, bilinear transform with prewarping.
+         const Pair vq=quadrature(h*(PI/rate));

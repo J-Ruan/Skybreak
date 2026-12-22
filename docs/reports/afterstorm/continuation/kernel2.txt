@@ -1,0 +1,30 @@
+6edc52df8a4691417e9eadee6266dade2114f6ea9569c4719bcfbc2d71ac6c03  /tmp/tmp.wzH3oNdU5I/mix.wasm
+6edc52df8a4691417e9eadee6266dade2114f6ea9569c4719bcfbc2d71ac6c03  assets/mix.wasm
+{
+  hz: 44100,
+  motion: false,
+  samples: 352800,
+  completed: 10,
+  ms: [ 158.19463399999998, 567.8170769999999 ]
+}
+{
+  hz: 44100,
+  motion: true,
+  samples: 352800,
+  completed: 10,
+  ms: [ 460.7561529999999, 498.30491699999993 ]
+}
+{
+  hz: 48000,
+  motion: false,
+  samples: 384000,
+  completed: 12,
+  ms: [ 198.79117500000007, 216.87624200000027 ]
+}
+{
+  hz: 48000,
+  motion: true,
+  samples: 384000,
+  completed: 12,
+  ms: [ 653.174524, 533.4917110000001 ]
+}

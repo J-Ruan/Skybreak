@@ -1,0 +1,25 @@
+switch opening
+median 8.485 1.253 5.014 median % 5.0142 OPEN
+p95 47.188 -23.666 10.474 median % 10.4738 OPEN
+sim 144.444 111.111 100.0 median % 111.1111 
+render 6.942 0.376 3.587 median % 3.5868 
+switch raid
+median 3.761 3.757 0.816 median % 3.757 
+p95 5.537 10.363 -5.015 median % 5.5375 
+sim 81.818 100.0 80.0 median % 81.8182 
+render 2.989 3.669 0.46 median % 2.9886 
+switch town
+median 13.803 11.804 13.031 median % 13.0305 OPEN
+p95 4.524 1.577 8.383 median % 4.5244 
+sim 116.667 100.0 116.667 median % 116.6667 
+render 10.651 8.295 8.785 median % 8.7853 
+silent bridge
+median -3.502 2.996 1.342 median % 1.3419 
+p95 -36.983 12.823 1.397 median % 1.3974 
+sim 5.0 4.762 -10.0 median % 4.7619 
+render -3.363 2.633 1.456 median % 1.4558 
+silent town
+median -4.434 -3.906 -3.713 median % -3.9062 
+p95 -11.602 3.243 28.304 median % 3.2427 
+sim 8.333 -14.286 3.704 median % 3.7037 
+render -7.088 -5.438 -0.762 median % -5.4377 

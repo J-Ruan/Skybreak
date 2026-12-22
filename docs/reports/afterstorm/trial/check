@@ -1,0 +1,57 @@
+3a66d2f38ecacaa0a92fb7f5d2152ae832277fd1 197d790b6ee67ea5afeda2ba804a344058275cdb 19ff8e2063926f12e2ef0b2742758be553560d27
+ART.md: OK
+DESIGN.md: OK
+PERFORMANCE.md: OK
+README.md: OK
+Review.pdf: OK
+START.txt: OK
+Skybreak-Afterstorm.html: OK
+Skybreak-Afterstorm.pdf: OK
+TESTS.md: OK
+art/01-lobby.jpg: OK
+art/02-operator.jpg: OK
+art/03-armory.jpg: OK
+art/04-store.jpg: OK
+art/05-market.jpg: OK
+art/06-archive.jpg: OK
+art/07-raid.jpg: OK
+art/russo-license.txt: OK
+baseline/before.txt: OK
+baseline/budget.csv: OK
+baseline/game.sha256: OK
+baseline/groups.csv: OK
+baseline/readiness.json: OK
+baseline/response.csv: OK
+baseline/settled.json: OK
+blind.csv: OK
+checklist.csv: OK
+gate.py: OK
+inherited.csv: OK
+response.py: OK
+startup.py: OK
+visual.csv: OK
+Skybreak.html: OK
+Skybreak.zip: OK
+PASS release hashes and offline archive
+/workspace/storm/original/dist/Skybreak.html 13535684
+HTML 8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6
+over budget 6 [('b6-silent-extra', 'bridge'), ('b6-silent-extra', 'town'), ('switch', 'opening'), ('switch-check', 'raid'), ('switch-check', 'town'), ('switch-extra', 'opening')]
+38 groups, 228 distinct series
+38 groups 114 pairs 228 unique sequences
+over budget 6 ['b6-silent-extra/bridge', 'b6-silent-extra/town', 'switch/opening', 'switch-check/raid', 'switch-check/town', 'switch-extra/opening']
+{'通过': 141, '失败': 13, '待补验': 24}
+first action 0 / 0 risk cases 0 / 0
+UI probe clean
+OPEN
+36 runs, 72 response rows, open: [('2ce317c', 'raf', '进基地'), ('2ce317c', 'rapid', '进基地')]
+enter→hit 1963.4 → 2188.9 ms 
+start→DOM 562.0 → 1330.8 ms OPEN
+enter→DOM 4017.0 → 5003.6 ms OPEN
+Reference only: 6 frame overruns, native entry and first click OPEN
+before 1
+58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118  /workspace/storm/ref/394.html
+3e63b990f0ad3c42c4702c4220093bce64ffadc2c7a51aab8c94c392b0f5d8cc  /workspace/storm/ref/Skybreak.html
+ae4f46ae5f4f18f435fe5d2adf84313d144367de820e06bdf6b135807d6b758b  /workspace/storm/ref/b4.html
+7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4  /workspace/storm/ref/b5.html
+97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b  /workspace/storm/ref/b6.html
+3b050e2ac7943080c95b651c17612f3a9b168f2b551603e7144ca445d0096daf  /workspace/storm/ref/px.html

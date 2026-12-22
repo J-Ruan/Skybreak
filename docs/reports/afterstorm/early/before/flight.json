@@ -1,0 +1,245 @@
+{
+ "view": [
+  1600,
+  900
+ ],
+ "html": "8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6",
+ "errors": [],
+ "warnings": [
+  "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "[.WebGL-0x1d84001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x1d84001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x1d84001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x1d84001f3400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "frames": {
+  "01": {
+   "now": 10273.300000011921,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 155,
+    "triangles": 148726
+   },
+   "meshes": [],
+   "armed": true,
+   "hover": ""
+  },
+  "02": {
+   "now": 19028.80000001192,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 139,
+    "triangles": 157110
+   },
+   "meshes": [],
+   "armed": true,
+   "hover": ""
+  },
+  "03": {
+   "now": 32789.80000001192,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 13,
+    "triangles": 39254
+   },
+   "meshes": [],
+   "armed": true,
+   "hover": ""
+  }
+ },
+ "events": [
+  [
+   5903.5,
+   5907.300000011921,
+   "pointerdown",
+   true,
+   "enterGame",
+   408.7799987792969,
+   560.75
+  ],
+  [
+   5903.700000017881,
+   5908.600000023842,
+   "pointerup",
+   true,
+   "enterGame",
+   408.7799987792969,
+   560.75
+  ],
+  [
+   5903.700000017881,
+   5908.700000017881,
+   "click",
+   true,
+   "enterGame",
+   408,
+   560
+  ],
+  [
+   15096.700000017881,
+   15329.200000017881,
+   "pointerdown",
+   true,
+   "roles",
+   378.8500061035156,
+   37.75
+  ],
+  [
+   15096.800000011921,
+   15330.5,
+   "pointerup",
+   true,
+   "roles",
+   378.8500061035156,
+   37.75
+  ],
+  [
+   15096.800000011921,
+   15330.700000017881,
+   "click",
+   true,
+   "roles",
+   378,
+   37
+  ],
+  [
+   26045.40000000596,
+   26047.90000000596,
+   "pointerdown",
+   true,
+   "base",
+   1314.4100341796875,
+   776.4199829101562
+  ],
+  [
+   26046.100000023842,
+   26048.600000023842,
+   "pointerup",
+   true,
+   "base",
+   1314.4100341796875,
+   776.4199829101562
+  ],
+  [
+   26046.100000023842,
+   26048.80000001192,
+   "click",
+   true,
+   "base",
+   1314,
+   776
+  ],
+  [
+   30954.70000001788,
+   30956.600000023842,
+   "pointerdown",
+   true,
+   "armory",
+   457.3599853515625,
+   37.75
+  ],
+  [
+   30954.70000001788,
+   30957,
+   "pointerup",
+   true,
+   "armory",
+   457.3599853515625,
+   37.75
+  ],
+  [
+   30954.70000001788,
+   30957,
+   "click",
+   true,
+   "armory",
+   457,
+   37
+  ],
+  [
+   32773.40000000596,
+   32776.20000001788,
+   "pointerdown",
+   true,
+   "",
+   175.63999938964844,
+   722.030029296875
+  ],
+  [
+   32773.90000000596,
+   32776.90000000596,
+   "pointerup",
+   true,
+   "",
+   175.63999938964844,
+   722.030029296875
+  ],
+  [
+   32773.90000000596,
+   32777.10000002384,
+   "click",
+   true,
+   "",
+   175,
+   722
+  ],
+  [
+   33461.80000001192,
+   33464.10000002384,
+   "pointerdown",
+   true,
+   "equip",
+   1354.760009765625,
+   617.1699829101562
+  ],
+  [
+   33461.90000000596,
+   33464.70000001788,
+   "pointerup",
+   true,
+   "equip",
+   1354.760009765625,
+   617.1699829101562
+  ],
+  [
+   33461.90000000596,
+   33464.90000000596,
+   "click",
+   true,
+   "equip",
+   1354,
+   617
+  ]
+ ],
+ "browser": "156.0.8078.79"
+}

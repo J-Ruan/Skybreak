@@ -1,0 +1,284 @@
+{
+ "view": [
+  1600,
+  900
+ ],
+ "html": "3d3ed96c597d56467155463414825296a2477321a557234f65bedf6a5e17017f",
+ "errors": [],
+ "warnings": [
+  "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "[.WebGL-0x117c001f2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x117c001f2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x117c001f2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x117c001f2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "frames": {
+  "01": {
+   "now": 7392.4000000059605,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 78,
+    "triangles": 119608
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "02": {
+   "now": 13085.699999988079,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 75,
+    "triangles": 162676
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "03": {
+   "now": 20285.30000001192,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 17,
+    "triangles": 46574
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  }
+ },
+ "events": [
+  [
+   3833.699999988079,
+   3836.699999988079,
+   "pointerdown",
+   true,
+   "enterGame",
+   408.7799987792969,
+   560.75
+  ],
+  [
+   3833.699999988079,
+   3837.699999988079,
+   "pointerup",
+   true,
+   "enterGame",
+   408.7799987792969,
+   560.75
+  ],
+  [
+   3833.699999988079,
+   3837.699999988079,
+   "click",
+   true,
+   "enterGame",
+   408,
+   560
+  ],
+  [
+   10113.90000000596,
+   10117.800000011921,
+   "pointerdown",
+   true,
+   "roles",
+   375.5799865722656,
+   37.75
+  ],
+  [
+   10114.300000011921,
+   10119.199999988079,
+   "pointerup",
+   true,
+   "roles",
+   375.5799865722656,
+   37.75
+  ],
+  [
+   10114.300000011921,
+   10119.300000011921,
+   "click",
+   true,
+   "roles",
+   375,
+   37
+  ],
+  [
+   16671.90000000596,
+   16674,
+   "pointerdown",
+   true,
+   "base",
+   1332.81005859375,
+   776.4199829101562
+  ],
+  [
+   16672.80000001192,
+   16675.09999999404,
+   "pointerup",
+   true,
+   "base",
+   1332.81005859375,
+   776.4199829101562
+  ],
+  [
+   16672.80000001192,
+   16675.19999998808,
+   "click",
+   true,
+   "base",
+   1332,
+   776
+  ],
+  [
+   18959.5,
+   18963.80000001192,
+   "pointerdown",
+   true,
+   "armory",
+   454.1000061035156,
+   37.75
+  ],
+  [
+   18960.30000001192,
+   18964.40000000596,
+   "pointerup",
+   true,
+   "armory",
+   454.1000061035156,
+   37.75
+  ],
+  [
+   18960.30000001192,
+   18964.59999999404,
+   "click",
+   true,
+   "armory",
+   454,
+   37
+  ],
+  [
+   20272.09999999404,
+   20274.40000000596,
+   "pointerdown",
+   true,
+   "",
+   146.38999938964844,
+   806
+  ],
+  [
+   20272.5,
+   20275.19999998808,
+   "pointerup",
+   true,
+   "",
+   146.38999938964844,
+   806
+  ],
+  [
+   20272.5,
+   20275.19999998808,
+   "click",
+   true,
+   "",
+   146,
+   806
+  ],
+  [
+   21396.5,
+   21399.09999999404,
+   "pointerdown",
+   true,
+   "equip",
+   1376.5,
+   663.4000244140625
+  ],
+  [
+   21396.90000000596,
+   21399.59999999404,
+   "pointerup",
+   true,
+   "equip",
+   1376.5,
+   663.4000244140625
+  ],
+  [
+   21396.90000000596,
+   21399.69999998808,
+   "click",
+   true,
+   "equip",
+   1376,
+   663
+  ]
+ ],
+ "browser": "156.0.8078.79"
+}

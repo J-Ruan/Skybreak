@@ -1,0 +1,8 @@
+01 6400.9000000059605 {'gl': 0, 'calls': 79, 'triangles': 119610}
+02 12372.40000000596 {'gl': 0, 'calls': 75, 'triangles': 162676}
+02-inspect 17626.5 {'gl': 0, 'calls': 75, 'triangles': 162616}
+03 23209.90000000596 {'gl': 0, 'calls': 17, 'triangles': 46574}
+07 26000.40000000596 {'gl': 0, 'calls': 87, 'triangles': 154334}
+08 33787.59999999404 {'gl': 0, 'calls': 19, 'triangles': 24127}
+09 39032.40000000596 {'gl': 0, 'calls': 87, 'triangles': 154334}
+[] ['Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation', '[.WebGL-0x19ac001f2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels', '[.WebGL-0x19ac001f2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels', '[.WebGL-0x19ac001f2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels']

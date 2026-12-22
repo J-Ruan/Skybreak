@@ -1,0 +1,12 @@
+bridge 0 before
+bridge b6.html 108.5 198.2 0.41833333333333333 104 [0, 6, 1744, 183, 18]
+bridge 0 after
+bridge Skybreak.html 104.7 124.9 0.38666666666666666 104 [0, 6, 1744, 183, 18]
+bridge 1 after
+bridge Skybreak.html 104.85 135.5 0.42583333333333334 104 [0, 6, 1744, 183, 18]
+bridge 1 before
+bridge b6.html 101.80000000000001 120.1 0.4116666666666667 104 [0, 6, 1744, 183, 18]
+bridge 2 before
+bridge b6.html 100.6 114.5 0.3375 104 [0, 6, 1744, 183, 18]
+bridge 2 after
+bridge Skybreak.html 101.95 116.1 0.3333333333333333 104 [0, 6, 1744, 183, 18]

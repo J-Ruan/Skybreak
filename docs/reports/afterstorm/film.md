@@ -13,7 +13,7 @@
 |568x320|[11b3e82](../afterstorm-32820bd3/film/before-568x320.mp4)|[32820bd3](../afterstorm-32820bd3/film/after-568x320.mp4)|[01:01.52](film/after-568x320.mp4)|[原始记录](film/after-568x320.json) | [时钟](film/after-568x320-clock.json)|543|-5.4|4.17 秒，00:45.05|
 |320x568|[11b3e82](../afterstorm-32820bd3/film/before-320x568.mp4)|[32820bd3](../afterstorm-32820bd3/film/after-320x568.mp4)|[01:04.02](film/after-320x568.mp4)|[原始记录](film/after-320x568.json) | [时钟](film/after-320x568-clock.json)|553|-4.3|3.25 秒，00:50.72|
 
-## 已入库画面
+## 截图与录像定位
 
 |窗口|基地|干员|军械库|仓库|市场|档案|出发|实战|返回|
 |---|---|---|---|---|---|---|---|---|---|
@@ -22,4 +22,12 @@
 |568x320|[00:07.44](film/after-568x320/01.jpg)|[00:13.44](film/after-568x320/02.jpg)|[00:23.46](film/after-568x320/03.jpg)|[00:37.52](film/after-568x320/04.jpg)|[00:30.90](film/after-568x320/05.jpg)|[00:40.34](film/after-568x320/06.jpg)|[00:44.95](film/after-568x320/07.jpg)|[00:53.91](film/after-568x320/08.jpg)|[00:59.93](film/after-568x320/09.jpg)|
 |320x568|[00:07.89](film/after-320x568/01.jpg)|[00:15.10](film/after-320x568/02.jpg)|[00:22.89](film/after-320x568/03.jpg)|[00:42.35](film/after-320x568/04.jpg)|[00:34.15](film/after-320x568/05.jpg)|[00:45.09](film/after-320x568/06.jpg)|[00:50.54](film/after-320x568/07.jpg)|[00:57.82](film/after-320x568/08.jpg)|[01:02.23](film/after-320x568/09.jpg)|
 
-其余采集尚未列入本表。
+## 检视与配件试射
+
+[02:35.77](film/inspect-1280x720.mp4) | [原始记录](film/inspect-1280x720.json) | [时钟](film/inspect-1280x720-clock.json)
+
+旋转干员、近看、复位、减动态、静音与恢复。三把枪均在工坊修改配件并进入训练场实际射击。每次从暂停回到工坊时，程序会自动恢复工坊页签，原始输入中保留三条非用户点击。
+
+- [P90](film/inspect-1280x720/shoot0.jpg)　01:22.90，实际发射 7 发，槽位 0。
+- [M249](film/inspect-1280x720/shoot4.jpg)　01:56.62，实际发射 6 发，槽位 4。
+- [M24](film/inspect-1280x720/shoot10.jpg)　02:26.47，实际发射 1 发，槽位 10。

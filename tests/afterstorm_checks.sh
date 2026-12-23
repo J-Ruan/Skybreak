@@ -34,6 +34,7 @@ more)
  done
  run drill env STORM_COMPACT=1 python tests/storm_drill.py "$R/drill" "$G" 1280x720
  run retail env STORM_COMPACT=1 python tests/storm_room.py "$R/retail" "$G" 1366x768
+ run clues env STORM_COMPACT=1 python tests/storm_clues.py "$R/clues" "$G" 1280x720
  run random python tests/storm_rng.py "$R/random" "$T/download.html"
  run trace python tests/revision_response.py "$R/native/trace" "$T/px.html" "$G" --trace --rapid --pilot
  run free python tests/revision_response.py "$R/native/free" "$T/px.html" "$G" --trace --free

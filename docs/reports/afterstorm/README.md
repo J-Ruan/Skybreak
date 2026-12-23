@@ -31,3 +31,22 @@
 - [工坊实点、52 个窗口和估值](probe/probe.json)通过[原门槛](logs/gate-ui.txt)。[三个地图高低画质往返](clips/pixels.json)对照 2b9e511，19 个完整画面均为零差异。
 - [混音传递](logs/dsp.txt)和 [M24 首发后近战打断](bolt/result.json)通过。首次执行脚本两参数反序，未启动游戏，保留[失败日志](logs/bolt.txt)。已调整顺序，后续记录为 bolt-fixed。
 - 录像仅用来查布局、交互和声音时间线。计时时单独串行跑浏览器。非计时的动画读回使用已归档且指纹一致的 11b3e82 原侧，不复制任何旧耗时作为新成绩。
+
+## 实机画面
+
+[连续有声实录与时间码](film.md) · [三组参考与本包逐页切换](compare.html) · [逐项差距](visual.csv) · [开发沿革与旧例校验](lineage.txt)
+
+![接续版基地，1920×1080 自动画质实机原帧](film/after-1920x1080/01.jpg)
+
+| [干员](film/after-1920x1080/02.jpg) | [军械库](film/after-1920x1080/03.jpg) | [仓库](film/after-1920x1080/04.jpg) |
+|---|---|---|
+| ![](film/after-844x390/02.jpg) | ![](film/after-844x390/03.jpg) | ![](film/after-844x390/04.jpg) |
+| [市场](film/after-1920x1080/05.jpg) | [档案](film/after-1920x1080/06.jpg) | [出发](film/after-1920x1080/07.jpg) |
+| ![](film/after-844x390/05.jpg) | ![](film/after-844x390/06.jpg) | ![](film/after-844x390/07.jpg) |
+
+### 另外两条试玩路线
+
+1. 进入游戏 → 团队竞技 → 选择配置开战 → 开火 → 暂停退出 → 回基地选经典五波。两场使用各自的装备，核对仓库未扣实物。
+2. 大厅 → 训练靶场 → 试射并返回 → 创意工坊 → 爆破或大逃杀 → 选练习 → 返回。确认原封面、靶场独立入口和三个主玩法都保留。
+
+本次新增几何、雨窗、材质和光照用[源码](../../../src/)程序生成。未增加外部运行时资源。保留[项目许可](../../../LICENSE.md)、[原始资源](../../../assets/)、[Three.js](../../../assets/THREE-LICENSE.txt)、[Russo](../../../assets/russo-license.txt)与[语音许可](../../../assets/comms/KOKORO-LICENSE.txt)。按 [build.py](../../../build.py) 内嵌资源重建。概念图仅在比稿器里读取。

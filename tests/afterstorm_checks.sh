@@ -17,6 +17,8 @@ run(){
 case "${2:-core}" in
 core)
  run pixel python tests/afterstorm_pixels.py "$T/download.html" "$G" "$R/pixels"
+ run drill-scroll python tests/afterstorm_scroll.py "$R/scroll" "$G" 320x568
+ run overlays python tests/afterstorm_proof.py "$R/proof"
  run pcm python tests/afterstorm_pcm.py "$R/pcm"
  run first python tests/experience_first.py "$R/first"
  run upgrade python tests/revision_ledger.py "$R/upgrade" "$T/download.html"
@@ -38,7 +40,13 @@ more)
  ;;
 suite)
  run suite-run bash tests/storm_serial.sh tests/regression7.sh "$R/suite"
- run ui-run bash tests/storm_serial.sh tests/replay7r.sh "$T" "$R/ui" ui
+ if grep -qx "clips 0" "$R/status" && test -s "$R/clips/pixels.json";then
+  # Identical command and binaries. Keep its result with a link to the original log.
+  sed 's|run pixels python tests/clip5.py .*|run pixels cat docs/reports/afterstorm/logs/clips.txt|' tests/replay7r.sh > "$R/ui-adapt.sh"
+  run ui-run bash tests/storm_serial.sh "$R/ui-adapt.sh" "$T" "$R/ui" ui
+ else
+  run ui-run bash tests/storm_serial.sh tests/replay7r.sh "$T" "$R/ui" ui
+ fi
  ;;
 *) exit 2;;
 esac

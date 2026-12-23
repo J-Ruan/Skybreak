@@ -1,0 +1,9 @@
+Wed Dec 23 10:25:06 UTC 2026
+python docs/handoff/beta-7/priority.py docs/reports/afterstorm/ui/priority.json --check 
+unavailable 最后五秒！ -> 最后五秒！ 1
+normal 最后五秒！ -> 最后五秒！ 1
+voiceOff 最后五秒！ -> 最后五秒！ 1
+muted 最后五秒！ -> 最后五秒！ 1
+notifyOff 最后五秒！ -> 最后五秒！ 1
+switchOff 最后五秒！ -> 最后五秒！ 0
+Wed Dec 23 10:25:25 UTC 2026

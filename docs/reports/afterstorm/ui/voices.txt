@@ -1,0 +1,4 @@
+Wed Dec 23 10:28:03 UTC 2026
+python tests/voices7r.py docs/reports/afterstorm/ui/voices /workspace/storm-handoff/check3/Skybreak.html 
+{'sameEvents': True, 'eventCount': [1482, 1482], 'sameActions': True, 'residual': {'peak': 4.172325134277344e-07, 'rms': [4.3078797287311627e-08, 4.390927621890415e-08], 'mono': 3.306265622219672e-08}, 'rmsDb': np.float64(-147.23100983338225), 'before': {'peak': 0.8504534959793091, 'rms': [0.1774409026977816, 0.18078671877638242], 'mono': 0.17520326375961304}, 'after': {'peak': 0.8504534959793091, 'rms': [0.17744090302444684, 0.18078671939592433], 'mono': 0.17520326375961304}}
+Wed Dec 23 10:28:36 UTC 2026

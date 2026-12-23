@@ -93,3 +93,4 @@ gate-budget 1
 random-final 0
 deploy 0
 suite-run 0
+ui-run 0

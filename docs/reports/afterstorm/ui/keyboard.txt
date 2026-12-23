@@ -1,0 +1,16 @@
+Wed Dec 23 10:13:55 UTC 2026
+python tests/keyboard7.py docs/reports/afterstorm/ui/keyboard 
+Space ['menu', '', '基地\n干员\n军械库\n仓库\n市场\n档案']
+Enter ['menu', 'settings', 'back']
+Escape ['menu', '', 'settings']
+Enter ['menu', '', 'mode-raid']
+ArrowRight ['menu', '', 'mode-team']
+Enter ['menu', '', 'mode-team']
+ArrowRight ['menu', '', 'mode-classic']
+Enter ['menu', '', 'mode-classic']
+Traceback (most recent call last):
+  File "/workspace/storm-handoff/game/tests/keyboard7.py", line 34, in <module>
+    assert js('menuMode')==k
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+Wed Dec 23 10:14:09 UTC 2026

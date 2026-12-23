@@ -11,3 +11,11 @@
 - [路线](suite/maps/routes/routes.json)共 24 条，起步方向与绕行分别检查，末端均无剩余节点，两项阻挡均为假。[并发](suite/maps/bounds/bounds.json)检查第二页取得占用的结果依次为假、真。[黑潮港](suite/port/status.txt)有高炮与供电路径、气象和地表检查。[竞技、爆破与训练](suite/tactics/status.txt)保留实际回合、射击、接管、导航和清场状态。
 - [规则](suite/fixes/status.txt)覆盖转移、门口交互、治疗、移动和射击。有无遗物各 24 次开门，治疗后恢复到 15.128 kg。[15 把枪的装填比对](suite/archive/log/compare.txt)两种配置、两种换弹、401 个时点，共 24,060 项姿势一致。[五名干员能力确认](deploy/actions.json)另有实操数据，八人演练入口见[演练记录](drill/actions.json)。
 - [音频与模拟](suite/live.txt)在实声、静音、无声卡模拟和压力条件下事件及结局摘要相同。[混音统计](suite/report.txt)的默认、最大、单声道、实时样本峰值依次为 −1.36、−1.289、−1.22 和 −3.67 dBFS。[36 轮短测](suite/heap.txt)末轮无活动声部。音频文件和事件序列不能代替真人听辨。
+
+## 旧界面脚本
+
+[原始 28 项](ui/status)中 20 项成功，8 项保留失败。[左右手](ui/fingers/inputs.json)各 20 次三指，核对移动、转向、开火、松开和取消。[驾驶](ui/drive/matrix.json)18 组 900 个命中点零错误，退出无滞留指针。[最后五秒](ui/priority.json)六项严格检查、[A/B 站](ui/radio/radio.json)十二组和[移动听觉](ui/hearing.json)十二组均通过。[音频比较](ui/voices.txt)两侧 1482 项事件与动作相同，残差峰值小于 0.000001。
+
+原始报错涉及旧[六卡入口](ui/screens.txt)、[方向键顺序](ui/keyboard.txt)、[透明度按键循环](ui/options.txt)、[默认编号框](ui/paths.txt)、[训练回访](ui/train.txt)、[跳过热身](ui/goals.txt)及[旧仓库函数](ui/state.txt)。这些路径的原始失败与当前入口适配结果分开核对。
+
+[离线试听](ui/audition/audition.json)是第八项。左右脚步成功，语音窗口峰值为零。时间线显示发起语音时为 2.501 秒，异步调用结束时已经到 3.701 秒，紧接着执行静音。保留[原始波形](ui/audition/audition.flac)和首次失败，另测真实播放时钟及离线调度。

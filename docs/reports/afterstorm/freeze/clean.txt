@@ -1,0 +1,18 @@
++ git rev-parse HEAD
+399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21
+++ git status --porcelain
++ test -z ''
++ python tests/verify.py
+PASS release hashes and offline archive
++ python build.py
+/workspace/storm-handoff/check2/rebuild/dist/Skybreak.html 13638625
++ git diff --exit-code --stat HEAD -- dist
++ python tests/verify.py
+PASS release hashes and offline archive
++ cmp dist/Skybreak.zip /workspace/storm-handoff/check2/reload/Skybreak.zip
++ cmp dist/Skybreak.html /workspace/storm-handoff/check2/reload/Skybreak.html
++ sha256sum dist/Skybreak.html dist/Skybreak.zip
+b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79  dist/Skybreak.html
+4d30a227a23a6bacb880a94e5e960343e92900720b0e7344a9079b1dfe671680  dist/Skybreak.zip
+++ git status --porcelain
++ test -z ''

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/storm-handoff/game/tests/storm_bolt.py", line 7, in <module>
+    out.mkdir(exist_ok=False,parents=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: 'dist/Skybreak.html'

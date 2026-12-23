@@ -22,3 +22,12 @@
 请在独立浏览器档案试玩。备份后关闭所有运行页，另取 [接手包](https://github.com/J-Ruan/test1/raw/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/dist/Skybreak.zip) 或 [重构前原件](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip)，核对仓库、余额、档案及待结算。浏览器可能隔离不同本地文件的存储。
 
 同版验收正在进行。前版和开发试验的成绩不计入本包。真人、实体设备、耳机及外放需独立复核。
+
+## 同版复验
+
+[测试机](host.txt) · [版本](matrix/environment.json) · [GitHub 回读](freeze/remote.txt) · [独立工作树复建](freeze/clean.txt) · [运行记录](runs.tsv) · [实机外测条件](external.md)
+
+- [默认空档第一次点击](first-click/summary.txt)使用原评审工具复算三对，单位为毫秒。进入至基地可点 3440.1 → 2510.1，按准备至清单 DOM 587.0 → 170.8，进入至清单 DOM 6661.7 → 4533.1，按准备到免费出发可点 2742.9 → 387.5。DOM 时间不代表显示器已经呈现。完整响应与战斗帧耗另判。
+- [工坊实点、52 个窗口和估值](probe/probe.json)通过[原门槛](logs/gate-ui.txt)。[三个地图高低画质往返](clips/pixels.json)对照 2b9e511，19 个完整画面均为零差异。
+- [混音传递](logs/dsp.txt)和 [M24 首发后近战打断](bolt/result.json)通过。首次执行脚本两参数反序，未启动游戏，保留[失败日志](logs/bolt.txt)。已调整顺序，后续记录为 bolt-fixed。
+- 录像仅用来查布局、交互和声音时间线。计时时单独串行跑浏览器。非计时的动画读回使用已归档且指纹一致的 11b3e82 原侧，不复制任何旧耗时作为新成绩。

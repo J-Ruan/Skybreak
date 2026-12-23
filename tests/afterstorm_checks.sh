@@ -1,0 +1,44 @@
+#!/bin/bash
+# Post-freeze feedback on deterministic renders and real interactions.
+# Each ID has one acquisition. A failed case stays in the ledger.
+set -euo pipefail
+T=$(realpath "$1"); R=docs/reports/afterstorm; G=dist/Skybreak.html
+exec 9>"$T/afterstorm.lock"
+flock -n 9
+run(){
+ local key=$1 rc=0; shift
+ if grep -q "^$key " "$R/status";then return;fi
+ if test -e "$R/suspend.txt";then exit 125;fi
+ git diff --exit-code bfce82dc -- src assets build.py dist
+ test ! -e "$R/logs/$key.txt"
+ bash tests/storm_run.sh "$key" logs 同版专项复核 "$@" || rc=$?
+ echo "$key $rc"|tee -a "$R/status"
+}
+case "${2:-core}" in
+core)
+ run pixel python tests/afterstorm_pixels.py "$T/download.html" "$G" "$R/pixels"
+ run pcm python tests/afterstorm_pcm.py "$R/pcm"
+ run first python tests/experience_first.py "$R/first"
+ run upgrade python tests/revision_ledger.py "$R/upgrade" "$T/download.html"
+ run risk python tests/experience_risk.py "$R/risk"
+ run stock python tests/experience_batch.py "$R/stock"
+ run edges python tests/revision_edges.py "$R/edges"
+ run headroom python tests/storm_lighting.py "$R/headroom" "$G" 1280x720
+ run restore python tests/storm_context.py "$R/restore" "$G"
+ ;;
+more)
+ for size in 1600x900 320x568 568x320 844x390; do
+  run "crew-$size" env STORM_COMPACT=1 python tests/storm_geometry.py "$R/crew/$size" "$G" "$size"
+ done
+ run drill env STORM_COMPACT=1 python tests/storm_drill.py "$R/drill" "$G" 1280x720
+ run retail env STORM_COMPACT=1 python tests/storm_room.py "$R/retail" "$G" 1366x768
+ run random python tests/storm_rng.py "$R/random" "$T/download.html"
+ run trace python tests/revision_response.py "$R/native/trace" "$T/px.html" "$G" --trace --rapid --pilot
+ run free python tests/revision_response.py "$R/native/free" "$T/px.html" "$G" --trace --free
+ ;;
+suite)
+ run suite-run bash tests/storm_serial.sh tests/regression7.sh "$R/suite"
+ run ui-run bash tests/storm_serial.sh tests/replay7r.sh "$T" "$R/ui" ui
+ ;;
+*) exit 2;;
+esac

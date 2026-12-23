@@ -64,7 +64,13 @@ case ${3:?group} in
   run versions python tests/experience_versions.py "$P/versions.csv"
   run history python tests/history7.py "$V/history"
   for c in mass slot stacks fee;do run "$c" python tests/experience_bounds.py "$V/bounds/$c" "$c";done
-  adapt extras -e '/^run local /d' -e '/^run offline /d'
+  # This queue runs the legacy routes before the uninterrupted endurance group.
+  # Defer only derived heap tables until all ten original histories exist.
+  deferred=()
+  if [[ $(git rev-parse "$GAME") == 8e904d85c03e78c43d2b3d958aa722ac4db8dbdc ]];then
+    deferred=(-e '/^run heap-analysis /d' -e '/^run owners /d')
+  fi
+  adapt extras -e '/^run local /d' -e '/^run offline /d' "${deferred[@]}"
   adapt overlay
   adapt warning -e 's/2b9e511/11b3e82/g;s@/Skybreak.html;git@/download.html;git@'
   legacy=(feedback_edges test_game test_entry8 modes)

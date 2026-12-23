@@ -1,6 +1,8 @@
 # 破空行动 · 风暴初霁
 
 **评审候选，未签收**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/dist/Skybreak.html) · [离线 ZIP](https://github.com/J-Ruan/test1/raw/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/dist/Skybreak.zip) · [源码](https://github.com/J-Ruan/test1/tree/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/src) · [校验值](https://github.com/J-Ruan/test1/blob/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/dist/SHA256SUMS)
+**[性能复核](performance.md)**　战斗帧耗 30/40 组通过，原生响应 69/72 项通过。默认新档首击与画面回放通过，仍有性能退步和未完项。
+
 
 ## 交接与处置
 

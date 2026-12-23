@@ -51,3 +51,10 @@
 @media(orientation:landscape) and (max-height:400px){
   #front #dock .signal7{padding-inline:3px}
 }
+/* Keep the drill beside the skill. The complete biography remains scrollable. */
+@media (orientation:portrait) and (max-width:850px){
+ #front.gallery #identity{display:flex;flex-direction:column;overscroll-behavior:contain}
+ #front.gallery #identity>*{flex:none}
+ #front.gallery #identity .story,#front.gallery #identity .story~p{order:1}
+ #front.gallery #identity [data-base=drill]{width:100%;min-height:44px;padding:4px 2px;line-height:1.4;white-space:normal}
+}

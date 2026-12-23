@@ -1,0 +1,65 @@
+cover [1798027891712, 'menu', '', 'raid', None, None, None, ''] 16
+#enterGame [1798027894189, 'menu', '', 'raid', None, None, None, ''] 39
+base [1798027898877, 'menu', '', 'raid', None, None, None, ''] 42
+01 [1798027899311, 'menu', '', 'raid', None, None, None, ''] 43
+rotate [1798027910063, 'menu', '', 'raid', None, None, 5.413333333333333, ''] 63
+drag [1798027911647, 'menu', '', 'raid', None, None, 6.976, ''] 68
+#pose [data-base=portrait] [1798027915927, 'menu', '', 'raid', None, None, 11.224, ''] 85
+head [1798027917885, 'menu', '', 'raid', None, None, 12.997333333333334, ''] 87
+#pose [data-base=reset] [1798027930474, 'menu', '', 'raid', None, None, 25.154666666666667, ''] 108
+[data-do="extras"] [1798027936806, 'menu', 'extras', 'raid', None, None, 31.205333333333332, ''] 116
+#modal [data-base=motion] [1798027937734, 'menu', '', 'raid', None, None, 32.138666666666666, ''] 122
+quiet [1798027939232, 'menu', '', 'raid', None, None, 33.64, ''] 129
+#navigation [data-base=shop] [1798027943065, 'menu', 'depot', 'raid', None, None, 37.38933333333333, ''] 146
+merchant [1798027944502, 'menu', 'depot', 'raid', None, None, 38.792, ''] 147
+[data-stock="close"] [1798027945421, 'menu', '', 'raid', 'classic', None, 39.714666666666666, ''] 158
+[data-do="extras"] [1798027946821, 'menu', 'extras', 'raid', 'classic', None, 41.104, ''] 166
+#modal [data-base=motion] [1798027947602, 'menu', '', 'raid', 'classic', None, 41.888, ''] 172
+restoreMotion [1798027949058, 'menu', '', 'raid', 'classic', None, 43.32266666666667, ''] 176
+#navigation [data-base=shop] [1798027952665, 'menu', 'depot', 'raid', 'classic', None, 46.848, ''] 196
+active [1798027954075, 'menu', 'depot', 'raid', 'classic', None, 48.26133333333333, ''] 200
+[data-stock="close"] [1798027955009, 'menu', '', 'raid', 'classic', None, 49.16266666666667, ''] 213
+[data-do="sound"] [1798027957155, 'menu', '', 'raid', 'classic', None, 51.288, ''] 229
+mute [1798027958768, 'menu', '', 'raid', 'classic', None, 52.90133333333333, ''] 236
+[data-do="sound"] [1798027961488, 'menu', '', 'raid', 'classic', None, 55.568, ''] 246
+#rackLaunch [1798027964557, 'menu', '', 'raid', 'classic', None, 58.592, ''] 253
+#inventory [data-id="0"] [1798027966315, 'menu', '', 'raid', 'classic', None, 60.35733333333334, ''] 261
+rotate [1798027973550, 'menu', '', 'raid', 'classic', None, 67.53066666666666, ''] 272
+#closer [1798027975356, 'menu', '', 'raid', 'classic', None, 69.31466666666667, ''] 273
+spin0 [1798027975808, 'menu', '', 'raid', 'classic', None, 69.76533333333333, ''] 277
+#resetBay [1798027977270, 'menu', '', 'raid', 'classic', None, 71.14933333333333, ''] 278
+#forge [1798027979656, 'menu', '', 'raid', 'classic', None, 73.39466666666667, ''] 283
+#inventory [data-mod]:not([disabled]):not([data-mod=""]) [1798027981196, 'menu', '', 'raid', 'classic', None, 74.848, ''] 285
+fitted0 [1798027981720, 'menu', '', 'raid', 'classic', None, 75.37866666666666, ''] 285
+#specs [data-trial] [1798027986621, 'play', '', 'raid', 'range', 0, 80.06666666666666, ''] 288
+shoot0 [1798027991171, 'play', '', 'raid', 'range', 7, 84.616, ''] 303
+[data-do="menu"] [1798027999528, 'menu', '', 'raid', 'classic', 7, 92.64533333333334, ''] 319
+#rackBack [1798028000331, 'menu', '', 'raid', 'classic', 7, 93.416, ''] 322
+#rackLaunch [1798028002682, 'menu', '', 'raid', 'classic', 7, 95.74933333333334, ''] 333
+#inventory [data-id="4"] [1798028004159, 'menu', '', 'raid', 'classic', 7, 97.23466666666667, ''] 339
+rotate [1798028012176, 'menu', '', 'raid', 'classic', 7, 104.97866666666667, ''] 349
+#closer [1798028014287, 'menu', '', 'raid', 'classic', 7, 107.01333333333334, ''] 355
+spin4 [1798028014733, 'menu', '', 'raid', 'classic', 7, 107.464, ''] 355
+#resetBay [1798028016340, 'menu', '', 'raid', 'classic', 7, 109.06933333333333, ''] 361
+#forge [1798028017374, 'menu', '', 'raid', 'classic', 7, 110.10133333333333, ''] 364
+#inventory [data-mod]:not([disabled]):not([data-mod=""]) [1798028018450, 'menu', '', 'raid', 'classic', 7, 111.18133333333333, ''] 365
+fitted4 [1798028018879, 'menu', '', 'raid', 'classic', 7, 111.61333333333333, ''] 365
+#specs [data-trial] [1798028021754, 'play', '', 'raid', 'range', 0, 114.33866666666667, ''] 368
+shoot4 [1798028027880, 'play', '', 'raid', 'range', 6, 120.17066666666666, ''] 380
+[data-do="menu"] [1798028036415, 'menu', '', 'raid', 'classic', 6, 128.608, ''] 394
+#rackBack [1798028037070, 'menu', '', 'raid', 'classic', 6, 129.26133333333334, ''] 397
+#rackLaunch [1798028040782, 'menu', '', 'raid', 'classic', 6, 132.89866666666666, ''] 408
+#inventory [data-id="10"] [1798028042246, 'menu', '', 'raid', 'classic', 6, 134.36, ''] 419
+rotate [1798028050219, 'menu', '', 'raid', 'classic', 6, 142.056, ''] 427
+#closer [1798028051810, 'menu', '', 'raid', 'classic', 6, 143.49866666666668, ''] 431
+spin10 [1798028052266, 'menu', '', 'raid', 'classic', 6, 143.94933333333333, ''] 435
+#resetBay [1798028053653, 'menu', '', 'raid', 'classic', 6, 145.344, ''] 441
+#forge [1798028055000, 'menu', '', 'raid', 'classic', 6, 146.66666666666666, ''] 444
+#inventory [data-mod]:not([disabled]):not([data-mod=""]) [1798028056666, 'menu', '', 'raid', 'classic', 6, 148.22933333333333, ''] 445
+fitted10 [1798028057102, 'menu', '', 'raid', 'classic', 6, 148.65066666666667, ''] 445
+#specs [data-trial] [1798028059703, 'play', '', 'raid', 'range', 0, 151.20533333333333, ''] 448
+shoot10 [1798028064282, 'play', '', 'raid', 'range', 1, 155.68533333333335, ''] 465
+[data-do="menu"] [1798028071284, 'menu', '', 'raid', 'classic', 1, 162.408, ''] 479
+#rackBack [1798028072164, 'menu', '', 'raid', 'classic', 1, 163.29066666666668, ''] 484
+09 [1798028073559, 'menu', '', 'raid', 'classic', 1, 164.68266666666668, ''] 490
+home [1798028075521, 'menu', '', 'raid', 'classic', 1, 166.62666666666667, ''] 500

@@ -1,0 +1,44 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs/reports/afterstorm/film/inspect-1280x720.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:03:00.70, start: 0.000000, bitrate: 775 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1280x720 [SAR 1:1 DAR 16:9], 595 kb/s, 20 fps, 20 tbr, 10240 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 173 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+[Parsed_volumedetect_0 @ 0x558336588340] n_samples: 0
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 pcm_s16le
+size=N/A time=00:02:58.15 bitrate=N/A speed= 356x    [Parsed_volumedetect_0 @ 0x7f88e80014c0] n_samples: 17348608
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] mean_volume: -34.4 dB
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] max_volume: -6.8 dB
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_6db: 12
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_7db: 121
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_8db: 422
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_9db: 944
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_10db: 1490
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_11db: 2291
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_12db: 3625
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_13db: 5154
+[Parsed_volumedetect_0 @ 0x7f88e80014c0] histogram_14db: 8586
+[out#0/null @ 0x5583364378c0] video:0KiB audio:33884KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:03:00.71 bitrate=N/A speed= 355x    

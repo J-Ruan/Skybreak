@@ -1,0 +1,16 @@
+{
+ "game": "4e408a1e3d3558084d28f02ce58ea46132b8c21b",
+ "hashes": {
+  "switch": "70cda098e1992c17f8cf0f4ea672ed02ea5c32eeda5af208f766dc7b3e327f62",
+  "debt": "ae4f46ae5f4f18f435fe5d2adf84313d144367de820e06bdf6b135807d6b758b",
+  "b5": "7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4",
+  "b6": "97fa487fb47ba14e70061f46878323fad428081e9092014d52de128cf78fa18b",
+  "394": "58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118",
+  "Skybreak": "3e63b990f0ad3c42c4702c4220093bce64ffadc2c7a51aab8c94c392b0f5d8cc",
+  "px": "3b050e2ac7943080c95b651c17612f3a9b168f2b551603e7144ca445d0096daf",
+  "download": "8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6"
+ },
+ "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+ "cpu": "0-3",
+ "clock": "fixed 3 x 10 ms plus synchronous readback for cost5/6, native RAF for response"
+}

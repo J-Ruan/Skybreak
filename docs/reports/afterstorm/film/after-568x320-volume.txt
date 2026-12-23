@@ -1,0 +1,41 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'docs/reports/afterstorm/film/after-568x320.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:01:11.00, start: 0.000000, bitrate: 502 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 568x320 [SAR 1:1 DAR 71:40], 336 kb/s, 20 fps, 20 tbr, 10240 tbn (default)
+      Metadata:
+        handler_name    : VideoHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 libx264
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 160 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+[Parsed_volumedetect_0 @ 0x563ed66dbe40] n_samples: 0
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Stream #0:0(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+      Metadata:
+        handler_name    : SoundHandler
+        vendor_id       : [0][0][0][0]
+        encoder         : Lavc61.19.101 pcm_s16le
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] n_samples: 6817792
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] mean_volume: -28.6 dB
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] max_volume: -5.8 dB
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] histogram_5db: 15
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] histogram_6db: 212
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] histogram_7db: 573
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] histogram_8db: 1519
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] histogram_9db: 2923
+[Parsed_volumedetect_0 @ 0x7f73a40014c0] histogram_10db: 5475
+[out#0/null @ 0x563ed65bbb40] video:0KiB audio:13316KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:11.01 bitrate=N/A speed= 401x    

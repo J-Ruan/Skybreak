@@ -1,0 +1,52 @@
+cover [1798027640772, 'menu', '', 'raid', None, None, None, ''] 28
+#enterGame [1798027641974, 'menu', '', 'raid', None, None, None, ''] 58
+base [1798027646494, 'menu', '', 'raid', None, None, None, ''] 61
+01 [1798027646951, 'menu', '', 'raid', None, None, None, ''] 63
+#navigation [data-base=roles] [1798027651452, 'menu', '', 'raid', None, None, 0.872, ''] 87
+02 [1798027653381, 'menu', '', 'raid', None, None, 2.7866666666666666, ''] 97
+[data-do="extras"] [1798027658728, 'menu', 'extras', 'raid', None, None, 8.04, ''] 121
+#modal [data-base=inspect] [1798027659415, 'menu', '', 'raid', None, None, 8.72, ''] 132
+inspect [1798027660431, 'menu', '', 'raid', None, None, 9.730666666666666, ''] 136
+#recruit [data-base=base] [1798027663257, 'menu', '', 'raid', None, None, 12.546666666666667, ''] 150
+#rackLaunch [1798027665662, 'menu', '', 'raid', None, None, 14.941333333333333, ''] 172
+#inventory [data-id="0"] [1798027666233, 'menu', '', 'raid', None, None, 15.493333333333334, ''] 182
+03 [1798027666806, 'menu', '', 'raid', None, None, 16.056, ''] 184
+rotate [1798027668741, 'menu', '', 'raid', None, None, 17.978666666666665, ''] 193
+#closer [1798027669262, 'menu', '', 'raid', None, None, 18.498666666666665, ''] 203
+#resetBay [1798027669763, 'menu', '', 'raid', None, None, 19, ''] 215
+#equip [1798027670449, 'menu', '', 'raid', 'classic', None, 19.682666666666666, ''] 218
+#navigation [data-base=store] [1798027671796, 'menu', 'depot', 'raid', 'classic', None, 20.994666666666667, ''] 240
+04-empty [1798027672246, 'menu', 'depot', 'raid', 'classic', None, 21.445333333333334, ''] 248
+[data-stock="close"] [1798027673016, 'menu', '', 'raid', 'classic', None, 22.168, ''] 254
+#navigation [data-base=shop] [1798027674794, 'menu', 'depot', 'raid', 'classic', None, 23.941333333333333, ''] 274
+[data-stock="pick:w0"] [1798027675367, 'menu', 'depot', 'raid', 'classic', None, 24.512, ''] 280
+05 [1798027675812, 'menu', 'depot', 'raid', 'classic', None, 24.952, ''] 285
+[data-stock="buy"] [1798027676419, 'menu', 'depot', 'raid', 'classic', None, 25.552, ''] 294
+[data-stock="cancel"] [1798027677120, 'menu', 'depot', 'raid', 'classic', None, 26.234666666666666, ''] 299
+[data-stock="tab:0"] [1798027677763, 'menu', 'depot', 'raid', 'classic', None, 26.856, ''] 304
+[data-stock="filter:3"] [1798027678269, 'menu', 'depot', 'raid', 'classic', None, 27.368, ''] 310
+[data-stock="pick:aid"] [1798027678944, 'menu', 'depot', 'raid', 'classic', None, 28.029333333333334, ''] 317
+[data-stock="buy"] [1798027679597, 'menu', 'depot', 'raid', 'classic', None, 28.68, ''] 323
+[data-stock="confirm"] [1798027680178, 'menu', 'depot', 'raid', 'classic', None, 29.261333333333333, ''] 331
+[data-stock="close"] [1798027680759, 'menu', '', 'raid', 'classic', None, 29.842666666666666, ''] 334
+#navigation [data-base=store] [1798027681844, 'menu', 'depot', 'raid', 'classic', None, 30.925333333333334, ''] 353
+[data-stock="pick:5c57c49217c8fbf178617df94a65b946"] [1798027682329, 'menu', 'depot', 'raid', 'classic', None, 31.416, ''] 360
+04 [1798027682767, 'menu', 'depot', 'raid', 'classic', None, 31.848, ''] 368
+[data-stock="close"] [1798027683523, 'menu', '', 'raid', 'classic', None, 32.608, ''] 375
+#navigation [data-base=archive] [1798027685006, 'menu', 'archive', 'raid', 'classic', None, 34.032, ''] 393
+nav [data-do="d7:tab:1"] [1798027685580, 'menu', 'archive', 'raid', 'classic', None, 34.57333333333333, ''] 404
+06 [1798027686220, 'menu', 'archive', 'raid', 'classic', None, 35.21333333333333, ''] 410
+[data-do="d7:close"] [1798027687070, 'menu', '', 'raid', 'classic', None, 36.06666666666667, ''] 419
+[data-do="start"] [1798027687864, 'menu', 'outfit', 'raid', 'classic', None, 36.858666666666664, ''] 427
+[data-do="practice"] [1798027688471, 'menu', 'outfit', 'raid', 'classic', None, 37.46933333333333, ''] 436
+.scenario summary [1798027688994, 'menu', 'outfit', 'raid', 'classic', None, 37.989333333333335, ''] 443
+07-clear [1798027689513, 'menu', 'outfit', 'raid', 'classic', None, 38.512, ''] 453
+07 [1798027690269, 'menu', 'outfit', 'raid', 'classic', None, 39.264, ''] 465
+[data-do="launchRaid"] [1798027693989, 'play', '', 'raid', 'raid', 0, 42.98133333333333, '合约生效，查看撤离点。'] 469
+combat [1798027694796, 'play', '', 'raid', 'raid', 0, 43.792, '合约生效，查看撤离点。'] 475
+08 [1798027696795, 'play', '', 'raid', 'raid', 13, 45.757333333333335, '合约生效，查看撤离点。'] 493
+[data-do="menu"] [1798027698891, 'paused', 'abandon', 'raid', 'raid', 13, 47.821333333333335, ''] 506
+[data-do="abandonRun"] [1798027699379, 'result', 'debrief', 'raid', 'raid', 13, 48.30133333333333, ''] 507
+[data-do="menu"] [1798027700054, 'menu', '', 'raid', 'classic', 13, 48.842666666666666, ''] 508
+09 [1798027701615, 'menu', '', 'raid', 'classic', 13, 50.376, ''] 515
+home [1798027703539, 'menu', '', 'raid', 'classic', 13, 52.24, ''] 527

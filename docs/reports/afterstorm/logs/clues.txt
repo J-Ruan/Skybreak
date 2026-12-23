@@ -1,0 +1,6 @@
+chapter-1 14542.39999999851 {'gl': 0, 'calls': 19, 'triangles': 21078}
+chapter-2 15763.19999999553 {'gl': 0, 'calls': 19, 'triangles': 17042}
+chapter-3 16642.89999999851 {'gl': 0, 'calls': 19, 'triangles': 18198}
+chapter-4 17374.29999999702 {'gl': 0, 'calls': 19, 'triangles': 21102}
+chapter-5 18080.69999999553 {'gl': 0, 'calls': 19, 'triangles': 17134}
+chapter-6 18907.39999999851 {'gl': 0, 'calls': 19, 'triangles': 17046}

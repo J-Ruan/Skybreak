@@ -1,0 +1,6 @@
+01 10078.099999999627 {'gl': 0, 'calls': 80, 'triangles': 120548}
+pinch 15657.099999999627 {'gl': 0, 'calls': 89, 'triangles': 187562}
+role-1 27536.800000000745 {'gl': 0, 'calls': 77, 'triangles': 168358}
+role-2 43809.800000000745 {'gl': 0, 'calls': 78, 'triangles': 165870}
+role-3 63337.59999999963 {'gl': 0, 'calls': 66, 'triangles': 130414}
+role-4 78464.09999999963 {'gl': 0, 'calls': 65, 'triangles': 133150}

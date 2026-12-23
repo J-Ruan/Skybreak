@@ -70,7 +70,11 @@ case ${3:?group} in
   run replay bash tests/experience_replay.sh "$V/replay" feedback_edges test_game test_entry8 modes goals7 screens7
   ;;
  paths)
-  adapt follow -e '/^run keys /i export STORM_COMPACT=1' -e '/^run gallery /i unset STORM_COMPACT' \
+  extra=()
+  if [[ $(git rev-parse "$GAME") == 399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21 ]];then
+    extra=(-e 's@tests/experience_results.py@tests/afterstorm_results.py@')
+  fi
+  adapt follow "${extra[@]}" -e '/^run keys /i export STORM_COMPACT=1' -e '/^run gallery /i unset STORM_COMPACT' \
     -e '/^run ui /i export STORM_COMPACT=1' -e '/^run risk /d' -e 's/^for size in .*;do$/for size in 1280x720 1920x1080;do/' \
     -e 's/--switch opening town raid royale/--switch opening town raid royale bridge/' \
     -e 's@tests/experience_return.py@tests/storm_laps.py@' \

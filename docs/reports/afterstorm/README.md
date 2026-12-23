@@ -47,3 +47,20 @@
 | 接续初版 | 本版首屏 | 轻点后 |
 |---|---|---|
 | ![](../afterstorm-bfce82dc/scroll/before.jpg) | ![](scroll/before.jpg) | ![](scroll/range.jpg) |
+## 实机画面
+
+[连续有声实录与时间码](film.md) · [三组参考与本包逐页切换](compare.html) · [逐项差距](visual.csv) · [开发沿革与旧例校验](lineage.txt)
+
+![接续版基地，1920×1080 自动画质实机原帧](film/after-1920x1080/01.jpg)
+
+| [干员](film/after-1920x1080/02.jpg) | [军械库](film/after-1920x1080/03.jpg) | [仓库](film/after-1920x1080/04.jpg) |
+|---|---|---|
+| ![](film/after-844x390/02.jpg) | ![](film/after-844x390/03.jpg) | ![](film/after-844x390/04.jpg) |
+| [市场](film/after-1920x1080/05.jpg) | [档案](film/after-1920x1080/06.jpg) | [出发](film/after-1920x1080/07.jpg) |
+| ![](film/after-844x390/05.jpg) | ![](film/after-844x390/06.jpg) | ![](film/after-844x390/07.jpg) |
+
+## 验收记录
+
+[界面探针](probe/probe.json) · [19 个画质切换机位](clips/pixels.json) · [声音传递](dsp/transfer.json) · [枪声打断](bolt/result.json) · [执行结果](status) · [环境和对照版本](matrix/environment.json)
+
+五张表分别记录 [Beta 7](B7.csv)、[修订](B7R.csv)、[最终修订](B7F.csv)、[玩家体验](UX.csv)和[全局美术](ART.csv)。按实测进度更新，保留原编号。对应证据没有齐备的条目保留待补验。外测由[现场记录](external.md)单独判定，未填任何模拟答卷。

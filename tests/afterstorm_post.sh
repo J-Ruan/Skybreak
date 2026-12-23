@@ -19,6 +19,10 @@ case "${1:-}" in
    run memory python tests/storm_memory.py
    run heap-analysis python tests/extract7f.py "$R" "$R/heapTables" heaps
    run owners python tests/afterstorm_owners.py "$R" "$R/heapTables/classes.csv";;
+ accounts)
+   for case in fee backup safe policy death;do
+     run "kit-$case" python tests/afterstorm_deals.py "$R/post/$case" "$case"
+   done;;
  voice)
    run preview-live python tests/afterstorm_preview.py "$R/post/live" live
    run preview-offline python tests/afterstorm_preview.py "$R/post/offline" offline;;
@@ -32,5 +36,5 @@ case "${1:-}" in
  visits)
    run laps python tests/storm_lap_table.py
    run balance python docs/handoff/beta-7/measure.py "$R/suite/fixes/mix/mix.wav";;
- *) echo 'usage: afterstorm_post.sh visits|voice|diagnosis|memory' >&2;exit 2;;
+ *) echo 'usage: afterstorm_post.sh visits|accounts|voice|diagnosis|memory' >&2;exit 2;;
 esac

@@ -1,0 +1,24 @@
+skybreak-beta-1 af0ad12ee vector/Skybreak.html True
+skybreak-beta-1-5 d431824bc vector/Skybreak.html True
+skybreak-beta-2 5bc9a5a44 vector/Skybreak.html True
+skybreak-handoff-beta-2 4eabd089a vector/Skybreak.html True
+fatal: not a tree object
+Traceback (most recent call last):
+  File "/workspace/storm-handoff/game/tests/history7.py", line 33, in <module>
+    for k,h in refs.items():record(k,h)
+                            ^^^^^^^^^^^
+  File "/workspace/storm-handoff/game/tests/history7.py", line 18, in record
+    paths=git('ls-tree','-r','--name-only',h).decode().splitlines()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/storm-handoff/game/tests/history7.py", line 10, in git
+    def git(*args):return read('git',*args)
+                          ^^^^^^^^^^^^^^^^^
+  File "/workspace/storm-handoff/game/tests/history7.py", line 9, in read
+    def read(*args):return check_output(args)
+                           ^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('git', 'ls-tree', '-r', '--name-only', '5065f875bdf3d2a1c52884ef83ac1150bb755ada')' returned non-zero exit status 128.

@@ -1,0 +1,4 @@
+Wed Dec 23 11:34:02 UTC 2026
+python tests/experience_legacy.py goals7 docs/reports/afterstorm/replay/goals7
+Wed Dec 23 11:34:25 UTC 2026
+python tests/experience_legacy.py screens7 docs/reports/afterstorm/replay/screens7

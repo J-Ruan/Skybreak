@@ -30,3 +30,13 @@
 - [雷达像素](more/radar/rows.json)和[实点圆心](more/centers/centers.json)覆盖左右手、三个模式。点圆心无动作，再点暂停、继续都有效。[P90](more/mapped-probe/range.png)显示 50 发、连发，弹量文字未命中热区，中心发射 1 发。拖到冲突位置时按当前编辑器规则撤回，保留[冲突图](more/mapped-probe/conflict.png)和[重开](more/mapped-probe/reopen.png)，该位置未写入存档。
 - [透明度](more/fade/fade.json)验证 0 到 60%、全局和逐键覆盖、恢复跟随、单次撤销及重开，还测试了写入失败与另一标签占用。[选项](more/options/options.json)沿用旧版的试听、设置、冲突及拖动检查，改为在调整透明度后关闭滑块面板再操作尺寸。原报错见 [ui/options.txt](ui/options.txt)。[导入恢复](more/archive/archive.json)验证两个方向、损坏导入及取消，恢复前后资产摘要一致。[42 组实战输入](more/controls/controls.json)和[三指记录](more/fingers/shots.json)另计。
 - [同名物资](more/stock/steps.json)鼠标、键盘、触屏各自完成两份饮料的独立操作，锁定时不显示丢弃，确认框核对名称、数量和编号。取消不变，确认只移除指定编号，刷新均余一件和 9706。
+
+## 矮屏商人页拦截与历史补证
+
+- [568×320 原图](replay/screens7/568-shop.jpg) · [命中原表](replay/screens7/568-shop.json)。进入港务商人后，矮屏规则把未选中的商品列表设成块级显示，挡住商人区。14 项边缘命中失败，保留[原退出码](replay/status)。不再对这个包开始耐久验证。
+- 桌面仓库入口另有旧脚本未展开「整备与预设」的问题。[路由改动](../../../tests/afterstorm_deals.py)只在目标不可见时点击真实入口。[保费余额不足](post/fee/)和[保险](post/policy/)各自核对余额与装备，[死亡与重载](post/death/)检查单次入账和 230 保费。[损坏备份](post/backup/)和[安全箱](post/safe/)覆盖恢复和扩大至三格后的拒绝。五项原断言均通过，旧失败保留在 [control](control/status) 和 [extras](extras/status)。
+- [控制层](overlay/status)遍历 270 组战场界面，另含 54 组底板、别名与 0、37、60 透明度。获取此前工作树中缺失的历史对象后，[历史核查](post/history/history.json)通过，未移动远端标签。
+- [试听复核](post/preview-offline.txt)在离线图的每个触发点后加入一个量子检查。原过程在恢复时跨过整段播放，后一个静音动作可能先于取样执行。新检查仍断言每路波形、事件与开关，增加了触发时钟上限。[原样失败](ui/audition.txt)保留。此处没有真人听辨结论。
+
+- [实时输出](post/live-2/audio.json)在触屏浏览器里记录到一次可信点击、一个 1.238 秒声源，62 个采样窗口的最大峰值 0.5184，无战术事件。第一次监测器与页面全局 samples 同名，保留[失败记录](post/preview-live.txt)。改用显式 window.samples，未改游戏。
+- [临时修复包](repair/screen-fix/)将矮屏商品布局限制在物品页，原 14 处不再遮挡。六尺寸 108 组界面扫描 2,117 个可用控件、10,585 次命中，零错误。[原页](replay/screens7/568-shop.jpg) · [新页](repair/screen-fix/568-shop.jpg) · [切回物品](repair/screen-fix/568-shop-items.jpg)。以上三个截图用可控时钟，左侧实景见正常时钟的[七页记录](film.md)。修复包成绩只作定位，不填入本包的通过行。

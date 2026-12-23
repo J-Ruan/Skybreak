@@ -51,17 +51,17 @@ elif sys.argv[2] == 'live':
               const v=new Float32Array(a.fftSize);
               setInterval(()=>{a.getFloatTimeDomainData(v);
                 let peak=0;for(const x of v)peak=Math.max(peak,Math.abs(x));
-                samples.push([a.context.currentTime,peak,Sound.audition()]);
+                window.samples.push([a.context.currentTime,peak,Sound.audition()]);
               },20);
             }
             return ret
           };
           AudioBufferSourceNode.prototype.start=function(...args){
-            if(Sound.audition())sources.push([this.context.currentTime,args[0],this.buffer.duration,this.buffer.sampleRate]);
+            if(Sound.audition())window.sources.push([this.context.currentTime,args[0],this.buffer.duration,this.buffer.sampleRate]);
             return start.apply(this,args)
           };
           document.addEventListener('click',e=>{
-            if(e.target.closest('[data-do=try-voice]'))trusted.push([e.isTrusted,e.timeStamp,performance.now()])
+            if(e.target.closest('[data-do=try-voice]'))window.trusted.push([e.isTrusted,e.timeStamp,performance.now()])
           },true)
         })()""")
         try:
@@ -69,12 +69,12 @@ elif sys.argv[2] == 'live':
             t.tap('#enterGame')
             t.wait_for_selector('#front.live')
             t.tap('[data-do=settings]:visible')
-            t.evaluate('Sound.audit(evt=>tactical.push(evt))')
+            t.evaluate('Sound.audit(evt=>window.tactical.push(evt))')
             t.tap('[data-do=try-voice]:visible')
             t.wait_for_function("document.querySelector('#audition').textContent.includes('最后五秒')")
-            t.wait_for_function("samples.some(x=>x[2])&&!Sound.audition()")
+            t.wait_for_function("window.samples.some(x=>x[2])&&!Sound.audition()")
             t.screenshot(path=out/'voice.jpg')
-            data.update(t.evaluate('''()=>({trusted,samples,sources,tactical,clock:meter.context.state,
+            data.update(t.evaluate('''()=>({trusted:window.trusted,samples:window.samples,sources:window.sources,tactical:window.tactical,clock:window.meter.context.state,
                 label:document.querySelector('#audition').textContent})'''))
             assert len(data['trusted'])==len(data['sources'])==1 and data['trusted'][0][0]
             assert not data['tactical'] and not data['errors'] and data['clock']=='running'

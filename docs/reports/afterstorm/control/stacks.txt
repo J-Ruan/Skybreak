@@ -1,0 +1,6 @@
+stacks purchased 5520 14 
+stacks refused 5520 14 自备物资最多 13 叠
+确认调整
+stacks corrected 5520 14 自带 13 件，估值 3640。阵亡、超时或退出可能丢失。 实扣保费 0。撤离可带回。
+确认带入并出发
+stacks cancelled 5520 14 

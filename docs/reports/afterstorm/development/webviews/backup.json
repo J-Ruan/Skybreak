@@ -1,0 +1,17 @@
+{
+ "sha": "a89121d17007f17a660da364a13374e7f2d445a1008875c679fd820dfb09dc43",
+ "steps": [
+  {
+   "mode": "menu",
+   "panel": "depot",
+   "station": null,
+   "op": 0,
+   "wallet": 10000,
+   "version": null,
+   "gl": null,
+   "programs": null,
+   "key": "rescue"
+  }
+ ],
+ "errors": []
+}

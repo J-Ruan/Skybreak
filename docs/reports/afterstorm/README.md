@@ -1,0 +1,27 @@
+# 破空行动 · 风暴初霁
+
+**评审候选，未签收**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/8e904d85c03e78c43d2b3d958aa722ac4db8dbdc/dist/Skybreak.html) · [离线 ZIP](https://github.com/J-Ruan/test1/raw/8e904d85c03e78c43d2b3d958aa722ac4db8dbdc/dist/Skybreak.zip) · [源码](https://github.com/J-Ruan/test1/tree/8e904d85c03e78c43d2b3d958aa722ac4db8dbdc/src) · [校验值](https://github.com/J-Ruan/test1/blob/8e904d85c03e78c43d2b3d958aa722ac4db8dbdc/dist/SHA256SUMS)
+
+## 兼容修订 8e904d85
+
+本轮冻结后独立采集，未复用上个游戏包的验收结论。[接续版实测与中断原因](../afterstorm-399bceb6/regression.md) · [三版历史与接手说明](../afterstorm-399bceb6/README.md) · [运行索引](runs.tsv) · [执行状态](status) · [交付文件摘要](../../../dist/SHA256SUMS)
+
+### 三条试玩路线
+
+1. 原封面进入游戏 → 干员 → 雷霆 → 检视 → 确认并返回。军械库选 P90，旋转并装备。市场先取消购买，再购急救包。回仓库查看实物，到档案查看第一章。
+2. 黑潮撤离 → 准备出发 → 练习局，填 73，切换晴天和夜间雷暴，开始练习。按 J 开火，按 P 暂停，退出并确认，回基地。正式出发会结算自有物资。
+3. 团队竞技选配置开战，退出后选经典五波。靶场可直接练枪，角落创意工坊保留爆破和大逃杀。试试竖屏干员技能下的能力演练。
+
+### 数据与回退
+
+请先在仓库账单中导出备份。用独立浏览器资料测试，不覆盖旧 HTML。回退时关闭运行页，取 [接手包](https://github.com/J-Ruan/test1/raw/32820bd31eccc39fd6a4dd654d34a6e83dbf68fa/dist/Skybreak.zip) 或 [原包](https://github.com/J-Ruan/test1/raw/11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f/dist/Skybreak.zip)，按原路径打开，确认仓库、档案、币和待结算。浏览器可能隔离不同本地文件的存储。
+
+新增几何与材质均在[源码](../../../src/)中生成，未加入第三方运行依赖。保留[项目许可](../../../LICENSE.md)、[原始资源](../../../assets/)、[Three.js](../../../assets/THREE-LICENSE.txt)、[Russo](../../../assets/russo-license.txt)及[语音许可](../../../assets/comms/KOKORO-LICENSE.txt)，按 [build.py](../../../build.py) 构建，概念图仅供设计对照。
+
+
+
+## 开发复核
+
+[兼容说明](compat/README.md) · [现场项目](external.md)
+
+[初修反例与配对测量](development/README.md)记录 WebGL 1 编译问题、几何缓冲颜色越界的修正和机库装配的额外开销。

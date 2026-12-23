@@ -4,7 +4,7 @@ a reused failure as successful or copy a historic result into a new run."""
 from pathlib import Path
 import sys,subprocess,hashlib
 r=Path('docs/reports/afterstorm')
-assert subprocess.check_output(['git','show','399bceb6:dist/Skybreak.html'])==Path('dist/Skybreak.html').read_bytes()
+assert subprocess.check_output(['git','show','8e904d85:dist/Skybreak.html'])==Path('dist/Skybreak.html').read_bytes()
 def change(s,old,new):
  assert s.count(old)==1,old
  return s.replace(old,new)
@@ -12,7 +12,8 @@ def main():
  src=Path('tests/regression6.sh').read_text()
  marker='    printf \'%q \' python'
  src=change(src,marker,'''    case "$name" in
-      feedback_edges|test_game|test_entry8|modes) set -- tests/experience_legacy.py "$name";;
+      test_game) set -- tests/afterstorm_offline.py;;
+      feedback_edges|test_entry8|modes) set -- tests/experience_legacy.py "$name";;
       local|test_file9)
         id=zip-route; if [[ "$name" == local ]];then id=zip-local;fi
         saved=docs/reports/afterstorm

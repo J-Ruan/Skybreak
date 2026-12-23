@@ -68,7 +68,7 @@ case ${3:?group} in
   adapt overlay
   adapt warning -e 's/2b9e511/11b3e82/g;s@/Skybreak.html;git@/download.html;git@'
   legacy=(feedback_edges test_game test_entry8 modes)
-  if [[ $(git rev-parse "$GAME") == 399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21 && -s "$V/compat/six.sh" ]];then
+  if [[ $(git rev-parse "$GAME") == 8e904d85c03e78c43d2b3d958aa722ac4db8dbdc && -s "$V/compat/six.sh" ]];then
     legacy=()
     for k in feedback_edges test_game test_entry8 modes;do
       if ! grep -q "^$k " "$V/suite/archive/status.txt";then legacy+=("$k");fi
@@ -78,7 +78,7 @@ case ${3:?group} in
   ;;
  paths)
   extra=()
-  if [[ $(git rev-parse "$GAME") == 399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21 ]];then
+  if [[ $(git rev-parse "$GAME") == 8e904d85c03e78c43d2b3d958aa722ac4db8dbdc ]];then
     extra=(-e 's@tests/experience_results.py@tests/afterstorm_results.py@')
   fi
   adapt follow "${extra[@]}" -e '/^run keys /i export STORM_COMPACT=1' -e '/^run gallery /i unset STORM_COMPACT' \

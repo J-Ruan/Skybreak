@@ -8,7 +8,7 @@ import csv, hashlib, json, sys, os, subprocess as sp, runpy, fcntl, datetime as 
 R=Path('docs/reports/afterstorm')
 D=Path('docs/handoff/afterstorm')
 G=Path('dist/Skybreak.html')
-PIN='399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21'
+PIN='8e904d85c03e78c43d2b3d958aa722ac4db8dbdc'
 T=Path(sys.argv[1]).resolve()
 T.mkdir(exist_ok=True,parents=True)
 lock=(T/'afterstorm.lock').open('a')

@@ -1,6 +1,10 @@
 # 破空行动 · 风暴初霁
 
-**评审候选，未签收**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/4e408a1e3d3558084d28f02ce58ea46132b8c21b/dist/Skybreak.html) · [离线 ZIP](https://github.com/J-Ruan/test1/raw/4e408a1e3d3558084d28f02ce58ea46132b8c21b/dist/Skybreak.zip) · [源码](https://github.com/J-Ruan/test1/tree/4e408a1e3d3558084d28f02ce58ea46132b8c21b/src) · [校验值](https://github.com/J-Ruan/test1/blob/4e408a1e3d3558084d28f02ce58ea46132b8c21b/dist/SHA256SUMS)
+**快速交付 · 仅供评审**　[单文件 HTML](https://github.com/J-Ruan/test1/raw/4e408a1e3d3558084d28f02ce58ea46132b8c21b/dist/Skybreak.html) · [离线 ZIP](https://github.com/J-Ruan/test1/raw/4e408a1e3d3558084d28f02ce58ea46132b8c21b/dist/Skybreak.zip) · [源码](https://github.com/J-Ruan/test1/tree/4e408a1e3d3558084d28f02ce58ea46132b8c21b/src) · [校验值](https://github.com/J-Ruan/test1/blob/4e408a1e3d3558084d28f02ce58ea46132b8c21b/dist/SHA256SUMS)
+
+**[快速核验结果](freeze/quick.txt)　[实机截图及录像](film.md)　[接手记录与未覆盖项](progress.md)**
+
+六模式共 99 条路线，包含 44 条练习或靶场和 55 条正式。旧档导入、首击和矮屏市场已核查。默认新档点击准备到清单写入中位从 953 降到 257 毫秒。另一条快速路线首次开背包仍有退步。未经全量性能签收。
 
 ## 交互修订 4e408a1e
 
@@ -20,7 +24,7 @@
 
 ### 本轮修订
 
-已修正矮屏商人页的重叠和机库着色器同步等待。见[六尺寸预检](../afterstorm-8e904d85/repair/screen-fix/)和[改动前的定位](../afterstorm-8e904d85/performance.md)。仅将 4e408a1e 的正式采集用于本轮计分。当前仍在验收，首击、战斗、长测及其他输出以实际记录为准。未取得的真人与设备结果见[外部验证清单](external.md)。
+已修正矮屏商人页的重叠和机库着色器同步等待。见[六尺寸预检](../afterstorm-8e904d85/repair/screen-fix/)和[改动前的定位](../afterstorm-8e904d85/performance.md)。仅将 4e408a1e 的正式采集用于本轮计分。按快速交付要求，原有战斗计时矩阵和循环长测取消。未取得的真人与设备结果见[外部验证清单](external.md)。
 
 [GitHub 固定提交回下载](freeze/remote.txt)与[洁净重建](freeze/clean.txt)均逐字节一致。HTML SHA-256 为 `70cda098e1992c17f8cf0f4ea672ed02ea5c32eeda5af208f766dc7b3e327f62`。ZIP 根目录仅含相同的 Skybreak.html。
 

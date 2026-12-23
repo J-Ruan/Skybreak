@@ -21,3 +21,12 @@
 [离线试听](ui/audition/audition.json)是第八项。左右脚步成功，语音窗口峰值为零。时间线显示发起语音时为 2.501 秒，异步调用结束时已经到 3.701 秒，紧接着执行静音。保留[原始波形](ui/audition/audition.flac)和首次失败，另测真实播放时钟及离线调度。
 
 [键盘适配](more/keys/nav.json)通过 147 个键序步骤。三张主卡切换、工坊进出、练习编号录入、靶场、爆破、暂停、设置、返回与弹窗焦点均走实际按键。[资产路线](routes.csv)另有 11 套正式、练习与靶场记录，练习显式选择后填写编号，正式没有编号框。
+
+## 当前界面和连续游玩
+
+[本组退出码](more/status)记录 31 项，27 项退出成功，保留 4 个旧定位报错。原有四条分别在[底部热区](more/mapped-edge/result.json)、[操作位置](more/mapped-press/press.json)、[矮屏入口](more/mapped-short/entry.json)和[七项检查](more/mapped-probe/result.json)用当前入口再次核对，通过原检查。[适配代码](../../../tests/experience_adapt.py)说明哪些动作发生变化。
+
+- [八场自然结局](more/games/results.json)用受控时钟推进游戏，团队、经典、撤离、爆破练习、群岛练习、撤离练习、正式爆破和正式群岛都实际发射。五场正式局战报流水由 0 到 5，三场练习流水保持 3。含撤离阵亡和练习超时，未强制获胜。[靶场与其他路线](routes.csv)另测主动退出。训练没有胜负结算。
+- [雷达像素](more/radar/rows.json)和[实点圆心](more/centers/centers.json)覆盖左右手、三个模式。点圆心无动作，再点暂停、继续都有效。[P90](more/mapped-probe/range.png)显示 50 发、连发，弹量文字未命中热区，中心发射 1 发。拖到冲突位置时按当前编辑器规则撤回，保留[冲突图](more/mapped-probe/conflict.png)和[重开](more/mapped-probe/reopen.png)，该位置未写入存档。
+- [透明度](more/fade/fade.json)验证 0 到 60%、全局和逐键覆盖、恢复跟随、单次撤销及重开，还测试了写入失败与另一标签占用。[选项](more/options/options.json)沿用旧版的试听、设置、冲突及拖动检查，改为在调整透明度后关闭滑块面板再操作尺寸。原报错见 [ui/options.txt](ui/options.txt)。[导入恢复](more/archive/archive.json)验证两个方向、损坏导入及取消，恢复前后资产摘要一致。[42 组实战输入](more/controls/controls.json)和[三指记录](more/fingers/shots.json)另计。
+- [同名物资](more/stock/steps.json)鼠标、键盘、触屏各自完成两份饮料的独立操作，锁定时不显示丢弃，确认框核对名称、数量和编号。取消不变，确认只移除指定编号，刷新均余一件和 9706。

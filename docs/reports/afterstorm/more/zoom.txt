@@ -1,0 +1,4 @@
+{'browser': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36', 'outer': [1440, 960], 'inner': [1440, 873], 'ratio': 1, 'visual': 1, 'medium': '16px', 'root': '16px'}
+{'browser': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36', 'outer': [1440, 960], 'inner': [1152, 698], 'ratio': 1.25, 'visual': 1, 'medium': '16px', 'root': '16px'}
+{'browser': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36', 'outer': [1440, 960], 'inner': [960, 582], 'ratio': 1.5, 'visual': 1, 'medium': '16px', 'root': '16px'}
+{'browser': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36', 'outer': [1440, 960], 'inner': [960, 582], 'ratio': 1.5, 'visual': 1, 'medium': '24px', 'root': '24px'}

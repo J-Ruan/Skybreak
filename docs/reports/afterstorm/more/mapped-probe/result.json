@@ -1,0 +1,213 @@
+{
+  "sha256": "bb20c5b3d65d99e6f8c0e16010c5abf053f1b533847e42b5cb2db1ae7752ca28",
+  "default": {
+    "state": {
+      "caption": "最后五秒！",
+      "mute": true,
+      "mode": "defuse",
+      "positions": null
+    },
+    "notes": [],
+    "lines": [
+      {
+        "text": "最后五秒！",
+        "bounds": [
+          384.8301172502448,
+          107.17874918878078,
+          450.34992449359345,
+          122.29874907433987
+        ],
+        "hits": []
+      }
+    ]
+  },
+  "custom": {
+    "state": {
+      "caption": "最后五秒！",
+      "mute": true,
+      "mode": "defuse",
+      "positions": {}
+    },
+    "notes": [
+      "与警告字幕冲突，已撤回。",
+      "与警告字幕冲突，已撤回。"
+    ],
+    "lines": [
+      {
+        "text": "最后五秒！",
+        "bounds": [
+          384.8301172502448,
+          107.17874918878078,
+          450.34992449359345,
+          122.29874907433987
+        ],
+        "hits": []
+      }
+    ]
+  },
+  "native": {
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "classic": {
+      "center": [
+        426.578125,
+        292
+      ],
+      "rect": [
+        298.78125,
+        270,
+        255.59375,
+        44
+      ],
+      "points": [
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        }
+      ],
+      "scroll": 0
+    },
+    "swiped": {
+      "center": [
+        426.578125,
+        292
+      ],
+      "rect": [
+        298.78125,
+        270,
+        255.59375,
+        44
+      ],
+      "points": [
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        },
+        {
+          "ok": true,
+          "target": "<button data-do=\"start\" id=\"start\" data-selection=\"经典五波\" title=\"有限备弹 · 体力管理 · 翻越滑铲\" a"
+        }
+      ],
+      "scroll": 0
+    },
+    "message": "与弹量栏冲突，已撤回。",
+    "reopen": {
+      "center": [
+        754.5,
+        253.5
+      ],
+      "rect": [
+        728,
+        227,
+        53,
+        53
+      ],
+      "points": [
+        {
+          "ok": true,
+          "target": "<button data-face=\"fire\" class=\"placed7\" data-move=\"fire\" style=\"--px: 728px; --py: 2"
+        },
+        {
+          "ok": true,
+          "target": "<button data-face=\"fire\" class=\"placed7\" data-move=\"fire\" style=\"--px: 728px; --py: 2"
+        },
+        {
+          "ok": true,
+          "target": "<button data-face=\"fire\" class=\"placed7\" data-move=\"fire\" style=\"--px: 728px; --py: 2"
+        },
+        {
+          "ok": true,
+          "target": "<button data-face=\"fire\" class=\"placed7\" data-move=\"fire\" style=\"--px: 728px; --py: 2"
+        },
+        {
+          "ok": true,
+          "target": "<button data-face=\"fire\" class=\"placed7\" data-move=\"fire\" style=\"--px: 728px; --py: 2"
+        }
+      ]
+    },
+    "ammo": [
+      {
+        "text": "P90   50 / ∞  连发",
+        "bounds": [
+          377.2532800730956,
+          363.8915597457616,
+          467.3767808252911,
+          376.49155965039415
+        ],
+        "hits": []
+      }
+    ],
+    "fire": {
+      "center": [
+        754.5,
+        253.5
+      ],
+      "rect": [
+        728,
+        227,
+        53,
+        53
+      ],
+      "points": [
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" data-face=\"fire\" class=\"placed7\" style=\"--p"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" data-face=\"fire\" class=\"placed7\" style=\"--p"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" data-face=\"fire\" class=\"placed7\" style=\"--p"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" data-face=\"fire\" class=\"placed7\" style=\"--p"
+        },
+        {
+          "ok": true,
+          "target": "<button data-touch=\"fire\" aria-label=\"开火\" data-face=\"fire\" class=\"placed7\" style=\"--p"
+        }
+      ]
+    },
+    "shots": 1
+  },
+  "checks": {
+    "default": true,
+    "custom": true,
+    "editor": true,
+    "ammo": true,
+    "fire": true,
+    "start": true,
+    "noPageErrors": true
+  }
+}

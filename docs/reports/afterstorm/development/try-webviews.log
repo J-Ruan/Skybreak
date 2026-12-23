@@ -1,0 +1,10 @@
+rescue {'mode': 'menu', 'panel': 'depot', 'station': None, 'op': 0, 'wallet': 10000, 'version': None, 'gl': None, 'programs': None, 'key': 'rescue'}
+base {'mode': 'menu', 'panel': '', 'station': None, 'op': 0, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 26, 'key': 'base'}
+crew {'mode': 'menu', 'panel': '', 'station': None, 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 26, 'key': 'crew'}
+armory {'mode': 'menu', 'panel': '', 'station': None, 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 26, 'key': 'armory'}
+store {'mode': 'menu', 'panel': 'depot', 'station': 'case', 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 27, 'key': 'store'}
+shop {'mode': 'menu', 'panel': 'depot', 'station': 'shop', 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 27, 'key': 'shop'}
+files {'mode': 'menu', 'panel': 'archive', 'station': 'casefile', 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 28, 'key': 'files'}
+port {'mode': 'menu', 'panel': 'outfit', 'station': 'port', 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 29, 'key': 'port'}
+range {'mode': 'play', 'panel': '', 'station': None, 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 39, 'key': 'range'}
+returned {'mode': 'menu', 'panel': '', 'station': None, 'op': 3, 'wallet': 10000, 'version': 'WebGL 1.0 (OpenGL ES 2.0 Chromium)', 'gl': 0, 'programs': 39, 'key': 'returned'}

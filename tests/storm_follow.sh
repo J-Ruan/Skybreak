@@ -67,7 +67,14 @@ case ${3:?group} in
   adapt extras -e '/^run local /d' -e '/^run offline /d'
   adapt overlay
   adapt warning -e 's/2b9e511/11b3e82/g;s@/Skybreak.html;git@/download.html;git@'
-  run replay bash tests/experience_replay.sh "$V/replay" feedback_edges test_game test_entry8 modes goals7 screens7
+  legacy=(feedback_edges test_game test_entry8 modes)
+  if [[ $(git rev-parse "$GAME") == 399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21 && -s "$V/compat/six.sh" ]];then
+    legacy=()
+    for k in feedback_edges test_game test_entry8 modes;do
+      if ! grep -q "^$k " "$V/suite/archive/status.txt";then legacy+=("$k");fi
+    done
+  fi
+  run replay bash tests/experience_replay.sh "$V/replay" "${legacy[@]}" goals7 screens7
   ;;
  paths)
   extra=()

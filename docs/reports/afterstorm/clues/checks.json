@@ -1,0 +1,580 @@
+{
+ "view": [
+  1280,
+  720
+ ],
+ "html": "b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79",
+ "errors": [],
+ "warnings": [
+  "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "[.WebGL-0x29fc07807000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x29fc07807000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x29fc07807000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x29fc07807000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "frames": {
+  "chapter-1": {
+   "now": 9855,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 21078
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-2": {
+   "now": 11054.300000000745,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 17042
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-3": {
+   "now": 12752.699999999255,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 18198
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-4": {
+   "now": 13970.5,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 21102
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-5": {
+   "now": 15107.900000000373,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 17134
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-6": {
+   "now": 16564.5,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 17046
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  }
+ },
+ "events": [
+  [
+   3634.4000000003725,
+   3642.699999999255,
+   "pointerdown",
+   true,
+   "enterGame",
+   327.0199890136719,
+   448.5899963378906
+  ],
+  [
+   3634.5,
+   3645.0999999996275,
+   "pointerup",
+   true,
+   "enterGame",
+   327.0199890136719,
+   448.5899963378906
+  ],
+  [
+   3634.5,
+   3645.300000000745,
+   "click",
+   true,
+   "enterGame",
+   327,
+   448
+  ],
+  [
+   8569.300000000745,
+   8574.800000000745,
+   "pointerdown",
+   true,
+   "archive",
+   591.3200073242188,
+   30.09000015258789
+  ],
+  [
+   8569.599999999627,
+   8576,
+   "pointerup",
+   true,
+   "archive",
+   591.3200073242188,
+   30.09000015258789
+  ],
+  [
+   8569.599999999627,
+   8577.199999999255,
+   "click",
+   true,
+   "archive",
+   591,
+   30
+  ],
+  [
+   8917.900000000373,
+   8924.800000000745,
+   "pointerdown",
+   true,
+   "d7:tab:1",
+   298.92999267578125,
+   125.31999969482422
+  ],
+  [
+   8918,
+   8927.300000000745,
+   "pointerup",
+   true,
+   "d7:tab:1",
+   298.92999267578125,
+   125.31999969482422
+  ],
+  [
+   8918,
+   8927.400000000373,
+   "click",
+   true,
+   "d7:tab:1",
+   298,
+   125
+  ],
+  [
+   9281.800000000745,
+   9286.5,
+   "pointerdown",
+   true,
+   "d7:chapter:1",
+   113.66999816894531,
+   160.55999755859375
+  ],
+  [
+   9281.900000000373,
+   9289.699999999255,
+   "pointerup",
+   true,
+   "d7:chapter:1",
+   113.66999816894531,
+   160.55999755859375
+  ],
+  [
+   9281.900000000373,
+   9290.5,
+   "click",
+   true,
+   "d7:chapter:1",
+   113,
+   160
+  ],
+  [
+   10128.900000000373,
+   10135.800000000745,
+   "pointerdown",
+   true,
+   "d7:chapter:2",
+   281.5799865722656,
+   160.55999755859375
+  ],
+  [
+   10128.900000000373,
+   10139.599999999627,
+   "pointerup",
+   true,
+   "d7:chapter:2",
+   281.5799865722656,
+   160.55999755859375
+  ],
+  [
+   10128.900000000373,
+   10140.400000000373,
+   "click",
+   true,
+   "d7:chapter:2",
+   281,
+   160
+  ],
+  [
+   11364.199999999255,
+   11369.400000000373,
+   "pointerdown",
+   true,
+   "d7:chapter:3",
+   449.5,
+   160.55999755859375
+  ],
+  [
+   11364.300000000745,
+   11369.800000000745,
+   "pointerup",
+   true,
+   "d7:chapter:3",
+   449.5,
+   160.55999755859375
+  ],
+  [
+   11364.300000000745,
+   11369.900000000373,
+   "click",
+   true,
+   "d7:chapter:3",
+   449,
+   160
+  ],
+  [
+   13186.900000000373,
+   13190,
+   "pointerdown",
+   true,
+   "d7:chapter:4",
+   113.66999816894531,
+   197.39999389648438
+  ],
+  [
+   13187.5,
+   13190.599999999627,
+   "pointerup",
+   true,
+   "d7:chapter:4",
+   113.66999816894531,
+   197.39999389648438
+  ],
+  [
+   13187.5,
+   13190.599999999627,
+   "click",
+   true,
+   "d7:chapter:4",
+   113,
+   197
+  ],
+  [
+   14182.400000000373,
+   14191.800000000745,
+   "pointerdown",
+   true,
+   "d7:chapter:5",
+   281.5799865722656,
+   197.39999389648438
+  ],
+  [
+   14182.5,
+   14192.699999999255,
+   "pointerup",
+   true,
+   "d7:chapter:5",
+   281.5799865722656,
+   197.39999389648438
+  ],
+  [
+   14182.5,
+   14192.699999999255,
+   "click",
+   true,
+   "d7:chapter:5",
+   281,
+   197
+  ],
+  [
+   15591,
+   15608.099999999627,
+   "pointerdown",
+   true,
+   "d7:chapter:6",
+   449.5,
+   197.39999389648438
+  ],
+  [
+   15591.199999999255,
+   15609.900000000373,
+   "pointerup",
+   true,
+   "d7:chapter:6",
+   449.5,
+   197.39999389648438
+  ],
+  [
+   15591.199999999255,
+   15610.099999999627,
+   "click",
+   true,
+   "d7:chapter:6",
+   449,
+   197
+  ],
+  [
+   16930.699999999255,
+   17010.199999999255,
+   "pointerdown",
+   true,
+   "d7:close",
+   1213.5999755859375,
+   38.43000030517578
+  ],
+  [
+   16931,
+   17015.699999999255,
+   "pointerup",
+   true,
+   "d7:close",
+   1213.5999755859375,
+   38.43000030517578
+  ],
+  [
+   16931,
+   17016.099999999627,
+   "click",
+   true,
+   "d7:close",
+   1213,
+   38
+  ]
+ ],
+ "browser": "156.0.8078.79",
+ "proof": [
+  {
+   "stamp": 9814,
+   "id": "casefile/1",
+   "shown": "casefile",
+   "text": "07\nSKYBREAK　/　09\n云港档案\nLv.1　0 XP　◈ 10,000\n返回基地 ×\n概览\n主线\n每日\n成就\n军械\n干员\n战报\n存档\n01　失联运输机\n02　港口核心\n03　失踪特工\n04　斩首证明\n05　护送物资\n06　夺回云港\n01 / 06　可接取\n失联运输机\n\n黑潮撤离　·　港区卸货点\n\n核对货板编号\n长按 F 收回记录仪\n带着记录仪撤离\n\n奖励　100 XP　·　回声\n\n接取追踪\n整备 ›\n加密频道　/　0 份\n潮线之下\n\n商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。\n\n保险库 未知　文件 —　实验室 未知\n\n本机保存 · 当前浏览器与路径\n全部领取　0",
+   "mesh": 7,
+   "names": [
+    "Pier B • glazing and berth",
+    "Signal desk • chapter 1"
+   ],
+   "scene": "79c2f0e3-9948-4604-b12e-964e4c008ea5",
+   "begin": 8968.300000000745,
+   "assembled": 9432.900000000373
+  },
+  {
+   "stamp": 11010.900000000373,
+   "id": "casefile/2",
+   "shown": "casefile",
+   "text": "07\nSKYBREAK　/　09\n云港档案\nLv.1　0 XP　◈ 10,000\n返回基地 ×\n概览\n主线\n每日\n成就\n军械\n干员\n战报\n存档\n01　失联运输机\n02　港口核心\n03　失踪特工\n04　斩首证明\n05　护送物资\n06　夺回云港\n02 / 06　未解锁\n港口核心\n\n指挥中心 L2 · 接入终端并留在圈内 12 秒，取得数据后撤离。\n\n奖励　150 XP　·　港务配色\n\n加密频道　/　0 份\n潮线之下\n\n商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。\n\n保险库 未知　文件 —　实验室 未知\n\n本机保存 · 当前浏览器与路径\n全部领取　0",
+   "mesh": 7,
+   "names": [
+    "Pier B • glazing and berth",
+    "Signal desk • chapter 2"
+   ],
+   "scene": "375fd840-aca0-4291-a57f-ffcb6b1bda0a",
+   "begin": 10035.199999999255,
+   "assembled": 10513.599999999627
+  },
+  {
+   "stamp": 12731.699999999255,
+   "id": "casefile/3",
+   "shown": "casefile",
+   "text": "07\nSKYBREAK　/　09\n云港档案\nLv.1　0 XP　◈ 10,000\n返回基地 ×\n概览\n主线\n每日\n成就\n军械\n干员\n战报\n存档\n01　失联运输机\n02　港口核心\n03　失踪特工\n04　斩首证明\n05　护送物资\n06　夺回云港\n03 / 06　未解锁\n失踪特工\n\n废弃医院 L1 · 依次核对病历和信标，带出本局银线救援箱。\n\n奖励　150 XP　·　救援频道\n\n加密频道　/　0 份\n潮线之下\n\n商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。\n\n保险库 未知　文件 —　实验室 未知\n\n本机保存 · 当前浏览器与路径\n全部领取　0",
+   "mesh": 7,
+   "names": [
+    "Pier B • glazing and berth",
+    "Signal desk • chapter 3"
+   ],
+   "scene": "3a351ec6-bef2-4dd2-a658-fd2cee47c77a",
+   "begin": 11242,
+   "assembled": 11814.300000000745
+  },
+  {
+   "stamp": 13949.599999999627,
+   "id": "casefile/4",
+   "shown": "casefile",
+   "text": "07\nSKYBREAK　/　09\n云港档案\nLv.1　0 XP　◈ 10,000\n返回基地 ×\n概览\n主线\n每日\n成就\n军械\n干员\n战报\n存档\n01　失联运输机\n02　港口核心\n03　失踪特工\n04　斩首证明\n05　护送物资\n06　夺回云港\n04 / 06　未解锁\n斩首证明\n\n军事基地 · 亲自击败指定指挥官，从其掉落取回凭证并撤离。\n\n奖励　200 XP　·　断链\n\n加密频道　/　0 份\n潮线之下\n\n商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。\n\n保险库 未知　文件 —　实验室 未知\n\n本机保存 · 当前浏览器与路径\n全部领取　0",
+   "mesh": 7,
+   "names": [
+    "Pier B • glazing and berth",
+    "Signal desk • chapter 4"
+   ],
+   "scene": "61c90773-1f50-4267-b86c-438a123dbe90",
+   "begin": 13092.599999999627,
+   "assembled": 13561.400000000373
+  },
+  {
+   "stamp": 15084.699999999255,
+   "id": "casefile/5",
+   "shown": "casefile",
+   "text": "07\nSKYBREAK　/　09\n云港档案\nLv.1　0 XP　◈ 10,000\n返回基地 ×\n概览\n主线\n每日\n成就\n军械\n干员\n战报\n存档\n01　失联运输机\n02　港口核心\n03　失踪特工\n04　斩首证明\n05　护送物资\n06　夺回云港\n05 / 06　未解锁\n护送物资\n\n仓运站 · 启动运输车，跟车经过两处检查点并在交接后撤离。\n\n奖励　250 XP　·　运输铭牌\n\n加密频道　/　0 份\n潮线之下\n\n商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。\n\n保险库 未知　文件 —　实验室 未知\n\n本机保存 · 当前浏览器与路径\n全部领取　0",
+   "mesh": 7,
+   "names": [
+    "Pier B • glazing and berth",
+    "Signal desk • chapter 5"
+   ],
+   "scene": "3c7e40eb-bf5f-4a03-b589-e4197969ff0e",
+   "begin": 14089.099999999627,
+   "assembled": 14667
+  },
+  {
+   "stamp": 16523.400000000373,
+   "id": "casefile/6",
+   "shown": "casefile",
+   "text": "07\nSKYBREAK　/　09\n云港档案\nLv.1　0 XP　◈ 10,000\n返回基地 ×\n概览\n主线\n每日\n成就\n军械\n干员\n战报\n存档\n01　失联运输机\n02　港口核心\n03　失踪特工\n04　斩首证明\n05　护送物资\n06　夺回云港\n06 / 06　未解锁\n夺回云港\n\n经典战术 · 启动港区电台，在第五波击败主宰并通关。\n\n奖励　300 XP　·　云港守望\n\n加密频道　/　0 份\n潮线之下\n\n商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。\n\n保险库 未知　文件 —　实验室 未知\n\n本机保存 · 当前浏览器与路径\n全部领取　0",
+   "mesh": 7,
+   "names": [
+    "Pier B • glazing and berth",
+    "Signal desk • chapter 6"
+   ],
+   "scene": "86c1d955-82a6-4a53-937f-0f377ba89bda",
+   "begin": 15364.300000000745,
+   "assembled": 15945.900000000373
+  }
+ ]
+}

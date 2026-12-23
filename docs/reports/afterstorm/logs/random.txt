@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/storm-handoff/game/tests/storm_rng.py", line 15, in <module>
+    assert text.count(a)==1 and not trial.exists()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

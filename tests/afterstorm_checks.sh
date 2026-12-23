@@ -51,7 +51,11 @@ more)
  run free python tests/revision_response.py "$R/native/free" "$T/px.html" "$G" --trace --free
  ;;
 suite)
- run suite-run bash tests/storm_serial.sh tests/regression7.sh "$R/suite"
+ if ! test -f "$T/incoming.html";then git show 32820bd3:dist/Skybreak.html > "$T/incoming.html";fi
+ run random-final python tests/afterstorm_rng.py "$R/random-final" "$T/download.html" "$T/incoming.html"
+ run deploy env STORM_COMPACT=1 python tests/afterstorm_deploy.py "$R/deploy" "$G" 1280x720
+ if ! test -f "$R/compat/seven.sh";then python tests/afterstorm_legacy.py;fi
+ run suite-run bash tests/storm_serial.sh "$R/compat/seven.sh" "$R/suite"
  if grep -qx "clips 0" "$R/status" && test -s "$R/clips/pixels.json";then
   # Identical command and binaries. Keep its result with a link to the original log.
   sed 's|run pixels python tests/clip5.py .*|run pixels cat docs/reports/afterstorm/logs/clips.txt|' tests/replay7r.sh > "$R/ui-adapt.sh"

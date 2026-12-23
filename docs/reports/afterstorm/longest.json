@@ -1,0 +1,90 @@
+[
+ {
+  "run": "trace",
+  "html": "b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79",
+  "task": [
+   5336.5999999996275,
+   4558
+  ],
+  "stacks": [
+   [
+    "makeHangar",
+    5340,
+    5418.200000001118,
+    "Error\n    at eval (eval at evaluate (:311:30), <anonymous>:16:69)\n    at Object.frame (https://base.test/:22332:22)\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:13:23)\n    at presentBase (https://base.test/:27863:11)\n    at loop (https://base.test/:27893:46)"
+   ],
+   [
+    "lobby.frame",
+    5340,
+    7742.4000000003725,
+    "Error\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:16:69)\n    at presentBase (https://base.test/:27863:11)\n    at loop (https://base.test/:27893:46)"
+   ]
+  ],
+  "loaf": [
+   [
+    5331.200000001118,
+    2414.699999999255,
+    5336.5999999996275,
+    7743.4000000003725,
+    [
+     [
+      "FrameRequestCallback",
+      "loop",
+      22018,
+      5339.800000000745,
+      2402.9000000003725,
+      0
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "run": "free",
+  "html": "b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79",
+  "task": [
+   4695.5,
+   5327
+  ],
+  "stacks": [
+   [
+    "makeHangar",
+    4701.200000001118,
+    4951.200000001118,
+    "Error\n    at eval (eval at evaluate (:311:30), <anonymous>:16:69)\n    at Object.frame (https://base.test/:22332:22)\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:13:23)\n    at presentBase (https://base.test/:27863:11)\n    at loop (https://base.test/:27893:46)"
+   ],
+   [
+    "lobby.frame",
+    4701.10000000149,
+    7733.10000000149,
+    "Error\n    at Object.eval [as frame] (eval at evaluate (:311:30), <anonymous>:16:69)\n    at presentBase (https://base.test/:27863:11)\n    at loop (https://base.test/:27893:46)"
+   ]
+  ],
+  "loaf": [
+   [
+    4665.700000001118,
+    3074.4000000003725,
+    4695.5,
+    7734.4000000003725,
+    [
+     [
+      "LockGrantedCallback",
+      "take",
+      9379,
+      4678.300000000745,
+      17,
+      0
+     ],
+     [
+      "FrameRequestCallback",
+      "loop",
+      22018,
+      4701,
+      3033,
+      0
+     ]
+    ]
+   ]
+  ]
+ }
+]

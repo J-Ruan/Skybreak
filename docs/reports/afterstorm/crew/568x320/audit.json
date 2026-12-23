@@ -1,0 +1,2651 @@
+{
+ "view": [
+  568,
+  320
+ ],
+ "html": "b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79",
+ "errors": [],
+ "warnings": [
+  "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "[.WebGL-0x90c08b61600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x90c08b61600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x90c08b61600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x90c08b61600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "frames": {
+  "01": {
+   "now": 9673.400000000373,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 80,
+    "triangles": 120548
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "pinch": {
+   "now": 13205.900000000373,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 83,
+    "triangles": 183314
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "role-1": {
+   "now": 24571.800000000745,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 1,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 76,
+    "triangles": 168286
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "role-0": {
+   "now": 32726.60000000149,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 68,
+    "triangles": 128830
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "turn": {
+   "now": 35953.800000000745,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 68,
+    "triangles": 123278
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "inspect": {
+   "now": 39716,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 68,
+    "triangles": 123218
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "portrait": {
+   "now": 42795.300000000745,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 61,
+    "triangles": 138796
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "reset": {
+   "now": 44796.20000000112,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 77,
+    "triangles": 167968
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "weapon-0": {
+   "now": 49093.300000000745,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 17,
+    "triangles": 46898
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "reverse-0": {
+   "now": 50984.70000000112,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 46534
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": "closer"
+  },
+  "parts-0": {
+   "now": 51651.5,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 14,
+    "triangles": 38748
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "weapon-4": {
+   "now": 52695.10000000149,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 19,
+    "triangles": 56632
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "reverse-4": {
+   "now": 54154.5,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 18,
+    "triangles": 56268
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": "closer"
+  },
+  "parts-4": {
+   "now": 54966.300000000745,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 17,
+    "triangles": 53654
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "weapon-10": {
+   "now": 56250,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 17,
+    "triangles": 51676
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "reverse-10": {
+   "now": 58585.800000000745,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 51312
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": "closer"
+  },
+  "parts-10": {
+   "now": 59516.70000000112,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 13,
+    "triangles": 33068
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "intel": {
+   "now": 60071.70000000112,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 23,
+    "triangles": 29524
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": "intel"
+  },
+  "chapter-1": {
+   "now": 64712.5,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 17,
+    "triangles": 21074
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-2": {
+   "now": 65680.30000000075,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 17036
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-3": {
+   "now": 66182,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 18192
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-4": {
+   "now": 66684.20000000112,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 21096
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-5": {
+   "now": 67109.40000000037,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 17128
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "chapter-6": {
+   "now": 67796,
+   "state": "menu",
+   "panel": "archive",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 17040
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  }
+ },
+ "events": [
+  [
+   4056.800000000745,
+   4067.10000000149,
+   "pointerdown",
+   true,
+   "enterGame",
+   145.10000610351562,
+   199.2899932861328
+  ],
+  [
+   4056.9000000003725,
+   4068,
+   "pointerup",
+   true,
+   "enterGame",
+   145.10000610351562,
+   199.2899932861328
+  ],
+  [
+   4056.9000000003725,
+   4078.4000000003725,
+   "click",
+   true,
+   "enterGame",
+   145,
+   199
+  ],
+  [
+   9804.900000000373,
+   9816.200000001118,
+   "pointerdown",
+   true,
+   null,
+   154.48800659179688,
+   132.8000030517578
+  ],
+  [
+   9804.900000000373,
+   9959.60000000149,
+   "pointerdown",
+   true,
+   null,
+   204.48800659179688,
+   132.8000030517578
+  ],
+  [
+   11404.5,
+   11856.60000000149,
+   "pointerup",
+   true,
+   null,
+   75.48799896240234,
+   132.8000030517578
+  ],
+  [
+   11404.5,
+   11858.800000000745,
+   "pointerup",
+   true,
+   null,
+   283.4880065917969,
+   132.8000030517578
+  ],
+  [
+   17304.900000000373,
+   17998.800000000745,
+   "pointerdown",
+   true,
+   "roles",
+   66.63999938964844,
+   19.5
+  ],
+  [
+   17304.900000000373,
+   17999.700000001118,
+   "pointerup",
+   true,
+   "roles",
+   66.63999938964844,
+   19.5
+  ],
+  [
+   17304.900000000373,
+   18018.10000000149,
+   "click",
+   true,
+   "roles",
+   67,
+   20
+  ],
+  [
+   21953.700000001118,
+   22747.800000000745,
+   "pointerdown",
+   true,
+   "role1",
+   509.67999267578125,
+   104
+  ],
+  [
+   21954.10000000149,
+   22747.900000000373,
+   "pointerup",
+   true,
+   "role1",
+   509.67999267578125,
+   104
+  ],
+  [
+   21954.10000000149,
+   22752.200000001118,
+   "click",
+   true,
+   "role1",
+   510,
+   104
+  ],
+  [
+   31082.60000000149,
+   31232.400000000373,
+   "pointerdown",
+   true,
+   "role0",
+   417.30999755859375,
+   104
+  ],
+  [
+   31082.700000001118,
+   31232.700000001118,
+   "pointerup",
+   true,
+   "role0",
+   417.30999755859375,
+   104
+  ],
+  [
+   31082.700000001118,
+   31235.300000000745,
+   "click",
+   true,
+   "role0",
+   417,
+   104
+  ],
+  [
+   34700.70000000112,
+   34849.10000000149,
+   "pointerdown",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   34700.70000000112,
+   34849.20000000112,
+   "pointerup",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   34700.70000000112,
+   34852.40000000037,
+   "click",
+   true,
+   "extras",
+   533,
+   20
+  ],
+  [
+   35217.20000000112,
+   35230.60000000149,
+   "pointerdown",
+   true,
+   "turn",
+   284,
+   295.8900146484375
+  ],
+  [
+   35217.300000000745,
+   35230.90000000037,
+   "pointerup",
+   true,
+   "turn",
+   284,
+   295.8900146484375
+  ],
+  [
+   35217.300000000745,
+   35235.800000000745,
+   "click",
+   true,
+   "turn",
+   284,
+   296
+  ],
+  [
+   38382.70000000112,
+   38712.300000000745,
+   "pointerdown",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   38382.70000000112,
+   38750.5,
+   "pointerup",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   38382.70000000112,
+   38803.5,
+   "click",
+   true,
+   "extras",
+   533,
+   20
+  ],
+  [
+   38965.300000000745,
+   38978.90000000037,
+   "pointerdown",
+   true,
+   "inspect",
+   284,
+   269.8900146484375
+  ],
+  [
+   38965.5,
+   38979.20000000112,
+   "pointerup",
+   true,
+   "inspect",
+   284,
+   269.8900146484375
+  ],
+  [
+   38965.5,
+   38984.10000000149,
+   "click",
+   true,
+   "inspect",
+   284,
+   270
+  ],
+  [
+   41658.10000000149,
+   41801.60000000149,
+   "pointerdown",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   41659.40000000037,
+   41801.800000000745,
+   "pointerup",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   41659.40000000037,
+   41804.40000000037,
+   "click",
+   true,
+   "extras",
+   533,
+   20
+  ],
+  [
+   42137.800000000745,
+   42149.70000000112,
+   "pointerdown",
+   true,
+   "portrait",
+   284,
+   182.88999938964844
+  ],
+  [
+   42137.800000000745,
+   42150.300000000745,
+   "pointerup",
+   true,
+   "portrait",
+   284,
+   182.88999938964844
+  ],
+  [
+   42137.800000000745,
+   42153.5,
+   "click",
+   true,
+   "portrait",
+   284,
+   183
+  ],
+  [
+   43773.800000000745,
+   43907.60000000149,
+   "pointerdown",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   43773.800000000745,
+   43907.70000000112,
+   "pointerup",
+   true,
+   "extras",
+   533.3599853515625,
+   19.5
+  ],
+  [
+   43773.800000000745,
+   43910.5,
+   "click",
+   true,
+   "extras",
+   533,
+   20
+  ],
+  [
+   44078.300000000745,
+   44096.90000000037,
+   "pointerdown",
+   true,
+   "reset",
+   284,
+   182.88999938964844
+  ],
+  [
+   44078.5,
+   44097.10000000149,
+   "pointerup",
+   true,
+   "reset",
+   284,
+   182.88999938964844
+  ],
+  [
+   44078.5,
+   44105.800000000745,
+   "click",
+   true,
+   "reset",
+   284,
+   183
+  ],
+  [
+   46867.40000000037,
+   47211,
+   "pointerdown",
+   true,
+   "base",
+   463.5,
+   250
+  ],
+  [
+   46867.40000000037,
+   47211.10000000149,
+   "pointerup",
+   true,
+   "base",
+   463.5,
+   250
+  ],
+  [
+   46867.40000000037,
+   47655.20000000112,
+   "click",
+   true,
+   "base",
+   464,
+   250
+  ],
+  [
+   48261,
+   48365.5,
+   "pointerdown",
+   true,
+   "armory",
+   108.66000366210938,
+   19.5
+  ],
+  [
+   48261.10000000149,
+   48365.60000000149,
+   "pointerup",
+   true,
+   "armory",
+   108.66000366210938,
+   19.5
+  ],
+  [
+   48261.10000000149,
+   48368.300000000745,
+   "click",
+   true,
+   "armory",
+   109,
+   20
+  ],
+  [
+   48733.10000000149,
+   48795,
+   "pointerdown",
+   true,
+   "",
+   64.13999938964844,
+   253.2899932861328
+  ],
+  [
+   48733.10000000149,
+   48795.60000000149,
+   "pointerup",
+   true,
+   "",
+   64.13999938964844,
+   253.2899932861328
+  ],
+  [
+   48733.10000000149,
+   48810.10000000149,
+   "click",
+   true,
+   "",
+   64,
+   253
+  ],
+  [
+   49184.40000000037,
+   49186,
+   "pointerdown",
+   true,
+   null,
+   119.7945327758789,
+   132.96484375
+  ],
+  [
+   50914.5,
+   50915.10000000149,
+   "pointerup",
+   true,
+   null,
+   271.3343811035156,
+   152.96484375
+  ],
+  [
+   50914.5,
+   50915.90000000037,
+   "click",
+   true,
+   null,
+   271,
+   152
+  ],
+  [
+   50963.60000000149,
+   50976.40000000037,
+   "pointerdown",
+   true,
+   "closer",
+   355.010009765625,
+   205.6999969482422
+  ],
+  [
+   50963.70000000112,
+   50978.20000000112,
+   "pointerup",
+   true,
+   "closer",
+   355.010009765625,
+   205.6999969482422
+  ],
+  [
+   50963.70000000112,
+   50981.20000000112,
+   "click",
+   true,
+   "closer",
+   355,
+   206
+  ],
+  [
+   51180.20000000112,
+   51192,
+   "pointerdown",
+   true,
+   "resetBay",
+   310.8699951171875,
+   205.6999969482422
+  ],
+  [
+   51180.300000000745,
+   51192.20000000112,
+   "pointerup",
+   true,
+   "resetBay",
+   310.8699951171875,
+   205.6999969482422
+  ],
+  [
+   51180.300000000745,
+   51195.70000000112,
+   "click",
+   true,
+   "resetBay",
+   311,
+   206
+  ],
+  [
+   51299.90000000037,
+   51308.70000000112,
+   "pointerdown",
+   true,
+   "forge",
+   236.41000366210938,
+   29.899999618530273
+  ],
+  [
+   51299.90000000037,
+   51308.90000000037,
+   "pointerup",
+   true,
+   "forge",
+   236.41000366210938,
+   29.899999618530273
+  ],
+  [
+   51299.90000000037,
+   51311.40000000037,
+   "click",
+   true,
+   "forge",
+   236,
+   30
+  ],
+  [
+   51530.60000000149,
+   51545.40000000037,
+   "pointerdown",
+   true,
+   "",
+   152.5399932861328,
+   245.92999267578125
+  ],
+  [
+   51530.60000000149,
+   51545.800000000745,
+   "pointerup",
+   true,
+   "",
+   152.5399932861328,
+   245.92999267578125
+  ],
+  [
+   51530.60000000149,
+   51549.20000000112,
+   "click",
+   true,
+   "",
+   153,
+   246
+  ],
+  [
+   51732.70000000112,
+   51746.10000000149,
+   "pointerdown",
+   true,
+   "",
+   510.2300109863281,
+   191.72999572753906
+  ],
+  [
+   51732.90000000037,
+   51746.300000000745,
+   "pointerup",
+   true,
+   "",
+   510.2300109863281,
+   191.72999572753906
+  ],
+  [
+   51732.90000000037,
+   51750,
+   "click",
+   true,
+   "",
+   510,
+   192
+  ],
+  [
+   52023.20000000112,
+   52031.90000000037,
+   "pointerdown",
+   true,
+   "",
+   357.2799987792969,
+   253.2899932861328
+  ],
+  [
+   52023.40000000037,
+   52033.40000000037,
+   "pointerup",
+   true,
+   "",
+   357.2799987792969,
+   253.2899932861328
+  ],
+  [
+   52023.40000000037,
+   52037.40000000037,
+   "click",
+   true,
+   "",
+   357,
+   253
+  ],
+  [
+   52793.90000000037,
+   52794.60000000149,
+   "pointerdown",
+   true,
+   null,
+   119.7945327758789,
+   132.96484375
+  ],
+  [
+   54085.10000000149,
+   54085.60000000149,
+   "pointerup",
+   true,
+   null,
+   271.3343811035156,
+   152.96484375
+  ],
+  [
+   54085.10000000149,
+   54086.40000000037,
+   "click",
+   true,
+   null,
+   271,
+   152
+  ],
+  [
+   54128.90000000037,
+   54142.300000000745,
+   "pointerdown",
+   true,
+   "closer",
+   355.010009765625,
+   205.6999969482422
+  ],
+  [
+   54129,
+   54145.5,
+   "pointerup",
+   true,
+   "closer",
+   355.010009765625,
+   205.6999969482422
+  ],
+  [
+   54129,
+   54150.60000000149,
+   "click",
+   true,
+   "closer",
+   355,
+   206
+  ],
+  [
+   54366.90000000037,
+   54378.20000000112,
+   "pointerdown",
+   true,
+   "resetBay",
+   310.8699951171875,
+   205.6999969482422
+  ],
+  [
+   54366.90000000037,
+   54378.20000000112,
+   "pointerup",
+   true,
+   "resetBay",
+   310.8699951171875,
+   205.6999969482422
+  ],
+  [
+   54366.90000000037,
+   54385,
+   "click",
+   true,
+   "resetBay",
+   311,
+   206
+  ],
+  [
+   54564.20000000112,
+   54575.90000000037,
+   "pointerdown",
+   true,
+   "forge",
+   236.41000366210938,
+   29.899999618530273
+  ],
+  [
+   54564.20000000112,
+   54576.10000000149,
+   "pointerup",
+   true,
+   "forge",
+   236.41000366210938,
+   29.899999618530273
+  ],
+  [
+   54564.20000000112,
+   54578.70000000112,
+   "click",
+   true,
+   "forge",
+   236,
+   30
+  ],
+  [
+   54797.60000000149,
+   54808.90000000037,
+   "pointerdown",
+   true,
+   "",
+   152.5399932861328,
+   245.92999267578125
+  ],
+  [
+   54797.70000000112,
+   54809.300000000745,
+   "pointerup",
+   true,
+   "",
+   152.5399932861328,
+   245.92999267578125
+  ],
+  [
+   54797.70000000112,
+   54813.5,
+   "click",
+   true,
+   "",
+   153,
+   246
+  ],
+  [
+   55028.300000000745,
+   55047.800000000745,
+   "pointerdown",
+   true,
+   "",
+   510.2300109863281,
+   191.72999572753906
+  ],
+  [
+   55028.40000000037,
+   55048,
+   "pointerup",
+   true,
+   "",
+   510.2300109863281,
+   191.72999572753906
+  ],
+  [
+   55028.40000000037,
+   55057.90000000037,
+   "click",
+   true,
+   "",
+   510,
+   192
+  ],
+  [
+   55388.300000000745,
+   55399.5,
+   "pointerdown",
+   true,
+   "",
+   283.989990234375,
+   290.489990234375
+  ],
+  [
+   55388.40000000037,
+   55400.10000000149,
+   "pointerup",
+   true,
+   "",
+   283.989990234375,
+   290.489990234375
+  ],
+  [
+   55388.40000000037,
+   55434.10000000149,
+   "click",
+   true,
+   "",
+   284,
+   290
+  ],
+  [
+   56367.800000000745,
+   56371.10000000149,
+   "pointerdown",
+   true,
+   null,
+   119.7945327758789,
+   132.96484375
+  ],
+  [
+   58335.70000000112,
+   58336.300000000745,
+   "pointerup",
+   true,
+   null,
+   271.3343811035156,
+   152.96484375
+  ],
+  [
+   58335.70000000112,
+   58337,
+   "click",
+   true,
+   null,
+   271,
+   152
+  ],
+  [
+   58381.70000000112,
+   58393.5,
+   "pointerdown",
+   true,
+   "closer",
+   355.010009765625,
+   205.6999969482422
+  ],
+  [
+   58381.800000000745,
+   58397.800000000745,
+   "pointerup",
+   true,
+   "closer",
+   355.010009765625,
+   205.6999969482422
+  ],
+  [
+   58381.800000000745,
+   58403.40000000037,
+   "click",
+   true,
+   "closer",
+   355,
+   206
+  ],
+  [
+   58670.70000000112,
+   58676.5,
+   "pointerdown",
+   true,
+   "resetBay",
+   310.8699951171875,
+   205.6999969482422
+  ],
+  [
+   58670.70000000112,
+   58676.800000000745,
+   "pointerup",
+   true,
+   "resetBay",
+   310.8699951171875,
+   205.6999969482422
+  ],
+  [
+   58670.70000000112,
+   58684.40000000037,
+   "click",
+   true,
+   "resetBay",
+   311,
+   206
+  ],
+  [
+   59031.70000000112,
+   59043.300000000745,
+   "pointerdown",
+   true,
+   "forge",
+   236.41000366210938,
+   29.899999618530273
+  ],
+  [
+   59031.90000000037,
+   59043.70000000112,
+   "pointerup",
+   true,
+   "forge",
+   236.41000366210938,
+   29.899999618530273
+  ],
+  [
+   59031.90000000037,
+   59046.90000000037,
+   "click",
+   true,
+   "forge",
+   236,
+   30
+  ],
+  [
+   59313.70000000112,
+   59326.20000000112,
+   "pointerdown",
+   true,
+   "",
+   152.5399932861328,
+   245.92999267578125
+  ],
+  [
+   59314,
+   59326.40000000037,
+   "pointerup",
+   true,
+   "",
+   152.5399932861328,
+   245.92999267578125
+  ],
+  [
+   59314,
+   59329.60000000149,
+   "click",
+   true,
+   "",
+   153,
+   246
+  ],
+  [
+   59646,
+   59661.60000000149,
+   "pointerdown",
+   true,
+   "",
+   510.2300109863281,
+   191.72999572753906
+  ],
+  [
+   59646,
+   59661.70000000112,
+   "pointerup",
+   true,
+   "",
+   510.2300109863281,
+   191.72999572753906
+  ],
+  [
+   59646,
+   59664.300000000745,
+   "click",
+   true,
+   "",
+   510,
+   192
+  ],
+  [
+   59815.300000000745,
+   59844.60000000149,
+   "pointerdown",
+   true,
+   "intel",
+   142.0500030517578,
+   29.899999618530273
+  ],
+  [
+   59815.40000000037,
+   59845,
+   "pointerup",
+   true,
+   "intel",
+   142.0500030517578,
+   29.899999618530273
+  ],
+  [
+   59815.40000000037,
+   59848.70000000112,
+   "click",
+   true,
+   "intel",
+   142,
+   30
+  ],
+  [
+   60161.60000000149,
+   60175,
+   "pointerdown",
+   true,
+   "arms",
+   55.029998779296875,
+   29.899999618530273
+  ],
+  [
+   60161.60000000149,
+   60175.20000000112,
+   "pointerup",
+   true,
+   "arms",
+   55.029998779296875,
+   29.899999618530273
+  ],
+  [
+   60161.60000000149,
+   60177.5,
+   "click",
+   true,
+   "arms",
+   55,
+   30
+  ],
+  [
+   60313.300000000745,
+   60342.60000000149,
+   "pointerdown",
+   true,
+   "rackBack",
+   516,
+   29.899999618530273
+  ],
+  [
+   60313.5,
+   60342.800000000745,
+   "pointerup",
+   true,
+   "rackBack",
+   516,
+   29.899999618530273
+  ],
+  [
+   60313.5,
+   60344.90000000037,
+   "click",
+   true,
+   "rackBack",
+   516,
+   30
+  ],
+  [
+   60664.5,
+   60785.60000000149,
+   "pointerdown",
+   true,
+   "store",
+   150.6699981689453,
+   19.5
+  ],
+  [
+   60664.60000000149,
+   60785.70000000112,
+   "pointerup",
+   true,
+   "store",
+   150.6699981689453,
+   19.5
+  ],
+  [
+   60664.60000000149,
+   60788.70000000112,
+   "click",
+   true,
+   "store",
+   151,
+   20
+  ],
+  [
+   61399.40000000037,
+   61408.40000000037,
+   "pointerdown",
+   true,
+   "",
+   27.540000915527344,
+   25
+  ],
+  [
+   61399.60000000149,
+   61408.60000000149,
+   "pointerup",
+   true,
+   "",
+   27.540000915527344,
+   25
+  ],
+  [
+   61399.60000000149,
+   61411.5,
+   "click",
+   true,
+   "",
+   28,
+   25
+  ],
+  [
+   62241.40000000037,
+   62260.70000000112,
+   "pointerdown",
+   true,
+   "",
+   250.74000549316406,
+   256.7799987792969
+  ],
+  [
+   62241.5,
+   62261,
+   "pointerup",
+   true,
+   "",
+   250.74000549316406,
+   256.7799987792969
+  ],
+  [
+   62241.5,
+   62266,
+   "click",
+   true,
+   "",
+   251,
+   257
+  ],
+  [
+   62432.10000000149,
+   62451.800000000745,
+   "pointerdown",
+   true,
+   "",
+   539.1900024414062,
+   25
+  ],
+  [
+   62432.20000000112,
+   62452,
+   "pointerup",
+   true,
+   "",
+   539.1900024414062,
+   25
+  ],
+  [
+   62432.20000000112,
+   62460.800000000745,
+   "click",
+   true,
+   "",
+   539,
+   25
+  ],
+  [
+   63699.5,
+   63997.70000000112,
+   "pointerdown",
+   true,
+   "archive",
+   226.6999969482422,
+   19.5
+  ],
+  [
+   63701,
+   63998,
+   "pointerup",
+   true,
+   "archive",
+   226.6999969482422,
+   19.5
+  ],
+  [
+   63701,
+   64003.800000000745,
+   "click",
+   true,
+   "archive",
+   227,
+   20
+  ],
+  [
+   64206.40000000037,
+   64209.60000000149,
+   "pointerdown",
+   true,
+   "d7:tab:1",
+   119.01000213623047,
+   84.01000213623047
+  ],
+  [
+   64206.5,
+   64209.90000000037,
+   "pointerup",
+   true,
+   "d7:tab:1",
+   119.01000213623047,
+   84.01000213623047
+  ],
+  [
+   64206.5,
+   64213.10000000149,
+   "click",
+   true,
+   "d7:tab:1",
+   119,
+   84
+  ],
+  [
+   64612.300000000745,
+   64663.10000000149,
+   "pointerdown",
+   true,
+   "d7:chapter:1",
+   82.66999816894531,
+   117.58999633789062
+  ],
+  [
+   64612.5,
+   64663.5,
+   "pointerup",
+   true,
+   "d7:chapter:1",
+   82.66999816894531,
+   117.58999633789062
+  ],
+  [
+   64612.5,
+   64686.70000000112,
+   "click",
+   true,
+   "d7:chapter:1",
+   83,
+   118
+  ],
+  [
+   65051.90000000037,
+   65069.300000000745,
+   "pointerdown",
+   true,
+   "d7:chapter:2",
+   224.0399932861328,
+   117.58999633789062
+  ],
+  [
+   65052,
+   65070.800000000745,
+   "pointerup",
+   true,
+   "d7:chapter:2",
+   224.0399932861328,
+   117.58999633789062
+  ],
+  [
+   65052,
+   65084,
+   "click",
+   true,
+   "d7:chapter:2",
+   224,
+   118
+  ],
+  [
+   65902.40000000037,
+   65942,
+   "pointerdown",
+   true,
+   "d7:chapter:3",
+   82.66999816894531,
+   154
+  ],
+  [
+   65902.5,
+   65942.20000000112,
+   "pointerup",
+   true,
+   "d7:chapter:3",
+   82.66999816894531,
+   154
+  ],
+  [
+   65902.5,
+   65945.80000000075,
+   "click",
+   true,
+   "d7:chapter:3",
+   83,
+   154
+  ],
+  [
+   66406.80000000075,
+   66435.5,
+   "pointerdown",
+   true,
+   "d7:chapter:4",
+   224.0399932861328,
+   154
+  ],
+  [
+   66407.80000000075,
+   66435.90000000037,
+   "pointerup",
+   true,
+   "d7:chapter:4",
+   224.0399932861328,
+   154
+  ],
+  [
+   66407.80000000075,
+   66441.5,
+   "click",
+   true,
+   "d7:chapter:4",
+   224,
+   154
+  ],
+  [
+   66866.70000000112,
+   66894.90000000037,
+   "pointerdown",
+   true,
+   "d7:chapter:5",
+   82.66999816894531,
+   190.39999389648438
+  ],
+  [
+   66866.80000000075,
+   66895.40000000037,
+   "pointerup",
+   true,
+   "d7:chapter:5",
+   82.66999816894531,
+   190.39999389648438
+  ],
+  [
+   66866.80000000075,
+   66899.30000000075,
+   "click",
+   true,
+   "d7:chapter:5",
+   83,
+   190
+  ],
+  [
+   67387.70000000112,
+   67396.30000000075,
+   "pointerdown",
+   true,
+   "d7:chapter:6",
+   224.0399932861328,
+   190.39999389648438
+  ],
+  [
+   67387.80000000075,
+   67396.70000000112,
+   "pointerup",
+   true,
+   "d7:chapter:6",
+   224.0399932861328,
+   190.39999389648438
+  ],
+  [
+   67387.80000000075,
+   67402.70000000112,
+   "click",
+   true,
+   "d7:chapter:6",
+   224,
+   190
+  ],
+  [
+   68008,
+   68065.70000000112,
+   "pointerdown",
+   true,
+   "d7:close",
+   509.5799865722656,
+   26.139999389648438
+  ],
+  [
+   68008.10000000149,
+   68065.90000000037,
+   "pointerup",
+   true,
+   "d7:close",
+   509.5799865722656,
+   26.139999389648438
+  ],
+  [
+   68008.10000000149,
+   68070.10000000149,
+   "click",
+   true,
+   "d7:close",
+   510,
+   26
+  ],
+  [
+   68728.70000000112,
+   68872.10000000149,
+   "pointerdown",
+   true,
+   "start",
+   426.57000732421875,
+   292
+  ],
+  [
+   68728.70000000112,
+   68872.30000000075,
+   "pointerup",
+   true,
+   "start",
+   426.57000732421875,
+   292
+  ],
+  [
+   68728.70000000112,
+   68876.40000000037,
+   "click",
+   true,
+   "start",
+   427,
+   292
+  ]
+ ],
+ "browser": "156.0.8078.79",
+ "points": [
+  {
+   "x": 298.78125,
+   "y": 270,
+   "w": 255.59375,
+   "h": 44,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#start",
+   "limit": 44
+  },
+  {
+   "x": 13.625,
+   "y": 266.40625,
+   "w": 103.140625,
+   "h": 44,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#creative",
+   "limit": 32
+  },
+  {
+   "x": 465,
+   "y": 88,
+   "w": 89.375,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#recruit [data-base=role1]",
+   "limit": 32
+  },
+  {
+   "x": 372.625,
+   "y": 88,
+   "w": 89.375,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#recruit [data-base=role0]",
+   "limit": 32
+  },
+  {
+   "x": 29.890625,
+   "y": 279.890625,
+   "w": 508.21875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#modal [data-base=turn]",
+   "limit": 32
+  },
+  {
+   "x": 29.890625,
+   "y": 253.890625,
+   "w": 508.21875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#modal [data-base=inspect]",
+   "limit": 32
+  },
+  {
+   "x": 29.890625,
+   "y": 166.890625,
+   "w": 508.21875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#modal [data-base=portrait]",
+   "limit": 32
+  },
+  {
+   "x": 29.890625,
+   "y": 166.890625,
+   "w": 508.21875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#modal [data-base=reset]",
+   "limit": 32
+  },
+  {
+   "x": 30,
+   "y": 237.203125,
+   "w": 68.28125,
+   "h": 32.1875,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#inventory [data-id=\"0\"]",
+   "limit": 32
+  },
+  {
+   "x": 323.140625,
+   "y": 237.203125,
+   "w": 68.28125,
+   "h": 32.1875,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#inventory [data-id=\"4\"]",
+   "limit": 32
+  },
+  {
+   "x": 249.84375,
+   "y": 274.390625,
+   "w": 68.296875,
+   "h": 32.203125,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "#inventory [data-id=\"10\"]",
+   "limit": 32
+  },
+  {
+   "x": 339.296875,
+   "y": 3,
+   "w": 47.609375,
+   "h": 44,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-stock=close]",
+   "limit": 32
+  },
+  {
+   "x": 5,
+   "y": 9,
+   "w": 45.09375,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-stock=switch]",
+   "limit": 32
+  },
+  {
+   "x": 193.09375,
+   "y": 193.5625,
+   "w": 115.296875,
+   "h": 128,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-stock=\"pick:w0\"]",
+   "limit": 32
+  },
+  {
+   "x": 468,
+   "y": 246,
+   "w": 88,
+   "h": 44,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-stock=buy]",
+   "limit": 44
+  },
+  {
+   "x": 14.1875,
+   "y": 101.59375,
+   "w": 136.96875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-do=\"d7:chapter:1\"]",
+   "limit": 32
+  },
+  {
+   "x": 155.5625,
+   "y": 101.59375,
+   "w": 136.96875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-do=\"d7:chapter:2\"]",
+   "limit": 32
+  },
+  {
+   "x": 14.1875,
+   "y": 138,
+   "w": 136.96875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-do=\"d7:chapter:3\"]",
+   "limit": 32
+  },
+  {
+   "x": 155.5625,
+   "y": 138,
+   "w": 136.96875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-do=\"d7:chapter:4\"]",
+   "limit": 32
+  },
+  {
+   "x": 14.1875,
+   "y": 174.40625,
+   "w": 136.96875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-do=\"d7:chapter:5\"]",
+   "limit": 32
+  },
+  {
+   "x": 155.5625,
+   "y": 174.40625,
+   "w": 136.96875,
+   "h": 32,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-do=\"d7:chapter:6\"]",
+   "limit": 32
+  },
+  {
+   "x": 403.015625,
+   "y": 267,
+   "w": 153.984375,
+   "h": 44,
+   "hits": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "k": "[data-do=launchRaid]",
+   "limit": 44
+  }
+ ],
+ "operators": [
+  {
+   "id": 1,
+   "name": "侦察幽灵U 折翼侦察机\n\n在开阔处升空，回传视线内目标。\n\n被动　静步降噪\n\n擅长从船钟和汽笛中分辨脚步。她的微型机改装自巡桥摄像头。\n\n“我先看一眼。”\n\n出击 0　撤离 0　技能 0\n\n进入能力演练 ›",
+   "cam": [
+    0,
+    1.7217105262716932,
+    1.8405921055634684
+   ],
+   "gun": 0
+  },
+  {
+   "id": 0,
+   "name": "先锋雷霆U 短程突进\n\n突入时沿地面前冲，消耗 28 体力。\n\n被动　启动加速\n\n码头事故救援车手。他用液压支架撑开过困住九人的舱门。\n\n“开路的事，交给我。”\n\n出击 0　撤离 0　技能 0\n\n进入能力演练 ›",
+   "cam": [
+    0,
+    1.7217105263157895,
+    1.840592105263158
+   ],
+   "gun": 0
+  }
+ ],
+ "guns": [
+  {
+   "slot": "ARMORY / 01 – 14",
+   "label": "P90\n基础伤害\n32\n射速 / 分\n1000\n弹匣容量\n50\n换弹时间\n2.8 s\n稳定性\n91",
+   "gl": 0
+  },
+  {
+   "slot": "ARMORY / 05 – 14",
+   "label": "M249\n基础伤害\n44\n射速 / 分\n800\n弹匣容量\n75\n换弹时间\n4.6 s\n稳定性\n85",
+   "gl": 0
+  },
+  {
+   "slot": "ARMORY / 11 – 14",
+   "label": "M24\n基础伤害\n79\n射速 / 分\n46\n弹匣容量\n5\n换弹时间\n2.85 s\n稳定性\n52",
+   "gl": 0
+  }
+ ],
+ "origins": [
+  "turntable",
+  "turntable"
+ ]
+}

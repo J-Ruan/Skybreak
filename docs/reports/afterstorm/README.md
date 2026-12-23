@@ -25,3 +25,13 @@
 [兼容说明](compat/README.md) · [现场项目](external.md)
 
 [初修反例与配对测量](development/README.md)记录 WebGL 1 编译问题、几何缓冲颜色越界的修正和机库装配的额外开销。
+
+### 版本与复建
+
+游戏 [8e904d85c03e78c43d2b3d958aa722ac4db8dbdc](https://github.com/J-Ruan/test1/commit/8e904d85c03e78c43d2b3d958aa722ac4db8dbdc)　[提交链及指纹](lineage.txt) · [GitHub 双包下载](freeze/remote.txt) · [干净工作树构建](freeze/clean.txt) · [环境](host.txt)。两份下载各与仓库及重建文件完全相同。仅快进 review。
+
+[五段移动交火](pixels/)与[逐场结论](logs/pixel.txt)核对十人开局、集镇、桥面、港区雨战与群岛，共 750 帧轨迹及 100 次完整 RGBA 回读。对照为重构前 11b3e82，五个差异列表均为空。此检查不判定帧耗。
+
+[原始状态](status)按实际采集子项记录。矩阵采集成功不代表性能达标。以下表格分项更新，自测和独立复核分列。
+
+[Beta 7](B7.csv) · [修订](B7R.csv) · [最终修订](B7F.csv) · [玩家体验](UX.csv) · [全局美术](ART.csv) · [视觉比稿](visual.csv) · [真人答卷](blind.csv)

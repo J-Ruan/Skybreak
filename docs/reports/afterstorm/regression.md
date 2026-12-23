@@ -8,3 +8,10 @@
 - [首屏矩形](probe/probe.json)和[界面复算](logs/gate-ui.txt)通过。[320×568 的能力演练](scroll/scroll.json)在滚动前已显示，96×44 的按钮五点命中，实际进入靶场。已验证[WebGL 1 的各页及实战返回](logs/web1.txt)和缺少必要扩展的存档救援。
 - [五景](logs/pixel.txt)逐帧轨迹和一百帧完整像素回读与 11b3e82 相同。[画质切换](clips/pixels.json)另以 2b9e511 的 19 个样本检查。所有比较均保留原时钟和采样条件。
 - [解压断网](logs/zip-route.txt)成功进入、跳伞和刷新。直接用 file:// 打开时受管理的 Chromium 在执行脚本前给出 [ERR_BLOCKED_BY_ADMINISTRATOR](logs/zip-local.txt)，这项仍缺本地浏览器验证。
+
+## 控制、物资与画质
+
+- [99 条操作路线](routes.csv)覆盖九种触屏尺寸和独立键盘、鼠标。44 条练习及靶场路线无资产变化，55 条正式各增加一份战报。三种主模式在[空档检查](logs/first.txt)中各两步进入。这些是受控操作，无法替代新玩家首次找入口。
+- [11b3e82 存档迁移](upgrade/ledger.json)带入 73 发重型弹和 1 瓶饮料，分别估值 584 与 130。核对混合、只带一件、未投保、刷新以及[批量操作](stock/report.json)。[风险记录](risk/ledger.json)独立核对免费与正式。
+- [声音生成](logs/pcm.txt)原生成器、音频工作线程、回退和中断四条路径各有 111 份样本，逐条一致。另有[传递特性](dsp/transfer.json)和[枪机打断](bolt/result.json)。实际听感另验。
+- [正常旋转、切页和图形上下文恢复](logs/restore.txt)覆盖流畅、自动、高和极高，记录帧缓冲大小与抗锯齿，极高恢复后 2880×1620。未用缩小画面代替恢复。

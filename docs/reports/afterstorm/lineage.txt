@@ -1,3 +1,12 @@
+Historical archive at e252a4d7
+c3f4c9d85afc8335596b62d27dd0e795c2f20c04
+399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21 恢复原版第一人称几何保留范围，把竖屏演练键移至技能下方
+ src/storm.css    | 7 +++++++
+ src/viewmodel.js | 6 ++----
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+identical src/viewmodel.js
+b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79  Skybreak.html
+4d30a227a23a6bacb880a94e5e960343e92900720b0e7344a9079b1dfe671680  Skybreak.zip
 bfce82dc 风暴初霁接续 · 隔离贴图随机序列，修复取景和轮廓，分离首击与音效预热并优化视锥和声线
 6ba30ed0 补交独立复建、触控接续、14 万条材质射线、混音与四档恢复原始记录
 d83c15e6 提交实机八人演练、四尺寸装备操作与首帧、枪械切面和短屏定位证据

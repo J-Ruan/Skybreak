@@ -12,7 +12,7 @@ def change(old,new):
  global program
  assert program.count(old)==1,old
  program=program.replace(old,new)
-change('32820bd31eccc39fd6a4dd654d34a6e83dbf68fa','bfce82dcf496a1ad3de5defd41d256bf82633280')
+change('32820bd31eccc39fd6a4dd654d34a6e83dbf68fa','399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21')
 change("def visual(name):\n old.require_file(name,tracked)\n p=R/name","""def visual(name):
  old.require_file(name,tracked)
  p=old.R/name""")

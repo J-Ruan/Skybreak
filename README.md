@@ -1,12 +1,14 @@
 # 破空行动 · SKYBREAK
 
-**风暴初霁 · 接续版 bfce82dc　评审候选，未签收**
+**风暴初霁 · 接续版 399bceb6　评审候选，未签收**
 
-[下载离线 ZIP](https://github.com/J-Ruan/test1/raw/bfce82dcf496a1ad3de5defd41d256bf82633280/dist/Skybreak.zip) · [下载单文件 HTML](https://github.com/J-Ruan/test1/raw/bfce82dcf496a1ad3de5defd41d256bf82633280/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/bfce82dcf496a1ad3de5defd41d256bf82633280/src) · [校验值](https://github.com/J-Ruan/test1/blob/bfce82dcf496a1ad3de5defd41d256bf82633280/dist/SHA256SUMS) · [续开发与测试记录](docs/reports/afterstorm/)
+[下载离线 ZIP](https://github.com/J-Ruan/test1/raw/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/dist/Skybreak.zip) · [下载单文件 HTML](https://github.com/J-Ruan/test1/raw/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/dist/Skybreak.html) · [源码](https://github.com/J-Ruan/test1/tree/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/src) · [校验值](https://github.com/J-Ruan/test1/blob/399bceb6a0d3e8e846c3ec6dc6d57ed1e57fcf21/dist/SHA256SUMS) · [续开发与测试记录](docs/reports/afterstorm/)
 
 用支持 WebGL 2 的浏览器打开 Skybreak.html。保留旧文件并先导出备份。进入游戏后可转动角色、检视枪械。体验天气请选黑潮撤离 → 准备出发 → 练习局 → 指定练习场景。正式局仍会结算。
 
 <details><summary>本轮较早的评审包和历史记录</summary>
+
+[接续初版 bfce82dc（动态画面有差异）](docs/reports/afterstorm-bfce82dc/)
 
 **风暴初霁 · 修订候选　评审候选，未签收**
 

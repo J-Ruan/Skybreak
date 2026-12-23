@@ -6,7 +6,7 @@ R=Path('docs/reports/afterstorm')
 A=R.parent/'afterstorm-32820bd3'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 game=sha(Path('dist/Skybreak.html'))
-assert game=='3c54a88fae49539b7c236e8b0c6ef0405a096b6b87d38e74365d05385edccbf8'
+assert game=='b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79'
 def clock(t):return f'{int(t//60):02}:{t%60:05.2f}'
 def load(p):return json.loads(p.read_bytes())
 report=['# 风暴初霁 · 实机录像','','[七页对照器](compare.html)在仓库副本内打开，可比较三组参考和四个窗口。页面按钮是查看原帧的工具。以下录像取自离线 Chromium 的实际合成器，使用程序采集的操作和游戏输出总线。摄录及软件渲染有额外开销。时间按 AudioContext 校准并以 20 帧每秒封装，重复帧不代表新增渲染。表列时间对应动作记录，页面捕获可晚于按下。','','## 从封面到返厅','','沿统一路线进入基地、检视雷霆、旋转 P90、查看空仓、取消 P90 订单、购买急救包、查看实物及档案，预报由晴转雷暴，按 73 号练习开火再退出。交接包已附旧片，按原始路径引用。','','|分辨率|重构前|接手时|本版|按键与场景|校时时间线|原始合成帧|音轨峰值 dB|最长相邻采集间隔与位置|','|---|---|---|---|---|---|---:|---:|---|']

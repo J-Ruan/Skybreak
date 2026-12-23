@@ -9,12 +9,23 @@ run(){
  local key=$1 rc=0; shift
  if grep -q "^$key " "$R/status";then return;fi
  if test -e "$R/suspend.txt";then exit 125;fi
- git diff --exit-code bfce82dc -- src assets build.py dist
+ git diff --exit-code 399bceb6 -- src assets build.py dist
  test ! -e "$R/logs/$key.txt"
  bash tests/storm_run.sh "$key" logs 同版专项复核 "$@" || rc=$?
  echo "$key $rc"|tee -a "$R/status"
 }
 case "${2:-core}" in
+start)
+ run firstclick python docs/handoff/afterstorm/startup.py "$T/px.html" "$G" "$R/first-click"
+ run drill-scroll python tests/afterstorm_scroll.py "$R/scroll" "$G" 320x568
+ run probe python docs/handoff/player-experience-revision/probe.py "$G" "$R/probe"
+ run gate-ui python docs/handoff/afterstorm/gate.py ui
+ run clips python tests/clip5.py "$R/clips" "$T/Skybreak.html"
+ run zip-route python tests/experience_file.py dist/Skybreak.zip
+ run zip-local python tests/experience_file.py dist/Skybreak.zip --local
+ run dsp python tests/storm_transfer.py "$G" "$R/dsp"
+ run bolt python tests/storm_bolt.py "$G" "$R/bolt"
+ ;;
 core)
  run pixel python tests/afterstorm_pixels.py "$T/download.html" "$G" "$R/pixels"
  run drill-scroll python tests/afterstorm_scroll.py "$R/scroll" "$G" 320x568

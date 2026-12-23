@@ -1,0 +1,12 @@
+team 0 before
+team b6.html 132.35 261.8 1.0908333333333333 29 [60, 12, 642, 29, 9]
+team 0 after
+team Skybreak.html 127.60000000000001 337.2 0.66 29 [60, 12, 642, 29, 9]
+team 1 after
+team Skybreak.html 102.5 287.9 0.35083333333333333 29 [60, 12, 642, 29, 9]
+team 1 before
+team b6.html 99.45 160 0.29750000000000004 29 [60, 12, 642, 29, 9]
+team 2 before
+team b6.html 118.65 285.6 0.4675 29 [60, 12, 642, 29, 9]
+team 2 after
+team Skybreak.html 113.05 247.9 0.3383333333333333 29 [60, 12, 642, 29, 9]

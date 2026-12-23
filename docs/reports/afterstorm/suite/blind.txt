@@ -1,0 +1,1 @@
+python tests/blind6.py docs/reports/afterstorm/suite/space6 docs/reports/afterstorm/suite/blind 

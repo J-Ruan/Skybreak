@@ -91,3 +91,5 @@ matrix-b6-on-extra-town 0
 matrix-b6-silent-extra-team 0
 gate-budget 1
 random-final 0
+deploy 0
+suite-run 0

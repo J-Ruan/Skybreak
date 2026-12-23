@@ -1,0 +1,2 @@
+python tests/guard4.py docs/reports/afterstorm/suite/archive/guard4.json 
+PASS all reload stages, restart and gun cues

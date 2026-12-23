@@ -1,0 +1,395 @@
+{
+ "html": "bb20c5b3d65d99e6f8c0e16010c5abf053f1b533847e42b5cb2db1ae7752ca28",
+ "attempts": [
+  [
+   {
+    "prior": false,
+    "call": 180.79999999701977,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.011609977324263039,
+    "out": 0,
+    "stats": {
+     "worklet": false,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.011609977324263039,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.20000000298023224,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.22058956916099773,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.22058956916099773,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.10000000149011612,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.38022675736961453,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.38022675736961453,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.20000000298023224,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.5108390022675737,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.5108390022675737,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   }
+  ],
+  [
+   {
+    "prior": false,
+    "call": 131.5,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.020317460317460317,
+    "out": 0.032,
+    "stats": {
+     "worklet": false,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.020317460317460317,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.2525170068027211,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.2525170068027211,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.09999999403953552,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.38022675736961453,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.38022675736961453,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.5224489795918368,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.5224489795918368,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   }
+  ],
+  [
+   {
+    "prior": false,
+    "call": 148.40000000596046,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.020317460317460317,
+    "out": 0.032,
+    "stats": {
+     "worklet": false,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.020317460317460317,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.3999999985098839,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.2728344671201814,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.2728344671201814,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.4121541950113379,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.4121541950113379,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   },
+   {
+    "prior": true,
+    "call": 0.3999999985098839,
+    "context": "running",
+    "hz": 44100,
+    "base": 0.01,
+    "clock": 0.5514739229024943,
+    "out": 0.032,
+    "stats": {
+     "worklet": true,
+     "dispatched": 0,
+     "state": "running",
+     "clock": 0.5514739229024943,
+     "live": 0,
+     "peak": 0,
+     "paths": 0,
+     "life": {
+      "created": 0,
+      "ended": 0,
+      "retired": 0,
+      "cut": 0,
+      "panSaved": 0,
+      "queries": 0
+     },
+     "cache": 0,
+     "queued": 0,
+     "radio": null,
+     "skipped": {},
+     "pending": 0,
+     "buffers": 111
+    }
+   }
+  ]
+ ]
+}

@@ -1,0 +1,14 @@
+python tests/lifetime6.py docs/reports/afterstorm/suite/lifetime 
+0 战败 {'documents': 1, 'nodes': 979, 'jsEventListeners': 261} 9 18199008
+1 战败 {'documents': 1, 'nodes': 979, 'jsEventListeners': 261} 9 18494760
+2 战败 {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 18719884
+3 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20381012
+4 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20540984
+5 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20626100
+6 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20650940
+7 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20761296
+8 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20860484
+9 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20887052
+10 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 20903176
+11 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 21211004
+12 None {'documents': 1, 'nodes': 974, 'jsEventListeners': 261} 9 21210652

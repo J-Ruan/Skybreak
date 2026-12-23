@@ -1,0 +1,1 @@
+Shared capture docs/reports/afterstorm/logs/zip-route.txt, exit 0

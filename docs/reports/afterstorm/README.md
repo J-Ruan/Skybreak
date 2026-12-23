@@ -21,3 +21,5 @@
 ### 本轮修订
 
 已修正矮屏商人页的重叠和机库着色器同步等待。见[六尺寸预检](../afterstorm-8e904d85/repair/screen-fix/)和[改动前的定位](../afterstorm-8e904d85/performance.md)。仅将 4e408a1e 的正式采集用于本轮计分。当前仍在验收，首击、战斗、长测及其他输出以实际记录为准。未取得的真人与设备结果见[外部验证清单](external.md)。
+
+[GitHub 固定提交回下载](freeze/remote.txt)与[洁净重建](freeze/clean.txt)均逐字节一致。HTML SHA-256 为 `70cda098e1992c17f8cf0f4ea672ed02ea5c32eeda5af208f766dc7b3e327f62`。ZIP 根目录仅含相同的 Skybreak.html。

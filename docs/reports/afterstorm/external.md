@@ -1,6 +1,6 @@
 # 外测与签收边界
 
-交由负责人用[固定 ZIP](https://github.com/J-Ruan/test1/raw/8e904d85c03e78c43d2b3d958aa722ac4db8dbdc/dist/Skybreak.zip)在独立资料目录执行。先查[回下载指纹](freeze/remote.txt)。开发环境是 [Linux 云实例](host.txt)，只能覆盖软件渲染、模拟触摸、浏览器实际分发事件和数值音频。下面的现场结论均留待补验。
+交由负责人用[固定 ZIP](https://github.com/J-Ruan/test1/raw/4e408a1e3d3558084d28f02ce58ea46132b8c21b/dist/Skybreak.zip)在独立资料目录执行。先查[回下载指纹](freeze/remote.txt)。开发环境是 [Linux 云实例](host.txt)，只能覆盖软件渲染、模拟触摸、浏览器实际分发事件和数值音频。下面的现场结论均留待补验。
 
 ## 新玩家
 

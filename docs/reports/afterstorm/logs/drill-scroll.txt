@@ -1,0 +1,4 @@
+before 12814.900000000373 {'gl': 0, 'calls': 70, 'triangles': 178890}
+{'top': 87, 'bottom': 364, 'x': 60.7890625, 'y': 368.875, 'h': 44, 'w': 93.109375, 'scroll': 0, 'max': 31, 'hit': [False, False, False, True, False]} {'top': 87, 'bottom': 364, 'x': 60.7890625, 'y': 337.875, 'h': 44, 'w': 93.109375, 'scroll': 31, 'max': 31, 'hit': [True, True, True, True, True]}
+after 23481.400000000373 {'gl': 0, 'calls': 68, 'triangles': 173302}
+range 27258.5 {'gl': 0, 'calls': 16, 'triangles': 25349}

@@ -1,0 +1,26 @@
+town 0 before
+town 0 after
+town Skybreak.html 98.4 234.5 0.5183333333333333 52 [21, 2, 1767, 216, 22]
+opening 0 before
+opening 0 after
+opening Skybreak.html 116.95 286.9 0.5025 37 [60, 8, 403, 41, 8]
+raid 0 before
+raid 0 after
+raid Skybreak.html 133.25 340.6 0.0 17 [50, 0, 0, 0, 1]
+bridge 0 before
+bridge 0 after
+bridge Skybreak.html 112.30000000000001 186.9 0.43333333333333335 104 [0, 6, 1744, 183, 18]
+royale 0 before
+royale 0 after
+royale Skybreak.html 50.1 134.7 0.6091666666666666 54 [7, 2, 1859, 211, 20]
+bridge-0.json different readbacks []
+opening-0.json different readbacks [30, 134]
+raid-0.json different readbacks [101, 103, 109, 112, 136]
+royale-0.json different readbacks []
+town-0.json different readbacks [100, 111, 138]
+Traceback (most recent call last):
+  File "/workspace/storm-handoff/game/tests/afterstorm_pixels.py", line 19, in <module>
+    exec(compile(driver.replace('from revision_pixel_check import verify','').replace('sys.argv[4:]=',injection+'sys.argv[4:]='),'tests/revision_pixels.py','exec'))
+  File "tests/revision_pixels.py", line 37, in <module>
+  File "<string>", line 21, in verify
+AssertionError: ['opening-0.json', 'raid-0.json', 'town-0.json']

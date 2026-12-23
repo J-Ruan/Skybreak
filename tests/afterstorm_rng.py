@@ -12,7 +12,7 @@ legacy,incoming,source=Path(sys.argv[2]),Path(sys.argv[3]),Path('dist/Skybreak.h
 for html,digest in zip((legacy,incoming,source),(
  '8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6',
  'dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0',
- 'bb20c5b3d65d99e6f8c0e16010c5abf053f1b533847e42b5cb2db1ae7752ca28')):
+ '70cda098e1992c17f8cf0f4ea672ed02ea5c32eeda5af208f766dc7b3e327f62')):
  assert hashlib.sha256(html.read_bytes()).hexdigest()==digest
 driver=Path('tests/storm_rng.py').read_text()
 start=driver.index("setup=Path(")

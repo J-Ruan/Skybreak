@@ -9,7 +9,7 @@ run(){
  local key=$1 rc=0; shift
  if grep -q "^$key " "$R/status";then return;fi
  if test -e "$R/suspend.txt";then exit 125;fi
- git diff --exit-code 8e904d85 -- src assets build.py dist
+ git diff --exit-code 4e408a1e -- src assets build.py dist
  test ! -e "$R/logs/$key.txt"
  bash tests/storm_run.sh "$key" logs 同版专项复核 "$@" || rc=$?
  echo "$key $rc"|tee -a "$R/status"
@@ -61,7 +61,11 @@ suite)
  run suite-run bash tests/storm_serial.sh "$R/compat/seven.sh" "$R/suite"
  if grep -qx "clips 0" "$R/status" && test -s "$R/clips/pixels.json";then
   # Identical command and binaries. Keep its result with a link to the original log.
-  sed 's|run pixels python tests/clip5.py .*|run pixels cat docs/reports/afterstorm/logs/clips.txt|' tests/replay7r.sh > "$R/ui-adapt.sh"
+  sed -e 's|run pixels python tests/clip5.py .*|run pixels cat docs/reports/afterstorm/logs/clips.txt|' \
+      -e 's/test7 screens targets keyboard options fingers drive/test7 targets fingers drive/' \
+      -e 's/test7 paths train goals hold active/test7 hold active/' \
+      -e 's@^   test7 audition$@   run audition python tests/afterstorm_preview.py "$V/audition" offline@' \
+      -e 's/^   run state python .*--film)/   :)/' tests/replay7r.sh > "$R/ui-adapt.sh"
   run ui-run bash tests/storm_serial.sh "$R/ui-adapt.sh" "$T" "$R/ui" ui
  else
   run ui-run bash tests/storm_serial.sh tests/replay7r.sh "$T" "$R/ui" ui

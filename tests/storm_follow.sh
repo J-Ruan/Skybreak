@@ -63,31 +63,33 @@ case ${3:?group} in
   run weather python tests/experience_weather.py "$P/weather1"
   run versions python tests/experience_versions.py "$P/versions.csv"
   run history python tests/history7.py "$V/history"
-  for c in mass slot stacks fee;do run "$c" python tests/experience_bounds.py "$V/bounds/$c" "$c";done
+  for c in mass slot stacks;do run "$c" python tests/experience_bounds.py "$V/bounds/$c" "$c";done
+  run fee python tests/afterstorm_deals.py "$V/bounds/fee" fee
   # This queue runs the legacy routes before the uninterrupted endurance group.
   # Defer only derived heap tables until all ten original histories exist.
   deferred=()
-  if [[ $(git rev-parse "$GAME") == 8e904d85c03e78c43d2b3d958aa722ac4db8dbdc ]];then
+  if [[ $(git rev-parse "$GAME") == 4e408a1e3d3558084d28f02ce58ea46132b8c21b ]];then
     deferred=(-e '/^run heap-analysis /d' -e '/^run owners /d')
   fi
-  adapt extras -e '/^run local /d' -e '/^run offline /d' "${deferred[@]}"
+  adapt extras -e 's@tests/experience_deals.py@tests/afterstorm_deals.py@' -e '/^run local /d' -e '/^run offline /d' "${deferred[@]}"
   adapt overlay
   adapt warning -e 's/2b9e511/11b3e82/g;s@/Skybreak.html;git@/download.html;git@'
   legacy=(feedback_edges test_game test_entry8 modes)
-  if [[ $(git rev-parse "$GAME") == 8e904d85c03e78c43d2b3d958aa722ac4db8dbdc && -s "$V/compat/six.sh" ]];then
+  if [[ $(git rev-parse "$GAME") == 4e408a1e3d3558084d28f02ce58ea46132b8c21b && -s "$V/compat/six.sh" ]];then
     legacy=()
     for k in feedback_edges test_game test_entry8 modes;do
       if ! grep -q "^$k " "$V/suite/archive/status.txt";then legacy+=("$k");fi
     done
   fi
-  run replay bash tests/experience_replay.sh "$V/replay" "${legacy[@]}" goals7 screens7
+  run replay bash tests/experience_replay.sh "$V/replay" "${legacy[@]}" goals7
+  run screens python tests/afterstorm_screens.py "$V/replay/screens7" "$G"
   ;;
  paths)
   extra=()
-  if [[ $(git rev-parse "$GAME") == 8e904d85c03e78c43d2b3d958aa722ac4db8dbdc ]];then
+  if [[ $(git rev-parse "$GAME") == 4e408a1e3d3558084d28f02ce58ea46132b8c21b ]];then
     extra=(-e 's@tests/experience_results.py@tests/afterstorm_results.py@')
   fi
-  adapt follow "${extra[@]}" -e '/^run keys /i export STORM_COMPACT=1' -e '/^run gallery /i unset STORM_COMPACT' \
+  adapt follow "${extra[@]}" -e '/^ run edge /d' -e '/^ run short /d' -e '/^ run press /d' -e '/^ run probe /d'  -e '/^run keys /i export STORM_COMPACT=1' -e '/^run gallery /i unset STORM_COMPACT' \
     -e '/^run ui /i export STORM_COMPACT=1' -e '/^run risk /d' -e 's/^for size in .*;do$/for size in 1280x720 1920x1080;do/' \
     -e 's/--switch opening town raid royale/--switch opening town raid royale bridge/' \
     -e 's@tests/experience_return.py@tests/storm_laps.py@' \

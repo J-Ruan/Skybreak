@@ -3,9 +3,9 @@
 set -euo pipefail
 R=docs/reports/afterstorm
 G=dist/Skybreak.html
-sha=bb20c5b3d65d99e6f8c0e16010c5abf053f1b533847e42b5cb2db1ae7752ca28
+sha=70cda098e1992c17f8cf0f4ea672ed02ea5c32eeda5af208f766dc7b3e327f62
 test "$sha" = "$(sha256sum "$G" | cut -d' ' -f1)"
-git diff --exit-code 8e904d85 -- src assets build.py dist
+git diff --exit-code 4e408a1e -- src assets build.py dist
 run(){
  local id=$1 rc=0;shift
  if test -f "$R/post/status" && grep -q "^$id " "$R/post/status";then return;fi
@@ -25,7 +25,9 @@ case "${1:-}" in
    done;;
  voice)
    run preview-live python tests/afterstorm_preview.py "$R/post/live" live
-   run preview-offline python tests/afterstorm_preview.py "$R/post/offline" offline;;
+   if ! grep -qx 'audition 0' "$R/ui/status";then
+     run preview-offline python tests/afterstorm_preview.py "$R/post/offline" offline
+   fi;;
  diagnosis)
    run process python tests/revision_process.py "$R/process" "$G" "$sha"
    if grep -qx 'process 0' "$R/post/status";then

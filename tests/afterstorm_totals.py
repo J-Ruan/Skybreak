@@ -18,9 +18,9 @@ def save(f,rows):
 game=hashlib.sha256(Path('dist/Skybreak.html').read_bytes()).hexdigest()
 result=measure(R)
 assert json.loads(json.dumps(result))==json.loads((R/'recount.json').read_bytes())
-tags=['2ce317c','11b3e82','b912ef1b','32820bd3','399bceb6','8e904d85']
+tags=['2ce317c','11b3e82','b912ef1b','32820bd3','399bceb6','8e904d85','4e408a1e']
 archive=R.parent/'afterstorm-32820bd3'
-source=[D/'baseline/groups.csv',archive/'b912ef1b/final.csv',archive/'final.csv',R.parent/'afterstorm-399bceb6/final.csv',R/'final.csv']
+source=[D/'baseline/groups.csv',archive/'b912ef1b/final.csv',archive/'final.csv',R.parent/'afterstorm-399bceb6/final.csv',R.parent/'afterstorm-8e904d85/final.csv',R/'final.csv']
 alltimes={}
 for f in source:
  for row in read(f):
@@ -34,7 +34,7 @@ def fmt(cell):
  a,b=map(float,cell)
  txt=f'{a:+.2f} / {b:+.2f}'
  return '**'+txt+'**' if a>5 or b>10 else txt
-table=['# 六轮独立批次','', '每格为同批三对的 P50 / P95 增幅（%）。加粗表示超线，缺批用横线。跨列只作定位，不跨版本合并或配对。任务书基准、早期版本和本版的原始成绩分别保留。', '', '|批次|场景|'+'|'.join(tags)+'|','|---|---|---:|---:|---:|---:|---:|---:|']
+table=['# 七轮独立批次','', '每格为同批三对的 P50 / P95 增幅（%）。加粗表示超线，缺批用横线。跨列只作定位，不跨版本合并或配对。任务书基准、早期版本和本版的原始成绩分别保留。', '', '|批次|场景|'+'|'.join(tags)+'|','|---|---|---:|---:|---:|---:|---:|---:|---:|']
 for (group,level),record in sorted(alltimes.items()):
  table.append('| '+' | '.join([group,level]+[fmt(record.get(tag))for tag in tags])+' |')
 table+=['','## 本次超线的逐对开销','','同一对同序帧的新旧差中位值，单位为毫秒。最长段指连续高于同序对照耗时 5% 的帧数。峰值序号从 0 起，包含预热偏移。绘制时间含同步读回。','', '|批次|场景|对号|模拟差|绘制差|最长段|峰值序号|峰值耗时|峰值模拟|峰值绘制|原件|','|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|']

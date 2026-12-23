@@ -5,6 +5,10 @@ from pathlib import Path
 import sys
 
 case=sys.argv[2]
+if case in ('block','duel'):
+    import runpy
+    runpy.run_path('tests/experience_deals.py',run_name='__main__')
+    raise SystemExit(0)
 assert case in ('safe','backup','policy','death','fee')
 path=Path('tests/experience_bounds.py' if case=='fee' else 'tests/experience_deals.py')
 source=path.read_text()

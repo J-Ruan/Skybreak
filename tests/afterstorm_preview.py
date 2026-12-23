@@ -8,7 +8,7 @@ import sys
 
 out = Path(sys.argv[1])
 game = Path('dist/Skybreak.html')
-assert sha256(game.read_bytes()).hexdigest() == 'bb20c5b3d65d99e6f8c0e16010c5abf053f1b533847e42b5cb2db1ae7752ca28'
+assert sha256(game.read_bytes()).hexdigest() == '70cda098e1992c17f8cf0f4ea672ed02ea5c32eeda5af208f766dc7b3e327f62'
 if sys.argv[2] == 'offline':
     code = Path('tests/audition7.py').read_text()
     # OfflineAudioContext may finish an entire 1.2 s interval before the

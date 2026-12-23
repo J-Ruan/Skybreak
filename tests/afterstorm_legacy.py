@@ -4,7 +4,7 @@ a reused failure as successful or copy a historic result into a new run."""
 from pathlib import Path
 import sys,subprocess,hashlib
 r=Path('docs/reports/afterstorm')
-assert subprocess.check_output(['git','show','8e904d85:dist/Skybreak.html'])==Path('dist/Skybreak.html').read_bytes()
+assert subprocess.check_output(['git','show','4e408a1e:dist/Skybreak.html'])==Path('dist/Skybreak.html').read_bytes()
 def change(s,old,new):
  assert s.count(old)==1,old
  return s.replace(old,new)

@@ -1,0 +1,5 @@
+enter→hit 3131.1 → 3069.4 ms 
+start→DOM 952.8 → 256.5 ms 
+enter→DOM 7227.2 → 5346.4 ms 
+start→ready 3256.0 → 661.2 ms 
+gate exit 0

@@ -1,0 +1,237 @@
+{
+ "view": [
+  320,
+  568
+ ],
+ "html": "70cda098e1992c17f8cf0f4ea672ed02ea5c32eeda5af208f766dc7b3e327f62",
+ "errors": [],
+ "warnings": [
+  "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+  "[.WebGL-0x2d9408c83600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x2d9408c83600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x2d9408c83600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x2d9408c83600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "frames": {
+  "before": {
+   "now": 14481.79999999702,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 68,
+    "triangles": 173302
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "after": {
+   "now": 15819.09999999404,
+   "state": "menu",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": null,
+   "weapon": null,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 68,
+    "triangles": 173302
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  },
+  "range": {
+   "now": 18910.69999999553,
+   "state": "play",
+   "panel": "",
+   "quality": "auto",
+   "coins": 10000,
+   "active": false,
+   "op": 0,
+   "shots": 0,
+   "weapon": 0,
+   "primary": 0,
+   "mode": "raid",
+   "render": {
+    "gl": 0,
+    "calls": 16,
+    "triangles": 26061
+   },
+   "meshes": [
+    "Afterstorm • break in the clouds",
+    "Mist ridge 0",
+    "Mist ridge 1",
+    "Mist ridge 2",
+    "Cloudport • coast",
+    "MV Yungang",
+    "Tide",
+    "Return flight",
+    "SAR 17 • rotor",
+    "Hangar • lintel, catwalk & rigging",
+    "Apron • rain film",
+    "Windsock • tie-down"
+   ],
+   "armed": true,
+   "hover": ""
+  }
+ },
+ "events": [
+  [
+   4417.89999999851,
+   4427.5,
+   "pointerdown",
+   true,
+   "enterGame",
+   159.99000549316406,
+   449.44000244140625
+  ],
+  [
+   4422.5,
+   4445.5999999940395,
+   "pointerup",
+   true,
+   "enterGame",
+   159.99000549316406,
+   449.44000244140625
+  ],
+  [
+   4422.5,
+   4456.69999999553,
+   "click",
+   true,
+   "enterGame",
+   160,
+   449
+  ],
+  [
+   9040.59999999404,
+   9059.39999999851,
+   "pointerdown",
+   true,
+   "roles",
+   80.20999908447266,
+   18.5
+  ],
+  [
+   9040.59999999404,
+   9060.39999999851,
+   "pointerup",
+   true,
+   "roles",
+   80.20999908447266,
+   18.5
+  ],
+  [
+   9040.59999999404,
+   9065.69999999553,
+   "click",
+   true,
+   "roles",
+   80,
+   19
+  ],
+  [
+   16403.09999999404,
+   16568.59999999404,
+   "pointerdown",
+   true,
+   "drill",
+   60.796875,
+   226.875
+  ],
+  [
+   16403.19999999553,
+   16568.69999999553,
+   "pointerup",
+   true,
+   "drill",
+   60.796875,
+   226.875
+  ],
+  [
+   16403.19999999553,
+   16571.69999999553,
+   "click",
+   true,
+   "drill",
+   61,
+   227
+  ]
+ ],
+ "browser": "156.0.8078.79",
+ "initial": {
+  "top": 87,
+  "bottom": 364,
+  "x": 60.796875,
+  "y": 226.875,
+  "h": 44,
+  "w": 96,
+  "scroll": 0,
+  "max": 52,
+  "hit": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "scrolled": {
+  "top": 87,
+  "bottom": 364,
+  "x": 60.796875,
+  "y": 226.875,
+  "h": 44,
+  "w": 96,
+  "scroll": 0,
+  "max": 52,
+  "hit": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

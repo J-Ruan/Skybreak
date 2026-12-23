@@ -1,0 +1,20 @@
+town 0 before
+town 0 after
+town Skybreak.html 90.6 227.1 1.0174999999999998 52 [21, 2, 1767, 216, 22]
+opening 0 before
+opening 0 after
+opening Skybreak.html 114.9 253.1 0.45916666666666667 37 [60, 8, 403, 41, 8]
+raid 0 before
+raid 0 after
+raid Skybreak.html 119.65 234.3 0.0 17 [50, 0, 0, 0, 1]
+bridge 0 before
+bridge 0 after
+bridge Skybreak.html 135.35000000000002 299.5 0.7708333333333334 104 [0, 6, 1744, 183, 18]
+royale 0 before
+royale 0 after
+royale Skybreak.html 72.95 158.7 0.9075 54 [7, 2, 1859, 211, 20]
+bridge-0.json different readbacks []
+opening-0.json different readbacks []
+raid-0.json different readbacks []
+royale-0.json different readbacks []
+town-0.json different readbacks []

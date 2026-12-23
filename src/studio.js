@@ -8,6 +8,7 @@ const portStudio=(()=>{
     unit=new T.BoxGeometry();ball=new T.SphereGeometry(1,20,12);
     pipe=new T.CylinderGeometry(1,1,1,16);
     coating=new T.ShaderMaterial({
+      extensions:{derivatives:true},
       uniforms:{metal:{value:bayLight.uniforms.hull.value},dust:{value:bayLight.uniforms.dust.value}},
       vertexShader:`
         attribute vec4 enamel;
@@ -68,26 +69,64 @@ const portStudio=(()=>{
     });
     return coating
   }
-  function batch(parent,name,build,material=stock()){
-    const xyz=[],nrm=[],tint=[],side=[],ix=[],c=new T.Color(),m=new T.Matrix4(),stack=new T.Matrix4(),nm=new T.Matrix3(),q=new T.Quaternion(),p=new V(),s=new V(),e=new T.Euler();
+  function batch(parent,name,build,material=stock(),estimate=0){
+    // Write final vertex formats once. A harbour view can exceed 100,000
+    // vertices. Building five growing arrays of boxed JS numbers during
+    // the deployment dialog competes with touch and text entry.
+    let vertices=0,indices=0,depth=0;
+    let xyz,nrm,tint,side,ix;
+    function reserve(old,type,n){
+      const data=new type(Math.max(n,old?old.length*2:512));
+      if(old)data.set(old);
+      return data
+    }
+    const c=new T.Color(),m=new T.Matrix4(),stack=new T.Matrix4(),nm=new T.Matrix3(),q=new T.Quaternion(),p=new V(),s=new V(),e=new T.Euler();
     function at(x,y,z,rx,ry,rz,draw){
-      const before=stack.clone();
-      stack.multiply(m.makeRotationFromEuler(e.set(rx,ry,rz,'YXZ')).setPosition(x,y,z));draw();stack.copy(before)
+      const before=stack.clone();depth++;
+      stack.multiply(m.makeRotationFromEuler(e.set(rx,ry,rz,'YXZ')).setPosition(x,y,z));draw();stack.copy(before);depth--
     }
     function put(geo,x,y,z,w,h,d,color,g=.41,rx=0,ry=0,rz=0,quat){
-      const start=xyz.length/3,{position,normal}=geo.attributes;
-      m.compose(p.set(x,y,z),quat||q.setFromEuler(e.set(rx,ry,rz,'YXZ')),s.set(w,h,d)).premultiply(stack);
-      nm.getNormalMatrix(m);
-      c.set(color).convertLinearToSRGB();
-      for(let i=0;i<position.count;i++){
-        p.fromBufferAttribute(position,i).applyMatrix4(m).toArray(xyz,xyz.length);
-        p.fromBufferAttribute(normal,i).applyNormalMatrix(nm).toArray(nrm,nrm.length);
-        tint.push(c.r,c.g,c.b,g);
-        if(geo===unit)side.push(2*position.getX(i),2*position.getY(i),2*position.getZ(i));
-        else side.push(0,0,0)
+      const start=vertices,{position,normal}=geo.attributes,count=position.count,box=geo===unit;
+      vertices+=count;
+      if(!xyz||xyz.length<vertices*3){
+        const capacity=Math.max(256,estimate,vertices);
+        xyz=reserve(xyz,Float32Array,capacity*3);nrm=reserve(nrm,Float32Array,capacity*3);
+        tint=reserve(tint,Float32Array,capacity*4);side=reserve(side,Float32Array,capacity*3)
       }
-      if(geo.index){for(const i of geo.index.array)ix.push(start+i)}
-      else for(let i=0;i<position.count;i++)ix.push(start+i)
+      const total=indices+(geo.index?geo.index.count:count);
+      if(!ix||ix.length<total)ix=reserve(ix,Uint32Array,Math.max(total,estimate*2));
+      if(box&&!depth&&!quat&&!rx&&!ry&&!rz&&w>0&&h>0&&d>0){
+        // Axis-aligned boxes on the dock have known face normals. There is
+        // no need for an inverse transpose, vertex normalisation or division.
+        const pos=position.array;
+        nrm.set(normal.array,start*3);
+        c.set(color).convertLinearToSRGB();
+        for(let j=0,a=start*3,v=start*4;j<pos.length;j+=3,a+=3,v+=4){
+          xyz[a]=x+pos[j]*w;xyz[a+1]=y+pos[j+1]*h;xyz[a+2]=z+pos[j+2]*d;
+          side[a]=2*pos[j];side[a+1]=2*pos[j+1];side[a+2]=2*pos[j+2];
+          tint[v]=c.r;tint[v+1]=c.g;tint[v+2]=c.b;tint[v+3]=g
+        }
+      }else{
+        m.compose(p.set(x,y,z),quat||q.setFromEuler(e.set(rx,ry,rz,'YXZ')),s.set(w,h,d)).premultiply(stack);
+        nm.getNormalMatrix(m);
+        c.set(color).convertLinearToSRGB();
+        for(let i=0;i<count;i++){
+          const v=start+i,o=3*v,hue=4*v;
+          p.fromBufferAttribute(position,i).applyMatrix4(m).toArray(xyz,o);
+          if(box&&(i&3)){
+            // Unit box vertices are contiguous in groups of four per face.
+            nrm[o]=nrm[o-3];nrm[o+1]=nrm[o-2];nrm[o+2]=nrm[o-1]
+          }else p.fromBufferAttribute(normal,i).applyNormalMatrix(nm).toArray(nrm,o);
+          tint[hue]=c.r;tint[hue+1]=c.g;tint[hue+2]=c.b;tint[hue+3]=g;
+          if(box){
+            side[o]=2*position.getX(i);side[o+1]=2*position.getY(i);side[o+2]=2*position.getZ(i)
+          }
+        }
+      }
+      if(geo.index){
+        const source=geo.index.array;
+        for(let i=0;i<source.length;i++)ix[indices++]=start+source[i]
+      }else for(let i=0;i<count;i++)ix[indices++]=start+i
     }
     function rod(a,b,r,color,g=.51){
       const u=new V(...a),v=new V(...b),ray=v.clone().sub(u),len=ray.length();
@@ -102,10 +141,12 @@ const portStudio=(()=>{
     }
     build({box,oval,rod,wire,at,put});
     const geo=new T.BufferGeometry();
-    geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-    geo.setAttribute('normal',new T.Float32BufferAttribute(nrm,3));
-    geo.setAttribute('local',new T.Float32BufferAttribute(side,3));
-    geo.setAttribute('enamel',new T.Float32BufferAttribute(tint,4));geo.setIndex(ix);
+    geo.setAttribute('position',new T.BufferAttribute(xyz?.slice(0,vertices*3)||new Float32Array(0),3));
+    geo.setAttribute('normal',new T.BufferAttribute(nrm?.slice(0,vertices*3)||new Float32Array(0),3));
+    geo.setAttribute('local',new T.BufferAttribute(side?.slice(0,vertices*3)||new Float32Array(0),3));
+    geo.setAttribute('enamel',new T.BufferAttribute(tint?.slice(0,vertices*4)||new Float32Array(0),4));
+    const used=ix?.subarray(0,indices)||[];
+    geo.setIndex(new T.BufferAttribute(vertices>65535?new Uint32Array(used):new Uint16Array(used),1));
     const mesh=new T.Mesh(geo,material);mesh.name=name;parent.add(mesh);return mesh
   }
   const navy=0x18212c,iron=0x414857,rubber=0x0b1016,alloy=0x859098,oxide=0x994b32,warm=0xffb56e,cold=0xc9f3ff,orange=0xf58631;
@@ -205,7 +246,7 @@ const portStudio=(()=>{
       cableBridge(b,17,.47,-51,.595);
       for(const x of [-12,2.81,5.16])crane(b,x,-.52,-36,.437)
       box(0,-.89,-36,83,.78,1.3,navy)
-    });
+    },stock(),32*1024);
     const ship=batch(parent,'MV Yungang',({box})=>{
       box(0,0,0,5.78,.82,1.04,navy);box(0,-.33,0,5.78,.096,1.09,oxide);
       for(let j=0;j<9;j++)box(2.35-j*.52,.63,0,.5,.63,.94,[0x4b5057,0xab5d34,0x5c7984][j%3]);
@@ -334,7 +375,7 @@ const portStudio=(()=>{
         box(k*.961,.936,-.37,.021,.044,1.63,0xbc6924);
         for(let j=0;j<21;j++)box(.969*k,1.038,1.13-.127*j,.013,.015,.014,0xa89f92)
       }
-    });
+    },stock(),16*1024);
     placard(frame,-.951,.915,-.18,.791,.253,'A - 17',-PI/2);
     const rotor=batch(parent,'SAR 17 • rotor',({box,at})=>{
       for(let i=0;i<5;i++)at(0,0,0,0,i*tau/5,0,()=>{
@@ -413,7 +454,7 @@ const portStudio=(()=>{
       }
       wire([[1.59,.043,-.61],[1.72,.041,-.26],[1.915,.041,-.333],[2.3,.041,-.23]],.023,rubber);
       for(let j=0;j<14;j++)box((j-6)*.75,.023,-7.91,.73,.006,.128,j%2?iron:0xe5b369,.32,0,.72)
-    });
+    },stock(),16*1024);
     placard(parent,1.449,.186,-.946,.264,.072,'KIT - 07');
     for(let x of [-2.508,2.508]){
       flare(parent,x,2.471,-3.69,.61,.86,warm,.24);
@@ -423,6 +464,7 @@ const portStudio=(()=>{
   }
   function deck(parent){
     const material=new T.ShaderMaterial({
+      extensions:{derivatives:true},
       uniforms:{grit:{value:bayLight.uniforms.dust.value},enamel:{value:bayLight.uniforms.hull.value},
         port:{value:bayLight.uniforms.pano.value},mirror:{value:null},size:{value:new T.Vector2()},polish:{value:false}},
       vertexShader:'varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',

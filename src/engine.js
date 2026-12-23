@@ -102,7 +102,8 @@ async function buildBay(){
   probe?.getExtension('WEBGL_lose_context')?.loseContext();
   const aa=!low||pref.quality==='high'||pref.quality==='ultra';
   const gl=cv.getContext('webgl2',{alpha:false,antialias:aa,powerPreference:'high-performance'})||cv.getContext('webgl');
-  if(!gl)throw Error('WebGL');
+  // A partially rendered scene must not block the existing save-rescue UI.
+  if(!gl||(!gl.texStorage2D&&!gl.getExtension('OES_standard_derivatives')))throw Error('WebGL');
   display=new T.WebGLRenderer({canvas:cv,context:gl});display.autoClear=false;
   scene=new T.Scene();camera=new T.PerspectiveCamera(68,1,.055,480);camera.rotation.order='YXZ';
   bayLight=lighting(scene);

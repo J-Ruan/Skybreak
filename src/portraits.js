@@ -179,6 +179,8 @@ const portraits=(()=>{
         vertexColors:skin,side:fiber?T.DoubleSide:T.FrontSide,
         transparent:fiber,opacity:j===4?.54:j===3?.92:1,depthWrite:!fiber||j===5,alphaTest:fiber?j===5?.16:.04:0,envMapIntensity:eye?.64:skin?.17:.28
       });
+      // The custom skin and strand filters both evaluate fwidth on WebGL 1.
+      if(skin||j===5)mat.extensions={derivatives:true};
       if(skin){mat.onBeforeCompile=skinShader;mat.userData={beard,paint}}
       const mesh=new T.Mesh(g,mat);parent.add(mesh);mesh.name=key;
       if(j===5){mat.onBeforeCompile=fibers;mat.forceSinglePass=true}

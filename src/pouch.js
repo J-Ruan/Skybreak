@@ -200,7 +200,10 @@ function openPack(focus=null){
 }
 function closePack(){
   pouch.close();G.focus=null;dragCell='';p.supply=null;
-  proceed();render(0)
+  // Resume through the normal animation loop, like the map and pause
+  // screens. Drawing a second, zero-time copy in the key handler enqueued
+  // the whole world before the next input, even on an unchanged loadout.
+  proceed()
 }
 function bagAction(action){
   const r=cellRef(selectedCell),o=r?.item;

@@ -71,6 +71,11 @@ const harborRooms=(()=>{
     if(!window.requestIdleCallback)return frame(now);
     if(!pending&&!document.hidden)pending=requestIdleCallback(()=>{
       pending=0;
+      // An expired idle callback can run while a tap is in flight. Leave
+      // the room dirty until release so its first build uses the right
+      // inventory, chapter or weather. No stale input or duplicate scenes.
+      if(modal.querySelector('button:active,summary:active')||
+         navigator.scheduling?.isInputPending?.())return;
       frame(performance.now())
     },{timeout:125})
   }
@@ -633,8 +638,8 @@ const harborRooms=(()=>{
       rod([6.46,2.9,-4],[6.46,4.25,-4],.067,black);
       box(6.46,4.31,-4,.134,.15,.134,0xff6426,-1);
       for(let j=0;j<5;j++)for(let i=0;i<3;i++)box(10.37+j*1.02,1.01+i*.54,-4,1,.51,1.9,(i+j)%2?ink:0xa34425)
-    });
-    const paint=new T.ShaderMaterial({vertexShader:harbor.material.vertexShader});
+    },portStudio.stock(),128*1024);
+    const paint=new T.ShaderMaterial({extensions:{derivatives:true},vertexShader:harbor.material.vertexShader});
     paint.uniforms=harbor.material.uniforms;
     paint.fragmentShader=harbor.material.fragmentShader.replace('if(g<0.)lit=c;', 'lit*=vec3('+(night?'.29,.37,.49':rain?'.54,.63,.74':'.89,.98,1.')+');if(g<0.)lit=c;')
       .replace('vec3(.50,.55,.63),fog*.68','vec3('+(night?'.067,.106,.173':'.57,.65,.73')+'),'+(fog?'smoothstep(8.,58.,length(cameraPosition-P))':'fog*.56'));
@@ -642,6 +647,7 @@ const harborRooms=(()=>{
     for(let i=0;i<6;i++)flare(root,-1.91,3.909,8-i*4,1.73,1.73,amber,.43);
     for(let i=0;i<21;i++)flare(root,18-i*2.1,4,-31,.913,.843,amber,.58);
     const water=new T.Mesh(new T.PlaneGeometry(157,158),new T.ShaderMaterial({
+      extensions:{derivatives:true},
       uniforms:{time:{value:0},noise:{value:bayLight.uniforms.dust.value},light:{value:night?.43:.95}},
       vertexShader:'varying vec3 pt;void main(){pt=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pt,1.);}',
       fragmentShader:`

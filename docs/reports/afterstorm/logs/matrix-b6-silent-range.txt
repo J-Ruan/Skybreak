@@ -1,0 +1,12 @@
+range 0 before
+range b6.html 145.10000000000002 328.4 0.0 0 [60, 6, 400, 0, 1]
+range 0 after
+range Skybreak.html 148.45 373 0.0 0 [60, 6, 400, 0, 1]
+range 1 after
+range Skybreak.html 115.80000000000001 544.3 0.0 0 [60, 6, 400, 0, 1]
+range 1 before
+range b6.html 133.05 253 0.0 0 [60, 6, 400, 0, 1]
+range 2 before
+range b6.html 122.25 309.7 0.0 0 [60, 6, 400, 0, 1]
+range 2 after
+range Skybreak.html 121.75 376.7 0.0 0 [60, 6, 400, 0, 1]

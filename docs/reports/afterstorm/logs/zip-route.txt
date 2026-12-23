@@ -1,0 +1,4 @@
+offline origin https://package.test/
+file intro → base ['黑潮撤离', '团队竞技', '经典五波']
+jump [5.759999999999922, 2, [-218.44351449450187, 126.55000000000048, 38.808853964005294]]
+PASS extracted ZIP, offline, native frames, menu, refresh

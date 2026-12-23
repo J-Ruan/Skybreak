@@ -1,0 +1,105 @@
+{
+ "sha": "bb20c5b3d65d99e6f8c0e16010c5abf053f1b533847e42b5cb2db1ae7752ca28",
+ "steps": [
+  {
+   "mode": "menu",
+   "panel": "",
+   "station": null,
+   "op": 0,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 26,
+   "key": "base"
+  },
+  {
+   "mode": "menu",
+   "panel": "",
+   "station": null,
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 26,
+   "key": "crew"
+  },
+  {
+   "mode": "menu",
+   "panel": "",
+   "station": null,
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 26,
+   "key": "armory"
+  },
+  {
+   "mode": "menu",
+   "panel": "depot",
+   "station": "case",
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 27,
+   "key": "store"
+  },
+  {
+   "mode": "menu",
+   "panel": "depot",
+   "station": "shop",
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 27,
+   "key": "shop"
+  },
+  {
+   "mode": "menu",
+   "panel": "archive",
+   "station": "casefile",
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 28,
+   "key": "files"
+  },
+  {
+   "mode": "menu",
+   "panel": "outfit",
+   "station": "port",
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 30,
+   "key": "port"
+  },
+  {
+   "mode": "play",
+   "panel": "",
+   "station": null,
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 39,
+   "key": "range"
+  },
+  {
+   "mode": "menu",
+   "panel": "",
+   "station": null,
+   "op": 3,
+   "wallet": 10000,
+   "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+   "gl": 0,
+   "programs": 39,
+   "key": "returned"
+  }
+ ],
+ "errors": []
+}

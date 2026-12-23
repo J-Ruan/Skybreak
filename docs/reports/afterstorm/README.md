@@ -35,3 +35,22 @@
 [原始状态](status)按实际采集子项记录。矩阵采集成功不代表性能达标。以下表格分项更新，自测和独立复核分列。
 
 [Beta 7](B7.csv) · [修订](B7R.csv) · [最终修订](B7F.csv) · [玩家体验](UX.csv) · [全局美术](ART.csv) · [视觉比稿](visual.csv) · [真人答卷](blind.csv)
+
+### 低版本图形与首击
+
+[原生 WebGL 1 场景状态](web1/views.json) · [机库](web1/base.jpg) · [档案](web1/files.jpg) · [预报](web1/port.jpg) · [开火](web1/range.jpg) · [返厅](web1/returned.jpg) · [无扩展时仍可管理存档](web1/rescue.jpg)。禁用 WebGL 2 时实际渲染七个界面，换到堡垒，入靶场开火后退出。均未记录 GL 错误，余额为 10,000。再禁用标准导数扩展时直接试验仓库备份入口。
+
+自动画质全新档，按旧新、新旧、旧新三对独立浏览器启动。对照 2ce317c，按[原判据](../../handoff/afterstorm/response.py)复算，四项通过。[六份记录](first-click/) · [原始判词](first-click/summary.txt)
+
+| 动作 | 原中位毫秒 | 本版中位毫秒 |
+|---|---:|---:|
+| 进入 → 基地可点 | 2875.7 | 3154.1 |
+| 准备 → 清单出现 | 558.7 | 198.4 |
+| 进入 → 清单出现 | 6442.5 | 5000.5 |
+| 准备 → 免费出发可点 | 2697.0 | 460.6 |
+
+基地可点中位多 278.4 毫秒，三对中有一对更快，未触发全对同向退步。清单出现的中位改善 360.3 毫秒。这一组不替代流畅档下 72 项操作比较。
+
+[52 个尺寸与三组工坊点击](probe/probe.json)及[界面复算](logs/gate-ui.txt)通过。最小竖屏[演练实际触摸](scroll/scroll.json)和[19 个质量切换机位](clips/pixels.json)通过。[音频传递](dsp/transfer.json)和[M24 打断](bolt/result.json)只验证信号和调度，听感另核。
+
+解压 ZIP 后，[隔离离线地址](logs/zip-route.txt)实际进入基地、跳伞并刷新成功。受管理 Chromium 拦截了 [file 路径导航](logs/zip-local.txt)，本地文件未获执行，结果保持待补。

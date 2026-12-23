@@ -23,3 +23,9 @@ matrix-switch-raid 0
 matrix-b6-silent-range 0
 matrix-b6-silent-bridge 0
 matrix-b6-silent-town 0
+matrix-b5-silent-defuse 0
+matrix-b5-silent-range 0
+matrix-b5-on-opening 0
+matrix-b5-on-raid 0
+matrix-b5-on-town 0
+matrix-b5-silent-bridge 0

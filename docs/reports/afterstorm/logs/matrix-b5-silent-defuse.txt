@@ -1,0 +1,12 @@
+defuse 0 before
+defuse b5.html 66.5 162 0.19666666666666668 52 [21, 4, 616, 93, 6]
+defuse 0 after
+defuse Skybreak.html 41.75 80.4 0.12916666666666668 52 [21, 4, 616, 93, 6]
+defuse 1 after
+defuse Skybreak.html 52.45 115.6 0.23583333333333334 52 [21, 4, 616, 93, 6]
+defuse 1 before
+defuse b5.html 80.8 214.4 0.38333333333333336 52 [21, 4, 616, 93, 6]
+defuse 2 before
+defuse b5.html 74.0 199.1 0.2475 52 [21, 4, 616, 93, 6]
+defuse 2 after
+defuse Skybreak.html 71.05000000000001 208.4 0.4 52 [21, 4, 616, 93, 6]

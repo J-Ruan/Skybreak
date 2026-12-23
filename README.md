@@ -24,6 +24,6 @@
 <details>
 <summary>开发、设计与版本档案</summary>
 
-[构建与验证](docs/development/README.md) · [源码地图](docs/development/modules.md) · [七页美术评审和精修建议](docs/design/afterstorm/README.md) · [版本记录](CHANGELOG.md) · [历史资料索引](docs/archive/README.md) · [素材许可](LICENSE.md)
+[负责人交接](docs/handoff/lead/README.md) · [新会话启动词](docs/handoff/lead/START.txt) · [构建与验证](docs/development/README.md) · [源码地图](docs/development/modules.md) · [七页美术评审和精修建议](docs/design/afterstorm/README.md) · [版本记录](CHANGELOG.md) · [历史资料索引](docs/archive/README.md) · [素材许可](LICENSE.md)
 
 </details>

@@ -1,0 +1,12 @@
+royale 0 before
+royale b6.html 79.19999999999999 167 0.9324999999999999 54 [7, 2, 1859, 211, 20]
+royale 0 after
+royale Skybreak.html 46.6 109.1 0.31666666666666665 54 [7, 2, 1859, 211, 20]
+royale 1 after
+royale Skybreak.html 51.35 107.9 0.6341666666666667 54 [7, 2, 1859, 211, 20]
+royale 1 before
+royale b6.html 53.5 114.3 0.4666666666666667 54 [7, 2, 1859, 211, 20]
+royale 2 before
+royale b6.html 54.0 127.2 0.4358333333333333 54 [7, 2, 1859, 211, 20]
+royale 2 after
+royale Skybreak.html 47.9 114.5 0.46416666666666667 54 [7, 2, 1859, 211, 20]

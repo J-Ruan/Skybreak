@@ -92,6 +92,15 @@ const lobby=(()=>{
       const d=manifest.data,{list,id,cfg}=selected();
       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
       hangar.show(d.operator,id,cfg,list);
+      // Batch the first shader links. Use the same non-blocking fence as
+      // a frame so framebuffer validation never drains the compiler queue
+      // on the input thread. The cover remains until the actual paint.
+      if(cold&&!live&&gl.fenceSync){
+        display.compile(hangar.bay,hangar.cam);
+        flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+        gl.flush();
+        if(flightFence)return
+      }
       // Submit the first fully textured frame as soon as the entrance is available.
       if(portraits.pending.size)return;
       const speed=pref.reduced?1:1-exp(-10*dt);
@@ -106,7 +115,7 @@ const lobby=(()=>{
       // Let the compositor present the actual character first. The same
       // promise is awaited if a player deploys during background loading.
       // Measure idle time from actual GPU progress, not submission.
-      if(!warming&&!live&&!cold){
+      if(!warming&&!live&&!cold&&!submitted){
         warming=true;
         const warm=()=>{if(state==='menu'&&!outfit.opening&&(!modal.open||panel==='outfit')&&!$('#rack').open)
           prepare().catch(e=>{console.warn(e);error='战区载入失败';update()});

@@ -60,7 +60,8 @@ body[data-station] #front{visibility:hidden}
 }
 @media(height<385px){
  #modal .depot header b{display:none}
- #modal .depot section{overflow-y:auto;display:block}
+ /* All three tabs share one flex track. Only the item page may claim it. */
+ #modal .depot[data-page="0"] section{overflow-y:auto;display:block}
  #modal .depot #tiles{height:auto;min-height:100px;overflow:visible}
 }
 /* The six physical clues correspond to the six existing journal entries. */

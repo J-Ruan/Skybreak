@@ -1,0 +1,5 @@
+HTML bb20c5b3d65d99e6f8c0e16010c5abf053f1b533847e42b5cb2db1ae7752ca28
+over budget 16 [('b5-on', 'opening'), ('b5-on', 'raid'), ('b5-silent', 'team'), ('b5-silent-extra', 'raid'), ('b5-silent-extra', 'team'), ('b6-on', 'opening'), ('b6-on', 'town'), ('b6-silent', 'bridge'), ('b6-silent', 'range'), ('b6-silent', 'team'), ('b6-silent-extra', 'range'), ('b6-silent-extra', 'town'), ('switch', 'opening'), ('switch', 'raid'), ('switch', 'town'), ('switch-extra', 'opening')]
+44 groups, 264 distinct series
+44 groups 132 pairs 264 unique sequences
+over budget 16 ['b5-on/opening', 'b5-on/raid', 'b5-silent/team', 'b5-silent-extra/raid', 'b5-silent-extra/team', 'b6-on/opening', 'b6-on/town', 'b6-silent/bridge', 'b6-silent/range', 'b6-silent/team', 'b6-silent-extra/range', 'b6-silent-extra/town', 'switch/opening', 'switch/raid', 'switch/town', 'switch-extra/opening']

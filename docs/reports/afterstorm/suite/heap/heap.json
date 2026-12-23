@@ -1,0 +1,7409 @@
+{
+ "html": "b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79",
+ "rows": [
+  {
+   "cycle": 1,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 19965536,
+    "totalSize": 20803584,
+    "embedderHeapUsedSize": 3599832,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 5.572789115646258,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 2,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 20235900,
+    "totalSize": 21327872,
+    "embedderHeapUsedSize": 3603072,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 9.441814058956917,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 3,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 20347864,
+    "totalSize": 21327872,
+    "embedderHeapUsedSize": 3603032,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 13.502403628117914,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 4,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 20412156,
+    "totalSize": 21327872,
+    "embedderHeapUsedSize": 3604232,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 17.441088435374148,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 5,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 20549228,
+    "totalSize": 21852160,
+    "embedderHeapUsedSize": 3603408,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 21.701950113378686,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 6,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 20601536,
+    "totalSize": 21590016,
+    "embedderHeapUsedSize": 3604608,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 25.6,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   },
+   "heap": {
+    "array": [
+     16124,
+     2313972
+    ],
+    "closure": [
+     13177,
+     397300
+    ],
+    "code": [
+     43759,
+     5145860
+    ],
+    "concatenated string": [
+     556,
+     11120
+    ],
+    "native": [
+     39656,
+     57883161
+    ],
+    "native ArrayBuffer": [
+     259,
+     30044
+    ],
+    "native AudioBuffer": [
+     111,
+     7104
+    ],
+    "native AudioBufferSourceNode": [
+     4,
+     576
+    ],
+    "native AudioContext": [
+     1,
+     848
+    ],
+    "native AudioDestinationNode": [
+     1,
+     120
+    ],
+    "native AudioListener": [
+     1,
+     112
+    ],
+    "native AudioParam": [
+     98,
+     8112
+    ],
+    "native AudioParamMap": [
+     1,
+     64
+    ],
+    "native AudioWorklet": [
+     1,
+     112
+    ],
+    "native AudioWorkletNode": [
+     1,
+     152
+    ],
+    "native BiquadFilterNode": [
+     11,
+     1560
+    ],
+    "native CSSStyleDeclaration": [
+     27,
+     1528
+    ],
+    "native CSSStyleSheet": [
+     2,
+     288
+    ],
+    "native CanvasGradient": [
+     8,
+     640
+    ],
+    "native CanvasRenderingContext2D": [
+     61,
+     106040
+    ],
+    "native Comment": [
+     3,
+     240
+    ],
+    "native Crypto": [
+     1,
+     48
+    ],
+    "native CustomElementRegistry": [
+     1,
+     128
+    ],
+    "native DOMRectReadOnly": [
+     6,
+     336
+    ],
+    "native DOMStringMap": [
+     41,
+     1784
+    ],
+    "native DOMTokenList": [
+     93,
+     5336
+    ],
+    "native DelayNode": [
+     1,
+     128
+    ],
+    "native DocumentTimeline": [
+     1,
+     168
+    ],
+    "native DocumentType": [
+     1,
+     88
+    ],
+    "native DynamicsCompressorNode": [
+     1,
+     160
+    ],
+    "native EXTColorBufferFloat": [
+     1,
+     48
+    ],
+    "native EXTColorBufferHalfFloat": [
+     1,
+     48
+    ],
+    "native EXTFloatBlend": [
+     1,
+     32
+    ],
+    "native EXTTextureFilterAnisotropic": [
+     1,
+     48
+    ],
+    "native Element": [
+     3,
+     336
+    ],
+    "native EventCounts": [
+     1,
+     64
+    ],
+    "native EventListener": [
+     261,
+     7904
+    ],
+    "native ExtensionTracker": [
+     40,
+     960
+    ],
+    "native Float32Array": [
+     155,
+     17980
+    ],
+    "native FontFace": [
+     1,
+     168
+    ],
+    "native FontFaceSet": [
+     1,
+     344
+    ],
+    "native FragmentDirective": [
+     1,
+     56
+    ],
+    "native GainNode": [
+     13,
+     1760
+    ],
+    "native HTMLCollection": [
+     2,
+     208
+    ],
+    "native HTMLDocument": [
+     1,
+     3456
+    ],
+    "native History": [
+     1,
+     64
+    ],
+    "native InputDeviceCapabilities": [
+     1,
+     32
+    ],
+    "native IntersectionObserver": [
+     1,
+     216
+    ],
+    "native IntersectionObserverDelegate": [
+     1,
+     40
+    ],
+    "native LargestContentfulPaint": [
+     2,
+     272
+    ],
+    "native LayoutShift": [
+     1,
+     152
+    ],
+    "native LayoutShiftAttribution": [
+     3,
+     120
+    ],
+    "native LockManager": [
+     1,
+     136
+    ],
+    "native MessagePort": [
+     1,
+     168
+    ],
+    "native MicrotaskQueue": [
+     2,
+     256
+    ],
+    "native MutationObserver": [
+     4,
+     512
+    ],
+    "native MutationObserverRegistration": [
+     4,
+     256
+    ],
+    "native Navigation": [
+     1,
+     152
+    ],
+    "native NavigationActivation": [
+     1,
+     40
+    ],
+    "native NavigationHistoryEntry": [
+     2,
+     384
+    ],
+    "native Navigator": [
+     1,
+     184
+    ],
+    "native OESTextureFloatLinear": [
+     1,
+     48
+    ],
+    "native OscillatorNode": [
+     1,
+     152
+    ],
+    "native Performance": [
+     1,
+     1424
+    ],
+    "native PerformanceEventTiming": [
+     1,
+     256
+    ],
+    "native PerformanceLongAnimationFrameTiming": [
+     18,
+     3168
+    ],
+    "native PerformanceLongTaskTiming": [
+     10,
+     1040
+    ],
+    "native PerformanceNavigationTiming": [
+     1,
+     168
+    ],
+    "native PerformancePaintTiming": [
+     2,
+     176
+    ],
+    "native PerformanceResourceTiming": [
+     1,
+     136
+    ],
+    "native PerformanceScriptTiming": [
+     10,
+     1200
+    ],
+    "native PerformanceTiming": [
+     1,
+     40
+    ],
+    "native PeriodicWave": [
+     2,
+     64
+    ],
+    "native ResizeObserver": [
+     1,
+     128
+    ],
+    "native SVGAnimatedLength": [
+     278,
+     17792
+    ],
+    "native SVGAnimatedPreserveAspectRatio": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedRect": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedString": [
+     31,
+     1856
+    ],
+    "native SVGAnimatedTransformList": [
+     114,
+     7296
+    ],
+    "native SVGCircleElement": [
+     6,
+     720
+    ],
+    "native SVGDefsElement": [
+     1,
+     104
+    ],
+    "native SVGGElement": [
+     1,
+     104
+    ],
+    "native SVGPathElement": [
+     41,
+     4592
+    ],
+    "native SVGSVGElement": [
+     17,
+     2856
+    ],
+    "native SVGSymbolElement": [
+     33,
+     4488
+    ],
+    "native SVGUseElement": [
+     15,
+     4440
+    ],
+    "native Scheduler": [
+     1,
+     200
+    ],
+    "native Screen": [
+     1,
+     88
+    ],
+    "native ScriptLoader": [
+     84,
+     4704
+    ],
+    "native ScriptRunner": [
+     1,
+     104
+    ],
+    "native ScriptedAnimationController": [
+     1,
+     248
+    ],
+    "native ScriptedIdleTaskController": [
+     1,
+     112
+    ],
+    "native ServiceWorkerContainer": [
+     1,
+     168
+    ],
+    "native ShadowRoot": [
+     15,
+     2640
+    ],
+    "native SpeechSynthesis": [
+     1,
+     128
+    ],
+    "native StereoPannerNode": [
+     16,
+     2304
+    ],
+    "native Storage": [
+     2,
+     144
+    ],
+    "native StyleEngine": [
+     1,
+     976
+    ],
+    "native StyleSheetCollection": [
+     1,
+     192
+    ],
+    "native TaskAttributionTiming": [
+     10,
+     1200
+    ],
+    "native TaskSignal": [
+     2,
+     400
+    ],
+    "native Text": [
+     385,
+     30800
+    ],
+    "native Uint16Array": [
+     10,
+     1160
+    ],
+    "native V8EventHandlerNonNull": [
+     205,
+     6560
+    ],
+    "native V8EventListener": [
+     56,
+     2240
+    ],
+    "native V8MutationCallback": [
+     2,
+     64
+    ],
+    "native V8ResizeObserverCallback": [
+     1,
+     32
+    ],
+    "native Viewport": [
+     1,
+     32
+    ],
+    "native VisibilityStateEntry": [
+     1,
+     88
+    ],
+    "native VisualViewport": [
+     1,
+     32
+    ],
+    "native WaveShaperNode": [
+     1,
+     120
+    ],
+    "native WebGL2RenderingContext": [
+     1,
+     1688
+    ],
+    "native WebGLBuffer": [
+     54,
+     4320
+    ],
+    "native WebGLClipCullDistance": [
+     1,
+     48
+    ],
+    "native WebGLFramebuffer": [
+     1,
+     160
+    ],
+    "native WebGLProgram": [
+     6,
+     576
+    ],
+    "native WebGLShader": [
+     12,
+     960
+    ],
+    "native WebGLTexture": [
+     11,
+     792
+    ],
+    "native WebGLTextureAttachment": [
+     1,
+     32
+    ],
+    "native WebGLTransformFeedback": [
+     1,
+     88
+    ],
+    "native WebGLUniformLocation": [
+     66,
+     3696
+    ],
+    "native WebGLVertexArrayObject": [
+     13,
+     1544
+    ],
+    "native false": [
+     1,
+     0
+    ],
+    "native internal": [
+     11,
+     528
+    ],
+    "native null": [
+     1,
+     0
+    ],
+    "native true": [
+     1,
+     0
+    ],
+    "native undefined": [
+     1,
+     0
+    ],
+    "number": [
+     171516,
+     1882884
+    ],
+    "object": [
+     3566,
+     113144
+    ],
+    "object Aa": [
+     1,
+     52
+    ],
+    "object AbortSignal": [
+     2,
+     56
+    ],
+    "object Array": [
+     22282,
+     356512
+    ],
+    "object ArrayBuffer": [
+     2134,
+     110896
+    ],
+    "object AsyncDisposableStack": [
+     3,
+     84
+    ],
+    "object AsyncFunction": [
+     3,
+     84
+    ],
+    "object AsyncGenerator": [
+     3,
+     84
+    ],
+    "object AsyncGeneratorFunction": [
+     3,
+     84
+    ],
+    "object Atomics": [
+     3,
+     84
+    ],
+    "object Attr": [
+     1,
+     16
+    ],
+    "object AudioBufferSourceNode": [
+     1,
+     16
+    ],
+    "object AudioDestinationNode": [
+     1,
+     16
+    ],
+    "object AudioNode": [
+     1,
+     28
+    ],
+    "object AudioParam": [
+     1,
+     16
+    ],
+    "object AudioScheduledSourceNode": [
+     1,
+     28
+    ],
+    "object AudioWorklet": [
+     1,
+     16
+    ],
+    "object BaseAudioContext": [
+     1,
+     28
+    ],
+    "object Be": [
+     38,
+     1064
+    ],
+    "object BigInt": [
+     3,
+     84
+    ],
+    "object BiquadFilterNode": [
+     1,
+     16
+    ],
+    "object Bo": [
+     589,
+     73036
+    ],
+    "object Boolean": [
+     3,
+     48
+    ],
+    "object CSSParserToken": [
+     21,
+     252
+    ],
+    "object CSSStyleDeclaration": [
+     2,
+     32
+    ],
+    "object CanvasGradient": [
+     1,
+     16
+    ],
+    "object CanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object ConsoleAPI": [
+     1,
+     48
+    ],
+    "object Crypto": [
+     1,
+     16
+    ],
+    "object DOMRect": [
+     2,
+     32
+    ],
+    "object DOMRectReadOnly": [
+     2,
+     56
+    ],
+    "object DOMStringMap": [
+     1,
+     16
+    ],
+    "object DOMTokenList": [
+     1,
+     16
+    ],
+    "object DataView": [
+     3,
+     84
+    ],
+    "object De": [
+     79,
+     2528
+    ],
+    "object DelayNode": [
+     1,
+     16
+    ],
+    "object Dh": [
+     1,
+     92
+    ],
+    "object DisposableStack": [
+     3,
+     84
+    ],
+    "object Dl": [
+     10,
+     120
+    ],
+    "object Document": [
+     2,
+     56
+    ],
+    "object DynamicsCompressorNode": [
+     1,
+     16
+    ],
+    "object EXTColorBufferFloat": [
+     1,
+     16
+    ],
+    "object EXTColorBufferHalfFloat": [
+     1,
+     16
+    ],
+    "object EXTTextureFilterAnisotropic": [
+     1,
+     16
+    ],
+    "object Ea": [
+     6,
+     360
+    ],
+    "object Element": [
+     2,
+     56
+    ],
+    "object Error": [
+     40,
+     1056
+    ],
+    "object Event": [
+     2,
+     44
+    ],
+    "object EventTarget": [
+     2,
+     56
+    ],
+    "object Fe": [
+     22,
+     1928
+    ],
+    "object FinalizationRegistry": [
+     3,
+     84
+    ],
+    "object Float32Array": [
+     1709,
+     102540
+    ],
+    "object FontFaceSet": [
+     1,
+     16
+    ],
+    "object GainNode": [
+     1,
+     16
+    ],
+    "object Ge": [
+     7,
+     360
+    ],
+    "object Generator": [
+     3,
+     84
+    ],
+    "object GeneratorFunction": [
+     3,
+     84
+    ],
+    "object GroupingToken": [
+     6,
+     72
+    ],
+    "object HTMLBodyElement": [
+     3,
+     48
+    ],
+    "object HTMLButtonElement": [
+     71,
+     1136
+    ],
+    "object HTMLCanvasElement": [
+     4,
+     64
+    ],
+    "object HTMLCollection": [
+     1,
+     16
+    ],
+    "object HTMLDialogElement": [
+     6,
+     96
+    ],
+    "object HTMLDivElement": [
+     22,
+     352
+    ],
+    "object HTMLDocument": [
+     2,
+     32
+    ],
+    "object HTMLElement": [
+     58,
+     928
+    ],
+    "object HTMLHeadElement": [
+     2,
+     32
+    ],
+    "object HTMLHeadingElement": [
+     3,
+     48
+    ],
+    "object HTMLHtmlElement": [
+     2,
+     32
+    ],
+    "object HTMLImageElement": [
+     7,
+     112
+    ],
+    "object HTMLMetaElement": [
+     4,
+     64
+    ],
+    "object HTMLScriptElement": [
+     85,
+     1360
+    ],
+    "object HTMLSpanElement": [
+     12,
+     192
+    ],
+    "object HTMLStyleElement": [
+     2,
+     32
+    ],
+    "object HTMLTitleElement": [
+     2,
+     32
+    ],
+    "object Ha": [
+     1,
+     280
+    ],
+    "object He": [
+     1,
+     212
+    ],
+    "object Hh": [
+     7,
+     84
+    ],
+    "object History": [
+     1,
+     16
+    ],
+    "object IdleDeadline": [
+     1,
+     16
+    ],
+    "object Ii": [
+     367,
+     24060
+    ],
+    "object ImageData": [
+     1,
+     16
+    ],
+    "object In": [
+     2364,
+     37824
+    ],
+    "object InjectedScript": [
+     1,
+     136
+    ],
+    "object Int32Array": [
+     1,
+     60
+    ],
+    "object Intl": [
+     3,
+     84
+    ],
+    "object JSON": [
+     3,
+     84
+    ],
+    "object Ji": [
+     1316,
+     173232
+    ],
+    "object Jr": [
+     1,
+     64
+    ],
+    "object Ka": [
+     1,
+     140
+    ],
+    "object KeyboardEvent": [
+     1,
+     16
+    ],
+    "object Lock": [
+     1,
+     16
+    ],
+    "object LockManager": [
+     1,
+     16
+    ],
+    "object Lr": [
+     5,
+     980
+    ],
+    "object Map": [
+     56,
+     932
+    ],
+    "object Math": [
+     4,
+     112
+    ],
+    "object MediaQueryList": [
+     1,
+     16
+    ],
+    "object MessageEvent": [
+     1,
+     16
+    ],
+    "object MessagePort": [
+     1,
+     16
+    ],
+    "object Mi": [
+     279,
+     15140
+    ],
+    "object Ml": [
+     3,
+     36
+    ],
+    "object Mn": [
+     7172,
+     114752
+    ],
+    "object Module": [
+     1,
+     20
+    ],
+    "object MouseEvent": [
+     2,
+     56
+    ],
+    "object NamedNodeMap": [
+     1,
+     16
+    ],
+    "object Navigator": [
+     1,
+     16
+    ],
+    "object Nl": [
+     1,
+     12
+    ],
+    "object Node": [
+     2,
+     56
+    ],
+    "object NodeList": [
+     2,
+     32
+    ],
+    "object Number": [
+     3,
+     48
+    ],
+    "object OESTextureFloatLinear": [
+     1,
+     16
+    ],
+    "object Object": [
+     11519,
+     321576
+    ],
+    "object OffscreenCanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object Oh": [
+     12,
+     144
+    ],
+    "object OscillatorNode": [
+     1,
+     16
+    ],
+    "object PageTransitionEvent": [
+     1,
+     16
+    ],
+    "object Performance": [
+     3,
+     48
+    ],
+    "object Pn": [
+     2395,
+     86220
+    ],
+    "object PointerEvent": [
+     2,
+     32
+    ],
+    "object Promise": [
+     7,
+     164
+    ],
+    "object Qh": [
+     2,
+     336
+    ],
+    "object Ra": [
+     4,
+     96
+    ],
+    "object Reflect": [
+     3,
+     84
+    ],
+    "object ResizeObserverEntry": [
+     1,
+     16
+    ],
+    "object Rr": [
+     1,
+     76
+    ],
+    "object SVGCircleElement": [
+     4,
+     64
+    ],
+    "object SVGDefsElement": [
+     2,
+     32
+    ],
+    "object SVGElement": [
+     1,
+     28
+    ],
+    "object SVGGElement": [
+     2,
+     32
+    ],
+    "object SVGGeometryElement": [
+     1,
+     28
+    ],
+    "object SVGGraphicsElement": [
+     1,
+     28
+    ],
+    "object SVGPathElement": [
+     27,
+     432
+    ],
+    "object SVGSVGElement": [
+     17,
+     272
+    ],
+    "object SVGSymbolElement": [
+     19,
+     304
+    ],
+    "object SVGUseElement": [
+     15,
+     240
+    ],
+    "object Scheduler": [
+     1,
+     16
+    ],
+    "object SelectorEvaluatorImpl": [
+     1,
+     88
+    ],
+    "object Set": [
+     24,
+     420
+    ],
+    "object SharedArrayBuffer": [
+     3,
+     84
+    ],
+    "object Si": [
+     358,
+     20048
+    ],
+    "object SpeechSynthesis": [
+     1,
+     16
+    ],
+    "object StereoPannerNode": [
+     1,
+     16
+    ],
+    "object Storage": [
+     1,
+     16
+    ],
+    "object String": [
+     3,
+     48
+    ],
+    "object StringValuedToken": [
+     6,
+     72
+    ],
+    "object Symbol": [
+     3,
+     84
+    ],
+    "object Tag": [
+     3,
+     72
+    ],
+    "object Ti": [
+     1324,
+     74144
+    ],
+    "object Tl": [
+     9,
+     396
+    ],
+    "object Tu": [
+     1,
+     12
+    ],
+    "object TypedArray": [
+     36,
+     1008
+    ],
+    "object UIEvent": [
+     2,
+     56
+    ],
+    "object URL": [
+     2,
+     56
+    ],
+    "object Uint16Array": [
+     451,
+     27060
+    ],
+    "object Uint32Array": [
+     9,
+     540
+    ],
+    "object Uint8Array": [
+     56,
+     3360
+    ],
+    "object Ul": [
+     2,
+     24
+    ],
+    "object UtilityScript": [
+     2,
+     120
+    ],
+    "object Va": [
+     1,
+     268
+    ],
+    "object Ve": [
+     1,
+     212
+    ],
+    "object Vh": [
+     2,
+     320
+    ],
+    "object WaveShaperNode": [
+     1,
+     16
+    ],
+    "object We": [
+     40865,
+     980760
+    ],
+    "object WeakMap": [
+     23,
+     404
+    ],
+    "object WeakRef": [
+     3,
+     84
+    ],
+    "object WeakSet": [
+     4,
+     100
+    ],
+    "object WebAssembly": [
+     3,
+     36
+    ],
+    "object WebGL2RenderingContext": [
+     1,
+     16
+    ],
+    "object WebGLActiveInfo": [
+     1,
+     16
+    ],
+    "object WebGLBuffer": [
+     1,
+     16
+    ],
+    "object WebGLClipCullDistance": [
+     1,
+     16
+    ],
+    "object WebGLDebugRendererInfo": [
+     1,
+     16
+    ],
+    "object WebGLFramebuffer": [
+     1,
+     16
+    ],
+    "object WebGLLoseContext": [
+     1,
+     16
+    ],
+    "object WebGLObject": [
+     1,
+     28
+    ],
+    "object WebGLProgram": [
+     1,
+     16
+    ],
+    "object WebGLRenderingContext": [
+     1,
+     28
+    ],
+    "object WebGLShader": [
+     1,
+     16
+    ],
+    "object WebGLShaderPrecisionFormat": [
+     1,
+     16
+    ],
+    "object WebGLTexture": [
+     1,
+     16
+    ],
+    "object WebGLUniformLocation": [
+     1,
+     16
+    ],
+    "object WebGLVertexArrayObject": [
+     1,
+     16
+    ],
+    "object WindowProperties": [
+     2,
+     32
+    ],
+    "object Worklet": [
+     1,
+     28
+    ],
+    "object Xa": [
+     1,
+     96
+    ],
+    "object Xc": [
+     1,
+     72
+    ],
+    "object Ya": [
+     300,
+     37200
+    ],
+    "object Yh": [
+     1,
+     184
+    ],
+    "object Zc": [
+     3,
+     216
+    ],
+    "object bh": [
+     6,
+     72
+    ],
+    "object bi": [
+     1,
+     96
+    ],
+    "object bo": [
+     130,
+     17680
+    ],
+    "object ci": [
+     642,
+     17976
+    ],
+    "object console": [
+     3,
+     36
+    ],
+    "object di": [
+     14,
+     168
+    ],
+    "object dn": [
+     33,
+     792
+    ],
+    "object ea": [
+     66,
+     2112
+    ],
+    "object ec": [
+     1,
+     12
+    ],
+    "object eu": [
+     3,
+     492
+    ],
+    "object fe": [
+     2590,
+     41440
+    ],
+    "object fl": [
+     3,
+     556
+    ],
+    "object gr": [
+     11,
+     176
+    ],
+    "object hh": [
+     1,
+     364
+    ],
+    "object ia": [
+     12,
+     288
+    ],
+    "object ir": [
+     46,
+     12432
+    ],
+    "object jc": [
+     1,
+     120
+    ],
+    "object jh": [
+     3,
+     36
+    ],
+    "object jn": [
+     22,
+     864
+    ],
+    "object ka": [
+     1,
+     64
+    ],
+    "object ke": [
+     2433,
+     87588
+    ],
+    "object ko": [
+     16,
+     1024
+    ],
+    "object lo": [
+     93,
+     21576
+    ],
+    "object lr": [
+     1,
+     188
+    ],
+    "object lu": [
+     4,
+     304
+    ],
+    "object me": [
+     423,
+     8588
+    ],
+    "object nc": [
+     1,
+     12
+    ],
+    "object no": [
+     3,
+     84
+    ],
+    "object ns": [
+     1,
+     208
+    ],
+    "object oa": [
+     4,
+     80
+    ],
+    "object oc": [
+     4,
+     48
+    ],
+    "object oh": [
+     1,
+     372
+    ],
+    "object oo": [
+     4,
+     272
+    ],
+    "object pi": [
+     119,
+     32844
+    ],
+    "object pr": [
+     67,
+     1608
+    ],
+    "object qa": [
+     1,
+     208
+    ],
+    "object qc": [
+     5,
+     560
+    ],
+    "object qe": [
+     15655,
+     375720
+    ],
+    "object qh": [
+     1,
+     112
+    ],
+    "object ri": [
+     1,
+     56
+    ],
+    "object ro": [
+     2,
+     296
+    ],
+    "object rr": [
+     3,
+     180
+    ],
+    "object sc": [
+     33,
+     2316
+    ],
+    "object sh": [
+     7,
+     2064
+    ],
+    "object shape": [
+     10839,
+     606396
+    ],
+    "object so": [
+     3,
+     172
+    ],
+    "object sr": [
+     9,
+     1512
+    ],
+    "object tc": [
+     1,
+     12
+    ],
+    "object te": [
+     8,
+     96
+    ],
+    "object tl": [
+     1,
+     56
+    ],
+    "object to": [
+     2,
+     296
+    ],
+    "object tu": [
+     3,
+     324
+    ],
+    "object wr": [
+     1,
+     60
+    ],
+    "object xh": [
+     4,
+     48
+    ],
+    "object xr": [
+     106,
+     7632
+    ],
+    "object yn": [
+     4,
+     208
+    ],
+    "object ze": [
+     1,
+     12
+    ],
+    "object zo": [
+     3,
+     600
+    ],
+    "regexp": [
+     5,
+     120
+    ],
+    "string": [
+     191241,
+     6159868
+    ],
+    "symbol": [
+     64,
+     144
+    ],
+    "synthetic": [
+     32,
+     0
+    ]
+   }
+  },
+  {
+   "cycle": 7,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 20640388,
+    "totalSize": 21327872,
+    "embedderHeapUsedSize": 3604120,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 36.58013605442177,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 8,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 20679212,
+    "totalSize": 21327872,
+    "embedderHeapUsedSize": 3605320,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 42.39092970521542,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 9,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21076356,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3604344,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 47.15102040816326,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 10,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21091548,
+    "totalSize": 21852160,
+    "embedderHeapUsedSize": 3605744,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 53.84126984126984,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 11,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21103132,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3604896,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 60.76081632653061,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 12,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21120868,
+    "totalSize": 21590016,
+    "embedderHeapUsedSize": 3606224,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 65.08263038548753,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 13,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21116500,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3605376,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 69.59020408163265,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 14,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21126148,
+    "totalSize": 21852160,
+    "embedderHeapUsedSize": 3605544,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 74.13260770975057,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 15,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21138140,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3606832,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 79.65024943310658,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 16,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21145552,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3605984,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 83.7427664399093,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   },
+   "heap": {
+    "array": [
+     16134,
+     2314392
+    ],
+    "closure": [
+     13177,
+     397300
+    ],
+    "code": [
+     44833,
+     5648316
+    ],
+    "concatenated string": [
+     556,
+     11120
+    ],
+    "native": [
+     39885,
+     57908305
+    ],
+    "native ArrayBuffer": [
+     259,
+     30044
+    ],
+    "native AudioBuffer": [
+     111,
+     7104
+    ],
+    "native AudioBufferSourceNode": [
+     4,
+     576
+    ],
+    "native AudioContext": [
+     1,
+     848
+    ],
+    "native AudioDestinationNode": [
+     1,
+     120
+    ],
+    "native AudioListener": [
+     1,
+     112
+    ],
+    "native AudioParam": [
+     98,
+     8112
+    ],
+    "native AudioParamMap": [
+     1,
+     64
+    ],
+    "native AudioWorklet": [
+     1,
+     112
+    ],
+    "native AudioWorkletNode": [
+     1,
+     152
+    ],
+    "native BiquadFilterNode": [
+     11,
+     1560
+    ],
+    "native CSSStyleDeclaration": [
+     27,
+     1528
+    ],
+    "native CSSStyleSheet": [
+     2,
+     288
+    ],
+    "native CanvasGradient": [
+     8,
+     640
+    ],
+    "native CanvasRenderingContext2D": [
+     61,
+     106040
+    ],
+    "native Comment": [
+     3,
+     240
+    ],
+    "native Crypto": [
+     1,
+     48
+    ],
+    "native CustomElementRegistry": [
+     1,
+     128
+    ],
+    "native DOMRectReadOnly": [
+     6,
+     336
+    ],
+    "native DOMStringMap": [
+     41,
+     1784
+    ],
+    "native DOMTokenList": [
+     93,
+     5336
+    ],
+    "native DelayNode": [
+     1,
+     128
+    ],
+    "native DocumentTimeline": [
+     1,
+     168
+    ],
+    "native DocumentType": [
+     1,
+     88
+    ],
+    "native DynamicsCompressorNode": [
+     1,
+     160
+    ],
+    "native EXTColorBufferFloat": [
+     1,
+     48
+    ],
+    "native EXTColorBufferHalfFloat": [
+     1,
+     48
+    ],
+    "native EXTFloatBlend": [
+     1,
+     32
+    ],
+    "native EXTTextureFilterAnisotropic": [
+     1,
+     48
+    ],
+    "native Element": [
+     3,
+     336
+    ],
+    "native EventCounts": [
+     1,
+     64
+    ],
+    "native EventListener": [
+     261,
+     7904
+    ],
+    "native ExtensionTracker": [
+     40,
+     960
+    ],
+    "native Float32Array": [
+     155,
+     17980
+    ],
+    "native FontFace": [
+     1,
+     168
+    ],
+    "native FontFaceSet": [
+     1,
+     344
+    ],
+    "native FragmentDirective": [
+     1,
+     56
+    ],
+    "native GainNode": [
+     13,
+     1760
+    ],
+    "native HTMLCollection": [
+     2,
+     208
+    ],
+    "native HTMLDocument": [
+     1,
+     3456
+    ],
+    "native History": [
+     1,
+     64
+    ],
+    "native InputDeviceCapabilities": [
+     1,
+     32
+    ],
+    "native IntersectionObserver": [
+     1,
+     216
+    ],
+    "native IntersectionObserverDelegate": [
+     1,
+     40
+    ],
+    "native LargestContentfulPaint": [
+     2,
+     272
+    ],
+    "native LayoutShift": [
+     1,
+     152
+    ],
+    "native LayoutShiftAttribution": [
+     3,
+     120
+    ],
+    "native LockManager": [
+     1,
+     136
+    ],
+    "native MessagePort": [
+     1,
+     168
+    ],
+    "native MicrotaskQueue": [
+     2,
+     256
+    ],
+    "native MutationObserver": [
+     4,
+     512
+    ],
+    "native MutationObserverRegistration": [
+     4,
+     256
+    ],
+    "native Navigation": [
+     1,
+     152
+    ],
+    "native NavigationActivation": [
+     1,
+     40
+    ],
+    "native NavigationHistoryEntry": [
+     2,
+     384
+    ],
+    "native Navigator": [
+     1,
+     184
+    ],
+    "native OESTextureFloatLinear": [
+     1,
+     48
+    ],
+    "native OscillatorNode": [
+     1,
+     152
+    ],
+    "native Performance": [
+     1,
+     1424
+    ],
+    "native PerformanceEventTiming": [
+     1,
+     256
+    ],
+    "native PerformanceLongAnimationFrameTiming": [
+     30,
+     5280
+    ],
+    "native PerformanceLongTaskTiming": [
+     10,
+     1040
+    ],
+    "native PerformanceNavigationTiming": [
+     1,
+     168
+    ],
+    "native PerformancePaintTiming": [
+     2,
+     176
+    ],
+    "native PerformanceResourceTiming": [
+     2,
+     272
+    ],
+    "native PerformanceScriptTiming": [
+     10,
+     1200
+    ],
+    "native PerformanceTiming": [
+     1,
+     40
+    ],
+    "native PeriodicWave": [
+     2,
+     64
+    ],
+    "native ResizeObserver": [
+     1,
+     128
+    ],
+    "native SVGAnimatedLength": [
+     278,
+     17792
+    ],
+    "native SVGAnimatedPreserveAspectRatio": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedRect": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedString": [
+     31,
+     1856
+    ],
+    "native SVGAnimatedTransformList": [
+     114,
+     7296
+    ],
+    "native SVGCircleElement": [
+     6,
+     720
+    ],
+    "native SVGDefsElement": [
+     1,
+     104
+    ],
+    "native SVGGElement": [
+     1,
+     104
+    ],
+    "native SVGPathElement": [
+     41,
+     4592
+    ],
+    "native SVGSVGElement": [
+     17,
+     2856
+    ],
+    "native SVGSymbolElement": [
+     33,
+     4488
+    ],
+    "native SVGUseElement": [
+     15,
+     4440
+    ],
+    "native Scheduler": [
+     1,
+     200
+    ],
+    "native Screen": [
+     1,
+     88
+    ],
+    "native ScriptLoader": [
+     84,
+     4704
+    ],
+    "native ScriptRunner": [
+     1,
+     104
+    ],
+    "native ScriptedAnimationController": [
+     1,
+     248
+    ],
+    "native ScriptedIdleTaskController": [
+     1,
+     112
+    ],
+    "native ServiceWorkerContainer": [
+     1,
+     168
+    ],
+    "native ShadowRoot": [
+     15,
+     2640
+    ],
+    "native SpeechSynthesis": [
+     1,
+     128
+    ],
+    "native StereoPannerNode": [
+     16,
+     2304
+    ],
+    "native Storage": [
+     2,
+     144
+    ],
+    "native StyleEngine": [
+     1,
+     976
+    ],
+    "native StyleSheetCollection": [
+     1,
+     192
+    ],
+    "native TaskAttributionTiming": [
+     10,
+     1200
+    ],
+    "native TaskSignal": [
+     2,
+     400
+    ],
+    "native Text": [
+     385,
+     30800
+    ],
+    "native Uint16Array": [
+     10,
+     1160
+    ],
+    "native V8EventHandlerNonNull": [
+     205,
+     6560
+    ],
+    "native V8EventListener": [
+     56,
+     2240
+    ],
+    "native V8MutationCallback": [
+     2,
+     64
+    ],
+    "native V8ResizeObserverCallback": [
+     1,
+     32
+    ],
+    "native Viewport": [
+     1,
+     32
+    ],
+    "native VisibilityStateEntry": [
+     1,
+     88
+    ],
+    "native VisualViewport": [
+     1,
+     32
+    ],
+    "native WaveShaperNode": [
+     1,
+     120
+    ],
+    "native WebGL2RenderingContext": [
+     1,
+     1688
+    ],
+    "native WebGLBuffer": [
+     54,
+     4320
+    ],
+    "native WebGLClipCullDistance": [
+     1,
+     48
+    ],
+    "native WebGLFramebuffer": [
+     1,
+     160
+    ],
+    "native WebGLProgram": [
+     6,
+     576
+    ],
+    "native WebGLShader": [
+     12,
+     960
+    ],
+    "native WebGLTexture": [
+     11,
+     792
+    ],
+    "native WebGLTextureAttachment": [
+     1,
+     32
+    ],
+    "native WebGLTransformFeedback": [
+     1,
+     88
+    ],
+    "native WebGLUniformLocation": [
+     66,
+     3696
+    ],
+    "native WebGLVertexArrayObject": [
+     13,
+     1544
+    ],
+    "native false": [
+     1,
+     0
+    ],
+    "native internal": [
+     11,
+     528
+    ],
+    "native null": [
+     1,
+     0
+    ],
+    "native true": [
+     1,
+     0
+    ],
+    "native undefined": [
+     1,
+     0
+    ],
+    "number": [
+     171520,
+     1882980
+    ],
+    "object": [
+     3566,
+     113144
+    ],
+    "object Aa": [
+     1,
+     52
+    ],
+    "object AbortSignal": [
+     2,
+     56
+    ],
+    "object Array": [
+     22307,
+     356912
+    ],
+    "object ArrayBuffer": [
+     2134,
+     110896
+    ],
+    "object AsyncDisposableStack": [
+     3,
+     84
+    ],
+    "object AsyncFunction": [
+     3,
+     84
+    ],
+    "object AsyncGenerator": [
+     3,
+     84
+    ],
+    "object AsyncGeneratorFunction": [
+     3,
+     84
+    ],
+    "object Atomics": [
+     3,
+     84
+    ],
+    "object Attr": [
+     1,
+     16
+    ],
+    "object AudioBufferSourceNode": [
+     1,
+     16
+    ],
+    "object AudioDestinationNode": [
+     1,
+     16
+    ],
+    "object AudioNode": [
+     1,
+     28
+    ],
+    "object AudioParam": [
+     1,
+     16
+    ],
+    "object AudioScheduledSourceNode": [
+     1,
+     28
+    ],
+    "object AudioWorklet": [
+     1,
+     16
+    ],
+    "object BaseAudioContext": [
+     1,
+     28
+    ],
+    "object Be": [
+     38,
+     1064
+    ],
+    "object BigInt": [
+     3,
+     84
+    ],
+    "object BiquadFilterNode": [
+     1,
+     16
+    ],
+    "object Bo": [
+     589,
+     73036
+    ],
+    "object Boolean": [
+     3,
+     48
+    ],
+    "object CSSParserToken": [
+     21,
+     252
+    ],
+    "object CSSStyleDeclaration": [
+     2,
+     32
+    ],
+    "object CanvasGradient": [
+     1,
+     16
+    ],
+    "object CanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object ConsoleAPI": [
+     1,
+     48
+    ],
+    "object Crypto": [
+     1,
+     16
+    ],
+    "object DOMRect": [
+     2,
+     32
+    ],
+    "object DOMRectReadOnly": [
+     2,
+     56
+    ],
+    "object DOMStringMap": [
+     1,
+     16
+    ],
+    "object DOMTokenList": [
+     1,
+     16
+    ],
+    "object DataView": [
+     3,
+     84
+    ],
+    "object De": [
+     79,
+     2528
+    ],
+    "object DelayNode": [
+     1,
+     16
+    ],
+    "object Dh": [
+     1,
+     92
+    ],
+    "object DisposableStack": [
+     3,
+     84
+    ],
+    "object Dl": [
+     10,
+     120
+    ],
+    "object Document": [
+     2,
+     56
+    ],
+    "object DynamicsCompressorNode": [
+     1,
+     16
+    ],
+    "object EXTColorBufferFloat": [
+     1,
+     16
+    ],
+    "object EXTColorBufferHalfFloat": [
+     1,
+     16
+    ],
+    "object EXTTextureFilterAnisotropic": [
+     1,
+     16
+    ],
+    "object Ea": [
+     6,
+     360
+    ],
+    "object Element": [
+     2,
+     56
+    ],
+    "object Error": [
+     40,
+     1056
+    ],
+    "object Event": [
+     2,
+     44
+    ],
+    "object EventTarget": [
+     2,
+     56
+    ],
+    "object Fe": [
+     22,
+     1928
+    ],
+    "object FinalizationRegistry": [
+     3,
+     84
+    ],
+    "object Float32Array": [
+     1709,
+     102540
+    ],
+    "object FontFaceSet": [
+     1,
+     16
+    ],
+    "object GainNode": [
+     1,
+     16
+    ],
+    "object Ge": [
+     7,
+     360
+    ],
+    "object Generator": [
+     3,
+     84
+    ],
+    "object GeneratorFunction": [
+     3,
+     84
+    ],
+    "object GroupingToken": [
+     6,
+     72
+    ],
+    "object HTMLBodyElement": [
+     3,
+     48
+    ],
+    "object HTMLButtonElement": [
+     71,
+     1136
+    ],
+    "object HTMLCanvasElement": [
+     4,
+     64
+    ],
+    "object HTMLCollection": [
+     1,
+     16
+    ],
+    "object HTMLDialogElement": [
+     6,
+     96
+    ],
+    "object HTMLDivElement": [
+     22,
+     352
+    ],
+    "object HTMLDocument": [
+     2,
+     32
+    ],
+    "object HTMLElement": [
+     58,
+     928
+    ],
+    "object HTMLHeadElement": [
+     2,
+     32
+    ],
+    "object HTMLHeadingElement": [
+     3,
+     48
+    ],
+    "object HTMLHtmlElement": [
+     2,
+     32
+    ],
+    "object HTMLImageElement": [
+     7,
+     112
+    ],
+    "object HTMLMetaElement": [
+     4,
+     64
+    ],
+    "object HTMLScriptElement": [
+     85,
+     1360
+    ],
+    "object HTMLSpanElement": [
+     12,
+     192
+    ],
+    "object HTMLStyleElement": [
+     2,
+     32
+    ],
+    "object HTMLTitleElement": [
+     2,
+     32
+    ],
+    "object Ha": [
+     1,
+     280
+    ],
+    "object He": [
+     1,
+     212
+    ],
+    "object Hh": [
+     7,
+     84
+    ],
+    "object History": [
+     1,
+     16
+    ],
+    "object IdleDeadline": [
+     1,
+     16
+    ],
+    "object Ii": [
+     367,
+     24060
+    ],
+    "object ImageData": [
+     1,
+     16
+    ],
+    "object In": [
+     2364,
+     37824
+    ],
+    "object InjectedScript": [
+     1,
+     136
+    ],
+    "object Int32Array": [
+     1,
+     60
+    ],
+    "object Intl": [
+     3,
+     84
+    ],
+    "object JSON": [
+     3,
+     84
+    ],
+    "object Ji": [
+     1316,
+     173232
+    ],
+    "object Jr": [
+     1,
+     64
+    ],
+    "object Ka": [
+     1,
+     140
+    ],
+    "object KeyboardEvent": [
+     1,
+     16
+    ],
+    "object Lock": [
+     1,
+     16
+    ],
+    "object LockManager": [
+     1,
+     16
+    ],
+    "object Lr": [
+     5,
+     980
+    ],
+    "object Map": [
+     56,
+     932
+    ],
+    "object Math": [
+     4,
+     112
+    ],
+    "object MediaQueryList": [
+     1,
+     16
+    ],
+    "object MessageEvent": [
+     1,
+     16
+    ],
+    "object MessagePort": [
+     1,
+     16
+    ],
+    "object Mi": [
+     279,
+     15140
+    ],
+    "object Ml": [
+     3,
+     36
+    ],
+    "object Mn": [
+     7172,
+     114752
+    ],
+    "object Module": [
+     1,
+     20
+    ],
+    "object MouseEvent": [
+     2,
+     56
+    ],
+    "object NamedNodeMap": [
+     1,
+     16
+    ],
+    "object Navigator": [
+     1,
+     16
+    ],
+    "object Nl": [
+     1,
+     12
+    ],
+    "object Node": [
+     2,
+     56
+    ],
+    "object NodeList": [
+     2,
+     32
+    ],
+    "object Number": [
+     3,
+     48
+    ],
+    "object OESTextureFloatLinear": [
+     1,
+     16
+    ],
+    "object Object": [
+     11553,
+     323072
+    ],
+    "object OffscreenCanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object Oh": [
+     12,
+     144
+    ],
+    "object OscillatorNode": [
+     1,
+     16
+    ],
+    "object PageTransitionEvent": [
+     1,
+     16
+    ],
+    "object Performance": [
+     3,
+     48
+    ],
+    "object Pn": [
+     2395,
+     86220
+    ],
+    "object PointerEvent": [
+     2,
+     32
+    ],
+    "object Promise": [
+     6,
+     144
+    ],
+    "object Qh": [
+     2,
+     336
+    ],
+    "object Ra": [
+     4,
+     96
+    ],
+    "object Reflect": [
+     3,
+     84
+    ],
+    "object ResizeObserverEntry": [
+     1,
+     16
+    ],
+    "object Rr": [
+     1,
+     76
+    ],
+    "object SVGCircleElement": [
+     4,
+     64
+    ],
+    "object SVGDefsElement": [
+     2,
+     32
+    ],
+    "object SVGElement": [
+     1,
+     28
+    ],
+    "object SVGGElement": [
+     2,
+     32
+    ],
+    "object SVGGeometryElement": [
+     1,
+     28
+    ],
+    "object SVGGraphicsElement": [
+     1,
+     28
+    ],
+    "object SVGPathElement": [
+     27,
+     432
+    ],
+    "object SVGSVGElement": [
+     17,
+     272
+    ],
+    "object SVGSymbolElement": [
+     19,
+     304
+    ],
+    "object SVGUseElement": [
+     15,
+     240
+    ],
+    "object Scheduler": [
+     1,
+     16
+    ],
+    "object SelectorEvaluatorImpl": [
+     1,
+     88
+    ],
+    "object Set": [
+     24,
+     420
+    ],
+    "object SharedArrayBuffer": [
+     3,
+     84
+    ],
+    "object Si": [
+     358,
+     20048
+    ],
+    "object SpeechSynthesis": [
+     1,
+     16
+    ],
+    "object StereoPannerNode": [
+     1,
+     16
+    ],
+    "object Storage": [
+     1,
+     16
+    ],
+    "object String": [
+     3,
+     48
+    ],
+    "object StringValuedToken": [
+     6,
+     72
+    ],
+    "object Symbol": [
+     3,
+     84
+    ],
+    "object Tag": [
+     3,
+     72
+    ],
+    "object Ti": [
+     1324,
+     74144
+    ],
+    "object Tl": [
+     9,
+     396
+    ],
+    "object Tu": [
+     1,
+     12
+    ],
+    "object TypedArray": [
+     36,
+     1008
+    ],
+    "object UIEvent": [
+     2,
+     56
+    ],
+    "object URL": [
+     2,
+     56
+    ],
+    "object Uint16Array": [
+     451,
+     27060
+    ],
+    "object Uint32Array": [
+     9,
+     540
+    ],
+    "object Uint8Array": [
+     56,
+     3360
+    ],
+    "object Ul": [
+     2,
+     24
+    ],
+    "object UtilityScript": [
+     2,
+     120
+    ],
+    "object Va": [
+     1,
+     268
+    ],
+    "object Ve": [
+     1,
+     212
+    ],
+    "object Vh": [
+     2,
+     320
+    ],
+    "object WaveShaperNode": [
+     1,
+     16
+    ],
+    "object We": [
+     40865,
+     980760
+    ],
+    "object WeakMap": [
+     23,
+     404
+    ],
+    "object WeakRef": [
+     3,
+     84
+    ],
+    "object WeakSet": [
+     4,
+     100
+    ],
+    "object WebAssembly": [
+     3,
+     36
+    ],
+    "object WebGL2RenderingContext": [
+     1,
+     16
+    ],
+    "object WebGLActiveInfo": [
+     1,
+     16
+    ],
+    "object WebGLBuffer": [
+     1,
+     16
+    ],
+    "object WebGLClipCullDistance": [
+     1,
+     16
+    ],
+    "object WebGLDebugRendererInfo": [
+     1,
+     16
+    ],
+    "object WebGLFramebuffer": [
+     1,
+     16
+    ],
+    "object WebGLLoseContext": [
+     1,
+     16
+    ],
+    "object WebGLObject": [
+     1,
+     28
+    ],
+    "object WebGLProgram": [
+     1,
+     16
+    ],
+    "object WebGLRenderingContext": [
+     1,
+     28
+    ],
+    "object WebGLShader": [
+     1,
+     16
+    ],
+    "object WebGLShaderPrecisionFormat": [
+     1,
+     16
+    ],
+    "object WebGLTexture": [
+     1,
+     16
+    ],
+    "object WebGLUniformLocation": [
+     1,
+     16
+    ],
+    "object WebGLVertexArrayObject": [
+     1,
+     16
+    ],
+    "object WindowProperties": [
+     2,
+     32
+    ],
+    "object Worklet": [
+     1,
+     28
+    ],
+    "object Xa": [
+     1,
+     96
+    ],
+    "object Xc": [
+     1,
+     72
+    ],
+    "object Ya": [
+     300,
+     37200
+    ],
+    "object Yh": [
+     1,
+     184
+    ],
+    "object Zc": [
+     3,
+     216
+    ],
+    "object bh": [
+     6,
+     72
+    ],
+    "object bi": [
+     1,
+     96
+    ],
+    "object bo": [
+     130,
+     17680
+    ],
+    "object ci": [
+     643,
+     18004
+    ],
+    "object console": [
+     3,
+     36
+    ],
+    "object di": [
+     14,
+     168
+    ],
+    "object dn": [
+     33,
+     792
+    ],
+    "object ea": [
+     66,
+     2112
+    ],
+    "object ec": [
+     1,
+     12
+    ],
+    "object eu": [
+     3,
+     492
+    ],
+    "object fe": [
+     2590,
+     41440
+    ],
+    "object fl": [
+     3,
+     556
+    ],
+    "object gr": [
+     11,
+     176
+    ],
+    "object hh": [
+     1,
+     364
+    ],
+    "object ia": [
+     12,
+     288
+    ],
+    "object ir": [
+     46,
+     12432
+    ],
+    "object jc": [
+     1,
+     120
+    ],
+    "object jh": [
+     3,
+     36
+    ],
+    "object jn": [
+     22,
+     864
+    ],
+    "object ka": [
+     1,
+     64
+    ],
+    "object ke": [
+     2433,
+     87588
+    ],
+    "object ko": [
+     16,
+     1024
+    ],
+    "object lo": [
+     93,
+     21576
+    ],
+    "object lr": [
+     1,
+     188
+    ],
+    "object lu": [
+     4,
+     304
+    ],
+    "object me": [
+     423,
+     8588
+    ],
+    "object nc": [
+     1,
+     12
+    ],
+    "object no": [
+     4,
+     112
+    ],
+    "object ns": [
+     1,
+     208
+    ],
+    "object oa": [
+     4,
+     80
+    ],
+    "object oc": [
+     4,
+     48
+    ],
+    "object oh": [
+     1,
+     372
+    ],
+    "object oo": [
+     4,
+     272
+    ],
+    "object pi": [
+     119,
+     32844
+    ],
+    "object pr": [
+     67,
+     1608
+    ],
+    "object qa": [
+     1,
+     208
+    ],
+    "object qc": [
+     5,
+     560
+    ],
+    "object qe": [
+     15655,
+     375720
+    ],
+    "object qh": [
+     1,
+     112
+    ],
+    "object ri": [
+     1,
+     56
+    ],
+    "object ro": [
+     2,
+     296
+    ],
+    "object rr": [
+     3,
+     180
+    ],
+    "object sc": [
+     33,
+     2316
+    ],
+    "object sh": [
+     7,
+     2064
+    ],
+    "object shape": [
+     11101,
+     619248
+    ],
+    "object so": [
+     3,
+     172
+    ],
+    "object sr": [
+     9,
+     1512
+    ],
+    "object tc": [
+     1,
+     12
+    ],
+    "object te": [
+     8,
+     96
+    ],
+    "object tl": [
+     1,
+     56
+    ],
+    "object to": [
+     2,
+     296
+    ],
+    "object tu": [
+     3,
+     324
+    ],
+    "object wr": [
+     1,
+     60
+    ],
+    "object xh": [
+     4,
+     48
+    ],
+    "object xr": [
+     106,
+     7632
+    ],
+    "object yn": [
+     4,
+     208
+    ],
+    "object ze": [
+     1,
+     12
+    ],
+    "object zo": [
+     3,
+     600
+    ],
+    "regexp": [
+     5,
+     120
+    ],
+    "string": [
+     191245,
+     6159868
+    ],
+    "symbol": [
+     64,
+     144
+    ],
+    "synthetic": [
+     32,
+     0
+    ]
+   }
+  },
+  {
+   "cycle": 17,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21166068,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3607256,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 93.90149659863945,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 18,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21159488,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3606464,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 98.39165532879818,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 19,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21190816,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3606456,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 103.07047619047619,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 20,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21188080,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3607712,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 106.93079365079365,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 21,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21233772,
+    "totalSize": 22638592,
+    "embedderHeapUsedSize": 3606864,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 111.05233560090703,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 22,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21240092,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3608192,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 115.48154195011338,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 23,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21261172,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3607384,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 119.45215419501133,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 24,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21263488,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3607432,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 123.34149659863945,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 25,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21273588,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3608632,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 127.6604081632653,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 26,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21284504,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3607784,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 131.53233560090703,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   },
+   "heap": {
+    "array": [
+     16134,
+     2314392
+    ],
+    "closure": [
+     13177,
+     397300
+    ],
+    "code": [
+     45197,
+     5769860
+    ],
+    "concatenated string": [
+     556,
+     11120
+    ],
+    "native": [
+     40204,
+     57925773
+    ],
+    "native ArrayBuffer": [
+     259,
+     30044
+    ],
+    "native AudioBuffer": [
+     111,
+     7104
+    ],
+    "native AudioBufferSourceNode": [
+     4,
+     576
+    ],
+    "native AudioContext": [
+     1,
+     848
+    ],
+    "native AudioDestinationNode": [
+     1,
+     120
+    ],
+    "native AudioListener": [
+     1,
+     112
+    ],
+    "native AudioParam": [
+     98,
+     8112
+    ],
+    "native AudioParamMap": [
+     1,
+     64
+    ],
+    "native AudioWorklet": [
+     1,
+     112
+    ],
+    "native AudioWorkletNode": [
+     1,
+     152
+    ],
+    "native BiquadFilterNode": [
+     11,
+     1560
+    ],
+    "native CSSStyleDeclaration": [
+     27,
+     1528
+    ],
+    "native CSSStyleSheet": [
+     2,
+     288
+    ],
+    "native CanvasGradient": [
+     8,
+     640
+    ],
+    "native CanvasRenderingContext2D": [
+     61,
+     106040
+    ],
+    "native Comment": [
+     3,
+     240
+    ],
+    "native Crypto": [
+     1,
+     48
+    ],
+    "native CustomElementRegistry": [
+     1,
+     128
+    ],
+    "native DOMRectReadOnly": [
+     6,
+     336
+    ],
+    "native DOMStringMap": [
+     41,
+     1784
+    ],
+    "native DOMTokenList": [
+     93,
+     5336
+    ],
+    "native DelayNode": [
+     1,
+     128
+    ],
+    "native DocumentTimeline": [
+     1,
+     168
+    ],
+    "native DocumentType": [
+     1,
+     88
+    ],
+    "native DynamicsCompressorNode": [
+     1,
+     160
+    ],
+    "native EXTColorBufferFloat": [
+     1,
+     48
+    ],
+    "native EXTColorBufferHalfFloat": [
+     1,
+     48
+    ],
+    "native EXTFloatBlend": [
+     1,
+     32
+    ],
+    "native EXTTextureFilterAnisotropic": [
+     1,
+     48
+    ],
+    "native Element": [
+     3,
+     336
+    ],
+    "native EventCounts": [
+     1,
+     64
+    ],
+    "native EventListener": [
+     261,
+     7904
+    ],
+    "native ExtensionTracker": [
+     40,
+     960
+    ],
+    "native Float32Array": [
+     155,
+     17980
+    ],
+    "native FontFace": [
+     1,
+     168
+    ],
+    "native FontFaceSet": [
+     1,
+     344
+    ],
+    "native FragmentDirective": [
+     1,
+     56
+    ],
+    "native GainNode": [
+     13,
+     1760
+    ],
+    "native HTMLCollection": [
+     2,
+     208
+    ],
+    "native HTMLDocument": [
+     1,
+     3456
+    ],
+    "native History": [
+     1,
+     64
+    ],
+    "native InputDeviceCapabilities": [
+     1,
+     32
+    ],
+    "native IntersectionObserver": [
+     1,
+     216
+    ],
+    "native IntersectionObserverDelegate": [
+     1,
+     40
+    ],
+    "native LargestContentfulPaint": [
+     2,
+     272
+    ],
+    "native LayoutShift": [
+     1,
+     152
+    ],
+    "native LayoutShiftAttribution": [
+     3,
+     120
+    ],
+    "native LockManager": [
+     1,
+     136
+    ],
+    "native MessagePort": [
+     1,
+     168
+    ],
+    "native MicrotaskQueue": [
+     2,
+     256
+    ],
+    "native MutationObserver": [
+     4,
+     512
+    ],
+    "native MutationObserverRegistration": [
+     4,
+     256
+    ],
+    "native Navigation": [
+     1,
+     152
+    ],
+    "native NavigationActivation": [
+     1,
+     40
+    ],
+    "native NavigationHistoryEntry": [
+     2,
+     384
+    ],
+    "native Navigator": [
+     1,
+     184
+    ],
+    "native OESTextureFloatLinear": [
+     1,
+     48
+    ],
+    "native OscillatorNode": [
+     1,
+     152
+    ],
+    "native Performance": [
+     1,
+     1424
+    ],
+    "native PerformanceEventTiming": [
+     1,
+     256
+    ],
+    "native PerformanceLongAnimationFrameTiming": [
+     40,
+     7040
+    ],
+    "native PerformanceLongTaskTiming": [
+     10,
+     1040
+    ],
+    "native PerformanceNavigationTiming": [
+     1,
+     168
+    ],
+    "native PerformancePaintTiming": [
+     2,
+     176
+    ],
+    "native PerformanceResourceTiming": [
+     2,
+     272
+    ],
+    "native PerformanceScriptTiming": [
+     10,
+     1200
+    ],
+    "native PerformanceTiming": [
+     1,
+     40
+    ],
+    "native PeriodicWave": [
+     2,
+     64
+    ],
+    "native ResizeObserver": [
+     1,
+     128
+    ],
+    "native SVGAnimatedLength": [
+     278,
+     17792
+    ],
+    "native SVGAnimatedPreserveAspectRatio": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedRect": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedString": [
+     31,
+     1856
+    ],
+    "native SVGAnimatedTransformList": [
+     114,
+     7296
+    ],
+    "native SVGCircleElement": [
+     6,
+     720
+    ],
+    "native SVGDefsElement": [
+     1,
+     104
+    ],
+    "native SVGGElement": [
+     1,
+     104
+    ],
+    "native SVGPathElement": [
+     41,
+     4592
+    ],
+    "native SVGSVGElement": [
+     17,
+     2856
+    ],
+    "native SVGSymbolElement": [
+     33,
+     4488
+    ],
+    "native SVGUseElement": [
+     15,
+     4440
+    ],
+    "native Scheduler": [
+     1,
+     200
+    ],
+    "native Screen": [
+     1,
+     88
+    ],
+    "native ScriptLoader": [
+     84,
+     4704
+    ],
+    "native ScriptRunner": [
+     1,
+     104
+    ],
+    "native ScriptedAnimationController": [
+     1,
+     248
+    ],
+    "native ScriptedIdleTaskController": [
+     1,
+     112
+    ],
+    "native ServiceWorkerContainer": [
+     1,
+     168
+    ],
+    "native ShadowRoot": [
+     15,
+     2640
+    ],
+    "native SpeechSynthesis": [
+     1,
+     128
+    ],
+    "native StereoPannerNode": [
+     16,
+     2304
+    ],
+    "native Storage": [
+     2,
+     144
+    ],
+    "native StyleEngine": [
+     1,
+     976
+    ],
+    "native StyleSheetCollection": [
+     1,
+     192
+    ],
+    "native TaskAttributionTiming": [
+     10,
+     1200
+    ],
+    "native TaskSignal": [
+     2,
+     400
+    ],
+    "native Text": [
+     385,
+     30800
+    ],
+    "native Uint16Array": [
+     10,
+     1160
+    ],
+    "native V8EventHandlerNonNull": [
+     205,
+     6560
+    ],
+    "native V8EventListener": [
+     56,
+     2240
+    ],
+    "native V8MutationCallback": [
+     2,
+     64
+    ],
+    "native V8ResizeObserverCallback": [
+     1,
+     32
+    ],
+    "native Viewport": [
+     1,
+     32
+    ],
+    "native VisibilityStateEntry": [
+     1,
+     88
+    ],
+    "native VisualViewport": [
+     1,
+     32
+    ],
+    "native WaveShaperNode": [
+     1,
+     120
+    ],
+    "native WebGL2RenderingContext": [
+     1,
+     1688
+    ],
+    "native WebGLBuffer": [
+     54,
+     4320
+    ],
+    "native WebGLClipCullDistance": [
+     1,
+     48
+    ],
+    "native WebGLFramebuffer": [
+     1,
+     160
+    ],
+    "native WebGLProgram": [
+     6,
+     576
+    ],
+    "native WebGLShader": [
+     12,
+     960
+    ],
+    "native WebGLTexture": [
+     11,
+     792
+    ],
+    "native WebGLTextureAttachment": [
+     1,
+     32
+    ],
+    "native WebGLTransformFeedback": [
+     1,
+     88
+    ],
+    "native WebGLUniformLocation": [
+     66,
+     3696
+    ],
+    "native WebGLVertexArrayObject": [
+     13,
+     1544
+    ],
+    "native false": [
+     1,
+     0
+    ],
+    "native internal": [
+     11,
+     528
+    ],
+    "native null": [
+     1,
+     0
+    ],
+    "native true": [
+     1,
+     0
+    ],
+    "native undefined": [
+     1,
+     0
+    ],
+    "number": [
+     171528,
+     1882980
+    ],
+    "object": [
+     3566,
+     113144
+    ],
+    "object Aa": [
+     1,
+     52
+    ],
+    "object AbortSignal": [
+     2,
+     56
+    ],
+    "object Array": [
+     22307,
+     356912
+    ],
+    "object ArrayBuffer": [
+     2134,
+     110896
+    ],
+    "object AsyncDisposableStack": [
+     3,
+     84
+    ],
+    "object AsyncFunction": [
+     3,
+     84
+    ],
+    "object AsyncGenerator": [
+     3,
+     84
+    ],
+    "object AsyncGeneratorFunction": [
+     3,
+     84
+    ],
+    "object Atomics": [
+     3,
+     84
+    ],
+    "object Attr": [
+     1,
+     16
+    ],
+    "object AudioBufferSourceNode": [
+     1,
+     16
+    ],
+    "object AudioDestinationNode": [
+     1,
+     16
+    ],
+    "object AudioNode": [
+     1,
+     28
+    ],
+    "object AudioParam": [
+     1,
+     16
+    ],
+    "object AudioScheduledSourceNode": [
+     1,
+     28
+    ],
+    "object AudioWorklet": [
+     1,
+     16
+    ],
+    "object BaseAudioContext": [
+     1,
+     28
+    ],
+    "object Be": [
+     38,
+     1064
+    ],
+    "object BigInt": [
+     3,
+     84
+    ],
+    "object BiquadFilterNode": [
+     1,
+     16
+    ],
+    "object Bo": [
+     589,
+     73036
+    ],
+    "object Boolean": [
+     3,
+     48
+    ],
+    "object CSSParserToken": [
+     21,
+     252
+    ],
+    "object CSSStyleDeclaration": [
+     2,
+     32
+    ],
+    "object CanvasGradient": [
+     1,
+     16
+    ],
+    "object CanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object ConsoleAPI": [
+     1,
+     48
+    ],
+    "object Crypto": [
+     1,
+     16
+    ],
+    "object DOMRect": [
+     2,
+     32
+    ],
+    "object DOMRectReadOnly": [
+     2,
+     56
+    ],
+    "object DOMStringMap": [
+     1,
+     16
+    ],
+    "object DOMTokenList": [
+     1,
+     16
+    ],
+    "object DataView": [
+     3,
+     84
+    ],
+    "object De": [
+     79,
+     2528
+    ],
+    "object DelayNode": [
+     1,
+     16
+    ],
+    "object Dh": [
+     1,
+     92
+    ],
+    "object DisposableStack": [
+     3,
+     84
+    ],
+    "object Dl": [
+     10,
+     120
+    ],
+    "object Document": [
+     2,
+     56
+    ],
+    "object DynamicsCompressorNode": [
+     1,
+     16
+    ],
+    "object EXTColorBufferFloat": [
+     1,
+     16
+    ],
+    "object EXTColorBufferHalfFloat": [
+     1,
+     16
+    ],
+    "object EXTTextureFilterAnisotropic": [
+     1,
+     16
+    ],
+    "object Ea": [
+     6,
+     360
+    ],
+    "object Element": [
+     2,
+     56
+    ],
+    "object Error": [
+     40,
+     1056
+    ],
+    "object Event": [
+     2,
+     44
+    ],
+    "object EventTarget": [
+     2,
+     56
+    ],
+    "object Fe": [
+     22,
+     1928
+    ],
+    "object FinalizationRegistry": [
+     3,
+     84
+    ],
+    "object Float32Array": [
+     1709,
+     102540
+    ],
+    "object FontFaceSet": [
+     1,
+     16
+    ],
+    "object GainNode": [
+     1,
+     16
+    ],
+    "object Ge": [
+     7,
+     360
+    ],
+    "object Generator": [
+     3,
+     84
+    ],
+    "object GeneratorFunction": [
+     3,
+     84
+    ],
+    "object GroupingToken": [
+     6,
+     72
+    ],
+    "object HTMLBodyElement": [
+     3,
+     48
+    ],
+    "object HTMLButtonElement": [
+     71,
+     1136
+    ],
+    "object HTMLCanvasElement": [
+     4,
+     64
+    ],
+    "object HTMLCollection": [
+     1,
+     16
+    ],
+    "object HTMLDialogElement": [
+     6,
+     96
+    ],
+    "object HTMLDivElement": [
+     22,
+     352
+    ],
+    "object HTMLDocument": [
+     2,
+     32
+    ],
+    "object HTMLElement": [
+     58,
+     928
+    ],
+    "object HTMLHeadElement": [
+     2,
+     32
+    ],
+    "object HTMLHeadingElement": [
+     3,
+     48
+    ],
+    "object HTMLHtmlElement": [
+     2,
+     32
+    ],
+    "object HTMLImageElement": [
+     7,
+     112
+    ],
+    "object HTMLMetaElement": [
+     4,
+     64
+    ],
+    "object HTMLScriptElement": [
+     85,
+     1360
+    ],
+    "object HTMLSpanElement": [
+     12,
+     192
+    ],
+    "object HTMLStyleElement": [
+     2,
+     32
+    ],
+    "object HTMLTitleElement": [
+     2,
+     32
+    ],
+    "object Ha": [
+     1,
+     280
+    ],
+    "object He": [
+     1,
+     212
+    ],
+    "object Hh": [
+     7,
+     84
+    ],
+    "object History": [
+     1,
+     16
+    ],
+    "object IdleDeadline": [
+     1,
+     16
+    ],
+    "object Ii": [
+     367,
+     24060
+    ],
+    "object ImageData": [
+     1,
+     16
+    ],
+    "object In": [
+     2364,
+     37824
+    ],
+    "object InjectedScript": [
+     1,
+     136
+    ],
+    "object Int32Array": [
+     1,
+     60
+    ],
+    "object Intl": [
+     3,
+     84
+    ],
+    "object JSON": [
+     3,
+     84
+    ],
+    "object Ji": [
+     1316,
+     173232
+    ],
+    "object Jr": [
+     1,
+     64
+    ],
+    "object Ka": [
+     1,
+     140
+    ],
+    "object KeyboardEvent": [
+     1,
+     16
+    ],
+    "object Lock": [
+     1,
+     16
+    ],
+    "object LockManager": [
+     1,
+     16
+    ],
+    "object Lr": [
+     5,
+     980
+    ],
+    "object Map": [
+     56,
+     932
+    ],
+    "object Math": [
+     4,
+     112
+    ],
+    "object MediaQueryList": [
+     1,
+     16
+    ],
+    "object MessageEvent": [
+     1,
+     16
+    ],
+    "object MessagePort": [
+     1,
+     16
+    ],
+    "object Mi": [
+     279,
+     15140
+    ],
+    "object Ml": [
+     3,
+     36
+    ],
+    "object Mn": [
+     7172,
+     114752
+    ],
+    "object Module": [
+     1,
+     20
+    ],
+    "object MouseEvent": [
+     2,
+     56
+    ],
+    "object NamedNodeMap": [
+     1,
+     16
+    ],
+    "object Navigator": [
+     1,
+     16
+    ],
+    "object Nl": [
+     1,
+     12
+    ],
+    "object Node": [
+     2,
+     56
+    ],
+    "object NodeList": [
+     2,
+     32
+    ],
+    "object Number": [
+     3,
+     48
+    ],
+    "object OESTextureFloatLinear": [
+     1,
+     16
+    ],
+    "object Object": [
+     11553,
+     323072
+    ],
+    "object OffscreenCanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object Oh": [
+     12,
+     144
+    ],
+    "object OscillatorNode": [
+     1,
+     16
+    ],
+    "object PageTransitionEvent": [
+     1,
+     16
+    ],
+    "object Performance": [
+     3,
+     48
+    ],
+    "object Pn": [
+     2395,
+     86220
+    ],
+    "object PointerEvent": [
+     2,
+     32
+    ],
+    "object Promise": [
+     6,
+     144
+    ],
+    "object Qh": [
+     2,
+     336
+    ],
+    "object Ra": [
+     4,
+     96
+    ],
+    "object Reflect": [
+     3,
+     84
+    ],
+    "object ResizeObserverEntry": [
+     1,
+     16
+    ],
+    "object Rr": [
+     1,
+     76
+    ],
+    "object SVGCircleElement": [
+     4,
+     64
+    ],
+    "object SVGDefsElement": [
+     2,
+     32
+    ],
+    "object SVGElement": [
+     1,
+     28
+    ],
+    "object SVGGElement": [
+     2,
+     32
+    ],
+    "object SVGGeometryElement": [
+     1,
+     28
+    ],
+    "object SVGGraphicsElement": [
+     1,
+     28
+    ],
+    "object SVGPathElement": [
+     27,
+     432
+    ],
+    "object SVGSVGElement": [
+     17,
+     272
+    ],
+    "object SVGSymbolElement": [
+     19,
+     304
+    ],
+    "object SVGUseElement": [
+     15,
+     240
+    ],
+    "object Scheduler": [
+     1,
+     16
+    ],
+    "object SelectorEvaluatorImpl": [
+     1,
+     88
+    ],
+    "object Set": [
+     24,
+     420
+    ],
+    "object SharedArrayBuffer": [
+     3,
+     84
+    ],
+    "object Si": [
+     358,
+     20048
+    ],
+    "object SpeechSynthesis": [
+     1,
+     16
+    ],
+    "object StereoPannerNode": [
+     1,
+     16
+    ],
+    "object Storage": [
+     1,
+     16
+    ],
+    "object String": [
+     3,
+     48
+    ],
+    "object StringValuedToken": [
+     6,
+     72
+    ],
+    "object Symbol": [
+     3,
+     84
+    ],
+    "object Tag": [
+     3,
+     72
+    ],
+    "object Ti": [
+     1324,
+     74144
+    ],
+    "object Tl": [
+     9,
+     396
+    ],
+    "object Tu": [
+     1,
+     12
+    ],
+    "object TypedArray": [
+     36,
+     1008
+    ],
+    "object UIEvent": [
+     2,
+     56
+    ],
+    "object URL": [
+     2,
+     56
+    ],
+    "object Uint16Array": [
+     451,
+     27060
+    ],
+    "object Uint32Array": [
+     9,
+     540
+    ],
+    "object Uint8Array": [
+     56,
+     3360
+    ],
+    "object Ul": [
+     2,
+     24
+    ],
+    "object UtilityScript": [
+     2,
+     120
+    ],
+    "object Va": [
+     1,
+     268
+    ],
+    "object Ve": [
+     1,
+     212
+    ],
+    "object Vh": [
+     2,
+     320
+    ],
+    "object WaveShaperNode": [
+     1,
+     16
+    ],
+    "object We": [
+     40865,
+     980760
+    ],
+    "object WeakMap": [
+     23,
+     404
+    ],
+    "object WeakRef": [
+     3,
+     84
+    ],
+    "object WeakSet": [
+     4,
+     100
+    ],
+    "object WebAssembly": [
+     3,
+     36
+    ],
+    "object WebGL2RenderingContext": [
+     1,
+     16
+    ],
+    "object WebGLActiveInfo": [
+     1,
+     16
+    ],
+    "object WebGLBuffer": [
+     1,
+     16
+    ],
+    "object WebGLClipCullDistance": [
+     1,
+     16
+    ],
+    "object WebGLDebugRendererInfo": [
+     1,
+     16
+    ],
+    "object WebGLFramebuffer": [
+     1,
+     16
+    ],
+    "object WebGLLoseContext": [
+     1,
+     16
+    ],
+    "object WebGLObject": [
+     1,
+     28
+    ],
+    "object WebGLProgram": [
+     1,
+     16
+    ],
+    "object WebGLRenderingContext": [
+     1,
+     28
+    ],
+    "object WebGLShader": [
+     1,
+     16
+    ],
+    "object WebGLShaderPrecisionFormat": [
+     1,
+     16
+    ],
+    "object WebGLTexture": [
+     1,
+     16
+    ],
+    "object WebGLUniformLocation": [
+     1,
+     16
+    ],
+    "object WebGLVertexArrayObject": [
+     1,
+     16
+    ],
+    "object WindowProperties": [
+     2,
+     32
+    ],
+    "object Worklet": [
+     1,
+     28
+    ],
+    "object Xa": [
+     1,
+     96
+    ],
+    "object Xc": [
+     1,
+     72
+    ],
+    "object Ya": [
+     300,
+     37200
+    ],
+    "object Yh": [
+     1,
+     184
+    ],
+    "object Zc": [
+     3,
+     216
+    ],
+    "object bh": [
+     6,
+     72
+    ],
+    "object bi": [
+     1,
+     96
+    ],
+    "object bo": [
+     130,
+     17680
+    ],
+    "object ci": [
+     643,
+     18004
+    ],
+    "object console": [
+     3,
+     36
+    ],
+    "object di": [
+     14,
+     168
+    ],
+    "object dn": [
+     33,
+     792
+    ],
+    "object ea": [
+     66,
+     2112
+    ],
+    "object ec": [
+     1,
+     12
+    ],
+    "object eu": [
+     3,
+     492
+    ],
+    "object fe": [
+     2590,
+     41440
+    ],
+    "object fl": [
+     3,
+     556
+    ],
+    "object gr": [
+     11,
+     176
+    ],
+    "object hh": [
+     1,
+     364
+    ],
+    "object ia": [
+     12,
+     288
+    ],
+    "object ir": [
+     46,
+     12432
+    ],
+    "object jc": [
+     1,
+     120
+    ],
+    "object jh": [
+     3,
+     36
+    ],
+    "object jn": [
+     22,
+     864
+    ],
+    "object ka": [
+     1,
+     64
+    ],
+    "object ke": [
+     2433,
+     87588
+    ],
+    "object ko": [
+     16,
+     1024
+    ],
+    "object lo": [
+     93,
+     21576
+    ],
+    "object lr": [
+     1,
+     188
+    ],
+    "object lu": [
+     4,
+     304
+    ],
+    "object me": [
+     423,
+     8588
+    ],
+    "object nc": [
+     1,
+     12
+    ],
+    "object no": [
+     4,
+     112
+    ],
+    "object ns": [
+     1,
+     208
+    ],
+    "object oa": [
+     4,
+     80
+    ],
+    "object oc": [
+     4,
+     48
+    ],
+    "object oh": [
+     1,
+     372
+    ],
+    "object oo": [
+     4,
+     272
+    ],
+    "object pi": [
+     119,
+     32844
+    ],
+    "object pr": [
+     67,
+     1608
+    ],
+    "object qa": [
+     1,
+     208
+    ],
+    "object qc": [
+     5,
+     560
+    ],
+    "object qe": [
+     15655,
+     375720
+    ],
+    "object qh": [
+     1,
+     112
+    ],
+    "object ri": [
+     1,
+     56
+    ],
+    "object ro": [
+     2,
+     296
+    ],
+    "object rr": [
+     3,
+     180
+    ],
+    "object sc": [
+     33,
+     2316
+    ],
+    "object sh": [
+     7,
+     2064
+    ],
+    "object shape": [
+     11101,
+     619228
+    ],
+    "object so": [
+     3,
+     172
+    ],
+    "object sr": [
+     9,
+     1512
+    ],
+    "object tc": [
+     1,
+     12
+    ],
+    "object te": [
+     8,
+     96
+    ],
+    "object tl": [
+     1,
+     56
+    ],
+    "object to": [
+     2,
+     296
+    ],
+    "object tu": [
+     3,
+     324
+    ],
+    "object wr": [
+     1,
+     60
+    ],
+    "object xh": [
+     4,
+     48
+    ],
+    "object xr": [
+     106,
+     7632
+    ],
+    "object yn": [
+     4,
+     208
+    ],
+    "object ze": [
+     1,
+     12
+    ],
+    "object zo": [
+     3,
+     600
+    ],
+    "regexp": [
+     5,
+     120
+    ],
+    "string": [
+     191253,
+     6159868
+    ],
+    "symbol": [
+     64,
+     144
+    ],
+    "synthetic": [
+     32,
+     0
+    ]
+   }
+  },
+  {
+   "cycle": 27,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21277832,
+    "totalSize": 22638592,
+    "embedderHeapUsedSize": 3609112,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 142.15256235827664,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 28,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21238168,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3608264,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 146.82267573696146,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 29,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21253624,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3608312,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 151.1909297052154,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 30,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21291612,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3609512,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 155.541768707483,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 31,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21316312,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3608608,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 160.35120181405895,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 32,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21305956,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3609992,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 163.9415873015873,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 33,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21313204,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3609192,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 167.92090702947846,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 34,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21323412,
+    "totalSize": 22376448,
+    "embedderHeapUsedSize": 3609240,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 171.0120634920635,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 35,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21333748,
+    "totalSize": 22638592,
+    "embedderHeapUsedSize": 3610440,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 174.50086167800453,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   }
+  },
+  {
+   "cycle": 36,
+   "dom": {
+    "documents": 1,
+    "nodes": 892,
+    "jsEventListeners": 261
+   },
+   "mem": {
+    "usedSize": 21327808,
+    "totalSize": 22114304,
+    "embedderHeapUsedSize": 3609592,
+    "backingStorageSize": 49450569
+   },
+   "mix": {
+    "worklet": true,
+    "dispatched": 0,
+    "state": "running",
+    "clock": 178.76172335600907,
+    "live": 0,
+    "peak": 0,
+    "paths": 0,
+    "life": {
+     "created": 0,
+     "ended": 0,
+     "retired": 0,
+     "cut": 0,
+     "panSaved": 0,
+     "queries": 0
+    },
+    "cache": 0,
+    "queued": 0,
+    "radio": null,
+    "skipped": {},
+    "pending": 0,
+    "buffers": 111
+   },
+   "heap": {
+    "array": [
+     16134,
+     2314392
+    ],
+    "closure": [
+     13177,
+     397300
+    ],
+    "code": [
+     45410,
+     5806916
+    ],
+    "concatenated string": [
+     556,
+     11120
+    ],
+    "native": [
+     40355,
+     57932169
+    ],
+    "native ArrayBuffer": [
+     259,
+     30044
+    ],
+    "native AudioBuffer": [
+     111,
+     7104
+    ],
+    "native AudioBufferSourceNode": [
+     4,
+     576
+    ],
+    "native AudioContext": [
+     1,
+     848
+    ],
+    "native AudioDestinationNode": [
+     1,
+     120
+    ],
+    "native AudioListener": [
+     1,
+     112
+    ],
+    "native AudioParam": [
+     98,
+     8112
+    ],
+    "native AudioParamMap": [
+     1,
+     64
+    ],
+    "native AudioWorklet": [
+     1,
+     112
+    ],
+    "native AudioWorkletNode": [
+     1,
+     152
+    ],
+    "native BiquadFilterNode": [
+     11,
+     1560
+    ],
+    "native CSSStyleDeclaration": [
+     27,
+     1528
+    ],
+    "native CSSStyleSheet": [
+     2,
+     288
+    ],
+    "native CanvasGradient": [
+     8,
+     640
+    ],
+    "native CanvasRenderingContext2D": [
+     61,
+     106040
+    ],
+    "native Comment": [
+     3,
+     240
+    ],
+    "native Crypto": [
+     1,
+     48
+    ],
+    "native CustomElementRegistry": [
+     1,
+     128
+    ],
+    "native DOMRectReadOnly": [
+     6,
+     336
+    ],
+    "native DOMStringMap": [
+     41,
+     1784
+    ],
+    "native DOMTokenList": [
+     93,
+     5336
+    ],
+    "native DelayNode": [
+     1,
+     128
+    ],
+    "native DocumentTimeline": [
+     1,
+     168
+    ],
+    "native DocumentType": [
+     1,
+     88
+    ],
+    "native DynamicsCompressorNode": [
+     1,
+     160
+    ],
+    "native EXTColorBufferFloat": [
+     1,
+     48
+    ],
+    "native EXTColorBufferHalfFloat": [
+     1,
+     48
+    ],
+    "native EXTFloatBlend": [
+     1,
+     32
+    ],
+    "native EXTTextureFilterAnisotropic": [
+     1,
+     48
+    ],
+    "native Element": [
+     3,
+     336
+    ],
+    "native EventCounts": [
+     1,
+     64
+    ],
+    "native EventListener": [
+     261,
+     7904
+    ],
+    "native ExtensionTracker": [
+     40,
+     960
+    ],
+    "native Float32Array": [
+     155,
+     17980
+    ],
+    "native FontFace": [
+     1,
+     168
+    ],
+    "native FontFaceSet": [
+     1,
+     344
+    ],
+    "native FragmentDirective": [
+     1,
+     56
+    ],
+    "native GainNode": [
+     13,
+     1760
+    ],
+    "native HTMLCollection": [
+     2,
+     208
+    ],
+    "native HTMLDocument": [
+     1,
+     3456
+    ],
+    "native History": [
+     1,
+     64
+    ],
+    "native InputDeviceCapabilities": [
+     1,
+     32
+    ],
+    "native IntersectionObserver": [
+     1,
+     216
+    ],
+    "native IntersectionObserverDelegate": [
+     1,
+     40
+    ],
+    "native LargestContentfulPaint": [
+     2,
+     272
+    ],
+    "native LayoutShift": [
+     1,
+     152
+    ],
+    "native LayoutShiftAttribution": [
+     3,
+     120
+    ],
+    "native LockManager": [
+     1,
+     136
+    ],
+    "native MessagePort": [
+     1,
+     168
+    ],
+    "native MicrotaskQueue": [
+     2,
+     256
+    ],
+    "native MutationObserver": [
+     4,
+     512
+    ],
+    "native MutationObserverRegistration": [
+     4,
+     256
+    ],
+    "native Navigation": [
+     1,
+     152
+    ],
+    "native NavigationActivation": [
+     1,
+     40
+    ],
+    "native NavigationHistoryEntry": [
+     2,
+     384
+    ],
+    "native Navigator": [
+     1,
+     184
+    ],
+    "native OESTextureFloatLinear": [
+     1,
+     48
+    ],
+    "native OscillatorNode": [
+     1,
+     152
+    ],
+    "native Performance": [
+     1,
+     1424
+    ],
+    "native PerformanceEventTiming": [
+     1,
+     256
+    ],
+    "native PerformanceLongAnimationFrameTiming": [
+     50,
+     8800
+    ],
+    "native PerformanceLongTaskTiming": [
+     10,
+     1040
+    ],
+    "native PerformanceNavigationTiming": [
+     1,
+     168
+    ],
+    "native PerformancePaintTiming": [
+     2,
+     176
+    ],
+    "native PerformanceResourceTiming": [
+     2,
+     272
+    ],
+    "native PerformanceScriptTiming": [
+     10,
+     1200
+    ],
+    "native PerformanceTiming": [
+     1,
+     40
+    ],
+    "native PeriodicWave": [
+     2,
+     64
+    ],
+    "native ResizeObserver": [
+     1,
+     128
+    ],
+    "native SVGAnimatedLength": [
+     278,
+     17792
+    ],
+    "native SVGAnimatedPreserveAspectRatio": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedRect": [
+     50,
+     3200
+    ],
+    "native SVGAnimatedString": [
+     31,
+     1856
+    ],
+    "native SVGAnimatedTransformList": [
+     114,
+     7296
+    ],
+    "native SVGCircleElement": [
+     6,
+     720
+    ],
+    "native SVGDefsElement": [
+     1,
+     104
+    ],
+    "native SVGGElement": [
+     1,
+     104
+    ],
+    "native SVGPathElement": [
+     41,
+     4592
+    ],
+    "native SVGSVGElement": [
+     17,
+     2856
+    ],
+    "native SVGSymbolElement": [
+     33,
+     4488
+    ],
+    "native SVGUseElement": [
+     15,
+     4440
+    ],
+    "native Scheduler": [
+     1,
+     200
+    ],
+    "native Screen": [
+     1,
+     88
+    ],
+    "native ScriptLoader": [
+     84,
+     4704
+    ],
+    "native ScriptRunner": [
+     1,
+     104
+    ],
+    "native ScriptedAnimationController": [
+     1,
+     248
+    ],
+    "native ScriptedIdleTaskController": [
+     1,
+     112
+    ],
+    "native ServiceWorkerContainer": [
+     1,
+     168
+    ],
+    "native ShadowRoot": [
+     15,
+     2640
+    ],
+    "native SpeechSynthesis": [
+     1,
+     128
+    ],
+    "native StereoPannerNode": [
+     16,
+     2304
+    ],
+    "native Storage": [
+     2,
+     144
+    ],
+    "native StyleEngine": [
+     1,
+     976
+    ],
+    "native StyleSheetCollection": [
+     1,
+     192
+    ],
+    "native TaskAttributionTiming": [
+     10,
+     1200
+    ],
+    "native TaskSignal": [
+     2,
+     400
+    ],
+    "native Text": [
+     385,
+     30800
+    ],
+    "native Uint16Array": [
+     10,
+     1160
+    ],
+    "native V8EventHandlerNonNull": [
+     205,
+     6560
+    ],
+    "native V8EventListener": [
+     56,
+     2240
+    ],
+    "native V8MutationCallback": [
+     2,
+     64
+    ],
+    "native V8ResizeObserverCallback": [
+     1,
+     32
+    ],
+    "native Viewport": [
+     1,
+     32
+    ],
+    "native VisibilityStateEntry": [
+     1,
+     88
+    ],
+    "native VisualViewport": [
+     1,
+     32
+    ],
+    "native WaveShaperNode": [
+     1,
+     120
+    ],
+    "native WebGL2RenderingContext": [
+     1,
+     1688
+    ],
+    "native WebGLBuffer": [
+     54,
+     4320
+    ],
+    "native WebGLClipCullDistance": [
+     1,
+     48
+    ],
+    "native WebGLFramebuffer": [
+     1,
+     160
+    ],
+    "native WebGLProgram": [
+     6,
+     576
+    ],
+    "native WebGLShader": [
+     12,
+     960
+    ],
+    "native WebGLTexture": [
+     11,
+     792
+    ],
+    "native WebGLTextureAttachment": [
+     1,
+     32
+    ],
+    "native WebGLTransformFeedback": [
+     1,
+     88
+    ],
+    "native WebGLUniformLocation": [
+     66,
+     3696
+    ],
+    "native WebGLVertexArrayObject": [
+     13,
+     1544
+    ],
+    "native false": [
+     1,
+     0
+    ],
+    "native internal": [
+     11,
+     528
+    ],
+    "native null": [
+     1,
+     0
+    ],
+    "native true": [
+     1,
+     0
+    ],
+    "native undefined": [
+     1,
+     0
+    ],
+    "number": [
+     171526,
+     1882956
+    ],
+    "object": [
+     3566,
+     113144
+    ],
+    "object Aa": [
+     1,
+     52
+    ],
+    "object AbortSignal": [
+     2,
+     56
+    ],
+    "object Array": [
+     22307,
+     356912
+    ],
+    "object ArrayBuffer": [
+     2134,
+     110896
+    ],
+    "object AsyncDisposableStack": [
+     3,
+     84
+    ],
+    "object AsyncFunction": [
+     3,
+     84
+    ],
+    "object AsyncGenerator": [
+     3,
+     84
+    ],
+    "object AsyncGeneratorFunction": [
+     3,
+     84
+    ],
+    "object Atomics": [
+     3,
+     84
+    ],
+    "object Attr": [
+     1,
+     16
+    ],
+    "object AudioBufferSourceNode": [
+     1,
+     16
+    ],
+    "object AudioDestinationNode": [
+     1,
+     16
+    ],
+    "object AudioNode": [
+     1,
+     28
+    ],
+    "object AudioParam": [
+     1,
+     16
+    ],
+    "object AudioScheduledSourceNode": [
+     1,
+     28
+    ],
+    "object AudioWorklet": [
+     1,
+     16
+    ],
+    "object BaseAudioContext": [
+     1,
+     28
+    ],
+    "object Be": [
+     38,
+     1064
+    ],
+    "object BigInt": [
+     3,
+     84
+    ],
+    "object BiquadFilterNode": [
+     1,
+     16
+    ],
+    "object Bo": [
+     589,
+     73036
+    ],
+    "object Boolean": [
+     3,
+     48
+    ],
+    "object CSSParserToken": [
+     21,
+     252
+    ],
+    "object CSSStyleDeclaration": [
+     2,
+     32
+    ],
+    "object CanvasGradient": [
+     1,
+     16
+    ],
+    "object CanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object ConsoleAPI": [
+     1,
+     48
+    ],
+    "object Crypto": [
+     1,
+     16
+    ],
+    "object DOMRect": [
+     2,
+     32
+    ],
+    "object DOMRectReadOnly": [
+     2,
+     56
+    ],
+    "object DOMStringMap": [
+     1,
+     16
+    ],
+    "object DOMTokenList": [
+     1,
+     16
+    ],
+    "object DataView": [
+     3,
+     84
+    ],
+    "object De": [
+     79,
+     2528
+    ],
+    "object DelayNode": [
+     1,
+     16
+    ],
+    "object Dh": [
+     1,
+     92
+    ],
+    "object DisposableStack": [
+     3,
+     84
+    ],
+    "object Dl": [
+     10,
+     120
+    ],
+    "object Document": [
+     2,
+     56
+    ],
+    "object DynamicsCompressorNode": [
+     1,
+     16
+    ],
+    "object EXTColorBufferFloat": [
+     1,
+     16
+    ],
+    "object EXTColorBufferHalfFloat": [
+     1,
+     16
+    ],
+    "object EXTTextureFilterAnisotropic": [
+     1,
+     16
+    ],
+    "object Ea": [
+     6,
+     360
+    ],
+    "object Element": [
+     2,
+     56
+    ],
+    "object Error": [
+     40,
+     1056
+    ],
+    "object Event": [
+     2,
+     44
+    ],
+    "object EventTarget": [
+     2,
+     56
+    ],
+    "object Fe": [
+     22,
+     1928
+    ],
+    "object FinalizationRegistry": [
+     3,
+     84
+    ],
+    "object Float32Array": [
+     1709,
+     102540
+    ],
+    "object FontFaceSet": [
+     1,
+     16
+    ],
+    "object GainNode": [
+     1,
+     16
+    ],
+    "object Ge": [
+     7,
+     360
+    ],
+    "object Generator": [
+     3,
+     84
+    ],
+    "object GeneratorFunction": [
+     3,
+     84
+    ],
+    "object GroupingToken": [
+     6,
+     72
+    ],
+    "object HTMLBodyElement": [
+     3,
+     48
+    ],
+    "object HTMLButtonElement": [
+     71,
+     1136
+    ],
+    "object HTMLCanvasElement": [
+     4,
+     64
+    ],
+    "object HTMLCollection": [
+     1,
+     16
+    ],
+    "object HTMLDialogElement": [
+     6,
+     96
+    ],
+    "object HTMLDivElement": [
+     22,
+     352
+    ],
+    "object HTMLDocument": [
+     2,
+     32
+    ],
+    "object HTMLElement": [
+     58,
+     928
+    ],
+    "object HTMLHeadElement": [
+     2,
+     32
+    ],
+    "object HTMLHeadingElement": [
+     3,
+     48
+    ],
+    "object HTMLHtmlElement": [
+     2,
+     32
+    ],
+    "object HTMLImageElement": [
+     7,
+     112
+    ],
+    "object HTMLMetaElement": [
+     4,
+     64
+    ],
+    "object HTMLScriptElement": [
+     85,
+     1360
+    ],
+    "object HTMLSpanElement": [
+     12,
+     192
+    ],
+    "object HTMLStyleElement": [
+     2,
+     32
+    ],
+    "object HTMLTitleElement": [
+     2,
+     32
+    ],
+    "object Ha": [
+     1,
+     280
+    ],
+    "object He": [
+     1,
+     212
+    ],
+    "object Hh": [
+     7,
+     84
+    ],
+    "object History": [
+     1,
+     16
+    ],
+    "object IdleDeadline": [
+     1,
+     16
+    ],
+    "object Ii": [
+     367,
+     24060
+    ],
+    "object ImageData": [
+     1,
+     16
+    ],
+    "object In": [
+     2364,
+     37824
+    ],
+    "object InjectedScript": [
+     1,
+     136
+    ],
+    "object Int32Array": [
+     1,
+     60
+    ],
+    "object Intl": [
+     3,
+     84
+    ],
+    "object JSON": [
+     3,
+     84
+    ],
+    "object Ji": [
+     1316,
+     173232
+    ],
+    "object Jr": [
+     1,
+     64
+    ],
+    "object Ka": [
+     1,
+     140
+    ],
+    "object KeyboardEvent": [
+     1,
+     16
+    ],
+    "object Lock": [
+     1,
+     16
+    ],
+    "object LockManager": [
+     1,
+     16
+    ],
+    "object Lr": [
+     5,
+     980
+    ],
+    "object Map": [
+     56,
+     932
+    ],
+    "object Math": [
+     4,
+     112
+    ],
+    "object MediaQueryList": [
+     1,
+     16
+    ],
+    "object MessageEvent": [
+     1,
+     16
+    ],
+    "object MessagePort": [
+     1,
+     16
+    ],
+    "object Mi": [
+     279,
+     15140
+    ],
+    "object Ml": [
+     3,
+     36
+    ],
+    "object Mn": [
+     7172,
+     114752
+    ],
+    "object Module": [
+     1,
+     20
+    ],
+    "object MouseEvent": [
+     2,
+     56
+    ],
+    "object NamedNodeMap": [
+     1,
+     16
+    ],
+    "object Navigator": [
+     1,
+     16
+    ],
+    "object Nl": [
+     1,
+     12
+    ],
+    "object Node": [
+     2,
+     56
+    ],
+    "object NodeList": [
+     2,
+     32
+    ],
+    "object Number": [
+     3,
+     48
+    ],
+    "object OESTextureFloatLinear": [
+     1,
+     16
+    ],
+    "object Object": [
+     11553,
+     323072
+    ],
+    "object OffscreenCanvasRenderingContext2D": [
+     1,
+     16
+    ],
+    "object Oh": [
+     12,
+     144
+    ],
+    "object OscillatorNode": [
+     1,
+     16
+    ],
+    "object PageTransitionEvent": [
+     1,
+     16
+    ],
+    "object Performance": [
+     3,
+     48
+    ],
+    "object Pn": [
+     2395,
+     86220
+    ],
+    "object PointerEvent": [
+     2,
+     32
+    ],
+    "object Promise": [
+     6,
+     144
+    ],
+    "object Qh": [
+     2,
+     336
+    ],
+    "object Ra": [
+     4,
+     96
+    ],
+    "object Reflect": [
+     3,
+     84
+    ],
+    "object ResizeObserverEntry": [
+     1,
+     16
+    ],
+    "object Rr": [
+     1,
+     76
+    ],
+    "object SVGCircleElement": [
+     4,
+     64
+    ],
+    "object SVGDefsElement": [
+     2,
+     32
+    ],
+    "object SVGElement": [
+     1,
+     28
+    ],
+    "object SVGGElement": [
+     2,
+     32
+    ],
+    "object SVGGeometryElement": [
+     1,
+     28
+    ],
+    "object SVGGraphicsElement": [
+     1,
+     28
+    ],
+    "object SVGPathElement": [
+     27,
+     432
+    ],
+    "object SVGSVGElement": [
+     17,
+     272
+    ],
+    "object SVGSymbolElement": [
+     19,
+     304
+    ],
+    "object SVGUseElement": [
+     15,
+     240
+    ],
+    "object Scheduler": [
+     1,
+     16
+    ],
+    "object SelectorEvaluatorImpl": [
+     1,
+     88
+    ],
+    "object Set": [
+     24,
+     420
+    ],
+    "object SharedArrayBuffer": [
+     3,
+     84
+    ],
+    "object Si": [
+     358,
+     20048
+    ],
+    "object SpeechSynthesis": [
+     1,
+     16
+    ],
+    "object StereoPannerNode": [
+     1,
+     16
+    ],
+    "object Storage": [
+     1,
+     16
+    ],
+    "object String": [
+     3,
+     48
+    ],
+    "object StringValuedToken": [
+     6,
+     72
+    ],
+    "object Symbol": [
+     3,
+     84
+    ],
+    "object Tag": [
+     3,
+     72
+    ],
+    "object Ti": [
+     1324,
+     74144
+    ],
+    "object Tl": [
+     9,
+     396
+    ],
+    "object Tu": [
+     1,
+     12
+    ],
+    "object TypedArray": [
+     36,
+     1008
+    ],
+    "object UIEvent": [
+     2,
+     56
+    ],
+    "object URL": [
+     2,
+     56
+    ],
+    "object Uint16Array": [
+     451,
+     27060
+    ],
+    "object Uint32Array": [
+     9,
+     540
+    ],
+    "object Uint8Array": [
+     56,
+     3360
+    ],
+    "object Ul": [
+     2,
+     24
+    ],
+    "object UtilityScript": [
+     2,
+     120
+    ],
+    "object Va": [
+     1,
+     268
+    ],
+    "object Ve": [
+     1,
+     212
+    ],
+    "object Vh": [
+     2,
+     320
+    ],
+    "object WaveShaperNode": [
+     1,
+     16
+    ],
+    "object We": [
+     40865,
+     980760
+    ],
+    "object WeakMap": [
+     23,
+     404
+    ],
+    "object WeakRef": [
+     3,
+     84
+    ],
+    "object WeakSet": [
+     4,
+     100
+    ],
+    "object WebAssembly": [
+     3,
+     36
+    ],
+    "object WebGL2RenderingContext": [
+     1,
+     16
+    ],
+    "object WebGLActiveInfo": [
+     1,
+     16
+    ],
+    "object WebGLBuffer": [
+     1,
+     16
+    ],
+    "object WebGLClipCullDistance": [
+     1,
+     16
+    ],
+    "object WebGLDebugRendererInfo": [
+     1,
+     16
+    ],
+    "object WebGLFramebuffer": [
+     1,
+     16
+    ],
+    "object WebGLLoseContext": [
+     1,
+     16
+    ],
+    "object WebGLObject": [
+     1,
+     28
+    ],
+    "object WebGLProgram": [
+     1,
+     16
+    ],
+    "object WebGLRenderingContext": [
+     1,
+     28
+    ],
+    "object WebGLShader": [
+     1,
+     16
+    ],
+    "object WebGLShaderPrecisionFormat": [
+     1,
+     16
+    ],
+    "object WebGLTexture": [
+     1,
+     16
+    ],
+    "object WebGLUniformLocation": [
+     1,
+     16
+    ],
+    "object WebGLVertexArrayObject": [
+     1,
+     16
+    ],
+    "object WindowProperties": [
+     2,
+     32
+    ],
+    "object Worklet": [
+     1,
+     28
+    ],
+    "object Xa": [
+     1,
+     96
+    ],
+    "object Xc": [
+     1,
+     72
+    ],
+    "object Ya": [
+     300,
+     37200
+    ],
+    "object Yh": [
+     1,
+     184
+    ],
+    "object Zc": [
+     3,
+     216
+    ],
+    "object bh": [
+     6,
+     72
+    ],
+    "object bi": [
+     1,
+     96
+    ],
+    "object bo": [
+     130,
+     17680
+    ],
+    "object ci": [
+     642,
+     17976
+    ],
+    "object console": [
+     3,
+     36
+    ],
+    "object di": [
+     14,
+     168
+    ],
+    "object dn": [
+     33,
+     792
+    ],
+    "object ea": [
+     66,
+     2112
+    ],
+    "object ec": [
+     1,
+     12
+    ],
+    "object eu": [
+     3,
+     492
+    ],
+    "object fe": [
+     2590,
+     41440
+    ],
+    "object fl": [
+     3,
+     556
+    ],
+    "object gr": [
+     11,
+     176
+    ],
+    "object hh": [
+     1,
+     364
+    ],
+    "object ia": [
+     12,
+     288
+    ],
+    "object ir": [
+     46,
+     12432
+    ],
+    "object jc": [
+     1,
+     120
+    ],
+    "object jh": [
+     3,
+     36
+    ],
+    "object jn": [
+     22,
+     864
+    ],
+    "object ka": [
+     1,
+     64
+    ],
+    "object ke": [
+     2433,
+     87588
+    ],
+    "object ko": [
+     16,
+     1024
+    ],
+    "object lo": [
+     93,
+     21576
+    ],
+    "object lr": [
+     1,
+     188
+    ],
+    "object lu": [
+     4,
+     304
+    ],
+    "object me": [
+     423,
+     8588
+    ],
+    "object nc": [
+     1,
+     12
+    ],
+    "object no": [
+     3,
+     84
+    ],
+    "object ns": [
+     1,
+     208
+    ],
+    "object oa": [
+     4,
+     80
+    ],
+    "object oc": [
+     4,
+     48
+    ],
+    "object oh": [
+     1,
+     372
+    ],
+    "object oo": [
+     4,
+     272
+    ],
+    "object pi": [
+     119,
+     32844
+    ],
+    "object pr": [
+     67,
+     1608
+    ],
+    "object qa": [
+     1,
+     208
+    ],
+    "object qc": [
+     5,
+     560
+    ],
+    "object qe": [
+     15655,
+     375720
+    ],
+    "object qh": [
+     1,
+     112
+    ],
+    "object ri": [
+     1,
+     56
+    ],
+    "object ro": [
+     2,
+     296
+    ],
+    "object rr": [
+     3,
+     180
+    ],
+    "object sc": [
+     33,
+     2316
+    ],
+    "object sh": [
+     7,
+     2064
+    ],
+    "object shape": [
+     11101,
+     619208
+    ],
+    "object so": [
+     3,
+     172
+    ],
+    "object sr": [
+     9,
+     1512
+    ],
+    "object tc": [
+     1,
+     12
+    ],
+    "object te": [
+     8,
+     96
+    ],
+    "object tl": [
+     1,
+     56
+    ],
+    "object to": [
+     2,
+     296
+    ],
+    "object tu": [
+     3,
+     324
+    ],
+    "object wr": [
+     1,
+     60
+    ],
+    "object xh": [
+     4,
+     48
+    ],
+    "object xr": [
+     106,
+     7632
+    ],
+    "object yn": [
+     4,
+     208
+    ],
+    "object ze": [
+     1,
+     12
+    ],
+    "object zo": [
+     3,
+     600
+    ],
+    "regexp": [
+     5,
+     120
+    ],
+    "string": [
+     191251,
+     6159868
+    ],
+    "symbol": [
+     64,
+     144
+    ],
+    "synthetic": [
+     32,
+     0
+    ]
+   }
+  }
+ ]
+}

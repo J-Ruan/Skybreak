@@ -1,0 +1,8 @@
+python tests/edge4.py docs/reports/afterstorm/suite/tactics 
+PASS cue
+PASS drop
+PASS expiry
+PASS budget
+PASS visibility
+PASS paths
+[[39, 8, 8, 0, 0, 0, 22717916], [54, 8, 14, 0, 0, 0, 22893320], [54, 8, 14, 0, 0, 0, 22987404], [54, 8, 14, 0, 0, 0, 23052020], [54, 8, 14, 0, 0, 0, 23189280], [54, 8, 14, 0, 0, 0, 23296436], [54, 8, 14, 0, 0, 0, 23328956], [54, 8, 14, 0, 0, 0, 23329696]]

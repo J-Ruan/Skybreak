@@ -1,0 +1,9 @@
+boundary 0
+sidearm 0
+closing 0
+doors 0
+stress 0
+edges 0
+mix 0
+dist/Skybreak.html: OK
+dist/Skybreak.zip: OK

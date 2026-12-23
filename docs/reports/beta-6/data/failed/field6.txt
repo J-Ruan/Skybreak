@@ -1,8 +1,0 @@
-rooms [('field', ['shot', 'field'], None), ('room', ['shot', 'room'], None), ('doorway', ['gate', 'doorway', 'shot', 'doorway'], None), ('street', ['radio', 'raid', 'shot', 'street'], None), ('hall', ['shot', 'hall'], None), ('tunnel', ['shot', 'tunnel'], None)]
-hidden-1 [(None, ['shot', 'doorway'], None)]
-hidden1 [(None, ['shot', 'doorway'], None)]
-Traceback (most recent call last):
-  File "/workspace/b6/tests/field6.py", line 59, in <module>
-    assert np.max(np.abs(waves[0]-waves[1]))<.00001 and np.max(np.abs(waves[0]))>.001
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

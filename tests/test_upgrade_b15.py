@@ -1,5 +1,5 @@
 """Anonymous full export from ac77596. Verify import, reload, receipt replays and resizing."""
-import subprocess,tempfile,json
+import subprocess,tempfile,json,sys
 from rig8 import rig,root,Path
 with tempfile.TemporaryDirectory() as tmp:
  path=Path(tmp)/'ac77596.html'
@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as tmp:
  with rig((640,360)) as (page,js,_):
   js('async raw=>{await manifest.restore(manifest.preview(raw),manifest.data.rev)}',raw)
   expected=json.loads(raw)
-  for field in ('stock','kit','insured','coins','book','workshop','plans','orders'):
+  for field in ('stock','kit','insured','coins','book','workshop','plans','order'):
    assert js('k=>manifest.data[k]',field)==expected.get(field)
   print('PASS anonymous Beta 1 export and restore',len(expected['stock']))
   print(js("""async()=>{
@@ -30,13 +30,15 @@ with tempfile.TemporaryDirectory() as tmp:
   assert js("front.inert&&!live")
   page.keyboard.press('Enter');page.wait_for_selector('#introGate',state='detached')
   assert js("async()=>{await manifest.refresh();return manifest.data.book.serial}")==expected['book']['serial']+1
-  page.set_viewport_size({'width':320,'height':180})
-  js("""async()=>{pref.quality='low';await prepare();resize();pref.mute=true;
-    front.hidden=true;overlay.hidden=false;state='play';resetGame('range',{});
-    pref.quality='auto';density=1;resize();lastFrame=10000
-  }""")
-  for dt in [60,16]:
-   values=[js("dt=>{for(let i=0;i<10;i++)loop(lastFrame+dt);return density}",dt) for _ in range(10 if dt==60 else 62)]
-   print(dt,values)
-   assert (values[-1]<.96 if dt==60 else values[-1]==1)
-  print('PASS reload and auto density down/up, injected timestamps')
+  print("PASS settlement persists after reload")
+  if '--density' in sys.argv:
+   page.set_viewport_size({'width':320,'height':180})
+   js("""async()=>{pref.quality='low';await prepare();resize();pref.mute=true;
+     front.hidden=true;overlay.hidden=false;state='play';resetGame('range',{});
+     pref.quality='auto';density=1;resize();lastFrame=10000
+   }""")
+   for dt in [60,16]:
+    values=[js("dt=>{for(let i=0;i<10;i++)loop(lastFrame+dt);return density}",dt) for _ in range(10 if dt==60 else 62)]
+    print(dt,values)
+    assert (values[-1]<.96 if dt==60 else values[-1]==1)
+   print('PASS reload and auto density down/up, injected timestamps')

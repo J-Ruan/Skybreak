@@ -1,9 +1,0 @@
-PASS release hashes and offline archive
-original/before {'default': True, 'custom': False, 'editor': False, 'ammo': False, 'fire': True, 'start': False, 'noPageErrors': True}
-patch/probe2 {'default': True, 'custom': True, 'editor': True, 'ammo': True, 'fire': True, 'start': True, 'noPageErrors': True}
-smoke/probe {'default': True, 'custom': True, 'editor': True, 'ammo': True, 'fire': True, 'start': True, 'noPageErrors': True}
-Traceback (most recent call last):
-  File "/workspace/b7f-data/original/tests/audit7r.py", line 59, in <module>
-    if not part.startswith('https://'):assert (here/part).exists(),part
-                                              ^^^^^^^^^^^^^^^^^^^^
-AssertionError: original/merge.log

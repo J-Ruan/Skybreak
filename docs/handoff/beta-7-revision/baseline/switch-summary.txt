@@ -1,9 +1,0 @@
-23a3585cede505271a75e9546cc2f23ce6188c936a962e6c9d87d397d001971a | 23a3585cede505271a75e9546cc2f23ce6188c936a962e6c9d87d397d001971a
-raid-0 79.8 101.7 80.1 98.7 first play delta None
-raid-1 75.1 90.4 76.6 97.6 first play delta None
-raid-2 77.8 95.7 76.05000000000001 96.7 first play delta None
-raid 3 0.38% 1.04% PASS
-town-0 47.1 67 51.8 71.6 first play delta None
-town-1 52.6 65.5 53.45 75.3 first play delta None
-town-2 53.5 68.6 54.25 74.2 first play delta None
-town 3 1.62% 8.16% PASS

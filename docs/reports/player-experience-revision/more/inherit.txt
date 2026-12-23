@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/pxr/work/tests/inherit7r.py", line 55, in <module>
-    assert now['portrait']==original['portrait'] and now['landscape']['positions']=={'aim':original['landscape']['positions']['aim']}
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

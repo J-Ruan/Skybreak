@@ -1,1 +1,0 @@
-399bceb6 · 发现 WebGL 1 片元编译错误，详见 suite/archive/log/feedback_edges.txt。归档已开始的同版回归批次，剩下的长测与补充路径留给修正版。离线断言另需区分音频工作线程的 blob URL 与外部请求。保持原失败和独立复现。

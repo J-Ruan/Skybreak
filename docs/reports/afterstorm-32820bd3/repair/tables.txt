@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/storm/work/tests/storm_audio_report.py", line 17, in <module>
-    assert success('output',R/arm/'status')
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

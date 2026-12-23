@@ -1,6 +1,0 @@
-unavailable 最后五秒！ -> 最后五秒！ 1
-normal 最后五秒！ -> 最后五秒！ 1
-voiceOff 最后五秒！ -> 最后五秒！ 1
-muted 最后五秒！ -> 最后五秒！ 1
-notifyOff 最后五秒！ -> 最后五秒！ 1
-switchOff 最后五秒！ -> 最后五秒！ 0

@@ -1,7 +1,0 @@
-To https://github.com/J-Ruan/test1.git
-   4b29385..fa5d5bc  HEAD -> review
-From https://github.com/J-Ruan/test1
-   4b29385..fa5d5bc  review     -> origin/review
-78990e410b9d4bb6ba2b856b8210b29c9d7078be	refs/heads/develop
-78990e410b9d4bb6ba2b856b8210b29c9d7078be	refs/heads/main
-fa5d5bcde85b18eada9e7dd112197c1f786adab9	refs/heads/review

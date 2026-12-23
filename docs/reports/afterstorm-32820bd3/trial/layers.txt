@@ -1,4 +1,0 @@
-01 7036.300000011921 {'gl': 0, 'calls': 78, 'triangles': 119586}
-07 10264.09999999404 {'gl': 0, 'calls': 24, 'triangles': 65410}
-[['CANVAS', 'world', '', 'rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box'], ['DIALOG', 'modal', '', 'rgba(0, 0, 0, 0) linear-gradient(0deg, rgba(5, 21, 36, 0.573), rgba(0, 0, 0, 0) 65%) repea'], ['DIV', '', 'briefArt', 'rgba(0, 0, 0, 0) linear-gradient(90deg, rgba(2, 19, 33, 0.91), rgba(2, 19, 33, 0.44) 61%, '], ['P', '', '', 'rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box']]
-[]

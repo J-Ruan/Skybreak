@@ -1,9 +1,0 @@
-python tests/rules4.py docs/reports/player-experience/suite/tactics 
-PASS deadlines
-PASS handoff
-PASS player
-PASS lastWindow
-PASS orders
-PASS routes
-PASS occlusion
-PASS hiddenPair

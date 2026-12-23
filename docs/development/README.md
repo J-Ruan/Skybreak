@@ -1,39 +1,60 @@
-# 构建与测试
+# 开发与验证
 
-构建依赖 Python 3 和支持 libwebp 的 FFmpeg。浏览器回归另需 Playwright 的 Python 包及 PATH 中的 Chromium。日常开发不需要下载模型或重新生成素材。
+发布基线为 [Skybreak-v0.1.0](../../CHANGELOG.md)。[源码地图](modules.md) 按系统列出文件。开发从 `develop` 开始，在 `review` 核验，正式入口由 `main` 维护。保留原有脚本路径与构建顺序。
 
-在仓库根目录运行以下命令。构建会覆盖 `dist` 中的游戏文件。首次校验用来确认检出的原件完整，第二次用于验证能否复现。
+## 取得精简工作目录
+
+日常开发可用浅克隆省去历史视频和原始测试数据的下载。
 
 ```sh
-(cd dist && sha256sum -c SHA256SUMS)
+git clone --branch develop --depth=1 https://github.com/J-Ruan/Skybreak.git Skybreak
+cd Skybreak
+```
+
+使用 Python 3、带 libwebp 的 FFmpeg。日常构建直接使用已处理的资源，不必重新生成角色或音频。构建前先核对检出包，防止把本地修改误作原版。运行以下操作会重建 `dist/`。
+
+```sh
+python tests/verify.py
 python build.py
 python tests/verify.py
-python tests/test_file9.py
+git diff --exit-code -- dist
 ```
 
-| 内容 | 位置 |
-| --- | --- |
-| 页面、样式、游戏逻辑与渲染 | [src](../../src) |
-| 地图图像、纹理、人物、语音和许可 | [assets](../../assets) |
-| 离线包、单文件与发布校验值 | [dist](../../dist) |
-| 自动化与匿名存档样例 | [tests](../../tests) |
-| 可选的图标、脸部和语音生成器 | [tools](../../tools) |
+一致性验证适用于同版复现。不同环境的编码器可能产生不同输出。若有差异，先核对依赖和内容，勿直接覆盖正式校验表。
 
-## 回归
+## 浏览器测试
+
+测试使用 Python Playwright 和 PATH 中的 `chromium`。测试在隔离的临时浏览器中进行。无需玩家档案，勿将私人备份放到仓库中。
+
+| 场景 | 命令 | 检查项 |
+| --- | --- | --- |
+| 构建产物 | `python tests/verify.py` | 两份 SHA-256、ZIP 文件列表与 HTML 字节 |
+| 断网启动 | `python tests/zip_launch.py` | 解压、离线内存路由、封面、大厅、大逃杀跳伞、返回与刷新 |
+| 六种玩法 | `python tests/modes.py` | 分别进入、射击、渲染、暂停、返回、检查残留对局。可追加单个模式名 |
+| 原首页旧档 | `python tests/save_upgrade.py` | Beta 2 读取匿名样例，同源切换新版、刷新、新环境导入，核对资产和进度 |
+| 历史兼容 | `python tests/test_upgrade_b15.py` | Beta 1 导出、当前版本导入、一次结算、刷新后防重。附加 `--density` 检查动态分辨率 |
+| 撤离专项 | `python tests/revision_ledger.py test-output/ledger path/to/old.html` | 需要空输出目录和旧版 HTML，覆盖采购、估值、练习与正式结算 |
+
+存档测试需要历史标签。浅克隆只获取对应的游戏对象即可。
 
 ```sh
-python tests/test_entry8.py
-python tests/test_game.py
-python tests/modes.py
-python tests/articulation.py
+git fetch --depth=1 --filter=blob:none origin tag skybreak-beta-1 tag skybreak-beta-2
+python tests/save_upgrade.py
 python tests/test_upgrade_b15.py
-python tests/compare.py
 ```
 
-- `test_file9.py` 在离线 Chromium 中通过内存路由加载解压版。`--local` 另测本地文件协议，部分托管浏览器会禁止它。
-- `modes.py` 检查六种模式的进出、开火以及军械库循环。可追加 `range` 等参数单测一个模式。
-- `test_upgrade_b15.py` 与 `compare.py` 分别从 `skybreak-beta-1`、`skybreak-beta-1-5` 标签读取旧游戏。浅克隆缺少基线时先执行 `git fetch origin tag skybreak-beta-1 tag skybreak-beta-1-5`。
-- `compare.py` 锁定经典换弹版的动作矩阵。以后有意修改动作时先记录新旧差异，再单独审核基准变化。
-- 旧阶段全部测试脚本与原始证据见[版本目录](../changelog/README.md)。历史脚本中的旧提交号和 `vector/` 路径只适用于原目录布局。请在独立副本中按对照表适配旧引用。
+撤离专项使用 `11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f` 的 `dist/Skybreak.html`。可在完整历史中导出为测试输入。输出目录每次请用新名称。
 
-开发时改 `src` 和 `assets`，用 `build.py` 重建。确认修改符合预期后再为新发行版执行 `(cd dist && sha256sum Skybreak.html Skybreak.zip > SHA256SUMS)`，提交前复验。不要用刚更新的校验值代替与旧版的比对。
+```sh
+mkdir -p test-output
+git show 11b3e82dbaeb763d2fe33b6a2c5fcf59daaf521f:dist/Skybreak.html > test-output/old.html
+python tests/revision_ledger.py test-output/ledger-01 test-output/old.html
+```
+
+`tests/zip_launch.py --local` 需要浏览器允许 `file://`。默认断网路由不验证本地文件访问策略。六模式采用固定步长，不用于帧率结论。自动化不覆盖所有实体设备。
+
+## 维护资料
+
+- [美术优化](../design/afterstorm/README.md) 保留原图、实机对照、精修意见和复核方式。
+- [历史资料](../archive/README.md) 依照当时提交检索。旧版任务书、脚本、全量日志、视频和测量原件均可追溯。
+- 新测试输出暂存 `test-output/`。关键信息包括候选提交、游戏摘要、环境、结果、失败和未测范围。

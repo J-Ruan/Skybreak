@@ -1,6 +1,0 @@
-trajectory [('closed', ['shot', 'doorway', 'impact', 'doorway'], None), ('open', ['gate', 'doorway', 'shot', 'doorway', 'pass', 'field'], None), ('glass', ['shot', 'field', 'break', 'doorway', 'through', 'doorway'], None), ('wood', ['shot', 'field', 'debris', 'field'], None), ('steel', ['shot', 'field', 'debris', 'field'], None)]
-Traceback (most recent call last):
-  File "/workspace/b6/tests/field6.py", line 224, in <module>
-    assert a[3]['power']<1 and 'through' in a[3]['summary'] and 'pass' not in a[4]['summary']
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

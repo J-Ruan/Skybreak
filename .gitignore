@@ -11,3 +11,12 @@ Thumbs.db
 *.mp4
 *.zip
 !dist/Skybreak.zip
+
+# Local captures, previous builds and personal exports
+/playwright-report/
+/test-results/
+/backups/
+/saves/
+/artifacts/
+/Skybreak*.html
+/skybreak*.json

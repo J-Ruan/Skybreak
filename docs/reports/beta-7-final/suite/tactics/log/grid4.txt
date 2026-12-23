@@ -1,9 +1,0 @@
-python tests/grid4.py /workspace/b7f-data/final/suite/tactics
-trace 41 24
-trace 43 48
-trace 73 72
-trace 79 96
-extra 211 24
-extra 269 48
-extra 307 72
-extra 383 96

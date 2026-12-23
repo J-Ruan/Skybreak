@@ -1,7 +1,0 @@
-mouse purchase 1 9706
-mouse split 1 9706
-Traceback (most recent call last):
-  File "/workspace/px/tests/experience_stock.py", line 41, in <module>
-    assert [x['n'] for x in pair['stock']]==[1,1]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

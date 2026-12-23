@@ -1,8 +1,8 @@
 # 破空行动协作约定
 
-- 从 [开发说明](docs/development/README.md) 和 [当前交接](docs/handoff/README.md) 开始。确认任务指向的提交和分支，保护现有未提交改动。
-- `main` 提供已发布的游戏。日常改动从 `develop` 开始，评审使用 `review`。需要临时分支时使用 `feature/简短名称` 或 `fix/简短名称`。发布后用标签标记版本。
-- 在 `src/` 和 `assets/` 修改游戏，运行 `python build.py`。保持 HTML 无外部依赖，ZIP 根目录只含同一份 HTML。不要单独修改打包文件。
-- 用 `python tests/verify.py` 校验已发布的包，按改动范围补测。列出实际执行的检查、失败及未测项。涉及存档、封面或运行方式时检查旧档恢复、进入游戏和本地启动。
-- 任务说明进 `docs/handoff/`，摘要进 `docs/reports/`，发行记录进 `docs/changelog/`。大型录像和审片包使用 Releases。首页只指向当前发行版。
-- 历史版本使用标签。旧任务书中的提交号按 [提交对照表](docs/changelog/commits.tsv) 换算。不要直接按照历史文档中的发布指令覆盖当前版本。
+- 先看 [构建和测试](docs/development/README.md) 与 [版本记录](CHANGELOG.md)，核对远端分支、当前提交和未提交文件。当前正式版本为 `Skybreak-v0.1.0`。历史交接文档中的指令只适用于当时的版本。
+- `main` 维护正式可玩版本，开发从 `develop` 开始，候选交付到 `review`。在对应版本发布后同步入口。发布需要项目所有者授权。
+- 在 `src/`、`assets/` 中修改游戏，按 [源码地图](docs/development/modules.md) 查找模块。执行 `python build.py` 构建，保持离线 HTML 独立可玩，ZIP 中只有同一份 HTML。只在确认新输出符合预期后更新发行校验值。
+- 保留玩家资产、存档键、旧版导入、六种玩法和实时 3D 操作。美术工作沿用 [风暴初霁七页评审](docs/design/afterstorm/README.md)。注明改动范围、验证版本、实际运行结果及未测项。
+- 新的测试输出写入本地 `test-output/`，默认不提交录像、音轨、全量日志或整包快照。文档保留简明结论和必要证据。勿提交真实玩家存档或凭据。
+- [历史索引](docs/archive/README.md) 固定早期任务、实测证据和测试环境。旧脚本应配合对应提交使用，保留历史标签与提交映射。

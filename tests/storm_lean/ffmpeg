@@ -1,3 +1,0 @@
-#!/bin/sh
-# Same formats, coefficients and audio samples. Bound worker count only.
-exec /usr/bin/ffmpeg -filter_threads 1 -filter_complex_threads 1 "$@"

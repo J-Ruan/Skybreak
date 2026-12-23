@@ -1,6 +1,0 @@
-python tests/test_entry8.py 
-Traceback (most recent call last):
-  File "/workspace/px/tests/test_entry8.py", line 31, in <module>
-    assert js("!front.inert&&state==='menu'&&!manifest.data.flight&&!modal.open&&manifest.data.book.serial===0&&manifest.data.coins===10000&&[...$$('#modes button')].map(b=>b.dataset.do.slice(5)).sort().join()==='classic,defuse,raid,range,royale,team'&&!document.pointerLockElement")
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

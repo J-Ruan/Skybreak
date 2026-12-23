@@ -1,6 +1,0 @@
-slot purchased 6813 2 
-slot refused 6813 2 同一部位已有装备，请先卸下
-确认调整
-slot corrected 6813 2 自带 1 件，估值 1300。阵亡、超时或退出可能丢失。 实扣保费 0。撤离可带回。
-确认带入并出发
-slot cancelled 6813 2 

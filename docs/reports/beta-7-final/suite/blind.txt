@@ -1,1 +1,0 @@
-python tests/blind6.py /workspace/b7f-data/final/suite/space6 /workspace/b7f-data/final/suite/blind

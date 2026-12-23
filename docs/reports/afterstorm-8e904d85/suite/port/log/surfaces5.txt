@@ -1,7 +1,0 @@
-python tests/surfaces5.py docs/reports/afterstorm/suite/port/weather 
-rays 34
-returned [12, [65, 12, 19, 122993839], 1, [30, 6, 7, 122993839], 0, 0, 0, False, False, 0]
-low 0
-low 2
-high 0
-high 2

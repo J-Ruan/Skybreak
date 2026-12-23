@@ -1,6 +1,0 @@
-rays 34
-returned [12, [65, 12, 19, 100238137], 1, [30, 6, 7, 100238137], 0, 0, 0, False, False, 0]
-low 0
-low 2
-high 0
-high 2

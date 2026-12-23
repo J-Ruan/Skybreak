@@ -1,8 +1,0 @@
-landing play 0 0  合约生效，查看撤离点。 ['C 雷达站  /  切断通讯    M 地图', 'T  连发    ·    Tab  背包    K  治疗']
-search play 7.08 0   ['C 雷达站  /  切断通讯    M 地图', 'T  连发    ·    Tab  背包    K  治疗', '按住 F   搜索 · 补给箱']
-bag play 14.08 1   ['C 雷达站  /  切断通讯    M 地图', 'T  连发    ·    Tab  背包    K  治疗']
-Traceback (most recent call last):
-  File "/workspace/pxdata/next/tests/experience_coach.py", line 44, in <module>
-    x=snap('bag');assert '按 B' in x['trigger'] and x['trigger'] in x['lines']
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

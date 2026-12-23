@@ -1,7 +1,0 @@
-boundary 0
-sidearm 0
-closing 1
-doors 0
-stress 0
-edges 1
-mix 0

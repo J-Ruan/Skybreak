@@ -1,6 +1,0 @@
-pause 7
-fire 14
-aim 21
-reload 28
-use 35
-skill 42

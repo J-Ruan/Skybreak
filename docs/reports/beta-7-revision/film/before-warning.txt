@@ -1,9 +1,0 @@
-Mon Dec 21 01:50:06 UTC 2026
-python tests/warning7r.py test-output/rev/final/film/before-warning test-output/rev/Skybreak.html
-{'capture': True, 'still': True, 'warning': False, 'move': True, 'fire': True, 'cancel': True}
-Traceback (most recent call last):
-  File "/workspace/b7r/tests/warning7r.py", line 60, in <module>
-    save();print(checks);assert all(checks.values())
-                                ^^^^^^^^^^^^^^^^^^^^
-AssertionError
-Mon Dec 21 01:50:33 UTC 2026

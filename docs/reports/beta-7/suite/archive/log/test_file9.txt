@@ -1,5 +1,0 @@
-python tests/test_file9.py
-offline origin https://package.test/
-file intro → base ['黑潮撤离', '团队竞技', '训练靶场', '经典五波', '爆破模式', '大逃杀']
-jump [19.540000000000255, 2, [-48.810000000004266, 76.8699999999986, -13.354721166366133]]
-PASS extracted ZIP, offline, native frames, menu, refresh

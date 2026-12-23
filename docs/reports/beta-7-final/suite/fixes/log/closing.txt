@@ -1,8 +1,0 @@
-python tests/closing5.py /workspace/b7f-data/final/suite/fixes/closing
-Traceback (most recent call last):
-  File "/workspace/b7f/tests/closing5.py", line 28, in <module>
-    press(True,touch)
-  File "/workspace/b7f/tests/closing5.py", line 21, in press
-    cdp.send('Input.dispatchTouchEvent',dict(type='touchStart' if down else 'touchEnd',touchPoints=[{'x':b['x']+b['width']/2,'y':b['y']+b['height']/2}] if down else []))
-                                                                                                         ~^^^^^
-TypeError: 'NoneType' object is not subscriptable

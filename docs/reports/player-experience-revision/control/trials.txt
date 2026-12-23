@@ -1,8 +1,0 @@
-builds 0
-pixel 0
-before-boot 0
-after-boot 0
-cold-response 0
-voice 0
-channels 0
-channels-reverse 0

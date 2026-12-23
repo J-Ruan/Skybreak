@@ -1,4 +1,0 @@
-screens7 1
-test_game 0
-dist/Skybreak.html: OK
-dist/Skybreak.zip: OK

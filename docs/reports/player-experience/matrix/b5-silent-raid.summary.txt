@@ -1,6 +1,0 @@
-Exceeds budget: raid
-7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4 | 3b050e2ac7943080c95b651c17612f3a9b168f2b551603e7144ca445d0096daf
-raid-0 119.25 143.1 114.3 176.7 first play delta None
-raid-1 119.85 139.4 117.05000000000001 159.4 first play delta None
-raid-2 119.4 144.5 113.30000000000001 150 first play delta None
-raid 3 -4.15% 14.35% FAIL

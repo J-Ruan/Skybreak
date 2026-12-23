@@ -1,1 +1,0 @@
-special [('r', ['shot', 'street'], None), ('v', ['shot', 'street'], None), ('g', ['shot', 'street'], None), ('u', ['projectile', 'street'], None), ('x', ['projectile', 'street'], None), ('r', ['radio', 'raid', 'shot', 'doorway'], None)]

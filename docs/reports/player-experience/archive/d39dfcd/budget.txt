@@ -1,3 +1,0 @@
-HTML c46ac4a6982f7fef27bf80b3c6be45724b2a876e2d97f23abdece213041ede10
-over budget 7 [('b5-on-extra', 'opening'), ('b6-silent', 'defuse'), ('b6-silent', 'range'), ('switch', 'opening'), ('switch', 'raid'), ('switch', 'town'), ('switch-check', 'raid')]
-40 groups, 240 distinct series

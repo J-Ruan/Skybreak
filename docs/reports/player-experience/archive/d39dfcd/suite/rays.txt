@@ -1,5 +1,0 @@
-python tests/rays6.py docs/reports/player-experience/suite/rays 
-royale 1500 {'null': 1009, 'steel': 3, 'concrete': 479, 'wood': 2, 'floor': 2, 'shutter': 4, 'car': 1} [45064, 21239] 0
-raid 1500 {'null': 780, 'concrete': 489, 'floor': 67, 'steel': 136, 'armor': 11, 'glass': 10, 'car': 4, 'wood': 3} [17039, 9276] 0
-defuse 1500 {'concrete': 505, 'null': 980, 'floor': 5, 'shutter': 3, 'glass': 4, 'steel': 3} [19334, 10294] 0
-range 1500 {'null': 1280, 'steel': 212, 'floor': 8} [22718, 4491] 0

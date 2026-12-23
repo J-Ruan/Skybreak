@@ -1,8 +1,0 @@
-town before 506076 1947
-town after 773276 2176
-town identical images and player state 150
-town fewer or equal bytes and calls False
-royale before 1908880 1328
-royale after 1930704 1393
-royale identical images and player state 150
-royale fewer or equal bytes and calls False

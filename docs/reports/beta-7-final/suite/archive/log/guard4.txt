@@ -1,2 +1,0 @@
-python tests/guard4.py /workspace/b7f-data/final/suite/archive/guard4.json
-PASS all reload stages, restart and gun cues

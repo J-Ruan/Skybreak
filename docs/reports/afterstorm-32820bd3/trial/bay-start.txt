@@ -1,2 +1,0 @@
-0 old enter→hit 2715.2 start→DOM 225.1
-0 new enter→hit 2275.2 start→DOM 715.6

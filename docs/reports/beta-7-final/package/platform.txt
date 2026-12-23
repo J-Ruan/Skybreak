@@ -1,9 +1,0 @@
-Mon Dec 21 09:47:38 UTC 2026
-Linux 6.18.64 x86_64
-Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
-ls: cannot access '/dev/dri': No such file or directory
-ls: cannot access '/dev/snd': No such file or directory
-ls: cannot access '/dev/input': No such file or directory
-PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
-NAME="Debian GNU/Linux"
-VERSION_ID="13"

@@ -1,5 +1,0 @@
-Tue Dec 22 20:41:12 UTC 2026
-python docs/handoff/beta-6/doors.py --out docs/reports/afterstorm/ui/doors.json 
-occupied False opened 24 / 24
-occupied True opened 24 / 24
-Tue Dec 22 20:41:23 UTC 2026

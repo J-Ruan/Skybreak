@@ -1,4 +1,0 @@
-dist/Skybreak.html: OK
-/workspace/pxr/measure/b4.html: OK
-/workspace/pxr/measure/b5.html: OK
-/workspace/pxr/measure/b6.html: OK

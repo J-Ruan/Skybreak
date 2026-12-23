@@ -1,6 +1,0 @@
-python tests/experience_legacy.py feedback_edges 
-Without WebGL2 WebGL 1.0 (OpenGL ES 2.0 Chromium)
-PASS storage reachable
-PASS low health [22, 1.5707963267948966]
-PASS mouse
-PASS no repeat on pause/resume

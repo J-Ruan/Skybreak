@@ -1,9 +1,0 @@
-Mon Dec 21 01:40:33 UTC 2026
-python docs/handoff/beta-7/priority.py test-output/rev/final/ui/priority.json --check
-unavailable 最后五秒！ -> 最后五秒！ 1
-normal 最后五秒！ -> 最后五秒！ 1
-voiceOff 最后五秒！ -> 最后五秒！ 1
-muted 最后五秒！ -> 最后五秒！ 1
-notifyOff 最后五秒！ -> 最后五秒！ 1
-switchOff 最后五秒！ -> 最后五秒！ 0
-Mon Dec 21 01:40:58 UTC 2026

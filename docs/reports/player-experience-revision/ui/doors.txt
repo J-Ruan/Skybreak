@@ -1,5 +1,0 @@
-Tue Dec 22 07:41:48 UTC 2026
-python docs/handoff/beta-6/doors.py --out docs/reports/player-experience-revision/ui/doors.json 
-occupied False opened 24 / 24
-occupied True opened 24 / 24
-Tue Dec 22 07:42:01 UTC 2026

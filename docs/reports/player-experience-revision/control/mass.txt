@@ -1,8 +1,0 @@
-mass purchased 100 11 
-mass refused 100 11 超出 40 kg，请减重 3.75 kg
-确认调整
-mass still-heavy 100 11 超出 40 kg，请减重 1.20 kg
-确认调整
-mass corrected 100 11 自带 9 件，估值 6750。阵亡、超时或退出可能丢失。 实扣保费 0。撤离可带回。
-确认带入并出发
-mass cancelled 100 11 

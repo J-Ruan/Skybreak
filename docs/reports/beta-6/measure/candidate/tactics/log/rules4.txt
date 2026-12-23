@@ -1,9 +1,0 @@
-python tests/rules4.py test-output/b6/full/tactics
-PASS deadlines
-PASS handoff
-PASS player
-PASS lastWindow
-PASS orders
-PASS routes
-PASS occlusion
-PASS hiddenPair

@@ -1,9 +1,0 @@
-PASS release hashes and offline archive
-HTML 58251b3b04e4cc555f73f69582efe7018e74a754aebd61f356a2d84e49136118
-over budget 7 [('b5-on-extra', 'opening'), ('b5-silent', 'defuse'), ('b6-on', 'raid'), ('b6-silent', 'bridge'), ('b6-silent', 'royale'), ('switch', 'town'), ('switch-extra', 'opening')]
-original/before {'default': True, 'custom': False, 'editor': False, 'ammo': False, 'fire': True, 'start': False, 'noPageErrors': True}
-patch/probe2 {'default': True, 'custom': True, 'editor': True, 'ammo': True, 'fire': True, 'start': True, 'noPageErrors': True}
-smoke/probe {'default': True, 'custom': True, 'editor': True, 'ammo': True, 'fire': True, 'start': True, 'noPageErrors': True}
-beta-7 {'通过': 63, '失败': 3, '待补验': 8}
-beta-7-revision {'通过': 17, '待补验': 7, '失败': 4}
-Budget exit 1 | file and evidence integrity checked. No game replay.

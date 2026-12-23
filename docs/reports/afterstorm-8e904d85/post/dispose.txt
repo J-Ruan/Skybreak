@@ -1,2 +1,0 @@
-1 {'mode': 'team', 't': 18557, 'clock': 6.681541950113378, 'assets': [10000, 0, 0], 'game': False, 'live': True, 'state': 'menu', 'panel': '', 'held': 0, 'open': False, 'errors': 0, 'info': {'geometries': 76, 'textures': 25}, 'programs': 18, 'dom': 395, 'memory': {'usedSize': 17216872, 'totalSize': 18341888, 'embedderHeapUsedSize': 5043776, 'backingStorageSize': 58731634}, 'counters': {'documents': 1, 'nodes': 931, 'jsEventListeners': 276}, 'dialogs': 0}
-evidence {'reachable': [], 'marked': 0} [None, None, None, None, None, None, None, None, None, None, None, None]

@@ -1,6 +1,0 @@
-python tests/bounds5.py /workspace/b7f-data/final/suite/maps/bounds
-blind {'a': {'plan': [[-244, 0, -56], [10, 0, 78], [-198, 0, -18], [34, 0, 96], [272, 0, 56], [40, 0, 48], [106, 0, 26], [18, 0, 98], [106, 0, 80], [32, 0
-mutual [{'seed': 73, 'cross': False, 'wall': False, 'kept': True, 'one': True, 'two': False, 'ahead': 'area0/room0/L1/0', 'behind': 'area0/room0/L1/1', 're
-car [{'weather': 0, 'mid': [198.3538199999996, 12], 'locked': True, 'hp': 135, 'end': 137.45619119999753, 'foot': {'x': 124.06671647417248, 'y': 0, 'z':
-evidence {'start': '银线救援 L1', 'full': '背包已满 · 可直接交换', 'owned': True, 'success': True, 'exit': 'A 货运通道 L1', 'drop': True, 'found': '银线救援 L1', 'left': False, '
-ledger [{'why': '撤离成功', 'before': [2, 10000, 60, 0, 0, False, 0], 'at': [3, 9790, 59, 0, 0, True, 0], 'after': [4, 9790, 60, 2, 0, False, 1], 'repeat': [4,

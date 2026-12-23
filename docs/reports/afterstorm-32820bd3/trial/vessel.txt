@@ -1,5 +1,0 @@
-bridge 0 before
-bridge Skybreak.html 111.35 184.1 0.33416666666666667 104 [0, 6, 1744, 183, 18]
-bridge 0 after
-bridge Skybreak.html 111.95 152.2 0.3491666666666667 104 [0, 6, 1744, 183, 18]
-bridge 150 trajectories, 20 hashes, different frames []

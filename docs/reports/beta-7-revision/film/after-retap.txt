@@ -1,8 +1,0 @@
-cover [1797818423112, 'menu', '', 'raid', None, None, None, ''] 23
-#enterGame [1797818429035, 'menu', '', 'raid', None, None, None, ''] 54
-base [1797818431447, 'menu', '', 'raid', None, None, None, ''] 62
-[data-do="mode-classic"] [1797818435567, 'menu', '', 'classic', None, None, 0.872, ''] 80
-first-view [1797818436988, 'menu', '', 'classic', None, None, 2.2266666666666666, ''] 85
-tap0 [1797818442128, 'play', '', 'classic', 'classic', 0, 7.266666666666667, ''] 99
-result0 [1797818443894, 'play', '', 'classic', 'classic', 0, 9, ''] 106
-launch [1797818445097, 'play', '', 'classic', 'classic', 0, 10.173333333333334, ''] 112

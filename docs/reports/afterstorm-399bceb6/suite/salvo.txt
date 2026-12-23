@@ -1,4 +1,0 @@
-python tests/salvo6.py docs/reports/afterstorm/suite/salvo 
-player 216 102 {'worklet': False, 'dispatched': 0, 'state': 'closed', 'clock': 222.20266666666666, 'live': 0, 'peak': 40, 'paths': 1, 'life': {'created': 1179, 'ended': 1179, 'retired': 0, 'cut': 0, 'panSaved': 608, 'queries': 0}, 'cache': 0, 'queued': 0, 'radio': None, 'skipped': {}, 'pending': 0, 'buffers': 111}
-friend 189 99 {'worklet': False, 'dispatched': 0, 'state': 'closed', 'clock': 215.904, 'live': 0, 'peak': 14, 'paths': 1, 'life': {'created': 828, 'ended': 828, 'retired': 0, 'cut': 0, 'panSaved': 0, 'queries': 189}, 'cache': 0, 'queued': 0, 'radio': None, 'skipped': {}, 'pending': 0, 'buffers': 111}
-enemy 189 99 {'worklet': False, 'dispatched': 0, 'state': 'closed', 'clock': 215.904, 'live': 0, 'peak': 14, 'paths': 1, 'life': {'created': 828, 'ended': 828, 'retired': 0, 'cut': 0, 'panSaved': 0, 'queries': 189}, 'cache': 0, 'queued': 0, 'radio': None, 'skipped': {}, 'pending': 0, 'buffers': 111}

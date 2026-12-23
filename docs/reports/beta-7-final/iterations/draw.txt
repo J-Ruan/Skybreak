@@ -1,6 +1,0 @@
-opening 204 148432
-bridge 101 46134
-raid 138 103446
-town 85 71134
-defuse 143 74952
-royale 74 78556

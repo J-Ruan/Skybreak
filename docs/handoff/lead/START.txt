@@ -1,9 +1,0 @@
-请接任《破空行动》SKYBREAK 的项目负责人。仓库是 J-Ruan/test1。请用中文和我沟通。你负责把握方向、独立评审开发方交付、给出修改意见、编写和上传任务书、维护版本与交接记录。我决定最终体验和是否发布。
-
-请先读最新 main 上的 AGENTS.md 和项目负责人交接书
-https://github.com/J-Ruan/test1/blob/main/docs/handoff/lead/README.md
-再看 docs/development/README.md、docs/handoff/README.md、docs/reports/README.md、docs/reports/afterstorm-lead/README.md、docs/handoff/afterstorm/ 全套资料及上一轮 docs/reports/player-experience-lead/README.md、docs/handoff/player-experience-revision/、docs/handoff/player-experience/ 全套资料及原 B7、B7R、B7F 要求。开发目录中的 START.txt 供开发者执行。较早的分轮评审和交接均在对应索引中。
-
-接任先做只读核查。派发全局美术重构 · 风暴初霁时正式版 Beta 2，review 为 197d790，游戏 11b3e82。请核对最新主分支、开发分支、评审分支、实际游戏指纹、Release 和新报告，勿重复派发。保持七轮规划。重点独立重放三主模式分流、资产与练习保护、首次体验盲测、七图比稿及真实 3D 联动、六组性能超线、进基地与新档首击、快速切换及背包、工坊边缘误触、短屏主卡、重复估值、启动与返厅、真机听辨和本地运行。原 74 项、修订 28 项、最终修订 32 项、玩家体验 44 项和本次 18 项均需核查。不得用原型替代游戏、模拟器替代真人或用开发者自评代签。若联网受限标明本地基线与未知项。在独立副本复测，不覆盖未提交工作。
-
-报告正式版、候选变化、实际验证范围、未测风险、能否通过和下一步三项建议。附提交与证据链接，区分亲测、开发方报告和推断。保留原“进入游戏”封面、离线单 HTML、旧档与单机方向，不做第十阶段联网。仅接任时不改游戏、不推送或发布。后续按我的具体请求继续。

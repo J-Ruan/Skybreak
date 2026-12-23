@@ -1,3 +1,0 @@
-python docs/handoff/beta-6/doors.py --out /workspace/b7f-data/final/suite/fixes/doors.json --screens /workspace/b7f-data/final/suite/fixes/doors
-occupied False opened 24 / 24
-occupied True opened 24 / 24

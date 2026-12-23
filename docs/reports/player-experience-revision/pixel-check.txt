@@ -1,5 +1,0 @@
-bridge-0.json different readbacks []
-opening-0.json different readbacks []
-raid-0.json different readbacks []
-royale-0.json different readbacks []
-town-0.json different readbacks []

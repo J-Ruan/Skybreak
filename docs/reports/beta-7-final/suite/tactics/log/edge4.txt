@@ -1,8 +1,0 @@
-python tests/edge4.py /workspace/b7f-data/final/suite/tactics
-PASS cue
-PASS drop
-PASS expiry
-PASS budget
-PASS visibility
-PASS paths
-[[39, 8, 8, 0, 0, 0, 23089060], [54, 8, 14, 0, 0, 0, 23279832], [54, 8, 14, 0, 0, 0, 23361696], [54, 8, 14, 0, 0, 0, 23422008], [54, 8, 14, 0, 0, 0, 23548548], [54, 8, 14, 0, 0, 0, 23641192], [54, 8, 14, 0, 0, 0, 23668536], [54, 8, 14, 0, 0, 0, 23682212]]

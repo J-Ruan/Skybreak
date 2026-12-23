@@ -1,8 +1,0 @@
-python tests/edge4.py docs/reports/player-experience/suite/tactics 
-PASS cue
-PASS drop
-PASS expiry
-PASS budget
-PASS visibility
-PASS paths
-[[39, 8, 8, 0, 0, 0, 23259664], [54, 8, 14, 0, 0, 0, 23436748], [54, 8, 14, 0, 0, 0, 23537692], [54, 8, 14, 0, 0, 0, 23603556], [54, 8, 14, 0, 0, 0, 23737256], [54, 8, 14, 0, 0, 0, 23830532], [54, 8, 14, 0, 0, 0, 23873216], [54, 8, 14, 0, 0, 0, 23872388]]

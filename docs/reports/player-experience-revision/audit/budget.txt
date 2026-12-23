@@ -1,5 +1,0 @@
-HTML 8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6
-over budget 6 [('b6-silent-extra', 'bridge'), ('b6-silent-extra', 'town'), ('switch', 'opening'), ('switch-check', 'raid'), ('switch-check', 'town'), ('switch-extra', 'opening')]
-38 groups, 228 distinct series
-38 groups 114 pairs 228 unique sequences
-over budget 6 ['b6-silent-extra/bridge', 'b6-silent-extra/town', 'switch/opening', 'switch-check/raid', 'switch-check/town', 'switch-extra/opening']

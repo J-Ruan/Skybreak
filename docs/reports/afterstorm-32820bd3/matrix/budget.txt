@@ -1,3 +1,0 @@
-HTML dc87473d5cf92d5306682e7f6fc9800aac515f6547d62a14d2983afdee57c3e0
-over budget 4 [('b5-silent', 'defuse'), ('b5-silent', 'range'), ('b6-silent', 'range'), ('b6-silent-extra', 'range')]
-missing or invalid [('b6-on', 'opening', 'need exactly -0,-1,-2'), ('b6-on', 'raid', 'need exactly -0,-1,-2'), ('b6-on', 'town', 'need exactly -0,-1,-2'), ('debt-check', 'opening', 'need exactly -0,-1,-2'), ('switch', 'opening', 'need exactly -0,-1,-2'), ('switch', 'raid', 'need exactly -0,-1,-2'), ('switch', 'town', 'need exactly -0,-1,-2'), ('switch-check', 'raid', 'need exactly -0,-1,-2'), ('switch-check', 'town', 'need exactly -0,-1,-2')]

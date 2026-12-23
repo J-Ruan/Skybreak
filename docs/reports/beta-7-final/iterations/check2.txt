@@ -1,7 +1,0 @@
-scanned classic walk 30
-scanned range walk 60
-scanned defuse walk 90
-scanned royale air 120
-scanned royale walk 150
-scanned royale drive 180
-scanned royale observe 210

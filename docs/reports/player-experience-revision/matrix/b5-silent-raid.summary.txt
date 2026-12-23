@@ -1,5 +1,0 @@
-7df8138ba20c4332a9e4d2c2e4f6d32e9f60d8d0b18d0fa0139e0fa3fc8400e4 | 8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6
-raid-0 122.75 158.4 113.7 132.8 first play delta None
-raid-1 123.95 252.8 115.8 138.7 first play delta None
-raid-2 125.65 171.2 130.75 275.1 first play delta None
-raid 3 -6.58% -16.16% PASS

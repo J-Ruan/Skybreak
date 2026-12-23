@@ -1,4 +1,0 @@
-bridge 0 before
-bridge b6.html 111.0 166.7 0.47 104 [0, 6, 1744, 183, 18]
-bridge 0 after
-bridge Skybreak.html 112.25 157.9 0.46166666666666667 104 [0, 6, 1744, 183, 18]

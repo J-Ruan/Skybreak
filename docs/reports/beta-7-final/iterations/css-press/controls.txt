@@ -1,7 +1,0 @@
-pause 7
-fire 14
-Traceback (most recent call last):
-  File "/workspace/b7f/tests/controls7f.py", line 61, in <module>
-    if selector in ('fire','aim','reload','use'):assert b['pressed'] and b['shadow']!=a['shadow'] or (key=='aim' and a['zoom'])
-                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

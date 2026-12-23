@@ -1,1 +1,0 @@
-INVALID: [Errno 2] No such file or directory: 'docs/reports/player-experience/blind.csv'

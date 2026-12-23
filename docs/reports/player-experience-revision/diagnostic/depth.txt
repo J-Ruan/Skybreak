@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/pxr/work/tests/revision_pixels.py", line 10, in <module>
-    edit('range(int(extra),3)','range(1)')
-  File "/workspace/pxr/work/tests/revision_pixels.py", line 8, in edit
-    assert src.count(old)==1,old
-           ^^^^^^^^^^^^^^^^^
-AssertionError: range(int(extra),3)

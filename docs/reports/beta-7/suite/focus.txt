@@ -1,3 +1,0 @@
-python tests/focus6.py test-output/b7/suite/focus
-[(0, 'play', 10, 'hold', 0.685632), (1, 'paused', 0, None, 0.0), (2, 'paused', 0, None, 0.0), (3, 'play', 0, None, 0.0), (4, 'play', 0, None, 0.0), (5, 'play', 10, None, 0.090844), (6, 'paused', 0, None, 0.0), (7, 'paused', 0, None, 0.0), (8, 'paused', 0, None, 0.0), (9, 'paused', 0, None, 0.0), (10, 'play', 0, None, 0.0), (11, 'play', 0, None, 0.0), (12, 'play', 5, None, 0.164044), (13, 'menu', 0, None, 0.0), (14, 'menu', 0, None, 0.0), (15, 'menu', 0, None, 0.0), (16, 'menu', 0, None, 0.0), (17, 'menu', 0, None, 0.0)]
-[(0.01, 0.2, 0.203), (0.07, 0.2, 0.263), (0.12999999999999998, 1.2, 1.2029999999999998), (0.19000000000000003, 1.2, 1.263), (0.25000000000000006, 2.6, 2.603)]

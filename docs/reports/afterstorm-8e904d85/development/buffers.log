@@ -1,7 +1,0 @@
-0 [('apron', 121.5, 7, 58994), ('晴', 175.9, 1, 127116), ('夜间雷暴', 405.9, 2, 127604), ('浓雾', 210.5, 1, 127116)]
-1 [('apron', 119.7, 7, 58994), ('晴', 81.8, 1, 127116), ('夜间雷暴', 82.2, 2, 127604), ('浓雾', 93.8, 1, 127116)]
-Traceback (most recent call last):
-  File "/workspace/storm-handoff/repair/tests/afterstorm_buffers.py", line 45, in <module>
-    assert p['checked']==q['checked'],p['name']
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: apron

@@ -1,4 +1,0 @@
-Mon Dec 21 01:54:37 UTC 2026
-python tests/timeline7.py test-output/rev/final/film/after-classic
-test-output/rev/final/film/after-classic 102 20.56584405899048 11.21659231185913 20.850177450180052
-Mon Dec 21 01:54:38 UTC 2026

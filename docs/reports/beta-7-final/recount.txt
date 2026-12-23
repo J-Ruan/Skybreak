@@ -1,2 +1,0 @@
-38 groups 114 pairs 228 unique sequences
-over budget 5 ['b6-silent-extra/royale', 'switch/raid', 'switch/town', 'switch-check/town', 'switch-extra/opening']

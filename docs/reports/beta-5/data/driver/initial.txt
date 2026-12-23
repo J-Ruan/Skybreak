@@ -1,8 +1,0 @@
-royale before 28443896 1500
-royale after 27197224 1516
-royale identical images and player state 150
-Traceback (most recent call last):
-  File "/workspace/b5/test-output/trial-pipeline/active5.py", line 49, in <module>
-    assert b['bytes']<=a['bytes'] and b['calls']<=a['calls']
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

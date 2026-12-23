@@ -1,9 +1,0 @@
-320-armory 4 ['arms', 'intel', 'forge', 'rackBack']
-568-armory 4 ['arms', 'intel', 'forge', 'rackBack']
-844-armory 4 ['arms', 'intel', 'forge', 'rackBack']
-issues 12
-Traceback (most recent call last):
-  File "/workspace/b7/tests/screens7.py", line 99, in <module>
-    assert not miss,miss
-           ^^^^^^^^
-AssertionError: 12

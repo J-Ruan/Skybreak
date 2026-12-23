@@ -1,4 +1,0 @@
-dist/Skybreak.html: OK
-/workspace/storm/ref/b4.html: OK
-/workspace/storm/ref/b5.html: OK
-/workspace/storm/ref/b6.html: OK

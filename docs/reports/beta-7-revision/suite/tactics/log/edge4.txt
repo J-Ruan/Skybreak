@@ -1,8 +1,0 @@
-python tests/edge4.py test-output/rev/final/suite/tactics
-PASS cue
-PASS drop
-PASS expiry
-PASS budget
-PASS visibility
-PASS paths
-[[39, 8, 8, 0, 0, 0, 22892144], [54, 8, 14, 0, 0, 0, 23086512], [54, 8, 14, 0, 0, 0, 23176824], [54, 8, 14, 0, 0, 0, 23241188], [54, 8, 14, 0, 0, 0, 23360024], [54, 8, 14, 0, 0, 0, 23451236], [54, 8, 14, 0, 0, 0, 23482704], [54, 8, 14, 0, 0, 0, 23507648]]

@@ -1,2 +1,0 @@
-False [('fresh', 'glass', 1.675, 3.486), ('revisit', None, 3.4, 3.408), ('sill', 'glass', 1.59, 1.59), ('crest', 'steel', 11.809, 11.803), ('step 0.39', None, 5.467, 5.536), ('step 0.4', None, 5.463, 5.536), ('step 0.41', None, 5.459, 5.536)]
-True [('fresh', 'glass', 1.675, 3.486), ('revisit', None, 3.4, 3.408), ('sill', 'glass', 1.59, 1.59), ('crest', 'steel', 3.71, 3.706), ('step 0.39', None, 5.467, 5.54), ('step 0.4', None, 5.463, 5.54), ('step 0.41', None, 5.459, 5.54)]

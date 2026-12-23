@@ -1,4 +1,0 @@
-opening before 10646624 2598
-opening after 2193352 2598
-opening identical images and player state 150
-opening fewer or equal bytes and calls True

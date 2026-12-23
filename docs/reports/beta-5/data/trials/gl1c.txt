@@ -1,8 +1,0 @@
-royale ['WebGL 1.0 (OpenGL ES 2.0 Chromium)', 0, False, 'play', 85]
-raid ['WebGL 1.0 (OpenGL ES 2.0 Chromium)', 1282, False, 'play', 16]
-["THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:137: 'GL_OES_standard_derivatives' : extension is disabled\nERROR: 0:137: 'GL_OES_standard_derivatives' : extension is disabled\nERROR: 0:137: 'GL_OES_standard_derivatives' : extension is disabled\nERROR: 0:137: 'GL_OES_standard_derivatives' : extension is disabled\nERROR: 0:139: 'GL_OES_standard_derivatives' : extension is disabled\nERROR: 0:140: 'GL_OES_standard_derivatives' : extension is disabled\nERROR: 0:143: 'GL_EXT_shader_texture_lod' : extension is disabled\nERROR: 0:144: 'GL_EXT_shader_texture_lod' : extension is disabled\nERROR: 0:145: 'GL_EXT_shader_texture_lod' : extension is disabled\nERROR: 0:145: 'GL_EXT_shader_texture_lod' : extension is disabled\n\n  132:       uniform bool useMirror;\n  133:       void main(){\n  134:         vec3 ray=wp-cameraPosition;float d=length(ray);ray/=d;\n  135:         vec2 q=wp.xz;\n  136:         vec2 uvDeck=.5+vec2(q.x,-q.y)/54.;\n> 137:         vec2 dx=dFdx(uvDeck),dy=dFdy(uvDeck),cx=dFdx(tex),cy=dFdy(tex);\n  138:        "]
-Traceback (most recent call last):
-  File "/workspace/b5/tests/fallback5.py", line 26, in <module>
-    assert 'WebGL 1.0' in row[0] and row[1:4]==[0,False,'play'] and row[4]>0
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

@@ -1,1 +1,0 @@
-royale [32, 2, True, True, 0.9, 431533750, None]

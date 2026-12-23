@@ -1,2 +1,0 @@
-python tests/feedback_wall.py
-PASS [[False, '坠落受伤  −20'], [True, '坠落  ·  受伤']] [48, 0, 0, 0, 0]

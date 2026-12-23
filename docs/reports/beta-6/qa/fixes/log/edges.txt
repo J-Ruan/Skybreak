@@ -1,2 +1,0 @@
-python tests/edges6.py test-output/b6/revised/fixes/edges
-PASS gate, selection, held input, blockers, equipment, burden, motion, rain and shutter snapshots

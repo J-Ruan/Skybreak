@@ -1,9 +1,0 @@
-before-1920x1080 seconds 73.4 shot counter 5 peak 4634
-after-1920x1080 seconds 49.2 shot counter 5 peak 6250
-before-844x390 seconds 90.1 shot counter 3 peak 6228
-after-844x390 seconds 43.2 shot counter 9 peak 14689
-before-568x320 seconds 40.65 shot counter 13 peak 17647
-after-568x320 seconds 31.35 shot counter 9 peak 14417
-before-320x568 seconds 35.35 shot counter 15 peak 20709
-after-320x568 seconds 33.9 shot counter 11 peak 15405
-decode 0

@@ -1,6 +1,0 @@
-{'before': [10000, 0, 0, 0, 0], 'runs': [[False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True], [False, False, True]], 'after': [10000, 0, 0, 0, 0], 'held': False, 'html': 'bde134ab690f39a8664dd35964a6c3444ab67ee334651515de58104602931aa9'}
-Traceback (most recent call last):
-  File "/workspace/b7r/tests/lease7r.py", line 26, in <module>
-    assert all(all(r)for r in results['runs'])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/b5/tests/contact5.py", line 42, in <module>
-    assert pair[0]['before']['shot'] and pair[0]['items']!=pair[1]['items'] and pair[0]['before']==pair[1]['before'],seed
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 73

@@ -1,8 +1,0 @@
-python tests/experience_legacy.py test_entry8 
-PASS 1366 768 Enter cover ms 5733.69999999553 entry to live ms 5902.60000000149
-PASS 390 844 tap cover ms 2551.60000000149 entry to live ms 5510.79999999702
-PASS 844 390 double cover ms 2483.2000000029802 entry to live ms 6416.19999999553
-PASS 1600 900 Space cover ms 2724.4000000059605 entry to live ms 8099.19999999553
-['PASS duplicate real previous day & quota failure', 2]
-['PASS double tab, retry, restore x2', 10100, 150]
-PASS in-flight recovery after entry only, two reloads

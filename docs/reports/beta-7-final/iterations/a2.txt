@@ -1,8 +1,0 @@
-example [55, 0, 20, 20, 20, 20]
-drag 0
-saved {'landscape': {'hand': 'left', 'size': 1.15, 'alpha': 0.63, 'positions': {}, 'overrides': {'use': 1, 'fire': 0.63}}}
-Traceback (most recent call last):
-  File "/workspace/b7f/tests/fade7f.py", line 60, in <module>
-    assert expect['landscape']['alpha']==.63 and expect['landscape']['overrides']=={'use':1}
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

@@ -1,9 +1,0 @@
-[in#0/f32le @ 0x55de256e5100] pthread_create() failed: Resource temporarily unavailable
-Traceback (most recent call last):
-  File "/workspace/storm/work/tests/output6.py", line 69, in <module>
-    save(out/'live',data,a)
-  File "/workspace/storm/work/tests/listen6.py", line 68, in save
-    subprocess.run(['ffmpeg','-v','error','-nostdin','-f','f32le','-ar',str(data['hz']),'-ac','2','-i','pipe:0','-c:a','flac','-sample_fmt','s32',str(path.with_suffix('.flac'))],input=samples.astype('<f4').tobytes(),check=True)
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['ffmpeg', '-v', 'error', '-nostdin', '-f', 'f32le', '-ar', '48000', '-ac', '2', '-i', 'pipe:0', '-c:a', 'flac', '-sample_fmt', 's32', 'docs/reports/afterstorm/repair/output/live.flac']' returned non-zero exit status 245.

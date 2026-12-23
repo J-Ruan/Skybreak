@@ -1,9 +1,0 @@
-Mon Dec 21 11:06:40 UTC 2026
-python tests/train7.py /workspace/b7f-data/final/ui/train 
-0 0 defuse ['play', 'range', 1, False] changed []
-0 1 defuse ['play', 'range', 1, False] changed []
-0 2 defuse ['play', 'range', 1, False] changed []
-1 0 defuse ['play', 'range', 1, False] changed []
-1 1 defuse ['play', 'range', 1, False] changed []
-1 2 defuse ['play', 'range', 1, False] changed []
-Mon Dec 21 11:07:21 UTC 2026

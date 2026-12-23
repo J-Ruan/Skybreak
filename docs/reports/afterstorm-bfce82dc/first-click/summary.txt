@@ -1,4 +1,0 @@
-enter→hit 3440.1 → 2510.1 ms 
-start→DOM 587.0 → 170.8 ms 
-enter→DOM 6661.7 → 4533.1 ms 
-start→ready 2742.9 → 387.5 ms 

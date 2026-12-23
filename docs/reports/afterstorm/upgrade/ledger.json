@@ -1,0 +1,443 @@
+{
+ "html": "b880fa9309f24e8ac81bb1e4f8af0e57294fab1ba7f5bcef80a0b7c89c9f0d79",
+ "old": "8f0c027ea366d38805625a91b22738e0b276b6a1dcbd8afd9f6ef61d0a53a6d6",
+ "events": [
+  [
+   "legacy",
+   {
+    "coins": 9123,
+    "stock": [
+     {
+      "pid": "1315dae84705e5d4ccb93a61e0666707",
+      "key": "belt",
+      "n": 73,
+      "owner": "old"
+     },
+     {
+      "pid": "329c616c3377c759d2d9d934a1eb7982",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     }
+    ],
+    "kit": [],
+    "history": [
+     {
+      "id": "3d7a8ebda068b67c188df6f930aea8b7",
+      "label": "购买 能量饮料 ×1 @ 147　−147",
+      "n": 1,
+      "delta": -147,
+      "coins": 9123,
+      "epoch": 0,
+      "time": 1797986196401
+     },
+     {
+      "id": "a9ed97403398ee46daf1969b91a4a175",
+      "label": "购买 重型弹 ×73 @ 10　−730",
+      "n": 73,
+      "delta": -730,
+      "coins": 9270,
+      "epoch": 0,
+      "time": 1797986195827
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 0,
+    "active": null,
+    "flight": null
+   }
+  ],
+  [
+   "upgrade",
+   {
+    "coins": 9123,
+    "stock": [
+     {
+      "pid": "1315dae84705e5d4ccb93a61e0666707",
+      "key": "belt",
+      "n": 73,
+      "owner": "old"
+     },
+     {
+      "pid": "329c616c3377c759d2d9d934a1eb7982",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     }
+    ],
+    "kit": [],
+    "history": [
+     {
+      "id": "3d7a8ebda068b67c188df6f930aea8b7",
+      "label": "购买 能量饮料 ×1 @ 147　−147",
+      "n": 1,
+      "delta": -147,
+      "coins": 9123,
+      "epoch": 0,
+      "time": 1797986196401
+     },
+     {
+      "id": "a9ed97403398ee46daf1969b91a4a175",
+      "label": "购买 重型弹 ×73 @ 10　−730",
+      "n": 73,
+      "delta": -730,
+      "coins": 9270,
+      "epoch": 0,
+      "time": 1797986195827
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 0,
+    "active": null,
+    "flight": null
+   }
+  ],
+  [
+   "migrate-detail",
+   "重型弹 #e0666707 ×73 · 估值 584 · 1.61 kg\n选择带入"
+  ],
+  [
+   "migrate-detail",
+   "能量饮料 #a1eb7982 ×1 · 估值 130 · 0.32 kg\n选择带入"
+  ],
+  [
+   "risk",
+   "自带 2 件，估值 714。阵亡、超时或退出可能丢失。 实扣保费 0。撤离可带回。\n确认带入并出发"
+  ],
+  [
+   "trial",
+   {
+    "coins": 9123,
+    "stock": [
+     {
+      "pid": "1315dae84705e5d4ccb93a61e0666707",
+      "key": "belt",
+      "n": 73,
+      "owner": "old"
+     },
+     {
+      "pid": "329c616c3377c759d2d9d934a1eb7982",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     }
+    ],
+    "kit": [],
+    "history": [
+     {
+      "id": "3d7a8ebda068b67c188df6f930aea8b7",
+      "label": "购买 能量饮料 ×1 @ 147　−147",
+      "n": 1,
+      "delta": -147,
+      "coins": 9123,
+      "epoch": 0,
+      "time": 1797986196401
+     },
+     {
+      "id": "a9ed97403398ee46daf1969b91a4a175",
+      "label": "购买 重型弹 ×73 @ 10　−730",
+      "n": 73,
+      "delta": -730,
+      "coins": 9270,
+      "epoch": 0,
+      "time": 1797986195827
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 0,
+    "active": null,
+    "flight": null
+   }
+  ],
+  [
+   "trial-end",
+   {
+    "coins": 9123,
+    "stock": [
+     {
+      "pid": "1315dae84705e5d4ccb93a61e0666707",
+      "key": "belt",
+      "n": 73,
+      "owner": "old"
+     },
+     {
+      "pid": "329c616c3377c759d2d9d934a1eb7982",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     }
+    ],
+    "kit": [],
+    "history": [
+     {
+      "id": "3d7a8ebda068b67c188df6f930aea8b7",
+      "label": "购买 能量饮料 ×1 @ 147　−147",
+      "n": 1,
+      "delta": -147,
+      "coins": 9123,
+      "epoch": 0,
+      "time": 1797986196401
+     },
+     {
+      "id": "a9ed97403398ee46daf1969b91a4a175",
+      "label": "购买 重型弹 ×73 @ 10　−730",
+      "n": 73,
+      "delta": -730,
+      "coins": 9270,
+      "epoch": 0,
+      "time": 1797986195827
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 0,
+    "active": null,
+    "flight": null
+   }
+  ],
+  [
+   "deployed",
+   {
+    "coins": 9123,
+    "stock": [],
+    "kit": [],
+    "history": [
+     {
+      "id": "3d7a8ebda068b67c188df6f930aea8b7",
+      "label": "购买 能量饮料 ×1 @ 147　−147",
+      "n": 1,
+      "delta": -147,
+      "coins": 9123,
+      "epoch": 0,
+      "time": 1797986196401
+     },
+     {
+      "id": "a9ed97403398ee46daf1969b91a4a175",
+      "label": "购买 重型弹 ×73 @ 10　−730",
+      "n": 73,
+      "delta": -730,
+      "coins": 9270,
+      "epoch": 0,
+      "time": 1797986195827
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 0,
+    "active": null,
+    "flight": {
+     "id": "b51006e083879077766a6ac434191d2d",
+     "before": 714,
+     "stake": 714,
+     "used": 0,
+     "safe": [],
+     "policies": [],
+     "fee": 0,
+     "operator": 0,
+     "day": 20261223,
+     "chapter": 0
+    }
+   }
+  ],
+  [
+   "abandon",
+   {
+    "coins": 9123,
+    "stock": [],
+    "kit": [],
+    "history": [
+     {
+      "id": "3d7a8ebda068b67c188df6f930aea8b7",
+      "label": "购买 能量饮料 ×1 @ 147　−147",
+      "n": 1,
+      "delta": -147,
+      "coins": 9123,
+      "epoch": 0,
+      "time": 1797986196401
+     },
+     {
+      "id": "a9ed97403398ee46daf1969b91a4a175",
+      "label": "购买 重型弹 ×73 @ 10　−730",
+      "n": 73,
+      "delta": -730,
+      "coins": 9270,
+      "epoch": 0,
+      "time": 1797986195827
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 1,
+    "active": null,
+    "flight": null
+   }
+  ],
+  [
+   "reload",
+   {
+    "coins": 9123,
+    "stock": [],
+    "kit": [],
+    "history": [
+     {
+      "id": "3d7a8ebda068b67c188df6f930aea8b7",
+      "label": "购买 能量饮料 ×1 @ 147　−147",
+      "n": 1,
+      "delta": -147,
+      "coins": 9123,
+      "epoch": 0,
+      "time": 1797986196401
+     },
+     {
+      "id": "a9ed97403398ee46daf1969b91a4a175",
+      "label": "购买 重型弹 ×73 @ 10　−730",
+      "n": 73,
+      "delta": -730,
+      "coins": 9270,
+      "epoch": 0,
+      "time": 1797986195827
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 1,
+    "active": null,
+    "flight": null
+   }
+  ],
+  [
+   "split",
+   {
+    "coins": 9706,
+    "stock": [
+     {
+      "pid": "c86118a9f0f4b9f25044ae0a2b84392a",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     },
+     {
+      "pid": "d84b09e48ec383486c25942bff82c11e",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     }
+    ],
+    "kit": [],
+    "history": [
+     {
+      "id": "0b002b851d7605f2fb3c10a39b805cf3",
+      "label": "购买 能量饮料 ×2 @ 147　−294",
+      "n": 2,
+      "delta": -294,
+      "coins": 9706,
+      "epoch": 0,
+      "time": 1797986222600
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 0,
+    "active": null,
+    "flight": null
+   }
+  ],
+  [
+   "twins-detail",
+   "能量饮料 #ff82c11e ×1 · 估值 130 · 0.32 kg\n选择带入"
+  ],
+  [
+   "twins-detail",
+   "能量饮料 #2b84392a ×1 · 估值 130 · 0.32 kg\n选择带入"
+  ],
+  [
+   "both",
+   [
+    "d84b09e48ec383486c25942bff82c11e",
+    "c86118a9f0f4b9f25044ae0a2b84392a"
+   ]
+  ],
+  [
+   "one",
+   [
+    "c86118a9f0f4b9f25044ae0a2b84392a"
+   ]
+  ],
+  [
+   "one-in-field",
+   {
+    "coins": 9706,
+    "stock": [
+     {
+      "pid": "d84b09e48ec383486c25942bff82c11e",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     }
+    ],
+    "kit": [],
+    "history": [
+     {
+      "id": "0b002b851d7605f2fb3c10a39b805cf3",
+      "label": "购买 能量饮料 ×2 @ 147　−294",
+      "n": 2,
+      "delta": -294,
+      "coins": 9706,
+      "epoch": 0,
+      "time": 1797986222600
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 0,
+    "active": null,
+    "flight": {
+     "id": "f3d1e722dc83c31d060b80a641a937e1",
+     "before": 260,
+     "stake": 130,
+     "used": 0,
+     "safe": [],
+     "policies": [],
+     "fee": 0,
+     "operator": 0,
+     "day": 20261223,
+     "chapter": 0
+    }
+   }
+  ],
+  [
+   "one-settled",
+   {
+    "coins": 9706,
+    "stock": [
+     {
+      "pid": "d84b09e48ec383486c25942bff82c11e",
+      "key": "drink",
+      "n": 1,
+      "owner": "old"
+     }
+    ],
+    "kit": [],
+    "history": [
+     {
+      "id": "0b002b851d7605f2fb3c10a39b805cf3",
+      "label": "购买 能量饮料 ×2 @ 147　−294",
+      "n": 2,
+      "delta": -294,
+      "coins": 9706,
+      "epoch": 0,
+      "time": 1797986222600
+     }
+    ],
+    "insured": [],
+    "xp": 0,
+    "serial": 1,
+    "active": null,
+    "flight": null
+   }
+  ]
+ ]
+}

@@ -48,6 +48,18 @@ def run(key,*args,allowed=(0,),scope='logs'):
  with (R/'status').open('a') as f:print(key,rc,file=f)
  if rc not in allowed:raise RuntimeError((key,rc))
  return rc
+def snapshot(title):
+ # Opt-in handshake. Allow an external archivist a bounded interval to
+ # save completed groups before the next measurement. No command execution.
+ import time
+ if (T/'enable-checkpoint').is_file():
+  flag=T/'checkpoint-ready'
+  flag.write_text(title+'\n')
+  for _ in range(120):
+   if not flag.exists():break
+   time.sleep(1)
+  else:raise SystemExit('Archive not acknowledged. Resume from the saved series.')
+  check()
 def frames():
  rows=list(csv.reader((D/'baseline/budget.csv').open(encoding='utf-8-sig')))[1:]
  ordered=[tuple(row[:2]) for row in rows]
@@ -60,7 +72,7 @@ def frames():
  todo=priority+[k for k in original if k not in priority]+[k for k in ordered if k not in original]
  secondary={(core(g),m) for g,m in ordered if g!=core(g)}
  measure=runpy.run_path('docs/handoff/beta-7-revision/budget.py')['summarize']
- for group,mode in todo:
+ for step,(group,mode) in enumerate(todo,1):
   base=core(group);ref=base.split('-')[0]
   audio=(False,True) if ref=='switch' else (True,True) if base.endswith('-on') else (None,None)
   typ='5' if audio[0] is None else '6'
@@ -75,18 +87,22 @@ def frames():
   if (p>5 or q>10) and group==base and (base,mode) not in secondary:todo.append((group+'-extra',mode))
   if not complete:
    with (M/'completed.tsv').open('a') as f:print(utc(),group,mode,p,q,diff,*(sha(x) for x in sides),sep='\t',file=f)
+   if step%6==0:snapshot(f'战斗前 {step} 组')
  proc=sp.run(['python','docs/handoff/beta-7-final/budget38.py',cost,G],stdout=sp.PIPE)
  assert proc.returncode in (0,1)
  if (R/'final.csv').exists():assert (R/'final.csv').read_bytes()==proc.stdout
  else:(R/'final.csv').write_bytes(proc.stdout)
  run('gate-budget','python',D/'gate.py','budget',allowed=(0,1))
+ snapshot('战斗完整批次')
 def response():
  for ref in ['px','394','Skybreak']:
   for speed in ['rapid','raf']:
    out=R/'native'/ref/'response'/speed
    if all((out/f'{side}-{i}.json').is_file() for i in range(3) for side in ['before','after']):continue
    run('native-'+ref+'-'+speed,'python','tests/revision_response.py',out,sources[ref],G,*(['--rapid'] if speed=='rapid' else []))
+  snapshot(f'{ref} 原生操作')
  run('gate-response','python',D/'gate.py','response',allowed=(0,1))
+ snapshot('原生响应复算')
 def media():
  for size in ['844x390','568x320','320x568','1920x1080','inspect']:
   # reuse the immutable before films and adapt the original packaging,

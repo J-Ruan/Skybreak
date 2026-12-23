@@ -1,0 +1,14 @@
+[STREAM]
+codec_name=h264
+codec_type=video
+width=1920
+height=1080
+duration=114.850000
+nb_frames=2297
+[/STREAM]
+[STREAM]
+codec_name=aac
+codec_type=audio
+duration=114.850000
+nb_frames=5385
+[/STREAM]

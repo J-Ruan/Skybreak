@@ -54,3 +54,13 @@
 [52 个尺寸与三组工坊点击](probe/probe.json)及[界面复算](logs/gate-ui.txt)通过。最小竖屏[演练实际触摸](scroll/scroll.json)和[19 个质量切换机位](clips/pixels.json)通过。[音频传递](dsp/transfer.json)和[M24 打断](bolt/result.json)只验证信号和调度，听感另核。
 
 解压 ZIP 后，[隔离离线地址](logs/zip-route.txt)实际进入基地、跳伞并刷新成功。受管理 Chromium 拦截了 [file 路径导航](logs/zip-local.txt)，本地文件未获执行，结果保持待补。
+
+### 七页实机对照
+
+[四种尺寸实录与三枪试射](film.md) · [七页比稿](visual.csv) · [63 组对照定位](proof/positions.json) · [本地对照工具](compare.html)
+
+[基地](film/after-1920x1080/01.jpg) · [干员](film/after-1920x1080/02.jpg) · [军械库](film/after-1920x1080/03.jpg) · [仓库](film/after-1920x1080/04.jpg) · [市场](film/after-1920x1080/05.jpg) · [档案](film/after-1920x1080/06.jpg) · [预报](film/after-1920x1080/07.jpg) · [实战](film/after-1920x1080/08.jpg)
+
+同一练习编号 73 下的[晴天](film/after-844x390/07-clear.jpg)和[夜间雷暴](film/after-844x390/07.jpg)可对照水面、桥、港机、雨线与照明。[小屏竖向](film/after-320x568/02.jpg)演练按钮位于履历之前。[矮屏横向](film/after-568x320/01.jpg)盔顶与任务、靶场入口分离。
+
+仍能看出脸部细节、机舱暗部、布料、桌面照片和水面亮纹与目标图的差距。录像由浏览器合成器与游戏输出总线同步录制。最大相邻采集间隔见分辨率表，录像不能计量真实屏幕帧率。

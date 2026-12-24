@@ -10,6 +10,7 @@
   const saw = x => 2 * (x - floor(x)) - 1;
   const bank = Object.create(null);
   let ctx, master, fx, score, detail, drum, low, mid, high, wide, left, right;
+  let lobbyLevel=0,buttonFx;
   let fxLevel = .78, musicLevel = .66, active = false;
   let wind, rush, danger, lungs, nextBeat = 0, nextBreath = 0, foot = 0;
   let sprint=0, fatigue=0, hold=0, effort=0;
@@ -496,7 +497,7 @@
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
   function quiet(keepText=false){
-    stopPreview();stopScore(!keepText);active=false;
+    stopPreview();stopScore(!keepText);stopLobby();active=false;
     combatUntil=stepUntil=0;
     if(keepText){field.cut();field.silenceRadio()}else field.reset();
     stopNotes();hush();effort=0;exertion();
@@ -530,7 +531,7 @@
   }
   function mixPort(playing){
     const w=playing&&s.climate,car=playing&&s.driver;
-    const duck=(s.callTime>0||s.msgT>0||field.subtitle())?.48:1;
+    const duck=talking.size?.32:ctx.currentTime<stepUntil?.54:(s.callTime>0||s.msgT>0||field.subtitle())?.48:1;
     const speed=car?abs(car.speed):0;
     const metal=car?.kind===1||w&&w.indoor>.5;
     glide(rain8.freq,metal?620:w?850+1600*(1-w.indoor):850,.22);
@@ -558,7 +559,7 @@
         const x=(i-1024)/1024*1.6;
         return abs(x)<.68?x:Math.sign(x)*(.68+.19*tanh((abs(x)-.68)/.19));
       });
-      output=gain(ctx.destination,+(!!(fxLevel||musicLevel||voiceLevel)&&!document.hidden));
+      output=gain(ctx.destination,+(!!(fxLevel||musicLevel||voiceLevel||lobbyLevel)&&!document.hidden));
       ceiling.connect(output);
       // Keep the intelligibility band and soften the rough upper edge of
       // low-rate radio clips. No pitch processing or spatial FX on dialogue.
@@ -569,6 +570,7 @@
       voice=gain(filter(edge,'highpass',82,.71),voiceLevel);
       master.connect(gain(ceiling,.86/1.6));
       fx = gain(master,fxLevel);
+      buttonFx=filter(fx,'lowpass',1120,.64);
       const cloud = filter(fx,'lowpass',6250);
       for (let i=0;i<=12;i++) space.push(pan(cloud,(i-6)*.147));
       score = gain(master,0);
@@ -589,6 +591,16 @@
       if(!primed){
         cursor??=samples();
         while(!cursor.next().done){}
+      }
+      // Soften the recorded attack and trim long splash/plate tails once,
+      // before the exact same buffers are sent to the WASM mixer.
+      for(const [key,buffer] of Object.entries(bank)){
+        if(!key.startsWith('boot'))continue;
+        const pcm=buffer.getChannelData(0),surface=key.length>5;
+        for(let i=0;i<pcm.length;i++){
+          const t=i/buffer.sampleRate;
+          pcm[i]*=min(1,t/(surface?.006:.011))*unit(((surface?.21:.24)-t)/.12)
+        }
       }
       soundscape();
       wind = breeze(485,.63,1);
@@ -661,14 +673,16 @@
     if (wave===5 && (i===6 || i===14))
       play(drum,'clap',.119,-7,2.5);
   }
-  function set(f,m,v=f,d='field'){
+  function set(f,m,v=f,d='field',lobby=0){
     if(audition)stopPreview();
+    lobbyLevel=unit(lobby);
     fxLevel=unit(f);musicLevel=unit(m);voiceLevel=unit(v);preset=d;
     if(!ctx)return;
+    if(!lobbyLevel)stopLobby();
     if(!fxLevel){field.cut();stopNotes('fx');clips.clear()}
     if(!musicLevel||pref.scoreMode==='off')stopScore();
     if(!voiceLevel){hush();field.silenceRadio()}
-    if(!(fxLevel||musicLevel||voiceLevel))quiet(true);
+    if(!(fxLevel||musicLevel||voiceLevel||lobbyLevel))quiet(true);
     const adjust=(param,value)=>{
       cancelGlide(param);
       glide(param,value,.008)
@@ -676,11 +690,11 @@
     adjust(master.threshold,preset==='night'?-23:-12);
     adjust(master.ratio,preset==='night'?8:5);
     adjust(fx.gain,fxLevel);adjust(voice.gain,voiceLevel);
-    adjust(output.gain,+(!!(fxLevel||musicLevel||voiceLevel)&&!document.hidden))
+    adjust(output.gain,+(!!(fxLevel||musicLevel||voiceLevel||lobbyLevel)&&!document.hidden))
   }
   function visibility(){
     if(document.hidden)quiet(true);
-    if(output)glide(output.gain,+(!!(fxLevel||musicLevel||voiceLevel)&&!document.hidden),.006)
+    if(output)glide(output.gain,+(!!(fxLevel||musicLevel||voiceLevel||lobbyLevel)&&!document.hidden),.006)
   }
   // Movement can advance in several simulation steps per displayed frame.
   // Sample the last values once in tick, and time breaths on the audio clock.
@@ -689,7 +703,42 @@
     fatigue=unit(1-stamina*.01);
     hold=unit(held);
   }
-  // The harbour is opt-in. No repeating droplets or timed announcements.
+  // This is the existing soundtrack's isolated accompaniment. Decode only
+  // after entry. The frame loop owns playback so a late decode cannot start
+  // a song over a deployment, a hidden tab or a settings audition.
+  let lobbyBuffer,lobbySource,lobbyGain,loadingBed=false,bedOffset=0,bedStarted=0;
+  function stopLobby(){
+    if(!lobbySource)return;
+    const now=ctx.currentTime,source=lobbySource,amp=lobbyGain;
+    bedOffset=(bedOffset+now-bedStarted)%lobbyBuffer.duration;
+    glide(amp.gain,0,.035);
+    source.onended=()=>{source.disconnect();amp.disconnect()};
+    source.stop(now+.18);lobbySource=lobbyGain=null
+  }
+  function mixLobby(){
+    if(!lobbyLevel||state!=='menu'||active||!front.classList.contains('live')||front.inert){
+      stopLobby();return
+    }
+    if(!lobbyBuffer){
+      if(!loadingBed){
+        loadingBed=true;
+        const data=atob('/*HARBOR_SCORE*/'),bytes=new Uint8Array(data.length);
+        for(let i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i);
+        ctx.decodeAudioData(bytes.buffer,buffer=>{lobbyBuffer=buffer},()=>console.warn('大厅配乐解码失败'))
+      }
+      return
+    }
+    if(!lobbySource){
+      lobbySource=ctx.createBufferSource();
+      lobbySource.buffer=lobbyBuffer;lobbySource.loop=true;
+      lobbyGain=gain(master,0);lobbySource.connect(lobbyGain);
+      bedStarted=ctx.currentTime;lobbySource.start(bedStarted,bedOffset)
+    }
+    const level=audition?0:lobbyLevel*(talking.size?.2:1);
+    glide(lobbyGain.gain,level,level<lobbyLevel?.018:.55)
+  }
+  // Wind remains opt-in.
+
   function pier(now){
     const level=state==='menu'&&fxLevel&&!audition&&front.classList.contains('live')?pref.hub:0;
     glide(wind.level,level*(talking.size?.009:.029),level?.34:.065);
@@ -746,6 +795,7 @@
         nextBreath=0;effort=0;exertion();
       }
     }
+    mixLobby();
     if(!active){
       pier(now);
       if(!testing)return
@@ -758,13 +808,16 @@
       position++;
     }
     if (testing||!fxLevel) return;
-    glide(wind.level,pref.ambience*(.07+.024*sin(now*.84))*(1-.43*hold),.16);
-    glide(wind.freq,410+107*sin(now*.47),.16);
-    glide(rush.level,v*(run?.134:.072+.084*sprint),.078);
+    const shelter=1-.81*(s.climate?.indoor||0);
+    const exposure=shelter*(.4+.6*(s.climate?.wind??.45));
+    const airFocus=talking.size?.38:now<stepUntil?.56:1-.43*hold;
+    glide(wind.level,pref.ambience*exposure*(.07+.024*sin(now*.84))*airFocus,.16);
+    glide(wind.freq,185+shelter*(225+107*sin(now*.47)),.16);
+    glide(rush.level,v*pref.ownSteps*(run?.078:.034+.041*sprint),.1);
     glide(rush.freq,690+420*v,.105);
     const target=unit(.59*sprint+.83*fatigue);
     effort+=(target-effort)*(1-exp(-dt*(target>effort?2.3:.67)));
-    glide(lungs.gain,(.032+.194*effort)*(1-hold),.06);
+    glide(lungs.gain,(.025+.116*effort)*(1-hold),.08);
     if(effort>.04&&hold<.2&&now>=nextBreath){
       const rate=.71+.52*effort+.047*random();
       note(lungs,'inhale',now,.78,rate);
@@ -785,7 +838,7 @@
   const cooldown = {pulse:.04, hit:.052, critical:.064, enemy:.093, damage:.129,
     bootMetal:.108,bootDry:.108,bootWet:.108,cloth:.15,vault:.25,slide:.24,gasp:.55,
     impact:.069,whiz:.135,crack:.093,ping:.22,alert:.45,smoke:.46,grenade:.12,
-    burst:.111, kill:.071, empty:.161, land:.15, dash:.197, click:.041, shield:.111};
+    burst:.111, kill:.071, empty:.161, land:.15, dash:.197, click:.085, shield:.111};
   function cue(id, direction=0, mode=0, shotEvent=null,source=null) {
     if(musicLevel&&usable()&&(shotEvent||id==='damage'||id==='kill'))focus('combat');
     if(shotEvent)return field.fire(shotEvent,source,s.match?.me||s.team?.me,true);
@@ -817,17 +870,17 @@
         foot^=1;
         const stepBus=direction?bus:space[foot?5:7];
         const power=.8+.37*sprint, rate=(foot?.96:1.04)+.07*random();
-        note(stepBus,'boot'+foot,t,.27*power,rate);
-        note(stepBus,id+foot,t+.004,(id==='bootWet'?.24:.19)*power,rate);
-        if(sprint>.45)note(stepBus,'cloth',t+.04,.103,1.45+.11*random());
+        note(stepBus,'boot'+foot,t,.21*power*pref.ownSteps,rate);
+        note(stepBus,id+foot,t+.012,.075*pref.ownSteps*power,rate);
+        if(sprint>.45)note(stepBus,'cloth',t+.04,.072*pref.ownSteps,1.45+.11*random());
         break
       }
       case 'cloth': shot('cloth',.23,.92+.21*random());break;
       case 'slide':
-        shot('boot0',.28,.89);shot('skid',.29,1+.08*random());
+        shot('boot0',.23*pref.ownSteps,.89);shot('skid',.24*pref.ownSteps,1+.08*random());
         shot('cloth',.28,.86,.096);shot('links',.105,.91,.23);break;
       case 'vault':
-        shot('boot1',.34,.82);shot('cloth',.38,.86,.035);
+        shot('boot1',.24*pref.ownSteps,.82);shot('cloth',.26*pref.ownSteps,.86,.035);
         shot('slide',.22,1.38,.15);shot('metal',.09,.93,.258);break;
       case 'gasp':
         shot('inhale',.29,1.58);shot('exhale',.34,1.09,.31);
@@ -877,7 +930,10 @@
       case 'ricochet':shot('brass',.13,.48+.2*random());break;
 
       case 'dock': chime([74,69],.081,.24);shot('halo',.09,.48,.37);break;
-      case 'click': chime([76],.105); break;
+      case 'click':
+        // A short, damped excerpt of the existing latch. No tonal tail.
+        if(pref.uiClick)note(buttonFx,'metal',t,.11*pref.uiClick,.86,.049);
+        break;
       case 'start': shot('sweep',.29);chime([62,69,74,77]);break;
       case 'wave': shot('halo',.27,.69);chime([62,69,74],.133);break;
       case 'clear': chime([69,72,77,81],.187,.091);break;
@@ -892,7 +948,7 @@
       case 'switch': shot('slide',.27,1.23);shot('metal',.24,pitch*1.14,.179);break;
       case 'dash': shot('sweep',.395,.94);shot('halo',.13,.74);break;
       case 'jump': shot('up',.21,.95);break;
-      case 'land': shot('step',.32,.77);break;
+      case 'land': shot('step',.21*pref.ownSteps,.77);break;
       case 'hit': shot('hit',.182,1+.07*random());break;
       case 'critical': shot('hit',.215,1.2);chime([81,86],.128,.049);break;
       case 'kill': shot('halo',.228,1.05);chime([74,81],.117,.036);break;
@@ -912,17 +968,20 @@
     previewId++;
     if(!audition)return;
     const label=$('#audition');if(label)label.textContent='试听已结束';
-    const {source,amp,side,music,position:saved,transport:clock}=audition;
+    const {source,footsteps,music,position:saved,transport:clock}=audition;
     audition=null;
     if(music){stopScore(true);position=saved;transport=clock;return}
-    source.onended=null;
-    if(source.fade){source.fade();return}
-    source.stop();source.disconnect();amp.disconnect();side.disconnect()
+    if(footsteps){
+      for(const node of footsteps){node.onended=null;node.stop()}
+      return
+    }
+    source.onended=null;source.fade()
   }
   async function preview(which){
     stopPreview();
     const voiceTest=which==='voice'||which==='operator',music=which==='music',token=previewId;
     if(!(music?musicLevel:voiceTest?voiceLevel:fxLevel))return '当前已静音或对应音量为零';
+    if(which==='button'&&!pref.uiClick)return '按键反馈已关闭';
     if(music&&soundtrack.busy())return '配乐正在读取，请稍后试听';
     if(music&&pref.scoreMode==='off')return '请先开启战斗配乐';
     if(which==='voice'&&!manifest.data.book.gear.notify)return '档案中已关闭任务播报';
@@ -930,27 +989,38 @@
     try{
       if(ctx?.state==='suspended')await ctx.resume();
       if(token!==previewId||!usable())return '音频设备不可用';
+      if(which==='button'){cue('click');return '按键反馈'}
       if(music){
         audition={music:true,until:ctx.currentTime+12,position,transport};
         position=0;transport=ctx.currentTime+.03;
         mixScore(ctx.currentTime,1,true);
         return '试听交火配乐 · 12 秒'
       }
-      let source,side,amp;
       if(voiceTest){
         hush();
-        source=speechNode(which==='voice'?field.warningClip():bank.call0,ctx.currentTime+.02,which==='voice'?.87:.95)
-      }else{
-        if(!ctx.createStereoPanner)return '此设备不支持立体声定位';
-        side=pan(fx,which==='left'?-.91:.91);
-        source=ctx.createBufferSource();amp=gain(side,.55);
-        source.buffer=bank.boot0;source.connect(amp);
-        source.start(ctx.currentTime+.01)
+        const source=speechNode(which==='voice'?field.warningClip():bank.call0,ctx.currentTime+.02,which==='voice'?.87:.95);
+        audition={source};
+        source.onended=()=>{if(audition?.source===source)stopPreview()};
+        return which==='operator'?'干员对白':'播报试听　最后五秒！'
       }
-      audition={source,side,amp};
-      source.onended=()=>{if(audition?.source===source)stopPreview()};
-      return which==='operator'?'干员对白':voiceTest?'播报试听　最后五秒！':which==='left'?'左侧脚步':'右侧脚步'
+      const local=which==='self',mix=footMix(local);
+      if(!mix.volume)return '当前脚步音量为零';
+      if(!local&&!ctx.createStereoPanner)return '此设备不支持立体声定位';
+      const footsteps=[],side=local?fx:pan(fx,which==='left'?-.87:.87);
+      const tone=filter(side,'lowpass',mix.cutoff,-1);
+      const volume=mix.volume*(local?1:.65);
+      for(let i=0;i<2;i++){
+        const t=ctx.currentTime+.075+i*.32,rate=.91+.055*i;
+        footsteps.push(note(tone,'boot'+i,t,mix.sole*volume,rate),
+          note(tone,'bootDry'+i,t+.012,mix.surface*volume,rate))
+      }
+      audition={footsteps};
+      footsteps.at(-1).addEventListener('ended',()=>{
+        tone.disconnect();if(!local)side.disconnect();
+        if(audition?.footsteps===footsteps){audition=null;$('#audition')?.replaceChildren('试听已结束')}
+      },{once:true});
+      return local?'自己脚步':which==='left'?'左侧脚步':'右侧脚步'
     }catch{stopPreview();return '无法试听，请检查浏览器音频权限'}
   }
-  window.Sound = {...field,warm,preview,stopPreview,audition:()=>!!audition,visibility,stats:()=>({...field.stats(),mix:{level:mixLevel,wind:targets.get(wind?.level)?.value||0,rain:targets.get(rain8?.level)?.value||0,voices:talking.size,local:soundtrack.running()},pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
+  window.Sound = {...field,warm,preview,stopPreview,audition:()=>!!audition,visibility,stats:()=>({...field.stats(),mix:{level:mixLevel,lobby:targets.get(lobbyGain?.gain)?.value||0,wind:targets.get(wind?.level)?.value||0,rain:targets.get(rain8?.level)?.value||0,voices:talking.size,local:soundtrack.running()},pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
 })();

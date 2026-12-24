@@ -10,6 +10,10 @@
 
 各文件按其原许可使用。仓库整理没有更改原有授权范围。
 
+## 游戏配乐
+
+[大厅配乐《余晖》](assets/harbor/afterglow.mp3) 取自本项目 `6ebfd77` 内置曲的伴奏分轨，经过分轨调平、变速、均衡与混响处理。未引入外部乐曲或录音。
+
 ## 场景与人物插画
 
 [夕照机库](assets/harbor/apron.webp)、[港务商人](assets/harbor/merchant.webp)、[黑潮港白昼](assets/harbor/quayday.webp) 和 [黑潮港夜间](assets/harbor/quaynight.webp) 使用 OpenAI 图像生成工具为本项目生成，转为 WebP 随游戏内嵌。人物为虚构形象。上述 MakeHuman 素材的 CC0 许可仅适用于对应素材。

@@ -129,7 +129,7 @@ const archive=(()=>{
     ok(p&&(p.flash===undefined||['weak','off','strong'].includes(p.flash))&&['low','auto','high','ultra'].includes(p.quality)&&int(p.difficulty,2)&&Object.hasOwn(career.modes,p.lastMode)&&
        (p.primary==null||int(+p.primary,13))&&[p.fx,p.music,p.sensitivity].every(n=>Number.isFinite(n)&&n>=0&&n<=2.5)&&
        (p.voice==null||Number.isFinite(p.voice)&&p.voice>=0&&p.voice<=1)&&
-       ['hub','ambience'].every(k=>p[k]===undefined||Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1)&&
+       mixSliders.every(k=>p[k]===undefined||Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1)&&
        (p.killVoice===undefined||typeof p.killVoice==='boolean')&&
        (p.scoreMode===undefined||['adaptive','full','off'].includes(p.scoreMode))&&
        (p.dynamics==null||['field','night'].includes(p.dynamics))&&

@@ -26,6 +26,7 @@ def code(n):
     return src
 html=html.replace('<!--CODE-->','\n'.join('<script>\n'+code(n)+'\n</script>' for n in scripts))
 html=html.replace("/*PORT_MIX*/",b64encode((folder/"mix.wasm").read_bytes()).decode())
+html=html.replace('/*HARBOR_SCORE*/',b64encode((folder/'harbor/afterglow.mp3').read_bytes()).decode())
 html=html.replace('/*COMMS*/',','.join("'"+b64encode((folder/'comms'/f'{i}.s16').read_bytes()).decode()+"'" for i in range(17)))
 html=html.replace('/*DISPATCH6*/',json.dumps(json.loads(read('dispatch/radio.json')),ensure_ascii=False))
 html=html.replace('/*VOICE6*/',b64encode((folder/'dispatch/radio.mu').read_bytes()).decode())

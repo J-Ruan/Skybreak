@@ -1,10 +1,17 @@
 // Player presentation only. No actor is followed after it emits a sound.
 // In particular, this layer never feeds line of sight, patrols or RNG.
+// Shared by the spatial mixer and the settings audition. These controls
+// never change the movement noise radius used by the simulation.
+function footMix(local){
+  return local
+    ? {volume:pref.ownSteps,sole:.21,surface:.105,cutoff:1550}
+    : {volume:pref.nearSteps,sole:.43,surface:.20,cutoff:4700}
+}
 function battleMixer(engine,reports){
   const dispatch=/*DISPATCH6*/,encoded='/*VOICE6*/';
   const active=new Set(),recent=new Map(),voices=new Map(),events=new WeakMap();
   const skipped=Object.create(null),takes=new Uint8Array(17);
-  let serial=0,peak=0,anchor,previous,playing,caption,sequence=0,queue=[],walk=new WeakMap();
+  let serial=0,peak=0,anchor,previous,playing,caption,steps=new WeakMap(),queue=[],walk=new WeakMap();
   let witness=null;
   const serials=new WeakMap();let anonymous=0;
   function audit(fn){witness=fn}
@@ -117,7 +124,8 @@ function battleMixer(engine,reports){
     const back=d?clamp((dx*z-dz*x)/d):0;
     const up=d?clamp(y/d,-1,1):0;
     const wet=s.climate?.rain||0;
-    const cutoff=clamp((ev.quiet?4400:13300)*exp(-2.84*loss-.74*back+.31*up-.32*abs(up)-.011*d-.13*wet),370,15600);
+    let cutoff=clamp((ev.quiet?4400:13300)*exp(-2.84*loss-.74*back+.31*up-.32*abs(up)-.011*d-.13*wet),370,15600);
+    if(ev.stepCutoff)cutoff=min(cutoff,ev.stepCutoff);
     const gain=(1-.18*back)*(1-.13*abs(up))*exp(-1.42*loss-.002*d*wet)/(1+d/(ev.quiet?5:9));
     return {d,pan:side*(.94-.21*loss),up,back,loss,kind,space,cutoff,gain}
   }
@@ -326,23 +334,28 @@ function battleMixer(engine,reports){
     if(state)voice(state.e,ev,state.pos,id,priority,gain,rate)
   }
   function step(at,u,velocity,quiet=false,local=false,land=false){
-    if(!witness&&(!engine().fxLevel||!engine().ctx))return;
+    const mix=footMix(local);
+    if(!mix.volume||!witness&&(!engine().fxLevel||!engine().ctx))return;
     const room=indoors(at),floor=at.y;
     const type=!room&&s.climate?.wet>.32?'bootWet':
       floor<-.01||floor>.15&&!room||!s.match&&sectorAt(at)===sectors[8]?'bootMetal':'bootDry';
     const o=at.clone();o.y+=.14;
     const grass=s.match?.wide&&!room&&!s.match.world.paths.some(([x,z,w,d])=>abs(at.x-x)<w/2&&abs(at.z-z)<d/2);
     const ev=event(land?'land':'step',o,u,{local,surface:grass?'grass':type,velocity,quiet});
+    ev.stepCutoff=mix.cutoff;
     const info=start(ev);
     if(!info)return;
     const {e,pos}=info;
-    const power=(quiet?.34:1)*clamp(velocity/5,.48,1.38)*(land?1.6:1)*(local?.83:1.6);
-    const rate=(quiet?.81:.93)+.12*sequence,side=local?(sequence?.14:-.14):0;
+    // Each walker alternates independently, including in a crowd.
+    const walker=local?p:u||step,sequence=steps.get(walker)||0;
+    steps.set(walker,1-sequence);
+    const power=mix.volume*(quiet?.34:1)*clamp(velocity/5,.48,1.18)*(land?1.38:1);
+    const rate=(quiet?.80:.90)+.055*sequence+.018*Math.sin(s.time*8.3),side=local?(sequence?.07:-.07):0;
+    const texture=grass?1.08:type==='bootWet'?.65:type==='bootMetal'?.74:1;
     together(()=>{
-      voice(e,ev,pos,'boot'+sequence,65,power*.29,rate,0,side);
-      voice(e,ev,pos,grass?'cloth':type+sequence,58,power*(grass?.31:.216),grass?rate*1.38:rate,.007,side);
-      if(floor>.2&&room)voice(e,ev,pos,'wood8',45,power*.11,.72,.026);
-      sequence^=1
+      voice(e,ev,pos,'boot'+sequence,65,power*mix.sole,rate,0,side);
+      voice(e,ev,pos,grass?'cloth':type+sequence,58,power*mix.surface*texture,grass?rate*1.38:rate,.012,side);
+      if(floor>.2&&room)voice(e,ev,pos,'wood8',45,power*.064,.72,.026);
     })
   }
   function stride(u,from,to,dt){
@@ -465,7 +478,7 @@ function battleMixer(engine,reports){
     for(const v of active)kill(v,'stop');
     firstEnd=Infinity;anchor=previous=null;recent.clear();walk=new WeakMap()
   }
-  function reset(){cut();stopRadio();history.clear();sequence=0;takes.fill(0)}
+  function reset(){cut();stopRadio();history.clear();steps=new WeakMap();takes.fill(0)}
   function update(){
     const e=engine(),ctx=e.ctx;
     if(caption||queue.length)advanceRadio(e);

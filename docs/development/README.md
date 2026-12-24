@@ -32,7 +32,7 @@ git diff --exit-code -- dist
 | 断网启动 | `python tests/zip_launch.py` | 解压、离线内存路由、封面、大厅、大逃杀跳伞、返回与刷新 |
 | 机库与港区 | `python tests/quay.py` | 离线检查八名干员近景和背包、站姿与握点、封面及局外鼠标水纹、六种尺寸的市场、买卖、仓库、档案、14 把主武器取景、昼夜天气及闪电设置。加 `--capture` 在 `test-output/riverwatch/` 保存本地截图 |
 | 小屏大厅与天气 | `python tests/quay.py --touch` | 模拟触控，核对横竖屏靶场及出发按钮的可点击区域，逐项切换 14 个天气选项 |
-| 声音 | `python tests/mix.py` | 大厅静音、试听、动态混音、脚步与播报优先级、字幕、断网本地选曲与损坏文件回退 |
+| 声音 | `python tests/mix.py` | [大厅配乐与脚步](quiet-harbor.md)、静音、试听、动态混音、脚步与播报优先级、字幕、断网本地选曲与损坏文件回退 |
 | 六种玩法 | `python tests/modes.py` | 分别进入、射击、渲染、暂停、返回、检查残留对局。可追加单个模式名 |
 | 原首页旧档 | `python tests/save_upgrade.py` | Beta 2 读取匿名样例，同源切换新版、刷新、新环境导入，核对资产和进度 |
 | 历史兼容 | `python tests/test_upgrade_b15.py` | Beta 1 导出、当前版本导入、一次结算、刷新后防重。附加 `--density` 检查动态分辨率 |

@@ -5,7 +5,7 @@ if(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0)document.b
 function sync(){
   syncMode();briefing.sync();
   $('#currentGun').textContent=guns[primaryGun()].name;
-  Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music,pref.mute?0:pref.voice,pref.dynamics);
+  Sound.set(pref.mute?0:pref.fx,pref.mute?0:pref.music,pref.mute?0:pref.voice,pref.dynamics,pref.mute?0:pref.lobbyMusic);
   const audio=$('[data-do=sound]');
   audio.innerHTML=icon(pref.mute?'silent':'sound');audio.setAttribute('aria-label',pref.mute?'开启声音':'静音');
   $('[data-do=full]').hidden=!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
@@ -506,7 +506,7 @@ function showCover(){
     button.disabled=true;
     gate.classList.add('leaving');
     prepareBay().catch(()=>{});portraits.preload(manifest.data.operator);
-    Sound.warm();
+    Sound.unlock();
     requestAnimationFrame(loop);
     setTimeout(()=>{
       window.removeEventListener('keydown',key,true);

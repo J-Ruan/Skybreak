@@ -88,15 +88,18 @@ const options7=(()=>{
     clean();Sound.stopPreview();
     const actions=Object.entries(groups).map(([k,g])=>btn('pref-'+k,g.name)).join('');
     return '<div class="opt7"><nav>'+actions+'</nav><p role="status" id="optNote"></p>'+
-      wrap('audio',check('mute','全部静音')+bar('fx','音效')+bar('voice','语音与播报')+bar('hub','大厅环境')+bar('ambience','战场风雨')+
+      wrap('audio',check('mute','全部静音')+bar('fx','音效')+bar('voice','语音与播报')+
+        '<div class="scoreBox">'+bar('lobbyMusic','大厅配乐')+bar('hub','大厅环境')+bar('uiClick','按键反馈')+
+        '<p>《余晖》 · 原曲舒缓版，仅在大厅播放。</p>'+btn('try-button','试听按键')+'</div>'+
+        bar('ownSteps','自己脚步')+bar('nearSteps','他人脚步')+bar('ambience','战场风雨')+
         check('killVoice','旧版英文击杀播报')+
         select('dynamics','动态范围',{field:'战场 · 标准',night:'夜间 · 压缩'})+
-        '<p>静音仍显示关键字幕。夜间模式可减小响度差。</p><div class="samples">'+btn('try-left','左脚步')+btn('try-right','右脚步')+btn('try-voice','任务播报')+btn('try-operator','干员')+'</div>'+
+        '<p>静音仍显示关键字幕。夜间模式可减小响度差。</p><div class="samples">'+btn('try-self','自己脚步')+btn('try-left','左侧来人')+btn('try-right','右侧来人')+btn('try-voice','任务播报')+btn('try-operator','干员')+'</div><p role="status" id="audition"></p>'+
         '<div class="scoreBox">'+bar('music','战斗配乐')+select('scoreMode','播放方式',{adaptive:'战术动态',full:'持续播放',off:'关闭'})+
         '<p>战术动态下，撤离、爆破和大逃杀在交火时起乐，靶场保持安静。近处脚步和任务播报会压低配乐。</p>'+
         '<p role="status" id="scoreFile"></p><input id="localScore" type="file" accept="audio/*" hidden>'+
         '<div class="samples">'+btn('track-pick','选择本地配乐')+btn('track-clear','恢复内置')+'</div><p>仅在本页使用，不上传，不写入存档。建议 MP3，最大 20 MB。</p></div>'+
-        '<div class="samples">'+btn('try-music','试听配乐')+btn('try-stop','停止试听')+'</div><p role="status" id="audition"></p>')+
+        '<div class="samples">'+btn('try-music','试听配乐')+btn('try-stop','停止试听')+'</div>')+
       wrap('view',select('captionSize','字幕字号',{1:'标准','1.2':'大','1.4':'特大'})+check('opaque','字幕深色实底')+
         '<div id="radioSample"><b>最后五秒！</b></div>'+check('simple','简洁 HUD')+
         select('quality','画面精度',{auto:'自动',ultra:'超清 · 超采样',high:'高清 · 实时反射',low:'流畅'})+

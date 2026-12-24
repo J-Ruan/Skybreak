@@ -228,6 +228,8 @@ function battleMixer(engine,reports){
       if(victim.rank>=rank){reason(ev,'capacity-'+name);return}
       kill(victim,'replace-'+victim.name)
     }
+    if(!ev.local&&(ev.kind==='step'||ev.kind==='land')&&
+       (name==='boot0'||name==='boot1')&&pos.d<12&&level*pos.gain>.078)e.focus('step');
     if(bus&&bank[name].numberOfChannels===1&&!name.startsWith('call')){
       const at=ev.when+delay;
       const hz=Math.fround(min(pos.cutoff*brightness,ctx.sampleRate*.48));
@@ -390,7 +392,7 @@ function battleMixer(engine,reports){
   function silenceRadio(){
     if(playing){
       const {node,ev}=playing;
-      playing=null;node.onended=null;node.stop();node.disconnect();
+      playing=null;node.onended=null;node.fade();
       reason(ev,'silenced')
     }
     for(const q of queue)q.audible=false
@@ -400,7 +402,7 @@ function battleMixer(engine,reports){
     if(!topic||caption?.topic===topic)caption=null;
     if(playing&&(!topic||playing.topic===topic)){
       const {node,ev}=playing;
-      playing=null;node.onended=null;node.stop();node.disconnect();
+      playing=null;node.onended=null;node.fade();
       reason(ev,'superseded')
     }
   }
@@ -408,16 +410,15 @@ function battleMixer(engine,reports){
     return !!(e.voiceLevel&&online(e.ctx)&&manifest.data.book.gear.notify)
   }
   function begin(q,e){
-    const {ctx,voice}=e;
+    const {ctx}=e;
     const [line,,samples]=dispatch[q.key];
     caption={text:line,topic:q.topic,priority:q.priority,key:q.key,until:s.time+max(1.8,samples/16000+.09)};
     if(!q.audible||!enabled(e))return;
-    const node=ctx.createBufferSource();
-    node.buffer=clip(q.key,ctx);node.connect(voice);
-    const at=ctx.currentTime+(q.priority>=8?.01:.085);
+    const at=ctx.currentTime+(q.priority>=8?.01:.055);
+    const node=e.dispatchLine(clip(q.key,ctx),at);
     playing={...q,node};
-    node.onended=()=>{node.disconnect();if(playing?.node===node)playing=null};
-    node.start(at);log('dispatch',q.ev,{key:q.key,line,topic:q.topic,at})
+    node.onended=()=>{if(playing?.node===node)playing=null};
+    log('dispatch',q.ev,{key:q.key,line,topic:q.topic,at})
   }
   function advanceRadio(e){
     if(playing&&!enabled(e))silenceRadio();

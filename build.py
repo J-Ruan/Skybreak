@@ -15,10 +15,11 @@ def webp(name):
     return data(subprocess.check_output(['ffmpeg','-loglevel','error','-i',str(folder/(name+'.png')),'-c:v','libwebp','-quality','93' if name in ('cover','sky') else '86','-f','webp','-']),'image/webp')
 version=9
 html=read('page.html').replace('VERSION_NUMBER',str(version)).replace('/*STYLES*/',read('design.css')+'\n'+read('intel.css')+'\n'+read('equipment.css')+'\n'+read('modes.css')+'\n'+read('base.css')+'\n'+read('dossier.css')+'\n'+read('battle9.css')+'\n'+read('briefing.css')+'\n'+read('dispatch.css')+'\n'+read('storm.css')+'\n'+read('rooms.css')+'\n'+read('quay.css')+'\n'+read('glass.css'))
-scripts=['three.min','portmixer','battleaudio','audio','arsenal','marksman','assault','belts','compact','optics','fittings','handling','viewmodel','drones','traffic','radiance','surfaces','effects','operators','wardrobe','tailoring','portraits','fieldarms','infantry','armor','hound','carrier','gunship','impacts','roadpaint','world','harbor','fronts','streets','districts','routes','ground','movement','feedback','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','formats','career','profile','sortie','ledger','missions','depot','raid','arena','range','modes','depot-ui','dossier','studio','tide','harborrooms','quay','hangar','abilities','lobby','glass','climate','breakables','fleet','portui','neighborhood','atlas9','terminal9','operation','defuse','islands9','supply','royale','radio9','interface','dispatch','input','controls']
+scripts=['howler.core.min','soundtrack','three.min','portmixer','battleaudio','audio','arsenal','marksman','assault','belts','compact','optics','fittings','handling','viewmodel','drones','traffic','radiance','surfaces','effects','operators','wardrobe','tailoring','portraits','fieldarms','infantry','armor','hound','carrier','gunship','impacts','roadpaint','world','harbor','fronts','streets','districts','routes','ground','movement','feedback','ballistics','field','engine','gear','loot','hud','guidance','workbench','locker','icons','pouch','formats','career','profile','sortie','ledger','missions','depot','raid','arena','range','modes','depot-ui','dossier','studio','tide','harborrooms','quay','hangar','abilities','lobby','glass','climate','breakables','fleet','portui','neighborhood','atlas9','terminal9','operation','defuse','islands9','supply','royale','radio9','interface','dispatch','input','controls']
 # Three r160 generates UUIDs through Math.random. Give Three a lexical
 # Math scope so new decoration can allocate IDs without moving gameplay RNG.
 def code(n):
+    if n=='howler.core.min':return (folder/(n+'.js')).read_text()
     src=read(n+'.js').replace('VERSION_NUMBER',str(version))
     if n=='three.min':
         return 'const rendererMath=Object.create(Math);\n((Math)=>{\n'+src+'\n})(rendererMath);'
@@ -40,7 +41,7 @@ html=html.replace('FONT_URI',data((folder/'russo.ttf').read_bytes(),'font/ttf'))
 for f in ['cover','sky','grit','hull']:
     html=html.replace(f.upper()+'_URI',webp(f))
 html=html.replace('WEAR_URI',data((folder/'beta1/wear.png').read_bytes(),'image/png'))
-for f in ['THREE-LICENSE.txt','russo-license.txt','cast/NOTICE.txt']:
+for f in ['HOWLER-LICENSE.txt','THREE-LICENSE.txt','russo-license.txt','cast/NOTICE.txt']:
     html+='\n<!--\n'+read(f)+'\n-->'
 output=dist/'Skybreak.html'
 output.write_text(html)

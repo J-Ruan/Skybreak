@@ -20,7 +20,7 @@ const lobby=(()=>{
     '<aside id="identity"></aside><aside id="recruit" hidden></aside><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
-  let pinch=0,cool=0,flightFence,bayReady=false,warming=false;
+  let pinch=0,flightFence,bayReady=false,warming=false;
   let submitted=0,settleUntil=0;
   // A cold driver can block the compositor for a full shader compilation.
   // After a long first presentation reserve one input turn before the next
@@ -125,7 +125,6 @@ const lobby=(()=>{
         // path can start the identical promise at any time.
         if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:500});else setTimeout(warm,0)
       }
-      if(now>cool&&cool&& !pref.mute){Sound.cue('dock');Sound.speak(8);cool=now+38000}
     }catch(e){console.warn(e);error='机库渲染中止 · 请刷新';update()}
   }
   function roster(active){
@@ -133,7 +132,7 @@ const lobby=(()=>{
   }
   async function actionBase(k){
     if(state!=='menu')return;
-    Sound.unlock();Sound.cue('click');if(!cool)cool=performance.now()+19000;
+    Sound.unlock();Sound.cue('click');
     const {id,cfg}=selected();
     if(k==='retry3d'){error='';initial=false;update();return}
     if(k==='base'||k==='roles')roster(k==='roles');

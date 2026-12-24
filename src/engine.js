@@ -1,6 +1,7 @@
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
-const pref={coach:true,captionSize:1,opaque:false,simple:false,layout7:{},lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false,shake:true,assist:true};
+const audioDefaults=Object.freeze({hub:0,ambience:.45,scoreMode:'adaptive',killVoice:false,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false});
+const pref={coach:true,captionSize:1,opaque:false,simple:false,layout7:{},lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,...audioDefaults,shake:true,assist:true};
 try{
   const saved=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.settings||JSON.parse(localStorage.getItem(storage)||'{}');
   if(saved.voice==null&&typeof saved.fx==='number')pref.voice=saved.fx;
@@ -13,7 +14,8 @@ try{
   }
 }catch{}
 if(!['auto','high','ultra','low'].includes(pref.quality))pref.quality='auto';
-for(const key of ['fx','music','voice','sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
+for(const key of ['fx','music','voice','hub','ambience','sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
+if(!['adaptive','full','off'].includes(pref.scoreMode))pref.scoreMode='adaptive';
 function save(){return manifest.preferences()}
 const fmt=n=>String(n).padStart(6,'0');
 const dims=['休闲','标准','极限'];

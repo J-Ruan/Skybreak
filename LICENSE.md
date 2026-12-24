@@ -2,6 +2,7 @@
 
 这里列出随《破空行动》分发的第三方文件及其许可。仓库尚未为原创部分另行指定开源许可。
 
+- [Howler.js Core 2.2.4](https://github.com/goldfire/howler.js/tree/v2.2.4) 用于本地配乐播放，随包保留 [MIT 许可](assets/HOWLER-LICENSE.txt)。
 - [Three.js](assets/THREE-LICENSE.txt) 用于 3D 渲染。
 - [Russo One](assets/russo-license.txt) 用于游戏字体。
 - [人物模型与贴图](assets/cast/NOTICE.txt) 包含 MakeHuman 的 CC0 素材及来源。

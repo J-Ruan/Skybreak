@@ -400,3 +400,7 @@ body.touch:not(.driving) #road #roadSign{
  top:var(--wy);left:var(--wx);right:auto;transform:none;width:var(--ww);min-width:0;
  font-size:12px;line-height:17px;padding:2px;pointer-events:none
 }
+
+.opt7 .scoreBox{margin:14px 0 8px;padding:4px 12px;border:1px solid #96fff72b;border-radius:14px;background:linear-gradient(125deg,#42adae19,#11232e42)}
+#modal .opt7 #scoreFile{color:#9ff2ed;overflow-wrap:anywhere}
+#modal .opt7 #localScore{display:none}

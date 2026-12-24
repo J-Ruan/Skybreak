@@ -68,7 +68,7 @@ const briefing=(()=>{
 
 const options7=(()=>{
   const groups={
-    audio:{name:'声音',defaults:{fx:.85,voice:.85,music:.48,mute:false,dynamics:'field'}},
+    audio:{name:'声音',defaults:audioDefaults},
     view:{name:'画面与字幕',defaults:{quality:'auto',flash:'weak',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,shake:true,captionSize:1,opaque:false,simple:false}},
     input:{name:'操控',defaults:{assist:true,sensitivity:1}}
   };
@@ -88,9 +88,15 @@ const options7=(()=>{
     clean();Sound.stopPreview();
     const actions=Object.entries(groups).map(([k,g])=>btn('pref-'+k,g.name)).join('');
     return '<div class="opt7"><nav>'+actions+'</nav><p role="status" id="optNote"></p>'+
-      wrap('audio',check('mute','全部静音')+bar('fx','音效')+bar('voice','语音与播报')+bar('music','背景音乐')+
+      wrap('audio',check('mute','全部静音')+bar('fx','音效')+bar('voice','语音与播报')+bar('hub','大厅环境')+bar('ambience','战场风雨')+
+        check('killVoice','旧版英文击杀播报')+
         select('dynamics','动态范围',{field:'战场 · 标准',night:'夜间 · 压缩'})+
-        '<p>建议先降低系统音量。静音时保留关键警告。</p><div class="samples">'+btn('try-left','左脚步')+btn('try-right','右脚步')+btn('try-voice','播报')+btn('try-stop','停止')+'</div><p role="status" id="audition"></p>')+
+        '<p>静音仍显示关键字幕。夜间模式可减小响度差。</p><div class="samples">'+btn('try-left','左脚步')+btn('try-right','右脚步')+btn('try-voice','任务播报')+btn('try-operator','干员')+'</div>'+
+        '<div class="scoreBox">'+bar('music','战斗配乐')+select('scoreMode','播放方式',{adaptive:'战术动态',full:'持续播放',off:'关闭'})+
+        '<p>战术动态下，撤离、爆破和大逃杀在交火时起乐，靶场保持安静。近处脚步和任务播报会压低配乐。</p>'+
+        '<p role="status" id="scoreFile"></p><input id="localScore" type="file" accept="audio/*" hidden>'+
+        '<div class="samples">'+btn('track-pick','选择本地配乐')+btn('track-clear','恢复内置')+'</div><p>仅在本页使用，不上传，不写入存档。建议 MP3，最大 20 MB。</p></div>'+
+        '<div class="samples">'+btn('try-music','试听配乐')+btn('try-stop','停止试听')+'</div><p role="status" id="audition"></p>')+
       wrap('view',select('captionSize','字幕字号',{1:'标准','1.2':'大','1.4':'特大'})+check('opaque','字幕深色实底')+
         '<div id="radioSample"><b>最后五秒！</b></div>'+check('simple','简洁 HUD')+
         select('quality','画面精度',{auto:'自动',ultra:'超清 · 超采样',high:'高清 · 实时反射',low:'流畅'})+
@@ -107,6 +113,7 @@ const options7=(()=>{
   function sample(){
     const demo=$('#radioSample b');
     if(!demo)return;
+    soundtrack.show();
     demo.style.fontSize=15*pref.captionSize+'px';
     demo.style.background=pref.opaque?'#06141e':'#06141ee8';
     showStatus()
@@ -122,6 +129,9 @@ const options7=(()=>{
     clearTimeout(timer);timer=setTimeout(showStatus,390)
   }
   function adjust(el){
+    if(el.id==='localScore'){
+      Sound.stopPreview();soundtrack.pick(el.files[0]);el.value='';return
+    }
     const k=el.dataset.opt;
     if(!k)return;
     Sound.stopPreview();
@@ -140,6 +150,8 @@ const options7=(()=>{
       return true
     }
     Sound.stopPreview();
+    if(k==='track-pick'){Sound.unlock();$('#localScore').click();return true}
+    if(k==='track-clear'){soundtrack.clear();return true}
     if(k.startsWith('pref-')){
       const n=$('#'+k);
       n.scrollIntoView({block:'start'});n.querySelector('input,select,button')?.focus({preventScroll:true});return true

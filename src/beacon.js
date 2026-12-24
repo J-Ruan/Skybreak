@@ -92,7 +92,8 @@ const induction=(()=>{
     return '<p class="hxNote">'+body+'</p>'
   }
   const battery=o=>o?.evidence==='cell';
-  const itemName=o=>battery(o)?'备用电池':o.evidence==='black'?'HX-17 记录仪':def(o).name;
+  const itemName=o=>battery(o)?'备用电池':o.evidence==='black'?'HX-17 记录仪':
+    o.evidence==='data'?'终端数据':o.proof===3?'银线救援箱':o.proof===4?'调令凭证':def(o).name;
   function picture(o){
     if(!battery(o))return itemPicture(o.key);
     return '<svg aria-hidden="true" class="itemPicture cellArt" viewBox="0 0 120 60">'+
@@ -241,29 +242,53 @@ const induction=(()=>{
     scene.add(root);return sceneKit={root,target,power,screen}
   }
   function hud({c,b,head,w,vertical,mob,text,box,ring,project}){
+    const sc=instrumentScale(W,H),compact=H<510;
+    const px=n=>n/sc;
     const t=current(),r=s.raid,i=t.step,q=t.points[i],d=range(p.pos,q.pos);
-    const width=clamp(w-(vertical?235:370),210,430),x=c-width/2,y=head+(vertical?12:0);
+    const width=vertical?min(w-px(20),510):max(310,min(w-480,max(486,px(394))));
+    const x=c-width/2,y=head,ht=px(vertical?68:compact?55:clamp(86*sc,74,110));
     const action=(mob?mobile:cues)[i],stuck=t.elapsed>20;
     let detail=action;
     if(i===5&&r.near)detail=r.holding?'接应中　'+max(0,8-r.progress).toFixed(1)+' 秒 · 留在圈内':padReason(r.near)||(mob?'点接应，守住 8 秒':'按 F 呼叫，守住 8 秒');
     else if(i===2&&q.open)detail='电池未装入 · 重新拾取';
-    else if(t.elapsed<4.5&&i===5)detail=radio[i];
+    else if(t.elapsed<4.5&&i===5&&vertical)detail='机组　看货板。HX-17。别按塔台的灯走。';
     else if(stuck&&d>4&&i!==3)detail='沿引导靠近 · 暂停可回到本步起点';
     else if(t.elapsed>8&&i===3)detail=activeGun().rounds?'对准红色圆靶中心开火':mob?'点换弹，再瞄准圆靶':'按 R 换弹，再瞄准圆靶';
-    box(x,y,width,68,'#061828e8');
-    text('0'+(i+1)+' / 06     '+titles[i],c,y+19,18,'#98fff0','center',true);
-    text(detail,c,y+45,min(16,(width-12)/detail.length),'#fff2d9','center',true);
-    for(let j=0;j<6;j++)box(x+j*width/6,y+64,width/6-2,4,j<i?'#79eacf':j===i?'#ffb464':'#394855');
-    if(r.holding)box(x,y+68,width*r.progress/8,4,'#73ffe7');
-    if(i<5&&t.elapsed<4.5&&b>205&&!vertical&&!p.aim){
-      const cap=radio[i],size=min(15,(width-12)/cap.length);
-      box(x,y+72,width,29,'#051523cb');text(cap,c,y+86,size,'#e1f9fc','center',true)
+    const accent='#ffbf62',ink='#061726',active=r.holding||t.near||p.supply;
+    const stripe=active?'#6dffe0':accent;
+    const capH=ht*.435,scale=min(ht/82,1.36),badge=75*scale;
+    box(x,y,width,ht,'#041420f5');
+    box(x,y,width,capH,'#103044');
+    box(x,y,badge,capH,stripe);
+    text('0'+(i+1)+' / 06',x+badge/2,y+capH*.5,17*scale,ink,'center',true);
+    text(titles[i],c,y+capH*.5,22*scale,'#ffffff','center',true);
+    // Use measured glyph widths, so Latin key names do not shrink the whole line.
+    const size=clamp(24*scale,px(15),px(30)),mid=y+capH+(ht-capH)*.47;
+    const hot=detail.match(/^(WASD|按住 F|按 F|按 R|左摇杆|长按互动|长按搜索|右键|点瞄准|点接应|接应中|点换弹)/)?.[0];
+    const body=detail.slice(hot?.length||0).trim();
+    ctx.save();ctx.font='900 '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+    const key=hot?ctx.measureText(hot).width+size*1.1:0,total=key+ctx.measureText(body).width;
+    const fit=min(1,(width-22)/total);
+    ctx.translate(c,mid);ctx.scale(fit,fit);
+    if(hot){
+      box(-total/2,-size*.65,key-size*.4,size*1.32,stripe);
+      text(hot,-total/2+key/2-size*.2,0,size,ink,'center',true)
     }
-    const [px,py,back]=project(q.pos);
-    if(!back&&d>2&&px>30&&px<w-30&&py>y+90&&py<2*b-45){
+    text(body,-total/2+key,0,size,hot?'#fff':stripe,'left',true);
+    ctx.restore();
+    const progress=r.holding?r.progress/8:t.hold?t.hold/1.2:p.interact||0;
+    for(let j=0;j<6;j++)box(x+j*width/6,y+ht-4,width/6-2,4,j<i?'#66f2db':j===i?accent:'#38576b');
+    if(progress)box(x+i*width/6,y+ht-4,(width/6-2)*progress,4,'#fff');
+    const showRadio=t.elapsed<4.5&&!vertical&&!compact&&!p.aim&&!r.holding&&!Sound.subtitle();
+    if(showRadio){
+      const cap=radio[i],font=min(18*scale,(width-12)/cap.length);
+      box(x,y+ht+4,width,34*scale,'#051523e8');text(cap,c,y+ht+4+17*scale,font,'#d1faff','center',true)
+    }
+    const [screenX,py,back]=project(q.pos);
+    if(!back&&d>2&&screenX>30&&screenX<w-30&&py>y+ht+(showRadio?40*scale:0)&&py<2*b-45){
       const high=i===3?'#ffad65':'#8cffe3';
-      if(i!==3)ring(px,py,11,high,2);
-      text(round(d)+' m',px,py-(i===3?max(25,1.2*b/max(1,d)):26),15,high,'center',false,true)
+      if(i!==3)ring(screenX,py,11,high,2);
+      text(round(d)+' m',screenX,py-(i===3?max(25,1.2*b/max(1,d)):26),15,high,'center',false,true)
     }
   }
   function clear(){if(sceneKit)sceneKit.root.visible=false}

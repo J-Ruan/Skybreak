@@ -72,11 +72,11 @@ const dossier=(()=>{
       const n=i+1,done=n<=b.story,live=n===b.track,id='c'+n;
       const trophy=n===1||n===4||n===6;
       return tile('0'+n+' / 06　'+(done?'已交付':n>b.story+1?'未解锁':live?'追踪中':'可接取'),name,
-        (n===1?induction.log(b)+'<p>黑潮撤离　·　港区卸货点</p><ol><li>核对货板编号</li><li>长按 '+(touch()?'互动':'F')+' 收回记录仪</li><li>带着记录仪撤离</li></ol>':'<p>'+escapeText(desc)+'</p>')+
+        silverline.note(n,b)+(n===1?'<p>黑潮撤离　·　港区卸货点</p><ol><li>核对货板编号</li><li>长按 '+(touch()?'互动':'F')+' 收回记录仪</li><li>带着记录仪撤离</li></ol>':'<p>'+escapeText(desc)+'</p>')+
         '<p>奖励　'+xp+' XP　·　'+reward+'</p>'+
         (done?trophy?award(id,b,reward,n===6?'title':'badge'):grant(id,b,reward):'')+
-        (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,'整备出发　›',live):'')+
-        (done&&n===6?'<p>终章回执 · 失联机组获救，航道重新开放。</p>':''),'evidence '+(chapter===n?'current ':'')+(live?'prime':''))
+        (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,n===6?'进入经典战术 · 五波':'整备出发　›',live):'')+
+        (done&&n===6?btn('silver:tracks','静默十二秒 · 对照双轨记录'):''),'evidence '+(chapter===n?'current ':'')+(live?'prime':''))
     }).join('')+tile('加密频道　/　'+sec.docs.length+' 份','潮线之下','<p>商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。</p><p>保险库 '+(sec.vault?'已发现':'未知')+'　文件 '+(sec.docs.join(' / ')||'—')+'　实验室 '+(sec.lab?'已归档':'未知')+'</p>')
   }
   function daily(b){
@@ -140,7 +140,7 @@ const dossier=(()=>{
     const use=Object.entries(r.guns).map(([k,a])=>'<p>'+guns[career.weapons.indexOf(k)].name+'　'+round(100*a.shots/max(1,r.shots))+'% 射击　'+a.kills+' 淘汰　+'+(a.xp||0)+' 熟练</p>').join('');
     const grade=r.excluded?'':r.xp>=280?'S':r.xp>=180?'A':r.xp>=100?'B':'C';
     const income=r.mode==='raid'?'<p>物资 '+signed(r.net)+'　钱包 '+signed(r.walletChange)+'（含保费 '+r.fee+'）　综合 '+signed(r.total)+'</p>'+(r.ledger?.old!=null?'<p>旧装备 '+r.ledger.old+' · 新物 '+r.ledger.found+' · 委托 '+r.ledger.bonus+' · 消耗折损 '+r.ledger.spent+' · 遗失 '+r.ledger.lost+' · 借用收回 '+r.ledger.loan+'</p>':''):'';
-    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
+    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+silverline.report(r,true)+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
       '<p>结算前后 XP　'+r.beforeXP+' → '+r.afterXP+'</p>'+
       (r.mode==='team'?'<p>评级 '+signed(r.ratingChange)+' · 胜 +20 / 平 +5 / 负 −5</p>':'')+
       (r.mode==='classic'&&r.result!=='中断放弃'?'<p>'+(r.tactical?'战术':'街机')+' · '+dims[r.difficulty]+' · '+r.waves+' 波</p>':'')+
@@ -226,7 +226,7 @@ const dossier=(()=>{
     try{
       if(k==='retry'){
         const r=manifest.complete(s.freeze);if(!r)return retry();
-        return finishPanel(r.result,summary(r)+btn('menu','返回基地'))
+        return finishPanel(r.result,silverline.report(r)+summary(r)+btn('menu','返回基地'))
       }
       if(k==='fold'){fold=!fold;return lobby.update()}
       if(k==='open'||k==='read'){

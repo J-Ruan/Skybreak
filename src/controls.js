@@ -101,7 +101,8 @@ function openScreen(id){
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
-    words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',true)+'<details class="uxReport"><summary>成绩与战报</summary>';
+    if(s.run.chapter===6)words+=silverline.report(s.freeze);
+    words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',s.run.chapter!==6)+'<details class="uxReport"><summary>成绩与战报</summary>';
     words+=dossier.summary(manifest.data.book.reports[0]?.id===s.run.id?manifest.data.book.reports[0]:s.freeze)+'<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
     if(s.tactical){
@@ -199,7 +200,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(induction.action(key)||fieldGuide.action(key)||dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
+  if(silverline.action(key)||induction.action(key)||fieldGuide.action(key)||dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }

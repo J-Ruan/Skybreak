@@ -202,6 +202,7 @@ function nextWave(){
   if(s.tactical){G.med=null;refreshGear()}else{p.shield=p.limit;p.hp=min(100,p.hp+32)}
   p.dashCD=p.dash=0;
   beginFront();
+  if(s.mission?.chapter===6&&!s.mission.passed){town.target=s.mission.objects[0];planGuide()}
   if(!s.advance&&s.wave===5){
     p.pos.set(0,0,14);p.vel.set(0,0,0);p.yaw=0;p.pitch=.11;p.eye.set(0,1.72,14);p.ground=true;movementInit()
   }

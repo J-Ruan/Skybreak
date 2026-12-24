@@ -21,7 +21,7 @@ const missions=(()=>{
     if(chapter===1)add('black','查验货板 · HX-17',-3,0,7,'case');
     if(chapter===2)add('data','接入 L2 终端',3,4,-103);
     if(chapter===3){
-      add('chart','核对 19 号病历',-38,0,-100);
+      add('chart','核对 19 号病历',-40,0,-100);
       add('signal','比对特工信标',-43,0,-105,'case')
     }
     if(chapter===5){
@@ -62,6 +62,7 @@ const missions=(()=>{
     if(!m||!m.chapter)return;
     if(m.failed)return s.raid.pads[0];
     if(m.chapter===5)return m.passed?s.raid.pads[0]:m.cart;
+    if(m.chapter===4&&s.raid.eliteDown&&!s.run.commander)return s.raid.pads[0];
     if(m.chapter===4||m.chapter===3&&m.stage===2){
       if(carried().some(o=>o.proof===m.chapter&&o.run===s.run.id))return s.raid.pads[0];
       return sites.find(b=>b.items?.some(o=>o.proof===m.chapter))||s.raid.goal
@@ -102,11 +103,12 @@ const missions=(()=>{
       case 'data':m.active=true;announce('保持在终端 4 米内 · 离开会暂停');break;
       case 'chart':m.stage++;announce('病床 19 · 搜索西侧信标');break;
       case 'signal':m.stage++;announce('信号匹配 · 搜索银线救援箱');break;
-      case 'radio':m.stage++;m.passed=true;announce('电台在线 · 守到第五波并消灭主宰');break;
-      case 'truck':m.active=true;announce('运输开始 · 保持 9 米内并清除伏兵');break;
+      case 'radio':m.stage++;m.passed=true;town.target=null;planGuide();announce('电台在线 · 守到第五波并消灭主宰');break;
+      case 'truck':m.active=true;q.name='护送运输车';announce('运输开始 · 保持 9 米内并清除伏兵');break;
       default:
         if(m.vault&&issue(q.id)){m.found.push(q.id);announce('获得 '+q.name);door(m)}
     }
+    if(['data','signal','truck','radio'].includes(q.id))silverline.record(m);
     if(s.raid&&s.raid.navigate==='story')raidGuide()
   }
   function available(q,m){
@@ -193,10 +195,16 @@ const missions=(()=>{
     const proof=carried().some(o=>o.run===r.id&&o.proof===m.chapter);
     const ok=[false,has('black'),has('data'),m.stage===2&&proof,proof&&r.commander,m.passed,m.passed&&r.boss&&s.wave===5][m.chapter];
     if(m.chapter===1&&!r.excluded)r.hxSeen=!!m.hxSeen;
+    if(m.chapter>=2&&!r.excluded){
+      r.observed=!!m.observed;
+      if(m.failed)r.storyStop='cart';
+      else if(r.success&&!ok)r.storyStop=m.chapter===6?(m.passed?'boss':'radio'):
+        m.chapter===5?'escort':m.chapter===4&&!r.commander?'order':'item'
+    }
     r.storyDone=!!(ok&&r.success);
     if(m.chapter&&!r.storyDone)r.failure=m.failed?'护送车损毁':!r.success?'未完成撤离或通关':'核验步骤或本局专件缺失'
   }
-  function hud({text,box,c,b,head,vertical}){
+  function hud({text,box,c,b,head,w,vertical,mob,boss,sc}){
     const m=s.mission;
     if(!m)return;
     const q=objective();
@@ -205,10 +213,28 @@ const missions=(()=>{
     if(s.run.challenge&&!msg)msg='限时航线 · 搜箱 '+min(s.run.boxes.length,3)+'/3 · '+(s.time>180?'已超时':ceil(180-s.time)+' 秒内撤离');
     if(m.failed)msg='运输车被毁 · 本局无法交付';
     if(m.near&&available(m.near,m))msg=(touch()?'长按互动':'按住 F')+'  /  '+m.near.name+'  '+round(100*m.hold/1.2)+'%';
-    if(m.chapter===1&&s.raid?.near&&!has('black'))msg='未携带记录仪 · 可以撤离，主线不交付';
+    const n=m.chapter,classic=n===6;
+    if(n===4&&s.raid.eliteDown&&!s.run.commander)msg='目标已阵亡 · 未亲自击败，下局重试';
+    if(n===6&&m.passed)msg='银线在线　'+min(5,s.run.waves)+' / 5　'+(s.wave<5?'守住港区':s.run.boss?'清除余敌':'击败主宰');
+    let warning=false;
+    if(n&&s.raid?.near&&q!==s.raid.pads[0]&&!m.failed){
+      const reason=['','未带记录仪','未带终端数据','未带救援箱','未带调令凭证','尚未交接'][n];
+      msg=reason+' · 可撤离，主线不交付';warning=true
+    }
     if(msg){
-      const y=head+(s.mode==='classic'&&s.wave===5?105:vertical?80:65);
-      box(c-161,y,322,25,'#061927e6');text(msg,c,y+13,14,'#ffc375','center',true)
+      if(mob&&classic&&(s.banner||s.clear)&&!boss)return;
+      // On touch screens use the second line of the raid clock, away from the radar.
+      const inline=mob&&s.raid&&n;
+      const y=inline?head+(vertical?12:0)+27:head+(classic?(boss?102:56):mob?vertical?95:83:vertical?70:60);
+      const width=inline?(vertical?254:340):min(w-24,vertical?(boss?246:342):454);
+      const ht=inline?27:36,bar=warning||m.failed?'#ff915c':'#ffd080';
+      const font=min(inline?19:22,24/sc);
+      ctx.save();ctx.font='900 '+font+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+      const size=min(font,font*(width-19)/max(1,ctx.measureText(msg).width));ctx.restore();
+      box(c-width/2,y,width,ht,'#041621f7');box(c-width/2,y,4,ht,bar);
+      text(msg,c,y+ht*.49,size,bar,'center',true);
+      if(m.active&&n===2)box(c-width/2,y+ht-3,width*m.download/12,3,'#62ffde');
+      if(classic&&m.passed)for(let i=0;i<5;i++)box(c-width/2+i*width/5,y+ht-3,width/5-3,3,i<s.run.waves?'#7effe5':'#426074')
     }
   }
   // One instanced draw per prop plus a local, reusable stencil.
@@ -271,6 +297,58 @@ const missions=(()=>{
       for(let i=0;i<5;i++)add(-.06,1.21-i*.061,.126,.28+.12*cos(i),.015,.02,i===0?gold:blue);
       add(0,.744,.18,.61,.063,.27,white);add(.27,1.07,.15,.032,.36,.026,blue)
     }
+    // Reuse the quest model cache. These details have no hitboxes.
+    function panel(map,width,height,x,y,z,side=1){
+      const o=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map}));
+      o.position.set(x,y,z);o.rotation.y=side<0?PI:0;g.add(o);return o
+    }
+    if(k==='data'){
+      const map=canvasMap(768,384,a=>{
+        a.fillStyle='#061923';a.fillRect(0,0,768,384);
+        a.strokeStyle='#1a3943';a.lineWidth=2;
+        for(let i=0;i<768;i+=32){a.beginPath();a.moveTo(i,0);a.lineTo(i,384);a.stroke()}
+        for(let i=0;i<384;i+=32){a.beginPath();a.moveTo(0,i);a.lineTo(768,i);a.stroke()}
+        a.font='bold 35px sans-serif';
+        for(let j=0;j<2;j++){
+          const y=104+j*178;a.fillStyle=a.strokeStyle=j?'#7effdf':'#ffc277';
+          a.fillText(j?'02    检修':'01    公开',26,y+11);a.beginPath();
+          for(let x=0;x<540;x++){
+            const u=x%135,h=j?([3,5,8,12][floor(x/135)]*(u>28&&u<103?5:0)*Math.sign(sin(u*.19))):(8+32*exp(-u/40))*sin(u*1.5);
+            a.lineTo(x+202,y+h)
+          }
+          a.lineWidth=5;a.stroke()
+        }
+      });
+      for(const side of [-1,1])panel(map,.68,.354,0,1.07,.17*side,side)
+    }
+    if(k==='chart'||k==='signal'){
+      const map=canvasMap(384,212,a=>{
+        a.fillStyle='#fbf2d5';a.fillRect(0,0,384,212);a.fillStyle='#1c3542';
+        a.font='900 162px sans-serif';a.fillText('19',12,164);
+        a.fillStyle='#ae442f';a.fillRect(251,79,108,32);a.fillRect(289,41,32,108);
+        a.fillStyle='#16424e';a.fillRect(0,189,384,23)
+      });
+      for(const side of [-1,1]){
+        const o=panel(map,.46,.25,0,k==='chart'?1.07:.42,(k==='chart'?.17:.366)*side,side);
+        o.rotation.z=PI-.08
+      }
+    }
+    if(k==='truck'){
+      for(const side of [-1,1]){
+        add(.49*side,.84,-.15,.025,.45,.45,0x2a625c);
+        add(.51*side,.84,-.15,.021,.33,.095,white);add(.51*side,.84,-.15,.02,.095,.33,white)
+      }
+      add(0,.84,-.78,.36,.095,.024,white);add(0,.84,-.78,.095,.36,.025,white)
+    }
+    if(k==='radio'){
+      add(0,1.42,0,.8,.145,.17,rubber);
+      g.userData.lamps=Array.from({length:5},(_,i)=>{
+        const lamp=new T.Mesh(cubes,new T.MeshBasicMaterial({color:0x425157}));
+        lamp.scale.set(.108,.079,.198);lamp.position.set(.15*(i-2),1.42,0);
+        g.add(lamp);return lamp
+      })
+    }
+
     const mesh=new T.InstancedMesh(cubes,paint,parts.length),mat=new T.Matrix4();
     parts.forEach(([x,y,z,w,h,d,color],i)=>{
       mesh.setMatrixAt(i,mat.makeScale(w,h,d).setPosition(x,y,z));mesh.setColorAt(i,new T.Color(color))
@@ -279,7 +357,7 @@ const missions=(()=>{
     if(q){
       const map=canvasMap(512,80,a=>{
         a.fillStyle='#0a1b29';a.fillRect(0,0,512,80);a.fillStyle='#ffb66d';a.fillRect(0,0,10,80);
-        a.fillStyle='#ecffff';a.textAlign='center';a.font='bold 43px sans-serif';a.fillText(q.name,257,56,463)
+        a.fillStyle='#ecffff';a.textAlign='center';a.font='bold 43px sans-serif';a.fillText(k==='truck'?'白十字运输车':q.name,257,56,463)
       });
       const tag=new T.Sprite(new T.SpriteMaterial({map,depthTest:true}));
       tag.position.y=q.kind==='case'?1.06:1.64;tag.scale.set(1.19,.186,1);g.add(tag)
@@ -288,12 +366,31 @@ const missions=(()=>{
   }
   function draw(){
     const m=s.mission;if(!m)return;
+    if(m.chapter===4){
+      const bin=s.raid.eliteDown&&sites.find(b=>b.items?.some(o=>o.proof===4&&o.run===s.run.id));
+      if(bin&&range(bin.pos,p.pos)<22){
+        let order=models.get('order');
+        if(!order){
+          const map=canvasMap(512,288,a=>{
+            a.fillStyle='#c7b48e';a.fillRect(0,0,512,288);
+            a.fillStyle='#322e25';a.font='bold 48px sans-serif';a.fillText('调令    /    07',22,62);
+            a.fillText('灯位   E 17    N 04',22,144);
+            a.translate(35,152);a.rotate(-.08);a.fillStyle='#fff1c9';a.fillRect(0,0,460,120);
+            a.fillStyle='#b84124';a.fillText('改至   E 31    N 09',18,75)
+          });
+          order=new T.Mesh(new T.PlaneGeometry(.48,.27),new T.MeshBasicMaterial({map,side:T.DoubleSide}));
+          order.rotation.x=-PI*.42;scene.add(order);models.set('order',order)
+        }
+        order.visible=true;order.position.set(bin.pos.x,bin.floor+.32,bin.pos.z)
+      }else if(models.has('order'))models.get('order').visible=false
+    }
     for(const q of [...m.objects,...m.hidden]){
-      const visible=range(q.pos,p.pos)<32&&(q===m.cart||available(q,m)||m.active&&q.id==='data');
+      const visible=range(q.pos,p.pos)<32&&(q.id==='radio'||q===m.cart||available(q,m)||m.active&&q.id==='data');
       if(!visible&&!models.has(q.id))continue;
       const g=model(q.id,q);g.visible=visible;
       g.position.set(q.pos.x,q.floor,q.pos.z);
-      const tag=g.children.at(-1);tag.visible=range(q.pos,p.pos)>3;
+      if(q.id==='radio')g.userData.lamps.forEach((lamp,i)=>lamp.material.color.set(!m.passed?0x415561:i<s.run.waves?0x5bffca:i===s.wave-1?0xffb048:0x415561));
+      const tag=g.children.at(-1);tag.visible=range(q.pos,p.pos)>3&&!(m.passed&&q.id==='radio');
       if(q===m.cart){
         g.rotation.y=m.angle||0;
         for(const o of g.children)if(o.name==='wheel')o.rotation.x=m.wheels;

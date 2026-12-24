@@ -207,7 +207,7 @@ function enemyLoot(e){
     if(!roll(4))items.push(makeItem(caliber(p.mode),6));
     if(e.elite){const tag=taskItem('chip');if(s.run?.chapter===4){tag.run=s.run.id;tag.proof=4}items.push(tag);s.raid.goal={pos:n,name:'取回精英凭证'};s.raid.eliteDown=true}
   }else{const [k,count]=reservePack();items.push(makeItem(k,ceil(count*.46)))}
-  leaveItems(items,n,flesh?'步兵装备':'机械残骸')
+  leaveItems(items,n,e.elite&&s.run?.chapter===4?'调令凭证':flesh?'步兵装备':'机械残骸')
 }
 function usable(b){
   return !!b&&!b.timer&&!b.cooldown&&(!b.open||b.items.length>0)&&accessible(b)

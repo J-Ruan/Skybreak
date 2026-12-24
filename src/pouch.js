@@ -58,6 +58,7 @@ function transact(from,to,commit=false){
     if(to==='drop')leaveItems([src],p.pos,'丢弃物',ground);
     for(const [bin,items] of world)bin.items=items.filter(Boolean);
     G.bag=bag;G.slots=slots;
+    if(s.mission?.chapter===4&&s.run.commander&&bag.some(o=>o?.proof===4&&o.run===s.run.id))silverline.record(s.mission);
     const changed=from==='e'+G.active||to==='e'+G.active;
     if(!slots[G.active])G.active=hands.find(k=>slots[k]);
     if(changed){p.empty=!!activeGun().chamber;p.aim=p.heat=p.kick=p.chain=0}
@@ -96,6 +97,8 @@ function unload(o){
 const suits=o=>def(o).kind==='ammo'?hands.some(k=>G.slots[k]&&caliber(def(G.slots[k]).gun)===o.key):
   o.key in parts?compatible(p.mode,o.key):true;
 function desc(o){
+  if(o.proof===4)return '调令凭证 · 坐标贴纸下露出原来的灯位，带出后核查';
+  if(o.proof===3)return '银线救援箱 · 夹层内有两份航图，带出后核查';
   if(o.evidence==='cell')return '引航灯 · 安装到接收机，离开演练后归还';
   if(o.evidence)return ({key:'检修钥匙 · 东端 B1',black:'货板 HX-17 · 记录仪',data:'港口核心 · 终端数据'})[o.evidence]||'机密文件 0'+o.evidence.slice(-1);
   if(o.task)return '封存专件 · 保持随身，成功带出兑现行动奖励';
@@ -126,7 +129,7 @@ function renderCell(key,o,title=''){
   const flags=incompatible?'<em class="mismatch">不适配</em>':
     d.power>1?'<em>'+d.power+'×</em>':o.mods&&Object.keys(o.mods).length?'<em>改 '+Object.keys(o.mods).length+'</em>':'';
   const wear=d.max?'<i class="durability" style="width:'+o.hp/d.max*100+'%"></i>':'';
-  return '<button class="cell g'+d.grade+(o.evidence==='cell'?' practiceCell':'')+(picked?' picked':'')+(live?' live':'')+'"'+attr+
+  return '<button class="cell g'+d.grade+(o.evidence==='cell'?' practiceCell':'')+(o.proof||o.evidence==='data'||o.evidence==='black'?' storyProof':'')+(picked?' picked':'')+(live?' live':'')+'"'+attr+
     ' aria-label="'+label+'" aria-pressed="'+picked+'" title="'+label+'">'+
     induction.picture(o)+'<small>'+(s.raid?(o.task?'任务':sourceName(o))+' '+(title||rarityMarks[d.grade]):title||rarityMarks[d.grade]+' <span>'+rarity+'</span>')+'</small>'+flags+
     '<span class="caption"><b>'+induction.itemName(o)+'</b><strong>'+amount+'</strong></span>'+wear+'</button>'

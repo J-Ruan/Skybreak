@@ -2106,6 +2106,25 @@ body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit
   #guideInvite button.btn{display:inline-block;width:auto;margin:0;padding:5px}
 }
 
+#pouch .cell.storyProof{outline:2px solid #ffbc6e;outline-offset:-2px}
+#modal .silverNote,#modal .logTracks{
+  background:linear-gradient(115deg,#092534ee,#0b253bc7);border-left:3px solid #ffb46c;
+  margin:.75em 0;padding:12px 16px;text-align:left;border-radius:0 12px 12px 0
+}
+#modal .silverNote small,#modal .logTracks small{color:#9bffeb;letter-spacing:.1em;font-size:13px;font-weight:800}
+#modal .silverNote p{color:#f0f8ff;font-size:clamp(15px,1.03vw,21px);line-height:1.65;margin:.32em 0}
+#modal .silverNote summary{font-size:15px;color:#ffd69c;padding:6px 0;cursor:pointer}
+#modal .logTracks{border-color:#85ffed}
+#modal .switchTrack{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}
+#modal .logTracks [data-track]{width:100%;min-height:40px;padding:.43em;font-size:15px;margin:0;border-radius:9px}
+#modal .logTracks p{font-size:14px;color:#bfdae1;margin:.9em 0 .1em}
+#modal .trackText svg{display:block;width:100%;height:auto;margin:12px 0;color:#9dfff1;background:repeating-linear-gradient(90deg,#95ffd666 0 1px,transparent 1px 25%),#061824}
+#modal .switchTrack+.trackText svg{color:#ffc584}
+#modal .logTracks [aria-pressed=true]{background:#9bffeb;color:#041d28}
+.trackText div{display:flex;align-items:baseline;border-bottom:1px solid #b7eff328;padding:.45em 0;gap:12px;font-size:15px;line-height:1.5;color:#fff}
+.trackText time{font:700 13px monospace;color:#ffbd7c}
+.arrival{display:flex;gap:6px;margin:0 0 14px}.arrival i{flex:1;height:4px;border-radius:2px;background:#7dffe1;box-shadow:0 0 11px #42ede596}
+
 </style>
 </head>
 <body>
@@ -16201,6 +16220,7 @@ function nextWave(){
   if(s.tactical){G.med=null;refreshGear()}else{p.shield=p.limit;p.hp=min(100,p.hp+32)}
   p.dashCD=p.dash=0;
   beginFront();
+  if(s.mission?.chapter===6&&!s.mission.passed){town.target=s.mission.objects[0];planGuide()}
   if(!s.advance&&s.wave===5){
     p.pos.set(0,0,14);p.vel.set(0,0,0);p.yaw=0;p.pitch=.11;p.eye.set(0,1.72,14);p.ground=true;movementInit()
   }
@@ -17291,7 +17311,7 @@ function enemyLoot(e){
     if(!roll(4))items.push(makeItem(caliber(p.mode),6));
     if(e.elite){const tag=taskItem('chip');if(s.run?.chapter===4){tag.run=s.run.id;tag.proof=4}items.push(tag);s.raid.goal={pos:n,name:'取回精英凭证'};s.raid.eliteDown=true}
   }else{const [k,count]=reservePack();items.push(makeItem(k,ceil(count*.46)))}
-  leaveItems(items,n,flesh?'步兵装备':'机械残骸')
+  leaveItems(items,n,e.elite&&s.run?.chapter===4?'调令凭证':flesh?'步兵装备':'机械残骸')
 }
 function usable(b){
   return !!b&&!b.timer&&!b.cooldown&&(!b.open||b.items.length>0)&&accessible(b)
@@ -17411,7 +17431,7 @@ function drawHUD(){
   // Paint after mode-specific bars. On short screens leave a clear
   // lane between the score/order header and the reticle.
   function dispatchLine(){
-    const line=Sound.subtitle();
+    const line=Sound.subtitle()||(s.mission&&silverline.caption(s.mission));
     if(!line)return;
     const band=mob&&touchPlan.caption();
     const limit=band?band.width/sc-24:w-32;
@@ -17609,7 +17629,7 @@ function drawHUD(){
   if(lift&&!mob)text('G  /  '+action,c,b+103,17,aqua,'center',true,true);
   const head=plan?plan.top/sc:vertical?17:22;
   const boss=enemies.find(e=>e.type===3);
-  if(s.mission)missions.hud({text,box,c,b,head,vertical});
+
   if(s.mode!=='classic')modeHUD({c,b,head,w,h,vertical,mob,lens,text,box,ring,project});
   else{
   skew(c-105,head,210,44,dark);
@@ -17629,9 +17649,11 @@ function drawHUD(){
   }
   const xp=w-((W*.02+(small?41:W*.03+14))/sc);
   if(plan){
-    const right=c+plan.infoW/(2*sc),top=plan.infoY/sc;
-    box(c+1,top,right-c-1,21/sc,dark);
-    text('得分 '+fmt(s.score),(c+right)/2,top+10/sc,12/sc,white,'center',true)
+    if(s.mission?.chapter!==6){
+      const right=c+plan.infoW/(2*sc),top=plan.infoY/sc;
+      box(c+1,top,right-c-1,21/sc,dark);
+      text('得分 '+fmt(s.score),(c+right)/2,top+10/sc,12/sc,white,'center',true)
+    }
   }else if(vertical)text(fmt(s.score),w-24,94,19,white,'right',false,true);
   else{
     skew(xp-169,head,169,44,dark);text('得分',xp-152,head+22,14,thin,'left',true);
@@ -17639,6 +17661,7 @@ function drawHUD(){
   }
   if(!pref.simple&&s.comboT&&s.combo>1)text('×'+s.combo+' 连破',plan?c+plan.infoW/(2*sc):vertical?w-25:xp-16,plan?(plan.infoY+39)/sc:vertical?129:head+69,20,'#ffdf89','right',true,true);
   }
+  if(s.mission&&!s.driver)missions.hud({text,box,c,b,head,w,vertical,mob,boss,sc});
   if(s.driver){dispatchLine();a.restore();return}
   // Health, shield and energy.
   const y=plan?(plan.bottomY-(vertical?9:3))/sc:h-31;
@@ -17804,7 +17827,7 @@ function drawHUD(){
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
   }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
-  if(s.clear>0||s.banner>0){
+  if((s.clear>0||s.banner>0)&&!(plan&&s.mission?.chapter===6&&boss)){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);
     const y=plan?(plan.infoY+40)/sc:round(max(142,h*.228));
@@ -18374,6 +18397,7 @@ function transact(from,to,commit=false){
     if(to==='drop')leaveItems([src],p.pos,'丢弃物',ground);
     for(const [bin,items] of world)bin.items=items.filter(Boolean);
     G.bag=bag;G.slots=slots;
+    if(s.mission?.chapter===4&&s.run.commander&&bag.some(o=>o?.proof===4&&o.run===s.run.id))silverline.record(s.mission);
     const changed=from==='e'+G.active||to==='e'+G.active;
     if(!slots[G.active])G.active=hands.find(k=>slots[k]);
     if(changed){p.empty=!!activeGun().chamber;p.aim=p.heat=p.kick=p.chain=0}
@@ -18412,6 +18436,8 @@ function unload(o){
 const suits=o=>def(o).kind==='ammo'?hands.some(k=>G.slots[k]&&caliber(def(G.slots[k]).gun)===o.key):
   o.key in parts?compatible(p.mode,o.key):true;
 function desc(o){
+  if(o.proof===4)return '调令凭证 · 坐标贴纸下露出原来的灯位，带出后核查';
+  if(o.proof===3)return '银线救援箱 · 夹层内有两份航图，带出后核查';
   if(o.evidence==='cell')return '引航灯 · 安装到接收机，离开演练后归还';
   if(o.evidence)return ({key:'检修钥匙 · 东端 B1',black:'货板 HX-17 · 记录仪',data:'港口核心 · 终端数据'})[o.evidence]||'机密文件 0'+o.evidence.slice(-1);
   if(o.task)return '封存专件 · 保持随身，成功带出兑现行动奖励';
@@ -18442,7 +18468,7 @@ function renderCell(key,o,title=''){
   const flags=incompatible?'<em class="mismatch">不适配</em>':
     d.power>1?'<em>'+d.power+'×</em>':o.mods&&Object.keys(o.mods).length?'<em>改 '+Object.keys(o.mods).length+'</em>':'';
   const wear=d.max?'<i class="durability" style="width:'+o.hp/d.max*100+'%"></i>':'';
-  return '<button class="cell g'+d.grade+(o.evidence==='cell'?' practiceCell':'')+(picked?' picked':'')+(live?' live':'')+'"'+attr+
+  return '<button class="cell g'+d.grade+(o.evidence==='cell'?' practiceCell':'')+(o.proof||o.evidence==='data'||o.evidence==='black'?' storyProof':'')+(picked?' picked':'')+(live?' live':'')+'"'+attr+
     ' aria-label="'+label+'" aria-pressed="'+picked+'" title="'+label+'">'+
     induction.picture(o)+'<small>'+(s.raid?(o.task?'任务':sourceName(o))+' '+(title||rarityMarks[d.grade]):title||rarityMarks[d.grade]+' <span>'+rarity+'</span>')+'</small>'+flags+
     '<span class="caption"><b>'+induction.itemName(o)+'</b><strong>'+amount+'</strong></span>'+wear+'</button>'
@@ -18723,6 +18749,10 @@ const career=(()=>{
         b.ranked[win?'wins':draw?'draw':'loss']++;
         d.team={result:r.result,score:r.score,kills:r.kills,deaths:r.deaths,assists:r.assists}
       }
+      if(r.observed&&r.chapter>=2&&r.chapter<=6&&!b.fieldNotes?.includes(r.chapter)){
+        (b.fieldNotes||=[]).push(r.chapter);
+        if(r.chapter>b.story)r.changes.push('现场速记 · '+stories[r.chapter-1][0])
+      }
       if(r.storyDone&&r.chapter===b.story+1){
         b.story++;b.track=0;r.changes.push('交付 '+stories[b.story-1][0]+' · 声望 +1 · '+(stories[b.story]?'开放 '+stories[b.story][0]:'云港已收复'))
       }
@@ -18841,6 +18871,8 @@ const archive=(()=>{
     ok(b&&int(b.xp,career.threshold(30))&&int(b.rating)&&int(b.story,6)&&int(b.track,min(6,b.story+1))&&int(b.serial)&&int(b.chain),'book');
     ok(d.induction===undefined||['pending','skip','done'].includes(d.induction),'induction');
     ok(b.hxSeen===undefined||typeof b.hxSeen==='boolean','book.hxSeen');
+    ok(b.fieldNotes===undefined||Array.isArray(b.fieldNotes)&&b.fieldNotes.length<=5&&
+      new Set(b.fieldNotes).size===b.fieldNotes.length&&b.fieldNotes.every(n=>int(n,min(6,b.story+1))&&n>=2),'book.fieldNotes');
     ok(b.crew?.length===8&&b.crew.every(o=>int(o.xp,600)&&int(o.wins)),'book.crew');
     ok(Object.keys(b.arms).length===15&&career.weapons.every(k=>{
       const a=b.arms[k];return a&&int(a.xp,900)&&int(a.kills)&&Number.isFinite(a.damage)&&a.damage>=0
@@ -18891,6 +18923,8 @@ const archive=(()=>{
     for(const r of b.reports){
       const tag='book.reports.'+r.serial;
       ok(typeof r.id==='string'&&int(r.time,9e15)&&int(r.operator,7)&&['阵亡','撤离成功','超时','胜利','战败','平局','放弃','中断放弃'].includes(r.result),tag);
+      ok(r.observed===undefined||typeof r.observed==='boolean',tag+'.observed');
+      ok(r.storyStop===undefined||['cart','escort','item','radio','boss','order'].includes(r.storyStop),tag+'.storyStop');
       if(expedition(r.mode)&&r.result!=='中断放弃'){
         const a=r.match,list=(x,n,m)=>Array.isArray(x)&&x.length<=n&&x.every(row=>Array.isArray(row)&&row.length===m&&row.every(Number.isFinite));
         ok(a&&a.map===formats[r.mode].map&&formats[r.mode].people.includes(a.n)&&['放弃','胜利','战败','平局'].includes(r.result),tag+'.match');
@@ -19486,7 +19520,7 @@ const missions=(()=>{
     if(chapter===1)add('black','查验货板 · HX-17',-3,0,7,'case');
     if(chapter===2)add('data','接入 L2 终端',3,4,-103);
     if(chapter===3){
-      add('chart','核对 19 号病历',-38,0,-100);
+      add('chart','核对 19 号病历',-40,0,-100);
       add('signal','比对特工信标',-43,0,-105,'case')
     }
     if(chapter===5){
@@ -19527,6 +19561,7 @@ const missions=(()=>{
     if(!m||!m.chapter)return;
     if(m.failed)return s.raid.pads[0];
     if(m.chapter===5)return m.passed?s.raid.pads[0]:m.cart;
+    if(m.chapter===4&&s.raid.eliteDown&&!s.run.commander)return s.raid.pads[0];
     if(m.chapter===4||m.chapter===3&&m.stage===2){
       if(carried().some(o=>o.proof===m.chapter&&o.run===s.run.id))return s.raid.pads[0];
       return sites.find(b=>b.items?.some(o=>o.proof===m.chapter))||s.raid.goal
@@ -19567,11 +19602,12 @@ const missions=(()=>{
       case 'data':m.active=true;announce('保持在终端 4 米内 · 离开会暂停');break;
       case 'chart':m.stage++;announce('病床 19 · 搜索西侧信标');break;
       case 'signal':m.stage++;announce('信号匹配 · 搜索银线救援箱');break;
-      case 'radio':m.stage++;m.passed=true;announce('电台在线 · 守到第五波并消灭主宰');break;
-      case 'truck':m.active=true;announce('运输开始 · 保持 9 米内并清除伏兵');break;
+      case 'radio':m.stage++;m.passed=true;town.target=null;planGuide();announce('电台在线 · 守到第五波并消灭主宰');break;
+      case 'truck':m.active=true;q.name='护送运输车';announce('运输开始 · 保持 9 米内并清除伏兵');break;
       default:
         if(m.vault&&issue(q.id)){m.found.push(q.id);announce('获得 '+q.name);door(m)}
     }
+    if(['data','signal','truck','radio'].includes(q.id))silverline.record(m);
     if(s.raid&&s.raid.navigate==='story')raidGuide()
   }
   function available(q,m){
@@ -19658,10 +19694,16 @@ const missions=(()=>{
     const proof=carried().some(o=>o.run===r.id&&o.proof===m.chapter);
     const ok=[false,has('black'),has('data'),m.stage===2&&proof,proof&&r.commander,m.passed,m.passed&&r.boss&&s.wave===5][m.chapter];
     if(m.chapter===1&&!r.excluded)r.hxSeen=!!m.hxSeen;
+    if(m.chapter>=2&&!r.excluded){
+      r.observed=!!m.observed;
+      if(m.failed)r.storyStop='cart';
+      else if(r.success&&!ok)r.storyStop=m.chapter===6?(m.passed?'boss':'radio'):
+        m.chapter===5?'escort':m.chapter===4&&!r.commander?'order':'item'
+    }
     r.storyDone=!!(ok&&r.success);
     if(m.chapter&&!r.storyDone)r.failure=m.failed?'护送车损毁':!r.success?'未完成撤离或通关':'核验步骤或本局专件缺失'
   }
-  function hud({text,box,c,b,head,vertical}){
+  function hud({text,box,c,b,head,w,vertical,mob,boss,sc}){
     const m=s.mission;
     if(!m)return;
     const q=objective();
@@ -19670,10 +19712,28 @@ const missions=(()=>{
     if(s.run.challenge&&!msg)msg='限时航线 · 搜箱 '+min(s.run.boxes.length,3)+'/3 · '+(s.time>180?'已超时':ceil(180-s.time)+' 秒内撤离');
     if(m.failed)msg='运输车被毁 · 本局无法交付';
     if(m.near&&available(m.near,m))msg=(touch()?'长按互动':'按住 F')+'  /  '+m.near.name+'  '+round(100*m.hold/1.2)+'%';
-    if(m.chapter===1&&s.raid?.near&&!has('black'))msg='未携带记录仪 · 可以撤离，主线不交付';
+    const n=m.chapter,classic=n===6;
+    if(n===4&&s.raid.eliteDown&&!s.run.commander)msg='目标已阵亡 · 未亲自击败，下局重试';
+    if(n===6&&m.passed)msg='银线在线　'+min(5,s.run.waves)+' / 5　'+(s.wave<5?'守住港区':s.run.boss?'清除余敌':'击败主宰');
+    let warning=false;
+    if(n&&s.raid?.near&&q!==s.raid.pads[0]&&!m.failed){
+      const reason=['','未带记录仪','未带终端数据','未带救援箱','未带调令凭证','尚未交接'][n];
+      msg=reason+' · 可撤离，主线不交付';warning=true
+    }
     if(msg){
-      const y=head+(s.mode==='classic'&&s.wave===5?105:vertical?80:65);
-      box(c-161,y,322,25,'#061927e6');text(msg,c,y+13,14,'#ffc375','center',true)
+      if(mob&&classic&&(s.banner||s.clear)&&!boss)return;
+      // On touch screens use the second line of the raid clock, away from the radar.
+      const inline=mob&&s.raid&&n;
+      const y=inline?head+(vertical?12:0)+27:head+(classic?(boss?102:56):mob?vertical?95:83:vertical?70:60);
+      const width=inline?(vertical?254:340):min(w-24,vertical?(boss?246:342):454);
+      const ht=inline?27:36,bar=warning||m.failed?'#ff915c':'#ffd080';
+      const font=min(inline?19:22,24/sc);
+      ctx.save();ctx.font='900 '+font+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+      const size=min(font,font*(width-19)/max(1,ctx.measureText(msg).width));ctx.restore();
+      box(c-width/2,y,width,ht,'#041621f7');box(c-width/2,y,4,ht,bar);
+      text(msg,c,y+ht*.49,size,bar,'center',true);
+      if(m.active&&n===2)box(c-width/2,y+ht-3,width*m.download/12,3,'#62ffde');
+      if(classic&&m.passed)for(let i=0;i<5;i++)box(c-width/2+i*width/5,y+ht-3,width/5-3,3,i<s.run.waves?'#7effe5':'#426074')
     }
   }
   // One instanced draw per prop plus a local, reusable stencil.
@@ -19736,6 +19796,58 @@ const missions=(()=>{
       for(let i=0;i<5;i++)add(-.06,1.21-i*.061,.126,.28+.12*cos(i),.015,.02,i===0?gold:blue);
       add(0,.744,.18,.61,.063,.27,white);add(.27,1.07,.15,.032,.36,.026,blue)
     }
+    // Reuse the quest model cache. These details have no hitboxes.
+    function panel(map,width,height,x,y,z,side=1){
+      const o=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map}));
+      o.position.set(x,y,z);o.rotation.y=side<0?PI:0;g.add(o);return o
+    }
+    if(k==='data'){
+      const map=canvasMap(768,384,a=>{
+        a.fillStyle='#061923';a.fillRect(0,0,768,384);
+        a.strokeStyle='#1a3943';a.lineWidth=2;
+        for(let i=0;i<768;i+=32){a.beginPath();a.moveTo(i,0);a.lineTo(i,384);a.stroke()}
+        for(let i=0;i<384;i+=32){a.beginPath();a.moveTo(0,i);a.lineTo(768,i);a.stroke()}
+        a.font='bold 35px sans-serif';
+        for(let j=0;j<2;j++){
+          const y=104+j*178;a.fillStyle=a.strokeStyle=j?'#7effdf':'#ffc277';
+          a.fillText(j?'02    检修':'01    公开',26,y+11);a.beginPath();
+          for(let x=0;x<540;x++){
+            const u=x%135,h=j?([3,5,8,12][floor(x/135)]*(u>28&&u<103?5:0)*Math.sign(sin(u*.19))):(8+32*exp(-u/40))*sin(u*1.5);
+            a.lineTo(x+202,y+h)
+          }
+          a.lineWidth=5;a.stroke()
+        }
+      });
+      for(const side of [-1,1])panel(map,.68,.354,0,1.07,.17*side,side)
+    }
+    if(k==='chart'||k==='signal'){
+      const map=canvasMap(384,212,a=>{
+        a.fillStyle='#fbf2d5';a.fillRect(0,0,384,212);a.fillStyle='#1c3542';
+        a.font='900 162px sans-serif';a.fillText('19',12,164);
+        a.fillStyle='#ae442f';a.fillRect(251,79,108,32);a.fillRect(289,41,32,108);
+        a.fillStyle='#16424e';a.fillRect(0,189,384,23)
+      });
+      for(const side of [-1,1]){
+        const o=panel(map,.46,.25,0,k==='chart'?1.07:.42,(k==='chart'?.17:.366)*side,side);
+        o.rotation.z=PI-.08
+      }
+    }
+    if(k==='truck'){
+      for(const side of [-1,1]){
+        add(.49*side,.84,-.15,.025,.45,.45,0x2a625c);
+        add(.51*side,.84,-.15,.021,.33,.095,white);add(.51*side,.84,-.15,.02,.095,.33,white)
+      }
+      add(0,.84,-.78,.36,.095,.024,white);add(0,.84,-.78,.095,.36,.025,white)
+    }
+    if(k==='radio'){
+      add(0,1.42,0,.8,.145,.17,rubber);
+      g.userData.lamps=Array.from({length:5},(_,i)=>{
+        const lamp=new T.Mesh(cubes,new T.MeshBasicMaterial({color:0x425157}));
+        lamp.scale.set(.108,.079,.198);lamp.position.set(.15*(i-2),1.42,0);
+        g.add(lamp);return lamp
+      })
+    }
+
     const mesh=new T.InstancedMesh(cubes,paint,parts.length),mat=new T.Matrix4();
     parts.forEach(([x,y,z,w,h,d,color],i)=>{
       mesh.setMatrixAt(i,mat.makeScale(w,h,d).setPosition(x,y,z));mesh.setColorAt(i,new T.Color(color))
@@ -19744,7 +19856,7 @@ const missions=(()=>{
     if(q){
       const map=canvasMap(512,80,a=>{
         a.fillStyle='#0a1b29';a.fillRect(0,0,512,80);a.fillStyle='#ffb66d';a.fillRect(0,0,10,80);
-        a.fillStyle='#ecffff';a.textAlign='center';a.font='bold 43px sans-serif';a.fillText(q.name,257,56,463)
+        a.fillStyle='#ecffff';a.textAlign='center';a.font='bold 43px sans-serif';a.fillText(k==='truck'?'白十字运输车':q.name,257,56,463)
       });
       const tag=new T.Sprite(new T.SpriteMaterial({map,depthTest:true}));
       tag.position.y=q.kind==='case'?1.06:1.64;tag.scale.set(1.19,.186,1);g.add(tag)
@@ -19753,12 +19865,31 @@ const missions=(()=>{
   }
   function draw(){
     const m=s.mission;if(!m)return;
+    if(m.chapter===4){
+      const bin=s.raid.eliteDown&&sites.find(b=>b.items?.some(o=>o.proof===4&&o.run===s.run.id));
+      if(bin&&range(bin.pos,p.pos)<22){
+        let order=models.get('order');
+        if(!order){
+          const map=canvasMap(512,288,a=>{
+            a.fillStyle='#c7b48e';a.fillRect(0,0,512,288);
+            a.fillStyle='#322e25';a.font='bold 48px sans-serif';a.fillText('调令    /    07',22,62);
+            a.fillText('灯位   E 17    N 04',22,144);
+            a.translate(35,152);a.rotate(-.08);a.fillStyle='#fff1c9';a.fillRect(0,0,460,120);
+            a.fillStyle='#b84124';a.fillText('改至   E 31    N 09',18,75)
+          });
+          order=new T.Mesh(new T.PlaneGeometry(.48,.27),new T.MeshBasicMaterial({map,side:T.DoubleSide}));
+          order.rotation.x=-PI*.42;scene.add(order);models.set('order',order)
+        }
+        order.visible=true;order.position.set(bin.pos.x,bin.floor+.32,bin.pos.z)
+      }else if(models.has('order'))models.get('order').visible=false
+    }
     for(const q of [...m.objects,...m.hidden]){
-      const visible=range(q.pos,p.pos)<32&&(q===m.cart||available(q,m)||m.active&&q.id==='data');
+      const visible=range(q.pos,p.pos)<32&&(q.id==='radio'||q===m.cart||available(q,m)||m.active&&q.id==='data');
       if(!visible&&!models.has(q.id))continue;
       const g=model(q.id,q);g.visible=visible;
       g.position.set(q.pos.x,q.floor,q.pos.z);
-      const tag=g.children.at(-1);tag.visible=range(q.pos,p.pos)>3;
+      if(q.id==='radio')g.userData.lamps.forEach((lamp,i)=>lamp.material.color.set(!m.passed?0x415561:i<s.run.waves?0x5bffca:i===s.wave-1?0xffb048:0x415561));
+      const tag=g.children.at(-1);tag.visible=range(q.pos,p.pos)>3&&!(m.passed&&q.id==='radio');
       if(q===m.cart){
         g.rotation.y=m.angle||0;
         for(const o of g.children)if(o.name==='wheel')o.rotation.x=m.wheels;
@@ -20205,9 +20336,9 @@ function settleRaid(reason){
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
-  finishPanel(reason,induction.report(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
+  finishPanel(reason,silverline.report(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
     '<p>物资 '+signed(last.net)+' · 钱包 '+signed(last.walletChange)+'（保费 '+last.fee+'）'+(last.claims.length?' · 待返还 '+last.claims.length+' 件':'')+'</p>'+
-    btn('outfit','重新整备',s.run.chapter!==1||s.freeze.excluded)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
+    btn('outfit','重新整备',!s.run.chapter||s.freeze.excluded)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
     '<details class="uxReport"><summary>账单与战报</summary>'+dossier.summary(manifest.data.book.reports[0])+
     rows([['物资变化',signed(last.net)],['钱包变化（含保费）',signed(last.walletChange)],['实扣保费 / 待返还',last.fee+' / '+last.claims.length],['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
       ['原装消耗、折损或丢弃 / 结局遗失',last.spent+' / '+last.lost],['借用收回（不计入）',last.loan],
@@ -20253,7 +20384,7 @@ function modeHUD(ui){
   const up=vertical?head+12:head,size=vertical?112:150;
   box(c-size,up,size*2,54,'#061722e6');
   text((r.practice?'练习   ':'撤离   ')+clockText(r.left)+'   '+a.name,c,up+15,17,r.left<60?'#ff8356':'#66ffdb','center',true);
-  text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
+  if(!ui.mob||!s.mission?.chapter)text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
   if(ui.mob){
     box(c-size,up+54,size*2,23,'#061722e6');
     text(d.name+' · '+(town[d.need.id]?'已解锁':d.need.name),c,up+65,14,'#ffe5a6','center',true)
@@ -21524,11 +21655,11 @@ const dossier=(()=>{
       const n=i+1,done=n<=b.story,live=n===b.track,id='c'+n;
       const trophy=n===1||n===4||n===6;
       return tile('0'+n+' / 06　'+(done?'已交付':n>b.story+1?'未解锁':live?'追踪中':'可接取'),name,
-        (n===1?induction.log(b)+'<p>黑潮撤离　·　港区卸货点</p><ol><li>核对货板编号</li><li>长按 '+(touch()?'互动':'F')+' 收回记录仪</li><li>带着记录仪撤离</li></ol>':'<p>'+escapeText(desc)+'</p>')+
+        silverline.note(n,b)+(n===1?'<p>黑潮撤离　·　港区卸货点</p><ol><li>核对货板编号</li><li>长按 '+(touch()?'互动':'F')+' 收回记录仪</li><li>带着记录仪撤离</li></ol>':'<p>'+escapeText(desc)+'</p>')+
         '<p>奖励　'+xp+' XP　·　'+reward+'</p>'+
         (done?trophy?award(id,b,reward,n===6?'title':'badge'):grant(id,b,reward):'')+
-        (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,'整备出发　›',live):'')+
-        (done&&n===6?'<p>终章回执 · 失联机组获救，航道重新开放。</p>':''),'evidence '+(chapter===n?'current ':'')+(live?'prime':''))
+        (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,n===6?'进入经典战术 · 五波':'整备出发　›',live):'')+
+        (done&&n===6?btn('silver:tracks','静默十二秒 · 对照双轨记录'):''),'evidence '+(chapter===n?'current ':'')+(live?'prime':''))
     }).join('')+tile('加密频道　/　'+sec.docs.length+' 份','潮线之下','<p>商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。</p><p>保险库 '+(sec.vault?'已发现':'未知')+'　文件 '+(sec.docs.join(' / ')||'—')+'　实验室 '+(sec.lab?'已归档':'未知')+'</p>')
   }
   function daily(b){
@@ -21592,7 +21723,7 @@ const dossier=(()=>{
     const use=Object.entries(r.guns).map(([k,a])=>'<p>'+guns[career.weapons.indexOf(k)].name+'　'+round(100*a.shots/max(1,r.shots))+'% 射击　'+a.kills+' 淘汰　+'+(a.xp||0)+' 熟练</p>').join('');
     const grade=r.excluded?'':r.xp>=280?'S':r.xp>=180?'A':r.xp>=100?'B':'C';
     const income=r.mode==='raid'?'<p>物资 '+signed(r.net)+'　钱包 '+signed(r.walletChange)+'（含保费 '+r.fee+'）　综合 '+signed(r.total)+'</p>'+(r.ledger?.old!=null?'<p>旧装备 '+r.ledger.old+' · 新物 '+r.ledger.found+' · 委托 '+r.ledger.bonus+' · 消耗折损 '+r.ledger.spent+' · 遗失 '+r.ledger.lost+' · 借用收回 '+r.ledger.loan+'</p>':''):'';
-    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
+    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+silverline.report(r,true)+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
       '<p>结算前后 XP　'+r.beforeXP+' → '+r.afterXP+'</p>'+
       (r.mode==='team'?'<p>评级 '+signed(r.ratingChange)+' · 胜 +20 / 平 +5 / 负 −5</p>':'')+
       (r.mode==='classic'&&r.result!=='中断放弃'?'<p>'+(r.tactical?'战术':'街机')+' · '+dims[r.difficulty]+' · '+r.waves+' 波</p>':'')+
@@ -21678,7 +21809,7 @@ const dossier=(()=>{
     try{
       if(k==='retry'){
         const r=manifest.complete(s.freeze);if(!r)return retry();
-        return finishPanel(r.result,summary(r)+btn('menu','返回基地'))
+        return finishPanel(r.result,silverline.report(r)+summary(r)+btn('menu','返回基地'))
       }
       if(k==='fold'){fold=!fold;return lobby.update()}
       if(k==='open'||k==='read'){
@@ -24705,7 +24836,7 @@ const portUI=(()=>{
    hudControl(ride,!near&&!v,v?'离车':s.board?round(s.board*100)+'%':'长按上车');
    hudControl(yard,!l||l.training||v,l?.yard?'试驾设置':'港区试驾');
    const sign=$('#roadSign');
-   hudControl(sign,s.team||s.match&&!v&&!near||l&&!l.yard);
+   hudControl(sign,s.raid?.lesson||touch()&&s.mission?.chapter===6||s.team||s.match&&!v&&!near||l&&!l.yard);
    if(!w||sign.hidden)return;
    const compact=W<870;
    let line=climate.names[w.id];
@@ -28012,7 +28143,7 @@ const dispatchUI=(()=>{
       '<details class="uxGear"><summary>'+itemPicture('w'+i)+'<span>'+name+'<small>'+(w?'自有主枪 · 另借备用枪及 K9':'免费借用 · 离场归还')+'</small></span></summary>'+planDetails7(items)+'</details>'+
       part('<span>自带物资<small>'+(items.length?items.map(o=>line(o,d)).join('、'):'只用免费装备')+'</small></span><b>调整 〉</b>','adjustLoad','uxLoad')+
       (practice?field('seed')+portUI.override():'')+
-      (!practice&&track===1?induction.log(d.book):'')+
+      (!practice&&track&&track<6?silverline.note(track,d.book,true):'')+
       (!practice&&track&&track!==6?'<p>追踪 · '+career.stories[track-1][1]+'</p>':'')+
       '<details><summary>额外任务 · '+job[0]+'</summary>'+(fixed?'<p>已匹配主线。到档案取消追踪可更换。</p>':'')+
       (fixed?'':group(contracts.map(([name],i)=>['job'+i,name,i]),contract))+'<p>'+job[1]+'。'+(practice?'练习不发放奖励。':'成功额外获得'+catalog[job[2]].name+'，估值 '+catalog[job[2]].value+'。')+'</p></details>'+
@@ -28714,7 +28845,8 @@ const induction=(()=>{
     return '<p class="hxNote">'+body+'</p>'
   }
   const battery=o=>o?.evidence==='cell';
-  const itemName=o=>battery(o)?'备用电池':o.evidence==='black'?'HX-17 记录仪':def(o).name;
+  const itemName=o=>battery(o)?'备用电池':o.evidence==='black'?'HX-17 记录仪':
+    o.evidence==='data'?'终端数据':o.proof===3?'银线救援箱':o.proof===4?'调令凭证':def(o).name;
   function picture(o){
     if(!battery(o))return itemPicture(o.key);
     return '<svg aria-hidden="true" class="itemPicture cellArt" viewBox="0 0 120 60">'+
@@ -28863,33 +28995,169 @@ const induction=(()=>{
     scene.add(root);return sceneKit={root,target,power,screen}
   }
   function hud({c,b,head,w,vertical,mob,text,box,ring,project}){
+    const sc=instrumentScale(W,H),compact=H<510;
+    const px=n=>n/sc;
     const t=current(),r=s.raid,i=t.step,q=t.points[i],d=range(p.pos,q.pos);
-    const width=clamp(w-(vertical?235:370),210,430),x=c-width/2,y=head+(vertical?12:0);
+    const width=vertical?min(w-px(20),510):max(310,min(w-480,max(486,px(394))));
+    const x=c-width/2,y=head,ht=px(vertical?68:compact?55:clamp(86*sc,74,110));
     const action=(mob?mobile:cues)[i],stuck=t.elapsed>20;
     let detail=action;
     if(i===5&&r.near)detail=r.holding?'接应中　'+max(0,8-r.progress).toFixed(1)+' 秒 · 留在圈内':padReason(r.near)||(mob?'点接应，守住 8 秒':'按 F 呼叫，守住 8 秒');
     else if(i===2&&q.open)detail='电池未装入 · 重新拾取';
-    else if(t.elapsed<4.5&&i===5)detail=radio[i];
+    else if(t.elapsed<4.5&&i===5&&vertical)detail='机组　看货板。HX-17。别按塔台的灯走。';
     else if(stuck&&d>4&&i!==3)detail='沿引导靠近 · 暂停可回到本步起点';
     else if(t.elapsed>8&&i===3)detail=activeGun().rounds?'对准红色圆靶中心开火':mob?'点换弹，再瞄准圆靶':'按 R 换弹，再瞄准圆靶';
-    box(x,y,width,68,'#061828e8');
-    text('0'+(i+1)+' / 06     '+titles[i],c,y+19,18,'#98fff0','center',true);
-    text(detail,c,y+45,min(16,(width-12)/detail.length),'#fff2d9','center',true);
-    for(let j=0;j<6;j++)box(x+j*width/6,y+64,width/6-2,4,j<i?'#79eacf':j===i?'#ffb464':'#394855');
-    if(r.holding)box(x,y+68,width*r.progress/8,4,'#73ffe7');
-    if(i<5&&t.elapsed<4.5&&b>205&&!vertical&&!p.aim){
-      const cap=radio[i],size=min(15,(width-12)/cap.length);
-      box(x,y+72,width,29,'#051523cb');text(cap,c,y+86,size,'#e1f9fc','center',true)
+    const accent='#ffbf62',ink='#061726',active=r.holding||t.near||p.supply;
+    const stripe=active?'#6dffe0':accent;
+    const capH=ht*.435,scale=min(ht/82,1.36),badge=75*scale;
+    box(x,y,width,ht,'#041420f5');
+    box(x,y,width,capH,'#103044');
+    box(x,y,badge,capH,stripe);
+    text('0'+(i+1)+' / 06',x+badge/2,y+capH*.5,17*scale,ink,'center',true);
+    text(titles[i],c,y+capH*.5,22*scale,'#ffffff','center',true);
+    // Use measured glyph widths, so Latin key names do not shrink the whole line.
+    const size=clamp(24*scale,px(15),px(30)),mid=y+capH+(ht-capH)*.47;
+    const hot=detail.match(/^(WASD|按住 F|按 F|按 R|左摇杆|长按互动|长按搜索|右键|点瞄准|点接应|接应中|点换弹)/)?.[0];
+    const body=detail.slice(hot?.length||0).trim();
+    ctx.save();ctx.font='900 '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+    const key=hot?ctx.measureText(hot).width+size*1.1:0,total=key+ctx.measureText(body).width;
+    const fit=min(1,(width-22)/total);
+    ctx.translate(c,mid);ctx.scale(fit,fit);
+    if(hot){
+      box(-total/2,-size*.65,key-size*.4,size*1.32,stripe);
+      text(hot,-total/2+key/2-size*.2,0,size,ink,'center',true)
     }
-    const [px,py,back]=project(q.pos);
-    if(!back&&d>2&&px>30&&px<w-30&&py>y+90&&py<2*b-45){
+    text(body,-total/2+key,0,size,hot?'#fff':stripe,'left',true);
+    ctx.restore();
+    const progress=r.holding?r.progress/8:t.hold?t.hold/1.2:p.interact||0;
+    for(let j=0;j<6;j++)box(x+j*width/6,y+ht-4,width/6-2,4,j<i?'#66f2db':j===i?accent:'#38576b');
+    if(progress)box(x+i*width/6,y+ht-4,(width/6-2)*progress,4,'#fff');
+    const showRadio=t.elapsed<4.5&&!vertical&&!compact&&!p.aim&&!r.holding&&!Sound.subtitle();
+    if(showRadio){
+      const cap=radio[i],font=min(18*scale,(width-12)/cap.length);
+      box(x,y+ht+4,width,34*scale,'#051523e8');text(cap,c,y+ht+4+17*scale,font,'#d1faff','center',true)
+    }
+    const [screenX,py,back]=project(q.pos);
+    if(!back&&d>2&&screenX>30&&screenX<w-30&&py>y+ht+(showRadio?40*scale:0)&&py<2*b-45){
       const high=i===3?'#ffad65':'#8cffe3';
-      if(i!==3)ring(px,py,11,high,2);
-      text(round(d)+' m',px,py-(i===3?max(25,1.2*b/max(1,d)):26),15,high,'center',false,true)
+      if(i!==3)ring(screenX,py,11,high,2);
+      text(round(d)+' m',screenX,py-(i===3?max(25,1.2*b/max(1,d)):26),15,high,'center',false,true)
     }
   }
   function clear(){if(sceneKit)sceneKit.root.visible=false}
   return {init,offer,log,report,action,clear,hit,tick,interact,hud,pauseMenu,picture,packTip,itemName,guide}
+})();
+
+</script>
+<script>
+// The field, dispatch, archive and receipts share one source of story text.
+// Chapter completion still comes exclusively from missions.finish and career.apply.
+const silverline=(()=>{
+  const files=[null,
+    {contact:1,title:'十二秒海风',next:'指挥中心 L2，追查公共频道的改写记录。',
+     close:'同一声船钟响了四次。有人把三秒的海风，放了四遍。'},
+    {contact:5,title:'十九，已接收',lead:'幽灵从重复的船钟里分出一条检修频道。去指挥中心，取回两个频道的原始记录。',
+     clue:'公共频道的船钟在循环，检修线上却有四组不同的脉冲。',field:'公共线是海风。看下面那条脉冲。',
+     close:'我只敢给他们十二秒。再久一点，监听站就能找到发报的位置。',fact:'检修回执的最后一行写着“19，已接收”。那是银线医疗转运名单上的床号。',
+     retry:'在终端 4 米内累计下载 12 秒，带着终端数据撤离。',next:'废弃医院 L1，核对十九床的病历。'},
+    {contact:2,title:'空床点名',lead:'十九床在失联当晚办过转运，医院却没有出院记录。白鸮请你去西侧病区查一枚信标。',
+     clue:'病床已搬空。倒挂的十九号牌下，信标仍在回应。',field:'我把信标留给了特工。去找救援箱。',
+     close:'那晚我拿空床的信标点名。每亮一次，就有一个人上了船。',fact:'特工把两份航图塞在救援箱夹层。两图上同一座引航灯，位置却差了一个海湾。',
+     retry:'先查病历，再核对西侧信标，最后带出本局银线救援箱。',next:'军事基地，找出是谁改了灯位。'},
+    {contact:7,title:'礁石上的灯',lead:'两份航图只有灯位不同。军事基地的指挥官随身携带着更换灯标的调令。',
+     clue:'揭开调令的坐标贴纸，底下还有一对旧坐标。',field:'我守过那座灯塔。那盏灯只照得见礁石。',
+     close:'把船往那盏假灯上引，就是把整支船队送进封锁区。',fact:'调令背面夹着监听站的截报。“机组识别假灯，关闭应答。外湾迫降，全员离机。”',
+     retry:'亲自击败指定指挥官，取回他掉落的调令凭证并撤离。',next:'仓运站，把电池送到真正的引航灯。'},
+    {contact:6,title:'外湾来电',lead:'真灯已断电。把带有白十字的备用电池送过两处检查点，给外湾一个回港信号。',
+     clue:'车上的蓄电池喷着白十字，批号和 HX-17 的货板一致。',field:'认准白十字。离车别超过九米。',
+     close:'灯亮了。外湾有人拿手电，朝我们回了三下。',fact:'交接单后附着特工的回执。“已与失联机组汇合。船队在外湾等塔台放行。”',
+     retry:'步行跟车，保持 9 米以内。交接完成后，自己也要撤离。',next:'港区电台，用经典战术守住五波，向船队放行。'},
+    {contact:2,title:'银线归港',lead:'外湾船队已经看见真灯。接通港区电台，把机组的记录送回塔台，守到最后一盏灯亮起。',
+     clue:'电台接通了。每守过一波，塔台就收到一段航路。',field:'我守着接收机。等最后一盏灯。',
+     close:'十九床，收到。今天交班，有人来接了。',fact:'第五盏灯亮起。失联机组和特工随船队抵港。第一位报到的，是十九床。',
+     retry:'在经典战术中接通电台，亲自击败第五波主宰并通关。'}
+  ];
+  const label=(f,id)=>operators[f.contact][0]+(id===f.contact?' · 我':'');
+  const delivered=(f,id)=>label(f,id)+'　“'+f.close+'”'+(f.fact?'<br>'+f.fact:'');
+  function note(n,b,brief=false){
+    if(n===1)return induction.log(b);
+    if(n>b.story+1||!files[n])return '';
+    const f=files[n],done=n<=b.story,seen=done||b.fieldNotes?.includes(n);
+    const body=done&&!brief?delivered(f,manifest.data.operator):f.lead;
+    return '<div class="silverNote"><small>银线　 /　'+(done&&!brief?f.title:'行动缘起')+'</small><p>'+body+'</p>'+
+      (seen&&!brief?'<details><summary>现场速记 · '+operators[f.contact][0]+'</summary><p>'+f.clue+'<br>'+label(f,manifest.data.operator)+'　“'+f.field+'”</p></details>':'')+'</div>'
+  }
+  function record(m){
+    if(m.observed)return;
+    m.observed=true;
+    if(manifest.data.book.story<m.chapter&&!manifest.data.book.fieldNotes?.includes(m.chapter))m.captionUntil=s.time+6
+  }
+  function caption(m){
+    if(!(s.time<m.captionUntil)||s.surge||s.msgT||s.raid?.holding||p.pain||s.banner||s.clear||Sound.subtitle()||s.raid?.left<15||devices.some(q=>q.kind==='grenade'&&q.obj.position.distanceTo(p.eye)<8.8))return '';
+    const f=files[m.chapter];
+    return label(f,s.run.operator)+'　'+f.field
+  }
+  function report(r,history=false){
+    const n=r?.chapter,f=files[n];
+    if(!Number.isInteger(n)||!f||r.excluded||r.practice||r.mode!==(n===6?'classic':'raid'))return '';
+    if(n===1&&!history)return induction.report(r);
+    if(n===1)return '<p class="hxNote">'+(r.storyDone?delivered(f,r.operator):r.hxSeen?'现场速记 · 货板红漆下露出半个“医”字。':'尚未核实 HX-17。')+'</p>';
+    const title=r.storyDone?f.title:r.storyStop==='cart'?'运输车损毁':r.success?(n===6?'守住港区，电报未交付':'安全撤离，主线未交付'):r.observed?'现场速记已保留':'行动未完成';
+    const why={radio:'电台没有接通。',boss:'需要亲自击败第五波主宰。',escort:'运输车尚未完成交接。',order:'本局未亲自击败指挥官。',cart:'运输车未能抵达交接点。',item:'本局任务物证未随身带出。'};
+    const lamps=r.storyDone&&n===6?'<div aria-label="五盏引航灯全部点亮" class="arrival">'+('<i></i>'.repeat(5))+'</div>':'';
+    const body=r.storyDone?delivered(f,r.operator)+(f.next?'<br>下一站 · '+f.next:'<br>双轨记录已归档，可对照公开与检修频道。'):
+      (r.observed?f.clue+'<br>':'')+(why[r.storyStop]||'')+f.retry;
+    if(history)return '<div class="silverNote"><small>'+title+'</small><p>'+body+'</p></div>';
+    const next=r.storyDone?n+1:n;
+    return '<article class="signalCard">'+lamps+'<small>云港档案　 /　0'+n+'　'+career.stories[n-1][0]+'</small><h3>'+title+'</h3><p>'+body+'</p></article>'+
+      (next===7?btn('silver:tracks','对照十二秒 · 回看双轨记录',true):
+       next===6?btn('silver:final','终章简报 · 经典战术五波',true):
+       btn('silver:go:'+next,(r.storyDone?'下一章 · ':'重新整备 · ')+career.stories[next-1][0],true))
+  }
+  function action(k){
+    if(k==='silver:tracks'){
+      if(manifest.data.book.story<6)return true;
+      if(state!=='menu')home();
+      sheet('summary','静默十二秒',tracks()+btn('d7:open:1','返回云港档案')+btn('menu','返回基地'));
+      return true
+    }
+    if(/^silver:go:[2-5]$/.test(k)){
+      home();return dossier.action('d7:start:'+k.at(-1))
+    }
+    if(k!=='silver:final')return false;
+    if(manifest.data.book.story>=5){
+      if(state!=='menu')home();
+      sheet('summary','夺回云港',note(6,manifest.data.book,true)+
+        '<p>经典五波 · 战术模式　/　无需仓库装备</p><p>先去港区接通电台，再击败第五波主宰并通关。每通过一波，塔台会亮起一盏灯。</p>'+
+        btn('d7:start:6','开始终章 · 经典战术',true)+btn('menu','稍后再来'))
+    }
+    return true
+  }
+  function tracks(){
+    // Text tracks are unlocked by the story itself, never by reading a report.
+    const band=(id,title)=>'<button type="button" data-track="'+id+'" aria-pressed="'+(id===0)+'">'+title+'</button>';
+    const words=[['海风，远处一声船钟。','海风，远处一声船钟。','海风，远处一声船钟。','海风，远处一声船钟。'],
+      ['白鸮　七床，已登船。','白鸮　十二床，带氧气。','夜刃　还有三秒。十九床？','特工　十九，已接收。']];
+    const scope=i=>{
+      const wave=Array.from({length:128},(_,n)=>{
+        const u=n%32,j=floor(n/32);
+        const h=i?(u>4&&u<26&&u%[6,4,3,5][j]<2?10+5*j:2):(2+23*exp(-u/11)*abs(cos(u*1.3)));
+        return 'M'+(n*4+2)+' '+(30-h)+'v'+(2*h)
+      }).join('');
+      return '<svg aria-hidden="true" viewBox="0 0 512 60"><path d="'+wave+'" stroke="currentColor" stroke-width="2.6"/></svg>'
+    };
+    const rows=words.map((group,i)=>'<div class="trackText" '+(i?'hidden':'')+'>'+scope(i)+group.map((line,j)=>
+      '<div><time>00:0'+3*j+'</time><span>'+line+'</span></div>').join('')+'</div>').join('');
+    return '<section class="logTracks"><small>银线归港　 /　HX-17　·　00:12</small><div class="switchTrack">'+band(0,'公开频道')+band(1,'检修频道')+'</div>'+rows+'<p>同一段十二秒，两个频道。切换频道对照字幕。</p></section>'
+  }
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('.logTracks [data-track]');
+    if(!link)return;
+    const page=link.closest('.logTracks');
+    page.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed',b===link));
+    page.querySelectorAll('.trackText').forEach((a,i)=>a.hidden=i!==+link.dataset.track)
+  });
+  return {note,record,caption,report,action}
 })();
 
 </script>
@@ -28997,7 +29265,8 @@ function openScreen(id){
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
-    words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',true)+'<details class="uxReport"><summary>成绩与战报</summary>';
+    if(s.run.chapter===6)words+=silverline.report(s.freeze);
+    words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',s.run.chapter!==6)+'<details class="uxReport"><summary>成绩与战报</summary>';
     words+=dossier.summary(manifest.data.book.reports[0]?.id===s.run.id?manifest.data.book.reports[0]:s.freeze)+'<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
     if(s.tactical){
@@ -29095,7 +29364,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(induction.action(key)||fieldGuide.action(key)||dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
+  if(silverline.action(key)||induction.action(key)||fieldGuide.action(key)||dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }

@@ -122,6 +122,10 @@ const career=(()=>{
         b.ranked[win?'wins':draw?'draw':'loss']++;
         d.team={result:r.result,score:r.score,kills:r.kills,deaths:r.deaths,assists:r.assists}
       }
+      if(r.observed&&r.chapter>=2&&r.chapter<=6&&!b.fieldNotes?.includes(r.chapter)){
+        (b.fieldNotes||=[]).push(r.chapter);
+        if(r.chapter>b.story)r.changes.push('现场速记 · '+stories[r.chapter-1][0])
+      }
       if(r.storyDone&&r.chapter===b.story+1){
         b.story++;b.track=0;r.changes.push('交付 '+stories[b.story-1][0]+' · 声望 +1 · '+(stories[b.story]?'开放 '+stories[b.story][0]:'云港已收复'))
       }

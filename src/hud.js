@@ -55,7 +55,7 @@ function drawHUD(){
   // Paint after mode-specific bars. On short screens leave a clear
   // lane between the score/order header and the reticle.
   function dispatchLine(){
-    const line=Sound.subtitle();
+    const line=Sound.subtitle()||(s.mission&&silverline.caption(s.mission));
     if(!line)return;
     const band=mob&&touchPlan.caption();
     const limit=band?band.width/sc-24:w-32;
@@ -253,7 +253,7 @@ function drawHUD(){
   if(lift&&!mob)text('G  /  '+action,c,b+103,17,aqua,'center',true,true);
   const head=plan?plan.top/sc:vertical?17:22;
   const boss=enemies.find(e=>e.type===3);
-  if(s.mission)missions.hud({text,box,c,b,head,vertical});
+
   if(s.mode!=='classic')modeHUD({c,b,head,w,h,vertical,mob,lens,text,box,ring,project});
   else{
   skew(c-105,head,210,44,dark);
@@ -273,9 +273,11 @@ function drawHUD(){
   }
   const xp=w-((W*.02+(small?41:W*.03+14))/sc);
   if(plan){
-    const right=c+plan.infoW/(2*sc),top=plan.infoY/sc;
-    box(c+1,top,right-c-1,21/sc,dark);
-    text('得分 '+fmt(s.score),(c+right)/2,top+10/sc,12/sc,white,'center',true)
+    if(s.mission?.chapter!==6){
+      const right=c+plan.infoW/(2*sc),top=plan.infoY/sc;
+      box(c+1,top,right-c-1,21/sc,dark);
+      text('得分 '+fmt(s.score),(c+right)/2,top+10/sc,12/sc,white,'center',true)
+    }
   }else if(vertical)text(fmt(s.score),w-24,94,19,white,'right',false,true);
   else{
     skew(xp-169,head,169,44,dark);text('得分',xp-152,head+22,14,thin,'left',true);
@@ -283,6 +285,7 @@ function drawHUD(){
   }
   if(!pref.simple&&s.comboT&&s.combo>1)text('×'+s.combo+' 连破',plan?c+plan.infoW/(2*sc):vertical?w-25:xp-16,plan?(plan.infoY+39)/sc:vertical?129:head+69,20,'#ffdf89','right',true,true);
   }
+  if(s.mission&&!s.driver)missions.hud({text,box,c,b,head,w,vertical,mob,boss,sc});
   if(s.driver){dispatchLine();a.restore();return}
   // Health, shield and energy.
   const y=plan?(plan.bottomY-(vertical?9:3))/sc:h-31;
@@ -448,7 +451,7 @@ function drawHUD(){
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
   }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
-  if(s.clear>0||s.banner>0){
+  if((s.clear>0||s.banner>0)&&!(plan&&s.mission?.chapter===6&&boss)){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);
     const y=plan?(plan.infoY+40)/sc:round(max(142,h*.228));

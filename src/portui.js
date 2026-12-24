@@ -77,7 +77,7 @@ const portUI=(()=>{
    hudControl(ride,!near&&!v,v?'离车':s.board?round(s.board*100)+'%':'长按上车');
    hudControl(yard,!l||l.training||v,l?.yard?'试驾设置':'港区试驾');
    const sign=$('#roadSign');
-   hudControl(sign,s.team||s.match&&!v&&!near||l&&!l.yard);
+   hudControl(sign,s.raid?.lesson||touch()&&s.mission?.chapter===6||s.team||s.match&&!v&&!near||l&&!l.yard);
    if(!w||sign.hidden)return;
    const compact=W<870;
    let line=climate.names[w.id];

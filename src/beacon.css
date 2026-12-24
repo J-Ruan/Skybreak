@@ -30,3 +30,22 @@
   #guideInvite small{display:none}
   #guideInvite button.btn{display:inline-block;width:auto;margin:0;padding:5px}
 }
+
+#pouch .cell.storyProof{outline:2px solid #ffbc6e;outline-offset:-2px}
+#modal .silverNote,#modal .logTracks{
+  background:linear-gradient(115deg,#092534ee,#0b253bc7);border-left:3px solid #ffb46c;
+  margin:.75em 0;padding:12px 16px;text-align:left;border-radius:0 12px 12px 0
+}
+#modal .silverNote small,#modal .logTracks small{color:#9bffeb;letter-spacing:.1em;font-size:13px;font-weight:800}
+#modal .silverNote p{color:#f0f8ff;font-size:clamp(15px,1.03vw,21px);line-height:1.65;margin:.32em 0}
+#modal .silverNote summary{font-size:15px;color:#ffd69c;padding:6px 0;cursor:pointer}
+#modal .logTracks{border-color:#85ffed}
+#modal .switchTrack{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}
+#modal .logTracks [data-track]{width:100%;min-height:40px;padding:.43em;font-size:15px;margin:0;border-radius:9px}
+#modal .logTracks p{font-size:14px;color:#bfdae1;margin:.9em 0 .1em}
+#modal .trackText svg{display:block;width:100%;height:auto;margin:12px 0;color:#9dfff1;background:repeating-linear-gradient(90deg,#95ffd666 0 1px,transparent 1px 25%),#061824}
+#modal .switchTrack+.trackText svg{color:#ffc584}
+#modal .logTracks [aria-pressed=true]{background:#9bffeb;color:#041d28}
+.trackText div{display:flex;align-items:baseline;border-bottom:1px solid #b7eff328;padding:.45em 0;gap:12px;font-size:15px;line-height:1.5;color:#fff}
+.trackText time{font:700 13px monospace;color:#ffbd7c}
+.arrival{display:flex;gap:6px;margin:0 0 14px}.arrival i{flex:1;height:4px;border-radius:2px;background:#7dffe1;box-shadow:0 0 11px #42ede596}

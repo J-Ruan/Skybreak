@@ -332,7 +332,7 @@
       return tanh(rumble*exp(-5*t)+random()*(1.87*transient+.31*exp(-7*t)));
     });
   }
-  let radio,operatorCall,output,voice,voiceLevel=.85,preset='field';
+  let radio,operatorCall,output,voice,clarity,voiceLevel=.85,preset='field';
   const pending=new Set();
   let combatUntil=0,stepUntil=0;
   function focus(kind){
@@ -346,6 +346,11 @@
   // Each line has a private envelope. A priority call can fade out the
   // interrupted line without fading the replacement or cutting its first word.
   const talking=new Set();
+  function endSpeech(src){
+    if(!talking.delete(src))return false;
+    if(!talking.size)glide(clarity.gain,0,.15);
+    return true
+  }
   function speechNode(buffer,at,level=1){
     const src=ctx.createBufferSource(),amp=gain(voice,0),g=amp.gain;
     src.buffer=buffer;src.connect(amp);
@@ -353,12 +358,12 @@
     g.linearRampToValueAtTime(level,at+.009);
     g.setValueAtTime(level,at+buffer.duration-.02);
     g.linearRampToValueAtTime(0,at+buffer.duration);
-    talking.add(src);
+    talking.add(src);glide(clarity.gain,-3.8,.013);
     src.addEventListener('ended',()=>{
-      talking.delete(src);src.disconnect();amp.disconnect()
+      endSpeech(src);src.disconnect();amp.disconnect()
     },{once:true});
     src.fade=()=>{
-      if(!talking.delete(src))return;
+      if(!endSpeech(src))return;
       const now=ctx.currentTime;
       if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(now);
       else {const current=g.value;g.cancelScheduledValues(now);g.setValueAtTime(current,now)}
@@ -564,12 +569,15 @@
       // Keep the intelligibility band and soften the rough upper edge of
       // low-rate radio clips. No pitch processing or spatial FX on dialogue.
       const air=filter(master,'highshelf',5400);
-      air.gain.value=-3;
+      air.gain.value=-1.45;
       const edge=filter(air,'peaking',3450,1.05);
-      edge.gain.value=-2.4;
+      edge.gain.value=-1.6;
       voice=gain(filter(edge,'highpass',82,.71),voiceLevel);
       master.connect(gain(ceiling,.86/1.6));
-      fx = gain(master,fxLevel);
+      // Leave the low end and spatial panning intact while making space
+      // for Mandarin consonants in a loud firefight.
+      clarity=filter(master,'peaking',2350,.86);
+      fx = gain(clarity,fxLevel);
       buttonFx=filter(fx,'lowpass',1120,.64);
       const cloud = filter(fx,'lowpass',6250);
       for (let i=0;i<=12;i++) space.push(pan(cloud,(i-6)*.147));
@@ -744,9 +752,37 @@
     glide(wind.level,level*(talking.size?.009:.029),level?.34:.065);
     if(level)glide(wind.freq,215+35*sin(now*.32),.4)
   }
+  // Separate transport for the pre-mixed combat track. Decoding never
+  // triggers playback. Only the current frame can start or resume a loop.
+  let actionBuffer,actionSource,actionOffset=0,actionStart=0,actionLoading=false,actionFailed=false;
+  function prepareAction(){
+    if(actionLoading||actionFailed||actionBuffer||!musicLevel||pref.scoreMode==='off'||
+       pref.scoreMix!=='undertow'||soundtrack.custom()||ctx.startRendering)return;
+    actionLoading=true;
+    const data=atob('/*ACTION_SCORE*/'),bytes=new Uint8Array(data.length);
+    for(let i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i);
+    ctx.decodeAudioData(bytes.buffer,buffer=>{
+      actionLoading=false;actionBuffer=buffer
+    },()=>{
+      actionLoading=false;actionFailed=true;
+      console.warn('暗流解码失败，使用原曲')
+    })
+  }
+  function actionLoop(play,reset=false){
+    if(play&&!actionSource){
+      actionSource=ctx.createBufferSource();
+      actionSource.buffer=actionBuffer;actionSource.loop=true;
+      actionSource.connect(score);
+      actionStart=ctx.currentTime;actionSource.start(actionStart,actionOffset)
+    }else if(!play&&actionSource){
+      actionOffset=(actionOffset+ctx.currentTime-actionStart)%actionBuffer.duration;
+      actionSource.stop();actionSource.disconnect();actionSource=null
+    }
+    if(reset)actionOffset=0
+  }
   let mixLevel=0,restAt=0;
   function stopScore(reset=false){
-    mixLevel=restAt=0;
+    mixLevel=restAt=0;actionLoop(false,reset);
     if(reset)soundtrack.rewind();else soundtrack.sync(false);
     stopNotes('score');
     if(score)glide(score.gain,0,.012)
@@ -771,7 +807,10 @@
     }
     const audible=!!level||now<restAt;
     soundtrack.sync(audible);
-    return audible&&!soundtrack.custom()
+    const builtin=audible&&!soundtrack.custom();
+    const remix=builtin&&pref.scoreMix==='undertow'&&!actionFailed&&!ctx.startRendering;
+    actionLoop(!!(remix&&actionBuffer));
+    return builtin&&!remix
   }
   function tick(dt, playing, wave, move, run, health) {
     if(document.hidden)return;field.update();if(!usable())return;mixPort(playing);
@@ -795,7 +834,7 @@
         nextBreath=0;effort=0;exertion();
       }
     }
-    mixLobby();
+    mixLobby();prepareAction();
     if(!active){
       pier(now);
       if(!testing)return
@@ -861,7 +900,11 @@
     }
     if(speech){
       if(!pref.killVoice||field.subtitle()||talking.size)return;
-      radio=speechNode(bank[id],t+.075,.78);return
+      if(pref.killStyle==='streak'&&id==='radio1')return;
+      const legacy=pref.killStyle==='english';
+      radio=speechNode(legacy?bank[id]:field.warningClip(id),t+.075,legacy?.78:.81);
+      if(active)mixScore(t,1,false);
+      return
     }
     const pitch=(reports[mode===14?16:mode]||reports[0])[4];
     const belt=mode===4||mode===11||mode===12||mode===13;
@@ -979,12 +1022,12 @@
   }
   async function preview(which){
     stopPreview();
-    const voiceTest=which==='voice'||which==='operator',music=which==='music',token=previewId;
+    const voiceTest=['voice','operator','squad','kill'].includes(which),music=which==='music',token=previewId;
     if(!(music?musicLevel:voiceTest?voiceLevel:fxLevel))return '当前已静音或对应音量为零';
     if(which==='button'&&!pref.uiClick)return '按键反馈已关闭';
     if(music&&soundtrack.busy())return '配乐正在读取，请稍后试听';
     if(music&&pref.scoreMode==='off')return '请先开启战斗配乐';
-    if(which==='voice'&&!manifest.data.book.gear.notify)return '档案中已关闭任务播报';
+    if((which==='voice'||which==='squad')&&!manifest.data.book.gear.notify)return '档案中已关闭任务播报';
     unlock();
     try{
       if(ctx?.state==='suspended')await ctx.resume();
@@ -993,15 +1036,21 @@
       if(music){
         audition={music:true,until:ctx.currentTime+12,position,transport};
         position=0;transport=ctx.currentTime+.03;
-        mixScore(ctx.currentTime,1,true);
+        prepareAction();mixScore(ctx.currentTime,1,true);
         return '试听交火配乐 · 12 秒'
       }
       if(voiceTest){
         hush();
-        const source=speechNode(which==='voice'?field.warningClip():bank.call0,ctx.currentTime+.02,which==='voice'?.87:.95);
+        const id=manifest.data.operator,legacy=pref.killStyle==='english';
+        const [buffer,label,level]=which==='operator'?
+          [bank['call'+(manifest.data.book.gear.voice.includes(id)?id+9:id)],operators[id][0]+' · 干员对白',.95]:
+          which==='kill'?[legacy?bank.radio2:field.warningClip('radio2'),'击杀试听 · 双杀',legacy?.78:.81]:
+          which==='squad'?[field.warningClip('task'),'目标到手，准备撤离。',.87]:
+          [field.warningClip(),'最后五秒！',.87];
+        const source=speechNode(buffer,ctx.currentTime+.02,level);
         audition={source};
         source.onended=()=>{if(audition?.source===source)stopPreview()};
-        return which==='operator'?'干员对白':'播报试听　最后五秒！'
+        return label
       }
       const local=which==='self',mix=footMix(local);
       if(!mix.volume)return '当前脚步音量为零';
@@ -1022,5 +1071,5 @@
       return local?'自己脚步':which==='left'?'左侧脚步':'右侧脚步'
     }catch{stopPreview();return '无法试听，请检查浏览器音频权限'}
   }
-  window.Sound = {...field,warm,preview,stopPreview,audition:()=>!!audition,visibility,stats:()=>({...field.stats(),mix:{level:mixLevel,lobby:targets.get(lobbyGain?.gain)?.value||0,wind:targets.get(wind?.level)?.value||0,rain:targets.get(rain8?.level)?.value||0,voices:talking.size,local:soundtrack.running()},pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
+  window.Sound = {...field,warm,preview,stopPreview,audition:()=>!!audition,visibility,stats:()=>({...field.stats(),mix:{level:mixLevel,remix:!!actionSource,ready:!!actionBuffer,clarity:targets.get(clarity?.gain)?.value||0,lobby:targets.get(lobbyGain?.gain)?.value||0,wind:targets.get(wind?.level)?.value||0,rain:targets.get(rain8?.level)?.value||0,voices:talking.size,local:soundtrack.running()},pending:pending.size,buffers:Object.keys(bank).length}),quiet,weather,portNodes:()=>rain8?9+clips.size:0,hush,speak,unlock,set,tick,cue,exertion};
 })();

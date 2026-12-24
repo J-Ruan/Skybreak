@@ -6,13 +6,15 @@
 - [Three.js](assets/THREE-LICENSE.txt) 用于 3D 渲染。
 - [Russo One](assets/russo-license.txt) 用于游戏字体。
 - [人物模型与贴图](assets/cast/NOTICE.txt) 包含 MakeHuman 的 CC0 素材及来源。
-- [大厅语音](assets/comms/README.md) 使用 Kokoro 模型离线生成。[许可文本](assets/comms/KOKORO-LICENSE.txt) 随素材保留。
+- [大厅语音](assets/comms/README.md) 和[战场语音](assets/dispatch/README.md) 使用 Kokoro 模型离线生成。[许可文本](assets/comms/KOKORO-LICENSE.txt) 随素材保留。
 
 各文件按其原许可使用。仓库整理没有更改原有授权范围。
 
 ## 游戏配乐
 
 [大厅配乐《余晖》](assets/harbor/afterglow.mp3) 取自本项目 `6ebfd77` 内置曲的伴奏分轨，经过分轨调平、变速、均衡与混响处理。未引入外部乐曲或录音。
+
+[战术混音《暗流》](assets/harbor/undertow.mp3) 仅使用本项目 `89949a1` 内置战斗曲的分轨录音，调整速度、均衡、声场与响度。未使用其他游戏的音频。
 
 ## 场景与人物插画
 

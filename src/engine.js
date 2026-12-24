@@ -1,11 +1,12 @@
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
 const mixSliders=['hub','ambience','lobbyMusic','uiClick','ownSteps','nearSteps'];
-const audioDefaults=Object.freeze({lobbyMusic:.25,uiClick:.55,ownSteps:.4,nearSteps:.75,hub:0,ambience:.45,scoreMode:'adaptive',killVoice:false,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false});
+const audioDefaults=Object.freeze({lobbyMusic:.25,uiClick:.55,ownSteps:.4,nearSteps:.75,hub:0,ambience:.45,scoreMode:'adaptive',scoreMix:'undertow',killStyle:'streak',killVoice:true,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false});
 const pref={coach:true,captionSize:1,opaque:false,simple:false,layout7:{},lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,...audioDefaults,shake:true,assist:true};
 try{
   const saved=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.settings||JSON.parse(localStorage.getItem(storage)||'{}');
   if(saved.voice==null&&typeof saved.fx==='number')pref.voice=saved.fx;
+  if(saved.killVoice===true&&!saved.killStyle)pref.killStyle='english';
   for(const key of [...Object.keys(pref),'primary','gearBest']){
     if(!Object.hasOwn(saved,key))continue;
     const value=saved[key];
@@ -17,6 +18,8 @@ try{
 if(!['auto','high','ultra','low'].includes(pref.quality))pref.quality='auto';
 for(const key of ['fx','music','voice',...mixSliders,'sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
 if(!['adaptive','full','off'].includes(pref.scoreMode))pref.scoreMode='adaptive';
+if(!['undertow','classic'].includes(pref.scoreMix))pref.scoreMix='undertow';
+if(!['streak','all','english'].includes(pref.killStyle))pref.killStyle='streak';
 function save(){return manifest.preferences()}
 const fmt=n=>String(n).padStart(6,'0');
 const dims=['休闲','标准','极限'];

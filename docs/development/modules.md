@@ -24,5 +24,5 @@
 - [assets/routes](../../assets/routes/)、[art5](../../assets/art5/) 和 [art9](../../assets/art9/) 提供模式图。封面、天空、场景纹理和 [物品图集](../../assets/items.webp) 在素材根目录。[图标工具](../../tools/bake_icons.py)负责生成图标。
 - [大厅配乐《余晖》](../../assets/harbor/afterglow.mp3) 为游戏原曲伴奏混音，构建时直接内嵌。见[声音验收](quiet-harbor.md)。
 - [Howler.js Core 2.2.4](../../assets/howler.core.min.js) 仅处理玩家选取的本地文件。它与游戏共用音频上下文、动态范围和输出限幅。
-- [基地语音](../../assets/comms/) 和 [战场播报](../../assets/dispatch/) 分开保存。相关脚本有 [bake_dialogue.py](../../tools/bake_dialogue.py) 和 [bake_radio.py](../../tools/bake_radio.py)。构建直接嵌入 [混音模块](../../assets/mix.wasm)，变更 [mix.c](../../src/mix.c) 时需另行核对编译产物。
+- [基地语音](../../assets/comms/) 和 [战场播报](../../assets/dispatch/) 分开保存。采用统一[录音脚本](../../tools/master_voice.py)和[台本](../../assets/dispatch/script.json)。战斗混音[暗流](../../assets/harbor/undertow.mp3)与[验收记录](voice-master.md)配套。构建直接嵌入 [混音模块](../../assets/mix.wasm)，变更 [mix.c](../../src/mix.c) 时需另行核对编译产物。
 - [存档格式](../../src/profile.js)、[资产与写入](../../src/ledger.js)、[仓库备份操作](../../src/depot-ui.js) 跨版本配合使用。测试材料只使用 [匿名样例](../../tests/fixtures/test8.json)。

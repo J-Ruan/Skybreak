@@ -8,7 +8,7 @@ function footMix(local){
     : {volume:pref.nearSteps,sole:.43,surface:.20,cutoff:4700}
 }
 function battleMixer(engine,reports){
-  const dispatch=/*DISPATCH6*/,encoded='/*VOICE6*/';
+  const dispatch=/*DISPATCH6*/,speechRate=24000;
   const active=new Set(),recent=new Map(),voices=new Map(),events=new WeakMap();
   const skipped=Object.create(null),takes=new Uint8Array(17);
   let serial=0,peak=0,anchor,previous,playing,caption,steps=new WeakMap(),queue=[],walk=new WeakMap();
@@ -387,14 +387,13 @@ function battleMixer(engine,reports){
   // One dispatch channel. Topic replacement also cancels clips which
   // were scheduled but not started. No catch-up queue after a pause.
   const history=new Map();
-  let raw;
   function clip(key,ctx){
     if(!voices.has(key)){
-      raw??=atob(encoded);
-      const [,offset,n]=dispatch[key],buffer=ctx.createBuffer(1,n,16000),a=buffer.getChannelData(0);
+      const [,n,encoded]=dispatch[key],raw=atob(encoded);
+      const buffer=ctx.createBuffer(1,n,speechRate),a=buffer.getChannelData(0);
       for(let i=0;i<n;i++){
-        const v=raw.charCodeAt(offset+i)<<24>>24;
-        a[i]=Math.sign(v)*(256**(abs(v)/127)-1)/255
+        const value=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);
+        a[i]=(value<<16)/2147483648
       }
       voices.set(key,buffer)
     }
@@ -424,8 +423,8 @@ function battleMixer(engine,reports){
   }
   function begin(q,e){
     const {ctx}=e;
-    const [line,,samples]=dispatch[q.key];
-    caption={text:line,topic:q.topic,priority:q.priority,key:q.key,until:s.time+max(1.8,samples/16000+.09)};
+    const [line,samples]=dispatch[q.key];
+    caption={text:line,topic:q.topic,priority:q.priority,key:q.key,until:s.time+max(1.8,samples/speechRate+.12)};
     if(!q.audible||!enabled(e))return;
     const at=ctx.currentTime+(q.priority>=8?.01:.055);
     const node=e.dispatchLine(clip(q.key,ctx),at);
@@ -523,7 +522,7 @@ function battleMixer(engine,reports){
     return {worklet:!!bus,dispatched:dispatched.size,state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       life:{...life},cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {prepareBus,warningClip:()=>clip('last',engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
+  return {prepareBus,warningClip:(key='last')=>clip(key,engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
     subtitle:()=>caption&&caption.until>s.time?caption.text:'',
     urgent:()=>!!(caption&&caption.until>s.time&&caption.priority>=8)}
 }

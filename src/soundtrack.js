@@ -20,7 +20,7 @@ const soundtrack=(()=>{
   function show(message=status){
     status=message;
     const label=document.getElementById('scoreFile');
-    if(label)label.textContent=status+(track?'本地 · '+name:'内置 · 破空行动')
+    if(label)label.textContent=status+(track?'本地 · '+name:pref.scoreMix==='classic'?'内置 · 破空行动':'内置 · 暗流')
   }
   function cancel(){
     const old=reader;reader=null;

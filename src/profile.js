@@ -131,6 +131,8 @@ const archive=(()=>{
        (p.voice==null||Number.isFinite(p.voice)&&p.voice>=0&&p.voice<=1)&&
        mixSliders.every(k=>p[k]===undefined||Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1)&&
        (p.killVoice===undefined||typeof p.killVoice==='boolean')&&
+       (p.scoreMix===undefined||['undertow','classic'].includes(p.scoreMix))&&
+       (p.killStyle===undefined||['streak','all','english'].includes(p.killStyle))&&
        (p.scoreMode===undefined||['adaptive','full','off'].includes(p.scoreMode))&&
        (p.dynamics==null||['field','night'].includes(p.dynamics))&&
        [p.tactical,p.advance,p.reduced,p.assist,p.shake,p.mute].every(v=>typeof v==='boolean')&&
@@ -142,7 +144,7 @@ const archive=(()=>{
   }
   function hydrate(d){
     if(!Object.hasOwn(d.settings,'primary'))delete pref.primary;
-    Object.assign(pref,audioDefaults,{voice:d.settings.fx},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
+    Object.assign(pref,audioDefaults,{voice:d.settings.fx,killStyle:d.settings.killVoice===true?'english':'streak'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
     pref.captionSize=d.settings.captionSize;pref.opaque=d.settings.opaque;pref.simple=d.settings.simple;
     pref.layout7=structuredClone(d.settings.layout7||{});options7.clean();
     Object.assign(bench.data,structuredClone(d.workshop));

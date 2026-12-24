@@ -92,10 +92,11 @@ const options7=(()=>{
         '<div class="scoreBox">'+bar('lobbyMusic','大厅配乐')+bar('hub','大厅环境')+bar('uiClick','按键反馈')+
         '<p>《余晖》 · 原曲舒缓版，仅在大厅播放。</p>'+btn('try-button','试听按键')+'</div>'+
         bar('ownSteps','自己脚步')+bar('nearSteps','他人脚步')+bar('ambience','战场风雨')+
-        check('killVoice','旧版英文击杀播报')+
+        check('killVoice','五波击杀播报')+
+        select('killStyle','击杀语音',{streak:'中文 · 首杀与连杀',all:'中文 · 全部',english:'英文 · 旧版'})+
         select('dynamics','动态范围',{field:'战场 · 标准',night:'夜间 · 压缩'})+
-        '<p>静音仍显示关键字幕。夜间模式可减小响度差。</p><div class="samples">'+btn('try-self','自己脚步')+btn('try-left','左侧来人')+btn('try-right','右侧来人')+btn('try-voice','任务播报')+btn('try-operator','干员')+'</div><p role="status" id="audition"></p>'+
-        '<div class="scoreBox">'+bar('music','战斗配乐')+select('scoreMode','播放方式',{adaptive:'战术动态',full:'持续播放',off:'关闭'})+
+        '<p>静音仍显示关键字幕。夜间模式可减小响度差。</p><div class="samples">'+btn('try-self','自己脚步')+btn('try-left','左侧来人')+btn('try-right','右侧来人')+btn('try-voice','指挥台')+btn('try-squad','小队')+btn('try-kill','击杀')+btn('try-operator','当前干员')+'</div><p role="status" id="audition"></p>'+
+        '<div class="scoreBox">'+bar('music','战斗配乐')+select('scoreMix','内置曲目',{undertow:'暗流 · 战术混音',classic:'破空行动 · 原版'})+select('scoreMode','播放方式',{adaptive:'战术动态',full:'持续播放',off:'关闭'})+
         '<p>战术动态下，撤离、爆破和大逃杀在交火时起乐，靶场保持安静。近处脚步和任务播报会压低配乐。</p>'+
         '<p role="status" id="scoreFile"></p><input id="localScore" type="file" accept="audio/*" hidden>'+
         '<div class="samples">'+btn('track-pick','选择本地配乐')+btn('track-clear','恢复内置')+'</div><p>仅在本页使用，不上传，不写入存档。建议 MP3，最大 20 MB。</p></div>'+

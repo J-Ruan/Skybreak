@@ -28,8 +28,14 @@ html=html.replace('<!--CODE-->','\n'.join('<script>\n'+code(n)+'\n</script>' for
 html=html.replace("/*PORT_MIX*/",b64encode((folder/"mix.wasm").read_bytes()).decode())
 html=html.replace('/*HARBOR_SCORE*/',b64encode((folder/'harbor/afterglow.mp3').read_bytes()).decode())
 html=html.replace('/*COMMS*/',','.join("'"+b64encode((folder/'comms'/f'{i}.s16').read_bytes()).decode()+"'" for i in range(17)))
-html=html.replace('/*DISPATCH6*/',json.dumps(json.loads(read('dispatch/radio.json')),ensure_ascii=False))
-html=html.replace('/*VOICE6*/',b64encode((folder/'dispatch/radio.mu').read_bytes()).decode())
+html=html.replace('/*ACTION_SCORE*/',b64encode((folder/'harbor/undertow.mp3').read_bytes()).decode())
+dispatch={}
+for key,(line,_,_) in json.loads(read('dispatch/script.json')).items():
+    if key.startswith('call'):continue
+    pcm=(folder/'dispatch/pcm'/(key+'.s16')).read_bytes()
+    if len(pcm)%2 or not 12000<len(pcm)<288000:raise ValueError('Invalid speech: '+key)
+    dispatch[key]=[line,len(pcm)//2,b64encode(pcm).decode()]
+html=html.replace('/*DISPATCH6*/',json.dumps(dispatch,ensure_ascii=False))
 textures={f.stem:data(f.read_bytes(),'image/webp') for f in sorted((folder/'cast').glob('*.webp'))}
 html=html.replace('/*CAST_ATLAS*/',json.dumps(textures)).replace('/*CAST_LAYOUT*/',read('cast/layout.json')).replace('/*CAST_DATA*/',b64encode((folder/'cast/faces.buf').read_bytes()).decode())
 for i,f in enumerate(['routes/raid.jpg','routes/team.jpg','art5/range.webp','routes/wave.jpg','art9/gate.webp','art9/mist.webp']):

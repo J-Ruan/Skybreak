@@ -121,6 +121,7 @@ function raidPlan5(){
     (hasTask()?'已持任务物资，撤出兑现。':'留一格给任务物资。')+'</p>'
 }
 function raidGuide(){
+  if(s.raid.lesson)return induction.guide();
   const r=s.raid,q=itinerary5(r.navigate)[0];
   town.target=null;
   if(q){
@@ -130,6 +131,7 @@ function raidGuide(){
   planGuide()
 }
 function raidTick(dt){
+  if(s.raid.lesson)return;
   const r=s.raid;
   facilityTick(dt);
   r.scan=max(0,r.scan-dt);
@@ -176,6 +178,7 @@ function reception(dt){
   p.interact=0;G.hold=p.supply=null;return true
 }
 function raidEndStep(dt){
+  if(s.raid.lesson)return induction.tick(dt);
   const r=s.raid,prev=r.left;r.left-=dt;
   if(p.hp<=0)return settleRaid('阵亡');
   if(r.left<=1e-7)return settleRaid('超时');
@@ -212,9 +215,9 @@ function settleRaid(reason){
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
-  finishPanel(reason,'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
+  finishPanel(reason,induction.report(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
     '<p>物资 '+signed(last.net)+' · 钱包 '+signed(last.walletChange)+'（保费 '+last.fee+'）'+(last.claims.length?' · 待返还 '+last.claims.length+' 件':'')+'</p>'+
-    btn('outfit','重新整备',true)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
+    btn('outfit','重新整备',s.run.chapter!==1||s.freeze.excluded)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
     '<details class="uxReport"><summary>账单与战报</summary>'+dossier.summary(manifest.data.book.reports[0])+
     rows([['物资变化',signed(last.net)],['钱包变化（含保费）',signed(last.walletChange)],['实扣保费 / 待返还',last.fee+' / '+last.claims.length],['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
       ['原装消耗、折损或丢弃 / 结局遗失',last.spent+' / '+last.lost],['借用收回（不计入）',last.loan],
@@ -252,6 +255,7 @@ function drawPads(){
   }
 }
 function modeHUD(ui){
+  if(s.raid?.lesson)return induction.hud(ui);
   if(s.team)return teamHUD(ui);
   if(s.lab?.yard)return;
   if(s.lab)return labHUD(ui);

@@ -72,7 +72,7 @@ const dossier=(()=>{
       const n=i+1,done=n<=b.story,live=n===b.track,id='c'+n;
       const trophy=n===1||n===4||n===6;
       return tile('0'+n+' / 06　'+(done?'已交付':n>b.story+1?'未解锁':live?'追踪中':'可接取'),name,
-        (n===1?'<p>黑潮撤离　·　港区卸货点</p><ol><li>核对货板编号</li><li>长按 '+(touch()?'互动':'F')+' 收回记录仪</li><li>带着记录仪撤离</li></ol>':'<p>'+escapeText(desc)+'</p>')+
+        (n===1?induction.log(b)+'<p>黑潮撤离　·　港区卸货点</p><ol><li>核对货板编号</li><li>长按 '+(touch()?'互动':'F')+' 收回记录仪</li><li>带着记录仪撤离</li></ol>':'<p>'+escapeText(desc)+'</p>')+
         '<p>奖励　'+xp+' XP　·　'+reward+'</p>'+
         (done?trophy?award(id,b,reward,n===6?'title':'badge'):grant(id,b,reward):'')+
         (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,'整备出发　›',live):'')+

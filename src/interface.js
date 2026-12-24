@@ -25,6 +25,7 @@ const briefing=(()=>{
     launch.setAttribute('aria-label',modeList[menuMode][0]+' · '+launch.textContent)
   }
   function paint(d,gallery,note){
+    induction.offer(d,gallery);
     const entry=$('[data-base=archive] b');
     if(!entry.querySelector('.short7'))entry.insertAdjacentHTML('beforeend','<span class="short7">档案</span>');
     if(gallery)return;

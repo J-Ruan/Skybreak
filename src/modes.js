@@ -27,7 +27,7 @@ function announce(line,key,topic='mission',priority=4){
   if(key)Sound.say(key,topic,priority)
 }
 function leaveField(){
-  touchPlan.clear();
+  induction.clear();touchPlan.clear();
   portDamage.clear();fleet.clear();climate.clear();Sound.quiet();
   missions.clear();s.registered=false;
   abilityKit.clear(true);Sound.hush();
@@ -62,9 +62,10 @@ function finishPanel(title,html){
   sheet('debrief',title,html)
 }
 function pauseMode(){
+  if(s.raid?.lesson)return induction.pauseMenu();
   if(s.match)return '<p>'+s.match.format.place+'　·　'+(s.match.practice?'练习':'正式')+'　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+btn('settings','设置')+btn('quit9',s.match.wide&&s.match.me.dead?'保留名次并结算':'放弃本场');
   return '<p>'+modeList[s.mode][0]+'　/　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+
-    (s.raid?btn('chart','战区图 · M'):s.lab?btn('report','靶场报告'):btn('roster','双方战绩'))+
+    (s.raid?btn('chart','战区图 · M'):s.lab?btn('report','靶场报告')+(!s.lab.draft&&!s.lab.trial&&!s.lab.storeReturn?btn('beacon:begin','入港演练 · 引航灯'):''):btn('roster','双方战绩'))+
     btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart',s.raid?'放弃并重新部署':'重新开始')+
     btn('menu',s.lab?.draft?'返回工坊':s.raid?'放弃并返回菜单':'返回菜单')
 }

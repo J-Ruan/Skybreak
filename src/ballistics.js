@@ -302,6 +302,7 @@ function rounds(dt){
     const cover=materialHit(f.pos,dir,len,f.ignored);
     const body=traceBody(f,dir,cover?cover.distance:len);
     const d=body?body.distance:cover?cover.distance:len;
+    if(s.raid?.lesson&&induction.hit(f,dir,d)){flights.splice(j,1);continue}
     const end=f.pos.clone().addScaledVector(dir,d);
     if(f.tracer&&f.d<45)trail(f.d===0?f.out:f.pos,end,f.power<1?0xffae56:0xffd99f,g.scope?.015:.006,.03);
     Sound.contact(f,f.pos,dir,d,body,cover);

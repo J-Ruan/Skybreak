@@ -52,6 +52,8 @@ const archive=(()=>{
     const {book:b,settings:p,workshop:w}=d;
     ok(d.schemaVersion===3&&d.rules===7&&/^[0-9a-f]{32}$/.test(d.profileId),'schemaVersion / profileId');
     ok(b&&int(b.xp,career.threshold(30))&&int(b.rating)&&int(b.story,6)&&int(b.track,min(6,b.story+1))&&int(b.serial)&&int(b.chain),'book');
+    ok(d.induction===undefined||['pending','skip','done'].includes(d.induction),'induction');
+    ok(b.hxSeen===undefined||typeof b.hxSeen==='boolean','book.hxSeen');
     ok(b.crew?.length===8&&b.crew.every(o=>int(o.xp,600)&&int(o.wins)),'book.crew');
     ok(Object.keys(b.arms).length===15&&career.weapons.every(k=>{
       const a=b.arms[k];return a&&int(a.xp,900)&&int(a.kills)&&Number.isFinite(a.damage)&&a.damage>=0

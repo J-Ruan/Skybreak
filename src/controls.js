@@ -52,6 +52,7 @@ function showPanel(id,words){
   modal.scrollTop=0
 }
 function openScreen(id){
+  if(id==='chart'&&s.raid?.lesson){pause();return}
   if(state==='menu')returnTo='menu';
   if(state==='play'){
     returnTo='pause';state='paused';unlock();resetInput()
@@ -198,7 +199,7 @@ function act(key){
     a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
     a.download='skybreak-visual-beta1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return
   }
-  if(fieldGuide.action(key)||dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
+  if(induction.action(key)||fieldGuide.action(key)||dispatchUI.action(key)||options7.action(key)||briefing.action(key)||action9(key)||modeAction(key))return;
   if((key==='advance'||key==='hold')&&state==='menu'){
     pref.advance=key==='advance';save();sync();openScreen('chart')
   }

@@ -1,0 +1,32 @@
+#guideInvite,.signalCard{
+  background:linear-gradient(122deg,#0b2237f5,#0e3246da);
+  border:1px solid #9eefea55;border-radius:17px;box-shadow:0 10px 40px #03112038,inset 0 1px #ffffff13;
+  color:#f4fbff;text-align:left;backdrop-filter:blur(14px)
+}
+#guideInvite{position:absolute;left:4%;top:24%;z-index:6;max-width:34vw;padding:16px 20px;pointer-events:auto}
+#guideInvite small,.signalCard small{display:block;font-size:13px;letter-spacing:1.4px;color:#91f6dd;font-weight:700}
+#guideInvite b{display:block;font-size:clamp(21px,2vw,32px);margin:4px 0}
+#guideInvite p{font-size:14px;color:#cddde6;margin:4px 0 12px}
+#guideInvite button{margin:0 4px 0 0;font-size:14px;min-height:39px;min-width:0;padding:7px 12px;border-radius:10px}
+#guideInvite button.hot{background:linear-gradient(105deg,#ffd196,#ff9149);color:#281508}
+.signalCard{padding:16px 20px;margin:12px 0}
+#modal .signalCard h3{margin:5px 0;color:#fff;font-size:21px}
+#modal .signalCard p,#modal .hxNote{font-size:15px;line-height:1.65;color:#d3e8ed;margin:6px 0}
+#modal .hxNote{border-left:2px solid #ffb36e;padding-left:10px}
+#pouch .cell.practiceCell{outline:2px solid #8bffe1;outline-offset:-2px}
+@media(max-height:650px),(max-width:880px){
+  #guideInvite{top:22%;left:3%;padding:10px;max-width:37vw}
+  #guideInvite p,#guideInvite b{display:none}
+  #guideInvite small{margin-bottom:6px;font-size:12px}
+  #guideInvite button{font-size:12px;min-height:34px;padding:6px}
+}
+@media(orientation:portrait){
+  #guideInvite{left:3%;top:15%;max-width:94vw}
+}
+
+#pouch svg.cellArt{background:none;height:auto;filter:drop-shadow(0 4px 4px #01091080)}
+@media(max-height:520px) and (orientation:landscape){
+  #guideInvite{top:27%;padding:6px}
+  #guideInvite small{display:none}
+  #guideInvite button.btn{display:inline-block;width:auto;margin:0;padding:5px}
+}

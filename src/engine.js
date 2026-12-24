@@ -185,7 +185,8 @@ function resetGame(mode='classic',opts={}){
   if(mode==='classic')nextWave();
   else{
     resetAmmo();p.safe=1.5;
-    if(s.raid){abilityKit.init();beginRaid()}
+    if(s.raid?.induction)induction.init();
+    else if(s.raid){abilityKit.init();beginRaid()}
     if(s.team)beginTeam();
     if(s.lab){beginLab();if(s.lab.yard)portUI.place()}
     walk(.001)
@@ -342,6 +343,7 @@ function strike(e,base,critical,ultimate=false,bullets=null,source=null){
   }
 }
 function hurt(value,source,zone='冲击'){
+  if(s.raid?.lesson)return;
   if(s.match)return s.match.hit(s.match.me,null,value,zone,null,'环境',source);
   if(p.safe>0||p.hp<=0)return;
   const beforeHP=p.hp;
@@ -680,7 +682,7 @@ function render(dt){
 
     if(!s.lab){drawLoot();drawFront()}
     environment(s.time,camera.position);climate.paint();vfx.atmosphere(s.time);
-    if(s.raid)drawPads();if(s.mission)missions.draw()
+    if(s.raid&&(!s.raid.lesson||s.raid.lesson.step===5))drawPads();if(s.mission)missions.draw()
   }
   for(let q of packs){
     q.root.visible=q.base.visible=!s.match&&!s.team&&!s.lab&&!q.cooldown&&range(q.pos,p.pos)<42&&

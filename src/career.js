@@ -108,6 +108,9 @@ const career=(()=>{
             b.awards.sprint=1;r.changes.push('挑战航线 · 限时达成，解锁称号')
           }else r.changes.push('挑战航线 · 需 180 秒内搜三箱并撤离')
         }
+        if(r.chapter===1&&r.hxSeen&&!b.hxSeen){
+          b.hxSeen=true;r.changes.push('现场速记 · HX-17 的旧标记')
+        }
         if(r.secret?.vault)b.secret.vault=true;
         if(r.success&&r.secret){
           b.secret.docs=[...new Set([...b.secret.docs,...r.secret.docs])];b.secret.lab||=r.secret.lab

@@ -104,7 +104,10 @@ const manifest=(()=>{
         if(a.version>3||a.schemaVersion>3)throw Error('未来版本只读');
         if(a.version!==3)throw Error('版本异常');
         db=check(a)
-      }else db=prior!==null?convert(prior):fresh();
+      }else{
+        db=prior!==null?convert(prior):fresh();
+        if(prior===null)db.induction='pending'
+      }
       blocked=false;loaded=true;
       if(raw)bytes=archive.size(raw);
       if(raw&&dirty&&dirty.rev!==db.rev){warning='其他窗口已更新，未覆盖其设置';dirty=null}

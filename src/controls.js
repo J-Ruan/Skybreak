@@ -469,7 +469,7 @@ window.onresize=()=>{
 function showCover(){
   const gate=document.createElement('section');
   gate.id='introGate';gate.setAttribute('aria-label','破空行动');
-  gate.innerHTML='<div class="welcome"><button id="enterGame"><span>'+icon('play')+'进入游戏</span></button></div><small>SKYBREAK　 /　 云港行动</small>';
+  gate.innerHTML='<div class="welcome"><button id="enterGame"><span>'+icon('play')+'进入游戏</span></button></div>';
   const art=$('#cover').cloneNode(false);
   art.removeAttribute('id');
   gate.prepend(art);

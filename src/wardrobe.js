@@ -17,11 +17,16 @@ function fitUniform(root,id,batch,part,mat){
       vec2 p=U.xy+U.z*vec2(.738,-.64);
       vec3 grit=texture2D(wear,p*2.5).rgb;
       float span=fwidth(p.x)+fwidth(p.y);
+      // Band-limit the diagonal twill. Soften the noise on coated metal.
       float textile=cos(3300.*(p.x+p.y))*cos(2260.*(p.y-p.x))*(1.-smoothstep(.0003,.002,span));
-      vec3 surface=F.rgb*(.86+.32*grit.r+.13*textile*(1.-gloss));
+      vec3 surface=F.rgb*(.921+.165*grit.r+.065*textile*(1.-gloss));
       if(F.w<.01){
         float pigment=texture2D(wear,p*.11).r+.26*texture2D(wear,p*.39).g;
-        surface*=.77+.1*grit.g+.21*smoothstep(.49,.56,pigment)+.17*smoothstep(.71,.77,pigment);
+        float dye=texture2D(wear,floor(p*117.)*.0013).r;
+        float edgeDye=pigment+.25*(dye-.5);
+        float pattern=smoothstep(.46,.505,edgeDye)-.61*smoothstep(.664,.7,edgeDye);
+        surface*=mix(vec3(.55,.61,.63),vec3(1.23,1.19,1.12),pattern);
+        surface+=vec3(.037,.027,.015)*smoothstep(.72,.749,edgeDye);
       }
       vec3 warm=vec3(1.,.6,.31),blue=vec3(.38,.76,1.);
       vec3 bounce=vec3(.27,.349,.43)*(.9+.52*n.y);
@@ -40,7 +45,14 @@ function fitUniform(root,id,batch,part,mat){
       float oxide=smoothstep(.57,.78,grit.b)*smoothstep(.24,.72,gloss);
       surface+=oxide*edge*vec3(.17,.19,.19);
       n=normalize(n+vec3(grit.g-.49,grit.r-.5,grit.b-.5)*(.095+.12*weave));
+      // Supple twill on the sleeves and a heavier, bound nylon on the pack.
+      float shell=weave*smoothstep(.012,.04,F.w);
+      vec2 web=fract(vec2(twill.x*68.,twill.y*124.));
+      float yarn=(1.-smoothstep(.00065,.004,span))*cos(web.x*6.283)*sin(web.y*6.283);
+      canvas+=shell*(.085*yarn-.06*grid);
       surface*=1.+canvas;
+      float halfSun=max(0.,dot(n,normalize(sun+v)));
+      float halfSky=max(0.,dot(n,normalize(cool+v)));
       // Creased fabric and rubbed corners retain distinct highlight widths.
       float fiber=sin(122.*twill.x+12.*grit.g)*cos(81.*p.y);
       surface*=1.+.067*weave*fiber;
@@ -51,7 +63,10 @@ function fitUniform(root,id,batch,part,mat){
       c+=vec3(.95,.88,.78)*pow(max(dot(key,reflected),0.),shine)*(.027+.49*gloss);
       c+=(warm*pow(max(dot(sun,reflected),0.),shine)+blue*pow(max(dot(cool,reflected),0.),shine))*(.13+.73*gloss);
       c+=edge*(blue*(.055+.19*fill)+warm*rim*.61)*(.37+gloss);
-      c+=surface*weave*.32*edge*(.58+fill);
+      vec3 sheen=mix(sqrt(surface),vec3(.75,.77,.81),.23);
+      c+=weave*sheen*(edge*.28*(.5+fill)+.114*pow(halfSky,8.)+
+                       warm*(.38*pow(halfSun,12.)+.15*rim));
+      c+=surface*weave*(.23*fill+.19*keyLight+.16*max(n.y,0.));
       c+=vec3(.83,.91,1.)*gloss*gloss*.38*pow(max(reflected.y,0.),54.);
       c+=grit.b*gloss*vec3(.12);
       // The roof flags the key. Warm bounce grazes exposed weave and
@@ -269,8 +284,9 @@ function fitUniform(root,id,batch,part,mat){
     loft(color,rings,shape,32,0,(a,y,j)=>{
       const b=y*6.283/step+seed,warp=Math.sin(2*a+seed+b*.14)*2.16+Math.cos(3*a-b*.063);
       const crease=Math.sin(b+warp),slack=.6+.4*Math.sin(a*3+b*.22);
-      return amount*.7*Math.min(1,j*.23,(rings.length-1-j)*.23)*
-        (.51*Math.sin(a*5+Math.sin(b*.19))+.24*Math.sin(9*a+warp)+slack*(.62*crease-.83*Math.pow(.5-.5*crease,5)))
+      return amount*.98*Math.min(1,j*.23,(rings.length-1-j)*.23)*
+        (.32*Math.sin(a*5+Math.sin(b*.19))+.19*Math.sin(9*a+warp)
+           +slack*(.63*crease-1.14*Math.pow(.5-.5*crease,5)+.28*Math.sin(2.3*b+2*warp)))
     })
   }
   add('head',({cyl,pad,box,loft,local,hose})=>{
@@ -380,6 +396,14 @@ function fitUniform(root,id,batch,part,mat){
     const t=w*.47;
     box(lining,0,.011,0,w*.87,h,.046,.01);
     box(m,0,0,.006,w,h,.066,.012);
+    for(const k of sides){
+      box(lining,t*k,-h*.135,.038,.006,h*.6,.005,.001);
+      box(thread,t*k,-h*.135,.041,.0012,h*.57,.001);
+      box(thread,.088*w*k,h*.245,.05,.0012,h*.154,.001)
+    }
+    box(leather,0,h*.045,.041,w*.33,h*.16,.006,.002);
+    box(alloy,0,h*.08,.046,w*.304,.018,.006,.003);
+    box(dark,0,h*.08,.05,w*.207,.008,.002);
     box(tape,0,h*.32,.035,w*1.02,h*.37,.018,.007);
     box(lining,0,h*.19,.046,w*.26,h*.3,.006,.002);
     cyl(bolt,0,h*.12,.05,.005,.005);
@@ -458,6 +482,12 @@ function fitUniform(root,id,batch,part,mat){
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(.203,.054),new THREE.MeshStandardMaterial({map:tapeMap,roughness:.82}));
   sign.position.set(0,.184,.211);root.getObjectByName('chest').add(sign);
 
+  add('ruck',()=>{});
+  if(id!==7){
+    const label=new THREE.Mesh(new THREE.PlaneGeometry(.196,.05),sign.material);
+    label.rotation.y=Math.PI;label.position.set(0,id===2?.009:id===5?.113:.121,id===2?-.501:-.468);
+    root.getObjectByName('ruck').add(label)
+  }
   add('pelvis',tools=>{
     const {box,cyl,local,loft}=tools;
     drape(loft,fabric,[[-.123,.119,.074],[-.066,width,.121],[.037,width,.14],[.094,width-.018,.126]],.04);
@@ -478,6 +508,8 @@ function fitUniform(root,id,batch,part,mat){
       drape(loft,fabric,[[-.371,.057,.05],[-.321,r*.74,r*.75],[-.266,r*.8,r*.81],[-.213,r*.94,r*.92],
         [-.155,r,r],[-.061,r*1.03,r*1.08],[.001,r*1.04,r],[.05,r*.91,r*.85],[.079,r*.62,r*.55],[.09,.011,.012]],.069,.062,k+id);
       hose(tape,.003,[k*.032,.081,0],[k*.039,.045,.074],[k*.035,-.116,r],[k*.033,-.225,r*.84],[.021*k,-.308,r*.72]);
+      hose(lining,.0026,[k*.051,.05,.052],[k*.058,-.06,r*.9],[k*.051,-.144,r*.84],[k*.05,-.23,r*.75]);
+      for(let j=0;j<14;j++)box(thread,k*.049,-.066-j*.009,r*(.91-j*.011),.0015,.005,.002);
       local(k*r*.89,-.198,0,0,k*1.55,0,()=>{
         box(fabric,0,0,0,.125,.143,.033,.014);
         box(tape,0,.043,.018,.117,.046,.009,.004);

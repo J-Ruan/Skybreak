@@ -3,7 +3,7 @@ import sys
 from rig9 import rig, enter, click
 from rig8 import root
 
-out = root.parent / 'test-output' / 'tide'
+out = root.parent / 'test-output' / 'riverwatch'
 if '--capture' in sys.argv:
     out.mkdir(exist_ok=True, parents=True)
 
@@ -40,10 +40,26 @@ def run():
             js('display.getContext().finish()')
             assert not js('display.getContext().getError()')
             capture(name)
+        def ripple():
+            js("pref.reduced=false;document.body.classList.remove('stillWater')")
+            page.mouse.move(390,300)
+            page.mouse.move(480,380)
+            assert js("""()=>{
+              const el=document.getElementById('wake');
+              return el.getAnimations({subtree:true}).length>0&&
+                (!el.showPopover||el.matches(':popover-open'))&&
+                getComputedStyle(el).pointerEvents==='none'
+            }""")
+            js("pref.reduced=true;document.body.classList.add('stillWater')")
+        if not touch:
+            page.wait_for_selector('#enterGame')
+            assert not page.locator('#introGate small').count()
+            ripple()
+            assert js('!live&&!localStorage.length&&front.inert')
         enter(page)
         js("pref.quality='high';resize()")
         redraw()
-        assert js("lobby.view.painted")
+        assert js("!!lobby.view.bay.getObjectByName('Blacktide • west apron')")
         if touch:
             for w,h in [(390,844),(320,568),(844,390),(568,320)]:
                 resize(w,h)
@@ -88,8 +104,10 @@ def run():
         page.mouse.move(2,2)
         click(page,'settings')
         assert js("modal.classList.contains('shore')")
+        ripple()
         click(page,'back')
         base('roles')
+        ripple()
         redraw()
         capture("roles")
         base('portrait')
@@ -111,6 +129,7 @@ def run():
             }""")
         check_selected()
         capture('shop')
+        ripple()
         js('pref.reduced=false')
         before=js("[manifest.data.coins,manifest.data.stock.length]")
         stock('pick:w2')
@@ -162,11 +181,13 @@ def run():
         page.wait_for_selector('.depot[data-shop=no]')
         assert not page.locator('.traderArt').count()
         room("supply","case")
+        ripple()
         stock('close')
         js("harborRooms.update(performance.now())")
         base("archive")
         click(page,"d7:tab:1")
         room("archive","casefile")
+        ripple()
         click(page,"d7:close")
         js("harborRooms.update(performance.now())")
         # Inspect the real draw call to catch side cropping and supports
@@ -193,6 +214,7 @@ def run():
         page.wait_for_selector("#inventory button")
         js("async()=>{await new Promise(requestAnimationFrame);display.getContext().finish()}")
         capture("rack")
+        ripple()
         for i in range(14):
             page.locator('#inventory [data-id="'+str(i)+'"]').click()
             js('async()=>{await new Promise(requestAnimationFrame);display.getContext().finish()}')
@@ -218,6 +240,7 @@ def run():
         page.select_option("#weather8","7")
         assert js("portUI.outlook().initial.includes('雷暴')")
         room('storm','port')
+        ripple()
         assert js("!!harborRooms.scene.getObjectByName('Blacktide • forecast')")
         for code,name in [(0,"day"),(3,"dusk"),(4,"fog"),(7,"night")]:
             page.select_option("#weather8",str(code))
@@ -274,14 +297,9 @@ def run():
         redraw()
         assert js("state==='menu'&&!modal.open&&!harborRooms.active")
         click(page,'extras')
-        base('apron')
-        redraw()
-        assert not js("lobby.view.painted")
-        capture('geometry')
-        click(page,'extras')
-        base('apron')
-        redraw()
-        assert js("lobby.view.painted")
+        assert not page.locator('[data-base=apron]').count()
+        assert not js("portStudio.apron||lobby.view.switchSet")
+        page.click('#modal [data-base=reset]')
         base('roles')
         for i in range(8):
             base('role'+str(i))
@@ -291,12 +309,39 @@ def run():
             assert js("lobby.view.actor.userData.head.getObjectByName('groom')?.visible")
             assert js("lobby.view.actor.userData.head.children.find(n=>n.name.startsWith('skin_')).geometry.index.count>100000")
             capture('agent-'+str(i))
+            # Sample the skeleton without rasterizing each intermediate pose.
+            assert js("""()=>{
+              const actor=lobby.view.actor, data=actor.userData,hold=data.hold;
+              const bone=n=>actor.getObjectByName(n);
+              const foot=()=>['ankle.L','ankle.R'].map(k=>bone(k).getWorldPosition(new THREE.Vector3()));
+              let feet,first,travel=0;
+              try{
+                pref.reduced=false;
+                for(let i=0;i<=32;i++){
+                  data.update(i*.38,0,0,1,0,{inspect:i>=28?(i-28)/4:0});
+                  actor.updateMatrixWorld(true);
+                  const here=foot();
+                  feet??=here;
+                  if(here.some((v,j)=>v.distanceTo(feet[j])>.002))throw Error('Boot slip');
+                  first??=bone('pelvis').position.clone();
+                  travel=Math.max(travel,first.distanceTo(bone('pelvis').position));
+                  for(const [hand,key] of [['wrist.L','left'],['wrist.R','right']]){
+                    const grip=hold[key].clone().applyMatrix4(bone('stock').matrixWorld);
+                    if(grip.distanceTo(bone(hand).getWorldPosition(new THREE.Vector3()))>.002)throw Error('Detached hand')
+                  }
+                }
+                return travel>.04&&!!bone('ruck')?.children.length
+              }finally{pref.reduced=true}
+            }""")
+            if '--capture' in sys.argv:
+                js('lobby.view.paint(1.4,3.32,1.26,0,0);display.getContext().finish()')
+                capture('pack-'+str(i))
             if i>0:
                 base('portrait')
                 redraw()
                 capture('close-'+str(i))
                 base('reset')
                 redraw()
-        print('PASS return, 3D fallback, 8 operators',flush=True)
+        print('PASS return, idle motion, grip, foot placement and 8 packs',flush=True)
 if __name__=='__main__':
     run()

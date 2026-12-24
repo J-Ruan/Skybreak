@@ -57,7 +57,7 @@ const dispatchUI=(()=>{
   function extras(){
     show('extras','更多',(!$('#navigation .secondary').getClientRects().length?btn('guide','玩法指南')+btn('settings','游戏设置'):'')+btn('compare','六种模式对照')+
 
-      [['report','基地简报'],['apron',lobby.view?.painted?'切换至全 3D 机库':'切换至夕照机库'],['motion',pref.reduced?'恢复标准动态':'启用低动态'],['inspect','检视'],['turn','转身'],['portrait','近看'],['reset','复位'],['weapon','枪械改装'],['armor','防具'],['store','仓库与备份']].map(([k,t])=>'<button class="btn" data-base="'+k+'">'+t+'</button>').join(''))
+      [['report','基地简报'],['motion',pref.reduced?'恢复标准动态':'启用低动态'],['inspect','检视'],['turn','转身'],['portrait','近看'],['reset','复位'],['weapon','枪械改装'],['armor','防具'],['store','仓库与备份']].map(([k,t])=>'<button class="btn" data-base="'+k+'">'+t+'</button>').join(''))
   }
   function plan(ids){
     const d=manifest.data,items=d.stock.filter(o=>ids.includes(o.pid));

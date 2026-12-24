@@ -736,8 +736,9 @@
       for(const [mesh,shape] of garment)mesh.geometry=reduced(shape,tier)
     })):null;
     if(field)root.userData.field=field.info;
-    let carry=null,animateFace;
+    let carry=null,animateFace,pack;
     if(operator>=0){
+      pack=bone('ruck',chest);
       fitUniform(root,operator,batch,part,mat);
       animateFace=portraits.create(head,operator);
       mag.visible=false;
@@ -825,9 +826,16 @@
       const walk=gait*(1-fall);
       const bob=((.022+.016*run)*cos(2*cycle)-.039)*walk;
       const sway=sin(cycle)*walk;
-      const weight=carry?.019*sin(t*.81+operator):0;
+      // Move the centre of mass over the supporting boot. A held transfer,
+      // a quick scan and the slower return run independently of respiration.
+      const idle=carry&&!pref.reduced?1:0;
+      const phase=t*(1.43+.058*(operator%4))+operator*1.19;
+      const inhale=idle?sin(phase)-.16*sin(phase*2):0;
+      const shift=idle?Math.tanh(1.64*sin(t*.67+operator)+.31*sin(t*1.46)):0;
+      const check=idle?max(0,cos(t*.52+operator*1.36))**6:0;
+      const weight=carry?.048*shift+.006*inhale:0;
       const x=.032*sway+.064*fall+weight;
-      const y=-.268+(carry?.032:0)+bob-.454*crouch-.817*fall;
+      const y=-.268+(carry?.016+.011*shift*shift+.003*inhale:0)+bob-.454*crouch-.817*fall;
       const z=-.048-.246*crouch-.382*fall;
       pelvis.position.set(x,y,z);
       // Leg IK: feet stay on the deck while the pelvis sinks behind cover.
@@ -836,17 +844,18 @@
         const dz=k*.154*(1-walk)+arc*walk*(.309+.085*run-.064*crouch)+.024+.213*crouch+.81*fall;
         const lift=max(0,k*cos(cycle))*(.192+.088*run)*walk;
         const dy=y+1.182-lift;
-        const d=clamp(Math.hypot(dy,dz),.016,.9859);
-        const bend=Math.acos(clamp((d*d+.25-.486*.486)/d,-1,1)),tilt=Math.atan2(dz,dy);
+        const lateral=k*.118-weight,vertical=carry?Math.hypot(dy,lateral):dy;
+        const d=clamp(Math.hypot(vertical,dz),.016,.9859);
+        const bend=Math.acos(clamp((d*d+.25-.486*.486)/d,-1,1)),tilt=Math.atan2(dz,vertical);
         const shin=Math.acos(clamp((d*d+.486*.486-.25)/(.972*d),-1,1));
-        hip.rotation.set(-tilt-bend,0,k*((carry?.126:.074)+.091*crouch+.17*fall)-weight/dy,'ZXY');
+        hip.rotation.set(-tilt-bend,0,carry?Math.atan2(lateral,dy):k*(.074+.091*crouch+.17*fall),'ZXY');
         knee.rotation.set(bend+shin,0,0);
         q2.copy(hip.quaternion).multiply(knee.quaternion).invert();
         q.setFromEuler(axisEuler.set(.9*lift-1.24*fall,k*.14,k*.31*fall));
         ankle.quaternion.copy(q2).multiply(q)
       }
       const step=.026*sway,scan=(1-ready)*(.35*sin(t*.87)+.14*sin(t*2.1));
-      const breath=.006*sin(t*3);
+      const breath=carry?.008*inhale:.006*sin(t*3);
       const pitch=.155*crouch+.125*run-aim*.27-.105*hit-1.477*fall;
       spine.rotation.set(pitch,.036*sway+scan*.39,-.335*lean-.04*sway-.084*fall,'YXZ');
       chest.position.set(.047*lean,.266+breath,.042-.065*energy-.064*hit);
@@ -866,19 +875,39 @@
       }
 
       if(carry){
-        const a=state.inspect||0,m=state.depart||0,w=sin(t*.93+operator),v=sin(t*1.94+operator);
-        const look=[.12,.26,.14,.10,.15,.21,.19,.08][operator]*sin(t*.69+operator);
-        spine.rotation.y=-.16+.047*w-.125*a;
-        spine.rotation.z=.033*w-.043*m;
-        chest.position.y+=v*.004;
-        chest.rotation.x=.044+.014*w-.041*a;
-        chest.rotation.z=-.045+.01*w+.041*a;
-        head.position.set(-.013,.478+.003*v,.042);
-        head.rotation.set(-.026+.018*v+.314*a,.185+look+.035*w-.085*a,-.005+.033*a+.024*w);
+        const a=state.inspect||0,m=state.depart||0;
+        const counter=idle*sin(t*.68+operator-.49),lag=idle*sin(phase-.57);
+        const sweep=idle*sin(t*.56+operator+.76);
+        const look=[.15,.235,.16,.12,.14,.22,.18,.1][operator]*sweep;
+        const settle=idle*max(0,sin(t*.86+operator-.56))**8*(1-a)*(1-m);
+        spine.rotation.set(.034-.025*inhale+.049*a-.047*check,
+          -.24+.087*counter-.17*a+.116*check,-.053*shift+.022*counter-.06*m,'YXZ');
+        chest.position.x=.016*counter;
+        chest.position.z+=.007*inhale+.017*a;
+        chest.rotation.set(.031-.022*lag-.045*a,.035*sweep+.062*check,-.057+.038*lag+.051*a);
+        head.position.set(-.013,.478+.002*lag,.042+.008*a);
+        head.rotation.set(-.028+.022*lag+.292*a+.092*settle-.04*check,
+          .232+look-.06*counter-.138*a+.177*check,-.006+.06*a+.036*shift-.024*lag);
         animateFace(t,a,m);
+        // Shoulder blades move before the forearms solve to the two grip points.
+        for(const {shoulder,k} of arms){
+          shoulder.position.y=.22+.009*lag+.021*a+.014*settle+k*(.008*counter-.012);
+          shoulder.position.z=-.007+.055*k+.022*a+.012*inhale;
+        }
+        pack.rotation.set(.012*counter-.018*lag,-.027*counter,.022*shift-.018*lag);
+        pack.position.y=-.004*lag;
         const small=carry.id===14;
-        gun.position.set(small?-.073:-.106,.071+.011*v+.119*a+.121*m,small?.485:.356+.007*w+.036*a);
-        gun.rotation.set(.49-.28*a-.35*m,small?.56:1.59-.24*m+.037*w,-.258+.25*a-.022*v,'ZXY');
+        gun.position.set((small?-.073:-.097)+.022*counter-.031*a,
+          .052+.011*lag+.136*a+.121*m+.046*settle,
+          (small?.485:.35)+.009*counter+.035*a-.017*settle);
+        gun.rotation.set(.53-.315*a-.35*m-.085*settle+.032*lag,
+          small?.56:1.53-.24*m+.071*counter+.083*a,
+          -.305+.274*a-.036*lag+.084*settle,'ZXY');
+        for(const {shoulder,k} of arms){
+          dir.copy(k<0?carry.right:carry.left).applyQuaternion(gun.quaternion).add(gun.position).sub(shoulder.position);
+          const span=dir.length();
+          if(span>.698)gun.position.addScaledVector(dir,(.698-span)/span)
+        }
         if(state.salute){
           const tilt=a*(.17+.05*cos(t*2+operator));
           spine.rotation.y+=tilt;gun.rotation.z+=tilt;gun.rotation.y+=tilt*.7;

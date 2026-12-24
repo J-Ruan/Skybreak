@@ -151,7 +151,6 @@ const lobby=(()=>{
     else if(k==='inspect'){inspect=2.4;Sound.cue('switch')}
     else if(k==='portrait'){depth=depth>1.56?(gallery?1.51:0):1.76;target=-.23;inspect=0}
     else if(k==='reset'){target=-.13;depth=gallery?1.51:0;inspect=0}
-    else if(k==='apron'){hangar?.switchSet();changed=true}
     else if(k==='motion'){pref.reduced=!pref.reduced;save();update()}
     else if(k==='archive')await dossier.open();
     else if(k==='report'){

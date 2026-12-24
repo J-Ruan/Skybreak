@@ -792,21 +792,11 @@ p{font-size:14px;font-weight:550;color:#c6d5d9;line-height:1.73}
 #introGate .welcome{position:absolute;width:min(41vw,78vh);top:48%;left:5.05%;transform:translateY(-50%);text-align:center}
 #introGate h1{margin:0 0 14%;width:100%}
 #introGate .cn{display:flex;font-size:min(2.15vw,3.85vh)}
-#introGate button{height:clamp(48px,min(5.45vw,9.8vh),104px);width:65%;margin:auto;background:linear-gradient(100deg,#ff5c17,#f43b04);transform:skew(-11deg);font-size:clamp(19px,min(1.9vw,3.45vh),39px);letter-spacing:.15em;box-shadow:0 7px 32px #fa41072b,inset -6px 0 #fff4;border-radius:3px}
-/* Keep the original artwork and skew. Extend the hit area to the
-   straight edges of the visual bounds, including at browser zoom. */
-#introGate button{overflow:visible;position:relative}
-#introGate button::after{content:'';position:absolute;inset:0 -11px;transform:skew(11deg);pointer-events:auto}
-#introGate button:hover{background:#ff631e}
-#introGate button span{display:flex;align-items:center;gap:.55em;transform:skew(11deg)}
-#introGate button svg{height:1.05em;width:1.05em}
-#introGate small{position:absolute;left:5.1%;bottom:max(5%,env(safe-area-inset-bottom));color:#d2e0e6;font:clamp(10px,1vw,14px) Russo,sans-serif;letter-spacing:.16em}
 @media(max-aspect-ratio:1/1){
  #introGate>img{height:85%;object-position:75% center}
  #introGate:before{background:linear-gradient(0deg,#05141d 15%,#05141dcc 34%,transparent 73%)}
  #introGate .welcome{top:70%;width:min(79vw,57vh);left:50%;transform:translate(-50%,-50%)}
  #introGate .cn{font-size:clamp(16px,4vw,28px)}
- #introGate small{width:100%;left:0;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){#introGate{transition:none}#introGate .specks{display:none}}
 .portBrief{padding:10px 12px;margin:9px 0;border-left:3px solid #57e2d1;background:linear-gradient(116deg,#1f4658,#10242e);display:grid;gap:4px}
@@ -1878,7 +1868,7 @@ body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit
  border-radius:var(--cut)!important;
  transition:box-shadow .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease,filter .14s ease;
 }
-#introGate #enterGame{border-radius:var(--curve)!important;box-shadow:var(--hotRim)}
+
 #front.live #navigation,#rack.shore header,#modal.shore .depot header,#modal.shore .files7 header{
  background:linear-gradient(102deg,#061524e8,#0a2638ac 55%,#091b2ddd);
  backdrop-filter:var(--lens);-webkit-backdrop-filter:var(--lens);
@@ -2021,12 +2011,13 @@ body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit
  #modal.shore[data-screen=outfit] .uxSwitch{padding:1px}
 }
 @media(hover:hover){
- :is(#front.live,#modal.shore,#rack.shore,#introGate) :is(button,summary):not(:disabled):hover{filter:brightness(1.16);border-color:#c2fff5!important}
+ :is(#front.live,#modal.shore,#rack.shore) :is(button,summary):not(:disabled):hover{filter:brightness(1.16);border-color:#c2fff5!important}
  #front #navigation button:not(.chosen):hover,#modal.shore summary:hover{background:var(--glint),#57cee81c;color:#e0ffff}
  #front #dispatch #modes button:hover{box-shadow:var(--lip),0 0 18px #77ffee29}
 }
-:is(#front.live,#modal.shore,#rack.shore,#introGate) button:not(:disabled):active{filter:brightness(.92);box-shadow:inset 0 1px 7px #00132366}
-#wake{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+:is(#front.live,#modal.shore,#rack.shore) button:not(:disabled):active{filter:brightness(.92);box-shadow:inset 0 1px 7px #00132366}
+#wake{position:fixed;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:none;overflow:hidden;pointer-events:none;z-index:1900}
+#wake::backdrop{background:none;pointer-events:none}
 #wake i{position:absolute;display:block;opacity:0;border:1.5px solid #c1fffc9c;border-radius:50%;width:104px;aspect-ratio:1;margin:-52px;box-shadow:0 0 9px #69efe929,inset 0 0 9px #8cf6ff49}
 #wake i:after{content:"";position:absolute;inset:15%;border-radius:50%;border:1px solid #c1fffc67;box-shadow:inset 0 0 10px #79ecea2e}
 .stillWater #wake{display:none}
@@ -2039,6 +2030,44 @@ body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit
  :root{--glass:#091e30;--ice:#12565b;--lens:none}
  #modal.shore[data-screen=outfit] #content:has(>.uxScroll),#modal.shore .depot[data-shop=yes] :is(section,aside:last-of-type),#front.live #navigation,#modal.shore .depot header{background:#071825}
 }
+
+/* The artwork and button stay still. Only the rim and the lens change on hover. */
+#introGate:before{
+ background:radial-gradient(ellipse 43% 53% at 22% 48%,#02162084,transparent 85%),linear-gradient(90deg,#02182087,transparent 62%),linear-gradient(0deg,#02111be0,transparent 27%)
+}
+#introGate .welcome{left:5.8%;top:49%;width:min(39vw,76vh)}
+#introGate h1{margin:0 0 12%;filter:drop-shadow(0 6px 18px #03122099)}
+#introGate .cn{font-weight:900;letter-spacing:.53em;transform:none;margin-top:.45em}
+#introGate .cn i{background:linear-gradient(90deg,transparent,#ffa966);box-shadow:none;width:2.1em;height:2px;transform:none;margin:0 1em 0 0}
+#introGate .cn i:last-child{transform:scaleX(-1);margin:0 0 0 .49em}
+#introGate #enterGame{
+ width:63%;height:clamp(48px,min(5.1vw,9vh),92px);margin:auto;position:relative;
+ font-size:clamp(18px,min(1.79vw,3.2vh),35px);letter-spacing:.15em;
+ color:#301707;border-radius:clamp(14px,1.35vw,30px)!important;overflow:hidden;isolation:isolate;
+ background:linear-gradient(172deg,#fff5d5a8,transparent 40%),linear-gradient(110deg,#ffc17e,#ff853b);
+ border:1px solid #ffe3b69c;box-shadow:inset 0 1px 1px #fffceacc,inset 0 -3px 8px #a6351359,0 10px 28px #16090261,0 0 25px #ff914729;
+ transition:box-shadow .32s ease,border-color .25s ease
+}
+#enterGame span{display:flex;align-items:center;gap:.52em;position:relative}
+#enterGame svg{width:1.02em;height:1.02em;fill:currentColor;stroke:none}
+#enterGame:before,#enterGame:after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s}
+#enterGame:before{background:radial-gradient(ellipse 125px 80px at var(--gleam,50% 0%),#fff7ce82,transparent)}
+#enterGame:after{background:linear-gradient(115deg,transparent 32%,#fffae044 49%,transparent 66%);transform:translateX(-105%)}
+@media(hover:hover){
+ #introGate #enterGame:hover{color:#301707;border-color:#fff1d4;box-shadow:inset 0 1px 2px #fffde9,inset 0 -3px 8px #a635134d,0 7px 28px #16090266,0 0 38px #ff994856}
+ body:not(.stillWater) #enterGame:hover:before{opacity:1}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body:not(.stillWater) #enterGame:hover:after{opacity:1;transform:translateX(105%);transition:transform .72s cubic-bezier(.18,.6,.27,1)}
+}
+#introGate #enterGame:active{filter:none;box-shadow:inset 0 4px 11px #82360870,0 4px 12px #10090555}
+@media(max-aspect-ratio:1/1){
+ #introGate:before{background:linear-gradient(0deg,#04121d 15%,#041521ee 25%,#00142180 45%,transparent 67%)}
+ #introGate .welcome{top:72%;left:50%;width:min(81vw,61vh)}
+ #introGate #enterGame{height:clamp(52px,7.3vh,80px);width:75%}
+}
+.stillWater #introGate #enterGame{transition:none}
+@media(prefers-reduced-motion:reduce){#introGate #enterGame{transition:none}#enterGame:before{display:none}}
 
 </style>
 </head>
@@ -7747,36 +7776,81 @@ const operators=[
 ];
 function tailor(id,add){
   const shell=[[0xd97a2f,0x358ea4,0xdcded6,0x647d96,0xa53e24,0x675785,0xca8b35,0x949a6d][id],.36],rubber=[0x141d25,.26],iron=[0x495865,.64],alloy=[0x98aaaa,.9],glow=[id===5?0xa97aea:0x51deeb,2],ink=[0x21303d,0],red=[0xe73828,.32];
-  add('chest',({box,cyl,local,hose,loft})=>{
-    const h=id===3?.69:id===5?.32:.49;
-    const rail=[0x283139,.48],rib=[0x454b47,.14];
-    box(ink,0,.09,-.266,.413,h,.211,.037);
-    for(const k of [-1,1]){
-      box(rib,.186*k,.088,-.257,.072,h*.92,.201,.022);
-      for(let i=0;i<5;i++){
-        box(rail,.212*k,h*(.5-i*.15),-.275,.022,.036,.211,.007);
-        box(alloy,.225*k,h*(.5-i*.15),-.24,.005,.029,.033);
+  add('ruck',({box,cyl,local,hose,loft})=>{
+    const h=id===3?.586:id===5?.396:.49;
+    const rail=[0x283139,.48],rib=[0x454b47,.14],welt=[0x252a27,.08],sand=[0x928974,.12];
+    const cloth=[[0x675f4c,0x354851,0x92978a,0x48596a,0x68503b,0x32313f,0x645843,0x535640][id],.024];
+    // Tapered, stuffed canvas body with a wrapped base and a split lid.
+    const panel=(m,rows)=>loft(m,rows.map(([y,x,d,z])=>[.09+y*h,x,d,0,z]),.46,36,.012);
+    panel(ink,[[-.51,.157,.085,-.256],[-.46,.202,.131,-.254],[.38,.187,.118,-.258],[.48,.135,.067,-.25]]);
+    panel(cloth,[[-.45,.169,.076,-.323],[-.38,.201,.1,-.316],[-.22,.199,.105,-.319],
+      [-.08,.204,.109,-.314],[.06,.192,.107,-.315],[.24,.196,.107,-.314],[.42,.18,.093,-.31],[.48,.134,.077,-.304]]);
+    panel(welt,[[-.525,.143,.073,-.273],[-.48,.193,.124,-.29],[-.41,.207,.14,-.289],[-.37,.2,.131,-.288]]);
+    panel(rail,[[.27,.198,.113,-.314],[.32,.204,.134,-.306],[.43,.192,.127,-.293],[.505,.16,.097,-.281],[.517,.105,.063,-.28]]);
+    const top=.09+.5*h;
+    hose(ink,.015,[-.107,top-.018,-.233],[-.072,top+.031,-.253],[0,top+.035,-.25],[.072,top+.031,-.253],[.107,top-.018,-.233]);
+    // A separate front pouch, two-way zipper, tension straps and cord keepers.
+    if(id!==2){
+      panel(cloth,[[-.36,.132,.036,-.396],[-.30,.17,.061,-.39],[-.06,.174,.077,-.383],
+        [.132,.164,.07,-.389],[.19,.141,.055,-.39],[.2,.083,.038,-.386]]);
+      for(const s of [-1,1]){
+        const a=.09+h*.138;
+        hose(welt,.005,[.162*s,-.044,-.421],[.169*s,a-.023,-.426],[.134*s,a+.02,-.446],[0,a+.023,-.443]);
+        hose(sand,.0015,[.16*s,-.044,-.425],[.164*s,a-.023,-.432],[.133*s,a+.016,-.449],[0,a+.019,-.448]);
+        box(iron,s*.077,a+.021,-.448,.029,.014,.012,.003);
+        hose(rubber,.003,[s*.08,a+.023,-.456],[s*.09,a-.019,-.474],[s*.079,a-.018,-.474],[s*.07,a+.021,-.456]);
+        box(shell,s*.085,a-.019,-.474,.018,.018,.009,.002)
       }
-      box(rail,.152*k,.09,-.316,.024,h+.054,.128,.008);
-      hose(rubber,.008,[.158*k,.193,.119],[.143*k,.297,.01],[.151*k,.31,-.129],[.139*k,.3,-.27]);
+      for(let j=0;j<3;j++){
+        const y=.09-h*(.058+j*.097);
+        for(let i=-2;i<=2;i++){
+          const z=-.465+.004*i*i+.002*j;
+          local(.054*i,y,z,0,-i*.084,0,()=>{
+            box(rib,0,0,0,.056,.027,.009,.003);
+            box(welt,0,0,-.005,.049,.014,.004,.001);
+            for(const k of [-1,1])box(sand,k*.023,0,-.006,.0017,.021,.001)
+          })
+        }
+      }
+      // Lower compression cord and ferrules.
+      for(const s of [-1,1]){
+        hose(ink,.004,[s*.152,.08,-.466],[-s*.136,-.022,-.469],[s*.134,-.059,-.439]);
+        cyl(iron,s*.136,-.022,-.472,.007,.012,'z');
+      }
     }
-    for(let j=0;j<6;j++){
-      const y=.09+h*(.32-j*.125);
-      box(j===0?shell:rib,0,y,-.432,.252,.024,.014,.004);
-      for(let i=-2;i<3;i++)box(rail,i*.052,y,-.441,.012,.023,.009,.002)
-    }
-    for(const k of [-1,1]){
-      hose(rubber,.009,[k*.153,.273,-.414],[k*.125,.237,-.45],[k*.116,-.08,-.449]);
-      for(let j=0;j<3;j++)cyl(alloy,k*.152,.214-j*.135,-.451,.006,.008)
-    }
-    box(iron,0,.09,-.398,.39,h*.8,.056,.017);
     for(const s of [-1,1]){
-      box(rubber,.149*s,.09,-.42,.047,h,.033,.007);
-      for(let j=0;j<3;j++)box(alloy,.15*s,.23-j*.14,-.44,.058,.013,.017);
-
-      if(id===0||id===3){
-        box(shell,.232*s,.071,-.36,.069,h*1.24,.134,.018);
-        for(let i=0;i<6;i++)box(rubber,.232*s,.27-i*.071,-.429,.066,.024,.013)
+      hose(welt,.012,[.15*s,.189,.113],[.143*s,.299,.015],[.151*s,.309,-.123],[.143*s,top-.07,-.227]);
+      const x=.144*s;
+      box(welt,x,.088,-.44,.039,h*.89,.018,.007);
+      box(rib,x,.086,-.452,.032,h*.84,.009,.003);
+      for(const k of [-1,1])box(sand,x+k*.012,.09,-.457,.001,h*.785,.001);
+      for(const y of [.09+h*.26,.09-h*.22]){
+        box(rubber,x,y,-.461,.052,.057,.021,.005);
+        box(iron,x,y+.008,-.474,.045,.029,.008,.003);
+        box(welt,x,y+.011,-.479,.032,.012,.004);
+        for(const k of [-1,1])box(alloy,x+k*.019,y-.008,-.477,.005,.016,.006,.002);
+        box(shell,x,y-.012,-.478,.02,.004,.003)
+      }
+      if(id===0||id===3||id===1||id===5){
+        const w=id===5?.042:.063;
+        local(.212*s,.066,-.287,.026,s*.14,.038*s,()=>{
+          loft(cloth,[[-.185,w*.56,.057],[-.162,w,.098],[-.072,w,.109],
+            [.033,w*.94,.104],[.125,w,.101],[.156,w*.86,.089],[.169,w*.46,.052]],.55,24,.024);
+          for(const a of [-1,1]){
+            const y=a*.083;
+            loft(welt,[[y-.017,w+.004,.113],[y+.017,w+.004,.113]],.49,20);
+            box(iron,0,y,-.114,.048,.039,.013,.003);
+            box(rubber,0,y,-.121,.029,.017,.005)
+          }
+          hose(ink,.005,[-w*.92,.105,-.055],[-w*.7,.115,-.098],[0,.12,-.11],[w*.71,.115,-.1],[w*.94,.104,-.058]);
+          box(shell,0,.032,-.108,w*1.17,.021,.008,.003);
+          for(let i=-1;i<=1;i++)box(welt,.016*i,-.026,-.109,.006,.041,.007);
+          if(s===1&&id!==5){
+            cyl(iron,0,.175,.01,.044,.042,'y',24);
+            cyl(rubber,0,.203,.01,.042,.022,'y',24);
+            cyl(shell,0,.216,.01,.03,.005,'y',24)
+          }
+        })
       }
       if(id===2||id===6){
         const x=.276*s;
@@ -7801,13 +7875,42 @@ function tailor(id,add){
           box(rubber,.215*s,.107+j*.203,-.204,.084,.052,.019,.006)
         }
         for(let j=0;j<10;j++)box(rib,.292*s,.27-j*.036,-.333,.018,.021,.198,.006);
-        for(let j=0;j<9;j++)cyl([0xc89d53,.7],s*.215,.31-j*.047,-.484,.021,.144,'x')
+        // Cartridge links, recessed end caps and retaining band.
+        for(let j=0;j<9;j++){
+          const y=.31-j*.047;
+          cyl([0x947144,.64],s*.223,y,-.472,.018,.109,'x',16);
+          cyl([0x633e2b,.48],s*.17,y,-.472,.013,.033,'x');
+          cyl(iron,s*.255,y,-.472,.02,.014,'x');
+          cyl(rubber,s*.204,y,-.472,.019,.019,'x');
+          box(iron,s*.204,y,-.492,.016,.029,.007,.002)
+        }
+        for(const y of [.218,.029]){
+          box(ink,s*.218,y,-.488,.151,.038,.02,.006);
+          box(iron,s*.217,y,-.501,.049,.031,.009,.003);
+          box(shell,s*.217,y,-.506,.031,.009,.003)
+        }
       }
     }
     if(id===2){
-      box(shell,0,.125,-.435,.36,.41,.086,.025);
-      for(const [w,h] of [[.203,.063],[.063,.203]])box(red,0,.166,-.485,w,h,.018);
-      for(let i=0;i<5;i++)box(iron,0,.014-i*.015,-.486,.153,.006,.012)
+      // Hard medical insert with a weather seal and recessed pulse badge.
+      box(ink,0,.11,-.424,.365,.391,.087,.036);
+      box(iron,0,.11,-.455,.354,.37,.052,.031);
+      box(cloth,0,.11,-.465,.33,.35,.05,.027);
+      box(rail,0,.144,-.492,.233,.161,.012,.008);
+      box(red,0,.144,-.5,.218,.149,.009,.004);
+      hose([0xfff4db,.14],.006,[-.09,.139,-.508],[-.048,.139,-.508],[-.027,.172,-.508],
+        [-.008,.113,-.508],[.012,.194,-.508],[.031,.094,-.508],[.053,.14,-.508],[.09,.14,-.508]);
+      for(const k of [-1,1]){
+        for(const y of [.25,.032]){
+          box(rail,k*.147,y,-.49,.041,.062,.027,.006);
+          box(iron,k*.147,y,-.508,.031,.038,.012,.004);
+          box(red,k*.147,y,-.516,.029,.012,.003);
+          cyl(alloy,k*.147,y+.012,-.516,.003,.003)
+        }
+        for(let j=0;j<4;j++)box(welt,k*.128,.094+.025*j,-.491,.009,.016,.005)
+      }
+      box(ink,0,.009,-.491,.212,.058,.008,.003);
+      for(let i=0;i<4;i++)box(iron,0,.025-i*.011,-.497,.162,.005,.008)
     }
     if(id===1||id===5){
       for(let i=0;i<2;i++)local(.16-i*.06,.51,-.24,0,0,-.18-i*.15,()=>{
@@ -7829,16 +7932,21 @@ function tailor(id,add){
         }
       }
     }
-    if(id===7)for(let i=-7;i<=7;i++){
-      const edge=Math.abs(i)/7;
-      local(i*.04,.215,-.343+.12*edge,.13,0,i*.019,()=>{
-        const end=-.76+.14*Math.sin(i*3.74)+.2*edge;
-        loft([i%2?0x55593e:0x676645,0],[[end,.016,.008,0,-.17],[end+.18,.034,.02,0,-.136],
-          [-.22,.043,.026,0,-.13],[.06,.038,.04],[.105,.025,.048,0,.076]],.84,14,.08);
-        for(let j=0;j<6;j++)local(.014*Math.sin(j*7),-.076*j,-.144+.087*Math.cos(j*.35),.39,0,.51*Math.sin(i*j),()=>{
-          loft([j%2?0x444937:0x828060,0],[[-.132,.008,.003],[-.084,.032,.007],[0,.021,.009]],.82,8,.03)
-        })
-      })
+    if(id===7){
+      // Suspend leaf clusters from the outer net, clear of the pouch and cord.
+      const tones=[[0x535740,0],[0x363e31,0],[0x867858,0],[0x686645,0]];
+      for(let i=-5;i<=5;i++){
+        const x=i*.047,edge=Math.abs(i)/5,z=-.51+.083*edge**5;
+        hose(welt,.004,[x*.72,.291,-.41],[x,.235,z],[x+.012,.046,z-.008],[x*.88,-.157,z+.034]);
+        for(let j=0;j<6;j++){
+          const r=i*6.78+j*2.47,len=.072+.026*Math.cos(2*r);
+          local(x+.013*Math.cos(r),.24-.068*j,z-.007*j,.13,.21*Math.cos(r),.51*Math.sin(r),()=>{
+            loft(tones[(i+5+j*3)%4],[[-len*1.42,.003,.002,.014,-.018],
+              [-len,.018,.005,-.007,-.014],[-len*.6,.021,.007,.005,-.006],
+              [-len*.28,.012,.004,-.001,.002],[0,.003,.003]],.79,8,.042)
+          })
+        }
+      }
     }
   });
   for(const k of [-1,1]){
@@ -7890,11 +7998,16 @@ function fitUniform(root,id,batch,part,mat){
       vec2 p=U.xy+U.z*vec2(.738,-.64);
       vec3 grit=texture2D(wear,p*2.5).rgb;
       float span=fwidth(p.x)+fwidth(p.y);
+      // Band-limit the diagonal twill. Soften the noise on coated metal.
       float textile=cos(3300.*(p.x+p.y))*cos(2260.*(p.y-p.x))*(1.-smoothstep(.0003,.002,span));
-      vec3 surface=F.rgb*(.86+.32*grit.r+.13*textile*(1.-gloss));
+      vec3 surface=F.rgb*(.921+.165*grit.r+.065*textile*(1.-gloss));
       if(F.w<.01){
         float pigment=texture2D(wear,p*.11).r+.26*texture2D(wear,p*.39).g;
-        surface*=.77+.1*grit.g+.21*smoothstep(.49,.56,pigment)+.17*smoothstep(.71,.77,pigment);
+        float dye=texture2D(wear,floor(p*117.)*.0013).r;
+        float edgeDye=pigment+.25*(dye-.5);
+        float pattern=smoothstep(.46,.505,edgeDye)-.61*smoothstep(.664,.7,edgeDye);
+        surface*=mix(vec3(.55,.61,.63),vec3(1.23,1.19,1.12),pattern);
+        surface+=vec3(.037,.027,.015)*smoothstep(.72,.749,edgeDye);
       }
       vec3 warm=vec3(1.,.6,.31),blue=vec3(.38,.76,1.);
       vec3 bounce=vec3(.27,.349,.43)*(.9+.52*n.y);
@@ -7913,7 +8026,14 @@ function fitUniform(root,id,batch,part,mat){
       float oxide=smoothstep(.57,.78,grit.b)*smoothstep(.24,.72,gloss);
       surface+=oxide*edge*vec3(.17,.19,.19);
       n=normalize(n+vec3(grit.g-.49,grit.r-.5,grit.b-.5)*(.095+.12*weave));
+      // Supple twill on the sleeves and a heavier, bound nylon on the pack.
+      float shell=weave*smoothstep(.012,.04,F.w);
+      vec2 web=fract(vec2(twill.x*68.,twill.y*124.));
+      float yarn=(1.-smoothstep(.00065,.004,span))*cos(web.x*6.283)*sin(web.y*6.283);
+      canvas+=shell*(.085*yarn-.06*grid);
       surface*=1.+canvas;
+      float halfSun=max(0.,dot(n,normalize(sun+v)));
+      float halfSky=max(0.,dot(n,normalize(cool+v)));
       // Creased fabric and rubbed corners retain distinct highlight widths.
       float fiber=sin(122.*twill.x+12.*grit.g)*cos(81.*p.y);
       surface*=1.+.067*weave*fiber;
@@ -7924,7 +8044,10 @@ function fitUniform(root,id,batch,part,mat){
       c+=vec3(.95,.88,.78)*pow(max(dot(key,reflected),0.),shine)*(.027+.49*gloss);
       c+=(warm*pow(max(dot(sun,reflected),0.),shine)+blue*pow(max(dot(cool,reflected),0.),shine))*(.13+.73*gloss);
       c+=edge*(blue*(.055+.19*fill)+warm*rim*.61)*(.37+gloss);
-      c+=surface*weave*.32*edge*(.58+fill);
+      vec3 sheen=mix(sqrt(surface),vec3(.75,.77,.81),.23);
+      c+=weave*sheen*(edge*.28*(.5+fill)+.114*pow(halfSky,8.)+
+                       warm*(.38*pow(halfSun,12.)+.15*rim));
+      c+=surface*weave*(.23*fill+.19*keyLight+.16*max(n.y,0.));
       c+=vec3(.83,.91,1.)*gloss*gloss*.38*pow(max(reflected.y,0.),54.);
       c+=grit.b*gloss*vec3(.12);
       // The roof flags the key. Warm bounce grazes exposed weave and
@@ -8142,8 +8265,9 @@ function fitUniform(root,id,batch,part,mat){
     loft(color,rings,shape,32,0,(a,y,j)=>{
       const b=y*6.283/step+seed,warp=Math.sin(2*a+seed+b*.14)*2.16+Math.cos(3*a-b*.063);
       const crease=Math.sin(b+warp),slack=.6+.4*Math.sin(a*3+b*.22);
-      return amount*.7*Math.min(1,j*.23,(rings.length-1-j)*.23)*
-        (.51*Math.sin(a*5+Math.sin(b*.19))+.24*Math.sin(9*a+warp)+slack*(.62*crease-.83*Math.pow(.5-.5*crease,5)))
+      return amount*.98*Math.min(1,j*.23,(rings.length-1-j)*.23)*
+        (.32*Math.sin(a*5+Math.sin(b*.19))+.19*Math.sin(9*a+warp)
+           +slack*(.63*crease-1.14*Math.pow(.5-.5*crease,5)+.28*Math.sin(2.3*b+2*warp)))
     })
   }
   add('head',({cyl,pad,box,loft,local,hose})=>{
@@ -8253,6 +8377,14 @@ function fitUniform(root,id,batch,part,mat){
     const t=w*.47;
     box(lining,0,.011,0,w*.87,h,.046,.01);
     box(m,0,0,.006,w,h,.066,.012);
+    for(const k of sides){
+      box(lining,t*k,-h*.135,.038,.006,h*.6,.005,.001);
+      box(thread,t*k,-h*.135,.041,.0012,h*.57,.001);
+      box(thread,.088*w*k,h*.245,.05,.0012,h*.154,.001)
+    }
+    box(leather,0,h*.045,.041,w*.33,h*.16,.006,.002);
+    box(alloy,0,h*.08,.046,w*.304,.018,.006,.003);
+    box(dark,0,h*.08,.05,w*.207,.008,.002);
     box(tape,0,h*.32,.035,w*1.02,h*.37,.018,.007);
     box(lining,0,h*.19,.046,w*.26,h*.3,.006,.002);
     cyl(bolt,0,h*.12,.05,.005,.005);
@@ -8331,6 +8463,12 @@ function fitUniform(root,id,batch,part,mat){
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(.203,.054),new THREE.MeshStandardMaterial({map:tapeMap,roughness:.82}));
   sign.position.set(0,.184,.211);root.getObjectByName('chest').add(sign);
 
+  add('ruck',()=>{});
+  if(id!==7){
+    const label=new THREE.Mesh(new THREE.PlaneGeometry(.196,.05),sign.material);
+    label.rotation.y=Math.PI;label.position.set(0,id===2?.009:id===5?.113:.121,id===2?-.501:-.468);
+    root.getObjectByName('ruck').add(label)
+  }
   add('pelvis',tools=>{
     const {box,cyl,local,loft}=tools;
     drape(loft,fabric,[[-.123,.119,.074],[-.066,width,.121],[.037,width,.14],[.094,width-.018,.126]],.04);
@@ -8351,6 +8489,8 @@ function fitUniform(root,id,batch,part,mat){
       drape(loft,fabric,[[-.371,.057,.05],[-.321,r*.74,r*.75],[-.266,r*.8,r*.81],[-.213,r*.94,r*.92],
         [-.155,r,r],[-.061,r*1.03,r*1.08],[.001,r*1.04,r],[.05,r*.91,r*.85],[.079,r*.62,r*.55],[.09,.011,.012]],.069,.062,k+id);
       hose(tape,.003,[k*.032,.081,0],[k*.039,.045,.074],[k*.035,-.116,r],[k*.033,-.225,r*.84],[.021*k,-.308,r*.72]);
+      hose(lining,.0026,[k*.051,.05,.052],[k*.058,-.06,r*.9],[k*.051,-.144,r*.84],[k*.05,-.23,r*.75]);
+      for(let j=0;j<14;j++)box(thread,k*.049,-.066-j*.009,r*(.91-j*.011),.0015,.005,.002);
       local(k*r*.89,-.198,0,0,k*1.55,0,()=>{
         box(fabric,0,0,0,.125,.143,.033,.014);
         box(tape,0,.043,.018,.117,.046,.009,.004);
@@ -10323,8 +10463,9 @@ const fieldArms=(()=>{
       for(const [mesh,shape] of garment)mesh.geometry=reduced(shape,tier)
     })):null;
     if(field)root.userData.field=field.info;
-    let carry=null,animateFace;
+    let carry=null,animateFace,pack;
     if(operator>=0){
+      pack=bone('ruck',chest);
       fitUniform(root,operator,batch,part,mat);
       animateFace=portraits.create(head,operator);
       mag.visible=false;
@@ -10412,9 +10553,16 @@ const fieldArms=(()=>{
       const walk=gait*(1-fall);
       const bob=((.022+.016*run)*cos(2*cycle)-.039)*walk;
       const sway=sin(cycle)*walk;
-      const weight=carry?.019*sin(t*.81+operator):0;
+      // Move the centre of mass over the supporting boot. A held transfer,
+      // a quick scan and the slower return run independently of respiration.
+      const idle=carry&&!pref.reduced?1:0;
+      const phase=t*(1.43+.058*(operator%4))+operator*1.19;
+      const inhale=idle?sin(phase)-.16*sin(phase*2):0;
+      const shift=idle?Math.tanh(1.64*sin(t*.67+operator)+.31*sin(t*1.46)):0;
+      const check=idle?max(0,cos(t*.52+operator*1.36))**6:0;
+      const weight=carry?.048*shift+.006*inhale:0;
       const x=.032*sway+.064*fall+weight;
-      const y=-.268+(carry?.032:0)+bob-.454*crouch-.817*fall;
+      const y=-.268+(carry?.016+.011*shift*shift+.003*inhale:0)+bob-.454*crouch-.817*fall;
       const z=-.048-.246*crouch-.382*fall;
       pelvis.position.set(x,y,z);
       // Leg IK: feet stay on the deck while the pelvis sinks behind cover.
@@ -10423,17 +10571,18 @@ const fieldArms=(()=>{
         const dz=k*.154*(1-walk)+arc*walk*(.309+.085*run-.064*crouch)+.024+.213*crouch+.81*fall;
         const lift=max(0,k*cos(cycle))*(.192+.088*run)*walk;
         const dy=y+1.182-lift;
-        const d=clamp(Math.hypot(dy,dz),.016,.9859);
-        const bend=Math.acos(clamp((d*d+.25-.486*.486)/d,-1,1)),tilt=Math.atan2(dz,dy);
+        const lateral=k*.118-weight,vertical=carry?Math.hypot(dy,lateral):dy;
+        const d=clamp(Math.hypot(vertical,dz),.016,.9859);
+        const bend=Math.acos(clamp((d*d+.25-.486*.486)/d,-1,1)),tilt=Math.atan2(dz,vertical);
         const shin=Math.acos(clamp((d*d+.486*.486-.25)/(.972*d),-1,1));
-        hip.rotation.set(-tilt-bend,0,k*((carry?.126:.074)+.091*crouch+.17*fall)-weight/dy,'ZXY');
+        hip.rotation.set(-tilt-bend,0,carry?Math.atan2(lateral,dy):k*(.074+.091*crouch+.17*fall),'ZXY');
         knee.rotation.set(bend+shin,0,0);
         q2.copy(hip.quaternion).multiply(knee.quaternion).invert();
         q.setFromEuler(axisEuler.set(.9*lift-1.24*fall,k*.14,k*.31*fall));
         ankle.quaternion.copy(q2).multiply(q)
       }
       const step=.026*sway,scan=(1-ready)*(.35*sin(t*.87)+.14*sin(t*2.1));
-      const breath=.006*sin(t*3);
+      const breath=carry?.008*inhale:.006*sin(t*3);
       const pitch=.155*crouch+.125*run-aim*.27-.105*hit-1.477*fall;
       spine.rotation.set(pitch,.036*sway+scan*.39,-.335*lean-.04*sway-.084*fall,'YXZ');
       chest.position.set(.047*lean,.266+breath,.042-.065*energy-.064*hit);
@@ -10453,19 +10602,39 @@ const fieldArms=(()=>{
       }
 
       if(carry){
-        const a=state.inspect||0,m=state.depart||0,w=sin(t*.93+operator),v=sin(t*1.94+operator);
-        const look=[.12,.26,.14,.10,.15,.21,.19,.08][operator]*sin(t*.69+operator);
-        spine.rotation.y=-.16+.047*w-.125*a;
-        spine.rotation.z=.033*w-.043*m;
-        chest.position.y+=v*.004;
-        chest.rotation.x=.044+.014*w-.041*a;
-        chest.rotation.z=-.045+.01*w+.041*a;
-        head.position.set(-.013,.478+.003*v,.042);
-        head.rotation.set(-.026+.018*v+.314*a,.185+look+.035*w-.085*a,-.005+.033*a+.024*w);
+        const a=state.inspect||0,m=state.depart||0;
+        const counter=idle*sin(t*.68+operator-.49),lag=idle*sin(phase-.57);
+        const sweep=idle*sin(t*.56+operator+.76);
+        const look=[.15,.235,.16,.12,.14,.22,.18,.1][operator]*sweep;
+        const settle=idle*max(0,sin(t*.86+operator-.56))**8*(1-a)*(1-m);
+        spine.rotation.set(.034-.025*inhale+.049*a-.047*check,
+          -.24+.087*counter-.17*a+.116*check,-.053*shift+.022*counter-.06*m,'YXZ');
+        chest.position.x=.016*counter;
+        chest.position.z+=.007*inhale+.017*a;
+        chest.rotation.set(.031-.022*lag-.045*a,.035*sweep+.062*check,-.057+.038*lag+.051*a);
+        head.position.set(-.013,.478+.002*lag,.042+.008*a);
+        head.rotation.set(-.028+.022*lag+.292*a+.092*settle-.04*check,
+          .232+look-.06*counter-.138*a+.177*check,-.006+.06*a+.036*shift-.024*lag);
         animateFace(t,a,m);
+        // Shoulder blades move before the forearms solve to the two grip points.
+        for(const {shoulder,k} of arms){
+          shoulder.position.y=.22+.009*lag+.021*a+.014*settle+k*(.008*counter-.012);
+          shoulder.position.z=-.007+.055*k+.022*a+.012*inhale;
+        }
+        pack.rotation.set(.012*counter-.018*lag,-.027*counter,.022*shift-.018*lag);
+        pack.position.y=-.004*lag;
         const small=carry.id===14;
-        gun.position.set(small?-.073:-.106,.071+.011*v+.119*a+.121*m,small?.485:.356+.007*w+.036*a);
-        gun.rotation.set(.49-.28*a-.35*m,small?.56:1.59-.24*m+.037*w,-.258+.25*a-.022*v,'ZXY');
+        gun.position.set((small?-.073:-.097)+.022*counter-.031*a,
+          .052+.011*lag+.136*a+.121*m+.046*settle,
+          (small?.485:.35)+.009*counter+.035*a-.017*settle);
+        gun.rotation.set(.53-.315*a-.35*m-.085*settle+.032*lag,
+          small?.56:1.53-.24*m+.071*counter+.083*a,
+          -.305+.274*a-.036*lag+.084*settle,'ZXY');
+        for(const {shoulder,k} of arms){
+          dir.copy(k<0?carry.right:carry.left).applyQuaternion(gun.quaternion).add(gun.position).sub(shoulder.position);
+          const span=dir.length();
+          if(span>.698)gun.position.addScaledVector(dir,(.698-span)/span)
+        }
         if(state.salute){
           const tilt=a*(.17+.05*cos(t*2+operator));
           spine.rotation.y+=tilt;gun.rotation.z+=tilt;gun.rotation.y+=tilt*.7;
@@ -21173,9 +21342,7 @@ const dossier=(()=>{
 
 </script>
 <script>
-// Afterstorm • all dimensions in metres. Bake independent rigid assemblies
-// into one indexed draw each. Hinges, rotor, wake and navigation lamps remain
-// separate nodes; the pilot and gun retain their own bones and material rigs.
+// Shared geometry and lighting tools for the armory, archive and port.
 const portStudio=(()=>{
   let unit,ball,pipe,coating;
   function stock(){
@@ -21387,344 +21554,7 @@ const portStudio=(()=>{
     for(const i of [5.86,6.27])b(i,4.84,0,.037,2.67,.098,rubber);
     b(6.07,3.58,0,.67,.36,.24,iron)
   }
-  function skyline(parent){
-    const vista=new T.Mesh(new T.PlaneGeometry(206,90),new T.ShaderMaterial({
-      uniforms:{sky:{value:bayLight.uniforms.pano.value}},
-      vertexShader:'varying vec2 at;void main(){at=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:`varying vec2 at;uniform sampler2D sky;
-        void main(){
-          vec3 skyColor=texture2D(sky,vec2(.354,.572)+(at-vec2(.568,.56))*vec2(.71,.716)).rgb;
-          float glow=1.-smoothstep(0.,.19,length((at-vec2(.568,.56))*vec2(1.9,1.)));
-          vec3 slate=vec3(.17,.196,.27)+skyColor*vec3(.74,.62,.56);
-          gl_FragColor=vec4(mix(slate,skyColor*vec3(1.,.94,.92)+.07,glow*.75),1.);
-        }`
-    }));
-    vista.position.set(0,1,-155);vista.name='Afterstorm • break in the clouds';parent.add(vista);
-    for(let j=0;j<3;j++){
-      const g=new T.PlaneGeometry(170,1,512,1),a=g.attributes.position;
-      for(let i=0;i<=512;i++){
-        const x=a.getX(i),t=x+j*27;
-        const h=3.4*sin(t*.15)+.94*sin(t*.82)+1.17*sin(t*.44)+2.3*portRand(431,j*38+i);
-        a.setY(i,(5-j*2.91)+h*(.68+.21*cos(t))-.88*sin(x*.23));
-        a.setY(i+513,-25)
-      }
-      const o=new T.Mesh(g,new T.MeshBasicMaterial({color:[0x908993,0x616477,0x41485b][j],fog:false}));
-      o.position.z=-112+10*j;o.name='Mist ridge '+j;parent.add(o)
-    }
-    batch(parent,'Cloudport • coast',b=>{
-      const {box}=b;
-      for(let j=-66;j<66;j++){
-        const x=j*.94,z=-70+portRand(21,j)*6,h=.9+portRand(88,j)*3.1;
-        box(x,h/2-1,z,.91,h,1.4,0x444c60);
-        for(let i=0;i<6;i++)box(x+(i%2?-.23:.14),-.89+portRand(j,i)*h,z+.71,.17,.094,.08,i%3?warm:cold,-1)
-      }
-      cableBridge(b,17,.47,-51,.595);
-      for(const x of [-12,2.81,5.16])crane(b,x,-.52,-36,.437)
-      box(0,-.89,-36,83,.78,1.3,navy)
-    },stock(),32*1024);
-    const ship=batch(parent,'MV Yungang',({box})=>{
-      box(0,0,0,5.78,.82,1.04,navy);box(0,-.33,0,5.78,.096,1.09,oxide);
-      for(let j=0;j<9;j++)box(2.35-j*.52,.63,0,.5,.63,.94,[0x4b5057,0xab5d34,0x5c7984][j%3]);
-      box(-2,1.26,0,.88,.78,.99,0xdbd6b3);box(-2,1.45,0,.92,.14,1,warm,-1);
-      box(-2,1.89,0,.047,.72,.053,iron)
-    });
-    const sea=new T.Mesh(new T.PlaneGeometry(170,105),new T.ShaderMaterial({
-      uniforms:{t:{value:0},waves:{value:bayLight.uniforms.dust.value}},
-      vertexShader:'varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
-      fragmentShader:`uniform float t;uniform sampler2D waves;varying vec3 p;
-      void main(){
-        vec2 uv=p.xz*vec2(.13,.55);
-        float wave=texture2D(waves,uv+vec2(t*.038,t*.062)).r;
-        float ripple=texture2D(waves,uv*1.7-vec2(t*.026,.0)).r;
-        float path=p.x+.121*p.z+(wave-.5)*3.;
-        float sun=exp(-.18*path*path);
-        float light=pow(max(0.,cos(p.x*3.24+wave*3.)),9.);
-        vec3 pool=mix(vec3(.085,.129,.19),vec3(.39,.47,.57),wave*.86+ripple*.35);
-        gl_FragColor=vec4(pool+vec3(1.,.64,.3)*(.73*sun+.26*light)*smoothstep(.27,.79,wave*.75+ripple*.45),1.);
-      }`
-    }));
-    sea.rotation.x=-PI/2;sea.position.set(0,-.97,-46);sea.name='Tide';parent.add(sea);
-    const flight=batch(parent,'Return flight',({box})=>{
-      box(0,0,0,1.12,.15,.17,navy);box(0,0,0,.24,.09,1.45,iron,.8,0,.28);
-      box(-.48,.12,0,.12,.29,.08,navy,.53,0,0,.36);
-      for(let i of [-1,1])box(-4,-.68,i*.43,7.4,.037,.035,0xd0d4cd,.42,0,0,.17)
-    });
-    const signal=flare(flight,.1,.07,0,.44,.44,warm);
-    return {moving:[ship,flight,sea],tick(t){
-      sea.material.uniforms.t.value=t;
-      ship.position.set(5.93+1.32*sin(t*.036),-.84+.038*sin(t*1.21),-27);ship.scale.setScalar(.72);
-      flight.position.set(7+(t*.92+50)%108-50,6.7+1.74*sin(.11*t),-68);
-      signal.material.opacity=.12+.74*max(0,sin(t*4.1))**7
-    }}
-  }
-  function rescue(parent){
-    const frame=new T.Group();parent.add(frame);
-    frame.position.set(-2.76,0,-6.76);frame.rotation.y=.563;
-    const coat=0x555961,glass=0x243344;
-    batch(frame,'SAR 17 • airframe',({box,oval,rod,wire,at,put})=>{
-      // Longitudinal frame stations. The nose drops below the cockpit glass.
-      const stations=[[-3.2,.27,.28,1.44],[-2.27,.76,.68,1.27],[-1.43,.88,.82,1.22],[.9,.87,.79,1.2],[1.84,.82,.75,1.17],[2.27,.73,.58,1.10],[2.79,.54,.32,.94],[3.05,.34,.215,.92],[3.13,.095,.11,.95]];
-      const xyz=[],ix=[];
-      for(const [i,[z,w,h,y]] of stations.entries()){
-        for(let j=0;j<18;j++){
-          const a=j*tau/18,f=v=>Math.sign(v)*abs(v)**.72;
-          xyz.push(w*f(cos(a)),y+h*f(sin(a)),z);
-          if(!i)continue;
-          let n=i*18+j,v=i*18+(j+1)%18;
-          ix.push(n-18,v-18,n,v-18,v,n)
-        }
-      }
-      const shell=new T.BufferGeometry();shell.setAttribute('position',new T.Float32BufferAttribute(xyz,3));shell.setIndex(ix);shell.computeVertexNormals();
-      put(shell,0,0,0,1,1,1,coat,.49);
-      oval(0,.936,3.027,.29,.195,.137,coat);
-      box(0,.824,3.114,.31,.113,.083,rubber);
-      rod([0,1.43,-3],[0,1.98,-8.4],.232,coat);
-      box(0,2.48,-8.36,.17,1.8,.72,coat,.47,-.27);
-      box(0,2.13,-7.22,2.84,.076,.64,iron);
-      box(0,1.53,-.39,1.27,1.16,2.86,coat);
-      for(const k of [-1,1]){
-        // Bright edge catches and inspection plates break up the cockpit.
-        rod([k*.128,1.904,2.06],[k*.709,1.811,1.975],.014,0xf5b673,.92);
-        for(let j=0;j<11;j++){
-          rod([k*.955,1.18,-1.644+.29*j],[k*.961,1.18,-1.644+.29*j],.013,alloy,.81)
-        }
-        oval(.467*k,2.01,-.74,.37,.34,1.37,coat);
-        rod([.52*k,2,-.68],[.52*k,2,.53],.276,iron);
-        rod([.52*k,2,.54],[.52*k,2,.56],.249,rubber);
-        for(let j=0;j<=6;j++)box(.52*k,1.82+.053*j,.582,.271,.012,.034,iron);
-        for(let j=0;j<11;j++)box(.825*k,2,-1.34+.061*j,.029,.176,.019,rubber,.3,-.12);
-        for(let j=0;j<3;j++){
-          const z=-1.19+j*1.11;
-          box(.862*k,1.19,z,.066,1.23,1.034,iron);
-          box(.9*k,1.19,z,.042,1.15,.97,coat);
-          box(.928*k,1.463,z,.024,.487,.749,rubber);
-          box(.942*k,1.463,z,.019,.434,.703,glass,1.23);
-          box(.956*k,1.13,z+.302,.033,.041,.15,alloy);
-          for(let l=0;l<5;l++)box(.95*k,.7,z-.32+l*.16,.014,.022,.021,alloy)
-        }
-        box(.825*k,1.453,1.901,.071,.557,.709,rubber,.4,.15,k*-.196,k*.162);
-        box(.836*k,1.453,1.901,.078,.485,.65,glass,1.25,.15,k*-.196,k*.162);
-        at(k*.385,1.546,2.289,-.634,k*.26,0,()=>{
-          box(0,0,0,.793,.799,.09,iron);
-          box(0,0,.055,.712,.726,.057,glass,1.25);
-          box(0,-.243,.116,.67,.021,.024,rubber,.39,0,0,.26*k);
-          box(k*.299,-.26,.118,.022,.49,.023,rubber,.41,0,0,.67*k)
-        });
-        wire([[.175*k,.98,3.151],[.627*k,1.037,2.72],[.83*k,1.083,2.13],[.89*k,1.056,1.49]],.015,alloy);
-        wire([[.54*k,.92,3.094],[.73*k,.78,2.44],[.861*k,.72,1.85]],.024,rubber);
-        rod([.81*k,1.315,1.86],[1.074*k,1.477,1.91],.019,iron);
-        box(k*1.102,1.514,1.978,.139,.201,.08,navy);
-        for(const z of [-1.77,1.46]){
-          rod([.531*k,.925,z-.13],[k*1.058,.252,z],.075,iron);
-          rod([.67*k,.58,z+.38],[k*1.058,.252,z],.048,alloy);
-          rod([.94*k,.25,z],[1.148*k,.25,z],.243,rubber);
-          rod([1.15*k,.25,z],[1.16*k,.25,z],.141,alloy);
-          rod([1.17*k,.25,z],[1.176*k,.25,z],.084,iron);
-          box(1.041*k,.063,z+.274,.23,.117,.136,0xb47728,.16,.31)
-        }
-        rod([.042*k,1.875,2.055],[.752*k,1.77,1.939],.026,alloy);
-        rod([.777*k,.989,2.38],[.867*k,1.39,2.126],.022,alloy);
-        rod([.47*k,.91,2.846],[.49*k,.915,2.928],.078,iron);
-        rod([.49*k,.915,2.928],[.493*k,.916,2.941],.049,warm,-1);
-        for(let i=0;i<9;i++)box(k*(.517+.039*i),.992+.008*i,2.806-i*.062,.016,.018,.019,alloy);
-        box(k*.735,.925,2.481,.062,.062,.138,warm,-1);
-        rod([.821*k,.541,.81],[.821*k,.541,-1.53],.039,iron);
-        box(.865*k,1.14,-1.54,.241,.11,.23,k<0?0xef4819:0x72ffca,-1)
-      }
-      for(const [r,y,h] of [[.25,2.24,.36],[.163,2.45,.34],[.191,2.58,.075],[.092,2.83,.55],[.213,2.89,.081],[.235,3.062,.108],[.101,3.15,.133]]){
-        rod([0,y-h/2,-.22],[0,y+h/2,-.22],r,iron)
-      }
-      for(let j=-2;j<=2;j++)rod([j*.076,2.09,-.44],[j*.129,2.577,-.36],.018,alloy);
-      for(let j=0;j<5;j++){
-        const u=tau*j/5;
-        rod([.164*cos(u),2.586,.164*sin(u)-.22],[.196*cos(u+.28),2.963,.196*sin(u+.28)-.22],.016,alloy)
-      }
-      box(0,1.86,1.896,.22,.16,.18,navy);
-      // Wipers, centre mullion, weathered anti-slip strip, door rails.
-      rod([0,1.19,2.57],[0,1.886,2.091],.027,alloy);
-      for(const k of [-1,1]){
-        rod([k*.767,1.19,2.379],[k*.77,1.84,1.924],.031,alloy);
-        rod([0,1.19,2.57],[k*.767,1.19,2.379],.022,alloy);
-        rod([0,1.886,2.091],[k*.77,1.84,1.924],.022,alloy);
-        box(k*.946,1.053,-.23,.021,.058,2.96,alloy);
-        box(k*.961,.936,-.37,.021,.044,1.63,0xbc6924);
-        for(let j=0;j<21;j++)box(.969*k,1.038,1.13-.127*j,.013,.015,.014,0xa89f92)
-      }
-    },stock(),16*1024);
-    placard(frame,-.951,.915,-.18,.791,.253,'A - 17',-PI/2);
-    const rotor=batch(parent,'SAR 17 • rotor',({box,at})=>{
-      for(let i=0;i<5;i++)at(0,0,0,0,i*tau/5,0,()=>{
-        box(.42,0,0,.61,.065,.094,alloy);
-        box(2.67,-.036,0,4.26,.038,.231,navy,.7,.111,0,-.027);
-        box(4.78,-.091,0,.081,.041,.231,0xd7ae71)
-      })
-    });
-    rotor.position.copy(frame.localToWorld(new V(0,3.104,-.22)));
-    const glint=flare(frame,-.76,.94,2.495,.463,.34,0xff8f2a);
-    const nav=flare(frame,-1,1.167,-1.54,.81,.68,0xff4116);
-    for(const lamp of [glint,nav])parent.attach(lamp);
-    return {frame,rotor,glint,nav,tick(t){
-      // The rescue craft is parked nose upwind, with a slight disc cant.
-      rotor.rotation.set(.174,t*.276+.341,.187,'ZXY');
-      nav.material.opacity=.19+.75*max(0,sin(t*3.2))**12;
-      glint.material.opacity=.72+.123*cos(t*.81)
-    }}
-  }
-  function structure(parent){
-    batch(parent,'Hangar • lintel, catwalk & rigging',b=>{
-      const {box,rod,wire}=b;
-      box(0,3.997,-4.12,16,1.447,.183,navy);
-      // Rain gutter and lamp line hang just below the upper bay door.
-      for(let j=-6;j<8;j++){
-        box(j*.653,3.006,-4,.659,.095,.226,iron);
-        box(j*.653,2.962,-3.88,.642,.035,.038,navy);
-        box(j*.653,2.935,-3.893,.043,.089,.077,alloy);
-        if(j%3===0)box(j*.653+.167,2.926,-3.845,.078,.03,.045,0xff862b,-1)
-      }
-      box(.853,2.961,-3.821,.731,.041,.087,cold,-1);
-      box(0,3.325,-4.01,15,.13,.351,iron);
-      box(0,3.166,-4.03,16,.066,.16,navy);
-      for(let i=-14;i<15;i++){
-        box(i*.501,3.45,-3.926,.054,.698,.12,iron,.61,0,0,i%2?.74:-.74);
-        if(i%3===0){
-          box(i*.5,3.156,-3.971,.22,.149,.195,iron);
-          box(i*.5,3.151,-3.866,.093,.051,.025,warm,-1)
-        }
-      }
-      for(let j=0;j<4;j++){
-        const x=1.96+(j-2)*.14;
-        for(const k of [-1,1]){
-          wire([[-2.27*k,3.31,-3.87],[-x*k,3.02-j*.06,-3.816],[-1.21*k,3.29,-3.782]],.014,rubber);
-          rod([-6,3.291+j*.053,-3.731],[5,3.291+j*.053,-3.731],.021,j===2?alloy:navy)
-        }
-      }
-      for(const k of [-1,1]){
-        const x=k*(k===-1?3.98:2.508);
-        box(x*1.52,1.68,-4.06,2.832,3.31,.147,navy);
-        for(let j=0;j<7;j++)box(x+k*j*.1,1.58,-3.886,.056,3.28,.174,j%2?iron:rubber);
-        box(x,1.61,-3.837,.053,3.07,.092,alloy);
-        for(let j=0;j<6;j++){
-          box(x, .39+j*.52,-3.812,.161,.156,.152,navy);
-          box(x, .39+j*.52,-3.731,.058,.071,.018,warm,-1)
-        }
-        for(let j=0;j<4;j++){
-          const z=2-j*1.8;
-          box(k*3.65,1.8,z,.196,3.7,.248,iron);box(k*3.62,3.2,z,.31,1.326,.34,navy,.42,0,0,.931*k);
-          box(k*3.46,2.879,z,.076,.049,1.344,cold,-1);
-          box(k*3.872,2.3,z,.057,.061,1.53,alloy)
-        }
-        for(let j=0;j<15;j++)box(k*(1.3+.054*j),.017,-4.61,.026,.003,17,j%2?navy:iron);
-        for(let j=0;j<26;j++)box(k*1.212,.021,2-j*.36,.179,.005,.113,0xc6934c,.09,0,-.54*k);
-        box(k*1.09,.018,-2,.02,.004,12,0xaa7737);
-        box(k*1.037,.018,-2,.009,.004,12,0xcab895);
-        for(let j=0;j<4;j++)box(k*1.43,.027,1.47-j*1.691,.07,.027,.139,warm,-1)
-      }
-      trunk(b,1.441,.023,-1.347,1.13,.59,.749);
-      trunk(b,1.81,.636,-1.379,.839,.419,.542,0x545047);
-      trunk(b,1.016,.021,-1.848,.71,.401,.573);
-      trunk(b,2.283,.028,-.27,1.11,.583,.67,0x65534b);
-      for(let j=0;j<5;j++){
-        const ring=new T.TorusGeometry(.262+.016*(j%2),.021,8,36);
-        b.put(ring,1.85,.055+.038*j,-.701,1,1,1,rubber,.32,-PI/2+.053*cos(j));ring.dispose()
-      }
-      wire([[1.59,.043,-.61],[1.72,.041,-.26],[1.915,.041,-.333],[2.3,.041,-.23]],.023,rubber);
-      for(let j=0;j<14;j++)box((j-6)*.75,.023,-7.91,.73,.006,.128,j%2?iron:0xe5b369,.32,0,.72)
-    },stock(),16*1024);
-    placard(parent,1.449,.186,-.946,.264,.072,'KIT - 07');
-    for(let x of [-2.508,2.508]){
-      flare(parent,x,2.471,-3.69,.61,.86,warm,.24);
-      flare(parent,x,1.432,-3.694,.47,.49,warm,.34)
-    }
-    for(let j=-1;j<=1;j++)flare(parent,j*1.5,3.146,-3.81,.71,.438,0xff7f2a,.28)
-  }
-  function deck(parent){
-    const material=new T.ShaderMaterial({
-      extensions:{derivatives:true},
-      uniforms:{grit:{value:bayLight.uniforms.dust.value},enamel:{value:bayLight.uniforms.hull.value},
-        port:{value:bayLight.uniforms.pano.value},mirror:{value:null},size:{value:new T.Vector2()},polish:{value:false}},
-      vertexShader:'varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
-      fragmentShader:`
-        varying vec3 p;
-        uniform sampler2D grit,enamel,port,mirror;
-        uniform vec2 size;
-        uniform bool polish;
-        void main(){
-          vec2 q=p.xz;
-          float grain=texture2D(grit,q*1.46).r;
-          float salt=texture2D(enamel,q*.52).r;
-          float height=texture2D(grit,q*.215).r;
-          vec2 n=texture2D(grit,q*vec2(1.6,4.)).rg-.43;
-          float dist=texture2D(grit,q*vec2(.43,3.17)).r;
-          float wet=smoothstep(.14,.49,height*.73+grain*.27+salt*.23+dist*.17);
-          float distanceZ=cameraPosition.z-p.z;
-          float axis=(p.x-cameraPosition.x)/max(.001,distanceZ);
-          vec3 base=vec3(.094,.129,.163)*(.53+.79*grain+.73*salt);
-          float seam=min(abs(fract(q.x*.54)-.5),abs(fract(q.y*.72)-.5));
-          float aa=max(.001,fwidth(seam));
-          base*=.45+.55*smoothstep(.001,.003+aa,seam);
-          base+=.056*(1.-smoothstep(.0,.002+aa,abs(seam-.007)))*(.002/(aa+.002));
-          vec3 light=vec3(.0);
-          float v=axis+(n.x+.33*n.y)*.07;
-          float beam=v-.136;
-          float edge=abs(v)-.267;
-          light+=vec3(1.,.52,.22)*(.61*exp(-abs(beam)*23.)+.45*exp(-abs(edge)*76.));
-          light+=vec3(.45,.77,1.)*.44*exp(-abs(abs(v)-.39)*61.);
-          light+=vec3(.28,.3,.42)*.32*(1.-smoothstep(.13,.26,abs(v)));
-          float gloss=smoothstep(.16,.51,grain*.67+dist*.56);
-          light+=vec3(1.,.59,.24)*(.61*exp(-abs(v+.184)*32.)+.26*exp(-abs(beam)*53.));
-          float gleam=(.23+.69*wet+.29*grain)*(.43+.89*gloss);
-          // Low patches catch broken strips of amber from the open doors.
-          // The seams interrupt the reflection even at a grazing angle.
-          float pooling=smoothstep(.25,.47,height*.53+salt*.25+dist*.29);
-          float streak=abs(v+.167+(dist-.36)*.16);
-          float sparkle=smoothstep(.37,.69,grain*.29+dist*.44+salt*.37);
-          light+=vec3(1.,.51,.19)*exp(-11.*streak)*(.42+sparkle);
-          float glaze=mix(.49,1.31,pooling)*(.74+.26*smoothstep(.001,.005+aa,seam));
-          vec3 c=base*(.92+.39*dist)+light*gleam*glaze*(.57+1.56*salt);
-          c+=sparkle*pooling*vec3(.35,.49,.59)*exp(-40.*abs(edge));
-          if(polish){
-            vec2 uv=gl_FragCoord.xy/size;
-            uv.y=1.-uv.y+(grain-.39)*.049;
-            uv.x+=n.y*.018;
-            vec3 refl=texture2D(mirror,uv).rgb+texture2D(mirror,uv+vec2(0.,.008)).rgb+texture2D(mirror,uv-vec2(.001,.008)).rgb;
-            c=mix(c, sqrt(max(vec3(.0),refl/3.))*.65+light*.31,.13+.24*gleam);
-          }
-          gl_FragColor=vec4(c,1.);
-        }`
-    });
-    const mesh=new T.Mesh(new T.PlaneGeometry(23,16),material);
-    mesh.name='Apron • rain film';mesh.rotation.x=-PI/2;mesh.position.set(0,.009,-1);parent.add(mesh);
-    return mesh
-  }
-  function apron(parent){
-    const dock=skyline(parent),heli=rescue(parent);structure(parent);
-    const floorMesh=deck(parent);
-    const guide=batch(parent,'Windsock • tie-down',({box})=>{
-      box(0,-.181,0,.041,.364,.016,0xf2812d,.22);
-      box(0,-.28,.008,.042,.036,.005,cold,.22)
-    });
-    guide.position.set(1.53,1.033,-1.076);
-    const drops=[];
-    const ring=new T.RingGeometry(.91,1,36);
-    for(let i=0;i<7;i++){
-      const o=new T.Mesh(ring,new T.MeshBasicMaterial({color:0xffcb95,transparent:true,depthWrite:false}));
-      o.position.set(-1.61+i*.56,.023,-3.914+.26*sin(i*65.1));o.rotation.x=-PI/2;
-      const rain=new T.Mesh(unit,new T.MeshBasicMaterial({color:0xb4d3df,depthWrite:false,transparent:true,opacity:.51}));
-      rain.scale.set(.005,.061,.005);rain.position.copy(o.position);
-      drops.push(o,rain);parent.add(o,rain)
-    }
-    const moving=[...dock.moving,heli.rotor,heli.glint,heli.nav,guide,...drops];
-    return {floorMesh,moving,tick(t){
-      dock.tick(t);heli.tick(t);
-      guide.rotation.z=.194*sin(t*2.13)+.072*sin(t*6.31);guide.rotation.x=.19;
-      for(let j=0;j<drops.length;j+=2){
-        const k=(t*(.48+j*.029)+j*.273)%1,age=max(0,k-.376),o=drops[j];
-        o.scale.setScalar(.003+.25*age);o.material.opacity=age>0?.41*(1-age/.624)**2:0;
-        drops[j+1].position.y=k<.376?3.186-22.21*k*k:-1
-      }
-    }}
-  }
-  return {apron,batch,flare,trunk,placard,crane,cableBridge,stock}
+  return {batch,flare,trunk,placard,crane,cableBridge,stock}
 })();
 
 // Window and fixture geometry has its own transform, independent of focus
@@ -22608,8 +22438,8 @@ const harborRooms=(()=>{
 // Painted distance and animated water behind the existing, posed 3D operator.
 // UV coordinates belong to the plate, so ship lights never drift off the pier.
 function quayBackdrop(){
-  const photo=$('#quayPlate');
-  if(!photo.naturalWidth)return null;
+  const photo=$('#quayPlate').naturalWidth?$('#quayPlate'):$('#cover');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const map=new T.Texture(photo);
   map.generateMipmaps=true;map.needsUpdate=true;
   const u={
@@ -22630,9 +22460,46 @@ function quayBackdrop(){
         vec2 d=delta*falloff;
         return 1./(1.+dot(d,d));
       }
+      float rand2(vec2 p){
+        vec3 r=fract(p.xyx*vec3(.103,.114,.097));
+        r+=dot(r,r.yzx+22.8);
+        return fract((r.x+r.z)*r.y);
+      }
+      float haze(vec2 p){
+        vec2 q=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(rand2(q),rand2(q+vec2(1.,0.)),f.x),
+                   mix(rand2(q+vec2(0.,1.)),rand2(q+1.),f.x),f.y);
+      }
+      float shower(vec2 p,float t){
+        p.x-=p.y*.123;
+        vec2 q=p*vec2(109.,8.)+vec2(0.,t*7.);
+        q.y+=rand2(vec2(floor(q.x),1.));
+        float k=rand2(floor(q));
+        vec2 d=abs(fract(q)-vec2(.1+.8*k,.5));
+        return smoothstep(.48,.88,k)*(1.-smoothstep(.005,.083,d.x))*(1.-smoothstep(.0,.153,d.y));
+      }
+      float drop(vec2 p,float t){
+        vec2 q=p*vec2(34.,98.);
+        float k=rand2(floor(q));
+        float age=fract(t*1.63+k*12.);
+        float dist=length(fract(q)-.5+.19*sin(vec2(27.,91.)*k));
+        return (1.-smoothstep(.0,.055,abs(dist-.36*age)))*(1.-age)*smoothstep(.28,.75,k);
+      }
       void main(){
         vec2 uv=st*crop.xy+crop.zw;
         float t=clock;
+        // Roof, helicopter, rotors, bridge towers and floor remain rigid.
+        float x=uv.x,y=uv.y;
+        float opening=smoothstep(.226,.248,x)*(1.-smoothstep(.817,.846,x))*
+          smoothstep(.415,.428,y)*(1.-smoothstep(.842,.89,y));
+        float sky=opening*smoothstep(.34,.38,x)*smoothstep(.643,.735,y);
+        float sea=opening*smoothstep(.424,.43,y)*(1.-smoothstep(.476,.489,y));
+        float river=sin(y*765.+sin(x*33.+t)*2.2+t*2.5);
+        float crest=sin(y*1202.-t*2.65+sin(x*164.-t*1.7)+x*84.);
+        float swell=sin(x*63.-t*1.66+y*138.+river);
+        uv+=sea*vec2(.0028*river+.0014*swell,.0013*crest+.001*river);
+        float vapor=haze(vec2(13.*x-.088*t,y*24.+.042*t));
+        uv+=sky*vec2(.008*sin(.24*t+.8*vapor),.003*(vapor-.5));
         vec3 c;
         if(focus>.02){
           // Four taps at coarse mip levels give the close-up its short focus.
@@ -22642,16 +22509,25 @@ function quayBackdrop(){
                      texture2D(photo,uv+stepUV*vec2(1.,-1.),2.65).rgb)*.25;
           c=mix(texture2D(photo,uv).rgb,soft*vec3(.52,.62,.74),focus);
         }else c=texture2D(photo,uv).rgb;
-        float sea=smoothstep(.42,.439,uv.y)*(1.-smoothstep(.479,.494,uv.y))
-          *smoothstep(.225,.28,uv.x)*(1.-smoothstep(.785,.838,uv.x));
-        float shimmer=sin(uv.y*611.+t*1.94+sin(uv.x*101.+t*.73))*sin(uv.x*349.+uv.y*87.-t*.92);
-        c+=sea*shimmer*vec3(.158,.105,.047)*c.r;
+        float warmth=exp(-abs(x-.525)*16.);
+        float clear=1.-.91*focus;
+        float mist=haze(vec2(x*8.-t*.066,y*39.+vapor));
+        float bank=opening*(1.-smoothstep(.0,.112,abs(y-.563-.018*vapor)));
+        c=mix(c,vec3(.67,.72,.77),bank*(.026+.22*mist*mist)*clear);
+        c+=sky*(.38*mist+.26*vapor-.29)*vec3(.18,.19,.22)*clear;
+        c+=sea*(river*.18+crest*.17+swell*.12)*(.4+warmth)*vec3(.65,.48,.29)*clear;
+        c+=sea*pow(max(0.,river*crest),4.)*(warmth+.14)*vec3(.51,.34,.16)*clear;
+        float gust=.68+.26*sin(t*.59);
+        float wet=opening*(1.-smoothstep(.72,.85,y))*(1.-smoothstep(.612,.68,y)*(1.-smoothstep(.23,.36,x)));
+        if(wet>.0)c+=vec3(.57,.75,.9)*wet*clear*gust*(.42*shower(uv,t)+.22*shower(uv*1.52,t*1.33));
+        float deck=smoothstep(.243,.28,x)*smoothstep(.31,.362,y)*(1.-smoothstep(.401,.424,y));
+        if(deck>.0)c+=deck*clear*drop(uv,t)*vec3(.23,.19,.15);
         float glow=light(uv-vec2(.526,.629),vec2(9.4,16.));
         c+=glow*vec3(.105,.041,.004)*(.75+.25*sin(.71*t))*(1.-focus);
         float beacon=light(uv-vec2(.131,.457),vec2(78.,140.));
         c+=beacon*vec3(.48,.21,.025)*(.4+.5*sin(t*3.6))*(1.-focus);
         if(polish && st.y<.35){
-          float wave=sin(uv.y*679.+sin(365.*uv.x))+sin(uv.y*277.);
+          float wave=sin(uv.y*679.+sin(365.*uv.x+.3*t))+sin(uv.y*277.+.24*t);
           vec2 p=vec2(st.x+wave*.002,1.-st.y+2.*shift+wave*.009);
           vec4 refl=texture2D(mirror,p);
           float amount=(1.-smoothstep(.04,.31,st.y))*refl.a*clamp(.48+wave*.09,.1,.72);
@@ -22666,11 +22542,12 @@ function quayBackdrop(){
   return {plane,u,frame(t,zoom,yaw,shift){
     const aspect=(W/H)/(photo.naturalWidth/photo.naturalHeight);
     const close=clamp((zoom-.08)/.96);
-    const pan=pref.reduced?0:.007*sin(yaw+.13);
+    const still=pref.reduced||reduce.matches;
+    const pan=still?0:.007*sin(yaw+.13);
     const scale=1.024+.138*close;
     const w=min(1,aspect)/scale,h=min(1,1/aspect)/scale;
     u.crop.value.set(w,h,(1-w)*(W/H<.9?.414:.16)+pan,(1-h)*.54-.026*close);
-    u.clock.value=pref.reduced?0:t;
+    u.clock.value=still?0:t;
     u.shift.value=shift;
     u.focus.value=close
   }}
@@ -22690,8 +22567,8 @@ function makeHangar(){
   const cube=new T.BoxGeometry();
   const plate=sceneryObjects(quayBackdrop),mirror=new T.PerspectiveCamera();
   const resolution=new T.Vector2();
-  let painted=!!plate,dock,props=[],solids=[],overlays=[],target=null;
-  if(plate)bay.add(plate.plane);
+  let target=null;
+  bay.add(plate.plane);
   function shadow(x,z,w,h,opacity,color=0x00030a){
     const a=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:glyph,color,transparent:true,opacity,depthWrite:false,blending:color===0x00030a?T.NormalBlending:T.AdditiveBlending}));
     a.rotation.x=-PI/2;a.position.set(x,.018,z);bay.add(a);return a
@@ -22699,33 +22576,6 @@ function makeHangar(){
   const contacts=[shadow(0,0,.51,.68,1),shadow(0,0,.51,.68,1)];
   const cast=shadow(-.29,.66,.97,3.38,.93);cast.rotation.z=.39;
   const foot=shadow(0,0,1.54,.96,.97);
-  // The full geometry set is optional and built only on demand. Keep its
-  // depth-cache lists separate so switching never hides the live operator.
-  function setDock(){
-    if(!dock){
-      const existing=new Set(bay.children);
-      dock=sceneryObjects(()=>portStudio.apron(bay));
-      shadow(-2.76,-6.61,5.6,3.9,1).rotation.z=.63;
-      shadow(-2.84,-4.96,1.56,1.1,.91);
-      for(const k of [-1,1]){
-        shadow(k*1.35,-1.17,.51,10,.38,0xff923b);
-        shadow(k*1.53,.17,.18,4,.37,0x67ecff);
-        shadow(k*1.98,-1.73,2.8,1.84,1)
-      }
-      shadow(-.65,-2.43,1.83,10,.33,0xffbf72);
-      dock.haze=portStudio.flare(bay,1.96,2.39,-11.58,4.16,3.16,0xffb36a,.21);
-      props=bay.children.filter(o=>!existing.has(o));
-      solids=props.filter(o=>!dock.moving.includes(o)&&(o.isGroup||o.isMesh&&o.material?.depthWrite&&!o.material.transparent));
-      overlays=[...contacts,foot,cast,...props.filter(o=>!solids.includes(o))]
-    }else bay.add(...props)
-  }
-  function switchSet(){
-    if(!plate)return;
-    release();painted=!painted;plate.plane.visible=painted;
-    if(painted)bay.remove(...props);
-    else setDock()
-  }
-  if(!plate)setDock();
   const people=[],equipment=new Map(),ray=new T.Raycaster(),point=new V();
   let actor,gunKey='',lastId=-1;
   const bounds=new T.Box3(),local=new T.Box3(),inverse=new T.Matrix4(),relative=new T.Matrix4();
@@ -22779,102 +22629,10 @@ function makeHangar(){
     });
     return actor
   }
-  // Two RGBA8 + depth24 targets. Cap scratch storage at ~32 MiB
-  // and use the original direct pass for mirrors or multisampling.
-  const maxCachePixels=2*1024*1024;
-  let cache,previous,unsupported=false;
-  function clearReflection(){
-    if(dock)dock.floorMesh.material.uniforms.mirror.value=null;
-    if(plate)plate.u.mirror.value=null
-  }
   function release(){
-    if(target){target.dispose();target=null;clearReflection()}
-    releaseCache()
+    if(target){target.dispose();target=null;plate.u.mirror.value=null}
   }
-  function releaseCache(){
-    if(!cache)return;
-    const {gl}=cache;
-    for(const {buffer,color,depth} of cache.pair){
-      if(buffer)gl.deleteFramebuffer(buffer);
-      if(color)gl.deleteRenderbuffer(color);
-      if(depth)gl.deleteRenderbuffer(depth)
-    }
-    cache=previous=null
-  }
-  cv.addEventListener('webglcontextlost',()=>{
-    cache=previous=null;unsupported=false;
-    if(target){target.dispose();target=null;clearReflection()}
-  });
-  function allocate(gl,w,h){
-    let complete=true;
-    function layer(){
-      const buffer=gl.createFramebuffer();
-      if(!buffer){complete=false;return {}}
-      gl.bindFramebuffer(gl.FRAMEBUFFER,buffer);
-      function attach(format,point){
-        const b=gl.createRenderbuffer();
-        if(!b){complete=false;return null}
-        gl.bindRenderbuffer(gl.RENDERBUFFER,b);
-        gl.renderbufferStorage(gl.RENDERBUFFER,format,w,h);
-        gl.framebufferRenderbuffer(gl.FRAMEBUFFER,point,gl.RENDERBUFFER,b);
-        return b
-      }
-      const color=attach(gl.RGBA8,gl.COLOR_ATTACHMENT0);
-      const depth=attach(gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT);
-      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)complete=false;
-      return {buffer,color,depth}
-    }
-    cache={gl,w,h,pair:[layer(),layer()]};
-    gl.bindRenderbuffer(gl.RENDERBUFFER,null);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-    if(!complete){unsupported=true;release()}
-  }
-  function drawBay(glossy){
-    const gl=display.getContext();
-    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
-
-    if(cache&&(gl!==cache.gl||glossy||cache.w!==w||cache.h!==h))releaseCache();
-    const direct=()=>{display.clear();display.render(bay,cam)};
-    if(glossy||unsupported||!gl.blitFramebuffer||gl.getContextAttributes()?.antialias||!w||!h||w*h>maxCachePixels)return direct();
-    // The framing accounts for muzzle overhang. Even a subpixel shift or
-    // change in perspective must invalidate the depth and colour together.
-    cam.updateMatrixWorld();
-    const signature=[w,h,...cam.matrixWorldInverse.elements,...cam.projectionMatrix.elements].join();
-    // Populate both surfaces on first paint to avoid a second cold deck
-    // in the input window. During camera travel retain the direct path.
-    if(previous&&previous!==signature){previous=signature;return direct()}
-    previous=signature;
-    if(!cache)allocate(gl,w,h);
-    if(!cache)return direct();
-    const [back,out]=cache.pair,background=bay.background;
-    function copy(from,to,mask){
-      gl.bindFramebuffer(gl.READ_FRAMEBUFFER,from);
-      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,to);
-      gl.blitFramebuffer(0,0,w,h,0,0,w,h,mask,gl.NEAREST)
-    }
-    try{
-      if(cache.signature!==signature){
-        gl.bindFramebuffer(gl.FRAMEBUFFER,back.buffer);
-        for(const o of overlays)o.visible=false;
-        actor.visible=false;
-        display.clear();display.render(bay,cam);
-        for(const o of overlays)o.visible=true;
-        actor.visible=true;
-        cache.signature=signature
-      }
-      copy(back.buffer,out.buffer,gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,out.buffer);
-      bay.background=null;
-      for(const o of solids)o.visible=false;
-      display.render(bay,cam);
-      copy(out.buffer,null,gl.COLOR_BUFFER_BIT)
-    }finally{
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-      bay.background=background;actor.visible=true;
-      for(const o of solids)o.visible=true;
-      for(const o of overlays)o.visible=true
-    }
-  }
+  cv.addEventListener('webglcontextlost',release);
   // The briefing chip and range action sometimes span the operator's
   // helmet in a shallow landscape. Fit the portrait under the real controls,
   // including a safe inset. Keep the camera fixed while the crew breathes.
@@ -22924,33 +22682,27 @@ function makeHangar(){
     }
     if(cam.zoom!==1||offset||portrait||up)cam.setViewOffset(W,H,W*offset,up,W,H);
     ['ankle.R','ankle.L'].forEach((s,i)=>{actor.getObjectByName(s).getWorldPosition(point);contacts[i].position.set(point.x,.021,point.z+.047)});
-    if(painted)plate.frame(t,zoom,yaw,up/H);
-    else{
-      dock.tick(pref.reduced?1.26:t);
-      dock.haze.material.opacity=.21+(pref.reduced?0:.025*sin(t*.59))
-    }
+    plate.frame(t,zoom,yaw,up/H);
     const glossy=zoom<.62&&(pref.quality==='high'||pref.quality==='ultra'||!low&&pref.quality==='auto');
-    const floorMesh=painted?plate.plane:dock.floorMesh;
+    const floorMesh=plate.plane;
     const uniforms=floorMesh.material.uniforms;
     uniforms.polish.value=glossy;
     if(glossy){
       target||=new T.WebGLRenderTarget(512,288);
       const dims=display.getDrawingBufferSize(resolution);
-      if(!painted)uniforms.size.value.copy(dims);
       target.setSize(min(900,round(dims.x*.48)),min(540,round(dims.y*.48)));
       mirror.copy(cam);mirror.position.y=-cam.position.y+.018;mirror.rotation.x=-cam.rotation.x;
       floorMesh.visible=false;
       const bg=bay.background,alpha=display.getClearAlpha();
-      if(painted){bay.background=null;display.setClearAlpha(0)}
+      bay.background=null;display.setClearAlpha(0)
       try{display.setRenderTarget(target);display.clear();display.render(bay,mirror)}
       finally{
         display.setRenderTarget(null);floorMesh.visible=true;
-        if(painted){bay.background=bg;display.setClearAlpha(alpha)}
+        bay.background=bg;display.setClearAlpha(alpha)
       }
       uniforms.mirror.value=target.texture
     }
-    if(painted){display.clear();display.render(bay,cam)}
-    else drawBay(glossy)
+    display.clear();display.render(bay,cam)
   }
   function pick(x,y){
     ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam);
@@ -22962,7 +22714,7 @@ function makeHangar(){
     for(let n=hit.object;n;n=n.parent)if(n===actor.userData.hold.copy)return 'weapon';
     return 'armor'
   }
-  return {show,paint,pick,release,switchSet,get painted(){return painted},get actor(){return actor},bay,cam}
+  return {show,paint,pick,release,get actor(){return actor},bay,cam}
 }
 
 </script>
@@ -23354,7 +23106,6 @@ const lobby=(()=>{
     else if(k==='inspect'){inspect=2.4;Sound.cue('switch')}
     else if(k==='portrait'){depth=depth>1.56?(gallery?1.51:0):1.76;target=-.23;inspect=0}
     else if(k==='reset'){target=-.13;depth=gallery?1.51:0;inspect=0}
-    else if(k==='apron'){hangar?.switchSet();changed=true}
     else if(k==='motion'){pref.reduced=!pref.reduced;save();update()}
     else if(k==='archive')await dossier.open();
     else if(k==='report'){
@@ -23422,19 +23173,41 @@ const lobby=(()=>{
 
 </script>
 <script>
-// A small fixed pool keeps transient ripples out of the scene graph.
-// No frame loop, pointer capture, audio or touch interception.
+// A single transparent top layer crosses native dialogs without moving focus.
+// Never consume a pointer event or animate during play, drags or reduced motion.
 (()=>{
-  const home=$('#front'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const surface=document.createElement('div');
   surface.id='wake';surface.setAttribute('aria-hidden','true');
-  home.append(surface);
+  const floating=typeof surface.showPopover==='function';
+  if(floating)surface.popover='manual';
+  document.body.append(surface);
   const rings=Array.from({length:6},()=>surface.appendChild(document.createElement('i')));
-  let index=0,x=-100,y=-100,last=-100,hit;
+  let index=0,x=-100,y=-100,last=-100,hit,layer=null;
+  function clear(){
+    if(!layer)return;
+    for(const ring of rings)for(const a of ring.getAnimations())a.cancel();
+    if(floating&&surface.matches(':popover-open'))surface.hidePopover();
+    hit?.style.removeProperty('--gleam');
+    hit=layer=null;last=-100
+  }
+  // Opening a dialog can change top-layer order. Clean up transient feedback
+  // on navigation, including the cover fade and the transition to a match.
+  const observer=new MutationObserver(clear);
+  for(const el of document.querySelectorAll('dialog'))observer.observe(el,{attributes:true,attributeFilter:['open']});
+  observer.observe($('#front'),{attributes:true,attributeFilter:['inert','hidden']});
+  document.addEventListener('pointerdown',clear,{passive:true,capture:true});
+  document.addEventListener('keydown',clear,{capture:true});
   document.addEventListener('pointermove',e=>{
     if(e.pointerType!=='mouse'||e.buttons||pref.reduced||reduce.matches||document.pointerLockElement)return;
-    const scope=e.target.closest('#front.live,#modal.shore[open],#rack.shore[open],#introGate');
-    if(!scope)return;
+    const gate=$('#introGate'),host=gate||$('#layout7[open]')||$('#rack.shore[open]')||$('#modal.shore[open]')||$('#front.live');
+    if(!host||host.inert||host.hidden||host.classList.contains('leaving')||
+       (!gate&&state!=='menu'&&state!=='result'))return;
+    if(layer!==host){
+      clear();layer=host;
+      if(!floating&&host.tagName==='DIALOG')host.prepend(surface);
+      else if(!floating)document.body.append(surface)
+    }
     const button=e.target.closest('button,summary');
     if(button!==hit){
       hit?.style.removeProperty('--gleam');
@@ -23444,17 +23217,18 @@ const lobby=(()=>{
       const b=button.getBoundingClientRect();
       button.style.setProperty('--gleam',Math.round(e.clientX-b.left)+'px '+Math.round(e.clientY-b.top)+'px')
     }
-    if(scope!==home||home.inert||home.hidden||home.classList.contains('gallery')||modal.open||$('#rack').open)return;
     const now=performance.now();
-    if(now-last<104||(e.clientX-x)**2+(e.clientY-y)**2<28**2)return;
+    if(now-last<104||last>0&&(e.clientX-x)**2+(e.clientY-y)**2<28**2)return;
     x=e.clientX;y=e.clientY;last=now;
+    if(floating&&!surface.matches(':popover-open'))surface.showPopover();
     const ring=rings[index++%rings.length];
-    ring.style.left=x+'px';ring.style.top=y+'px';
+    const bounds=surface.getBoundingClientRect();
+    ring.style.left=(x-bounds.left)+'px';ring.style.top=(y-bounds.top)+'px';
     ring.animate([
       {opacity:0,transform:'scale(.1)'},
-      {opacity:.65,transform:'scale(.34)',offset:.24},
+      {opacity:.62,transform:'scale(.34)',offset:.24},
       {opacity:0,transform:'scale(1)'}
-    ],{duration:618,easing:'ease-out'})
+    ],{duration:610,easing:'ease-out'})
   },{passive:true})
 })();
 
@@ -27803,7 +27577,7 @@ const dispatchUI=(()=>{
   function extras(){
     show('extras','更多',(!$('#navigation .secondary').getClientRects().length?btn('guide','玩法指南')+btn('settings','游戏设置'):'')+btn('compare','六种模式对照')+
 
-      [['report','基地简报'],['apron',lobby.view?.painted?'切换至全 3D 机库':'切换至夕照机库'],['motion',pref.reduced?'恢复标准动态':'启用低动态'],['inspect','检视'],['turn','转身'],['portrait','近看'],['reset','复位'],['weapon','枪械改装'],['armor','防具'],['store','仓库与备份']].map(([k,t])=>'<button class="btn" data-base="'+k+'">'+t+'</button>').join(''))
+      [['report','基地简报'],['motion',pref.reduced?'恢复标准动态':'启用低动态'],['inspect','检视'],['turn','转身'],['portrait','近看'],['reset','复位'],['weapon','枪械改装'],['armor','防具'],['store','仓库与备份']].map(([k,t])=>'<button class="btn" data-base="'+k+'">'+t+'</button>').join(''))
   }
   function plan(ids){
     const d=manifest.data,items=d.stock.filter(o=>ids.includes(o.pid));
@@ -28910,7 +28684,7 @@ window.onresize=()=>{
 function showCover(){
   const gate=document.createElement('section');
   gate.id='introGate';gate.setAttribute('aria-label','破空行动');
-  gate.innerHTML='<div class="welcome"><button id="enterGame"><span>'+icon('play')+'进入游戏</span></button></div><small>SKYBREAK　 /　 云港行动</small>';
+  gate.innerHTML='<div class="welcome"><button id="enterGame"><span>'+icon('play')+'进入游戏</span></button></div>';
   const art=$('#cover').cloneNode(false);
   art.removeAttribute('id');
   gate.prepend(art);

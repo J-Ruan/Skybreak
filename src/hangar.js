@@ -10,8 +10,8 @@ function makeHangar(){
   const cube=new T.BoxGeometry();
   const plate=sceneryObjects(quayBackdrop),mirror=new T.PerspectiveCamera();
   const resolution=new T.Vector2();
-  let painted=!!plate,dock,props=[],solids=[],overlays=[],target=null;
-  if(plate)bay.add(plate.plane);
+  let target=null;
+  bay.add(plate.plane);
   function shadow(x,z,w,h,opacity,color=0x00030a){
     const a=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:glyph,color,transparent:true,opacity,depthWrite:false,blending:color===0x00030a?T.NormalBlending:T.AdditiveBlending}));
     a.rotation.x=-PI/2;a.position.set(x,.018,z);bay.add(a);return a
@@ -19,33 +19,6 @@ function makeHangar(){
   const contacts=[shadow(0,0,.51,.68,1),shadow(0,0,.51,.68,1)];
   const cast=shadow(-.29,.66,.97,3.38,.93);cast.rotation.z=.39;
   const foot=shadow(0,0,1.54,.96,.97);
-  // The full geometry set is optional and built only on demand. Keep its
-  // depth-cache lists separate so switching never hides the live operator.
-  function setDock(){
-    if(!dock){
-      const existing=new Set(bay.children);
-      dock=sceneryObjects(()=>portStudio.apron(bay));
-      shadow(-2.76,-6.61,5.6,3.9,1).rotation.z=.63;
-      shadow(-2.84,-4.96,1.56,1.1,.91);
-      for(const k of [-1,1]){
-        shadow(k*1.35,-1.17,.51,10,.38,0xff923b);
-        shadow(k*1.53,.17,.18,4,.37,0x67ecff);
-        shadow(k*1.98,-1.73,2.8,1.84,1)
-      }
-      shadow(-.65,-2.43,1.83,10,.33,0xffbf72);
-      dock.haze=portStudio.flare(bay,1.96,2.39,-11.58,4.16,3.16,0xffb36a,.21);
-      props=bay.children.filter(o=>!existing.has(o));
-      solids=props.filter(o=>!dock.moving.includes(o)&&(o.isGroup||o.isMesh&&o.material?.depthWrite&&!o.material.transparent));
-      overlays=[...contacts,foot,cast,...props.filter(o=>!solids.includes(o))]
-    }else bay.add(...props)
-  }
-  function switchSet(){
-    if(!plate)return;
-    release();painted=!painted;plate.plane.visible=painted;
-    if(painted)bay.remove(...props);
-    else setDock()
-  }
-  if(!plate)setDock();
   const people=[],equipment=new Map(),ray=new T.Raycaster(),point=new V();
   let actor,gunKey='',lastId=-1;
   const bounds=new T.Box3(),local=new T.Box3(),inverse=new T.Matrix4(),relative=new T.Matrix4();
@@ -99,102 +72,10 @@ function makeHangar(){
     });
     return actor
   }
-  // Two RGBA8 + depth24 targets. Cap scratch storage at ~32 MiB
-  // and use the original direct pass for mirrors or multisampling.
-  const maxCachePixels=2*1024*1024;
-  let cache,previous,unsupported=false;
-  function clearReflection(){
-    if(dock)dock.floorMesh.material.uniforms.mirror.value=null;
-    if(plate)plate.u.mirror.value=null
-  }
   function release(){
-    if(target){target.dispose();target=null;clearReflection()}
-    releaseCache()
+    if(target){target.dispose();target=null;plate.u.mirror.value=null}
   }
-  function releaseCache(){
-    if(!cache)return;
-    const {gl}=cache;
-    for(const {buffer,color,depth} of cache.pair){
-      if(buffer)gl.deleteFramebuffer(buffer);
-      if(color)gl.deleteRenderbuffer(color);
-      if(depth)gl.deleteRenderbuffer(depth)
-    }
-    cache=previous=null
-  }
-  cv.addEventListener('webglcontextlost',()=>{
-    cache=previous=null;unsupported=false;
-    if(target){target.dispose();target=null;clearReflection()}
-  });
-  function allocate(gl,w,h){
-    let complete=true;
-    function layer(){
-      const buffer=gl.createFramebuffer();
-      if(!buffer){complete=false;return {}}
-      gl.bindFramebuffer(gl.FRAMEBUFFER,buffer);
-      function attach(format,point){
-        const b=gl.createRenderbuffer();
-        if(!b){complete=false;return null}
-        gl.bindRenderbuffer(gl.RENDERBUFFER,b);
-        gl.renderbufferStorage(gl.RENDERBUFFER,format,w,h);
-        gl.framebufferRenderbuffer(gl.FRAMEBUFFER,point,gl.RENDERBUFFER,b);
-        return b
-      }
-      const color=attach(gl.RGBA8,gl.COLOR_ATTACHMENT0);
-      const depth=attach(gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT);
-      if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)complete=false;
-      return {buffer,color,depth}
-    }
-    cache={gl,w,h,pair:[layer(),layer()]};
-    gl.bindRenderbuffer(gl.RENDERBUFFER,null);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-    if(!complete){unsupported=true;release()}
-  }
-  function drawBay(glossy){
-    const gl=display.getContext();
-    const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
-
-    if(cache&&(gl!==cache.gl||glossy||cache.w!==w||cache.h!==h))releaseCache();
-    const direct=()=>{display.clear();display.render(bay,cam)};
-    if(glossy||unsupported||!gl.blitFramebuffer||gl.getContextAttributes()?.antialias||!w||!h||w*h>maxCachePixels)return direct();
-    // The framing accounts for muzzle overhang. Even a subpixel shift or
-    // change in perspective must invalidate the depth and colour together.
-    cam.updateMatrixWorld();
-    const signature=[w,h,...cam.matrixWorldInverse.elements,...cam.projectionMatrix.elements].join();
-    // Populate both surfaces on first paint to avoid a second cold deck
-    // in the input window. During camera travel retain the direct path.
-    if(previous&&previous!==signature){previous=signature;return direct()}
-    previous=signature;
-    if(!cache)allocate(gl,w,h);
-    if(!cache)return direct();
-    const [back,out]=cache.pair,background=bay.background;
-    function copy(from,to,mask){
-      gl.bindFramebuffer(gl.READ_FRAMEBUFFER,from);
-      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,to);
-      gl.blitFramebuffer(0,0,w,h,0,0,w,h,mask,gl.NEAREST)
-    }
-    try{
-      if(cache.signature!==signature){
-        gl.bindFramebuffer(gl.FRAMEBUFFER,back.buffer);
-        for(const o of overlays)o.visible=false;
-        actor.visible=false;
-        display.clear();display.render(bay,cam);
-        for(const o of overlays)o.visible=true;
-        actor.visible=true;
-        cache.signature=signature
-      }
-      copy(back.buffer,out.buffer,gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.bindFramebuffer(gl.FRAMEBUFFER,out.buffer);
-      bay.background=null;
-      for(const o of solids)o.visible=false;
-      display.render(bay,cam);
-      copy(out.buffer,null,gl.COLOR_BUFFER_BIT)
-    }finally{
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-      bay.background=background;actor.visible=true;
-      for(const o of solids)o.visible=true;
-      for(const o of overlays)o.visible=true
-    }
-  }
+  cv.addEventListener('webglcontextlost',release);
   // The briefing chip and range action sometimes span the operator's
   // helmet in a shallow landscape. Fit the portrait under the real controls,
   // including a safe inset. Keep the camera fixed while the crew breathes.
@@ -244,33 +125,27 @@ function makeHangar(){
     }
     if(cam.zoom!==1||offset||portrait||up)cam.setViewOffset(W,H,W*offset,up,W,H);
     ['ankle.R','ankle.L'].forEach((s,i)=>{actor.getObjectByName(s).getWorldPosition(point);contacts[i].position.set(point.x,.021,point.z+.047)});
-    if(painted)plate.frame(t,zoom,yaw,up/H);
-    else{
-      dock.tick(pref.reduced?1.26:t);
-      dock.haze.material.opacity=.21+(pref.reduced?0:.025*sin(t*.59))
-    }
+    plate.frame(t,zoom,yaw,up/H);
     const glossy=zoom<.62&&(pref.quality==='high'||pref.quality==='ultra'||!low&&pref.quality==='auto');
-    const floorMesh=painted?plate.plane:dock.floorMesh;
+    const floorMesh=plate.plane;
     const uniforms=floorMesh.material.uniforms;
     uniforms.polish.value=glossy;
     if(glossy){
       target||=new T.WebGLRenderTarget(512,288);
       const dims=display.getDrawingBufferSize(resolution);
-      if(!painted)uniforms.size.value.copy(dims);
       target.setSize(min(900,round(dims.x*.48)),min(540,round(dims.y*.48)));
       mirror.copy(cam);mirror.position.y=-cam.position.y+.018;mirror.rotation.x=-cam.rotation.x;
       floorMesh.visible=false;
       const bg=bay.background,alpha=display.getClearAlpha();
-      if(painted){bay.background=null;display.setClearAlpha(0)}
+      bay.background=null;display.setClearAlpha(0)
       try{display.setRenderTarget(target);display.clear();display.render(bay,mirror)}
       finally{
         display.setRenderTarget(null);floorMesh.visible=true;
-        if(painted){bay.background=bg;display.setClearAlpha(alpha)}
+        bay.background=bg;display.setClearAlpha(alpha)
       }
       uniforms.mirror.value=target.texture
     }
-    if(painted){display.clear();display.render(bay,cam)}
-    else drawBay(glossy)
+    display.clear();display.render(bay,cam)
   }
   function pick(x,y){
     ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam);
@@ -282,5 +157,5 @@ function makeHangar(){
     for(let n=hit.object;n;n=n.parent)if(n===actor.userData.hold.copy)return 'weapon';
     return 'armor'
   }
-  return {show,paint,pick,release,switchSet,get painted(){return painted},get actor(){return actor},bay,cam}
+  return {show,paint,pick,release,get actor(){return actor},bay,cam}
 }

@@ -198,21 +198,11 @@
 #introGate .welcome{position:absolute;width:min(41vw,78vh);top:48%;left:5.05%;transform:translateY(-50%);text-align:center}
 #introGate h1{margin:0 0 14%;width:100%}
 #introGate .cn{display:flex;font-size:min(2.15vw,3.85vh)}
-#introGate button{height:clamp(48px,min(5.45vw,9.8vh),104px);width:65%;margin:auto;background:linear-gradient(100deg,#ff5c17,#f43b04);transform:skew(-11deg);font-size:clamp(19px,min(1.9vw,3.45vh),39px);letter-spacing:.15em;box-shadow:0 7px 32px #fa41072b,inset -6px 0 #fff4;border-radius:3px}
-/* Keep the original artwork and skew. Extend the hit area to the
-   straight edges of the visual bounds, including at browser zoom. */
-#introGate button{overflow:visible;position:relative}
-#introGate button::after{content:'';position:absolute;inset:0 -11px;transform:skew(11deg);pointer-events:auto}
-#introGate button:hover{background:#ff631e}
-#introGate button span{display:flex;align-items:center;gap:.55em;transform:skew(11deg)}
-#introGate button svg{height:1.05em;width:1.05em}
-#introGate small{position:absolute;left:5.1%;bottom:max(5%,env(safe-area-inset-bottom));color:#d2e0e6;font:clamp(10px,1vw,14px) Russo,sans-serif;letter-spacing:.16em}
 @media(max-aspect-ratio:1/1){
  #introGate>img{height:85%;object-position:75% center}
  #introGate:before{background:linear-gradient(0deg,#05141d 15%,#05141dcc 34%,transparent 73%)}
  #introGate .welcome{top:70%;width:min(79vw,57vh);left:50%;transform:translate(-50%,-50%)}
  #introGate .cn{font-size:clamp(16px,4vw,28px)}
- #introGate small{width:100%;left:0;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){#introGate{transition:none}#introGate .specks{display:none}}
 .portBrief{padding:10px 12px;margin:9px 0;border-left:3px solid #57e2d1;background:linear-gradient(116deg,#1f4658,#10242e);display:grid;gap:4px}

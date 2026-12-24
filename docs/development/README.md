@@ -1,6 +1,6 @@
 # 开发与验证
 
-发布基线为 [Skybreak-v0.1.0](../../CHANGELOG.md)。[源码地图](modules.md) 按系统列出文件。开发从 `develop` 开始，在 `review` 核验，正式入口由 `main` 维护。保留原有脚本路径与构建顺序。
+发布基线为 [v0.1.1 · 暗流](../../CHANGELOG.md)。[源码地图](modules.md) 按系统列出文件。开发从 `develop` 开始，在 `review` 核验，正式入口由 `main` 维护。保留原有脚本路径与构建顺序。
 
 ## 取得精简工作目录
 

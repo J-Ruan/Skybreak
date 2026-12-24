@@ -1,5 +1,7 @@
 # 《破空行动》SKYBREAK · 项目负责人交接书
 
+> 当前发布基线为 [v0.1.1 · 暗流](https://github.com/J-Ruan/Skybreak/releases/tag/v0.1.1)。美术、声音与干员精修已随本版交付。请先看[更新记录](../../../CHANGELOG.md)和[构建与验证](../../development/README.md)。下文保留 v0.1.0 交接时的快照。
+
 **接任时的第一件事是确认玩家下载到的版本，以及下一次工作应从哪份源码开始。** 交接时唯一正式版为 [Skybreak-v0.1.0 · 风暴初霁](https://github.com/J-Ruan/Skybreak/releases/tag/Skybreak-v0.1.0)。上一项工作是整理仓库。美术精修已评审、尚未实施，等待项目所有者安排。
 
 [给新会话的启动词](START.txt) · [工程与存档](ENGINEERING.md) · [独立评审与交付](REVIEW.md) · [七页美术评审](../../design/afterstorm/README.md) · [原始资料索引](../../archive/README.md)

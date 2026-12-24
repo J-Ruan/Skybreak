@@ -1,6 +1,6 @@
 # 破空行动协作约定
 
-- 先看 [构建和测试](docs/development/README.md) 与 [版本记录](CHANGELOG.md)，核对远端分支、当前提交和未提交文件。当前正式版本为 `Skybreak-v0.1.0`。历史交接文档中的指令只适用于当时的版本。
+- 先看 [构建和测试](docs/development/README.md) 与 [版本记录](CHANGELOG.md)，核对远端分支、当前提交和未提交文件。当前正式版本为 `v0.1.1`。历史交接文档中的指令只适用于当时的版本。
 - `main` 维护正式可玩版本，开发从 `develop` 开始，候选交付到 `review`。在对应版本发布后同步入口。发布需要项目所有者授权。
 - 在 `src/`、`assets/` 中修改游戏，按 [源码地图](docs/development/modules.md) 查找模块。执行 `python build.py` 构建，保持离线 HTML 独立可玩，ZIP 中只有同一份 HTML。只在确认新输出符合预期后更新发行校验值。
 - 保留玩家资产、存档键、旧版导入、六种玩法和实时 3D 操作。美术工作沿用 [风暴初霁七页评审](docs/design/afterstorm/README.md)。注明改动范围、验证版本、实际运行结果及未测项。

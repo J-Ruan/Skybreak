@@ -219,6 +219,7 @@ function makeHangar(){
     cam.position.y=mix(cam.position.y,1.84,focus);
     cam.lookAt(0,mix((portrait?.825:1.073)+.46*zoom,portrait?1.714:1.755,focus),0);cam.updateProjectionMatrix();
     actor.userData.setClose(zoom>.48);
+    actor.userData.head.userData.portraitLOD(zoom>.48);
     actor.rotation.y=yaw;actor.userData.update(t,0,0,1,0,{inspect,depart,salute:manifest.data.book.gear.pose.includes(lastId)});
     actor.updateMatrixWorld(true);
     // Keep the barrel and stock inside the gap between the two UI panels.

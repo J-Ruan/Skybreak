@@ -33,7 +33,13 @@ function fitUniform(root,id,batch,part,mat){
       vec2 warp=abs(fract(twill*112.)-.5);
       float grid=(1.-smoothstep(.035,.12,min(warp.x,warp.y)))*(1.-smoothstep(.001,.005,span));
       float lint=(1.-smoothstep(.0004,.0026,span))*sin(1774.*twill.x)*sin(1248.*twill.y);
-      float canvas=weave*(.08*lint-.085*grid+.24*(grit.g-.51));
+      float canvas=weave*(.15*lint-.126*grid+.31*(grit.g-.51));
+      // The diagonal nylon twill breaks up before a thread is subpixel.
+      float stitching=sin(twill.x*740.+floor(twill.y*240.)*1.4);
+      canvas+=.12*weave*stitching*(1.-smoothstep(.00055,.0023,span));
+      float oxide=smoothstep(.57,.78,grit.b)*smoothstep(.24,.72,gloss);
+      surface+=oxide*edge*vec3(.17,.19,.19);
+      n=normalize(n+vec3(grit.g-.49,grit.r-.5,grit.b-.5)*(.095+.12*weave));
       surface*=1.+canvas;
       // Creased fabric and rubbed corners retain distinct highlight widths.
       float fiber=sin(122.*twill.x+12.*grit.g)*cos(81.*p.y);
@@ -89,6 +95,58 @@ function fitUniform(root,id,batch,part,mat){
     const k=name.endsWith('.L')?1:-1;
     const steel=[0x697378,.66],binding=[0x242728,.11];
     if(name==='head'){
+      const optic=[id===4?0x874a26:0x184453,.98];
+      // Helmet carriage, hinged lens, locking nut, tether and wear strips.
+      if(id===0||heavy){
+        local(0,.068,.132,-.35,0,0,()=>{
+          box(bolt,0,.011,.019,.047,.043,.019,.004);
+          box(binding,0,.011,.03,.041,.035,.01,.004);
+          for(const k of sides){
+            cyl(alloy,k*.023,.007,.026,.006,.011,'x',14);
+            box(tape,k*.02,.024,.03,.004,.023,.007,.001)
+          }
+          for(const [z,r,d,m] of [[.036,.018,.01,steel],[.043,.016,.012,binding],[.05,.014,.005,alloy],[.053,.012,.004,dark],[.056,.009,.004,optic]])
+            cyl(m,0,.015,z,r,d,'z',32);
+          for(let j=0;j<16;j++){
+            const a=j*Math.PI/8;
+            box(steel,.015*Math.sin(a),.015+.015*Math.cos(a),.048,.0016,.0016,.006)
+          }
+          cyl(light,-.003,.019,.058,.0015,.001,'z',9);
+          box(accent,0,-.009,.036,.021,.003,.004)
+        });
+        for(const k of sides){
+          hose(binding,.0032,[k*.024,.082,.128],[k*.046,.074,.122],[k*.087,.068,.082],[k*.114,.042,.021]);
+          hose(alloy,.0015,[k*.024,.085,.13],[k*.045,.077,.124],[k*.087,.071,.084],[k*.114,.045,.023]);
+          local(k*.065,.074,.104,-.41,k*.57,0,()=>{
+            box(lining,0,0,0,.042,.024,.008,.002);
+            box(vest,0,0,.005,.037,.018,.003);
+            for(let j=0;j<4;j++)box(j===3?accent:binding,(j-1.5)*.008,0,.008,.004,.014,.003)
+          });
+          // Chin webbing, sliding keeper and dual stitching.
+          local(k*.064,-.097,.057,.02,k*.94,-k*.68,()=>{
+            box(leather,0,0,.006,.021,.064,.007,.002);
+            box(steel,0,.01,.011,.023,.023,.006,.002);
+            box(lining,0,.01,.015,.016,.015,.003);
+            box(tape,0,.01,.017,.015,.005,.004);
+            for(const a of sides)for(let j=0;j<5;j++)box(thread,.007*a,-.028+.005*j,.01,.001,.0028,.001)
+          })
+        }
+      }
+      if(id===3)for(const k of sides)local(.058*k,-.082,.114,0,k*.7,0,()=>{
+        for(let j=0;j<16;j++){
+          const a=j*Math.PI/8;
+          cyl(j%4?bolt:alloy,.026*Math.sin(a),.026*Math.cos(a),.029,.0023,.009,'z',8)
+        }
+      });
+      if(id===7)for(let j=0;j<24;j++)cyl(j%6?steel:accent,.036+.028*Math.sin(j*.262),.028*Math.cos(j*.262),.168,.0019,.008,'z',7);
+      if(id!==3){
+        const side=id===2||id===7?-1:1;
+        local(.035*side,-.084,.134,0,side*.39,0,()=>{
+          for(let j=-4;j<=4;j++)for(let a=-1;a<=1;a++)
+            cyl(binding,j*.0035,a*.0034,.0127,.0012,.0018,'z',6);
+          box(accent,.015*side,.001,.01,.0024,.008,.003)
+        })
+      }
       for(const side of sides){
         if(id===5&&side<0)continue;
         const span=id===2?.115:.097;
@@ -116,6 +174,31 @@ function fitUniform(root,id,batch,part,mat){
       if(id===3)for(const a of sides)cyl(steel,a*.033,-.106,.135,.006,.009)
     }
     if(name==='chest'){
+      // A throat guard, radio channel markers, sewn edges, and strap loops.
+      for(const k of sides){
+        const pts=[[.002*k,.282,.15],[.061*k,.296,.142],[.113*k,.306,.091],[.137*k,.311,.008],[.102*k,.319,-.061]];
+        hose(tape,.004,...pts);
+        hose(thread,.0013,...pts.map(([x,y,z])=>[x,y+.004,z+.002]));
+        local(k*.132,.247,.15,-.57,k*.19,.11*k,()=>{
+          box(lining,0,0,0,.039,.079,.029,.004);
+          box(tape,0,0,.015,.032,.073,.006,.002);
+          for(let i=0;i<6;i++)box(i===4?accent:binding,0,.026-.01*i,.02,.03,.004,.003);
+          for(const a of sides)cyl(steel,.016*a,-.025,.018,.0036,.006,'z',10)
+        });
+        local(k*.156,.207,.202,-.41,0,k*.08,()=>{
+          box(binding,0,0,.015,.047,.062,.013,.004);
+          box(steel,0,0,.024,.037,.041,.008,.003);
+          box(lining,0,0,.028,.029,.031,.005,.002);
+          box(tape,0,.002,.031,.026,.019,.006,.002);
+          box(accent,0,-.012,.032,.024,.005,.005);
+          for(const a of sides)cyl(alloy,.02*a,.019,.022,.0023,.006,'z',10)
+        });
+        for(let j=-4;j<=4;j++)box(thread,.102*k,.183+j*.005,.211,.001,.0027,.001)
+      }
+      hose(binding,.004,[-.144,.227,.18],[-.194,.239,.18],[-.21,.202,.144],[-.209,.12,.161],[-.178,.093,.201]);
+      box(steel,-.157,.125,.224,.048,.024,.012,.004);
+      box(binding,-.157,.125,.232,.045,.018,.005,.002);
+      for(let i=0;i<4;i++)box(i===0?light:accent,-.17+i*.008,.125,.235,.003,.006+.002*i,.002);
       // Strap binding, release tabs, overlapping fasteners and ID tape.
       for(const side of sides){
         const x=side*.157;
@@ -139,8 +222,14 @@ function fitUniform(root,id,batch,part,mat){
     if(name.startsWith('shoulder')){
       const r=slim?.08:heavy?.102:.092;
       local(k*r*.47,.007,.012,0,k*.36,k*-.22,()=>{
-        loft(lining,[[-.109,r*.76,r*.91],[-.063,r*.84,r*1.12],[.021,r*.87,r],[.072,r*.61,r*.79],[.087,r*.17,r*.22]],.81,12);
-        loft(heavy?steel:vest,[[-.074,r*.83,r*1.15],[-.031,r*.87,r*1.16],[.044,r*.79,r*.98],[.078,r*.58,r*.71],[.093,r*.13,r*.29]],.81,14);
+        loft(lining,[[-.109,r*.76,r*.91],[-.063,r*.84,r*1.12],[.021,r*.87,r],[.072,r*.61,r*.79],[.087,r*.17,r*.22]],.81,28);
+        loft(heavy?steel:vest,[[-.074,r*.83,r*1.15],[-.031,r*.87,r*1.16],[.044,r*.79,r*.98],[.078,r*.58,r*.71],[.093,r*.13,r*.29]],.81,32);
+        for(const a of sides){
+          hose(tape,.0035,[a*r*.59,-.055,r*.87],[a*r*.61,.017,r*.81],[a*r*.44,.064,r*.54],[a*r*.21,.086,r*.28]);
+          cyl(steel,a*.022,.012,r*1.066,.006,.012,'z',16);
+          cyl(binding,a*.022,.012,r*1.076,.0038,.013,'z',8)
+        }
+        for(let i=0;i<3;i++)box(i===0?accent:tape,0,.043+i*.006,r*(1.-i*.043),.043-i*.006,.003,.006);
         for(const sign of sides)cyl(alloy,.043*sign,-.046,r*1.04,.006,.013,'z',8);
         box(binding,0,-.033,r*1.15,.061,.032,.011,.004);
         for(const side of sides){
@@ -185,6 +274,11 @@ function fitUniform(root,id,batch,part,mat){
     })
   }
   add('head',({cyl,pad,box,loft,local,hose})=>{
+    // The inner neck seal follows the jaw, the outer scarf the shoulders.
+    local(0,-.117,-.021,.37,0,0,()=>{
+      drape(loft,lining,[[-.054,.081,.074],[-.025,.088,.081],[.008,.078,.073],
+        [.023,.074,.067],[.027,.068,.061]],.046,.021,id,.95)
+    });
     // High-cut shell, front shoe, side accessory rails and keeper cord.
     if(id===0||heavy){
       const size=heavy?.12:.114;

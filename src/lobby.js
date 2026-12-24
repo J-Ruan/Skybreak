@@ -11,7 +11,7 @@ const lobby=(()=>{
   record.insertAdjacentHTML('beforebegin',action('archive','云港档案'));
   const pane=document.createElement('section');
   pane.id='dispatch';front.append(pane);
-  pane.innerHTML='<header><strong>选择模式</strong><button data-do="warmup">⌖　训练靶场</button></header>';
+  pane.innerHTML='<header><strong>选择模式</strong><button data-do="warmup"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#focus"/></svg>训练靶场</button></header>';
   pane.append($('#modes'),$('#start'));
   rail.insertAdjacentHTML('beforeend','<button data-do="extras">更多</button>');
   front.insertAdjacentHTML('beforeend',
@@ -37,6 +37,7 @@ const lobby=(()=>{
     return {list,w,id,cfg:w?configOf(w):bench.read(id)}
   }
   function update(){
+    document.body.classList.toggle('stillWater',!!pref.reduced);
     const d=manifest.data,index=d.operator,r=operators[index],stats=d.stats[index],{w,list,id,cfg}=selected(),kit=carryPlan(list);
     $('#funds').innerHTML='◈ '+money(d.coins)+' <span>▦ '+d.stock.length+'/'+d.capacity+'</span>';
     $('#identity').innerHTML='<small>'+r[1]+'</small><h2>'+r[0]+'</h2>'+

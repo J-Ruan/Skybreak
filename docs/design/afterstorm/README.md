@@ -1,6 +1,6 @@
 # 风暴初霁 · 七个界面的美术评审
 
-**基线**　Skybreak-v0.1.0 · `4e408a1e`　　**状态**　下文保留正式版原始评审。[夕照机库试玩记录](harbor-light.md) 单列本轮实际改动与验证结果。
+**基线**　Skybreak-v0.1.0 · `4e408a1e`　　**状态**　下文保留正式版原始评审。后续开发记录见[夕照机库](harbor-light.md)与[黑潮港昼夜与局外界面](tide-glass.md)。
 
 [设计原稿](https://github.com/J-Ruan/Skybreak/blob/a00ab2884007a74c9c2cdd10c466a7fad793f9f2/docs/handoff/afterstorm/DESIGN.md) · [可交互设计原型](https://github.com/J-Ruan/Skybreak/raw/a00ab2884007a74c9c2cdd10c466a7fad793f9f2/docs/handoff/afterstorm/Skybreak-Afterstorm.html) · [实机录像与时间码](https://github.com/J-Ruan/Skybreak/blob/a00ab2884007a74c9c2cdd10c466a7fad793f9f2/docs/reports/afterstorm/film.md) · [上一版验收方法](https://github.com/J-Ruan/Skybreak/blob/a00ab2884007a74c9c2cdd10c466a7fad793f9f2/docs/handoff/afterstorm/ART.md)
 

@@ -3,12 +3,13 @@ import sys
 from rig9 import rig, enter, click
 from rig8 import root
 
-out = root.parent / 'test-output' / 'quay'
+out = root.parent / 'test-output' / 'tide'
 if '--capture' in sys.argv:
     out.mkdir(exist_ok=True, parents=True)
 
 def run():
-    with rig((1440, 810), auto=False) as (page, js, _):
+    touch='--touch' in sys.argv
+    with rig((960, 540) if touch else (1440, 810), touch=touch, auto=False) as (page, js, _):
         def capture(name):
             if '--capture' in sys.argv:
                 page.screenshot(path=out/(name+'.jpg'), quality=94)
@@ -43,7 +44,51 @@ def run():
         js("pref.quality='high';resize()")
         redraw()
         assert js("lobby.view.painted")
+        if touch:
+            for w,h in [(390,844),(320,568),(844,390),(568,320)]:
+                resize(w,h)
+                redraw()
+                capture(f"mobile-{w}")
+                btn=page.locator("#dispatch [data-do=warmup]")
+                assert btn.is_visible()
+                assert btn.evaluate("b=>{const r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}")
+                print('PASS touch lobby',w,h,flush=True)
+            resize(1000,575)
+            redraw()
+            click(page,"mode-raid")
+            page.click("#start")
+            click(page,"practice")
+            page.select_option("#weather8","7")
+            assert js("portUI.outlook().initial.includes('雷暴')")
+            for code in range(14):
+                page.select_option("#weather8",str(code))
+                page.wait_for_function("""()=>{
+                  harborRooms.update(performance.now());
+                  return harborRooms.active==='port/'+portUI.outlook().initial && document.body.dataset.station==='port'
+                }""")
+                assert js("!!harborRooms.scene.getObjectByName('Blacktide • forecast')")
+                assert not js("display.getContext().getError()")
+                print('PASS',code,js('harborRooms.active'))
+            for w,h in [(390,844),(568,320)]:
+                resize(w,h)
+                room(f"brief-{w}","port")
+                start=page.locator('#modal button[data-do=launchRaid]')
+                assert start.is_visible()
+                assert start.evaluate("b=>{const r=b.getBoundingClientRect();return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}")
+            print('PASS mobile')
+            return
         capture("base")
+        assert page.locator('#dispatch [data-do=warmup] svg').bounding_box()['width']>=24
+        page.mouse.move(126,294)
+        assert not js("document.querySelector('#wake').getAnimations({subtree:true}).length")
+        js("pref.reduced=false;lobby.update()")
+        page.mouse.move(296,387)
+        assert js("document.querySelector('#wake').getAnimations({subtree:true}).length>0")
+        js("pref.reduced=true;lobby.update()")
+        page.mouse.move(2,2)
+        click(page,'settings')
+        assert js("modal.classList.contains('shore')")
+        click(page,'back')
         base('roles')
         redraw()
         capture("roles")
@@ -57,6 +102,14 @@ def run():
         js('harborRooms.update(performance.now())')
         assert js("harborRooms.active==='shop'&&!harborRooms.scene")
         assert not js("document.querySelector('.traderArt').getAnimations({subtree:true}).length")
+        def check_selected():
+            assert js("""()=>{
+              const card=document.querySelector('.depot .tile.active');
+              if(!card)return false;
+              const mark=getComputedStyle(card,'::before');
+              return parseFloat(mark.width)<32&&parseFloat(mark.height)<32
+            }""")
+        check_selected()
         capture('shop')
         js('pref.reduced=false')
         before=js("[manifest.data.coins,manifest.data.stock.length]")
@@ -89,6 +142,7 @@ def run():
             assert js('manifest.data.coins')==before[0]-price
             if w<=1000:
                 stock('tab:0')
+            check_selected()
             capture(f'goods-{w}-{h}')
             print('PASS market', w,h,flush=True)
         resize(1440,810)
@@ -164,7 +218,57 @@ def run():
         page.select_option("#weather8","7")
         assert js("portUI.outlook().initial.includes('雷暴')")
         room('storm','port')
+        assert js("!!harborRooms.scene.getObjectByName('Blacktide • forecast')")
+        for code,name in [(0,"day"),(3,"dusk"),(4,"fog"),(7,"night")]:
+            page.select_option("#weather8",str(code))
+            page.wait_for_function('''()=>{
+              harborRooms.update(performance.now());
+              return harborRooms.active==='port/'+portUI.outlook().initial && document.body.dataset.station==='port'
+            }''')
+            js('display.getContext().finish()')
+            capture(name)
+            assert js("!!harborRooms.scene.getObjectByName('Blacktide • forecast')")
         assert js("harborRooms.active.includes('夜间')")
+        # Drive the same double-buffered renderer across a lightning peak.
+        # Wait for the submitted frame, then present it on the next update.
+        js("""async()=>{
+          const u=harborRooms.scene.getObjectByName('Blacktide • forecast').material.uniforms;
+          const idle=window.requestIdleCallback,flash=pref.flash;
+          const origin=(Math.ceil(performance.now()/10600)+1)*10600;
+          const tick=async dt=>{
+            // WebGL fences only report completion on a later event-loop turn.
+            const t=origin+dt;
+            for(let i=0;i<10;i++){
+              harborRooms.update(t+i);
+              display.getContext().finish();
+              await new Promise(requestAnimationFrame);
+              if(u.clock.value>=t*.001){
+                // Present the submitted surface before taking a screenshot.
+                // SwiftShader may signal the fence several frames later.
+                for(let j=0;j<8;j++){
+                  harborRooms.update(t+i+j+1);
+                  await new Promise(requestAnimationFrame)
+                }
+                return u.flash.value
+              }
+            }
+            throw Error('Forecast did not advance '+u.clock.value+' / '+t)
+          };
+          try{
+            if(u.flash.value!==0||u.clock.value!==1.91)throw Error('Reduced motion');
+            window.requestIdleCallback=undefined;
+            pref.reduced=false;
+            pref.flash='off';
+            if(await tick(2530)!==0)throw Error('Flash disabled');
+            pref.flash='weak';
+            const weak=await tick(13130);
+            if(weak<.07||weak>.09)throw Error('Weak flash '+weak);
+            pref.flash='strong';
+            if(await tick(22770)>.001)throw Error('Unexpected flash');
+            if(await tick(23730)<.27)throw Error('Missing lightning')
+          }finally{pref.reduced=true;pref.flash=flash;window.requestIdleCallback=idle}
+        }""")
+        capture('lightning')
         js("home();harborRooms.update(performance.now())")
         print("PASS resale, medicine, warehouse, archive, armory, night storm",flush=True)
         redraw()
@@ -184,7 +288,15 @@ def run():
             page.wait_for_function(f"manifest.data.operator==={i}")
             redraw()
             assert js("lobby.view.actor.userData.head.children.some(n=>n.name.startsWith('skin_'))")
+            assert js("lobby.view.actor.userData.head.getObjectByName('groom')?.visible")
+            assert js("lobby.view.actor.userData.head.children.find(n=>n.name.startsWith('skin_')).geometry.index.count>100000")
             capture('agent-'+str(i))
+            if i>0:
+                base('portrait')
+                redraw()
+                capture('close-'+str(i))
+                base('reset')
+                redraw()
         print('PASS return, 3D fallback, 8 operators',flush=True)
 if __name__=='__main__':
     run()

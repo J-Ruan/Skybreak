@@ -210,6 +210,7 @@ const locker=(()=>{
     gunId=origin==='menu'?primaryGun():p.mode===14?primaryGun():p.mode;
     if(origin==='play'){state='paused';unlock();resetInput()}
     $('#equip').disabled=true;
+    host.classList.toggle('shore',origin==='menu');
     closeModal();host.showModal();$('#slot').textContent='载入模型…';
     try{
       await prepareBay();

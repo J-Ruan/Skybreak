@@ -9,6 +9,6 @@
 
 各文件按其原许可使用。仓库整理没有更改原有授权范围。
 
-## 本次新增的场景插画
+## 场景与人物插画
 
-[夕照机库](assets/harbor/apron.webp) 和 [港务商人](assets/harbor/merchant.webp) 使用 OpenAI 图像生成工具为本项目生成，转为 WebP 随游戏内嵌。人物为虚构形象。上述 MakeHuman 素材的 CC0 许可仅适用于对应素材。
+[夕照机库](assets/harbor/apron.webp)、[港务商人](assets/harbor/merchant.webp)、[黑潮港白昼](assets/harbor/quayday.webp) 和 [黑潮港夜间](assets/harbor/quaynight.webp) 使用 OpenAI 图像生成工具为本项目生成，转为 WebP 随游戏内嵌。人物为虚构形象。上述 MakeHuman 素材的 CC0 许可仅适用于对应素材。

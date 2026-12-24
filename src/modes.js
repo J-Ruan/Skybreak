@@ -47,8 +47,7 @@ function leaveField(){
 }
 function sheet(id,title,html){
   if(state==='play'){state='paused';unlock();resetInput();returnTo='pause'}
-  panel=id;modal.dataset.screen=id;content.innerHTML='<h2>'+title+'</h2>'+html;
-  if(!modal.open)modal.showModal();modal.scrollTop=0
+  showPanel(id,'<h2>'+title+'</h2>'+html)
 }
 function finishPanel(title,html){
   state='result';unlock();resetInput();flights.length=0;

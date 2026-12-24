@@ -101,6 +101,7 @@ const harborRooms=(()=>{
       const m=o.material;
       if(!m||m===portStudio.stock())return;
       used.add(m);
+      if(m.userData.plate)used.add(m.userData.plate);
       if(m.map&&m.map!==glyph&&!saved.has(m.map))used.add(m.map)
     });
     for(const g of used)g.dispose();
@@ -119,7 +120,7 @@ const harborRooms=(()=>{
     const root=new T.Group();scene.add(root);
     let look=unit(0,.45,0),origin=unit(0,1.01,1.94),ox=.736,animate=()=>{},span=.56;
     if(key==='port'){
-      animate=approach(root,detail);
+      animate=forecastPlate(root,detail)||approach(root,detail);
       origin=unit(14,8,22);look=unit(-1.5,3.1,-4);ox=.339;span=.52;cam.fov=47
     }else if(key==='casefile'){
       animate=chart(root,+detail);

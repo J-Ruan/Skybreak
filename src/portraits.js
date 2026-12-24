@@ -52,7 +52,9 @@ const portraits=(()=>{
       skin*=1.-.14*underBrow+.055*ridge;
       // The interrupted beard line follows the jaw rather than a grey mask.
       float whisker=cos(u*13.8+h*(u-4.)+.6*sin(h*9.))*.12+.88;
-      if(vMapUv.x<.027) skin=vec3(.21,.099,.065)*vColor.rgb;
+      // Fade the cropped neck atlas into the under-collar at the jaw.
+      float collar=1.-smoothstep(-11.7,-7.2,h+min(0.,f)*.32);
+      skin=mix(skin,vec3(.088,.053,.038)*vColor.rgb,collar*(1.-smoothstep(.0,6.8,f)));
       float lip=(1.-smoothstep(.52,1.1,length(vec2((h+7.54+.033*u*u)/1.47,u/3.7))))*front;
       float jaw=smoothstep(6.1,10.5,-h+.52*u+grit*.54)*smoothstep(1.5,4.,f);
       float mustache=band(h+5.93+.24*u,1.24)*front*band(u,3.8);
@@ -76,6 +78,16 @@ const portraits=(()=>{
       float mouth=band(h+7.61+.1*cos(u*2.2),.108)*band(u,2.51);
       float browCrease=band(h-2.38-.12*cos(u*.96),.075)*band(u,3.24);
       skin*=1.-front*(.083*lowerLid+.18*mouth+.07*browCrease)*(.55+.45*micro);
+      // Occlusion beneath the cheek, light across the upper cheekbone,
+      // a recessed philtrum and softer broken stubble on the jaw.
+      vec2 hollowUV=vec2((u-5.6)/2.6,(h+6.43-.54*(u-5.6))/1.65);
+      float hollow=exp(-dot(hollowUV,hollowUV));
+      float bone=exp(-.42*pow(abs(h+3.33-.27*(u-4.91)),2.))*band(u-4.57,2.9);
+      float philtrum=band(u,.38)*band(h+6.06,.79);
+      float corners=band(u-2.58,.32)*band(h+7.55,.31);
+      float beardGrain=smoothstep(.78,1.,scatter(floor(30.*surface*vec2(1.,.58))));
+      skin*=1.+front*(.123*bone-.23*hollow-.11*philtrum-.21*corners);
+      skin*=1.-shadowBeard*beardGrain*.49*detail;
       float stripe=0.;
       if(paint==1.)stripe=band(h+2.04-.25*(u-4.),.45)*band(u-5.,2.2);
       if(paint==2.)stripe=band(h+1.54-.3*(u-4.),1.32)*smoothstep(1.5,3.4,u);
@@ -132,12 +144,14 @@ const portraits=(()=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       float strand=vMapUv.x+.003*cos(24.*vMapUv.y+vMapUv.x*12.);
-      float tuft=.052*cos(482.*strand)+.038*sin(828.*strand);
+      float tuft=.108*cos(482.*strand)+.102*sin(828.*strand);
       float fine=(.138*cos(1964.*strand)+.097*sin(3168.*strand))*(1.-smoothstep(.0005,.004,fwidth(strand)));
       diffuseColor.rgb*=1.+tuft+fine;
       diffuseColor.a=smoothstep(.14,.87,diffuseColor.a+fine*.36);
     `).replace('#include <opaque_fragment>',`
-      outgoingLight*=1.+.33*tuft+.34*fine;
+      outgoingLight*=.84+.48*tuft+.39*fine;
+      float rootGlow=pow(max(dot(normal,normalize(vec3(.88,.38,-.33))),0.),3.);
+      outgoingLight+=vec3(.45,.2,.071)*rootGlow*(.76+tuft+fine);
       #include <opaque_fragment>
     `)
   }
@@ -162,6 +176,7 @@ const portraits=(()=>{
       buffer=Uint8Array.from(atob(source),c=>c.charCodeAt(0)).buffer;source=''
     }
     const [tint,hair,beard,paint]=looks[id],eyes=[],lids=[],brows=[];let tail;
+    let head,fine,locks;
     layout[id].forEach(([key,n,count,pos,uv,ix,blink,ao],j)=>{
       const g=new T.BufferGeometry();
       const skin=j===0,eye=j===1||j===2,fiber=j>2;
@@ -189,6 +204,7 @@ const portraits=(()=>{
           else if(y<-.004)p.setY(i,-.004+(y+.004)*.45)
         }
       }
+      if(skin)closePortrait.sculpt(g,id);
       if(skin||j===3)expression(g);
       if(key==='ponytail01'){
         const p=g.attributes.position,d=new Float32Array(3*n);
@@ -209,6 +225,7 @@ const portraits=(()=>{
       if(skin||j===5)mat.extensions={derivatives:true};
       if(skin){mat.onBeforeCompile=skinShader;mat.userData={beard,paint}}
       const mesh=new T.Mesh(g,mat);parent.add(mesh);mesh.name=key;
+      if(skin)head=mesh;
       if(j===5){mat.onBeforeCompile=fibers;mat.forceSinglePass=true}
       if(key==='ponytail01')tail=mesh;
       if(skin||j===3)brows.push(mesh);
@@ -221,7 +238,18 @@ const portraits=(()=>{
       }
       if(blink!==-1)lids.push(mesh)
     });
+    const regular=head.geometry;
+    parent.userData.portraitLOD=close=>{
+      if(close&&!fine)sceneryObjects(()=>{
+        fine=closePortrait.refine(regular);
+        locks=closePortrait.groom(id);
+        parent.add(locks)
+      });
+      head.geometry=close?fine:regular;
+      if(locks)locks.visible=close
+    };
     return (t,a,m)=>{
+      if(locks)locks.material.uniforms.pulse.value=pref.reduced?0:t;
       const beat=(t+.79+id*.38)%(3.62+id*.093);
       const close=pref.reduced?0:beat<.078?beat/.078:1-(beat-.078)/.115;
       for(const lid of lids)lid.morphTargetInfluences[0]=Math.max(0,close);

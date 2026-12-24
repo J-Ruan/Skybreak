@@ -45,6 +45,12 @@ document.onpointerlockchange=()=>{
 };
 const btn=(name,msg,hot=false)=>'<button class="btn'+(hot?' hot':'')+'" data-do="'+name+'">'+msg+'</button>';
 const rows=arr=>arr.map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+function showPanel(id,words){
+  modal.classList.toggle('shore',state==='menu'||state==='result');
+  panel=id;modal.dataset.screen=id;content.innerHTML=words;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0
+}
 function openScreen(id){
   if(state==='menu')returnTo='menu';
   if(state==='play'){
@@ -107,9 +113,7 @@ function openScreen(id){
     words+='<p>'+escapeText(start.issue||'请用支持 WebGL 的浏览器，开启硬件加速后重新载入。')+'</p>'+btn('menu','返回主菜单');
     start.issue=''
   }
-  panel=id;modal.dataset.screen=id;content.innerHTML=words;
-  if(!modal.open)modal.showModal();
-  modal.scrollTop=0;modal.focus();
+  showPanel(id,words);modal.focus();
   if(id==='settings')options7.sample()
 }
 function closeModal(){harborRooms.release();Sound.stopPreview();modal.close();panel=''}

@@ -38,6 +38,7 @@ def smoke(mode):
         assert js("!display.getContext().getError() && display.info.render.calls>0")
         page.keyboard.press("p")
         page.wait_for_function("state==='paused'")
+        assert not js("modal.classList.contains('shore')"), mode
         if mode in ("defuse", "royale"):
             click(page, "quit9")
         page.click("#modal [data-do=menu]")

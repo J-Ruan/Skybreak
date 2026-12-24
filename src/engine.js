@@ -89,7 +89,7 @@ function yieldBuild(){
 let bayLight,bayPromise;
 function prepareBay(){
   if(!bayPromise)bayPromise=Promise.all([
-    $('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode(),document.fonts.ready
+    $('#quayPlate').decode().catch(()=>{}),$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode(),document.fonts.ready
   ]).then(buildBay).catch(error=>{bayPromise=null;throw error});
   return bayPromise
 }

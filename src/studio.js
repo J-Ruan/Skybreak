@@ -557,7 +557,7 @@ const portStudio=(()=>{
 function repairStation(stage){
   const bench=new T.Group(),stand=new T.Group();stage.add(bench,stand);
   const ink=0x101a25,grey=0x3e4a54;
-  portStudio.batch(bench,'Bay 03 • service wall',b=>{
+  const wall=portStudio.batch(bench,'Bay 03 • service wall',b=>{
     const {box,rod,wire}=b;
     box(0,0,-1.25,8,4,.15,0x243043);
     for(let j=-20;j<20;j++)box(j*.155,0,-1.151,.038,3,.043,ink);
@@ -582,30 +582,61 @@ function repairStation(stage){
       box(x,.75-.091*j,-1.076,.003,h,.003,0xe2c5a5,.95)
     }
     box(1.539,.16,-1.046,.042,1.52,.039,ink);
-    box(0,-.817,-.447,6,.341,1.53,0x202832);
+    box(0,-.817,-.913,6,.341,1.53,0x202832);
     box(0,-.651,-.288,5.99,.017,.07,0x987450,.72);
     for(let j=0;j<3;j++)portStudio.trunk(b,-1.53+.114*j,-.64+j*.322,-.616,.773,.301,.48,grey);
     wire([[.274,.935,-.962],[.514,.59,-.811],[.891,.214,-.836],[1.31,.582,-.686]],.019,ink)
   });
+  // Dim only the wall. The gun, service rest and overhead lamps retain
+  // their original exposure. Share the two weathered texture maps.
+  const surface=wall.material;
+  wall.material=new T.ShaderMaterial({
+    extensions:{derivatives:true},uniforms:surface.uniforms,vertexShader:surface.vertexShader,
+    fragmentShader:surface.fragmentShader.replace('if(g<0.)lit=c;',`
+      lit*=.52+.18*smoothstep(.07,.72,abs(P.x));
+      if(g<0.)lit=c*.8;`)
+  });
   portStudio.flare(bench,-.91,.847,-.628,1.73,.421,0xffa660,.48);
   portStudio.flare(bench,.24,.821,-.633,1.315,.572,0xbfe7ff,.49);
   portStudio.flare(bench,.71,.19,-.533,.99,1.83,0xff933e,.23);
-  portStudio.batch(stand,'Foam rest',({box,rod})=>{
-    box(0,-.148,0,1.671,.186,.273,0x141b24);
-    box(0,-.063,0,1.683,.036,.276,grey,.62);
-    box(0,-.085,.141,1.673,.011,.02,0x768793);
-    for(const k of [-1,1]){
-      const x=k*.495;
-      box(x,.028,-.083,.045,.232,.092,ink,.69,0,0,-k*.161);
-      box(x,-.012,.03,.219,.076,.17,grey,.76);
-      box(x,.084,-.022,.12,.042,.104,0x242821);
-      for(let j of [-1,1])rod([x+.067*j,-.011,.108],[x+.067*j,-.011,.121],.014,0x92979b)
-    }
+  // Two telescoping rests. The pads sit just behind the lower contour
+  // of each gun. They retract for a free inspection or a different zoom.
+  const pads=[-1,1].map(k=>{
+    const pad=portStudio.batch(stand,'Vise • pad',({box,rod})=>{
+      box(0,-.029,0,.18,.052,.172,grey,.54);
+      box(0,.001,0,.189,.024,.18,0x0d1013,.08);
+      for(let i=-4;i<=4;i++)box(i*.019,-.009,.092,.01,.013,.005,0x36393b,.23);
+      box(0,-.036,.089,.077,.009,.006,0xe69044,-1);
+      for(const d of [-1,1]){
+        rod([d*.064,-.034,.083],[d*.064,-.034,.102],.009,0xadb2b8,.83);
+        box(d*.069,.047,-.127,.031,.186,.059,grey,.68,0,0,-.18*d)
+      }
+    });
+    const shaft=portStudio.batch(stand,'Vise • lift',({box})=>{
+      box(0,-.5,0,.112,1,.126,ink,.43);
+      box(.036*k,-.5,.066,.012,.99,.009,0x92979b,.82);
+      box(-.006*k,-.5,.067,.03,.99,.008,0x474d53,.46)
+    });
+    pad.position.x=shaft.position.x=k*.495;
+    return {pad,shaft}
+  });
+  portStudio.batch(stand,'Vise • rail',({box})=>{
+    box(0,-.077,0,1.619,.145,.266,0x141b24);
+    box(0,-.009,0,1.643,.032,.27,grey,.62);
+    box(0,-.031,.14,1.636,.009,.014,0x768793);
+    for(const k of [-1,1])box(k*.495,.017,0,.213,.056,.238,0x20282d,.56)
   });
   return (w,h,size,show)=>{
     bench.scale.setScalar(max(w/3.43,h/1.92));
     stand.visible=show;
-    stand.position.y=-size.y/2-.084*size.x/1.711;
-    stand.scale.setScalar(size.x/1.711)
+    if(!show)return;
+    const ratio=size.x/1.711;
+    stand.scale.setScalar(ratio);
+    stand.position.set(0,-size.y/2-.128*ratio,-.016*ratio);
+    pads.forEach(({pad,shaft},i)=>{
+      pad.position.y=.128+size.support[i]/ratio;
+      shaft.position.y=pad.position.y-.044;
+      shaft.scale.y=shaft.position.y
+    })
   }
 }

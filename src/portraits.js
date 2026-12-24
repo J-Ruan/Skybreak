@@ -18,7 +18,7 @@ const portraits=(()=>{
     return maps.get(id)
   }
   const looks=[
-    [0xe1cab9,0xe1b68d,.71,0],[0xffe4d1,0xcc9960,0,1],
+    [0xf6ddc7,0xe1b68d,.58,0],[0xffe4d1,0xcc9960,0,1],
     [0xffeadb,0x997379,0,0],[0xe2c1af,0xffefcd,.89,0],
     [0xfac5ac,0xcaad98,.55,0],[0xffdfd5,0x8b7582,0,2],
     [0xf8ccaf,0xe3986b,.37,0],[0xe0bf9e,0xfffffe,.82,3]
@@ -37,16 +37,27 @@ const portraits=(()=>{
       #include <color_fragment>
       vec3 pt=castPos*100.;
       float u=abs(pt.x),h=pt.y,f=pt.z;
-      float grit=scatter(floor((pt.xy+pt.z*vec2(.38,-.39))*16.));
+      vec2 surface=pt.xy+pt.z*vec2(.38,-.39);
+      float grit=scatter(floor(surface*16.));
+      // Band-limit detail in bind space. Pores fade at full-body distance.
+      float coarse=scatter(floor(surface*6.));
+      float micro=1.-smoothstep(.036,.14,fwidth(castPos.y)*100.);
       float detail=1.-smoothstep(.045,.17,fwidth(castPos.y)*100.);
       float front=smoothstep(-1.,8.,f);
       vec3 skin=diffuseColor.rgb;
+      float pores=(.61*grit+.39*coarse-.5)*micro;
+      skin*=1.+pores*.115*front;
+      float underBrow=band(h-.58,1.24)*band(u-3.43,2.44)*front;
+      float ridge=band(u,.93)*band(h+1.7,2.1)*front;
+      skin*=1.-.14*underBrow+.055*ridge;
+      // The interrupted beard line follows the jaw rather than a grey mask.
+      float whisker=cos(u*13.8+h*(u-4.)+.6*sin(h*9.))*.12+.88;
       if(vMapUv.x<.027) skin=vec3(.21,.099,.065)*vColor.rgb;
       float lip=(1.-smoothstep(.52,1.1,length(vec2((h+7.54+.033*u*u)/1.47,u/3.7))))*front;
       float jaw=smoothstep(6.1,10.5,-h+.52*u+grit*.54)*smoothstep(1.5,4.,f);
       float mustache=band(h+5.93+.24*u,1.24)*front*band(u,3.8);
       float shadowBeard=beard*max(jaw,mustache)*(1.-lip);
-      skin*=mix(vec3(1.),vec3(.19,.23,.27),clamp(shadowBeard*(1.+(grit-.5)*.49*detail),0.,1.));
+      skin*=mix(vec3(1.),vec3(.19,.23,.27),clamp(shadowBeard*whisker*(.9+(grit-.5)*.86*detail),0.,1.));
       skin*=mix(vec3(1.),vec3(.94,.61,.63),lip*.74);
       // Lip furrows, fine folds below the eyes and nasolabial creases.
       float fold=band(h+1.48-.095*pow(abs(u-3.4),2.),.115)*band(u-3.98,1.82);
@@ -56,18 +67,15 @@ const portraits=(()=>{
         float scar=band(pt.x-5.1+.26*h+grit*.042,.094)*band(h-1.23,2.19);
         skin*=mix(vec3(1.),vec3(1.35,.94,.98),scar*front);
       }
-      // Greying stubble belongs only to the piermaster. The cheek and
-      // brow detail stays in bind space and follows head/eyelid animation.
-      if(beard>1.){
-        float fleck=smoothstep(.38,.83,grit);
-        skin+=vec3(.071,.079,.085)*shadowBeard*(.31+fleck*.64);
-        skin*=1.-.18*band(h+1.63-.08*u,.16)*band(u-4.6,2.1)*front;
-      }
       float eyes=band(h+.08,1.89)*band(u-3.6,2.8)*front;
-      skin*=mix(vec3(1.),vec3(.73,.68,.66),eyes);
+      skin*=mix(vec3(1.),vec3(.84,.79,.76),eyes);
       // Soft contact from the ear seals at the temples and jaw.
       float seal=smoothstep(5.1,7.5,u)*band(h+1.,6.3)*(1.-smoothstep(1.,6.,f));
       skin*=1.-seal*.42;
+      float lowerLid=band(h+.68-.04*(u-3.4)*(u-3.4),.15)*band(u-3.54,1.46);
+      float mouth=band(h+7.61+.1*cos(u*2.2),.108)*band(u,2.51);
+      float browCrease=band(h-2.38-.12*cos(u*.96),.075)*band(u,3.24);
+      skin*=1.-front*(.083*lowerLid+.18*mouth+.07*browCrease)*(.55+.45*micro);
       float stripe=0.;
       if(paint==1.)stripe=band(h+2.04-.25*(u-4.),.45)*band(u-5.,2.2);
       if(paint==2.)stripe=band(h+1.54-.3*(u-4.),1.32)*smoothstep(1.5,3.4,u);
@@ -83,21 +91,39 @@ const portraits=(()=>{
       outgoingLight+=vec3(.016,.022,.034)*front*skin*(1.-eyes);
       vec3 bounceDir=normalize(normalize(vViewPosition)+normalize(vec3(-.68,.29,.78)));
       float cheekRim=pow(max(dot(normal,bounceDir),0.),23.);
-      outgoingLight+=vec3(.023,.024,.026)*cheekRim*front*(.57+grit*.64*detail);
+      outgoingLight+=vec3(.034,.029,.025)*cheekRim*front*(.49+grit*.79*detail);
+      vec3 V=normalize(vViewPosition);
+      float wrap=pow(1.-abs(dot(normal,V)),3.);
+      float sunlit=max(0.,dot(normal,normalize(vec3(.88,.17,-.44))));
+      outgoingLight+=vec3(.48,.179,.055)*wrap*sunlit;
+      // Broad reflected skylight and a very thin wet line under the eyelid.
+      outgoingLight+=skin*front*vec3(.085,.099,.13)*(.45+eyes);
+      outgoingLight+=vec3(.036,.027,.024)*front*lowerLid*max(0.,normal.y+.12);
       #include <opaque_fragment>
     `)
   }
   function cornea(shader){
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      // Radius comes from the two MakeHuman iris centres. Preserve the
+      // fibres in the albedo, with a deeper pupil and a dark outer ring.
+      vec2 irisUV=vMapUv.x<.5?vMapUv-vec2(.294,.298):vec2(.705-vMapUv.x,vMapUv.y-.706);
+      float r=length(irisUV);
+      float inside=1.-smoothstep(.104,.119,r);
+      float pupil=1.-smoothstep(.039,.048,r);
+      float edge=smoothstep(.085,.11,r);
+      float lidShadow=.45+.55*smoothstep(-.06,.056,-irisUV.y);
+      vec3 sclera=outgoingLight*vec3(.79,.85,.9);
+      vec3 irisColour=diffuseColor.rgb*vec3(.34,.31,.29)+vec3(.008,.004,.002);
+      irisColour*=1.-.78*edge;
+      irisColour=mix(irisColour,vec3(.0018,.0025,.0036),pupil);
+      // The corneal reflection stays on the eye as its pupil turns.
       vec3 windowLight=normalize(normalize(vViewPosition)+normalize(vec3(-.37,.41,1.)));
-      float wet=pow(max(0.,dot(windowLight,normal)),284.);
-      vec3 strip=normalize(normalize(vViewPosition)+normalize(vec3(.26,.18,.92)));
-      wet+=.51*pow(max(0.,dot(strip,normal)),175.);
-      vec2 center=vMapUv.x<.5?vec2(.294,.29):vec2(.705,.706);
-      float beacon=1.-smoothstep(.002,.009,length(vMapUv-center-vec2(-.015,.018)));
-      wet+=.79*beacon+.21*(1.-smoothstep(.002,.013,length(vMapUv-center-vec2(.013,.009))));
-      float iris=1.-smoothstep(.18,.56,diffuseColor.g);
-      outgoingLight=outgoingLight*mix(vec3(.91,.94,.96),vec3(.77,.65,.64),iris)+vec3(1.,.92,.88)*wet*1.85;
+      float wet=pow(max(0.,dot(windowLight,normal)),384.);
+      vec2 spot=irisUV-vec2(-.038,.035);
+      float beacon=1.-smoothstep(.002,.021,length(spot*vec2(1.08,.95)));
+      float strip=1.-smoothstep(.001,.012,length(irisUV-vec2(.037,.019)));
+      outgoingLight=lidShadow*mix(sclera,irisColour,inside);
+      outgoingLight+=vec3(.92,.96,1.)*(wet*.29+beacon*1.2+strip*.31);
       #include <opaque_fragment>
     `)
   }
@@ -147,7 +173,7 @@ const portraits=(()=>{
         const data=new Uint8Array(buffer,ao,n),rgb=new Float32Array(n*3);
         for(let k=0;k<n;k++){
           const a=data[k]/255;
-          rgb.set([a**1.2,a**1.63,a**1.82],k*3)
+          rgb.set([a**1.07,a**1.31,a**1.48],k*3)
         }
         g.setAttribute('color',attr(rgb))
       }
@@ -196,14 +222,16 @@ const portraits=(()=>{
       if(blink!==-1)lids.push(mesh)
     });
     return (t,a,m)=>{
-      const beat=(t+id*.43)%(3.62+id*.093);
-      const close=beat<.078?beat/.078:1-(beat-.078)/.115;
+      const beat=(t+.79+id*.38)%(3.62+id*.093);
+      const close=pref.reduced?0:beat<.078?beat/.078:1-(beat-.078)/.115;
       for(const lid of lids)lid.morphTargetInfluences[0]=Math.max(0,close);
       const lift=.19+.13*Math.sin(t*1.3+id)+.52*a+.22*Math.max(0,close);
       for(const brow of brows)brow.morphTargetInfluences[brow.morphTargetInfluences.length-1]=lift;
       if(tail)tail.morphTargetInfluences[0]=.34*Math.sin(2.3*t)+.29*Math.sin(t*.7)-a*.4;
-      const gaze=.054*Math.tanh(6*Math.sin(t*1.29+id))+.019*Math.sin(t*2.36);
-      for(const [k,eye] of eyes.entries())eye.rotation.set(.119+.104*a+.021*Math.sin(t*1.1+id),gaze+(k?1:-1)*.021-.041*m,0)
+      // Rest the gaze near the viewer, then glance down with the raised weapon.
+      const glance=Math.tanh(11*Math.sin(.86*t+id))-.68*Math.tanh(8*Math.sin(.43*t+id));
+      const gaze=.033*glance+.008*Math.sin(t*2.36)+.033-.072*a;
+      for(const [k,eye] of eyes.entries())eye.rotation.set(-.034+.142*a+.009*Math.sin(t*1.1+id),gaze+(k?1:-1)*.021-.041*m,0)
     }
   }
   return {create,maps,preload,ready,pending}

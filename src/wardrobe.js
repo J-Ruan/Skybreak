@@ -24,12 +24,22 @@ function fitUniform(root,id,batch,part,mat){
         surface*=.77+.1*grit.g+.21*smoothstep(.49,.56,pigment)+.17*smoothstep(.71,.77,pigment);
       }
       vec3 warm=vec3(1.,.6,.31),blue=vec3(.38,.76,1.);
-      vec3 bounce=vec3(.37,.445,.53)*(.9+.52*n.y);
+      vec3 bounce=vec3(.27,.349,.43)*(.9+.52*n.y);
       // Softer cloth sheen at grazing angles, a tighter secondary highlight
       // on the face shield, the radio housings and anodised latches.
       float weave=1.-smoothstep(.04,.37,gloss);
-      surface*=1.+.078*weave*(grit.g-.55);
-      vec3 c=surface*(bounce+vec3(1.,.92,.8)*keyLight*.89+2.34*warm*rim+.59*blue*fill);
+      // Twill threads on cloth and a larger ripstop grid on the load carrier.
+      vec2 twill=vec2(p.x+.29*p.y,p.y-.29*p.x);
+      vec2 warp=abs(fract(twill*112.)-.5);
+      float grid=(1.-smoothstep(.035,.12,min(warp.x,warp.y)))*(1.-smoothstep(.001,.005,span));
+      float lint=(1.-smoothstep(.0004,.0026,span))*sin(1774.*twill.x)*sin(1248.*twill.y);
+      float canvas=weave*(.08*lint-.085*grid+.24*(grit.g-.51));
+      surface*=1.+canvas;
+      // Creased fabric and rubbed corners retain distinct highlight widths.
+      float fiber=sin(122.*twill.x+12.*grit.g)*cos(81.*p.y);
+      surface*=1.+.067*weave*fiber;
+      gloss=clamp(gloss+canvas*.34+.058*(grit.r-.5),0.,1.);
+      vec3 c=surface*(bounce+vec3(1.,.92,.8)*keyLight*.89+2.68*warm*rim+.59*blue*fill);
       float shine=14.+124.*gloss;
       vec3 reflected=reflect(-v,n);
       c+=vec3(.95,.88,.78)*pow(max(dot(key,reflected),0.),shine)*(.027+.49*gloss);
@@ -40,7 +50,10 @@ function fitUniform(root,id,batch,part,mat){
       c+=grit.b*gloss*vec3(.12);
       // The roof flags the key. Warm bounce grazes exposed weave and
       // machined edges, with a foot-to-chest ambient occlusion gradient.
-      c+=edge*warm*rim*(.19+gloss*.61);
+      c+=edge*warm*rim*(.25+gloss*.66);
+      float piping=pow(edge,.71)*pow(max(dot(n,normalize(vec3(.94,.07,-.35))),0.),2.);
+      c+=warm*piping*(.39+.36*gloss);
+      c*=1.+.21*canvas;
       c*=shadow*(.49+.51*shadow)*(.75+.25*smoothstep(.18,1.39,P.y));
       if(F.w>1.5)c=F.rgb*1.32;
       gl_FragColor=vec4(c,1.);
@@ -130,6 +143,10 @@ function fitUniform(root,id,batch,part,mat){
         loft(heavy?steel:vest,[[-.074,r*.83,r*1.15],[-.031,r*.87,r*1.16],[.044,r*.79,r*.98],[.078,r*.58,r*.71],[.093,r*.13,r*.29]],.81,14);
         for(const sign of sides)cyl(alloy,.043*sign,-.046,r*1.04,.006,.013,'z',8);
         box(binding,0,-.033,r*1.15,.061,.032,.011,.004);
+        for(const side of sides){
+          hose(binding,.0026,[side*.048,-.063,.091],[side*.058,-.015,.089],[side*.054,.028,.079],[side*.045,.056,.06]);
+          for(let j=0;j<4;j++)box(thread,side*.027,-.044+j*.006,r*1.15+.006,.001,.003,.001)
+        }
         for(let j=0;j<1+id%3;j++)box(accent,0,-.025-.008*j,r*1.21,.041,.005,.005)
       })
     }
@@ -279,6 +296,9 @@ function fitUniform(root,id,batch,part,mat){
     const {box,pad,hose,cyl,local,loft}=tools;
     drape(loft,fabric,[[-.3,.147,.114],[-.245,width*.88,.121],[-.179,width*.81,.12],[-.117,width*.89,.132],[.029,width,.146],
       [.166,width*1.06,.145],[.228,width*1.09,.137],[.267,width,.116],[.304,.132,.099],[.327,.105,.09]],.054,.061);
+    // Under-collar follows the torso and overlaps the lower head in turns.
+    drape(loft,lining,[[.321,.082,.076,-.008,.007],[.371,.077,.069,-.011,.01],
+      [.399,.067,.065,-.011,.005],[.439,.072,.059,-.011,-.007]],.065,.027,id,.96);
     const scarf=id===7||id===5;
     drape(loft,scarf?fabric:lining,[[.236,.12,.109,0,.016],[.281,.145,.133,0,.012],[.309,.138,.128,0,.014],
       [.332,.11,.105,0,.011],[.347,.103,.095,0,.012],[scarf?.391:.36,.102,.088,0,.011]],.086,.036,id,.97);

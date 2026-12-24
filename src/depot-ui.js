@@ -116,6 +116,30 @@ const depot=(()=>{
       '<div class="actions">'+button('cancel','取消')+button(replacing&&d?'replace':'confirm',d?replacing?'确认覆盖':'继续恢复':'确认'+q.label,true)+'</div></article></div>'
   }
   document.addEventListener('focusin',e=>{if(e.target.matches?.('[data-copy]'))e.target.select()});
+  // Presentation only. The quote, wallet and inventory always come from
+  // the ledger. A preview, a rejected operation or a retry has no receipt.
+  let counterNote='',receipt='';
+  function merchant(){
+    const m=document.createElement('div');
+    m.className='traderArt';m.classList.toggle('still',!!pref.reduced);
+    const item=target(),name=item?def(item).name:'';
+    const line=quote?'核对一下清单，确认后再结账。':receipt||counterNote||
+      (filter===4?'要出手的货，拿来看看。':name?name+'？先验货，再决定。':'码头刚到一批货，慢慢挑。');
+    m.innerHTML='<div class="harborRain"></div><div class="lamplight"></div>'+
+      '<div class="counterCaption"><small>港务商人</small><b>港区市场</b>'+
+      '<span>'+escapeText(line)+'</span></div>';
+    if(receipt){
+      m.classList.add('signed');
+      const stamp=document.createElement('em');
+      stamp.textContent='已成交';
+      m.querySelector('.counterCaption').append(stamp)
+    }
+    else if(quote)m.classList.add('check');
+    else if(counterNote)m.classList.add('react');
+    m.setAttribute('aria-hidden','true');
+    $('.depot').prepend(m);
+    counterNote=receipt=''
+  }
   function draw(reset=false){
     const open=reset?[]:Array.from($$('.depot .stockOptions[open]:not(.danger)'),e=>e.firstChild.textContent);
     const expanded=$('.depot')?.classList.contains('showKit');
@@ -130,6 +154,7 @@ const depot=(()=>{
       (!market?button('sort','整理'):'')+(batch.size?button('batch','批售 '+batch.size,true)+button('clear','取消'):'')+'</nav>'+
       '<p class="statusLine">'+escapeText(message||(readOnly?'只读 · 请刷新或在账单页备份':manifest.memory?'临时存储 · 离开前请导出备份':moving?'请选择目标格 · 再点原物取消':market?'正式撤出、死亡或超时后更新报价。':'总估值 '+money(manifest.value(d))+(d.inbox.length?'　待接收 '+d.inbox.length:'')))+'</p><div id="tiles">'+grid()+'</div></section>'+
       '<aside>'+((readOnly||manifest.memory)?'<p role="alert">'+(readOnly?'只读 · 请刷新或在账单页备份':'临时存储 · 离开前请导出备份')+'</p>':'')+detail()+'</aside>'+review()+'</div>');
+    if(market)merchant();
     for(const el of $$('.depot .stockOptions'))if(open.includes(el.firstChild.textContent))el.open=true;
     if(expanded&&!reset)$('.depot').classList.add('showKit');
     $('.depot [data-stock=tools]').setAttribute('aria-expanded',String(!!expanded&&!reset));
@@ -161,7 +186,7 @@ const depot=(()=>{
     draw()
   }
   function backStore(){
-    if(quote||restore||moving){quote=restore=null;moving='';draw()}
+    if(quote||restore||moving){if(market&&quote)counterNote='这单先放下，再看看别的。';quote=restore=null;moving='';draw()}
     else if(panel==='journal')draw();
     else if(page&&getComputedStyle($('.mobileBins')).display!=='none'){page=0;draw()}
     else{home();$('#storageLink')?.focus()}
@@ -219,6 +244,11 @@ const depot=(()=>{
           lastPick='';c={op:'equip',pid:x}
         }else{
           lastTap=now;lastPick=selected=x;page=2;qty=target()?.n||1;
+          if(shop()&&target()){
+            const v=def(target());
+            const pitch={gun:'可以先去靶场试试手感。',med:'别忘了留点急救物资。',mod:'先核对一下配件接口。',ammo:'口径要和枪对得上。'};
+            counterNote=v.name+' · '+(pitch[v.kind]||'看好规格再下单。')
+          }
           if(target()?.mods)focusGun=x;
           return draw()
         }
@@ -241,7 +271,8 @@ const depot=(()=>{
           await manifest.restore(restore,restoreRev);restore=null;readOnly=false
         }else{
           await confirmDeal(quote);
-          if(market)harborRooms.receipt()
+          if(market&&['buy','sell'].includes(quote.c.op))
+            receipt=(quote.c.op==='buy'?'货已入库':'已收货')+'　◈ '+signed(quote.delta)
         }
         quote=null;batch.clear();message='已确认 · '+manifest.status()
       }else{

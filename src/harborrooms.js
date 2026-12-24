@@ -1,4 +1,4 @@
-// The four satellite views borrow the live renderer. No extra GL contexts,
+// The three 3D rooms borrow the live renderer. No extra GL contexts,
 // hidden render loops, background simulation or saved state. All assembly
 // happens on the decoration RNG. Only one room is resident at a time.
 const harborRooms=(()=>{
@@ -6,7 +6,7 @@ const harborRooms=(()=>{
   const ink=0x101920,black=0x090e14,iron=0x3d4853,steel=0x6c7176,silver=0xafbac1,
     khaki=0x56543d,mustard=0xb0793b,copper=0xb35226,white=0xe4ecdc,amber=0xffb461,
     ice=0xccedfa,orange=0xed6a23,canvas=0x323d46;
-  let room,sign='',pose=0,deal=-100,chapter=1,last=0,fence,dirty=true;
+  let room,sign='',pose=0,chapter=1,last=0,fence,dirty=true;
   // An opaque, full-resolution color+depth surface for asynchronous
   // presentation. Avoid the browser blocking dispatch on a half-rendered
   // canvas. There is at most one submitted frame, shared by all rooms.
@@ -54,7 +54,7 @@ const harborRooms=(()=>{
     if(!modal.open||state!=='menu'||$('#rack').open||!display||!bayLight||!glyph)return '';
     if(panel==='depot'){
       const root=$('.depot');
-      return !root?'':root.dataset.shop==='yes'?'shop':'case/'+(root.dataset.item||'')
+      return !root||root.dataset.shop==='yes'?'':'case/'+(root.dataset.item||'')
     }
     if(panel==='archive'&&$('.files7[data-tab="1"]'))return 'casefile/'+chapter;
     if(panel==='outfit')return 'port/'+portUI.outlook().initial;
@@ -63,6 +63,13 @@ const harborRooms=(()=>{
   let pending=0,exposed=false;
   function update(now){
     if(!modal.open){if(room||pending||exposed)release();return}
+    // The illustrated counter lives in the dialog. Keep its audio zone,
+    // without queuing a room build or issuing any GL commands.
+    if(panel==='depot'&&$('.depot')?.dataset.shop==='yes'){
+      if(sign!=='shop'){release();exposed=true;sign='shop';document.body.dataset.station='shop'}
+      return
+    }
+    if(sign==='shop')release();
     if(!exposed){
       // The dialog can take input immediately. Give its first frame
       // presentation priority before compiling any workshop shaders.
@@ -84,7 +91,7 @@ const harborRooms=(()=>{
     if(pending){cancelIdleCallback(pending);pending=0}
     if(fence){display?.getContext().deleteSync(fence);fence=null}
     freeSurface();
-    if(!room)return;
+    if(!room){sign='';delete document.body.dataset.station;return}
     const used=new Set(),saved=new Set(portraits.maps.values());
     // Clear Three's list for the outgoing view without purging shared programs.
     const list=display.renderLists?.get(room.scene,0);list?.init();list?.finish();
@@ -114,9 +121,6 @@ const harborRooms=(()=>{
     if(key==='port'){
       animate=approach(root,detail);
       origin=unit(14,8,22);look=unit(-1.5,3.1,-4);ox=.339;span=.52;cam.fov=47
-    }else if(key==='shop'){
-      animate=trader(root);
-      origin=unit(-.067,1.43,1.82);look=unit(.03,1.31,0);ox=.187;span=.55
     }else if(key==='casefile'){
       animate=chart(root,+detail);
       origin=unit(.73,.73,1.74);look=unit(-.13,.221,-.08);ox=.666;span=.47;cam.fov=35
@@ -128,7 +132,7 @@ const harborRooms=(()=>{
     return {scene,cam,key,draw(now){
       const small=W<820||H<=540,portrait=W/H<1.04;
       const reduced=pref.reduced;
-      const center=portrait?.5:small?key==='shop'?.145:ox<.5?.218:.828:ox;
+      const center=portrait?.5:small?ox<.5?.218:.828:ox;
       cam.clearViewOffset();cam.aspect=W/H;
       cam.zoom=portrait?(key==='port'?.63:clamp(.301*W/H,.21,.31)):min(1.13,max(.57,(W/H)*span))*(small&&key!=='port'?.72:1);
       cam.updateProjectionMatrix();
@@ -174,10 +178,10 @@ const harborRooms=(()=>{
     // Three recreates its property lists, never delete old syncs on restore.
     fence=surface=null;ready=false;release()
   });
-  function windowBay(root,market=false){
+  function windowBay(root){
     const windowPlane=new T.Mesh(new T.PlaneGeometry(9,4),new T.ShaderMaterial({
       uniforms:{sky:{value:bayLight.uniforms.pano.value},grit:{value:bayLight.uniforms.dust.value},t:{value:0},
-        exposure:{value:new T.Vector3(...(market?[.62,.70,.78]:[.87,.87,.94]))}},
+        exposure:{value:new T.Vector3(.87,.87,.94)}},
       vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader:`varying vec2 u;uniform sampler2D sky,grit;uniform float t;uniform vec3 exposure;
       void main(){
@@ -215,7 +219,7 @@ const harborRooms=(()=>{
       }
       for(let j=0;j<4;j++)box(0,.132+j*.664,-1.93,7,.051,.065,ink);
       for(let j=0;j<6;j++){
-        const x=market?-1.05:1.32;
+        const x=1.32;
         box(x,j*.492,-1.19,.937,.042,.742,iron);
         for(let i=0;i<3;i++)box(x-.39+i*.29,j*.492+.189,-1.18,.263,.33,.54,(j+i)%2?0x564e42:0x293746);
         for(const k of [-1,1])box(x+.483*k,1.53,-.801,.049,3,.054,ink)
@@ -252,6 +256,15 @@ const harborRooms=(()=>{
         for(let j=-5;j<=5;j++)box(j*size*.075,k*.256*size,.229*size,.039*size,.006*size,.007*size,0xd8bf94,.13);
         box(.36*k*size,0,.022*size,.059*size,.657*size,.46*size,0x343829,.14)
       }
+      for(let j=-13;j<=13;j++){
+        box(j*.037*size,.258*size,.247*size,.019*size,.026*size,.012*size,steel,.57);
+        box(j*.037*size,-.212*size,.228*size,.023*size,.006*size,.005*size,0x73231a,.13)
+      }
+      for(const k of [-1,1]){
+        box(k*.36*size,.071*size,.252*size,.105*size,.127*size,.026*size,ink);
+        box(k*.36*size,.071*size,.271*size,.094*size,.11*size,.019*size,steel,.66);
+        box(k*.36*size,.071*size,.283*size,.059*size,.083*size,.01*size,black)
+      }
       box(0,.257*size,0,1.053*size,.052*size,.487*size,ink,.372);
       wire([[-.18*size,.25*size,0],[-.146*size,.42*size,0],[.101*size,.42*size,0],[.19*size,.24*size,0]],.026*size,khaki);
       for(let k=0;k<2;k++)box(0,.008*size,.237*size,(k?.084:.291)*size,(k?.297:.086)*size,.02*size,white,.18);
@@ -269,20 +282,29 @@ const harborRooms=(()=>{
     if(id)shadow(root,0,.267,-.017,1.32,.739);
     const animate=windowBay(root);
     batch(root,'Cargo • hinged hard case',b=>{
-      const {box,rod,at}=b;
+      const {box,rod,oval,at}=b;
       box(0,-.09,0,6,.14,2.17,iron,.67);
       trunk(b,0,0,0,1.197,.22,.867,0x273344,true);
       at(0,.58,-.551,-.31,0,0,()=>{
         box(0,0,0,1.208,.783,.076,ink);
         box(0,0,.045,1.151,.704,.052,0x1a2229,.09);
-        for(let j=0;j<31;j++)box((j-15)*.035,0,.086,.027,.649,.027,0x151c21,.06,0,.634);
+        for(let j=0;j<17;j++)for(let k=0;k<9;k++)
+          oval((j-8)*.061+.023*(k%2),.066*(k-4),.07,.045,.043,.029,0x20272c,.042);
         for(const k of [-1,1]){
           box(k*.57,0,.07,.041,.749,.125,iron);
           box(k*.46,.401,0,.137,.031,.112,steel);
           box(k*.46,-.338,.078,.142,.096,.11,steel)
         }
       });
-      for(let i=0;i<7;i++)box(-.491+i*.163,.234,.223,.025,.04,.265,0x19222e,.18);
+      // Recessed liner, finger grooves and rounded ribs inside the lid.
+      box(0,.227,0,1.019,.018,.753,0x0f151b,.04);
+      for(let i=0;i<12;i++){
+        const x=-.462+i*.084;
+        for(const z of [-.302,.326]){
+          box(x,.236,z,.076,.014,.095,0x20282e,.05);
+          rod([x-.037,.242,z],[x+.037,.242,z],.009,0x343841,.04)
+        }
+      }
       for(const k of [-1,1])box(.531*k,.246,0,.051,.067,.819,iron);
       lamp(b,-.89,1.28,-.83,1.1);
       trunk(b,-1.03,.01,-.781,.697,.518,.661)
@@ -302,6 +324,11 @@ const harborRooms=(()=>{
       }else if(kind==='med'){
         medicine(b,0,.424,-.19,.522,true);
         for(let j=0;j<2;j++){
+          const x=-.33+j*.22;
+          rod([x,.308,.217],[x,.308,.221],.063,0xc2b8a2,.13);
+          rod([x,.308,.222],[x,.308,.227],.054,0xe1e2d9,.08);
+          rod([x,.308,.228],[x,.308,.231],.034,0x977963);
+          rod([x,.308,.232],[x,.308,.234],.027,0x17181c,.03);
           rod([-.33+j*.22,.308,.017],[-.33+j*.22,.308,.216],.08,white);
           for(let i=0;i<18;i++)rod([-.33+j*.22,.308,.02+i*.01],[-.33+j*.22,.308,.023+i*.01],.081,0xb8b2a7)
         }
@@ -336,105 +363,6 @@ const harborRooms=(()=>{
       piece.position.y+=.421;root.add(piece)
     }
     return animate
-  }
-  function trader(root){
-    const pane=windowBay(root,true);
-    const body=new T.Group(),head=new T.Group(),arm=new T.Group();
-    root.add(body);body.add(head,arm);
-    const cloth=0x202f42,blue=0x172231,seam=0x404956;
-    body.position.set(0,1.03,0);body.rotation.y=.43;
-    head.position.set(0,.48,.062);
-    const express=portraits.create(head,3);
-    // The shopkeeper shares the original male facial topology, but has a
-    // broader jaw, grey whiskers, sun-weathered skin and a knitted cap.
-    head.scale.set(1.052,1.021,1.046);
-    for(const mesh of head.children){
-      if(mesh.material?.userData?.beard){
-        mesh.material.color.multiply(new T.Color(0xffeee1));
-        mesh.material.userData.beard=1.28
-      }
-    }
-    batch(head,'Piermaster • watch cap',({oval,rod,wire,box})=>{
-      for(const y of [.024,.031,.082,.087]){
-        const seam=Array.from({length:29},(_,j)=>[.119*cos(j*tau/28),y,.129*sin(j*tau/28)-.003]);
-        wire(seam,.0019,0x41505b,.23)
-      }
-      box(.046,.055,.117,.028,.033,.006,0xaf6039,.18,0,.42);
-      box(.047,.055,.121,.015,.003,.003,0xefb070,.2,0,.42);
-      oval(0,.096,-.008,.113,.087,.129,0x162232,.13);
-      rod([0,.02,.001],[0,.089,.001],.117,blue,.151);
-      for(let j=0;j<75;j++){
-        const a=j*tau/75;
-        const pt=(r,y)=>[cos(a)*r,y,-.003+sin(a)*r*1.09];
-        rod(pt(.117,.023),pt(.116,.085),.0044,j%2?0x273443:0x1e2935,.12);
-        if(j%3===1)wire([pt(.107,.085),pt(.097,.123),pt(.067,.154),pt(.007,.179)],.0017,0x334152)
-      }
-      for(const k of [-1,1]){
-        oval(.082*k,.009,-.016,.011,.051,.064,0x494037,.13);
-        oval(.081*k,-.022,.006,.016,.036,.018,0xbd896a,.11)
-      }
-    });
-    batch(body,'Piermaster • canvas overalls',({oval,rod,box,wire,at})=>{
-      oval(0,.142,0,.247,.353,.157,cloth,.15);
-      rod([0,.29,.033],[0,.419,.055],.073,0xa77854,.14);
-      for(const k of [-1,1]){
-        oval(.214*k,.231,-.008,.106,.12,.138,cloth,.14);
-        at(.089*k,.308,.048,.171,0,.44*k,()=>box(0,0,0,.081,.17,.161,blue,.13));
-        const loop=[[.156*k,.311,-.051],[.16*k,.328,.052],[.14*k,.248,.143],[.137*k,.016,.157]];
-        wire(loop,.023,0xe2763a,.23);
-        for(const t of [-1,1])wire(loop.map(([x,y,z])=>[x+.019*t,y,z+.011]),.004,0x512b19,.24);
-        box(.141*k,.207,.161,.067,.044,.035,steel);
-        box(.141*k,.207,.181,.049,.024,.013,black);
-        wire([[.073*k,.344,.117],[.021*k,.246,.143],[.006*k,.121,.167],[.005*k,-.096,.158]],.008,ink);
-        for(let j=0;j<7;j++)rod([k*.194,.058+j*.012,.108],[k*.231,.078+j*.012,.099],.003,seam)
-      }
-      for(let j=0;j<17;j++){
-        const x=.002+.002*(j%2);
-        box(x,.217-.011*j,.165,.013,.004,.007,steel);
-        for(const k of [-1,1])box(.137*k,.288-.014*j,.18,.003,.008,.002,0xf9c587)
-      }
-      for(let j=0;j<8;j++){
-        for(const k of [-1,1])wire([[k*.254,.21-.017*j,.116],[k*.204,.185-.014*j,.153],[k*.187,.137-.012*j,.192]],.005,0x374052,.16)
-      }
-      oval(-.26,.115,.146,.103,.117,.237,cloth,.13);
-      rod([-.26,.087,.279],[-.009,.049,.367],.081,cloth,.17);
-      rod([-.068,.056,.346],[-.012,.052,.363],.077,blue,.12);
-      oval(.047,.034,.341,.095,.046,.054,0xac7457,.17);
-      oval(.224,.137,.088,.107,.171,.135,cloth,.13)
-    });
-    arm.position.set(.24,.098,.146);
-    batch(arm,'Receipt hand',({rod,oval})=>{
-      rod([0,0,0],[-.061,-.022,.181],.079,cloth,.196);
-      rod([-.048,-.024,.142],[-.074,-.022,.187],.079,blue,.14);
-      oval(-.117,-.021,.177,.083,.045,.058,0xb07b5e,.13);
-      for(let j=0;j<4;j++)oval(-.161,-.021-j*.003,.144+j*.021,.054-j*.004,.014,.012,0xc58d67,.19)
-    });
-    batch(root,'Market counter • radio and balance',b=>{
-      const {rod,box,oval}=b;
-      box(0,.924,.43,3,.142,.461,0x574130,.19);
-      for(let j=0;j<7;j++)box(0,.998,.22+j*.069,2.61,.011,.004,ink);
-      trunk(b,-.198,1,.482,.393,.118,.271,0x3c3a2b);
-      lamp(b,.322,1.786,-.049,.77);
-      box(.298,1.08,.491,.226,.152,.145,ink,.32);
-      for(let j=0;j<12;j++)box(.211+j*.011,1.081,.568,.006,.087,.008,steel);
-      for(let j=0;j<2;j++)rod([.369,1.062+j*.049,.569],[.369,1.062+j*.049,.585],.018,steel);
-      rod([.389,1.117,.465],[.412,1.32,.462],.005,ink);
-      rod([-.294,1.132,.492],[-.294,1.325,.492],.024,iron);
-      oval(-.294,1.338,.492,.149,.029,.11,steel,.79);
-      rod([-.294,1.211,.512],[-.294,1.211,.584],.091,iron);
-      rod([-.294,1.211,.58],[-.294,1.211,.591],.073,white);
-      rod([-.294,1.211,.592],[-.31,1.26,.593],.003,ink)
-    });
-    shadow(root,-.199,1.005,.473,.661,.39);
-    shadow(root,.295,1.005,.472,.451,.283);
-    shadow(root,.041,1.008,.318,.89,.47,.68);
-    flare(root,.319,1.763,.002,.44,.44,amber,.55);
-    return (t,reduced)=>{
-      pane(t);
-      const signOff=reduced?0:sin(PI*clamp((t-deal)/1.16))**2;
-      express(t,.015,.11);head.rotation.set(-.063+.032*cos(t*.83)+signOff*.214,-.447+.067*sin(t*.67),-.047);
-      body.position.y=1.03+.003*cos(t*2.17);arm.rotation.x=.103+.036*sin(t*.92)-signOff*.471
-    }
   }
   function chart(root,n){
     const pane=windowBay(root);
@@ -519,11 +447,11 @@ const harborRooms=(()=>{
       rod([-.66,.03,-.39],[-.66,.71,-.39],.017,steel);
       rod([-.66,.71,-.39],[-.44,.62,-.31],.022,steel);
       lamp(b,-.44,.477,-.31,1.03);
-      rod([-.206,.031,.537],[.392,.026,.31],.012,0xb47e36);
-      rod([-.205,.026,.537],[-.242,.026,.554],.007,ink);
+      rod([.214,.031,.628],[.598,.026,.125],.012,0xb47e36);
+      rod([.214,.031,.628],[.192,.026,.656],.007,ink);
       if(n===1||n===4){
         const paint=n===1?0xcd4f18:0x64533c;
-        at(0,.156,-.053,0,.08,0,()=>{
+        at(.031,.156,-.069,0,-.27,0,()=>{
           box(0,0,0,.63,.281,.338,paint,.6);
           box(0,.042,.17,.412,.112,.009,0xb84a11);
           box(0,.143,0,.391,.007,.264,0x722b15,.57);
@@ -557,7 +485,7 @@ const harborRooms=(()=>{
             for(let k=0;k<8;k++)rod([.372,.024+.023*cos(k*.785),.076*j+.023*sin(k*.785)],[.381,.024+.023*cos(k*.785),.076*j+.023*sin(k*.785)],.005,mustard)
           }
         });
-        if(n===4)for(let k of [-1,1])box(.044*k,.315,.028,.063,.011,.101,silver,.83,0,.17*k)
+        if(n===4)for(let k of [-1,1])box(.031+.044*k,.315,-.009,.063,.011,.101,silver,.83,0,-.27+.17*k)
       }else if(n===3)medicine(b,0,.224,-.018,.636);
       else if(n===5)trunk(b,0,.014,0,.632,.334,.447,khaki);
       else{
@@ -600,7 +528,13 @@ const harborRooms=(()=>{
       }
       box(-10,-.34,1,24,1.95,25,iron);
       box(-19,-.33,13,31,1.8,4,0x243643);
-      for(let j=0;j<4;j++)crane(b,-.36,.697,9.36-5.866*j,.826);
+      for(let j=0;j<4;j++){
+        const z=9.36-5.866*j;
+        crane(b,-.36,.697,z,.826);
+        box(-.36,7.77,z,.094,.155,.101,0xff6735,-1);
+        box(-1.48,5.42,z+.483,.73,.18,.029,amber,-1);
+        box(2.07,5.665,z,.68,.056,.33,ice,-1)
+      }
       for(let i=0;i<9;i++)for(let j=0;j<8;j++){
         const x=-4-i*1.69,z=11.6-j*3.04;
         if(i===3||i===6)continue;
@@ -640,19 +574,37 @@ const harborRooms=(()=>{
       for(let j=0;j<5;j++)for(let i=0;i<3;i++)box(10.37+j*1.02,1.01+i*.54,-4,1,.51,1.9,(i+j)%2?ink:0xa34425)
     },portStudio.stock(),128*1024);
     const paint=new T.ShaderMaterial({extensions:{derivatives:true},vertexShader:harbor.material.vertexShader});
-    paint.uniforms=harbor.material.uniforms;
-    paint.fragmentShader=harbor.material.fragmentShader.replace('if(g<0.)lit=c;', 'lit*=vec3('+(night?'.29,.37,.49':rain?'.54,.63,.74':'.89,.98,1.')+');if(g<0.)lit=c;')
-      .replace('vec3(.50,.55,.63),fog*.68','vec3('+(night?'.067,.106,.173':'.57,.65,.73')+'),'+(fog?'smoothstep(8.,58.,length(cameraPosition-P))':'fog*.56'));
+    // Keep forecast lighting local to this material. The shared dock
+    // shader and the live combat weather continue to own their own clocks.
+    const flash=sky.material.uniforms.flash;
+    paint.uniforms={...harbor.material.uniforms,flash};
+    const lamps=night?`
+      // Towers at x = -3 ± 12.8, four crane floodlights and the tug wheelhouse.
+      float span=abs(abs(P.x+3.)-12.8);
+      float tower=max(0.,1.-abs(P.z+32.)*.49)*(1.-smoothstep(.54,5.2,span));
+      float along=abs(mod(P.z-9.36+2.933,5.866)-2.933);
+      float beam=1.-smoothstep(.31,2.1,along);
+      float craneLight=beam*(1.-smoothstep(2.3,5.1,abs(P.x+.36)))*step(-10.,P.z);
+      float shipLight=1.-smoothstep(.6,4.1,length(P.xz-vec2(7.,-4.)));
+      float litSide=.45+.55*max(n.z,n.y);
+      lit*=vec3(.36,.47,.66);
+      lit+=tower*cool*vec3(.39,.46,.52)*(.61+.39*n.z)*(.43+c);
+      lit+=craneLight*(amber*.54*litSide+cool*.22*max(n.x,0.))*(c+.12);
+      lit+=shipLight*(.24+c)*amber*.47*litSide;
+    `:rain?'lit*=vec3(.54,.63,.74);':'lit*=vec3(.89,.98,1.);';
+    paint.fragmentShader='uniform float flash;\n'+harbor.material.fragmentShader
+      .replace('if(g<0.)lit=c;',lamps+'lit+=flash*cool*(.39+c)*(.46+.37*n.y);if(g<0.)lit=c;')
+      .replace('vec3(.50,.55,.63),fog*.68','vec3('+(night?'.075,.122,.194':'.57,.65,.73')+'),'+(fog?'smoothstep(8.,58.,length(cameraPosition-P))':'fog*.56'));
     harbor.material=paint;
     for(let i=0;i<6;i++)flare(root,-1.91,3.909,8-i*4,1.73,1.73,amber,.43);
     for(let i=0;i<21;i++)flare(root,18-i*2.1,4,-31,.913,.843,amber,.58);
     const water=new T.Mesh(new T.PlaneGeometry(157,158),new T.ShaderMaterial({
       extensions:{derivatives:true},
-      uniforms:{time:{value:0},noise:{value:bayLight.uniforms.dust.value},light:{value:night?.43:.95}},
+      uniforms:{flash,time:{value:0},noise:{value:bayLight.uniforms.dust.value},light:{value:night?.43:.95}},
       vertexShader:'varying vec3 pt;void main(){pt=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(pt,1.);}',
       fragmentShader:`
         varying vec3 pt;
-        uniform float time,light;
+        uniform float time,light,flash;
         uniform sampler2D noise;
         // Short wind waves fan across the channel. Filter crests that
         // are smaller than the current surface footprint, including the
@@ -688,7 +640,13 @@ const harborRooms=(()=>{
           float farLights=gust(vec2(dot(perp,vec2(0.,-32.)-uv)*.57+offset,.79));
           float ripple=smoothstep(.17,.69,scatter);
           vec3 water=light*vec3(.167,.289,.412)*(.57+.62*wind+.39*cap+.13*grain);
-          vec3 lights=vec3(1.,.577,.233)*(gold+ship)+vec3(.43,.69,.97)*.18*farLights*farLights;
+          water+=flash*vec3(.35,.53,.84)*(.65+scatter);
+          float beam=0.;
+          for(int j=0;j<4;j++){
+            vec2 loc=vec2(2.07,9.36-5.866*float(j))-uv;
+            beam+=exp(-abs(dot(perp,loc)+offset)*1.39)*smoothstep(.0,2.2,-dot(eye,loc));
+          }
+          vec3 lights=vec3(.32,.52,.72)*beam*.37+vec3(1.,.577,.233)*(gold+ship)+vec3(.43,.69,.97)*.18*farLights*farLights;
           float glint=smoothstep(.63,.82,scatter);
           gl_FragColor=vec4(water+lights*(.082+ripple*ripple*1.73)+glint*(.086+lights*.73),1.);
         }`
@@ -717,5 +675,5 @@ const harborRooms=(()=>{
       sky.material.uniforms.flash.value=flash*.27
     }
   }
-  return {update,release,receipt(){deal=performance.now()*.001},select(n){chapter=clamp(n,1,6)},get active(){return sign},get scene(){return room?.scene}}
+  return {update,release,select(n){chapter=clamp(n,1,6)},get active(){return sign},get scene(){return room?.scene}}
 })();

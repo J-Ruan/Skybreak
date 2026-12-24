@@ -3,30 +3,49 @@
 function makeHangar(){
   const bay=new T.Scene(),cam=new T.PerspectiveCamera(31,1,.035,490),port=harborScene||scene;
   bay.environment=port.environment;bay.background=new T.Color(0x48596c);
-  bay.add(new T.HemisphereLight(0xe1f2ff,0xb89172,1.14));
-  for(const [x,y,z,color,power] of [[4,4,-6,0xffad62,5.62],[-5,5,1,0x9cd9ff,1.97],[-2,2,3,0xffe4cc,2.17]]){
+  bay.add(new T.HemisphereLight(0xe1f2ff,0xc79876,1.24));
+  for(const [x,y,z,color,power] of [[4,4,-6,0xffaf60,6.38],[-5,5,1,0xaacfff,1.62],[-3.2,1.44,3,0xffebd9,2.57]]){
     const l=new T.DirectionalLight(color,power);l.position.set(x,y,z);bay.add(l)
   }
   const cube=new T.BoxGeometry();
-  const dock=sceneryObjects(()=>portStudio.apron(bay));
-  const {floorMesh}=dock;
-  const mirror=new T.PerspectiveCamera();
-  const {mirror:wet,size:resolution,polish}=floorMesh.material.uniforms;
-  let target=null;
+  const plate=sceneryObjects(quayBackdrop),mirror=new T.PerspectiveCamera();
+  const resolution=new T.Vector2();
+  let painted=!!plate,dock,props=[],solids=[],overlays=[],target=null;
+  if(plate)bay.add(plate.plane);
   function shadow(x,z,w,h,opacity,color=0x00030a){
     const a=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:glyph,color,transparent:true,opacity,depthWrite:false,blending:color===0x00030a?T.NormalBlending:T.AdditiveBlending}));
     a.rotation.x=-PI/2;a.position.set(x,.018,z);bay.add(a);return a
   }
-  shadow(-2.76,-6.61,5.6,3.9,1).rotation.z=.63;
-  shadow(-2.84,-4.96,1.56,1.1,.91);
-  for(const k of [-1,1]){
-    shadow(k*1.35,-1.17,.51,10,.38,0xff923b);
-    shadow(k*1.53,.17,.18,4,.37,0x67ecff);
-    shadow(k*1.98,-1.73,2.8,1.84,1)
+  const contacts=[shadow(0,0,.51,.68,1),shadow(0,0,.51,.68,1)];
+  const cast=shadow(-.29,.66,.97,3.38,.93);cast.rotation.z=.39;
+  const foot=shadow(0,0,1.54,.96,.97);
+  // The full geometry set is optional and built only on demand. Keep its
+  // depth-cache lists separate so switching never hides the live operator.
+  function setDock(){
+    if(!dock){
+      const existing=new Set(bay.children);
+      dock=sceneryObjects(()=>portStudio.apron(bay));
+      shadow(-2.76,-6.61,5.6,3.9,1).rotation.z=.63;
+      shadow(-2.84,-4.96,1.56,1.1,.91);
+      for(const k of [-1,1]){
+        shadow(k*1.35,-1.17,.51,10,.38,0xff923b);
+        shadow(k*1.53,.17,.18,4,.37,0x67ecff);
+        shadow(k*1.98,-1.73,2.8,1.84,1)
+      }
+      shadow(-.65,-2.43,1.83,10,.33,0xffbf72);
+      dock.haze=portStudio.flare(bay,1.96,2.39,-11.58,4.16,3.16,0xffb36a,.21);
+      props=bay.children.filter(o=>!existing.has(o));
+      solids=props.filter(o=>!dock.moving.includes(o)&&(o.isGroup||o.isMesh&&o.material?.depthWrite&&!o.material.transparent));
+      overlays=[...contacts,foot,cast,...props.filter(o=>!solids.includes(o))]
+    }else bay.add(...props)
   }
-  shadow(-.65,-2.43,1.83,10,.33,0xffbf72);shadow(0,0,2.1,1.03,.99);shadow(.22,.61,.93,3.56,.67).rotation.z=-.3;
-  const contacts=[shadow(0,0,.57,.71,1),shadow(0,0,.57,.71,1)];
-  const haze=portStudio.flare(bay,1.96,2.39,-11.58,4.16,3.16,0xffb36a,.21);
+  function switchSet(){
+    if(!plate)return;
+    release();painted=!painted;plate.plane.visible=painted;
+    if(painted)bay.remove(...props);
+    else setDock()
+  }
+  if(!plate)setDock();
   const people=[],equipment=new Map(),ray=new T.Raycaster(),point=new V();
   let actor,gunKey='',lastId=-1;
   const bounds=new T.Box3(),local=new T.Box3(),inverse=new T.Matrix4(),relative=new T.Matrix4();
@@ -80,16 +99,16 @@ function makeHangar(){
     });
     return actor
   }
-  // Only baked, opaque hangar meshes can be reused. Keep the sky, lights,
-  // transparent details, contact shadows and the entire operator live.
-  const solids=bay.children.filter(o=>!dock.moving.includes(o)&&(o.isGroup||o.isMesh&&o.material?.depthWrite&&!o.material.transparent));
-  const overlays=bay.children.filter(o=>!o.isLight&&!solids.includes(o));
   // Two RGBA8 + depth24 targets. Cap scratch storage at ~32 MiB
   // and use the original direct pass for mirrors or multisampling.
   const maxCachePixels=2*1024*1024;
   let cache,previous,unsupported=false;
+  function clearReflection(){
+    if(dock)dock.floorMesh.material.uniforms.mirror.value=null;
+    if(plate)plate.u.mirror.value=null
+  }
   function release(){
-    if(target){target.dispose();target=null;wet.value=null}
+    if(target){target.dispose();target=null;clearReflection()}
     releaseCache()
   }
   function releaseCache(){
@@ -104,7 +123,7 @@ function makeHangar(){
   }
   cv.addEventListener('webglcontextlost',()=>{
     cache=previous=null;unsupported=false;
-    if(target){target.dispose();target=null;wet.value=null}
+    if(target){target.dispose();target=null;clearReflection()}
   });
   function allocate(gl,w,h){
     let complete=true;
@@ -196,9 +215,9 @@ function makeHangar(){
     cam.zoom=1;cam.clearViewOffset();cam.aspect=ratio;cam.fov=portrait?38:31;
     cam.position.set(0,1.22+.33*zoom,(portrait?5.94:5.58)-zoom*(portrait?2.48:2.57));
     const distance=cam.position.z;
-    cam.position.z=mix(distance,portrait?1.53:1.035,focus);
+    cam.position.z=mix(distance,portrait?1.53:1.12,focus);
     cam.position.y=mix(cam.position.y,1.84,focus);
-    cam.lookAt(0,mix((portrait?.825:1.073)+.46*zoom,portrait?1.714:1.768,focus),0);cam.updateProjectionMatrix();
+    cam.lookAt(0,mix((portrait?.825:1.073)+.46*zoom,portrait?1.714:1.755,focus),0);cam.updateProjectionMatrix();
     actor.userData.setClose(zoom>.48);
     actor.rotation.y=yaw;actor.userData.update(t,0,0,1,0,{inspect,depart,salute:manifest.data.book.gear.pose.includes(lastId)});
     actor.updateMatrixWorld(true);
@@ -224,21 +243,33 @@ function makeHangar(){
     }
     if(cam.zoom!==1||offset||portrait||up)cam.setViewOffset(W,H,W*offset,up,W,H);
     ['ankle.R','ankle.L'].forEach((s,i)=>{actor.getObjectByName(s).getWorldPosition(point);contacts[i].position.set(point.x,.021,point.z+.047)});
-    dock.tick(pref.reduced?1.26:t);
-    haze.material.opacity=.21+(pref.reduced?0:.025*sin(t*.59));
-    const glossy=pref.quality==='high'||pref.quality==='ultra'||!low&&pref.quality==='auto';
+    if(painted)plate.frame(t,zoom,yaw,up/H);
+    else{
+      dock.tick(pref.reduced?1.26:t);
+      dock.haze.material.opacity=.21+(pref.reduced?0:.025*sin(t*.59))
+    }
+    const glossy=zoom<.62&&(pref.quality==='high'||pref.quality==='ultra'||!low&&pref.quality==='auto');
+    const floorMesh=painted?plate.plane:dock.floorMesh;
+    const uniforms=floorMesh.material.uniforms;
+    uniforms.polish.value=glossy;
     if(glossy){
       target||=new T.WebGLRenderTarget(512,288);
-      const dims=display.getDrawingBufferSize(resolution.value);
+      const dims=display.getDrawingBufferSize(resolution);
+      if(!painted)uniforms.size.value.copy(dims);
       target.setSize(min(900,round(dims.x*.48)),min(540,round(dims.y*.48)));
       mirror.copy(cam);mirror.position.y=-cam.position.y+.018;mirror.rotation.x=-cam.rotation.x;
       floorMesh.visible=false;
+      const bg=bay.background,alpha=display.getClearAlpha();
+      if(painted){bay.background=null;display.setClearAlpha(0)}
       try{display.setRenderTarget(target);display.clear();display.render(bay,mirror)}
-      finally{display.setRenderTarget(null);floorMesh.visible=true}
-      wet.value=target.texture
+      finally{
+        display.setRenderTarget(null);floorMesh.visible=true;
+        if(painted){bay.background=bg;display.setClearAlpha(alpha)}
+      }
+      uniforms.mirror.value=target.texture
     }
-    polish.value=glossy;
-    drawBay(glossy)
+    if(painted){display.clear();display.render(bay,cam)}
+    else drawBay(glossy)
   }
   function pick(x,y){
     ray.setFromCamera({x:x/W*2-1,y:1-y/H*2},cam);
@@ -250,5 +281,5 @@ function makeHangar(){
     for(let n=hit.object;n;n=n.parent)if(n===actor.userData.hold.copy)return 'weapon';
     return 'armor'
   }
-  return {show,paint,pick,release,get actor(){return actor},bay,cam}
+  return {show,paint,pick,release,switchSet,get painted(){return painted},get actor(){return actor},bay,cam}
 }

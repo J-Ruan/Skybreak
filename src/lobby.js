@@ -128,7 +128,7 @@ const lobby=(()=>{
     }catch(e){console.warn(e);error='机库渲染中止 · 请刷新';update()}
   }
   function roster(active){
-    gallery=active;depth=active?1.45:0;inspect=0;target=-.13;update()
+    gallery=active;depth=active?1.51:0;inspect=0;target=-.13;update()
   }
   async function actionBase(k){
     if(state!=='menu')return;
@@ -148,8 +148,9 @@ const lobby=(()=>{
     else if(k==='drill'){roster(false);start('range',{id,cfg,training:true})}
     else if(k==='turn'){target+=1.571;Sound.cue('land')}
     else if(k==='inspect'){inspect=2.4;Sound.cue('switch')}
-    else if(k==='portrait'){depth=depth>1.56?(gallery&&!pref.reduced?1.45:0):1.76;target=-.23;inspect=0}
-    else if(k==='reset'){target=-.13;depth=gallery?1.45:0;inspect=0}
+    else if(k==='portrait'){depth=depth>1.56?(gallery?1.51:0):1.76;target=-.23;inspect=0}
+    else if(k==='reset'){target=-.13;depth=gallery?1.51:0;inspect=0}
+    else if(k==='apron'){hangar?.switchSet();changed=true}
     else if(k==='motion'){pref.reduced=!pref.reduced;save();update()}
     else if(k==='archive')await dossier.open();
     else if(k==='report'){

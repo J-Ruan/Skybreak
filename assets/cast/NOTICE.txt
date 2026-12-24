@@ -14,3 +14,8 @@ https://github.com/makehumancommunity/makehuman-static-website/blob/c80cd4e19a72
 CC0 asset conversions and credits (only data from web/assets, no code)
 https://github.com/ffunch/vrm-avatar-maker/blob/1435345c66da752e0e7a3b6cbae2c09bb1766c98/ASSETS.md
 https://creativecommons.org/publicdomain/zero/1.0/
+
+Additional irises (CC0 MakeHuman system textures)
+eye_brownlight.jpg, eye_bluegreen.jpg, eye_deepblue.jpg
+https://github.com/ffunch/vrm-avatar-maker/tree/1435345c66da752e0e7a3b6cbae2c09bb1766c98/web/assets/textures
+Encoded as 768 px WebP for the offline build.

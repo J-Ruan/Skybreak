@@ -8,3 +8,7 @@
 - [大厅语音](assets/comms/README.md) 使用 Kokoro 模型离线生成。[许可文本](assets/comms/KOKORO-LICENSE.txt) 随素材保留。
 
 各文件按其原许可使用。仓库整理没有更改原有授权范围。
+
+## 本次新增的场景插画
+
+[夕照机库](assets/harbor/apron.webp) 和 [港务商人](assets/harbor/merchant.webp) 使用 OpenAI 图像生成工具为本项目生成，转为 WebP 随游戏内嵌。人物为虚构形象。上述 MakeHuman 素材的 CC0 许可仅适用于对应素材。

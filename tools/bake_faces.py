@@ -16,12 +16,12 @@ mh = 'makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/make
 parts = 'ffunch/vrm-avatar-maker/1435345c66da752e0e7a3b6cbae2c09bb1766c98/web/assets/'
 # Shape mixtures, expression, individual sculpt weights and fitted components.
 design=[
- ('male',(.71,.26,.03),.18,.28,.14,{'head-square':.36,'chin-width-incr':.23,'eyebrows-angle-down':.22,'nose-curve-convex':.21},'middleage_asian_male','001','short04','brown'),
- ('female',(.16,.73,.11),.03,.21,.13,{'head-diamond':.26,'nose-point-up':.33,'chin-prominent-incr':.24,'mouth-scale-horiz-incr':.25},'young_caucasian_female','003','ponytail01','green'),
+ ('male',(.71,.26,.03),.18,.28,.14,{'head-square':.36,'chin-width-incr':.23,'eyebrows-angle-down':.22,'nose-curve-convex':.21},'middleage_asian_male','001','short04','brownlight'),
+ ('female',(.16,.73,.11),.03,.21,.13,{'head-diamond':.26,'nose-point-up':.33,'chin-prominent-incr':.24,'mouth-scale-horiz-incr':.25},'young_caucasian_female','003','ponytail01','bluegreen'),
  ('female',(.86,.14,0),0,.08,0,{'head-oval':.32,'chin-width-decr':.27,'mouth-scale-vert-incr':.14,'nose-point-up':.11},'young_asian_female','008','bob02','brown'),
  ('male',(.06,.84,.1),.46,.48,.21,{'head-square':.41,'chin-width-incr':.51,'head-fat-incr':.23,'nose-scale-horiz-incr':.34},'middleage_caucasian_male','001','short04','grey'),
  ('male',(.1,.12,.78),.18,.24,.2,{'chin-cleft-incr':.34,'head-fat-decr':.32,'mouth-scale-horiz-incr':.15},'young_african_male','001','short04','brown'),
- ('female',(.64,.36,0),.12,.31,.23,{'head-diamond':.38,'eyebrows-angle-down':.34,'nose-curve-convex':.19,'chin-prominent-incr':.23},'young_asian_female','003','short03','grey'),
+ ('female',(.64,.36,0),.12,.31,.23,{'head-diamond':.38,'eyebrows-angle-down':.34,'nose-curve-convex':.19,'chin-prominent-incr':.23},'young_asian_female','003','short03','deepblue'),
  ('male',(.35,.55,.1),.15,.29,0,{'mouth-scale-horiz-incr':.26,'nose-point-up':.24,'head-oval':.3,'chin-cleft-incr':.28},'young_caucasian_male','001','short02','green'),
  ('male',(.51,.44,.05),.37,.43,.22,{'head-fat-decr':.5,'nose-curve-convex':.38,'chin-prominent-incr':.41},'middleage_asian_male','001','short01','brown')
 ]
@@ -43,8 +43,9 @@ def obtain(url):
  target=cache/name
  if not target.exists():target.write_bytes(urlopen('https://raw.githubusercontent.com/'+url,timeout=45).read())
  if url.startswith(parts+'textures/'):
-  size='crop=768:2048:1280:0' if name.startswith('skin') else 'scale=512:-2' if name.startswith(('eye','short04')) else 'scale=1024:-2'
-  subprocess.run(['ffmpeg','-nostdin','-y','-loglevel','error','-i',str(target),'-vf',size,'-c:v','libwebp','-quality','91',str(root/(target.stem+'.webp'))],check=True)
+  retina=name.split('.')[0] in ('eye_brownlight','eye_bluegreen','eye_deepblue')
+  size='scale=768:-2' if retina else 'crop=768:2048:1280:0' if name.startswith('skin') else 'scale=512:-2' if name.startswith(('eye','short04')) else 'scale=1024:-2'
+  subprocess.run(['ffmpeg','-nostdin','-y','-loglevel','error','-i',str(target),'-vf',size,'-c:v','libwebp','-quality','94' if retina else '91',str(root/(target.stem+'.webp'))],check=True)
 with ThreadPoolExecutor(4) as w:list(w.map(obtain,sorted(set(files))))
 def obj(name):
  v=[];uv=[];f=[];g=''

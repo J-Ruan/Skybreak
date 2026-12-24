@@ -30,6 +30,7 @@ git diff --exit-code -- dist
 | --- | --- | --- |
 | 构建产物 | `python tests/verify.py` | 两份 SHA-256、ZIP 文件列表与 HTML 字节 |
 | 断网启动 | `python tests/zip_launch.py` | 解压、离线内存路由、封面、大厅、大逃杀跳伞、返回与刷新 |
+| 机库与港区 | `python tests/quay.py` | 在离线浏览器内检查八名干员、两套机库、市场买卖、仓库、档案、14 把主武器取景及夜港。用 `--capture` 在 `test-output/quay/` 生成本地截图 |
 | 六种玩法 | `python tests/modes.py` | 分别进入、射击、渲染、暂停、返回、检查残留对局。可追加单个模式名 |
 | 原首页旧档 | `python tests/save_upgrade.py` | Beta 2 读取匿名样例，同源切换新版、刷新、新环境导入，核对资产和进度 |
 | 历史兼容 | `python tests/test_upgrade_b15.py` | Beta 1 导出、当前版本导入、一次结算、刷新后防重。附加 `--density` 检查动态分辨率 |

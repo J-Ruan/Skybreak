@@ -1,0 +1,95 @@
+/* The counter is a single illustration. Light, rain, responses and the
+   preview/receipt animation never intercept a click or move an input. */
+#modal[data-screen=depot]:has(.traderArt){background:#061421}
+.traderArt{
+  position:relative;grid-area:2/1/4/2;overflow:hidden;pointer-events:none;isolation:isolate;
+  background:#0a1b28 url(MERCHANT_URI) center 23%/cover no-repeat;
+}
+.traderArt::before,.traderArt::after,.lamplight,.harborRain{content:'';position:absolute;inset:0}
+.traderArt::before{background:linear-gradient(90deg,#0002,transparent 66%,#05142338),linear-gradient(0deg,#04111ff7,#05101e85 19%,transparent 48%)}
+.traderArt::after{box-shadow:inset -1px 0 #f6d8aa4d,inset 0 0 6vw #06121c32}
+.harborRain{
+  clip-path:polygon(72% 0,100% 0,100% 49%,89% 45%,73% 28%);
+  background-image:radial-gradient(ellipse 1px 7px at 22% 25%,#f6fcff85,transparent),radial-gradient(ellipse 1px 4px at 70% 65%,#fff8,transparent);
+  background-size:43px 183px,67px 107px;
+  animation:rainGlass 3.9s linear infinite
+}
+@keyframes rainGlass{to{background-position:-4px 366px,-2px 107px}}
+.lamplight{mix-blend-mode:screen;background:radial-gradient(circle at 15% 9%,#fc8b285c,transparent 24%),radial-gradient(ellipse at 90% 25%,#f498311e,transparent 30%);animation:harborBulb 4.2s ease-in-out infinite alternate}
+@keyframes harborBulb{0%,67%{opacity:.44}73%{opacity:.62}90%{opacity:.51}100%{opacity:.93}}
+.counterCaption{position:absolute;inset:auto 5% 7% 8%;text-shadow:0 2px 11px #00101b}
+.counterCaption small{display:flex;align-items:center;gap:.85em;color:#9af4e6;font-weight:bold;letter-spacing:.26em}
+.counterCaption small:before{content:'';display:inline-block;width:1.6em;height:3px;background:#7ae4d6;transform:skew(-25deg)}
+.counterCaption b{display:block;font-size:clamp(30px,3.8vw,84px);letter-spacing:.065em;font-weight:950;line-height:1.5}
+.counterCaption span{display:inline-block;line-height:1.5;padding:.55em .9em;border-left:3px solid #ffa660;background:linear-gradient(90deg,#071621e8,#0b1b28ac);font-size:clamp(14px,1vw,22px)}
+.traderArt:is(.react,.signed,.check) span{animation:counterReply .32s ease-out both}
+.traderArt.signed span{color:var(--spray);border-color:currentColor;font-weight:800}
+.counterCaption em{display:inline-block;vertical-align:middle;margin-left:1.3em;padding:.18em .42em .18em .58em;font-size:1.12em;line-height:1.32;font-weight:900;letter-spacing:.2em;transform:rotate(-9deg);color:#ffb476;border:.22em double currentColor;font-style:normal;animation:inkSeal .39s .1s cubic-bezier(.29,.87,.44,1.23) both}
+@keyframes inkSeal{from{opacity:0;transform:scale(1.9) rotate(-17deg)}}
+@media(max-width:1000px),(height<=510px),(orientation:portrait){.counterCaption em{display:none}}
+.traderArt.signed:after{animation:seal .85s ease-out both}
+@keyframes seal{from{box-shadow:inset 0 -28px 120px #6fffee6b}to{box-shadow:inset 0 0 20px transparent}}
+@keyframes counterReply{from{opacity:0;transform:translateX(-14px)}}
+.traderArt.still *,.traderArt.still:after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.traderArt *,.traderArt:after{animation:none!important}}
+#modal .depot[data-shop=yes] section{background:radial-gradient(ellipse at 0 38%,#113040,transparent 70%),#071724}
+#modal .depot[data-shop=yes] aside:last-of-type{background:linear-gradient(123deg,#102b3b,#081a27)}
+#modal .depot[data-shop=yes] .tile:hover{border-color:#9fcdd3}
+#modal .depot[data-shop=yes] #tiles .tile.active{background:linear-gradient(115deg,#164656,#0b2330)}
+#modal .depot[data-shop=yes] .tile span{color:#ffd398;font-family:Russo,sans-serif}
+#modal .depot[data-shop=yes] .sale b{font-size:1.32em;letter-spacing:.035em}
+#modal .depot .sale [data-stock=buy],#modal .depot [data-stock=equip],#modal .files7 .evidence.current button[data-do^="d7:start"]{
+ min-width:min(100%,clamp(128px,16vw,334px));font-size:1.05em;min-height:clamp(44px,5.9vh,76px);justify-content:center;
+}
+#modal .depot .sale [data-stock=buy]:hover,#modal .depot [data-stock=equip]:hover{filter:brightness(1.1)}
+@media(min-width:1001px) and (height>510px) and (orientation:landscape){
+ #modal .depot[data-shop=yes]{grid-template-columns:44% minmax(0,1fr)}
+ #modal .depot[data-shop=yes] section{padding-inline:2.25vw}
+ #modal .depot[data-shop=yes] aside:last-of-type{padding-inline:2.25vw}
+ #modal .depot[data-shop=yes] nav [data-stock]{font-size:1em;font-weight:700}
+ #modal .depot[data-shop=yes] .tile b{font-size:1.12em}
+ #modal .depot[data-shop=yes] .stockSpecs{padding-top:.45em}
+ #modal .depot[data-shop=yes] .sale #subtotal{font-size:1em;font-weight:bold}
+ #modal .depot[data-shop=yes] .sale .actions{margin:0}
+ #modal .depot[data-shop=yes] .sale{padding-bottom:.7em}
+ #modal .depot[data-shop=yes] .stockSpecs .actions{margin-left:auto}
+ #modal .depot[data-shop=yes] #tiles{min-height:136px;grid-auto-rows:max(136px,calc((100% - .48em)/2));scroll-snap-type:y proximity}
+ #modal .depot[data-shop=yes] #tiles .tile{scroll-snap-align:start}
+ #modal .depot[data-shop=yes] #tiles button.tile .itemPicture{max-width:none;width:min(96%,24vh);flex:none;margin-block:auto}
+ #modal .depot[data-shop=yes] .sale [data-stock=buy]{min-width:clamp(124px,12vw,292px)}
+ #modal .depot[data-shop=no] aside:last-of-type>.actions:has([data-stock=equip]){width:100%;align-items:center}
+ #modal .depot[data-shop=no] aside:last-of-type>.actions [data-stock=equip]{order:1;margin-left:auto}
+ #modal .depot[data-shop=no] #tiles button.tile .itemPicture{max-height:51%;flex:none;margin-block:auto}
+ #modal .files7 [data-do="d7:claim:all"]:disabled{color:#98aeba;background:#152936}
+ #modal .files7 .evidence.current button[data-do^="d7:start"]{margin-top:.65em}
+}
+@media(width<=1000px),(height<=510px){
+ .traderArt{position:fixed;inset:0 69% 0 0}
+ .counterCaption span{font-size:12px}
+ .counterCaption b{font-size:clamp(19px,3.1vw,32px)}
+ .depot .counterCaption small{font-size:11px}
+}
+@media(orientation:portrait) and (min-width:1001px){
+ #modal .depot[data-shop=yes]{grid-template-columns:100%}
+ #modal .depot[data-shop=yes] section{grid-area:2/1}
+ #modal .depot[data-shop=yes] aside:last-of-type{grid-area:3/1}
+}
+@media(orientation:portrait){
+ .traderArt{position:fixed;inset:0 0 77dvh;background-size:62% auto;background-position:0 18%}
+ .traderArt::before{background:linear-gradient(90deg,transparent 24%,#071825 62%)}
+ .counterCaption{inset:50% max(4vw,var(--east)) auto 55%;transform:translateY(-50%)}
+ .counterCaption b{font-size:clamp(18px,5.4vw,44px)}
+ .counterCaption span{font-size:12px;padding:.2em .42em}
+ .traderArt .harborRain{display:none}
+}
+@media(max-height:375px){.counterCaption b{display:none}.counterCaption span{font-size:11px;padding:.28em .46em}}
+@media(min-width:960px) and (min-height:600px){
+ #front.gallery #identity .story{font-size:.83em;line-height:1.62;margin-top:1.45em}
+ #front.gallery #identity .drill{margin-top:.8em}
+ #front.gallery #identity p{color:#ecf3f6}
+ #front.gallery #identity h2{margin:.05em 0 .28em}
+ #front.gallery #identity small{border-left:.25em solid var(--spray);padding-left:.77em}
+ #front.gallery #recruit strong{letter-spacing:.14em}
+ #front #pose button{font-size:clamp(12px,.86vw,18px)}
+}
+#front.live:not(.gallery):after{background:linear-gradient(90deg,#0414246b,transparent 26%,transparent 50%,#021320a3),linear-gradient(#00122255,transparent 25%,transparent 65%,#041320a6)}

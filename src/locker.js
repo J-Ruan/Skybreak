@@ -73,10 +73,12 @@ const locker=(()=>{
     if(cv.width!==floor(w*ratio)||cv.height!==floor(h*ratio)){
       display.setPixelRatio(ratio);display.setSize(w,h,false)
     }
-    const padding=foe&&w<410?max(1.28,h/max(100,h-74)):foe?1.28:w>700&&w/h>1.57?1.216:1.32;
-    const frame=max(extent.y*padding,extent.x*(foe?1.18:1.13)*h/w)/zoom;
-    cam.top=frame/2;cam.bottom=-cam.top;cam.right=cam.top*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();
-    station(cam.right*2,frame,extent,!foe&&zoom===1&&Math.abs(pivot.rotation.y-1.36)<.001);
+    const padding=foe&&w<410?max(1.28,h/max(100,h-74)):foe?1.28:w>700&&w/h>1.57?1.174:1.32;
+    const frame=max(extent.y*padding,extent.x*(foe?1.18:w>700?1.068:1.13)*h/w)/zoom;
+    const rest=!foe&&zoom===1&&Math.abs(pivot.rotation.y-1.36)<.001&&Math.abs(pivot.rotation.x-.136)<.001;
+    const rise=rest?min(.046*frame,(frame-extent.y)*.25):0;
+    cam.top=frame/2-rise;cam.bottom=-frame/2-rise;cam.right=frame*.5*w/h;cam.left=-cam.right;cam.updateProjectionMatrix();
+    station(cam.right*2,frame,extent,rest);
     display.clear();display.render(stage,cam)
   }
   function request(){
@@ -103,6 +105,8 @@ const locker=(()=>{
     // measurement makes the smallest drones almost disappear on phones.
     obj.position.set(0,0,0);pivot.add(obj);pivot.updateMatrixWorld(true);
     const bounds=new T.Box3(),point=new V();
+    // Reuse the framing pass. Sample the lowest visible vertex every 4 mm.
+    const lower=foe?null:new Float32Array(2048).fill(Infinity);
     obj.traverseVisible(mesh=>{
       if(!mesh.isMesh)return;
       if(mesh.isInstancedMesh){
@@ -112,11 +116,24 @@ const locker=(()=>{
       }
       const vertices=mesh.geometry.attributes.position;
       if(!vertices)return;
-      for(let i=0;i<vertices.count;i++)
-        bounds.expandByPoint(mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld))
+      for(let i=0;i<vertices.count;i++){
+        bounds.expandByPoint(mesh.getVertexPosition(i,point).applyMatrix4(mesh.matrixWorld));
+        if(lower){
+          const j=1024+round(point.x*250);
+          if(point.y<lower[j])lower[j]=point.y
+        }
+      }
     });
     obj.position.sub(bounds.getCenter(point).applyQuaternion(pivot.quaternion.clone().invert()));
-    return {obj,size:bounds.getSize(new V())}
+    const size=bounds.getSize(new V());
+    if(lower)size.support=[-1,1].map(k=>{
+      const x=1024+250*(bounds.min.x+size.x*(.5+k*.495/1.711));
+      const r=size.x*250*.052;
+      let low=Infinity;
+      for(let j=max(0,floor(x-r));j<=min(lower.length-1,x+r);j++)low=min(low,lower[j]);
+      return Number.isFinite(low)?max(0,low-bounds.min.y):0
+    });
+    return {obj,size}
   }
   function showModel(){
     pivot.clear();drag=null;

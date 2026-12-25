@@ -6,7 +6,7 @@ function quayBackdrop(){
   const map=new T.Texture(photo);
   map.generateMipmaps=true;map.needsUpdate=true;
   const u={
-    photo:{value:map},clock:{value:0},crop:{value:new T.Vector4()},
+    homecoming:{value:false},photo:{value:map},clock:{value:0},crop:{value:new T.Vector4()},
     focus:{value:0},mirror:{value:null},polish:{value:false},shift:{value:0}
   };
   const plane=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
@@ -17,7 +17,7 @@ function quayBackdrop(){
       varying vec2 st;
       uniform sampler2D photo,mirror;
       uniform float clock,focus,shift;
-      uniform bool polish;
+      uniform bool polish,homecoming;
       uniform vec4 crop;
       float light(vec2 delta,vec2 falloff){
         vec2 d=delta*falloff;
@@ -80,6 +80,23 @@ function quayBackdrop(){
         c+=sky*(.38*mist+.26*vapor-.29)*vec3(.18,.19,.22)*clear;
         c+=sea*(river*.18+crest*.17+swell*.12)*(.4+warmth)*vec3(.65,.48,.29)*clear;
         c+=sea*pow(max(0.,river*crest),4.)*(warmth+.14)*vec3(.51,.34,.16)*clear;
+        // A three-boat convoy in the channel, with broken reflections in the swell.
+        if(homecoming && sea>.0){
+          for(int i=0;i<3;i++){
+            float k=float(i);
+            float leg=fract(t*.009+.37+k*.185);
+            vec2 d=vec2(x-(.307+.378*leg),y-(.469-.006*k));
+            float f=smoothstep(.0,.12,leg)*(1.-smoothstep(.88,1.,leg))*clear;
+            float hull=(1.-smoothstep(.010,.012,abs(d.x)))*(1.-smoothstep(.001,.003,abs(d.y)));
+            float bridge=(1.-smoothstep(.003,.004,abs(d.x+.002)))*(1.-smoothstep(.002,.003,abs(d.y-.003)));
+            c=mix(c,vec3(.06,.115,.159),max(bridge,hull)*f);
+            float glow=light(d-vec2(-.002,.006),vec2(690.,410.));
+            float beam=light(d-vec2(.008,.002),vec2(870.,440.));
+            float trail=light(vec2(d.x+.0017*river,d.y+.008),vec2(330.,80.))*(1.-smoothstep(-.003,.0,d.y));
+            c+=f*(vec3(1.,.73,.32)*(glow*1.8+trail*(.42+.28*crest))+
+              vec3(.25,1.,.83)*beam*1.6);
+          }
+        }
         float gust=.68+.26*sin(t*.59);
         float wet=opening*(1.-smoothstep(.72,.85,y))*(1.-smoothstep(.612,.68,y)*(1.-smoothstep(.23,.36,x)));
         if(wet>.0)c+=vec3(.57,.75,.9)*wet*clear*gust*(.42*shower(uv,t)+.22*shower(uv*1.52,t*1.33));
@@ -110,7 +127,7 @@ function quayBackdrop(){
     const scale=1.024+.138*close;
     const w=min(1,aspect)/scale,h=min(1,1/aspect)/scale;
     u.crop.value.set(w,h,(1-w)*(W/H<.9?.414:.16)+pan,(1-h)*.54-.026*close);
-    u.clock.value=still?0:t;
+    u.clock.value=still?0:t;u.homecoming.value=manifest.data.book.story===6;
     u.shift.value=shift;
     u.focus.value=close
   }}

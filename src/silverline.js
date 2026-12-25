@@ -64,9 +64,10 @@ const silverline=(()=>{
   }
   function action(k){
     if(k==='silver:tracks'){
-      if(manifest.data.book.story<6)return true;
+      if(manifest.data.book.story<2)return true;
+      const inSeason=!!$('.files7[data-tab="8"]');
       if(state!=='menu')home();
-      sheet('summary','静默十二秒',tracks()+btn('d7:open:1','返回云港档案')+btn('menu','返回基地'));
+      sheet('summary','静默十二秒',tracks(manifest.data.book.story===6)+btn(inSeason?'d7:open:8':'d7:open:1',inSeason?'返回赛季':'返回云港档案')+btn('menu','返回基地'));
       return true
     }
     if(/^silver:go:[2-5]$/.test(k)){
@@ -81,11 +82,12 @@ const silverline=(()=>{
     }
     return true
   }
-  function tracks(){
+  function tracks(finale){
     // Text tracks are unlocked by the story itself, never by reading a report.
     const band=(id,title)=>'<button type="button" data-track="'+id+'" aria-pressed="'+(id===0)+'">'+title+'</button>';
     const words=[['海风，远处一声船钟。','海风，远处一声船钟。','海风，远处一声船钟。','海风，远处一声船钟。'],
       ['白鸮　七床，已登船。','白鸮　十二床，带氧气。','夜刃　还有三秒。十九床？','特工　十九，已接收。']];
+    if(!finale)words[1]=['脉冲 01　／　来源隐藏','脉冲 02　／　来源隐藏','脉冲 03　／　来源隐藏','回执　十九，已接收。'];
     const scope=i=>{
       const wave=Array.from({length:128},(_,n)=>{
         const u=n%32,j=floor(n/32);
@@ -96,7 +98,7 @@ const silverline=(()=>{
     };
     const rows=words.map((group,i)=>'<div class="trackText" '+(i?'hidden':'')+'>'+scope(i)+group.map((line,j)=>
       '<div><time>00:0'+3*j+'</time><span>'+line+'</span></div>').join('')+'</div>').join('');
-    return '<section class="logTracks"><small>银线归港　 /　HX-17　·　00:12</small><div class="switchTrack">'+band(0,'公开频道')+band(1,'检修频道')+'</div>'+rows+'<p>同一段十二秒，两个频道。切换频道对照字幕。</p></section>'
+    return '<section class="logTracks"><small>'+(finale?'银线归港':'终端数据')+'　 /　HX-17　·　00:12</small><div class="switchTrack">'+band(0,'公开频道')+band(1,'检修频道')+'</div>'+rows+'<p>同一段十二秒，两个频道。切换频道对照字幕。</p></section>'
   }
   document.addEventListener('click',e=>{
     const link=e.target.closest('.logTracks [data-track]');

@@ -101,7 +101,7 @@ function openScreen(id){
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
-    if(s.run.chapter===6)words+=silverline.report(s.freeze);
+    if(s.run.chapter===6)words+=silverline.report(s.freeze)+watchroom.news(manifest.data.book.reports[0]);
     words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',s.run.chapter!==6)+'<details class="uxReport"><summary>成绩与战报</summary>';
     words+=dossier.summary(manifest.data.book.reports[0]?.id===s.run.id?manifest.data.book.reports[0]:s.freeze)+'<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);

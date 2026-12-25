@@ -128,7 +128,7 @@ const abilityKit=(()=>{
     if(i===0){
       a.dir=facing();
       if(!p.ground||p.stamina<28||p.stance!=='stand'||!step(a,.13,false))return fail('需站在平地、前方畅通且体力 ≥ 28');
-      spendStamina(28);a.rush=.31;movementNoise(19);Sound.cue('dash')
+      sortie.act('rush');spendStamina(28);a.rush=.31;movementNoise(19);Sound.cue('dash')
     }else if(i===1){
       const spot=p.eye.clone();spot.y+=1.72;
       if(ceiling(p.pos,.37)<spot.y+.22||!lineOfFire(p.eye,spot))return fail('上方净空不足');
@@ -138,9 +138,11 @@ const abilityKit=(()=>{
       s.marked=0;a.life=13;nova(p.pos,0x96abff,3,.62)
     }else if(i===7){
       const e=aim();if(!e)return fail('未瞄准可见目标');
-      trackContact(e,true);a.mark=e.pos.clone();a.life=7;a.distance=round(a.mark.distanceTo(p.eye))
+      sortie.act('scope',e);trackContact(e,true);a.mark=e.pos.clone();a.life=7;a.distance=round(a.mark.distanceTo(p.eye))
     }else{
-      if(i===2&&p.hp>=100)return fail('生命已满，无需投放');
+      // The signal also authenticates a chart. Never require self-inflicted damage.
+      if(i===2&&p.hp>=100&&!(s.mission?.chapter===3&&s.mission.stage===0&&
+        s.mission.objects[0].pos.distanceTo(p.pos)<6))return fail('生命已满，无需投放');
       if(!a.preview){
         a.unit=model(i);a.unit.userData.yaw.rotation.y=0;scene.add(a.unit);a.preview=true;preview(a);
         notice('调整朝向 · U 确认 / Esc 取消');status();return false
@@ -158,8 +160,9 @@ const abilityKit=(()=>{
     const failed=s.raid&&!s.raid.practice&&!manifest.checkpoint(G.safe);
     notice(operators[i][2]+(i===7?' · '+a.distance+' 米':i===4?' · 3 秒后落弹':'')+' · 余 '+a.left+' 次'+(failed?' · 检查点未保存':''));Sound.cue('ping');return true
   }
-  function damage(amount){
+  function damage(amount,hostile=false){
     const a=s.skill;if(!a?.box)return;
+    if(hostile&&amount>0)sortie.act('shield');
     a.box.hp-=amount;
     if(a.box.hp<=0){Sound.cue('crack');splinters(a.point,steel,16,4);clear()}
   }
@@ -169,7 +172,7 @@ const abilityKit=(()=>{
     if(s.lab){
       e.hp=max(0,e.hp-power);pointText(e.pos,power,'#72e9ff');
       if(!e.hp){e.up=s.time+1;e.model.visible=false;e.hidden=true}
-    }else strike(e,power,false,true)
+    }else{sortie.act('strike',e);strike(e,power,false,true)}
   }
   function update(dt){
     const a=s.skill;if(!a)return;
@@ -178,7 +181,7 @@ const abilityKit=(()=>{
     a.cd=max(0,a.cd-dt);
     if(a.rush>0){
       if(!p.ground||!step(a,min(dt,a.rush)*14,true))a.rush=0;
-      else a.rush=max(0,a.rush-dt)
+      else{sortie.act('step');a.rush=max(0,a.rush-dt)}
     }
     if(a.preview)preview(a);
     if(a.life>0){
@@ -189,18 +192,21 @@ const abilityKit=(()=>{
         if(a.delay<=0){
           a.delay=.23;
           for(const e of enemies)if(!e.hidden&&e.pos.distanceTo(a.unit.position)<39&&!jammed(e.pos)&&!s.marked&&clearLine(a.unit.position,e.pos)){
-            trackContact(e,true);e.intel.device=a.run;a.seen=s.time;a.mark=e.pos.clone()
+            sortie.act('scan',e);trackContact(e,true);e.intel.device=a.run;a.seen=s.time;a.mark=e.pos.clone()
           }
         }
       }
       if(i===2&&p.hp<100&&a.delay<=0&&a.point.distanceTo(p.pos)<3.3&&clearLine(a.point.clone().add(new V(0,.53,0)),p.eye)){
-        p.hp=min(100,p.hp+4);a.delay=.6;p.heal=.22;Sound.cue('heal')
+        sortie.act('heal');p.hp=min(100,p.hp+4);a.delay=.6;p.heal=.22;Sound.cue('heal')
       }
       if(i===4&&!a.life){
         const blast=a.point.clone().add(new V(0,.98,0));nova(blast,0xff5a14,6,.64);splinters(blast,warm,32,12);Sound.cue('burst');
         trail(blast.clone().add(new V(0,42,0)),blast,0xff8247,.23,.26);
         for(const e of enemies.slice())if(e.pos.distanceTo(blast)<6&&outdoors(e.pos)&&clearLine(blast,e.pos))attack(a,e,148);
-        if(p.eye.distanceTo(blast)<6&&outdoors(p.pos)&&lineOfFire(blast,p.eye)&&!s.lab)hurt(72,blast,'爆炸')
+        if(p.eye.distanceTo(blast)<6&&outdoors(p.pos)&&lineOfFire(blast,p.eye)&&!s.lab){
+          const hp=p.hp;hurt(72,blast,'爆炸');
+          if(p.hp<hp)sortie.act('blastHurt')
+        }
       }
       if(i===6&&a.delay<=0&&a.ammo){
         const from=a.point.clone().add(new V(0,.77,0));

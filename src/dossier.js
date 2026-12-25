@@ -1,7 +1,7 @@
 // The same cards are used at the base, at debrief and in history.
 const dossier=(()=>{
   const db=()=>manifest.data,book=()=>db().book,txt=escapeText;
-  const nav=['概览','主线','每日','成就','军械','干员','战报','存档'];
+  const nav=['概览','主线','每日','成就','军械','干员','战报','存档','赛季'];
   const actionBtn=(k,text,hot=false)=>'<button data-do="d7:'+k+'" class="d7b'+(hot?' live':'')+'">'+text+'</button>';
   const bar=(v,n)=>'<div class="d7bar"><i style="width:'+clamp(v/n)*100+'%"></i></div>';
   const tile=(tag,title,body,style='')=>'<article class="filetile '+style+'"><small>'+tag+'</small><h3>'+title+'</h3>'+body+'</article>';
@@ -47,13 +47,13 @@ const dossier=(()=>{
   }
   function nextStep(b){
     const n=b.track||b.story+1;
-    if(n>6)return tile('云港结局　/　06','航道重开','<p>失联机组的记录已发回塔台，救援船队正沿银线进入港区。你可以重返任一现场。</p>'+actionBtn('tab:1','回顾档案'));
+    if(n>6)return tile('云港结局　/　06','航道重开','<p>失联机组的记录已发回塔台，救援船队正沿银线进入港区。你可以重返任一现场。</p>'+actionBtn('tab:1','回顾档案')+watchroom.encore(b));
     const q=career.stories[n-1];
     return tile('下一步　/　0'+n,q[0],'<p>'+q[1]+'</p>'+actionBtn('tab:1','任务简报')+actionBtn('start:'+n,'整备出发　›',true),'prime')
   }
   function overview(d,b){
     const v=info(b),g=b.gear;
-    return nextStep(b)+tile('行动档案　/　'+v.label,'Lv.'+v.level+'　'+(txt(g.title)||operators[d.operator][0]),bar(v.progress,1)+'<p>'+v.next+'</p>'+
+    return watchroom.overview(b)+nextStep(b)+tile('行动档案　/　'+v.label,'Lv.'+v.level+'　'+(txt(g.title)||operators[d.operator][0]),bar(v.progress,1)+'<p>'+v.next+'</p>'+
       (v.level>=2?toggle('frame','档案边框',g.frame):'')+(v.level>=3?actionBtn('challenge','挑战航线 · '+(b.challenge?'已开启':'开启'),b.challenge)+'<p>正式撤离 · 180 秒内搜三个不同箱并撤离，解锁「疾风」称号</p>':'')+(b.awards.sprint?toggle('sprint','疾风',g.title==='疾风'):'')+
       '<details><summary>等级表与称号</summary>'+Array.from({length:29},(_,i)=>'<p>Lv.'+(i+2)+' · '+career.threshold(i+2)+' XP　'+career.next(i+2)+
         ([10,20,30].includes(i+2)&&v.level>=i+2?toggle('title:'+(i+2),career.next(i+2).split(' ')[0],g.title===career.next(i+2).split(' ')[0]):'')+'</p>').join('')+'</details>')+
@@ -76,6 +76,7 @@ const dossier=(()=>{
         '<p>奖励　'+xp+' XP　·　'+reward+'</p>'+
         (done?trophy?award(id,b,reward,n===6?'title':'badge'):grant(id,b,reward):'')+
         (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,n===6?'进入经典战术 · 五波':'整备出发　›',live):'')+
+        (n<=b.story+1?watchroom.related(b,n):'')+
         (done&&n===6?btn('silver:tracks','静默十二秒 · 对照双轨记录'):''),'evidence '+(chapter===n?'current ':'')+(live?'prime':''))
     }).join('')+tile('加密频道　/　'+sec.docs.length+' 份','潮线之下','<p>商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。</p><p>保险库 '+(sec.vault?'已发现':'未知')+'　文件 '+(sec.docs.join(' / ')||'—')+'　实验室 '+(sec.lab?'已归档':'未知')+'</p>')
   }
@@ -120,7 +121,7 @@ const dossier=(()=>{
         [['voice','语音',2],['pose','检视',3],['mark','臂章',5]].map(([k,n,l])=>
           v>=l||k==='pose'&&career.level(b.xp)>=5||k==='voice'&&b.claims.c3?
           (k==='voice'?actionBtn('listen:'+i,'试听'):'')+toggle(k+':'+i,n,b.gear[k].includes(i)):'<em>Lv.'+l+' '+n+'</em>').join('')+
-          actionBtn('agent:'+i,'选择并近看'),i===d.operator?'prime':'')
+          watchroom.crew(b,i)+actionBtn('agent:'+i,'选择并近看'),i===d.operator?'prime':'')
     }).join('')
   }
   function paths(r){
@@ -140,7 +141,7 @@ const dossier=(()=>{
     const use=Object.entries(r.guns).map(([k,a])=>'<p>'+guns[career.weapons.indexOf(k)].name+'　'+round(100*a.shots/max(1,r.shots))+'% 射击　'+a.kills+' 淘汰　+'+(a.xp||0)+' 熟练</p>').join('');
     const grade=r.excluded?'':r.xp>=280?'S':r.xp>=180?'A':r.xp>=100?'B':'C';
     const income=r.mode==='raid'?'<p>物资 '+signed(r.net)+'　钱包 '+signed(r.walletChange)+'（含保费 '+r.fee+'）　综合 '+signed(r.total)+'</p>'+(r.ledger?.old!=null?'<p>旧装备 '+r.ledger.old+' · 新物 '+r.ledger.found+' · 委托 '+r.ledger.bonus+' · 消耗折损 '+r.ledger.spent+' · 遗失 '+r.ledger.lost+' · 借用收回 '+r.ledger.loan+'</p>':''):'';
-    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+silverline.report(r,true)+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
+    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+silverline.report(r,true)+watchroom.news(r,true)+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
       '<p>结算前后 XP　'+r.beforeXP+' → '+r.afterXP+'</p>'+
       (r.mode==='team'?'<p>评级 '+signed(r.ratingChange)+' · 胜 +20 / 平 +5 / 负 −5</p>':'')+
       (r.mode==='classic'&&r.result!=='中断放弃'?'<p>'+(r.tactical?'战术':'街机')+' · '+dims[r.difficulty]+' · '+r.waves+' 波</p>':'')+
@@ -166,19 +167,20 @@ const dossier=(()=>{
   }
   function render(keep=false){
     const d=db(),b=book(),prizes=career.prizes(b).length,prev=keep?$('.paper7')?.scrollTop||0:0;
-    const body=[()=>overview(d,b),()=>stories(b),()=>daily(b),()=>feats(b),()=>armory(b),()=>crew(d,b),()=>history(b),()=>storage(d,b)][tab]();
+    const body=[()=>overview(d,b),()=>stories(b),()=>daily(b),()=>feats(b),()=>armory(b),()=>crew(d,b),()=>history(b),()=>storage(d,b),()=>watchroom.render(d)][tab]();
     sheet('archive','', '<section class="files7" data-tab="'+tab+'"><header>'+badge(b.gear.badge)+'<div><small>SKYBREAK　/　0VERSION_NUMBER</small><strong>云港档案</strong></div><span>Lv.'+career.level(b.xp)+'　'+b.xp+' XP　◈ '+money(d.coins)+'</span>'+actionBtn('close','返回基地 ×')+'</header>'+
-      '<nav>'+nav.map((name,i)=>actionBtn('tab:'+i,name,i===tab)).join('')+'</nav><div class="paper7">'+body+'</div>'+
+      '<nav>'+[0,8,1,5,3,4,2,6,7].map(i=>actionBtn('tab:'+i,nav[i],i===tab)).join('')+'</nav><div class="paper7">'+body+'</div>'+
       (confirm?'<div class="filequote">'+tile('确认购买',confirm.label,'<p>'+txt(confirm.lines.join(' · '))+'</p>'+actionBtn('cancel','取消')+actionBtn('buy','支付 '+(-confirm.delta),true))+'</div>':'')+
       '<footer><span>'+txt(note||(career.day()<b.daily.key?'本地时间回拨 · 已冻结新日刷新':manifest.status()))+'</span>'+actionBtn('claim:all',prizes?'全部领取　'+prizes:'暂无可领奖励',prizes>0)+'</footer></section>');
     $('.files7 [data-do="d7:claim:all"]').disabled=!prizes;
     $('.paper7').scrollTop=prev;
+    if(tab===8)watchroom.bind();
     if(confirm){for(const n of $$('.files7>:not(.filequote)'))n.inert=true;$('.filequote button').focus()}
   }
   async function open(page=0){
     chapter=0;tab=page;note='';detail=0;confirm=null;clearAsk=false;
     if(!await manifest.refresh())note='只读 · '+(manifest.blocked?manifest.status():'其他窗口占用，请刷新');
-    render()
+    watchroom.reset(book());render()
   }
   function close(){if(confirm){confirm=null;render(true);return}home()}
   function retry(){finishPanel('写入失败 · 结算待重试','<p>保留原收据，请释放空间后重试。</p>'+actionBtn('retry','重试结算',true))}
@@ -192,7 +194,8 @@ const dossier=(()=>{
   function nameOf(id){return id[0]==='c'?career.stories[+id[1]-1]?.[3]:career.feats.find(v=>'a-'+v[0]===id)?.[6]}
   function mutate(d,k,x,y){
     const b=d.book,g=b.gear,i=+x;
-    if(k==='claim')career.claim(d,x);
+    if(k==='watch'||k==='equipWatch')watchroom.update(d,k,i);
+    else if(k==='claim')career.claim(d,x);
     else if(k==='track'||k==='start'){
       if(!career.stories[i-1]||i>b.story+1)throw Error('前章尚未交付');
       b.track=k==='track'&&b.track===i?0:i
@@ -234,9 +237,15 @@ const dossier=(()=>{
         await open(k==='read'?6:n);
         if(k==='read'){detail=n;render()}return
       }
+      if(k==='readNote'){
+        if(state!=='menu')home();
+        await open(8);watchroom.route('journal',n,book());render();return
+      }
+      if(k==='brief'){chapter=n;tab=1;return render()}
+      if(watchroom.route(k,n,book())){tab=8;render();return}
       if(k==='close')return close();
       if(k==='chapter'){chapter=n;render();$('.storyPages .live')?.focus();return}
-      if(k==='tab'){tab=n;detail=0;clearAsk=false;return render()}
+      if(k==='tab'){tab=n;if(n===8)watchroom.reset(book());detail=0;clearAsk=false;return render()}
       if(k==='refresh')return open(tab);
       if(k==='listen')return Sound.speak(n+9);
       if(k==='preview'){home();return locker.resume({id:gun,cfg:bench.read(gun),socket:'sight'})}
@@ -260,6 +269,7 @@ const dossier=(()=>{
       else{
         const rev=db().rev;
         await manifest.update(rev,d=>mutate(d,k,x,y));
+        if(k==='equipWatch')return launch('raid');
         if(k==='plan')Object.assign(bench.data,structuredClone(db().workshop));
         if(k==='agent'){home();$('[data-base=roles]').click();$('[data-base=portrait]').click();return}
         if(k==='start'){if(n===6){pref.tactical=true;drop=0}return launch(n===6?'classic':'raid')}

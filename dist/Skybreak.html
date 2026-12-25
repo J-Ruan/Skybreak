@@ -2125,6 +2125,80 @@ body:not([data-station]) #modal[open]:is([data-screen=depot],[data-screen=outfit
 .trackText time{font:700 13px monospace;color:#ffbd7c}
 .arrival{display:flex;gap:6px;margin:0 0 14px}.arrival i{flex:1;height:4px;border-radius:2px;background:#7dffe1;box-shadow:0 0 11px #42ede596}
 
+/* Season 01 shares the existing archive shell and its single scroll region. */
+#modal .files7 .seasonEntry,#modal .watchStage{
+  position:relative;overflow:hidden;color:#f4fbff;text-align:left;
+  border:1px solid #61d9ce57;border-radius:16px;background:linear-gradient(112deg,#133e4e,#0c2335)
+}
+#modal .files7 .seasonEntry{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  grid-column:1/-1;padding:16px 22px;margin:0;width:100%;font-weight:700;
+  background:linear-gradient(117deg,#135563c9,#112536de),repeating-linear-gradient(62deg,#74eaef38 1px,transparent 2px 16px)
+}
+#modal .seasonEntry b{font-size:1.28em;color:#98fff0}
+#modal .seasonEntry span:last-child{color:#ffce87}
+#modal .files7[data-tab="8"] .paper7{display:block;padding:1.4em 2.5vw;background:linear-gradient(114deg,#071928ed,#0d2939ed)}
+.watchRoom{max-width:1340px;margin:auto}
+.seasonBoard,.cabinet{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+#modal .watchStage{display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;padding:20px 24px;min-height:182px}
+.watchStage img,.watchStage:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.watchStage:after{content:"";z-index:-1;background:linear-gradient(0deg,#051729ea,transparent 86%),linear-gradient(90deg,#032035cb,transparent)}
+#modal .watchRoom small{display:block;color:#a2ffef;font-size:13px;font-weight:700;letter-spacing:1.5px}
+#modal .watchStage h2{font:950 clamp(29px,3.15vw,58px)/1.3 system-ui;letter-spacing:.06em;margin:7px 0 20px;color:white;text-shadow:0 3px 14px #001327}
+.actSteps,.indexHead{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#modal .watchRoom .d7b{display:inline-flex;width:auto;align-items:center;justify-content:center;min-height:38px;font-size:14px;padding:7px 14px;margin:3px;border:1px solid #7fbfd643;border-radius:10px;background:#143347e6;color:#e7f7ff}
+#modal .watchRoom .d7b:hover{border-color:#b3fff3}
+#modal .watchRoom .d7b.live{color:#9cffee;background:#174953;border-color:#90f9e9aa}
+#modal .watchRoom .actSteps .d7b{flex:1;min-width:0;background:#071827dc;margin:0;padding-inline:4px}
+#modal .watchRoom .actSteps .live{background:#a3ffef;color:#062533;border-color:transparent}
+.actText,.reading article{background:linear-gradient(130deg,#15394ec2,#091f2ee8);padding:19px 22px;border:1px solid #84bdcf42;border-radius:16px;min-width:0}
+#modal .watchRoom p{font-size:clamp(15px,1.08vw,21px);color:#d7ebf2;line-height:1.66;margin:10px 0}
+#modal .watchRoom .btn{display:inline-block;width:auto;min-height:40px;font-size:15px;padding:7px 15px;border-radius:9px}
+#modal .watchRoom .lampChart{display:block;width:100%;height:auto;max-height:155px;border-radius:9px;background:repeating-linear-gradient(0deg,#7fe4eb18 0 1px,transparent 1px 14px),#061621}
+.indexHead{margin:19px 0 12px;flex-wrap:wrap}
+#modal .watchRoom h3{font-size:clamp(19px,1.55vw,28px);margin:4px 0;color:#f3fbff}
+.cabinet{grid-template-columns:minmax(290px,35%) 1fr;align-items:start}
+.leafList{position:relative;display:grid;gap:6px;max-height:clamp(238px,41vh,550px);overflow:auto;scrollbar-width:thin}
+#modal .watchRoom .leafList button{display:grid;grid-template-columns:auto 1fr auto;text-align:left;margin:0;gap:14px;padding:9px 15px;min-height:45px}
+.leafList span{font:13px Russo,system-ui;color:#a1bcc9}
+.leafList em,.earned{font-size:13px;color:#ffd18b;font-style:normal}
+.reading{display:grid;gap:12px}
+.reading.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modal .watchRoom .fine{font-size:14px;color:#abc6d4}
+#modal .reading h3{margin:10px 0}
+#modal .reading .journalText{font-size:clamp(17px,1.45vw,23px);font-family:serif;line-height:1.85;color:#ffdeb0}
+#modal .watchRoom [data-do^="d7:equipWatch"],#modal .watchRoom .actText [data-do^="d7:brief"]{background:#ffb66b;color:#261505}
+.watchMedal{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
+#modal .insignia{flex:none;height:28px;width:28px;stroke:currentColor;stroke-width:3;fill:none}
+#modal .watchMedal svg{height:35px;width:35px;padding:4px;border-radius:50%;background:#081b2e;color:#ffd392;border:1px solid #ffc47e88}
+#modal .watchNews{padding:10px 14px;border:1px solid #74e0c34f;background:#0b3041bf;color:#9fffe8;border-radius:12px;font-size:15px;margin:10px 0;line-height:1.6}
+#modal .watchNews .btn{display:inline-block;margin:6px 0 0 10px;width:auto;font-size:14px;padding:6px 10px;color:white}
+@media(max-width:950px){
+ #modal .files7 nav{display:flex;overflow-x:auto;gap:3px}
+ #modal .files7 nav .d7b{padding:6px 11px;font-size:14px;min-width:max-content}
+ .seasonBoard,.cabinet{grid-template-columns:1fr}
+ #modal .watchStage{padding:16px}
+ .leafList{grid-template-columns:repeat(2,minmax(0,1fr));max-height:200px}
+ #modal .watchRoom .leafList button{padding:7px;gap:6px}
+ .indexHead{margin-top:12px}
+}
+@media(max-width:590px){
+ #modal .files7 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:3px}
+ #modal .files7 nav .d7b{font-size:13px;min-height:30px;padding:3px;margin:0}
+ #modal .watchRoom .actSteps .d7b{font-size:12px;white-space:normal;line-height:1.45}
+ .actText,.reading article,#modal .files7 .seasonEntry{padding:14px}
+ #modal .watchRoom .leafList button{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px 8px;font-size:13px}
+ .leafList em{font-size:12px}
+ .leafList{max-height:165px}
+ #modal .watchRoom .d7b{padding:6px 10px;font-size:13px}
+ #modal .watchRoom .reading .d7b{white-space:normal}
+ .reading.pair{gap:6px}
+ .reading.pair article{padding:10px}
+ #modal .pair .watchMedal{display:grid;font-size:16px;gap:5px}
+ #modal .watchRoom .pair p{font-size:14px}
+ #modal .files7 .seasonEntry{display:grid}
+}
+
 </style>
 </head>
 <body>
@@ -16539,7 +16613,7 @@ function opponents(dt){
       const h=materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length());
       if(h)portDamage.impact(h.wall,a.damage,a.pos.clone().addScaledVector(a.vel,impact/a.vel.length()),'enemy')
     }
-    if(blocked&&s.skill?.box&&materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length())?.wall===s.skill.box)abilityKit.damage(a.damage);
+    if(blocked&&s.skill?.box&&materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length())?.wall===s.skill.box)abilityKit.damage(a.damage,true);
     a.pos.addScaledVector(a.vel,blocked?impact/a.vel.length():dt);
     const upper=a.pos.y>p.pos.y+p.height*.56;
     const offset=upper?p.eye:p.pos,d=range(a.pos,offset);
@@ -18749,12 +18823,19 @@ const career=(()=>{
         b.ranked[win?'wins':draw?'draw':'loss']++;
         d.team={result:r.result,score:r.score,kills:r.kills,deaths:r.deaths,assists:r.assists}
       }
+      if(r.mode==='raid'&&r.success&&r.specialty&&!b.journals?.includes(r.operator)){
+        (b.journals||=[]).push(r.operator);
+        if(b.watch===r.operator)delete b.watch;
+        r.newJournal=true;r.changes.push('解锁干员手记 · '+operators[r.operator][0])
+      }
       if(r.observed&&r.chapter>=2&&r.chapter<=6&&!b.fieldNotes?.includes(r.chapter)){
         (b.fieldNotes||=[]).push(r.chapter);
         if(r.chapter>b.story)r.changes.push('现场速记 · '+stories[r.chapter-1][0])
       }
       if(r.storyDone&&r.chapter===b.story+1){
-        b.story++;b.track=0;r.changes.push('交付 '+stories[b.story-1][0]+' · 声望 +1 · '+(stories[b.story]?'开放 '+stories[b.story][0]:'云港已收复'))
+        b.story++;b.track=0;
+        if(b.story%2===0)r.actUnlocked=b.story/2;
+        r.changes.push('交付 '+stories[b.story-1][0]+' · 声望 +1 · '+(stories[b.story]?'开放 '+stories[b.story][0]:'云港已收复'))
       }
       const a=b.daily;
       if(a.key===r.day)for(const o of a.items){
@@ -18873,6 +18954,9 @@ const archive=(()=>{
     ok(b.hxSeen===undefined||typeof b.hxSeen==='boolean','book.hxSeen');
     ok(b.fieldNotes===undefined||Array.isArray(b.fieldNotes)&&b.fieldNotes.length<=5&&
       new Set(b.fieldNotes).size===b.fieldNotes.length&&b.fieldNotes.every(n=>int(n,min(6,b.story+1))&&n>=2),'book.fieldNotes');
+    ok(b.journals===undefined||Array.isArray(b.journals)&&b.journals.length<=8&&
+      new Set(b.journals).size===b.journals.length&&b.journals.every(n=>int(n,7)),'book.journals');
+    ok(b.watch===undefined||int(b.watch,7)&&!b.journals?.includes(b.watch),'book.watch');
     ok(b.crew?.length===8&&b.crew.every(o=>int(o.xp,600)&&int(o.wins)),'book.crew');
     ok(Object.keys(b.arms).length===15&&career.weapons.every(k=>{
       const a=b.arms[k];return a&&int(a.xp,900)&&int(a.kills)&&Number.isFinite(a.damage)&&a.damage>=0
@@ -18923,6 +19007,11 @@ const archive=(()=>{
     for(const r of b.reports){
       const tag='book.reports.'+r.serial;
       ok(typeof r.id==='string'&&int(r.time,9e15)&&int(r.operator,7)&&['阵亡','撤离成功','超时','胜利','战败','平局','放弃','中断放弃'].includes(r.result),tag);
+      ok(r.actUnlocked===undefined||[1,2,3].includes(r.actUnlocked)&&r.storyDone&&
+        r.chapter===r.actUnlocked*2&&b.story>=r.chapter,tag+'.actUnlocked');
+      ok([r.specialty,r.skillMet,r.newJournal].every(x=>x===undefined||typeof x==='boolean')&&
+        (!r.newJournal||r.specialty)&&(!r.specialty||r.mode==='raid'&&r.skillMet&&r.success&&
+        !r.excluded&&b.journals?.includes(r.operator)),tag+'.specialty');
       ok(r.observed===undefined||typeof r.observed==='boolean',tag+'.observed');
       ok(r.storyStop===undefined||['cart','escort','item','radio','boss','order'].includes(r.storyStop),tag+'.storyStop');
       if(expedition(r.mode)&&r.result!=='中断放弃'){
@@ -18982,12 +19071,51 @@ const archive=(()=>{
 // render state and the rolling list of trades. Every finalizer freezes a copy.
 const sortie=(()=>{
   const failure=new Set(['放弃','中断放弃']);
+  // These facts die with the deployment. No scene object is serialized.
+  let field=null;
+  function act(kind,target){
+    if(!field||s.freeze||field.id!==s.run?.id||s.raid?.ends||s.skill?.id!==field.who)return;
+    const f=field,a=s.skill,m=s.mission,r=s.raid;
+    if(kind==='rush')f.outside=r.pads.filter(q=>range(q.pos,p.pos)>3).map(q=>q.i);
+    if(kind==='step'){
+      const q=r.pads.find(q=>f.outside?.includes(q.i)&&!padReason(q));
+      if(q)f.arrival=q.i
+    }
+    if(kind==='scan')target.droneUntil=s.time+2.2;
+    if(kind==='scope'&&target===r.elite)target.measured=f.id;
+    if(kind==='heal')f.healed=true;
+    if(kind==='call')f.blocked=false;
+    if(kind==='shield'&&r.holding&&!padReason(r.holding))f.blocked=true;
+    if(kind==='strike'&&target.ambush===f.id&&m?.active&&m.chapter===5)f.support=true;
+    if(kind==='blastHurt')f.unsafe=true;
+    if(kind==='interact'){
+      if(f.who===1&&a.life>0&&enemies.some(e=>e.hp>0&&!e.hidden&&e.droneUntil>=s.time&&
+        e.pos.distanceTo(target.pos)<=25))f.spotted=true;
+      if(f.who===2&&target.id==='chart'&&a.life>0&&a.point.distanceTo(p.pos)<3.3&&
+        clearLine(a.point.clone().add(new V(0,.53,0)),p.eye))f.covered=true;
+      if(f.who===5&&target.id==='data'&&a.life>0)f.pulse=true
+    }
+  }
+  function ready(){
+    const f=field;if(!f||f.id!==s.run?.id||!s.raid)return false;
+    switch(f.who){
+      case 0:return f.arrival!=null&&f.arrival===(s.raid.holding||s.raid.near)?.i;
+      case 1:return !!f.spotted;
+      case 2:return !!(f.healed||f.covered);
+      case 3:return !!(f.blocked&&s.raid.holding);
+      case 4:return !!(f.support&&!f.unsafe);
+      case 5:return !!f.pulse;
+      case 6:return !!f.support;
+      case 7:return !!f.confirmed
+    }
+  }
   function init(opts){
     const b=manifest.data.book,id=s.raid?.id||uniqueId();
     const chapter=b.track===6?s.mode==='classic'&&s.tactical?6:0:s.raid&&!s.raid.practice?b.track:0;
     s.run={id,mode:s.mode,tactical:s.tactical,difficulty:s.level,operator:manifest.data.operator,chapter,
       challenge:!!s.raid&&b.challenge&&!s.raid.practice,day:max(b.daily.key,career.day()),port:{weather:[],boards:0,metres:0,damage:0,breaks:[0,0,0,0,0],sources:[0,0,0,0],kills:[0,0,0]},practice:!!(s.match?.practice||s.lab||s.raid?.practice),boxes:[],kills:0,damage:0,heads:0,
       assists:0,deaths:0,shots:0,hits:0,guns:{},chain:0,streak:0,far:0,hurt:0,death:'',waves:0,points:0,route:[],used:0,haul:0};
+    field=s.raid&&!s.run.practice?{id,who:s.run.operator}:null;
     s.freeze=null;s.nextTrace=0
   }
   function trace(kind=0,pos=p.pos){
@@ -19013,7 +19141,10 @@ const sortie=(()=>{
       r.port.kills[source==='ram'?1:source==='blast'?2:0]++;
       r.kills++;r.heads+=+!!head;r.streak=max(r.streak,++r.chain);r.far=max(r.far,round((shot?.origin||p.pos).distanceTo(e.pos)));
       if(e.type===3)r.boss=true;
-      if(e.elite)r.commander=true;
+      if(e.elite){
+        r.commander=true;
+        if(field?.who===7&&e===s.raid.elite&&e.measured===r.id)field.confirmed=true
+      }
       trace(1,e.pos);progress()
     }
   }
@@ -19052,6 +19183,12 @@ const sortie=(()=>{
     if(r.practice)r.excluded=true;
     r.port.metres=round(r.port.metres*10)/10;
     if(!s.match)missions.finish(r);
+    if(field&&r.mode==='raid'&&!r.excluded){
+      r.skillMet=ready();
+      const needsChapter=[0,0,3,0,5,2,5,4][r.operator];
+      r.specialty=!!(r.success&&r.skillMet&&s.raid.holding&&s.raid.progress>=8-1e-7&&
+        !padReason(s.raid.holding)&&(!needsChapter||r.chapter===needsChapter&&r.storyDone))
+    }
     return s.freeze=r
   }
   function interrupted(f){
@@ -19063,7 +19200,7 @@ const sortie=(()=>{
     if(!s.registered)return r;
     return manifest.complete(r)
   }
-  return {init,fire,hit,hurtBy,search,trace,receipt,interrupted,finish,progress}
+  return {init,act,ready,fire,hit,hurtBy,search,trace,receipt,interrupted,finish,progress}
 })();
 
 </script>
@@ -19607,6 +19744,7 @@ const missions=(()=>{
       default:
         if(m.vault&&issue(q.id)){m.found.push(q.id);announce('获得 '+q.name);door(m)}
     }
+    if(m.objects.includes(q)&&(m.active||m.objects.indexOf(q)<m.stage))sortie.act('interact',q);
     if(['data','signal','truck','radio'].includes(q.id))silverline.record(m);
     if(s.raid&&s.raid.navigate==='story')raidGuide()
   }
@@ -19654,7 +19792,7 @@ const missions=(()=>{
         m.stop=node.check;
         if(m.stop===3){m.passed=true;m.active=false;m.stage++;announce('接收完成 · 现在撤离');raidGuide()}
         else{
-          const e=postGuard(clearSpot(at.clone().add(new V(5,-.8,-9))),'r');e.post.copy(at);
+          const e=postGuard(clearSpot(at.clone().add(new V(5,-.8,-9))),'r');e.post.copy(at);e.ambush=s.run.id;
           announce('检查点 '+m.stop+' / 2 · 前方有人拦截')
         }
       }
@@ -20290,7 +20428,7 @@ function reception(dt){
   if(!r.holding&&input.use){
     input.use=false;
     if(why){if(q.need&&!town[q.need.id])Sound.say('blocked','exit',6);notice(why+(q.need&&!town[q.need.id]?' · M 改走 '+r.pads[0].name:''));return true}
-    r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒','wait','exit',8)
+    sortie.act('call');r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒','wait','exit',8)
   }
   if(r.holding){
     r.progress+=dt;r.cue-=dt;
@@ -20336,7 +20474,7 @@ function settleRaid(reason){
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
-  finishPanel(reason,silverline.report(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
+  finishPanel(reason,silverline.report(manifest.data.book.reports[0])+watchroom.news(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
     '<p>物资 '+signed(last.net)+' · 钱包 '+signed(last.walletChange)+'（保费 '+last.fee+'）'+(last.claims.length?' · 待返还 '+last.claims.length+' 件':'')+'</p>'+
     btn('outfit','重新整备',!s.run.chapter||s.freeze.excluded)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
     '<details class="uxReport"><summary>账单与战报</summary>'+dossier.summary(manifest.data.book.reports[0])+
@@ -21170,7 +21308,7 @@ function finishPanel(title,html){
 function pauseMode(){
   if(s.raid?.lesson)return induction.pauseMenu();
   if(s.match)return '<p>'+s.match.format.place+'　·　'+(s.match.practice?'练习':'正式')+'　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+btn('settings','设置')+btn('quit9',s.match.wide&&s.match.me.dead?'保留名次并结算':'放弃本场');
-  return '<p>'+modeList[s.mode][0]+'　/　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+
+  return (s.raid&&!s.raid.practice?watchroom.briefing(manifest.data,true):'')+'<p>'+modeList[s.mode][0]+'　/　'+clockText(s.time)+'</p>'+btn('continue','继续',true)+
     (s.raid?btn('chart','战区图 · M'):s.lab?btn('report','靶场报告')+(!s.lab.draft&&!s.lab.trial&&!s.lab.storeReturn?btn('beacon:begin','入港演练 · 引航灯'):''):btn('roster','双方战绩'))+
     btn('guide','操作指南')+btn('settings','游戏设置')+btn('restart',s.raid?'放弃并重新部署':'重新开始')+
     btn('menu',s.lab?.draft?'返回工坊':s.raid?'放弃并返回菜单':'返回菜单')
@@ -21584,7 +21722,7 @@ const depot=(()=>{
 // The same cards are used at the base, at debrief and in history.
 const dossier=(()=>{
   const db=()=>manifest.data,book=()=>db().book,txt=escapeText;
-  const nav=['概览','主线','每日','成就','军械','干员','战报','存档'];
+  const nav=['概览','主线','每日','成就','军械','干员','战报','存档','赛季'];
   const actionBtn=(k,text,hot=false)=>'<button data-do="d7:'+k+'" class="d7b'+(hot?' live':'')+'">'+text+'</button>';
   const bar=(v,n)=>'<div class="d7bar"><i style="width:'+clamp(v/n)*100+'%"></i></div>';
   const tile=(tag,title,body,style='')=>'<article class="filetile '+style+'"><small>'+tag+'</small><h3>'+title+'</h3>'+body+'</article>';
@@ -21630,13 +21768,13 @@ const dossier=(()=>{
   }
   function nextStep(b){
     const n=b.track||b.story+1;
-    if(n>6)return tile('云港结局　/　06','航道重开','<p>失联机组的记录已发回塔台，救援船队正沿银线进入港区。你可以重返任一现场。</p>'+actionBtn('tab:1','回顾档案'));
+    if(n>6)return tile('云港结局　/　06','航道重开','<p>失联机组的记录已发回塔台，救援船队正沿银线进入港区。你可以重返任一现场。</p>'+actionBtn('tab:1','回顾档案')+watchroom.encore(b));
     const q=career.stories[n-1];
     return tile('下一步　/　0'+n,q[0],'<p>'+q[1]+'</p>'+actionBtn('tab:1','任务简报')+actionBtn('start:'+n,'整备出发　›',true),'prime')
   }
   function overview(d,b){
     const v=info(b),g=b.gear;
-    return nextStep(b)+tile('行动档案　/　'+v.label,'Lv.'+v.level+'　'+(txt(g.title)||operators[d.operator][0]),bar(v.progress,1)+'<p>'+v.next+'</p>'+
+    return watchroom.overview(b)+nextStep(b)+tile('行动档案　/　'+v.label,'Lv.'+v.level+'　'+(txt(g.title)||operators[d.operator][0]),bar(v.progress,1)+'<p>'+v.next+'</p>'+
       (v.level>=2?toggle('frame','档案边框',g.frame):'')+(v.level>=3?actionBtn('challenge','挑战航线 · '+(b.challenge?'已开启':'开启'),b.challenge)+'<p>正式撤离 · 180 秒内搜三个不同箱并撤离，解锁「疾风」称号</p>':'')+(b.awards.sprint?toggle('sprint','疾风',g.title==='疾风'):'')+
       '<details><summary>等级表与称号</summary>'+Array.from({length:29},(_,i)=>'<p>Lv.'+(i+2)+' · '+career.threshold(i+2)+' XP　'+career.next(i+2)+
         ([10,20,30].includes(i+2)&&v.level>=i+2?toggle('title:'+(i+2),career.next(i+2).split(' ')[0],g.title===career.next(i+2).split(' ')[0]):'')+'</p>').join('')+'</details>')+
@@ -21659,6 +21797,7 @@ const dossier=(()=>{
         '<p>奖励　'+xp+' XP　·　'+reward+'</p>'+
         (done?trophy?award(id,b,reward,n===6?'title':'badge'):grant(id,b,reward):'')+
         (n<=b.story+1?actionBtn('track:'+n,live?'停止追踪':done?'重温':'接取追踪')+actionBtn('start:'+n,n===6?'进入经典战术 · 五波':'整备出发　›',live):'')+
+        (n<=b.story+1?watchroom.related(b,n):'')+
         (done&&n===6?btn('silver:tracks','静默十二秒 · 对照双轨记录'):''),'evidence '+(chapter===n?'current ':'')+(live?'prime':''))
     }).join('')+tile('加密频道　/　'+sec.docs.length+' 份','潮线之下','<p>商业街寄存处留有一把钥匙。刻字指向地下东端。三份不同记录将打开最后一道门。</p><p>保险库 '+(sec.vault?'已发现':'未知')+'　文件 '+(sec.docs.join(' / ')||'—')+'　实验室 '+(sec.lab?'已归档':'未知')+'</p>')
   }
@@ -21703,7 +21842,7 @@ const dossier=(()=>{
         [['voice','语音',2],['pose','检视',3],['mark','臂章',5]].map(([k,n,l])=>
           v>=l||k==='pose'&&career.level(b.xp)>=5||k==='voice'&&b.claims.c3?
           (k==='voice'?actionBtn('listen:'+i,'试听'):'')+toggle(k+':'+i,n,b.gear[k].includes(i)):'<em>Lv.'+l+' '+n+'</em>').join('')+
-          actionBtn('agent:'+i,'选择并近看'),i===d.operator?'prime':'')
+          watchroom.crew(b,i)+actionBtn('agent:'+i,'选择并近看'),i===d.operator?'prime':'')
     }).join('')
   }
   function paths(r){
@@ -21723,7 +21862,7 @@ const dossier=(()=>{
     const use=Object.entries(r.guns).map(([k,a])=>'<p>'+guns[career.weapons.indexOf(k)].name+'　'+round(100*a.shots/max(1,r.shots))+'% 射击　'+a.kills+' 淘汰　+'+(a.xp||0)+' 熟练</p>').join('');
     const grade=r.excluded?'':r.xp>=280?'S':r.xp>=180?'A':r.xp>=100?'B':'C';
     const income=r.mode==='raid'?'<p>物资 '+signed(r.net)+'　钱包 '+signed(r.walletChange)+'（含保费 '+r.fee+'）　综合 '+signed(r.total)+'</p>'+(r.ledger?.old!=null?'<p>旧装备 '+r.ledger.old+' · 新物 '+r.ledger.found+' · 委托 '+r.ledger.bonus+' · 消耗折损 '+r.ledger.spent+' · 遗失 '+r.ledger.lost+' · 借用收回 '+r.ledger.loan+'</p>':''):'';
-    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+silverline.report(r,true)+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
+    return tile('NO. '+r.serial+'　/　'+career.modes[r.mode],txt(r.result),(r.match?results9(r):'')+silverline.report(r,true)+watchroom.news(r,true)+portLog(r)+summaryText(r)+income+(grade?'<p>行动评级 '+grade+' · 按本局 XP 评定<br>S ≥ 280　A ≥ 180　B ≥ 100　其余 C</p>':'')+
       '<p>结算前后 XP　'+r.beforeXP+' → '+r.afterXP+'</p>'+
       (r.mode==='team'?'<p>评级 '+signed(r.ratingChange)+' · 胜 +20 / 平 +5 / 负 −5</p>':'')+
       (r.mode==='classic'&&r.result!=='中断放弃'?'<p>'+(r.tactical?'战术':'街机')+' · '+dims[r.difficulty]+' · '+r.waves+' 波</p>':'')+
@@ -21749,19 +21888,20 @@ const dossier=(()=>{
   }
   function render(keep=false){
     const d=db(),b=book(),prizes=career.prizes(b).length,prev=keep?$('.paper7')?.scrollTop||0:0;
-    const body=[()=>overview(d,b),()=>stories(b),()=>daily(b),()=>feats(b),()=>armory(b),()=>crew(d,b),()=>history(b),()=>storage(d,b)][tab]();
+    const body=[()=>overview(d,b),()=>stories(b),()=>daily(b),()=>feats(b),()=>armory(b),()=>crew(d,b),()=>history(b),()=>storage(d,b),()=>watchroom.render(d)][tab]();
     sheet('archive','', '<section class="files7" data-tab="'+tab+'"><header>'+badge(b.gear.badge)+'<div><small>SKYBREAK　/　09</small><strong>云港档案</strong></div><span>Lv.'+career.level(b.xp)+'　'+b.xp+' XP　◈ '+money(d.coins)+'</span>'+actionBtn('close','返回基地 ×')+'</header>'+
-      '<nav>'+nav.map((name,i)=>actionBtn('tab:'+i,name,i===tab)).join('')+'</nav><div class="paper7">'+body+'</div>'+
+      '<nav>'+[0,8,1,5,3,4,2,6,7].map(i=>actionBtn('tab:'+i,nav[i],i===tab)).join('')+'</nav><div class="paper7">'+body+'</div>'+
       (confirm?'<div class="filequote">'+tile('确认购买',confirm.label,'<p>'+txt(confirm.lines.join(' · '))+'</p>'+actionBtn('cancel','取消')+actionBtn('buy','支付 '+(-confirm.delta),true))+'</div>':'')+
       '<footer><span>'+txt(note||(career.day()<b.daily.key?'本地时间回拨 · 已冻结新日刷新':manifest.status()))+'</span>'+actionBtn('claim:all',prizes?'全部领取　'+prizes:'暂无可领奖励',prizes>0)+'</footer></section>');
     $('.files7 [data-do="d7:claim:all"]').disabled=!prizes;
     $('.paper7').scrollTop=prev;
+    if(tab===8)watchroom.bind();
     if(confirm){for(const n of $$('.files7>:not(.filequote)'))n.inert=true;$('.filequote button').focus()}
   }
   async function open(page=0){
     chapter=0;tab=page;note='';detail=0;confirm=null;clearAsk=false;
     if(!await manifest.refresh())note='只读 · '+(manifest.blocked?manifest.status():'其他窗口占用，请刷新');
-    render()
+    watchroom.reset(book());render()
   }
   function close(){if(confirm){confirm=null;render(true);return}home()}
   function retry(){finishPanel('写入失败 · 结算待重试','<p>保留原收据，请释放空间后重试。</p>'+actionBtn('retry','重试结算',true))}
@@ -21775,7 +21915,8 @@ const dossier=(()=>{
   function nameOf(id){return id[0]==='c'?career.stories[+id[1]-1]?.[3]:career.feats.find(v=>'a-'+v[0]===id)?.[6]}
   function mutate(d,k,x,y){
     const b=d.book,g=b.gear,i=+x;
-    if(k==='claim')career.claim(d,x);
+    if(k==='watch'||k==='equipWatch')watchroom.update(d,k,i);
+    else if(k==='claim')career.claim(d,x);
     else if(k==='track'||k==='start'){
       if(!career.stories[i-1]||i>b.story+1)throw Error('前章尚未交付');
       b.track=k==='track'&&b.track===i?0:i
@@ -21817,9 +21958,15 @@ const dossier=(()=>{
         await open(k==='read'?6:n);
         if(k==='read'){detail=n;render()}return
       }
+      if(k==='readNote'){
+        if(state!=='menu')home();
+        await open(8);watchroom.route('journal',n,book());render();return
+      }
+      if(k==='brief'){chapter=n;tab=1;return render()}
+      if(watchroom.route(k,n,book())){tab=8;render();return}
       if(k==='close')return close();
       if(k==='chapter'){chapter=n;render();$('.storyPages .live')?.focus();return}
-      if(k==='tab'){tab=n;detail=0;clearAsk=false;return render()}
+      if(k==='tab'){tab=n;if(n===8)watchroom.reset(book());detail=0;clearAsk=false;return render()}
       if(k==='refresh')return open(tab);
       if(k==='listen')return Sound.speak(n+9);
       if(k==='preview'){home();return locker.resume({id:gun,cfg:bench.read(gun),socket:'sight'})}
@@ -21843,6 +21990,7 @@ const dossier=(()=>{
       else{
         const rev=db().rev;
         await manifest.update(rev,d=>mutate(d,k,x,y));
+        if(k==='equipWatch')return launch('raid');
         if(k==='plan')Object.assign(bench.data,structuredClone(db().workshop));
         if(k==='agent'){home();$('[data-base=roles]').click();$('[data-base=portrait]').click();return}
         if(k==='start'){if(n===6){pref.tactical=true;drop=0}return launch(n===6?'classic':'raid')}
@@ -22963,7 +23111,7 @@ function quayBackdrop(){
   const map=new T.Texture(photo);
   map.generateMipmaps=true;map.needsUpdate=true;
   const u={
-    photo:{value:map},clock:{value:0},crop:{value:new T.Vector4()},
+    homecoming:{value:false},photo:{value:map},clock:{value:0},crop:{value:new T.Vector4()},
     focus:{value:0},mirror:{value:null},polish:{value:false},shift:{value:0}
   };
   const plane=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
@@ -22974,7 +23122,7 @@ function quayBackdrop(){
       varying vec2 st;
       uniform sampler2D photo,mirror;
       uniform float clock,focus,shift;
-      uniform bool polish;
+      uniform bool polish,homecoming;
       uniform vec4 crop;
       float light(vec2 delta,vec2 falloff){
         vec2 d=delta*falloff;
@@ -23037,6 +23185,23 @@ function quayBackdrop(){
         c+=sky*(.38*mist+.26*vapor-.29)*vec3(.18,.19,.22)*clear;
         c+=sea*(river*.18+crest*.17+swell*.12)*(.4+warmth)*vec3(.65,.48,.29)*clear;
         c+=sea*pow(max(0.,river*crest),4.)*(warmth+.14)*vec3(.51,.34,.16)*clear;
+        // A three-boat convoy in the channel, with broken reflections in the swell.
+        if(homecoming && sea>.0){
+          for(int i=0;i<3;i++){
+            float k=float(i);
+            float leg=fract(t*.009+.37+k*.185);
+            vec2 d=vec2(x-(.307+.378*leg),y-(.469-.006*k));
+            float f=smoothstep(.0,.12,leg)*(1.-smoothstep(.88,1.,leg))*clear;
+            float hull=(1.-smoothstep(.010,.012,abs(d.x)))*(1.-smoothstep(.001,.003,abs(d.y)));
+            float bridge=(1.-smoothstep(.003,.004,abs(d.x+.002)))*(1.-smoothstep(.002,.003,abs(d.y-.003)));
+            c=mix(c,vec3(.06,.115,.159),max(bridge,hull)*f);
+            float glow=light(d-vec2(-.002,.006),vec2(690.,410.));
+            float beam=light(d-vec2(.008,.002),vec2(870.,440.));
+            float trail=light(vec2(d.x+.0017*river,d.y+.008),vec2(330.,80.))*(1.-smoothstep(-.003,.0,d.y));
+            c+=f*(vec3(1.,.73,.32)*(glow*1.8+trail*(.42+.28*crest))+
+              vec3(.25,1.,.83)*beam*1.6);
+          }
+        }
         float gust=.68+.26*sin(t*.59);
         float wet=opening*(1.-smoothstep(.72,.85,y))*(1.-smoothstep(.612,.68,y)*(1.-smoothstep(.23,.36,x)));
         if(wet>.0)c+=vec3(.57,.75,.9)*wet*clear*gust*(.42*shower(uv,t)+.22*shower(uv*1.52,t*1.33));
@@ -23067,7 +23232,7 @@ function quayBackdrop(){
     const scale=1.024+.138*close;
     const w=min(1,aspect)/scale,h=min(1,1/aspect)/scale;
     u.crop.value.set(w,h,(1-w)*(W/H<.9?.414:.16)+pan,(1-h)*.54-.026*close);
-    u.clock.value=still?0:t;
+    u.clock.value=still?0:t;u.homecoming.value=manifest.data.book.story===6;
     u.shift.value=shift;
     u.focus.value=close
   }}
@@ -23369,7 +23534,7 @@ const abilityKit=(()=>{
     if(i===0){
       a.dir=facing();
       if(!p.ground||p.stamina<28||p.stance!=='stand'||!step(a,.13,false))return fail('需站在平地、前方畅通且体力 ≥ 28');
-      spendStamina(28);a.rush=.31;movementNoise(19);Sound.cue('dash')
+      sortie.act('rush');spendStamina(28);a.rush=.31;movementNoise(19);Sound.cue('dash')
     }else if(i===1){
       const spot=p.eye.clone();spot.y+=1.72;
       if(ceiling(p.pos,.37)<spot.y+.22||!lineOfFire(p.eye,spot))return fail('上方净空不足');
@@ -23379,9 +23544,11 @@ const abilityKit=(()=>{
       s.marked=0;a.life=13;nova(p.pos,0x96abff,3,.62)
     }else if(i===7){
       const e=aim();if(!e)return fail('未瞄准可见目标');
-      trackContact(e,true);a.mark=e.pos.clone();a.life=7;a.distance=round(a.mark.distanceTo(p.eye))
+      sortie.act('scope',e);trackContact(e,true);a.mark=e.pos.clone();a.life=7;a.distance=round(a.mark.distanceTo(p.eye))
     }else{
-      if(i===2&&p.hp>=100)return fail('生命已满，无需投放');
+      // The signal also authenticates a chart. Never require self-inflicted damage.
+      if(i===2&&p.hp>=100&&!(s.mission?.chapter===3&&s.mission.stage===0&&
+        s.mission.objects[0].pos.distanceTo(p.pos)<6))return fail('生命已满，无需投放');
       if(!a.preview){
         a.unit=model(i);a.unit.userData.yaw.rotation.y=0;scene.add(a.unit);a.preview=true;preview(a);
         notice('调整朝向 · U 确认 / Esc 取消');status();return false
@@ -23399,8 +23566,9 @@ const abilityKit=(()=>{
     const failed=s.raid&&!s.raid.practice&&!manifest.checkpoint(G.safe);
     notice(operators[i][2]+(i===7?' · '+a.distance+' 米':i===4?' · 3 秒后落弹':'')+' · 余 '+a.left+' 次'+(failed?' · 检查点未保存':''));Sound.cue('ping');return true
   }
-  function damage(amount){
+  function damage(amount,hostile=false){
     const a=s.skill;if(!a?.box)return;
+    if(hostile&&amount>0)sortie.act('shield');
     a.box.hp-=amount;
     if(a.box.hp<=0){Sound.cue('crack');splinters(a.point,steel,16,4);clear()}
   }
@@ -23410,7 +23578,7 @@ const abilityKit=(()=>{
     if(s.lab){
       e.hp=max(0,e.hp-power);pointText(e.pos,power,'#72e9ff');
       if(!e.hp){e.up=s.time+1;e.model.visible=false;e.hidden=true}
-    }else strike(e,power,false,true)
+    }else{sortie.act('strike',e);strike(e,power,false,true)}
   }
   function update(dt){
     const a=s.skill;if(!a)return;
@@ -23419,7 +23587,7 @@ const abilityKit=(()=>{
     a.cd=max(0,a.cd-dt);
     if(a.rush>0){
       if(!p.ground||!step(a,min(dt,a.rush)*14,true))a.rush=0;
-      else a.rush=max(0,a.rush-dt)
+      else{sortie.act('step');a.rush=max(0,a.rush-dt)}
     }
     if(a.preview)preview(a);
     if(a.life>0){
@@ -23430,18 +23598,21 @@ const abilityKit=(()=>{
         if(a.delay<=0){
           a.delay=.23;
           for(const e of enemies)if(!e.hidden&&e.pos.distanceTo(a.unit.position)<39&&!jammed(e.pos)&&!s.marked&&clearLine(a.unit.position,e.pos)){
-            trackContact(e,true);e.intel.device=a.run;a.seen=s.time;a.mark=e.pos.clone()
+            sortie.act('scan',e);trackContact(e,true);e.intel.device=a.run;a.seen=s.time;a.mark=e.pos.clone()
           }
         }
       }
       if(i===2&&p.hp<100&&a.delay<=0&&a.point.distanceTo(p.pos)<3.3&&clearLine(a.point.clone().add(new V(0,.53,0)),p.eye)){
-        p.hp=min(100,p.hp+4);a.delay=.6;p.heal=.22;Sound.cue('heal')
+        sortie.act('heal');p.hp=min(100,p.hp+4);a.delay=.6;p.heal=.22;Sound.cue('heal')
       }
       if(i===4&&!a.life){
         const blast=a.point.clone().add(new V(0,.98,0));nova(blast,0xff5a14,6,.64);splinters(blast,warm,32,12);Sound.cue('burst');
         trail(blast.clone().add(new V(0,42,0)),blast,0xff8247,.23,.26);
         for(const e of enemies.slice())if(e.pos.distanceTo(blast)<6&&outdoors(e.pos)&&clearLine(blast,e.pos))attack(a,e,148);
-        if(p.eye.distanceTo(blast)<6&&outdoors(p.pos)&&lineOfFire(blast,p.eye)&&!s.lab)hurt(72,blast,'爆炸')
+        if(p.eye.distanceTo(blast)<6&&outdoors(p.pos)&&lineOfFire(blast,p.eye)&&!s.lab){
+          const hp=p.hp;hurt(72,blast,'爆炸');
+          if(p.hp<hp)sortie.act('blastHurt')
+        }
       }
       if(i===6&&a.delay<=0&&a.ammo){
         const from=a.point.clone().add(new V(0,.77,0));
@@ -28143,6 +28314,7 @@ const dispatchUI=(()=>{
       '<details class="uxGear"><summary>'+itemPicture('w'+i)+'<span>'+name+'<small>'+(w?'自有主枪 · 另借备用枪及 K9':'免费借用 · 离场归还')+'</small></span></summary>'+planDetails7(items)+'</details>'+
       part('<span>自带物资<small>'+(items.length?items.map(o=>line(o,d)).join('、'):'只用免费装备')+'</small></span><b>调整 〉</b>','adjustLoad','uxLoad')+
       (practice?field('seed')+portUI.override():'')+
+      (!practice?watchroom.briefing(d):'')+
       (!practice&&track&&track<6?silverline.note(track,d.book,true):'')+
       (!practice&&track&&track!==6?'<p>追踪 · '+career.stories[track-1][1]+'</p>':'')+
       '<details><summary>额外任务 · '+job[0]+'</summary>'+(fixed?'<p>已匹配主线。到档案取消追踪可更换。</p>':'')+
@@ -29116,9 +29288,10 @@ const silverline=(()=>{
   }
   function action(k){
     if(k==='silver:tracks'){
-      if(manifest.data.book.story<6)return true;
+      if(manifest.data.book.story<2)return true;
+      const inSeason=!!$('.files7[data-tab="8"]');
       if(state!=='menu')home();
-      sheet('summary','静默十二秒',tracks()+btn('d7:open:1','返回云港档案')+btn('menu','返回基地'));
+      sheet('summary','静默十二秒',tracks(manifest.data.book.story===6)+btn(inSeason?'d7:open:8':'d7:open:1',inSeason?'返回赛季':'返回云港档案')+btn('menu','返回基地'));
       return true
     }
     if(/^silver:go:[2-5]$/.test(k)){
@@ -29133,11 +29306,12 @@ const silverline=(()=>{
     }
     return true
   }
-  function tracks(){
+  function tracks(finale){
     // Text tracks are unlocked by the story itself, never by reading a report.
     const band=(id,title)=>'<button type="button" data-track="'+id+'" aria-pressed="'+(id===0)+'">'+title+'</button>';
     const words=[['海风，远处一声船钟。','海风，远处一声船钟。','海风，远处一声船钟。','海风，远处一声船钟。'],
       ['白鸮　七床，已登船。','白鸮　十二床，带氧气。','夜刃　还有三秒。十九床？','特工　十九，已接收。']];
+    if(!finale)words[1]=['脉冲 01　／　来源隐藏','脉冲 02　／　来源隐藏','脉冲 03　／　来源隐藏','回执　十九，已接收。'];
     const scope=i=>{
       const wave=Array.from({length:128},(_,n)=>{
         const u=n%32,j=floor(n/32);
@@ -29148,7 +29322,7 @@ const silverline=(()=>{
     };
     const rows=words.map((group,i)=>'<div class="trackText" '+(i?'hidden':'')+'>'+scope(i)+group.map((line,j)=>
       '<div><time>00:0'+3*j+'</time><span>'+line+'</span></div>').join('')+'</div>').join('');
-    return '<section class="logTracks"><small>银线归港　 /　HX-17　·　00:12</small><div class="switchTrack">'+band(0,'公开频道')+band(1,'检修频道')+'</div>'+rows+'<p>同一段十二秒，两个频道。切换频道对照字幕。</p></section>'
+    return '<section class="logTracks"><small>'+(finale?'银线归港':'终端数据')+'　 /　HX-17　·　00:12</small><div class="switchTrack">'+band(0,'公开频道')+band(1,'检修频道')+'</div>'+rows+'<p>同一段十二秒，两个频道。切换频道对照字幕。</p></section>'
   }
   document.addEventListener('click',e=>{
     const link=e.target.closest('.logTracks [data-track]');
@@ -29158,6 +29332,180 @@ const silverline=(()=>{
     page.querySelectorAll('.trackText').forEach((a,i)=>a.hidden=i!==+link.dataset.track)
   });
   return {note,record,caption,report,action}
+})();
+
+</script>
+<script>
+// The season is an index over existing proof and a small set of unique journals.
+// Only the dossier writer can change the tracked specialist or prepare a loadout.
+const watchroom=(()=>{
+  const jobs=[
+    ['穿过封锁',0,'从圈外突进至开放的接应圈，再从同一处撤离。','船舱的门一共只开了四十三厘米。最后一个孩子出来时还抱着书包。我接过来，才知道里面装的是九个人的证件。'],
+    ['先看一眼',2,'用侦察机标出主线互动点 25 米内的敌人。趁标记有效、目标存活时完成互动。推荐在第二章 L2 终端附近起飞。','我以为桥下有四条船。可第四声钟响的时候，背景里那只海鸥也叫了第四次。'],
+    ['接班的人',3,'在急救信标覆盖下核对病历，或用信标实际治疗自己。病历台附近满血也可部署。核验特工信标，再带出银线救援箱。','十九床每晚要留一盏灯。我走时病床已经空了，还是回头替他拧亮了床头灯。'],
+    ['这面朝海',0,'在圈外架设盾板，让它在接应倒计时内挡住敌方射击。保持本次接应直到撤离。','闸门拆下来的钢板上有一行粉笔字，写着“这面朝海”。我把它焊在盾板背面，站在岸上也能看见。'],
+    ['留出通道',5,'用离岸支援命中护送检查点的伏兵，自己避开这次爆炸。护送至交接。','领航时，我用掌心盖住图上的炮位。露出来那条细线就是能走的水道。今晚我要让它一直空着。'],
+    ['无声回执',2,'在静默脉冲有效时完成 L2 终端接入。下载可以稍后完成，带出终端数据。','按下发报键前，我把名单上的名字都删了，只留床号。十一秒过去，耳机里终于传来一个“九”。'],
+    ['临时哨位',5,'把炮台架在能看清伏兵的空地，别让集装箱挡住射线。让它命中检查点的伏兵，护送至交接。','炮台最后一枚轴承取自一辆旧轮椅。交班后我找了一枚新的，把轮椅推回了医院门口。'],
+    ['灯下识人',4,'用单眼测距标记指定指挥官，亲自击败同一目标，带出调令凭证。','那张贴纸刚好遮住一块礁石。我在塔上守了六年，退潮时它像一头睡着的鲸。']
+  ];
+  const chapter=(b,i)=>i===1&&b.track===3?3:jobs[i][1];
+  const places=['港区卸货点','指挥中心 L2','废弃医院 L1','军事基地','仓运站','港区电台'];
+  const objects=['HX-17 记录仪','检修频道','十九号床牌','双层调令','白十字电池','塔台回执'];
+  const side=[
+    ['冷链舱单','货物栏只写了“灯具”。温控记录却写着 2 至 8 度。白鸮在页边画了一只药箱。'],
+    ['寄存联','检修钥匙在商业街寄存了整整一夜。收据上有一小块干了的白漆。'],
+    ['调度底单','运输车的回程一栏留着空白。司机在背面补了一行字，“我等最后一班船。”'],
+    ['实验室日志','备用电源只够维持一台冷柜。值班员关掉了顶灯，把电留给了冷柜里的转运药箱。']
+  ];
+  const paths=[
+    'M29 5 12 27h11l-5 16 19-24H26z',
+    'M4 24Q24 1 44 24Q24 47 4 24ZM31 24a7 7 0 1 1-14 0 7 7 0 1 1 14 0',
+    'M18 7h12v11h11v12H30v11H18V30H7V18h11z',
+    'M24 5 40 11v13q-2 11-16 19Q10 35 8 24V11zM15 20h18M15 26h18',
+    'M6 35 17 12l7 14 6-11 12 20zM10 41h28M24 6v7',
+    'M7 24h8l4-13 7 26 6-19 3 6h7M6 41 42 7',
+    'M8 39h32M16 39l5-13M32 39l-5-13M9 15h20v11H9zM29 18h13v4H29M17 15V8',
+    'M24 4v12M24 32v12M4 24h12M32 24h12M39 24a15 15 0 1 1-30 0 15 15 0 1 1 30 0M23 24h2'
+  ];
+  const stamp=i=>'<svg class="insignia" aria-hidden="true" viewBox="0 0 48 48"><path d="'+paths[i]+'"/></svg>';
+  const earned=(b,i)=>!!b.journals?.includes(i);
+  const open=(b,i)=>i<6?i<b.story:i<9?b.secret.docs.includes(i-5):i===9?b.secret.lab:earned(b,i-10);
+  const seen=(b,i)=>i===0?b.hxSeen:i<6&&b.fieldNotes?.includes(i+1);
+  const location=i=>i<6?places[i]:i===9?'冷链实验室':'东闸 B1';
+  const control=(k,t,on=false)=>'<button class="d7b'+(on?' live':'')+'" data-do="d7:'+k+'">'+t+'</button>';
+  const frame=(i,txt)=>'<span class="watchMedal">'+stamp(i)+txt+'</span>';
+  const names=['回声','断链','归航'];
+  const total=b=>b.story+b.secret.docs.length+Number(b.secret.lab)+(b.journals?.length||0);
+  let sheet=0,group=0,act=0,compare=-1,details=false;
+  const current=b=>min(2,floor(b.story/2));
+  function reset(b){
+    group=0;act=current(b);sheet=min(5,b.story);compare=-1;details=false
+  }
+  function route(k,n,b){
+    if(k==='journal'){sheet=10+n;group=2;compare=-1;details=true}
+    else if(k==='index'){group=n;sheet=[min(5,b.story),6,10+(b.watch??manifest.data.operator)][group];compare=-1;details=true}
+    else if(k==='leaf'){sheet=n;details=true}
+    else if(k==='pair'){compare=compare===n?-1:n}
+    else if(k==='act'){act=n;details=false}
+    else if(k==='shelf'){details=false}
+    else if(k==='collect'){reset(b)}
+    else return false;
+    return true
+  }
+  function overview(b){
+    return '<button class="seasonEntry" data-do="d7:collect"><span>第一季　 /　静默十二秒</span><b>'+
+      (b.story===6?'银线归港':'第'+['一','二','三'][current(b)]+'幕 · '+names[current(b)])+
+      '</b><span>图鉴 '+total(b)+' / 18　　干员手记 '+(b.journals?.length||0)+' / 8　 ›</span></button>'
+  }
+  function chart(){
+    return '<svg class="lampChart" viewBox="0 0 360 122" role="img" aria-label="从外湾至黑潮港，银线绕过假灯所在的礁区">'+
+      '<path fill="#275069" stroke="#54839a" d="M0 0H360V24L329 25 319 16 284 31 262 18 209 46 180 34 159 8 95 24 61 16 0 32ZM0 74L47 108 126 99 151 111 201 80 228 96 265 89 360 113V122H0Z"/>'+
+      '<path d="M31 64 206 40 331 67" stroke="#fc8663" stroke-dasharray="5 6" fill="none"/>'+
+      '<path d="m198 32 16 16m-16 0 16-16" stroke="#ff9267" stroke-width="4"/>'+
+      '<path d="M31 64Q115 99 201 64T331 67" stroke="#6ef3db" stroke-width="3" fill="none"/>'+
+      '<g fill="#ffce86" stroke="none"><circle cx="31" cy="64" r="4"/><circle cx="331" cy="67" r="4"/></g>'+
+      '<g font-size="13" fill="#e5fffb" stroke="none"><text x="12" y="53">外湾</text><text x="211" y="28">假灯</text><text x="289" y="89">黑潮港</text><text x="105" y="67">银线</text></g></svg>'
+  }
+  function stage(b){
+    const end=act*2+2,done=b.story>=end,cur=current(b),n=b.story+1;
+    const title=['重复的船钟','两份航图','船队归港'][act];
+    const text=done?['将两个频段对齐。公开线上重复的三秒海风，遮住了检修线上的四次回执。','旧坐标把船引向礁区。对照特工留下的两份航图，银线从假灯南侧穿过。','五盏灯全部亮起。回到基地，江面上能看见返港船队的灯。'][act]:
+      act>cur?'完成前一幕，再到这里查看新的线索。':['黑潮港收到失联机组的呼叫。沿着货板编号，去找这十二秒里被盖住的声音。','查清十九床的去向，核对银线转运队最后使用的灯位。','把备用电池护送到真灯，再用港区电台为船队放行。'][act];
+    return '<div class="seasonBoard"><div class="watchStage"><small>第一季　 /　离线永久保留</small><h2>静默十二秒</h2>'+
+      '<div class="actSteps">'+names.map((v,i)=>control('act:'+i,'0'+(i+1)+'　'+v+'　'+(b.story>i*2+1?'✓':i>cur?'未开启':(b.story%2)+' / 2'),i===act)).join('')+'</div></div>'+
+      '<div class="actText"><small>0'+(end-1)+' — 0'+end+'　 /　'+title+'</small><p>'+text+'</p>'+
+      (done?(act===1?chart():btn('silver:tracks',act===0?'对照频段　›':'回看双轨结局　›')):'')+
+      (n<=6&&act===cur?control('brief:'+n,'下一章 · '+career.stories[n-1][0]+'　›',true):'')+
+      (done?(act<2?control('act:'+(act+1),'查看下一幕　›'):encore(b)):'')+'</div></div>'
+  }
+  function entry(i,b){
+    const owned=open(b,i);
+    if(i<6)return '<small>主线物证　 /　'+location(i)+'</small><h3>'+objects[i]+'</h3>'+
+      (owned||seen(b,i)?silverline.note(i+1,b):'<p>尚未发现。'+(i>b.story?'先交付前一章。':career.stories[i][1])+'</p>')+
+      control('brief:'+(i+1),'查看章节　›');
+    if(i<10)return '<small>地下档案　 /　'+location(i)+'</small><h3>'+side[i-6][0]+'</h3><p>'+
+      (owned?side[i-6][1]:b.secret.vault?(i===9?'带回三份货运档案，进入实验室后携带日志安全撤离。':'前往东闸 B1，找到货运档案 0'+(i-5)+' 并安全撤离。'):'在正式黑潮撤离中找到商业街寄存处的检修钥匙，前往东闸 B1。')+'</p>'+
+      control('go:raid','黑潮撤离 · 整备');
+    const id=i-10,[name,,how,body]=jobs[id],n=chapter(b,id);
+    return '<small>'+operators[id][0]+'　 /　'+operators[id][1]+'　·　'+operators[id][2]+'</small><h3>'+frame(id,name)+'</h3>'+
+      (owned?'<p class="journalText">“'+body+'”</p><span class="earned">纪念章已归档</span>':'')+
+      '<p>'+how+'</p><p class="fine">同一局正式黑潮撤离中达成并安全离港。'+(n?(id===1?'建议追踪第 ':'追踪第 ')+n+' 章。':'无需指定章节。')+'</p>'+
+      (owned?(b.journals.length>1?control('pair:'+id,compare===id?'取消并排':'选作对照页'):''):
+        control('watch:'+id,b.watch===id?'取消追踪':'追踪专长',b.watch===id)+
+        (n>b.story+1?control('brief:'+(b.story+1),'先推进主线　›'):control('equipWatch:'+id,'换用'+operators[id][0]+(n?' · 第 '+n+' 章':'')+' · 整备',true)))
+  }
+  function render(d){
+    const b=d.book,ids=group===2?Array.from({length:8},(_,i)=>10+i):group===1?[6,7,8,9,0,1,2,3,4,5]:[0,1,2,3,4,5];
+    const listing=ids.map(i=>{
+      const name=i<6?objects[i]:i<10?side[i-6][0]:operators[i-10][0];
+      const state=open(b,i)?'已核实':seen(b,i)?'速记':i>9&&b.watch===i-10?'追踪中':'待查';
+      const lead=group===2?stamp(i-10):group===1?location(i):'0'+(i+1);
+      return control('leaf:'+i,'<span>'+lead+'</span><b>'+name+'</b><em>'+state+'</em>',i===sheet)
+    }).join('');
+    const pair=compare>=0&&group===2&&sheet!==compare+10&&earned(b,compare)&&open(b,sheet);
+    return '<div class="watchRoom">'+(details?control('shelf','‹　返回三幕航程'):stage(b))+
+      '<div class="indexHead"><h3>收藏图鉴　'+total(b)+' / 18</h3><div>'+['故事','地点','干员'].map((t,i)=>control('index:'+i,t,group===i)).join('')+'</div></div>'+
+      (compare>=0?'<p>值班室　/　已选 '+operators[compare][0]+'。再选择一位已解锁的干员并排阅读。 '+control('pair:'+compare,'取消对照')+'</p>':'')+
+      '<div class="cabinet"><div class="leafList">'+listing+'</div><div class="reading'+(pair?' pair':'')+'">'+
+      (pair?'<article>'+entry(10+compare,b)+'</article>':'')+'<article>'+entry(sheet,b)+'</article></div></div></div>'
+  }
+  function bind(){
+    const hero=$('.watchStage');
+    if(hero){
+      const photo=$('#quayNight').cloneNode(false);
+      photo.removeAttribute('id');photo.hidden=false;photo.alt='';hero.prepend(photo)
+    }
+    const chosen=$('.leafList .live');
+    if(chosen){
+      const list=chosen.parentElement;
+      list.scrollTop=max(0,chosen.offsetTop-list.clientHeight/3)
+    }
+  }
+  function update(d,k,id){
+    const b=d.book;
+    if(!Number.isInteger(id)||!jobs[id]||earned(b,id))throw Error('请重新选择专长');
+    if(k==='watch'&&b.watch===id){delete b.watch;return}
+    b.watch=id;
+    if(k==='equipWatch'){
+      const n=chapter(b,id);
+      if(n>b.story+1)throw Error('前章尚未交付');
+      if(n)b.track=n;
+      d.operator=id
+    }
+  }
+  function crew(b,i){
+    return '<p>'+control('journal:'+i,frame(i,(earned(b,i)?'纪念章 · ':'专长 · ')+jobs[i][0]),earned(b,i))+'</p>'
+  }
+  function encore(b){
+    const i=b.watch??jobs.findIndex((_,k)=>!earned(b,k));
+    if(i>=0)return control('journal:'+i,'解锁手记 · '+operators[i][0]+' / '+jobs[i][0]+'　›');
+    return total(b)<18?control('index:1','寻找地下档案　›'):control('index:2','值班室 · 对照手记　›')
+  }
+  function related(b,n){
+    const list=[[0,3],[5,1],[2,1],[7],[4,6,3],[]][n-1];
+    const pick=list.find(i=>!earned(b,i));
+    return pick===undefined?'':control('journal:'+pick,'同行专长 · '+operators[pick][0]+' / '+jobs[pick][0])
+  }
+  function briefing(d,live=false){
+    const b=d.book,i=b.watch;
+    if(i==null)return '';
+    const [title,,how]=jobs[i],n=chapter(b,i),reason=i!==d.operator?'需切换为'+operators[i][0]:i===1?([1,2,3,5].includes(b.track)?'':'建议追踪第 2 章'):n&&n!==b.track?'需追踪第 '+n+' 章':'';
+    const state=reason||(live&&sortie.ready()?(n&&i!==1?'技能条件已满足 · 完成任务并撤离':'技能条件已满足 · 保持接应并撤离'):'需在同一局安全撤离');
+    return '<div class="silverNote"><small>专长　/　'+operators[i][0]+'　·　'+title+'</small><p>'+how+'<br>'+state+'</p></div>'
+  }
+  function news(r,history=false){
+    if(!r||r.excluded||r.practice)return '';
+    const i=r.operator;
+    const intro=r.newJournal?frame(i,'新手记　/　'+operators[i][0]+' · '+jobs[i][0]):
+      r.specialty?'专长重温 · '+jobs[i][0]:r.skillMet?'技能条件已满足，仍需同局完成指定目标并撤离。':'';
+    const stage=r.actUnlocked?'第'+['','一','二','三'][r.actUnlocked]+'幕归档 · '+['','双频对照','灯位航图','银线归港'][r.actUnlocked]:'';
+    if(!stage&&!intro)return '';
+    const jump=r.newJournal?'d7:readNote:'+i:'d7:open:8';
+    return '<div class="watchNews">'+[stage,intro].filter(Boolean).join('<br>')+
+      (history?'':btn(jump,r.newJournal?'阅读手记　›':'查看赛季　›'))+'</div>'
+  }
+  return {reset,route,overview,render,bind,update,crew,related,encore,briefing,news}
 })();
 
 </script>
@@ -29265,7 +29613,7 @@ function openScreen(id){
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
-    if(s.run.chapter===6)words+=silverline.report(s.freeze);
+    if(s.run.chapter===6)words+=silverline.report(s.freeze)+watchroom.news(manifest.data.book.reports[0]);
     words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',s.run.chapter!==6)+'<details class="uxReport"><summary>成绩与战报</summary>';
     words+=dossier.summary(manifest.data.book.reports[0]?.id===s.run.id?manifest.data.book.reports[0]:s.freeze)+'<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);

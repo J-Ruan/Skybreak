@@ -87,6 +87,7 @@ const dispatchUI=(()=>{
       '<details class="uxGear"><summary>'+itemPicture('w'+i)+'<span>'+name+'<small>'+(w?'自有主枪 · 另借备用枪及 K9':'免费借用 · 离场归还')+'</small></span></summary>'+planDetails7(items)+'</details>'+
       part('<span>自带物资<small>'+(items.length?items.map(o=>line(o,d)).join('、'):'只用免费装备')+'</small></span><b>调整 〉</b>','adjustLoad','uxLoad')+
       (practice?field('seed')+portUI.override():'')+
+      (!practice?watchroom.briefing(d):'')+
       (!practice&&track&&track<6?silverline.note(track,d.book,true):'')+
       (!practice&&track&&track!==6?'<p>追踪 · '+career.stories[track-1][1]+'</p>':'')+
       '<details><summary>额外任务 · '+job[0]+'</summary>'+(fixed?'<p>已匹配主线。到档案取消追踪可更换。</p>':'')+

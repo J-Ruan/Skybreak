@@ -2,12 +2,51 @@
 // render state and the rolling list of trades. Every finalizer freezes a copy.
 const sortie=(()=>{
   const failure=new Set(['放弃','中断放弃']);
+  // These facts die with the deployment. No scene object is serialized.
+  let field=null;
+  function act(kind,target){
+    if(!field||s.freeze||field.id!==s.run?.id||s.raid?.ends||s.skill?.id!==field.who)return;
+    const f=field,a=s.skill,m=s.mission,r=s.raid;
+    if(kind==='rush')f.outside=r.pads.filter(q=>range(q.pos,p.pos)>3).map(q=>q.i);
+    if(kind==='step'){
+      const q=r.pads.find(q=>f.outside?.includes(q.i)&&!padReason(q));
+      if(q)f.arrival=q.i
+    }
+    if(kind==='scan')target.droneUntil=s.time+2.2;
+    if(kind==='scope'&&target===r.elite)target.measured=f.id;
+    if(kind==='heal')f.healed=true;
+    if(kind==='call')f.blocked=false;
+    if(kind==='shield'&&r.holding&&!padReason(r.holding))f.blocked=true;
+    if(kind==='strike'&&target.ambush===f.id&&m?.active&&m.chapter===5)f.support=true;
+    if(kind==='blastHurt')f.unsafe=true;
+    if(kind==='interact'){
+      if(f.who===1&&a.life>0&&enemies.some(e=>e.hp>0&&!e.hidden&&e.droneUntil>=s.time&&
+        e.pos.distanceTo(target.pos)<=25))f.spotted=true;
+      if(f.who===2&&target.id==='chart'&&a.life>0&&a.point.distanceTo(p.pos)<3.3&&
+        clearLine(a.point.clone().add(new V(0,.53,0)),p.eye))f.covered=true;
+      if(f.who===5&&target.id==='data'&&a.life>0)f.pulse=true
+    }
+  }
+  function ready(){
+    const f=field;if(!f||f.id!==s.run?.id||!s.raid)return false;
+    switch(f.who){
+      case 0:return f.arrival!=null&&f.arrival===(s.raid.holding||s.raid.near)?.i;
+      case 1:return !!f.spotted;
+      case 2:return !!(f.healed||f.covered);
+      case 3:return !!(f.blocked&&s.raid.holding);
+      case 4:return !!(f.support&&!f.unsafe);
+      case 5:return !!f.pulse;
+      case 6:return !!f.support;
+      case 7:return !!f.confirmed
+    }
+  }
   function init(opts){
     const b=manifest.data.book,id=s.raid?.id||uniqueId();
     const chapter=b.track===6?s.mode==='classic'&&s.tactical?6:0:s.raid&&!s.raid.practice?b.track:0;
     s.run={id,mode:s.mode,tactical:s.tactical,difficulty:s.level,operator:manifest.data.operator,chapter,
       challenge:!!s.raid&&b.challenge&&!s.raid.practice,day:max(b.daily.key,career.day()),port:{weather:[],boards:0,metres:0,damage:0,breaks:[0,0,0,0,0],sources:[0,0,0,0],kills:[0,0,0]},practice:!!(s.match?.practice||s.lab||s.raid?.practice),boxes:[],kills:0,damage:0,heads:0,
       assists:0,deaths:0,shots:0,hits:0,guns:{},chain:0,streak:0,far:0,hurt:0,death:'',waves:0,points:0,route:[],used:0,haul:0};
+    field=s.raid&&!s.run.practice?{id,who:s.run.operator}:null;
     s.freeze=null;s.nextTrace=0
   }
   function trace(kind=0,pos=p.pos){
@@ -33,7 +72,10 @@ const sortie=(()=>{
       r.port.kills[source==='ram'?1:source==='blast'?2:0]++;
       r.kills++;r.heads+=+!!head;r.streak=max(r.streak,++r.chain);r.far=max(r.far,round((shot?.origin||p.pos).distanceTo(e.pos)));
       if(e.type===3)r.boss=true;
-      if(e.elite)r.commander=true;
+      if(e.elite){
+        r.commander=true;
+        if(field?.who===7&&e===s.raid.elite&&e.measured===r.id)field.confirmed=true
+      }
       trace(1,e.pos);progress()
     }
   }
@@ -72,6 +114,12 @@ const sortie=(()=>{
     if(r.practice)r.excluded=true;
     r.port.metres=round(r.port.metres*10)/10;
     if(!s.match)missions.finish(r);
+    if(field&&r.mode==='raid'&&!r.excluded){
+      r.skillMet=ready();
+      const needsChapter=[0,0,3,0,5,2,5,4][r.operator];
+      r.specialty=!!(r.success&&r.skillMet&&s.raid.holding&&s.raid.progress>=8-1e-7&&
+        !padReason(s.raid.holding)&&(!needsChapter||r.chapter===needsChapter&&r.storyDone))
+    }
     return s.freeze=r
   }
   function interrupted(f){
@@ -83,5 +131,5 @@ const sortie=(()=>{
     if(!s.registered)return r;
     return manifest.complete(r)
   }
-  return {init,fire,hit,hurtBy,search,trace,receipt,interrupted,finish,progress}
+  return {init,act,ready,fire,hit,hurtBy,search,trace,receipt,interrupted,finish,progress}
 })();

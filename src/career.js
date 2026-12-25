@@ -122,12 +122,19 @@ const career=(()=>{
         b.ranked[win?'wins':draw?'draw':'loss']++;
         d.team={result:r.result,score:r.score,kills:r.kills,deaths:r.deaths,assists:r.assists}
       }
+      if(r.mode==='raid'&&r.success&&r.specialty&&!b.journals?.includes(r.operator)){
+        (b.journals||=[]).push(r.operator);
+        if(b.watch===r.operator)delete b.watch;
+        r.newJournal=true;r.changes.push('解锁干员手记 · '+operators[r.operator][0])
+      }
       if(r.observed&&r.chapter>=2&&r.chapter<=6&&!b.fieldNotes?.includes(r.chapter)){
         (b.fieldNotes||=[]).push(r.chapter);
         if(r.chapter>b.story)r.changes.push('现场速记 · '+stories[r.chapter-1][0])
       }
       if(r.storyDone&&r.chapter===b.story+1){
-        b.story++;b.track=0;r.changes.push('交付 '+stories[b.story-1][0]+' · 声望 +1 · '+(stories[b.story]?'开放 '+stories[b.story][0]:'云港已收复'))
+        b.story++;b.track=0;
+        if(b.story%2===0)r.actUnlocked=b.story/2;
+        r.changes.push('交付 '+stories[b.story-1][0]+' · 声望 +1 · '+(stories[b.story]?'开放 '+stories[b.story][0]:'云港已收复'))
       }
       const a=b.daily;
       if(a.key===r.day)for(const o of a.items){

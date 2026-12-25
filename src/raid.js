@@ -169,7 +169,7 @@ function reception(dt){
   if(!r.holding&&input.use){
     input.use=false;
     if(why){if(q.need&&!town[q.need.id])Sound.say('blocked','exit',6);notice(why+(q.need&&!town[q.need.id]?' · M 改走 '+r.pads[0].name:''));return true}
-    r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒','wait','exit',8)
+    sortie.act('call');r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒','wait','exit',8)
   }
   if(r.holding){
     r.progress+=dt;r.cue-=dt;
@@ -215,7 +215,7 @@ function settleRaid(reason){
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
-  finishPanel(reason,silverline.report(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
+  finishPanel(reason,silverline.report(manifest.data.book.reports[0])+watchroom.news(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
     '<p>物资 '+signed(last.net)+' · 钱包 '+signed(last.walletChange)+'（保费 '+last.fee+'）'+(last.claims.length?' · 待返还 '+last.claims.length+' 件':'')+'</p>'+
     btn('outfit','重新整备',!s.run.chapter||s.freeze.excluded)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
     '<details class="uxReport"><summary>账单与战报</summary>'+dossier.summary(manifest.data.book.reports[0])+

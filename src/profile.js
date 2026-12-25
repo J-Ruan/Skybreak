@@ -56,6 +56,9 @@ const archive=(()=>{
     ok(b.hxSeen===undefined||typeof b.hxSeen==='boolean','book.hxSeen');
     ok(b.fieldNotes===undefined||Array.isArray(b.fieldNotes)&&b.fieldNotes.length<=5&&
       new Set(b.fieldNotes).size===b.fieldNotes.length&&b.fieldNotes.every(n=>int(n,min(6,b.story+1))&&n>=2),'book.fieldNotes');
+    ok(b.journals===undefined||Array.isArray(b.journals)&&b.journals.length<=8&&
+      new Set(b.journals).size===b.journals.length&&b.journals.every(n=>int(n,7)),'book.journals');
+    ok(b.watch===undefined||int(b.watch,7)&&!b.journals?.includes(b.watch),'book.watch');
     ok(b.crew?.length===8&&b.crew.every(o=>int(o.xp,600)&&int(o.wins)),'book.crew');
     ok(Object.keys(b.arms).length===15&&career.weapons.every(k=>{
       const a=b.arms[k];return a&&int(a.xp,900)&&int(a.kills)&&Number.isFinite(a.damage)&&a.damage>=0
@@ -106,6 +109,11 @@ const archive=(()=>{
     for(const r of b.reports){
       const tag='book.reports.'+r.serial;
       ok(typeof r.id==='string'&&int(r.time,9e15)&&int(r.operator,7)&&['阵亡','撤离成功','超时','胜利','战败','平局','放弃','中断放弃'].includes(r.result),tag);
+      ok(r.actUnlocked===undefined||[1,2,3].includes(r.actUnlocked)&&r.storyDone&&
+        r.chapter===r.actUnlocked*2&&b.story>=r.chapter,tag+'.actUnlocked');
+      ok([r.specialty,r.skillMet,r.newJournal].every(x=>x===undefined||typeof x==='boolean')&&
+        (!r.newJournal||r.specialty)&&(!r.specialty||r.mode==='raid'&&r.skillMet&&r.success&&
+        !r.excluded&&b.journals?.includes(r.operator)),tag+'.specialty');
       ok(r.observed===undefined||typeof r.observed==='boolean',tag+'.observed');
       ok(r.storyStop===undefined||['cart','escort','item','radio','boss','order'].includes(r.storyStop),tag+'.storyStop');
       if(expedition(r.mode)&&r.result!=='中断放弃'){

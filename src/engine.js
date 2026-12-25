@@ -521,7 +521,7 @@ function opponents(dt){
       const h=materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length());
       if(h)portDamage.impact(h.wall,a.damage,a.pos.clone().addScaledVector(a.vel,impact/a.vel.length()),'enemy')
     }
-    if(blocked&&s.skill?.box&&materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length())?.wall===s.skill.box)abilityKit.damage(a.damage);
+    if(blocked&&s.skill?.box&&materialHit(a.pos,a.vel.clone().normalize(),dt*a.vel.length())?.wall===s.skill.box)abilityKit.damage(a.damage,true);
     a.pos.addScaledVector(a.vel,blocked?impact/a.vel.length():dt);
     const upper=a.pos.y>p.pos.y+p.height*.56;
     const offset=upper?p.eye:p.pos,d=range(a.pos,offset);

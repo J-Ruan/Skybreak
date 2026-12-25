@@ -108,6 +108,7 @@ const missions=(()=>{
       default:
         if(m.vault&&issue(q.id)){m.found.push(q.id);announce('获得 '+q.name);door(m)}
     }
+    if(m.objects.includes(q)&&(m.active||m.objects.indexOf(q)<m.stage))sortie.act('interact',q);
     if(['data','signal','truck','radio'].includes(q.id))silverline.record(m);
     if(s.raid&&s.raid.navigate==='story')raidGuide()
   }
@@ -155,7 +156,7 @@ const missions=(()=>{
         m.stop=node.check;
         if(m.stop===3){m.passed=true;m.active=false;m.stage++;announce('接收完成 · 现在撤离');raidGuide()}
         else{
-          const e=postGuard(clearSpot(at.clone().add(new V(5,-.8,-9))),'r');e.post.copy(at);
+          const e=postGuard(clearSpot(at.clone().add(new V(5,-.8,-9))),'r');e.post.copy(at);e.ambush=s.run.id;
           announce('检查点 '+m.stop+' / 2 · 前方有人拦截')
         }
       }

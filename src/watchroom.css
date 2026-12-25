@@ -1,0 +1,73 @@
+/* Season 01 shares the existing archive shell and its single scroll region. */
+#modal .files7 .seasonEntry,#modal .watchStage{
+  position:relative;overflow:hidden;color:#f4fbff;text-align:left;
+  border:1px solid #61d9ce57;border-radius:16px;background:linear-gradient(112deg,#133e4e,#0c2335)
+}
+#modal .files7 .seasonEntry{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  grid-column:1/-1;padding:16px 22px;margin:0;width:100%;font-weight:700;
+  background:linear-gradient(117deg,#135563c9,#112536de),repeating-linear-gradient(62deg,#74eaef38 1px,transparent 2px 16px)
+}
+#modal .seasonEntry b{font-size:1.28em;color:#98fff0}
+#modal .seasonEntry span:last-child{color:#ffce87}
+#modal .files7[data-tab="8"] .paper7{display:block;padding:1.4em 2.5vw;background:linear-gradient(114deg,#071928ed,#0d2939ed)}
+.watchRoom{max-width:1340px;margin:auto}
+.seasonBoard,.cabinet{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+#modal .watchStage{display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;padding:20px 24px;min-height:182px}
+.watchStage img,.watchStage:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.watchStage:after{content:"";z-index:-1;background:linear-gradient(0deg,#051729ea,transparent 86%),linear-gradient(90deg,#032035cb,transparent)}
+#modal .watchRoom small{display:block;color:#a2ffef;font-size:13px;font-weight:700;letter-spacing:1.5px}
+#modal .watchStage h2{font:950 clamp(29px,3.15vw,58px)/1.3 system-ui;letter-spacing:.06em;margin:7px 0 20px;color:white;text-shadow:0 3px 14px #001327}
+.actSteps,.indexHead{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#modal .watchRoom .d7b{display:inline-flex;width:auto;align-items:center;justify-content:center;min-height:38px;font-size:14px;padding:7px 14px;margin:3px;border:1px solid #7fbfd643;border-radius:10px;background:#143347e6;color:#e7f7ff}
+#modal .watchRoom .d7b:hover{border-color:#b3fff3}
+#modal .watchRoom .d7b.live{color:#9cffee;background:#174953;border-color:#90f9e9aa}
+#modal .watchRoom .actSteps .d7b{flex:1;min-width:0;background:#071827dc;margin:0;padding-inline:4px}
+#modal .watchRoom .actSteps .live{background:#a3ffef;color:#062533;border-color:transparent}
+.actText,.reading article{background:linear-gradient(130deg,#15394ec2,#091f2ee8);padding:19px 22px;border:1px solid #84bdcf42;border-radius:16px;min-width:0}
+#modal .watchRoom p{font-size:clamp(15px,1.08vw,21px);color:#d7ebf2;line-height:1.66;margin:10px 0}
+#modal .watchRoom .btn{display:inline-block;width:auto;min-height:40px;font-size:15px;padding:7px 15px;border-radius:9px}
+#modal .watchRoom .lampChart{display:block;width:100%;height:auto;max-height:155px;border-radius:9px;background:repeating-linear-gradient(0deg,#7fe4eb18 0 1px,transparent 1px 14px),#061621}
+.indexHead{margin:19px 0 12px;flex-wrap:wrap}
+#modal .watchRoom h3{font-size:clamp(19px,1.55vw,28px);margin:4px 0;color:#f3fbff}
+.cabinet{grid-template-columns:minmax(290px,35%) 1fr;align-items:start}
+.leafList{position:relative;display:grid;gap:6px;max-height:clamp(238px,41vh,550px);overflow:auto;scrollbar-width:thin}
+#modal .watchRoom .leafList button{display:grid;grid-template-columns:auto 1fr auto;text-align:left;margin:0;gap:14px;padding:9px 15px;min-height:45px}
+.leafList span{font:13px Russo,system-ui;color:#a1bcc9}
+.leafList em,.earned{font-size:13px;color:#ffd18b;font-style:normal}
+.reading{display:grid;gap:12px}
+.reading.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modal .watchRoom .fine{font-size:14px;color:#abc6d4}
+#modal .reading h3{margin:10px 0}
+#modal .reading .journalText{font-size:clamp(17px,1.45vw,23px);font-family:serif;line-height:1.85;color:#ffdeb0}
+#modal .watchRoom [data-do^="d7:equipWatch"],#modal .watchRoom .actText [data-do^="d7:brief"]{background:#ffb66b;color:#261505}
+.watchMedal{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
+#modal .insignia{flex:none;height:28px;width:28px;stroke:currentColor;stroke-width:3;fill:none}
+#modal .watchMedal svg{height:35px;width:35px;padding:4px;border-radius:50%;background:#081b2e;color:#ffd392;border:1px solid #ffc47e88}
+#modal .watchNews{padding:10px 14px;border:1px solid #74e0c34f;background:#0b3041bf;color:#9fffe8;border-radius:12px;font-size:15px;margin:10px 0;line-height:1.6}
+#modal .watchNews .btn{display:inline-block;margin:6px 0 0 10px;width:auto;font-size:14px;padding:6px 10px;color:white}
+@media(max-width:950px){
+ #modal .files7 nav{display:flex;overflow-x:auto;gap:3px}
+ #modal .files7 nav .d7b{padding:6px 11px;font-size:14px;min-width:max-content}
+ .seasonBoard,.cabinet{grid-template-columns:1fr}
+ #modal .watchStage{padding:16px}
+ .leafList{grid-template-columns:repeat(2,minmax(0,1fr));max-height:200px}
+ #modal .watchRoom .leafList button{padding:7px;gap:6px}
+ .indexHead{margin-top:12px}
+}
+@media(max-width:590px){
+ #modal .files7 nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding:3px}
+ #modal .files7 nav .d7b{font-size:13px;min-height:30px;padding:3px;margin:0}
+ #modal .watchRoom .actSteps .d7b{font-size:12px;white-space:normal;line-height:1.45}
+ .actText,.reading article,#modal .files7 .seasonEntry{padding:14px}
+ #modal .watchRoom .leafList button{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:5px 8px;font-size:13px}
+ .leafList em{font-size:12px}
+ .leafList{max-height:165px}
+ #modal .watchRoom .d7b{padding:6px 10px;font-size:13px}
+ #modal .watchRoom .reading .d7b{white-space:normal}
+ .reading.pair{gap:6px}
+ .reading.pair article{padding:10px}
+ #modal .pair .watchMedal{display:grid;font-size:16px;gap:5px}
+ #modal .watchRoom .pair p{font-size:14px}
+ #modal .files7 .seasonEntry{display:grid}
+}

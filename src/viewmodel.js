@@ -99,11 +99,13 @@ window.createRig = function createRig(){
   // Pack surface grain, abraded lines and the weave into one repeatable texture.
   function makeFinishMap(){
     const n=512,{ctx:c,map}=canvas(n,n),buffer=c.createImageData(n,n),d=buffer.data;
+    const acrossThread=Array.from({length:16},(_,i)=>65+sin(i*.19635)*85);
+    const alongThread=Array.from({length:16},(_,i)=>[cos(i*.19635)*18,sin(i*2.8)*32]);
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){
       const p=(y*n+x)*4,i=x%16,j=y%16,across=((x>>4)+(y>>4))%2;
       const a=across?i:j,b=across?j:i;
       d[p]=rnd()*205+25;d[p+1]=0;
-      d[p+2]=65+sin(a*.19635)*85+cos(b*.19635)*18+sin(b*2.8)*32+rnd()*23;d[p+3]=255
+      d[p+2]=acrossThread[a]+alongThread[b][0]+alongThread[b][1]+rnd()*23;d[p+3]=255
     }
     c.putImageData(buffer,0,0);
     c.globalCompositeOperation='lighter';
@@ -521,7 +523,17 @@ window.createRig = function createRig(){
     finish()
   }
   const grip=group(unit);
-  gloves(hand,true);gloves(grip,false);
+  // The lobby and the locker only use the carry model. Defer the two
+  // first-person glove meshes and their occlusion bakes until deployment.
+  let handsReady=false;
+  function prepareHands(){
+    if(handsReady)return;
+    gloves(hand,true);gloves(grip,false);
+    for(const root of [hand,grip])root.traverse(node=>{
+      if(node.material===metal){panels.push(node);if(simple)node.material=lite}
+    });
+    handsReady=true
+  }
   let throwHand;
   function toolPose(tool,narrow,time,motion){
     if(!tool){if(throwHand)throwHand.visible=false;return}
@@ -888,6 +900,6 @@ window.createRig = function createRig(){
     customize(id,previous);
     return copy
   }
-  return {scene,camera,update,setLite,weapon,customize,carryModel}
+  return {scene,camera,update,setLite,weapon,customize,carryModel,prepareHands}
 };
 })();

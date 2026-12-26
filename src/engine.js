@@ -87,7 +87,7 @@ function yieldBuild(){
   // A pending input wins over speculative world construction. Never queue
   // multiple builds and do not depend on idle callbacks during deployment.
   if(bayLight&&rig&&state==='menu'&&window.requestIdleCallback)
-    return new Promise(done=>requestIdleCallback(done,{timeout:100}));
+    return new Promise(done=>requestIdleCallback(done,{timeout:32}));
   return window.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0))
 }
 // Only lighting, the renderer and shared weapon models belong on the
@@ -95,7 +95,7 @@ function yieldBuild(){
 let bayLight,bayPromise;
 function prepareBay(){
   if(!bayPromise)bayPromise=Promise.all([
-    $('#quayPlate').decode().catch(()=>{}),$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode(),document.fonts.ready
+    $('#quayPlate').decode().catch(()=>{}),$('#backdrop').decode(),$('#hull').decode(),$('#grit').decode(),$('#wearB').decode()
   ]).then(buildBay).catch(error=>{bayPromise=null;throw error});
   return bayPromise
 }
@@ -122,8 +122,9 @@ async function buildBay(){
   resize()
 }
 async function build(){
-  await prepareBay();
+  await Promise.all([prepareBay(),document.fonts.ready]);
   if(live)return;
+  rig.prepareHands();
   environment=await city(scene,bayLight);
   await yieldBuild();
   vfx=makeVFX();impacts=makeImpacts(scene);

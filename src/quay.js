@@ -57,12 +57,21 @@ function quayBackdrop(){
           smoothstep(.415,.428,y)*(1.-smoothstep(.842,.89,y));
         float sky=opening*smoothstep(.34,.38,x)*smoothstep(.643,.735,y);
         float sea=opening*smoothstep(.424,.43,y)*(1.-smoothstep(.476,.489,y));
-        float river=sin(y*765.+sin(x*33.+t)*2.2+t*2.5);
-        float crest=sin(y*1202.-t*2.65+sin(x*164.-t*1.7)+x*84.);
-        float swell=sin(x*63.-t*1.66+y*138.+river);
-        uv+=sea*vec2(.0028*river+.0014*swell,.0013*crest+.001*river);
-        float vapor=haze(vec2(13.*x-.088*t,y*24.+.042*t));
-        uv+=sky*vec2(.008*sin(.24*t+.8*vapor),.003*(vapor-.5));
+        // Keep the texture lookup outside divergent branches so derivatives
+        // and mip selection are unchanged at the edge of the channel.
+        float river=0.,crest=0.,swell=0.;
+        if(sea>0.){
+          river=sin(y*765.+sin(x*33.+t)*2.2+t*2.5);
+          crest=sin(y*1202.-t*2.65+sin(x*164.-t*1.7)+x*84.);
+          swell=sin(x*63.-t*1.66+y*138.+river);
+          uv+=sea*vec2(.0028*river+.0014*swell,.0013*crest+.001*river);
+        }
+        bool fogArea=opening>0. && y>.45;
+        float vapor=0.;
+        if(fogArea){
+          vapor=haze(vec2(13.*x-.088*t,y*24.+.042*t));
+          uv+=sky*vec2(.008*sin(.24*t+.8*vapor),.003*(vapor-.5));
+        }
         vec3 c;
         if(focus>.02){
           // Four taps at coarse mip levels give the close-up its short focus.
@@ -72,14 +81,18 @@ function quayBackdrop(){
                      texture2D(photo,uv+stepUV*vec2(1.,-1.),2.65).rgb)*.25;
           c=mix(texture2D(photo,uv).rgb,soft*vec3(.52,.62,.74),focus);
         }else c=texture2D(photo,uv).rgb;
-        float warmth=exp(-abs(x-.525)*16.);
         float clear=1.-.91*focus;
-        float mist=haze(vec2(x*8.-t*.066,y*39.+vapor));
-        float bank=opening*(1.-smoothstep(.0,.112,abs(y-.563-.018*vapor)));
-        c=mix(c,vec3(.67,.72,.77),bank*(.026+.22*mist*mist)*clear);
-        c+=sky*(.38*mist+.26*vapor-.29)*vec3(.18,.19,.22)*clear;
-        c+=sea*(river*.18+crest*.17+swell*.12)*(.4+warmth)*vec3(.65,.48,.29)*clear;
-        c+=sea*pow(max(0.,river*crest),4.)*(warmth+.14)*vec3(.51,.34,.16)*clear;
+        if(fogArea){
+          float mist=haze(vec2(x*8.-t*.066,y*39.+vapor));
+          float bank=opening*(1.-smoothstep(.0,.112,abs(y-.563-.018*vapor)));
+          c=mix(c,vec3(.67,.72,.77),bank*(.026+.22*mist*mist)*clear);
+          c+=sky*(.38*mist+.26*vapor-.29)*vec3(.18,.19,.22)*clear;
+        }
+        if(sea>0.){
+          float warmth=exp(-abs(x-.525)*16.);
+          c+=sea*(river*.18+crest*.17+swell*.12)*(.4+warmth)*vec3(.65,.48,.29)*clear;
+          c+=sea*pow(max(0.,river*crest),4.)*(warmth+.14)*vec3(.51,.34,.16)*clear;
+        }
         // A three-boat convoy in the channel, with broken reflections in the swell.
         if(homecoming && sea>.0){
           for(int i=0;i<3;i++){

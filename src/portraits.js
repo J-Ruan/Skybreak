@@ -173,7 +173,8 @@ const portraits=(()=>{
   }
   function create(parent,id){
     if(!buffer){
-      buffer=Uint8Array.from(atob(source),c=>c.charCodeAt(0)).buffer;source=''
+      buffer=unpack16(source).buffer;
+      source=''
     }
     const [tint,hair,beard,paint]=looks[id],eyes=[],lids=[],brows=[];let tail;
     let head,fine,locks;
@@ -182,7 +183,9 @@ const portraits=(()=>{
       const skin=j===0,eye=j===1||j===2,fiber=j>2;
       const attr=(a,k=3,normalized=false)=>new T.BufferAttribute(a,k,normalized);
       g.setIndex(attr(new Uint16Array(buffer,ix,count),1));
-      g.setAttribute('position',attr(Float32Array.from(new Int16Array(buffer,pos,3*n),x=>x/48000)));
+      const packed=new Int16Array(buffer,pos,3*n),xyz=new Float32Array(packed.length);
+      for(let i=0;i<packed.length;i++)xyz[i]=packed[i]/48000;
+      g.setAttribute('position',attr(xyz));
       g.setAttribute('uv',attr(new Uint16Array(buffer,uv,n*2),2,true));
       if(ao!==-1){
         const data=new Uint8Array(buffer,ao,n),rgb=new Float32Array(n*3);

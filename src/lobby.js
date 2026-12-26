@@ -3,7 +3,7 @@ const lobby=(()=>{
   area.id='turntable';rail.id='navigation';
   front.append(area,rail);
   const action=(key,label)=>'<button data-base="'+key+'">'+label+'</button>';
-  rail.append($('h1'));rail.insertAdjacentHTML('beforeend',action('base','基地')+action('roles','干员'));
+  rail.append($('#introGate h1').cloneNode(true));rail.insertAdjacentHTML('beforeend',action('base','基地')+action('roles','干员'));
   rail.append($('#rackLaunch'));rail.insertAdjacentHTML('beforeend','<button data-base="store" id="storageLink">仓库</button>'+action('shop','市场')+'<div id="funds"></div>');
   rail.append($('#tools'),$('.secondary'));
   for(const b of $$('.secondary button')){b.title=b.textContent;b.setAttribute('aria-label',b.textContent)}
@@ -20,17 +20,8 @@ const lobby=(()=>{
     '<aside id="identity"></aside><aside id="recruit" hidden></aside><footer id="dock"></footer>');
   let gallery=false,hangar,initial=false,ready=false,error='',note='',last=-1000,rot=-.13,target=-.13,depth=0,zoom=0,time=0,inspect=0,departure=0,stamp='',refresh=true,turned=false;
   const pointers=new Map();
-  let pinch=0,flightFence,bayReady=false,warming=false;
-  let submitted=0,settleUntil=0;
-  // A cold driver can block the compositor for a full shader compilation.
-  // After a long first presentation reserve one input turn before the next
-  // speculative redraw. Navigation, rotation and inspection always preempt it.
-  let changed=false;
-  for(const kind of ['pointerdown','wheel','keydown','resize']){
-    window.addEventListener(kind,()=>{if(hangar)changed=true},{passive:true,capture:true})
-  }
-  // GL objects and sync handles are invalid across a context generation.
-  cv.addEventListener('webglcontextlost',()=>{flightFence=null;submitted=settleUntil=0});
+  let pinch=0,flightFence,bayReady=false;
+  cv.addEventListener('webglcontextlost',()=>{flightFence=null;last=-1000});
   function selected(){
     const list=menuMode==='raid'?kitOf(manifest.data):[],w=list.find(o=>o.mods),id=w?def(w).gun:primaryGun();
     if(menuMode==='team')return {list,w,id:teamChoice,cfg:teamMod?bench.read(teamChoice):{}};
@@ -72,9 +63,10 @@ const lobby=(()=>{
       initial=true;portraits.preload(manifest.data.operator);
       prepareBay().then(()=>{bayReady=true}).catch(()=>{error='3D 不可用 · 仍可在仓库备份';update()})
     }
-    if(front.inert||!(bayReady||live)||error||now-last<(pref.reduced?100:low?65:16))return;
+    if(!(bayReady||live)||error||now-last<(pref.reduced?100:15))return;
+    // Prepare shaders under the existing fade, keeping the gate in charge.
+    if(front.inert&&(hangar||!$('#introGate')?.classList.contains('leaving')))return;
     try{
-      const dt=min(.12,(now-last)*.001);last=now;
       const cold=!hangar;
       if(cold)hangar=makeHangar();
       const gl=display.getContext();
@@ -82,14 +74,7 @@ const lobby=(()=>{
       if(flightFence){
         if(gl.clientWaitSync(flightFence,0,0)===gl.TIMEOUT_EXPIRED)return;
         gl.deleteSync(flightFence);flightFence=null;
-        if(submitted){
-          const blocked=now-submitted;
-          submitted=0;
-          if(blocked>120)settleUntil=now+min(360,blocked*.36)
-        }
       }
-      if(!changed&&now<settleUntil)return;
-      changed=false;settleUntil=0;
       const d=manifest.data,{list,id,cfg}=selected();
       if(stamp!==[d.operator,d.rev,pref.primary,JSON.stringify(cfg),gallery,ready,error,note,pref.reduced].join())update();
       hangar.show(d.operator,id,cfg,list);
@@ -103,28 +88,19 @@ const lobby=(()=>{
         if(flightFence)return
       }
       // Submit the first fully textured frame as soon as the entrance is available.
-      if(portraits.pending.size)return;
+      if(front.inert||portraits.pending.size)return;
+      // Only advance the clock on submissions. Polling an unsignaled fence
+      // must not eat the elapsed time of the rain and the character.
+      const dt=last<0||now-last>1000?1/60:(now-last)*.001;
+      last=now;
       const speed=pref.reduced?1:1-exp(-10*dt);
       rot+=speed*(target-rot);zoom+=speed*(depth-zoom);time+=dt*(pref.reduced?.23:1);
       inspect=max(0,inspect-dt);departure=max(0,departure-dt);
       hangar.paint(time,rot,zoom,inspect?sin(inspect/2.4*PI)**2:pref.reduced?0:.48*max(0,sin(time*.51+d.operator))**12,departure?sin(PI*departure/.7):0);
       if(gl.fenceSync){
         flightFence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
-        if(!front.classList.contains('live'))submitted=now
       }
       front.classList.add('live');
-      // Let the compositor present the actual character first. The same
-      // promise is awaited if a player deploys during background loading.
-      // Measure idle time from actual GPU progress, not submission.
-      if(!warming&&!live&&!cold&&!submitted){
-        warming=true;
-        const warm=()=>{if(state==='menu'&&!outfit.opening&&(!modal.open||panel==='outfit')&&!$('#rack').open)
-          prepare().catch(e=>{console.warn(e);error='战区载入失败';update()});
-          else warming=false};
-        // A short idle window buys the first gesture priority; the launch
-        // path can start the identical promise at any time.
-        if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:500});else setTimeout(warm,0)
-      }
     }catch(e){console.warn(e);error='机库渲染中止 · 请刷新';update()}
   }
   function roster(active){

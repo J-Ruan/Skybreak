@@ -187,6 +187,10 @@
 #introGate .cn{font-weight:900;letter-spacing:.53em;transform:none;margin-top:.45em}
 #introGate .cn i{background:linear-gradient(90deg,transparent,#ffa966);box-shadow:none;width:2.1em;height:2px;transform:none;margin:0 1em 0 0}
 #introGate .cn i:last-child{transform:scaleX(-1);margin:0 0 0 .49em}
+/* Reserve the final button box while the embedded scripts stream in. */
+#introGate .gateWait{display:grid;place-items:center;height:clamp(48px,min(5.1vw,9vh),92px)}
+#introGate .gateWait:after{content:"";width:22%;height:2px;background:linear-gradient(90deg,transparent,#ffbf83,transparent)}
+#introGate:not(.leaving)~#front{visibility:hidden}
 #introGate #enterGame{
  width:63%;height:clamp(48px,min(5.1vw,9vh),92px);margin:auto;position:relative;
  font-size:clamp(18px,min(1.79vw,3.2vh),35px);letter-spacing:.15em;
@@ -211,7 +215,7 @@
 @media(max-aspect-ratio:1/1){
  #introGate:before{background:linear-gradient(0deg,#04121d 15%,#041521ee 25%,#00142180 45%,transparent 67%)}
  #introGate .welcome{top:72%;left:50%;width:min(81vw,61vh)}
- #introGate #enterGame{height:clamp(52px,7.3vh,80px);width:75%}
+ #introGate .gateWait,#introGate #enterGame{height:clamp(52px,7.3vh,80px);width:75%}
 }
 .stillWater #introGate #enterGame{transition:none}
 @media(prefers-reduced-motion:reduce){#introGate #enterGame{transition:none}#enterGame:before{display:none}}

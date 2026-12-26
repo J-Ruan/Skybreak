@@ -134,6 +134,11 @@ function makeHangar(){
       target||=new T.WebGLRenderTarget(512,288);
       const dims=display.getDrawingBufferSize(resolution);
       target.setSize(min(900,round(dims.x*.48)),min(540,round(dims.y*.48)));
+      // Only the wet deck (st.y < .31) samples this mirror. Allow the
+      // full ripple offset and a bilinear guard band, even on portrait views.
+      const bottom=clamp(floor((1-.31+2*up/H-.018)*target.height)-2,0,target.height-1);
+      target.scissor.set(0,bottom,target.width,target.height-bottom);
+      target.scissorTest=true;
       mirror.copy(cam);mirror.position.y=-cam.position.y+.018;mirror.rotation.x=-cam.rotation.x;
       floorMesh.visible=false;
       const bg=bay.background,alpha=display.getClearAlpha();

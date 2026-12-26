@@ -30,22 +30,9 @@
  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="3"/></symbol>
 </defs></svg>
 <canvas id="world"></canvas><div id="edgeBlur" aria-hidden="true" hidden></div>
-<img hidden id="wearB" src="WEAR_URI" alt="">
-<img hidden id="quayNight" src="QUAYNIGHT_URI" alt="">
-<img hidden id="quayDay" src="QUAYDAY_URI" alt="">
-<img hidden id="quayPlate" src="APRON_URI" alt="">
-<img hidden id="grit" src="GRIT_URI" alt="">
-<img hidden id="hull" src="HULL_URI" alt="">
-<img hidden id="backdrop" src="SKY_URI" alt="">
-<section id="front">
- <img id="cover" src="COVER_URI" alt="">
- <div class="specks"></div>
- <div id="tools">
-  <button class="round" aria-label="静音" data-do="sound"><svg><use href="#sound"/></svg></button>
-  <button class="round" aria-label="全屏" data-do="full"><svg><use href="#expand"/></svg></button>
- </div>
- <nav id="modes" aria-label="游戏模式"></nav>
- <main>
+<section id="introGate" aria-label="破空行动">
+ <img fetchpriority="high" src="COVER_URI" alt="">
+ <div class="welcome">
   <h1 aria-label="SKYBREAK 破空行动">
    <svg viewBox="0 0 718 120" class="title" aria-hidden="true">
    <g transform="translate(26 10) skewX(-14)" fill="#f8faf8" fill-rule="evenodd">
@@ -61,6 +48,17 @@
    </svg>
    <span class="cn"><i></i>破空行动<i></i></span>
   </h1>
+  <div class="gateWait" role="status" aria-label="正在载入"></div>
+ </div>
+</section>
+<section id="front" inert>
+ <div class="specks"></div>
+ <div id="tools">
+  <button class="round" aria-label="静音" data-do="sound"><svg><use href="#sound"/></svg></button>
+  <button class="round" aria-label="全屏" data-do="full"><svg><use href="#expand"/></svg></button>
+ </div>
+ <nav id="modes" aria-label="游戏模式"></nav>
+ <main>
   <div class="launch">
    <button data-do="start" id="start"><span><svg><use href="#play"/></svg><b>开始行动</b></span></button>
    <button id="rackLaunch" data-do="armory"><span><svg><use href="#swap"/></svg>军械库<b id="currentGun"></b><svg><use href="#arrow"/></svg></span></button>
@@ -119,6 +117,13 @@
   <aside><div id="specs"></div><button id="equip" class="btn hot">装备</button></aside>
   <nav id="inventory" aria-label="型号列表"></nav>
 </dialog>
+<img hidden id="wearB" decoding="async" src="WEAR_URI" alt="">
+<img hidden id="quayNight" decoding="async" src="QUAYNIGHT_URI" alt="">
+<img hidden id="quayDay" decoding="async" src="QUAYDAY_URI" alt="">
+<img hidden id="quayPlate" decoding="async" src="APRON_URI" alt="">
+<img hidden id="grit" decoding="async" src="GRIT_URI" alt="">
+<img hidden id="hull" decoding="async" src="HULL_URI" alt="">
+<img hidden id="backdrop" decoding="async" src="SKY_URI" alt="">
 <!--CODE-->
 </body>
 </html>

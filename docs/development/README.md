@@ -24,15 +24,17 @@ git diff --exit-code -- dist
 
 ## 浏览器测试
 
-测试使用 Python Playwright 和 PATH 中的 `chromium`。测试在隔离的临时浏览器中进行。无需玩家档案，勿将私人备份放到仓库中。
+测试使用 Python Playwright 和 PATH 中的 `chromium`。资源解码核对另需 Node.js 18+，逐像素对照另需 Pillow。测试在隔离的临时浏览器中进行。无需玩家档案，勿将私人备份放到仓库中。
 
 | 场景 | 命令 | 检查项 |
 | --- | --- | --- |
 | 构建产物 | `python tests/verify.py` | 两份 SHA-256、ZIP 文件列表与 HTML 字节 |
+| 冷启动与动画 | `python tests/first_light.py --deploy` | 仅回环地址，真实时钟，记录首屏、动画、长任务与练习局出战。加 `--fallback` 检查禁用 Worker 的情况 |
+| 大厅画面对照 | `python tests/first_light_pixels.py test-output/v7-base.html` | 先从 `65a4e12` 导出基线 HTML，对比三种固定视角的颜色缓冲，见[性能专项](../design/first-light.md) |
 | 断网启动 | `python tests/zip_launch.py` | 解压、离线内存路由、封面、大厅、大逃杀跳伞、返回与刷新 |
 | 机库与港区 | `python tests/quay.py` | 离线检查八名干员近景和背包、站姿与握点、封面及局外鼠标水纹、六种尺寸的市场、买卖、仓库、档案、14 把主武器取景、昼夜天气及闪电设置。加 `--capture` 在 `test-output/riverwatch/` 保存本地截图 |
 | 小屏大厅与天气 | `python tests/quay.py --touch` | 模拟触控，核对横竖屏靶场及出发按钮的可点击区域，逐项切换 14 个天气选项 |
-| 中文配音 | `python tests/voice_assets.py` | [暗流与中文语音](voice-master.md)、66 个片段、台词、峰值、首尾和音乐内嵌 |
+| 无损资源与配音 | `python tests/voice_assets.py` | [暗流与中文语音](voice-master.md)、66 个片段、台词、峰值、首尾和音乐内嵌 |
 | 声音 | `python tests/mix.py` | [大厅配乐与脚步](quiet-harbor.md)、静音、试听、动态混音、脚步与播报优先级、字幕、断网本地选曲与损坏文件回退 |
 | 六种玩法 | `python tests/modes.py` | 分别进入、射击、渲染、暂停、返回、检查残留对局。可追加单个模式名 |
 | 雾线 · 实战 | `python tests/veil.py` | 夜港零开火回收、复盘、三种投掷物与存档隔离 |

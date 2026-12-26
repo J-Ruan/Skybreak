@@ -393,12 +393,9 @@ function battleMixer(engine,reports){
   const history=new Map();
   function clip(key,ctx){
     if(!voices.has(key)){
-      const [,n,encoded]=dispatch[key],raw=atob(encoded);
+      const [,n,encoded]=dispatch[key],raw=unpack16(encoded);
       const buffer=ctx.createBuffer(1,n,speechRate),a=buffer.getChannelData(0);
-      for(let i=0;i<n;i++){
-        const value=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);
-        a[i]=(value<<16)/2147483648
-      }
+      for(let i=0;i<n;i++)a[i]=raw[i]/32768
       voices.set(key,buffer)
     }
     return voices.get(key)

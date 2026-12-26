@@ -52,9 +52,8 @@
     param.setTargetAtTime(v, ctx.currentTime, duration);
   }
   // Reusable mono buffers keep even a crowd of effects independent of render FPS.
-  // Generate immutable PCM in the original order, in small jobs after
-  // entering. There is no context or playback in this step. A first input
-  // arriving between jobs simply finishes the same iterator synchronously.
+  // Begin decoding without a playback context. An early gesture resumes
+  // the device immediately but leaves the pending generator on its worker.
   const mono=n=>ctx?ctx.createBuffer(1,n,sr):new AudioBuffer({numberOfChannels:1,length:n,sampleRate:sr});
   function* samples(){
     instruments();
@@ -63,7 +62,11 @@
     yield;
     weatherBank()
   }
-  let cursor,warming=false,producer,primed=false;
+  let cursor,warming=false,producer,primed=false,device;
+  function completeBank(){
+    primed=true;
+    if(device)unlock()
+  }
   // Reuse the actual generators. PCM and the terminal PRNG state must travel
   // together so the first acoustic event uses exactly the same stream.
   function inWorker(){
@@ -73,7 +76,7 @@
       'const tau=2*PI,step=15/170,sr='+sr+',reports='+JSON.stringify(reports)+';',
       'let rng='+rng+';const bank={},random='+random+',tri='+tri+',saw='+saw+',unit='+unit+';',
       'const mono=n=>{const a=new Float32Array(n);return {getChannelData:()=>a}};',
-      samples,make,instruments,effects,arsenal,resonator,foley,weatherBank,
+      unpack16,samples,make,instruments,effects,arsenal,resonator,foley,weatherBank,
       'for(const phase of samples()){}',
       'const pcm={};for(const k in bank)pcm[k]=bank[k].getChannelData(0);',
       'postMessage([rng,pcm],Object.values(pcm).map(v=>v.buffer));'
@@ -96,8 +99,9 @@
           const buffer=mono(pcm[key].length);
           buffer.getChannelData(0).set(pcm[key]);staged[key]=buffer
         }
-        Object.assign(bank,staged);rng=seed;primed=true
-      }catch{warmSlices()}
+        Object.assign(bank,staged);rng=seed
+      }catch{warmSlices();return}
+      completeBank()
     };
     return true
   }
@@ -110,10 +114,11 @@
   function warmSlices(){
     cursor??=samples();
     const run=()=>{
-      const end=performance.now()+24;
+      const end=performance.now()+6;
       while(!ctx&&!cursor.next().done){
         if(performance.now()>=end){setTimeout(run,0);return}
       }
+      completeBank()
     };
     setTimeout(run,0)
   }
@@ -402,13 +407,10 @@
       })
     });
     [/*COMMS*/].forEach((str,i)=>{
-      // Native 24 kHz mono, signed little-endian PCM. Decode once on unlock.
-      const raw=atob(str),clip=bank['call'+i]=mono(raw.length/2);
+      // Native 24 kHz mono, signed little-endian PCM. Unpack once per bank.
+      const raw=unpack16(str),clip=bank['call'+i]=mono(raw.length);
       const samples=clip.getChannelData(0);
-      for(let j=0;j<samples.length;j++){
-        const value=raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8);
-        samples[j]=(value<<16)/2147483648
-      }
+      for(let j=0;j<samples.length;j++)samples[j]=raw[j]/32768
     });
     yield;
     yield* arsenal();
@@ -560,7 +562,13 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     if (!ctx) {
-      try { ctx = soundtrack.context(AC) } catch { return }
+      try { device??=soundtrack.context(AC) } catch { return }
+      if(!primed&&window.AudioBuffer){
+        if(device.state==='suspended'&&!device.startRendering)device.resume().catch(()=>{});
+        warm();
+        return
+      }
+      ctx=device;device=null;
       master = ctx.createDynamicsCompressor();
       master.knee.value = 10;
       master.threshold.value = preset==='night'?-23:-12;
@@ -605,7 +613,6 @@
       delay.delayTime.value = step*3;
       wide.connect(delay);
       delay.connect(filter(gain(right,.24),'lowpass',2900));
-      if(producer){producer.terminate();producer=null}
       if(!primed){
         cursor??=samples();
         while(!cursor.next().done){}

@@ -1,6 +1,6 @@
 // Shared geometry is baked in district batches. Collision and route data stay
 // resident. Small dressing meshes are created once, on first approach.
-function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch}){
+async function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch}){
   const pearl=0xc2cecf,cyan=0x63f5ff,amber=0xffb638,navy=0x214455,red=0xcb402a;
   const chunks=[],lights=[];
   gridLights=glow.clone();
@@ -336,8 +336,10 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
       }
     })
   }
+  await yieldBuild();
   office(0,0xc06b35);office(3,0x19a79c);office(4,fire);
   ammo(-44,0,-109);ammo(4,4,-109);
+  await yieldBuild();
   // Foundry: two loading bays, an operable west shutter and staggered press line.
   group(40,-70);
   rooms.push({x:40,z:-70,w:12,d:11,h:9});
@@ -440,6 +442,7 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
     for(let j of [-1,1])box(43+j*.47,5.42,-68,.064,2.89,.07,dusk);
     box(43,4,-68,1.31,.54,.73,yellow)
   });
+  await yieldBuild();
   // A roof beacon, an evacuation sign and lit depth markers distinguish
   // the service exit from the open through passage.
   group(-50,-51);
@@ -546,6 +549,7 @@ function buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate
   }
   sign(40,5.44,-44.87,7.2,1.32,'12  /  POWER','#193647','#fff');
   solid(40,4.69,-45,14,1.6,.22,steel);block(44,-36);
+  await yieldBuild();
   group(-40,0);
   gantry(12,-40,13);
   for(let k of [-1,1]){

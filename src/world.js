@@ -331,6 +331,7 @@ async function city(scene,lit){
     box(0,6.19,z,13,.25,1.66,slate);box(0,6.02,z,9,.1,.4,teal);
     label(0,6.55,z-Math.sign(z)*1.09,4.3,.62,'PORT    /    07','#233851','#fff',z<0?0:PI)
   }
+  await yieldBuild();
   // Maintenance girders, catenary lines, wind lights and drainage grates.
   for(let k of [-1,1]){
     const z=23*k;
@@ -383,6 +384,7 @@ async function city(scene,lit){
     }
   }
   bake();
+  await yieldBuild();
   // Cargo shells and power modules. Shared dimensions drive the collisions.
   // Pressed corners include both the edge bevel and the tighter top lip.
   const castings=new Map();
@@ -575,7 +577,7 @@ async function city(scene,lit){
   });
 
   await yieldBuild();
-  const stream=buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch});
+  const stream=await buildDistricts({scene,box,pipe,beam,label,bake,glow,lit,turn,cast,crate,rand,interruptBatch});
   await yieldBuild();
   installFixtures();indexPort();resetPort();
   lit.plates=sceneryObjects(dockPlates);

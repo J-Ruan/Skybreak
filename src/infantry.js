@@ -615,7 +615,7 @@
     }
     const grain=new T.DataTexture(data,256,256);
     grain.wrapS=grain.wrapT=T.RepeatWrapping;grain.generateMipmaps=true;grain.minFilter=T.LinearMipMapLinearFilter;grain.magFilter=T.LinearFilter;grain.needsUpdate=true;
-    return {hips:uniform(hipGear),palm:uniform(palm),thigh:uniform(thigh),shin:uniform(shin),boot:uniform(boot),grain}
+    return {grain}
   }
   function armor(grain,role){
     const tint={commander:0x9c9191,engineer:0xffd596,shield:0xb9d3e7,scout:0x98d7e6,sniper:0xd4e58b,medic:0xc9ffff,heavy:0xf9d1bb};
@@ -696,6 +696,11 @@
   window.makeInfantry=(role='rifle',operator=-1)=>{
     if(!['rifle','medic','heavy','sniper','shield','commander','engineer','scout'].includes(role))role='rifle';
     resource ||= materials();
+    // The operator has tailored garments. Build the field meshes once,
+    // only when a field actor actually needs them.
+    if(operator<0&&!resource.hips)Object.assign(resource,{
+      hips:uniform(hipGear),palm:uniform(palm),thigh:uniform(thigh),shin:uniform(shin),boot:uniform(boot)
+    });
     // The lobby mounts the real carry model. Only a field actor needs
     // the AI carbine and base fatigues. The riot shield is still issued.
     const rig=operator<0||role==='shield'?loadout(role):null;

@@ -50,6 +50,9 @@ function showPanel(id,words){
   modal.classList.toggle('shore',state==='menu'||state==='result');
   panel=id;modal.dataset.screen=id;content.innerHTML=words;
   if(!modal.open)modal.showModal();
+  // A deployment sheet signals intent. Do not build the entire port
+  // while the player is watching the operator or browsing the roster.
+  if(['outfit','teamSetup','rulesUI','brief9'].includes(id))warmField()
   modal.scrollTop=0
 }
 function openScreen(id){
@@ -154,7 +157,22 @@ function back(){
   }else if(panel==='error')home()
 }
 function pause(){if(state==='play'){Sound.quiet(true);resetInput();openScreen('pause')}}
-let preparing;
+let preparing,warmQueued=false;
+function warmField(){
+  if(state!=='menu'||front.inert||live||preparing||warmQueued)return;
+  warmQueued=true;
+  const warm=()=>{
+    warmQueued=false;
+    if(state==='menu'&&!document.hidden&&!live&&!preparing)
+      prepare().catch(e=>console.warn('战区预载失败',e))
+  };
+  if(window.requestIdleCallback)requestIdleCallback(warm,{timeout:48});
+  else setTimeout(warm,0)
+}
+// Selecting a mode or pressing Deploy is an earlier signal than the sheet.
+// A quick launch always joins prepare() directly, without waiting for idle.
+$('#start').addEventListener('pointerdown',warmField,{passive:true});
+$('#modes').addEventListener('click',e=>{if(e.target.closest('[data-do^="mode-"]'))warmField()});
 async function prepare(){
   if(live)return;
   if(!preparing)preparing=build().then(()=>{live=true}).finally(()=>{preparing=null});
@@ -440,24 +458,19 @@ $$('[data-touch]').forEach(button=>{
   })
 });
 let samples=0,cost=0,rescaleAfter=0;
-// Allow the browser to dispatch input and present changes to the HTML
-// controls separately from the live 3D backdrop. One outstanding job,
-// consuming the latest time and selection, with no queued stale frames.
+// Keep the software driver off the input/compositor turn. A hardware
+// renderer can submit directly on the refresh clock. Both use one GPU fence.
 let bayTask=false;
 function presentBase(now){
-  if(!front.classList.contains('live')||!window.requestIdleCallback){
-    lobby.frame(now);
-    return
-  }
   if(bayTask||modal.open||$('#rack').open||document.hidden||outfit.opening)return;
-  bayTask=true;
-  requestIdleCallback(()=>{
+  const draw=t=>{
     bayTask=false;
-    // Do not start a costly GL submission in the middle of a button press
-    // or while the departure sheet is waiting for its inventory lease.
     if(state==='menu'&&!outfit.opening&&!front.querySelector('button:active')&&
-       !navigator.scheduling?.isInputPending?.())lobby.frame(performance.now())
-  },{timeout:100})
+       !navigator.scheduling?.isInputPending?.())lobby.frame(t)
+  };
+  if(!low||!window.requestIdleCallback||!front.classList.contains('live'))return draw(now);
+  bayTask=true;
+  requestIdleCallback(()=>draw(performance.now()),{timeout:40})
 }
 function loop(now){
   const elapsed=max(0,(now-lastFrame)*.001);lastFrame=now;
@@ -492,16 +505,13 @@ window.onresize=()=>{
 };
 // First open only. Keep the underlying hub inert through the fade and debounce.
 function showCover(){
-  const gate=document.createElement('section');
-  gate.id='introGate';gate.setAttribute('aria-label','破空行动');
-  gate.innerHTML='<div class="welcome"><button id="enterGame"><span>'+icon('play')+'进入游戏</span></button></div>';
-  const art=$('#cover').cloneNode(false);
-  art.removeAttribute('id');
-  gate.prepend(art);
-  gate.querySelector('.welcome').prepend($('#navigation h1').cloneNode(true));
+  const gate=$('#introGate');
+  const art=gate.querySelector('img').cloneNode(false);
+  art.id='cover';
+  front.prepend(art);
+  gate.querySelector('.gateWait').outerHTML='<button id="enterGame"><span>'+icon('play')+'进入游戏</span></button>';
   if(!pref.reduced)gate.append($('.specks').cloneNode(true));
   else gate.style.transition='none';
-  document.body.append(gate);
   front.inert=true;
   const button=$('#enterGame');
   let entering=false;
@@ -513,14 +523,13 @@ function showCover(){
     }
   };
   window.addEventListener('keydown',key,true);
-  // Decode the immutable operator and material atlases while the user
-  // is reading the cover. Never start a session, write saves or unlock
-  // sound. A click uses the same pending resources without a timer.
+  // Share image decodes, renderer and lighting with the entry gesture.
+  // No world construction, session, saves, playback or frame loop here.
   if(window.requestIdleCallback)requestIdleCallback(()=>{
     Sound.warm();
     if(!entering&&!document.hidden){
       portraits.preload(manifest.data.operator);
-      for(const id of ['backdrop','hull','grit','wearB'])document.getElementById(id).decode().catch(()=>{})
+      prepareBay().catch(()=>{})
     }
   });
   button.addEventListener('click',e=>{

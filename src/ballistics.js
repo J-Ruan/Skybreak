@@ -124,7 +124,7 @@ function updateHandling(dt){
   const breathing=(1-p.breath*.965)*p.aim*stance*(1+p.move*2.1)*(gun.lens?.0051:.0015)*gun.sway*(p.exhausted?1.7:1);
   p.swayX=sin(s.time*1.87)*breathing;p.swayY=sin(s.time*3.11+.76)*breathing*.72;
   if(p.inspect){
-    p.inspect+=dt/2.46;
+    p.inspect+=dt/handlingCards[p.mode][0];
     if(p.inspect>=1||p.shot||input.fire||input.aim||p.zoom||p.sprint>.2||p.vault)p.inspect=0
   }
   if(p.melee){
@@ -137,6 +137,9 @@ function updateHandling(dt){
 function trigger(dt,carry){
   const i=p.mode,style=p.fireModes[i];
   p.finger=p.shot?.21:max(0,p.finger-dt);p.shot=false;
+  // Don't bank a tap against cover. A held automatic trigger is sampled
+  // again on the first clear tick, including during the cooldown.
+  if(p.wall>.8){p.finger=p.burst=0;return}
   if(s.lab?.finished||p.swap||p.reload||p.melee||p.vault||p.inspect||p.sprint>.42||p.delay)return;
   if(!p.ammo[i]||p.chamber[i]){
     if(availableAmmo()||p.chamber[i]&&p.ammo[i])reload();
@@ -144,9 +147,6 @@ function trigger(dt,carry){
     return
   }
   if(!p.finger&&!p.burst&&!(input.fire&&style===0))return;
-  if(p.wall>.8){
-    p.burst=0;return
-  }
   if(style===2&&!p.burst)p.burst=min(3,p.ammo[i]);
   p.finger=0;
   shoot(carry);
@@ -167,7 +167,7 @@ function shoot(carry=0){
   p.ammo[mode]--;p.kick=1;s.bullets++;
   s.lastDischarge={mode,time:s.time,rapid:p.rapid};
   const fast=mode===13&&p.rapid;
-  p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);
+  p.cycle=60/dialRPM(gun);p.delay=max(.001,p.cycle-carry);crossfire.fire(mode);
   if(s.tactical)refreshGear();groundNoise(p.pos,gun.noise);
   const dir=forward(),start=p.eye,right=sideVec(),up=right.clone().cross(dir);
   const out=start.clone().addScaledVector(dir,.62).addScaledVector(right,p.shoulder*(.22-.2*p.aim)).addScaledVector(up,-.19+.13*p.aim);
@@ -349,7 +349,7 @@ function rounds(dt){
     }else if(cover){
       portDamage.impact(cover.wall,g.damage*f.power*(f.shot.damage??p.damage),end,s.match&&f.shot.attack.id?'bot':'player');
       if(s.lab)labWall(f,cover,end);
-      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic&&!cover.wall.car&&!cover.wall.off&&!cover.wall.part);
+      if(f.tracer)impacts.hit(end,cover.normal,cover.kind,g.scope?1.6:.82,!cover.wall.dynamic&&!cover.wall.car&&!cover.wall.off&&!cover.wall.part,dir);
       if(!f.ignored&&(cover.kind==='wood'&&cover.exit-d<.66||cover.kind==='glass'&&cover.wall.part&&cover.wall.off)){
         if(f.tracer)Sound.spot('through',end,'crack',.19,1.22,f.shot.attack);
         f.power=g.scope?.84:g.heavy?.66:.48;f.ignored=cover.wall;

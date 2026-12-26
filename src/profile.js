@@ -149,6 +149,8 @@ const archive=(()=>{
        (p.killStyle===undefined||['streak','all','english'].includes(p.killStyle))&&
        (p.scoreMode===undefined||['adaptive','full','off'].includes(p.scoreMode))&&
        (p.dynamics==null||['field','night'].includes(p.dynamics))&&
+       ['motion','trauma'].every(k=>p[k]===undefined||Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1)&&
+       ['edgeBlur','flyby'].every(k=>p[k]===undefined||typeof p[k]==='boolean')&&
        [p.tactical,p.advance,p.reduced,p.assist,p.shake,p.mute].every(v=>typeof v==='boolean')&&
        [p.bests,p.gearBest,p.tacticalBest].every(a=>a?.length===3&&a.every(n=>int(n))),'settings');
     ok(!d.team||['胜利','战败','平局'].includes(d.team.result)&&[d.team.kills,d.team.deaths,d.team.assists].every(n=>int(n)),'team');
@@ -158,7 +160,7 @@ const archive=(()=>{
   }
   function hydrate(d){
     if(!Object.hasOwn(d.settings,'primary'))delete pref.primary;
-    Object.assign(pref,audioDefaults,{voice:d.settings.fx,killStyle:d.settings.killVoice===true?'english':'streak'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
+    Object.assign(pref,audioDefaults,combatDefaults,{voice:d.settings.fx,killStyle:d.settings.killVoice===true?'english':'streak'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
     pref.captionSize=d.settings.captionSize;pref.opaque=d.settings.opaque;pref.simple=d.settings.simple;
     pref.layout7=structuredClone(d.settings.layout7||{});options7.clean();
     Object.assign(bench.data,structuredClone(d.workshop));

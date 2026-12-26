@@ -387,6 +387,12 @@ window.createRig = function createRig(){
     const obj=new T.Sprite(mat);scene.add(obj);obj.visible=false;
     return {obj,age:1,velocity:V()}
   });
+  // A thin curling thermal plume trails the muzzle after sustained fire.
+  // Group all wisps under the unit, separate from the scaled flash sprite.
+  const vapour=sceneryObjects(()=>Array.from({length:4},()=>{
+    const obj=new T.Sprite(new T.SpriteMaterial({map:smokeMap.map,color:0xcedee4,transparent:true,depthWrite:false}));
+    unit.add(obj);obj.visible=false;return obj
+  }));
   const plume=canvas(192,192);
   {
     const a=plume.ctx;
@@ -584,7 +590,7 @@ window.createRig = function createRig(){
   const scratch=V(),neutral=new T.Quaternion();
   let lastMode=-1,lastAmmo=0,previousShots=0,lastTime=-1,wasLeft=false;
   let recoil=0,velocity=0,bias=0,flareAge=1,crouched=0,prone=0;
-  let pendingCase=false,seenShot;
+  let pendingCase=false,seenShot,epoch=-1;
   let run=0,offset=0,impact=0,slip=0,show=0,bash=0;
   // Opposing impulses form a damped spring with an analytic solution.
   // Variable step length (including low-FPS touch devices) is intentional.
@@ -608,11 +614,21 @@ window.createRig = function createRig(){
       bias=(rnd()-.5)*strength
     }
   }
-  function update({dt=1/60,time=0,aspect=16/9,viewBob=0,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
+  function update({dt=1/60,pose=null,motion=1,time=0,aspect=16/9,viewBob=0,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
     sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,discharge,bolt=false}={}){
     if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
     const gun=wield(),{g,mag,len,eyeY:sy,action,feed,stack,runner}=customize(mode,gun.cfg);
-    const reset=time<lastTime||lastTime<0;
+    const reset=time<lastTime||lastTime<0||pose&&pose.epoch!==epoch;
+    if(pose)epoch=pose.epoch;
+    // Elapsed simulation time expires effects after skipped renders.
+    // Use render dt only for the rig's short interpolated transitions.
+    const elapsed=reset?0:max(0,time-lastTime);
+    if(elapsed>.22){
+      for(const q of shells){q.age=1;q.obj.visible=false}
+      if(elapsed>.72)for(const q of puffPool){q.age=1;q.obj.visible=false}
+      flareAge+=elapsed;
+      if(elapsed>.45)velocity=recoil=bias=0
+    }
     const changed=mode!==lastMode;
     if(changed||reset){
       if(arms[lastMode])arms[lastMode].g.visible=false;
@@ -631,7 +647,9 @@ window.createRig = function createRig(){
     previousShots=shotCount??0;lastAmmo=ammo;lastTime=time;
     const pistol=mode===14,top=mode===0,heavy=gun.heavy,manual=mode===10,scope=gun.scope;
     const narrow=min(1,aspect/1.26),mass=gun.weight;
-    const holster=sin(swap*PI);
+    const [,cant,flip,pan,liftGun,push,turnAt,tilt]=handlingCards[mode];
+    const holster=swap<.5?ramp(swap,0,.46):1-ramp(swap,.54,1);
+    const draw=swap>.5?sin(tau*(swap-.5)):0;
     // Hide the mirrored shoulder transition below the sight line.
     const left=shoulder<0;
     if(left!==wasLeft){wasLeft=left;offset=reset?0:1}
@@ -643,7 +661,8 @@ window.createRig = function createRig(){
     show=inspectPose?inspectPose:approach(show,0,32,dt);
     bash=swipe?swipe:approach(bash,0,32,dt);
     const review=show*(1-aim);
-    const rollView=review*ramp(inspect,.31,.63);
+    const rollView=review*ramp(inspect,turnAt-.13,turnAt+.14);
+    const check=review*envelope(inspect,.21,.32,.36,.56);
     const knock=bash*envelope(melee,.14,.355,.39,.74);
     const windup=bash*(1-ramp(melee,.18,.36));
     const leap=vault?sin(PI*clamp(vault/(vaultMax||.49))):0;
@@ -656,10 +675,12 @@ window.createRig = function createRig(){
     // On resume a zero-length step can have an undefined travel speed.
     // Never let one bad sample poison the accumulated walk phase.
     if(!Number.isFinite(move))move=0;
-    walk+=dt*(7.3+4.6*run)*move*mobility;
+    if(pose)walk=pose.step;
+    else walk+=dt*(7.3+4.6*run)*move*mobility;
     const sway=move*mobility*(1-.73*slip),step=sin(walk)*sway;
-    const bob=(sin(walk*2)-.28*cos(walk*4))*sway;
-    const inhale=sin(time*2.04)*(.003+heat*.001)*(1-breath);
+    const bob=(-cos(walk*2-.39)-.22*cos(walk*4-.52))*sway;
+    const airCycle=pose?.breath??time*2.04;
+    const inhale=sin(airCycle)*(.004+heat*.001+.005*(pose?.stress||0))*(1-breath)*motion;
     // The empty reload withdraws the old magazine quickly, seats a fresh
     // one at 62% and sends the support hand forward for the final cycle.
     const dry=empty||bolt;
@@ -682,35 +703,43 @@ window.createRig = function createRig(){
     const hustle=run*(1-charge)*(1-review)*(1-bash)*(1-slip)*(1-leap);
     const close=wall*(1-charge)*(1-bash)*(1-leap)*(1-review);
     const angle=pistol?.147:scope?.19:top?.293:heavy?.23:.252;
+    const effort=pose?motion*(1-review)*(1-bash)*(1-charge)*(1-leap)*(1-close):0;
+    const brake=effort*(pose?.stop||0),lag=effort*mirror*(pose?.sway||0);
+    const stair=effort*(pose?.rise||0),recover=effort*(pose?.recover||0)*(1-slip);
     const carry=side*mirror;
     const crouchShift=-.016*crouched+.028*prone;
     const sizeAdjustment=clamp((len-.73)/1.22);
     const x=((pistol?.225:.305)+(.012+.035*hustle)*step-.024*turn*mirror-.016*carry
       +(top?.038:.068)*charge-.08*(1-narrow)-.116*hustle-.067*slip+.041*leap
-      +.07*lean*mirror+.129*close-.081*review+.123*windup-.35*knock);
+      +.07*lean*mirror+.129*close-.081*review+.036*lag-.036*holster+.123*windup-.35*knock);
     const y=-.282-(sy-.18)*.64-.075*(1-narrow)+(.007+.015*hustle)*bob+inhale-.056*dash
       -.27*holster-.39*offset-.035*air-.01*lift+(top?.007:.15)*charge-.025*pull+.012*latch
       +crouchShift-.076*hustle-.111*leap-.048*slip-.058*impact-.033*close
-      +.201*review+.022*sin(inspect*tau)*review-.085*windup+.211*knock;
+      +(.201+liftGun)*review+.022*sin(inspect*tau)*review+.012*check
+      -.027*brake-.23*stair-.026*recover+.016*draw-.085*windup+.211*knock;
     const z=-1.021-.36*(1-narrow)+.042*aim-.122*charge+.02*latch-.06*hustle+.04*air+.042*impact
-      -.084*close-.072*leap-(.172+.317*sizeAdjustment)*review+.087*windup-.34*knock;
+      -.084*close-.072*leap-(.172+.317*sizeAdjustment-push+(heavy?.24:top?.075:0))*review-.068*brake+.038*check+.087*windup-.34*knock;
     root.position.set(x*narrow*hip,y*hip-sy*aim-.27*viewBob*hip*(1-charge),z+.066*jump);
     const pitch=.067-.13*dash+.122*charge-.46*holster-.41*offset-.07*cycleBolt
       -.092*impact+.032*air-.046*slip-.11*leap+.02*bob*hustle-.072*hustle
-      +(.73-.21*sizeAdjustment)*close-.048*review+.06*rollView+.241*windup-.064*knock;
+      -.055*brake-.11*stair-.073*recover+.044*check+.49*inhale
+      +(pistol?.87:.76-.18*sizeAdjustment)*close-.048*review+.06*rollView+.241*windup-.064*knock;
     const yaw=angle*narrow+.03*turn*mirror+.36*charge+.52*hustle+.041*hustle*step
-      +.12*slip-.47*leap-.204*close+(1.02-.23*sizeAdjustment)*review-.225*rollView
+      +.12*slip-.47*leap-.204*close+(1.02+pan-.23*sizeAdjustment)*review-.225*rollView
+      +.06*lag+.21*holster-.059*draw
       -.26*windup+.58*knock;
     const roll=-.075+.016*step-.071*carry+.041*turn*mirror+(top?.7:-1.04)*charge
       +.143*dash-.09*cycleBolt-.144*lean*mirror-.32*hustle+.31*slip+.38*leap
-      -.29*close-.07*pull-.05*seat-.326*review+1.13*rollView-.32*windup-.55*knock;
-    root.rotation.set(pitch*hip+jump*(.048-.033*aim),yaw*hip+.026*bias*jump,(roll*hip)+.021*jump*bias);
+      -.29*close-.07*pull-.05*seat+cant*review+flip*rollView
+      +.068*lag-.23*holster+.062*draw+.05*recover-.32*windup-.55*knock;
+    root.rotation.set(pitch*hip+jump*(.048-.033*aim),yaw*hip+.026*bias*jump,(roll*hip)+jump*(.021*bias+.03*tilt*(1-.65*aim)));
     unit.position.z=.012*jump;
     pulse.position.z=-len-.055-(parts[gun.cfg.muzzle]?.length||0);
     const reach=mode===1?.754:top?.55:mode===8?.51:heavy?.332:scope?.36:.244;
     const retained=(dry?.49:.345)*(heavy?1.15:1);
     mag.position.set((- .056-.087*drop)*drop,(top?.263:-retained)*drop+.011*seat,(top?.245:.03)*drop);
-    mag.rotation.z=(top?.115:-.115)*drop;
+    mag.rotation.z=(top?.115:heavy?-.055:-.115)*drop;
+    mag.rotation.x=(mode===2||mode===6?.31:top?-.18:heavy?.024:.08)*drop;
     if(feed){
       feed.position.y=.019*jump;feed.position.x=(mode===12?-1:1)*.017*jump;
       feed.visible=ammo>0||reload>.41
@@ -718,7 +747,7 @@ window.createRig = function createRig(){
     grip.position.z=(scope?(manual?.107:.069):mode===8?-.079:top?-.075:0)+.155*cycleBolt;
     grip.position.y=(manual?.058:0)+.195*handle;
     grip.rotation.z=.43*handle;
-    hand.rotation.set(-.52*rackHand+.22*review,.07*step*hustle+.23*pull,-root.rotation.z*max(grasp,rackHand,review*.44));
+    hand.rotation.set(-.52*rackHand+.22*review+.113*check,.07*step*hustle+.23*pull,-root.rotation.z*max(grasp,rackHand,review*.44));
     // Hold the pick-up point fixed while the palm turns around it.
     const wrist=scratch.set(-.15,-.099,-.37).applyQuaternion(hand.quaternion);
     hand.position.set(-.115+grasp*(heavy?-.103:-.016)+mag.position.x-.044*rackHand,
@@ -741,7 +770,7 @@ window.createRig = function createRig(){
     if(stack)stack.visible=ammo>0||reload>.41;
     if(runner)runner.position.z=max(mode===1||mode===8?0:.086*kick,.121*pull);
     root.visible=!gun.lens||aim<.56;
-    const localSmoke=top?.41:heavy?.94:.72;
+    const localSmoke=(top?.41:heavy?.94:.72)*(gun.cfg.muzzle==='suppress'?.36:1);
     if(fired){
       flareAge=0;flame.material.rotation=rnd()*tau;rays.material.rotation=(rnd()-.5)*.55;
       const q=puffPool.find(x=>x.age>.72);
@@ -753,6 +782,17 @@ window.createRig = function createRig(){
         q.obj.material.rotation=rnd()*tau;q.size=localSmoke;q.strength=heat
       }
     }else flareAge+=dt;
+    const steam=clamp(((pose?.heat||0)-.34)*1.55)*(1-aim)*(1-charge)*(1-holster);
+    for(let j=0;j<vapour.length;j++){
+      const cloud=vapour[j];
+      cloud.visible=steam>.025;
+      if(!cloud.visible)continue;
+      const t=(time*1.12+j/4)%1;
+      cloud.position.set(.053*sin(6*t+time*4)*t,.028+.33*t,pulse.position.z-.032-.045*t);
+      cloud.material.rotation=sin(time*4+t*4)*.32;
+      cloud.scale.set(.058+.133*t,.182+.24*t,1);
+      cloud.material.opacity=.138*steam*sin(PI*t)
+    }
     const glow=gun.flash*Math.exp(-flareAge*(top?61:43));
     lite.uniforms.flash.value=glow;lite.uniforms.tint.value=hot;
     bounce.color.copy(hot);bounce.intensity=glow*.14;
@@ -776,9 +816,9 @@ window.createRig = function createRig(){
     }
     // The bolt-action case comes out with the manual stroke, rather than at the flash.
     const boltOpen=cycleBolt>.56;
-    const eject=manual?pendingCase&&(boltOpen||cycle>.36&&!reload):fired;
-    if(eject||swap)pendingCase=false;
-    if(eject&&!swap&&root.visible){
+    const eject=manual?pendingCase&&!reload&&(boltOpen||cycle>.36):fired;
+    if(eject||swap||reload)pendingCase=false;
+    if(eject&&!swap&&root.visible&&(!manual||!discharge||time-discharge.time<.64)){
       const q=shells.find(s=>s.age>.36);
       if(q){
         q.age=0;q.seed=rnd();
@@ -790,7 +830,7 @@ window.createRig = function createRig(){
       }
     }
     for(const q of shells){
-      const a=q.age;q.obj.visible=a<.37&&root.visible;
+      const a=q.age;q.obj.visible=a<.22&&root.visible;
       if(q.obj.visible){
         q.obj.position.x+=(q.vx-turn)*dt;
         q.obj.position.y+=dt*(q.vy-15*a-lift);q.obj.position.z+=dt*.47;

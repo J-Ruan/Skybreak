@@ -35,6 +35,8 @@ git diff --exit-code -- dist
 | 中文配音 | `python tests/voice_assets.py` | [暗流与中文语音](voice-master.md)、66 个片段、台词、峰值、首尾和音乐内嵌 |
 | 声音 | `python tests/mix.py` | [大厅配乐与脚步](quiet-harbor.md)、静音、试听、动态混音、脚步与播报优先级、字幕、断网本地选曲与损坏文件回退 |
 | 六种玩法 | `python tests/modes.py` | 分别进入、射击、渲染、暂停、返回、检查残留对局。可追加单个模式名 |
+| 交火 · 枪械 | `python tests/crossfire.py` | 15 把武器、换弹中断、开镜、动作、擦身、破甲与头部命中 |
+| 交火 · 触屏 | `python tests/crossfire_ui.py` | 触屏输入、偏好保存、贴墙开火、材质和翻越。两项均支持 `--capture` |
 | 原首页旧档 | `python tests/save_upgrade.py` | Beta 2 读取匿名样例，同源切换新版、刷新、新环境导入，核对资产和进度 |
 | 历史兼容 | `python tests/test_upgrade_b15.py` | Beta 1 导出、当前版本导入、一次结算、刷新后防重。附加 `--density` 检查动态分辨率 |
 | 撤离专项 | `python tests/revision_ledger.py test-output/ledger path/to/old.html` | 需要空输出目录和旧版 HTML，覆盖采购、估值、练习与正式结算 |
@@ -58,6 +60,8 @@ python tests/revision_ledger.py test-output/ledger-01 test-output/old.html
 `tests/zip_launch.py --local` 需要浏览器允许 `file://`。默认断网路由不验证本地文件访问策略。六模式采用固定步长，不用于帧率结论。自动化不覆盖所有实体设备。
 
 ## 维护资料
+
+- [第五轮试玩版《交火》](../design/crossfire.md) 记录操作、测试场景、验证结果和已知限制。
 
 - [美术优化](../design/afterstorm/README.md) 保留原图、实机对照、精修意见和复核方式。
 - [历史资料](../archive/README.md) 依照当时提交检索。旧版任务书、脚本、全量日志、视频和测量原件均可追溯。

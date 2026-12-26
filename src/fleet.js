@@ -452,7 +452,7 @@ const fleet=(()=>{
  }
  function view(){
    const v=s.driver;if(!v)return;
-   const wobble=pref.shake&&!pref.reduced?v.bump*.067+sin(v.spin*1.63)*min(.015,abs(v.speed)*.002):0;
+   const wobble=pref.shake&&!pref.reduced?combatMotion()*(v.bump*.067+sin(v.spin*1.63)*min(.015,abs(v.speed)*.002)):0;
    camera.position.y+=wobble;
    camera.rotation.set(p.pitch+(v.grade||0),-p.yaw,-v.steer*.022+wobble*.13,'YXZ');
    if(v.cam){
@@ -473,7 +473,7 @@ const fleet=(()=>{
    for(const v of cars){
      const g=v.model;
      g.visible=v===s.driver||range(camera.position,v)<62;
-     g.position.set(v.x,v.y,v.z);g.rotation.set((v.grade||0)+(pref.shake&&!pref.reduced?.018*v.bump:0),-v.yaw,-.017*v.slip,'YXZ');
+     g.position.set(v.x,v.y,v.z);g.rotation.set((v.grade||0)+(pref.shake&&!pref.reduced?.018*v.bump*combatMotion():0),-v.yaw,-.017*v.slip,'YXZ');
      if(!g.visible)continue;
      if(v.hp<v.max*.48&&smokeCount<16){
        for(let i=0;i<8;i++){

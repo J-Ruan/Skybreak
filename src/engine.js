@@ -2,7 +2,7 @@ const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
 const storage='skybreak.v1';
 const mixSliders=['hub','ambience','lobbyMusic','uiClick','ownSteps','nearSteps'];
 const audioDefaults=Object.freeze({lobbyMusic:.25,uiClick:.55,ownSteps:.4,nearSteps:.75,hub:0,ambience:.45,scoreMode:'adaptive',scoreMix:'undertow',killStyle:'streak',killVoice:true,fx:.85,voice:.85,dynamics:'field',music:.48,mute:false});
-const pref={coach:true,captionSize:1,opaque:false,simple:false,layout7:{},lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,...audioDefaults,shake:true,assist:true};
+const pref={coach:true,captionSize:1,opaque:false,simple:false,layout7:{},lastMode:'raid',reduced:false,advance:true,tactical:true,tacticalBest:[0,0,0],quality:'auto',difficulty:1,bests:[0,0,0],sensitivity:1,...audioDefaults,...combatDefaults,shake:true,assist:true};
 try{
   const saved=JSON.parse(localStorage.getItem('skybreak.manifest.3')||'null')?.settings||JSON.parse(localStorage.getItem(storage)||'{}');
   if(saved.voice==null&&typeof saved.fx==='number')pref.voice=saved.fx;
@@ -16,7 +16,7 @@ try{
   }
 }catch{}
 if(!['auto','high','ultra','low'].includes(pref.quality))pref.quality='auto';
-for(const key of ['fx','music','voice',...mixSliders,'sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
+for(const key of ['fx','music','voice',...mixSliders,'motion','trauma','sensitivity'])pref[key]=clamp(pref[key],key==='sensitivity'?.25:0,key==='sensitivity'?2.5:1);
 if(!['adaptive','full','off'].includes(pref.scoreMode))pref.scoreMode='adaptive';
 if(!['undertow','classic'].includes(pref.scoreMix))pref.scoreMix='undertow';
 if(!['streak','all','english'].includes(pref.killStyle))pref.killStyle='streak';
@@ -312,7 +312,7 @@ function strike(e,base,critical,ultimate=false,bullets=null,source=null){
     return
   }
   s.damage+=min(e.hp,value);e.hp-=value;e.flash=.13;
-  acknowledge(bullets?.[0][0],e,value,critical,e.hp<=0);
+  acknowledge(bullets?.[0][0],e,value,critical,e.hp<=0,{},false,bullets?.some(b=>b[2])?'头部':'核心');
   const n=pointText(e.pos,value,critical?'#ffed73':'#fff');
   n.pos.y+=e.r*.8;
   if(e.hp<=0){
@@ -531,7 +531,7 @@ function opponents(dt){
       if(t>=0&&t<=dt){
         const closest=a.pos.clone().addScaledVector(a.vel,-t);
         if(closest.distanceTo(p.eye)<1.38&&lineOfFire(closest,p.eye)){
-          a.whizzed=true;Sound.spot('pass',closest,'whiz',.49,1.03,null,97);s.flybys++
+          a.whizzed=true;crossfire.pass(closest);Sound.spot('pass',closest,'whiz',.49,1.03,null,97);s.flybys++
         }
       }
     }
@@ -668,14 +668,14 @@ function updateEffects(dt){
   }
 }
 function render(dt){
-  const v=pref.shake?1:0;
+  const v=combatMotion();crossfire.frame();
   p.turn=damp(p.turn,0,12,dt);p.lift=damp(p.lift,0,12,dt);
   const baseFov=W<H?79:67,optic=wield();
   const zoom=optic.lens&&optic.cfg.sight?baseFov-360/PI*Math.atan(Math.tan(baseFov*PI/360)/optic.power):optic.zoom;
   const fov=baseFov-p.aim*zoom+(p.dash?10:p.sprint*6+p.slide*8)*v;
   camera.fov=damp(camera.fov,fov,13,dt);camera.updateProjectionMatrix();
   camera.position.copy(p.eye);
-  camera.rotation.set(p.pitch+p.swayY,-p.yaw-p.swayX,-p.lean*.15+v*(-p.side*.014+sin(s.time*48)*p.pain*.035),'YXZ');
+  camera.rotation.set(p.pitch+p.swayY,-p.yaw-p.swayX,-p.lean*.081-crossfire.pose.lean*.069*v+v*(-p.side*.014+sin(p.pain*28)*p.pain*.029*pref.trauma),'YXZ');
   fleet.view();camera.updateMatrixWorld();
   if(s.match)s.match.draw();
   else if(!s.lab||s.lab.yard){
@@ -728,8 +728,8 @@ function render(dt){
     a.mesh.visible=a.pos.distanceToSquared(p.eye)>.88;
     a.mesh.position.copy(a.pos);a.mesh.lookAt(a.pos.clone().add(a.vel))
   }
-  rig.update({dt,time:s.time,aspect:W/H,viewBob:(p.viewBob||0)*v,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
-    sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:p.lean,land:p.land*v,
+  rig.update({dt,pose:crossfire.pose,motion:v,time:s.time,aspect:W/H,viewBob:(p.viewBob||0)*v,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
+    sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:mix(p.lean,crossfire.pose.lean,v),land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
     discharge:s.lastDischarge,shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});
   if(!s.lab||s.lab.yard)environment.lit.contacts.sync();

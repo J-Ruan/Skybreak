@@ -1,6 +1,7 @@
 // Travel distances are in deck units. The feet remain the collision origin;
 // sight height, lean and gait are resolved separately for shots and AI vision.
 function movementInit(){
+  crossfire.reset();
   Object.assign(p,{
     viewBob:0,stance:'stand',height:1.9,eyeLevel:1.72,lean:0,land:0,sprint:0,
     silent:false,stamina:100,exhausted:false,breath:0,recoverIn:0,
@@ -230,17 +231,19 @@ function walk(dt){
     p.stamina=min(100,p.stamina+dt*(p.move>.3?12:19));
     if(p.stamina>=26)p.exhausted=false
   }
+  const oldY=p.pos.y,settled=p.ground&&!p.vault;
   if(p.vault)climb(dt);
   else contact(dt,x,y,gun.weight);
   if(s.team){p.pos.x=clamp(p.pos.x,-38.9,38.9);p.pos.z=clamp(p.pos.z,-21.9,21.9)}
   p.canVault=!!vaultTarget();
+  crossfire.tick(dt,gun,oldY,settled);
   p.side=damp(p.side,x,10,dt);
   const height=p.slide?.81:p.stance==='prone'?.45:p.stance==='crouch'?1.06:1.72;
   p.eyeLevel=damp(p.eyeLevel,height,p.slide?18:11,dt);
   const mantle=p.vault?.31*sin(PI*p.vault/p.vaultMax):0;
   p.eyeLevel=min(p.eyeLevel,ceiling(p.pos,.399)-p.pos.y-.18);
   p.height=p.eyeLevel+.18-mantle;
-  const bob=sin(p.step)*p.move*(.028+.016*p.sprint)*(1-.68*p.aim);
+  const bob=-cos(2*p.step)*p.move*(.028+.016*p.sprint)*(1-.68*p.aim);
   const breath=sin(s.time*(p.exhausted?5.5:2.3))*(p.exhausted?.015:.003)*(1-p.breath);
   // p.eye also drives sweeps, AI sight and interaction rays. Keep its reference
   // height identical to the unshaken firing baseline for every display option.

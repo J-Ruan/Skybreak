@@ -70,7 +70,7 @@ const briefing=(()=>{
 const options7=(()=>{
   const groups={
     audio:{name:'声音',defaults:audioDefaults},
-    view:{name:'画面与字幕',defaults:{quality:'auto',flash:'weak',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,shake:true,captionSize:1,opaque:false,simple:false}},
+    view:{name:'画面与字幕',defaults:{quality:'auto',flash:'weak',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,shake:true,...combatDefaults,captionSize:1,opaque:false,simple:false}},
     input:{name:'操控',defaults:{assist:true,sensitivity:1}}
   };
   let undo=null,timer;
@@ -106,7 +106,10 @@ const options7=(()=>{
         '<div id="radioSample"><b>最后五秒！</b></div>'+check('simple','简洁 HUD')+
         select('quality','画面精度',{auto:'自动',ultra:'超清 · 超采样',high:'高清 · 实时反射',low:'流畅'})+
         select('flash','闪电强度',{weak:'弱闪',off:'关闭',strong:'标准'})+
-        check('reduced','低动态大厅')+check('shake','镜头晃动与车辆悬挂')+btn('diagnose9','下载画面诊断 · 不含存档'))+
+        check('reduced','低动态大厅')+check('shake','镜头晃动与车辆悬挂')+
+        bar('motion','持枪与镜头晃动')+bar('trauma','受击红晕与震动')+
+        check('edgeBlur','疾跑与转身时模糊边缘')+check('flyby','子弹擦身方位提示')+
+        '<p>关闭晃动仍保留开火后坐与瞄准。受击方位始终可见。边缘模糊可能增加显卡负担。</p>'+btn('diagnose9','下载画面诊断 · 不含存档'))+
       wrap('input',btn('layout','触控布局 · 左右手 / 编辑')+bar('sensitivity','灵敏度',.25,2.5)+check('assist','触屏与键盘辅助瞄准'))+
       '<section>'+select('primary','开局枪械',guns.slice(0,14).map(g=>g.name+' · '+g.kind))+'</section>'+
       btn('rollback7','撤销本次调整')+btn('back','完成',true)+'</div>'

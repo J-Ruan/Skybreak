@@ -42,9 +42,24 @@ window.makeImpacts=function(scene){
     }
     glow(0,-2,23,[[0,'#040609'],[.55,'#0d1115'],[1,'#11121400']])
   }
-  tile(0,()=>stamp('#dae0e0','#616b75',1));
-  tile(1,()=>stamp('#ffdc9e','#976944',1.65));
-  tile(2,()=>stamp('#c9c0ab','#807969',1.1));
+  // Keep fractures baked into the existing atlas. No extra quads or draws.
+  function fissures(wood){
+    for(let i=0;i<(wood?13:8);i++){
+      c.save();c.rotate(wood?(i%2)*pi:i*2.4);
+      const x=wood?signed()*14:0;
+      c.beginPath();c.moveTo(x,16);
+      c.lineTo(x+signed()*3,29);c.lineTo(x+signed()*(wood?2:10),38);
+      c.lineTo(x+signed()*(wood?3:12),43+random()*16);
+      c.lineWidth=wood?3:2.7;c.strokeStyle=wood?'#ffe0a59a':'#eedcb169';c.stroke();
+      c.lineWidth=wood?1.7:1.3;c.strokeStyle='#100e0cdd';c.stroke();c.restore()
+    }
+  }
+  tile(0,()=>{
+    stamp('#dae0e0','#616b75',1);
+    c.lineWidth=2;c.strokeStyle='#fff6dccc';c.beginPath();c.arc(0,0,25,.3,1.48);c.stroke()
+  });
+  tile(1,()=>{stamp('#ffdc9e','#976944',1.65);fissures(true)});
+  tile(2,()=>{stamp('#c9c0ab','#807969',1.1);fissures(false)});
   tile(3,()=>stamp('#9db3c6','#484e54',1));
   tile(4,()=>{
     const g=c.createLinearGradient(0,-60,0,60);
@@ -177,7 +192,7 @@ window.makeImpacts=function(scene){
   };
   const white=[1,1,1],gold=[1,.76,.47],ember=[1,.48,.23],cold=[.61,.86,1];
   const up=new V(0,1,0),right=new V(1,0,0),n=new V(),u=new V(),v=new V();
-  function hit(point,normal,material,strength=1,stampable=true){
+  function hit(point,normal,material,strength=1,stampable=true,dir=null){
     n.copy(normal);
     if(!n.lengthSq())n.copy(up);else n.normalize();
     u.crossVectors(Math.abs(n.y)>.86?right:up,n).normalize();v.crossVectors(n,u);
@@ -187,12 +202,19 @@ window.makeImpacts=function(scene){
     const wood=material==='wood',dust=material==='concrete';
     const glass=material==='glass',cloth=material==='cloth',wet=material==='deck';
     const scale=Math.min(1.5,Math.max(.6,Math.sqrt(strength)));
+    // Stretch grazing gouges along the direction projected onto the face.
+    const glance=dir?1-Math.min(1,Math.abs(dir.dot(n))):0;
     if(stampable&&id>=0){
-      const d=(.145+.05*random())*scale;
+      const d=(.153+.05*random())*scale*(dust?1.38:wood?1.24:1);
       const stamp=marks.spawn(id,point,n,white,d,17+random()*6,.965);
       const x=Math.cos(stamp.angle)*d,y=Math.sin(stamp.angle)*d;
       stamp.u.copy(u).multiplyScalar(x).addScaledVector(v,y);
-      stamp.w.copy(v).multiplyScalar(x).addScaledVector(u,-y)
+      stamp.w.copy(v).multiplyScalar(x).addScaledVector(u,-y);
+      if(glance>.12&&metal){
+        stamp.w.copy(dir).addScaledVector(n,-dir.dot(n)).normalize();
+        stamp.u.crossVectors(stamp.w,n).multiplyScalar(d);
+        stamp.w.multiplyScalar(d*(1+1.25*glance))
+      }
     }
     function scatter(a,forward,lateral){
       const theta=pi*2*random(),r=lateral*(.36+.64*random());
@@ -204,7 +226,8 @@ window.makeImpacts=function(scene){
       const count=armor?5:metal?10:wet?6:glass?4:0;
       for(let j=0;j<Math.round(count*scale);j++){
         const a=flames.spawn(4,point,n,glass||wet||armor?cold:random()<.45?gold:ember,(.015+random()*.022)*scale,.11+random()*.19,.92);
-        scatter(a,wet?3.4:4.1,wet?1.95:armor?3.5:6.7);if(wet)a.v.y+=2.3
+        scatter(a,wet?3.4:4.1,wet?1.95:armor?3.5:6.7);if(wet)a.v.y+=2.3;
+        if(glance>.12&&metal)a.v.addScaledVector(dir,glance*6).addScaledVector(n,glance*6*(1-glance))
       }
     }
     const chips=glass?13:cloth?4:wood?9:metal||wet?3:7;

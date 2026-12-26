@@ -41,15 +41,7 @@ function drawHUD(){
     const r=min(w,h)*(.135+.295*iris*iris*(3-2*iris));
     a.save();a.globalAlpha=clamp((p.aim-.48)/.18);
     a.beginPath();a.rect(0,0,w,h);a.arc(c,b,r,0,tau);a.fillStyle="#04080bf7";a.fill("evenodd");
-    ring(c,b,r,"#10181d",12);ring(c,b,r-8,"#83968c",1);
-    a.globalAlpha=iris;
-    text(wield().power+'×',c+r*.46,b+r*.56,16,white,'center',false,true);
-    for(let k=0;k<4;k++){
-      a.save();a.translate(c,b);a.rotate(k*PI/2);
-      box(-1,7,2,r-8,"#131b1d");box(-2,r*.67,4,r*.33,"#0c1316");
-      for(let i=1;i<=6;i++)box(-5,i*r/10,10,1,"#131b1d");
-      a.restore()
-    }
+    drawGlass(a,c,b,r,iris,text,box,ring);
     a.restore()
   }
   // Paint after mode-specific bars. On short screens leave a clear
@@ -133,7 +125,7 @@ function drawHUD(){
   if(p.pain||p.heal||p.pulse||p.dash){
     a.save();a.translate(c,b);a.scale(c,b);
     const g=a.createRadialGradient(0,0,.53,0,0,1.31);
-    g.addColorStop(0,'transparent');g.addColorStop(1,p.pain?'#ff1f36':aqua);a.globalAlpha=clamp(p.pain*1.7+p.heal+p.pulse+p.dash*2);
+    g.addColorStop(0,'transparent');g.addColorStop(1,p.pain&&pref.trauma?'#ff1f36':aqua);a.globalAlpha=clamp(p.pain*1.7*pref.trauma+p.heal+p.pulse+p.dash*2);
     a.fillStyle=g;a.fillRect(-1,-1,2,2);a.restore()
   }
   drawIncoming(a,c,b,text);
@@ -194,7 +186,7 @@ function drawHUD(){
   }
   if(!pref.simple&&!s.lab?.cleanHUD)for(const n of numbers){
     const [x,y,back]=project(n.pos);if(back||lens&&hypot(x-c,y-b)>min(w,h)*.41)continue;
-    a.globalAlpha=clamp(n.life*6);text(n.text,x+n.x+36,y-24-88*(.56-n.life),n.color===white?18:23,n.color,'center',false,true)
+    a.globalAlpha=clamp(n.life*6);text(n.text,x+n.x+(s.confirmation?.plate&&s.marker?67:36),y-24-88*(.56-n.life),n.color===white?18:23,n.color,'center',false,true)
   }
   a.globalAlpha=1;
   // Compass mini-radar, locked to heading
@@ -358,8 +350,8 @@ function drawHUD(){
       p.supply&&(p.aim<.6||p.interact)?(mob?(p.supply.type&&!p.supply.open?'长按「搜索」 ':'长按 '):'按住 F   ')+(s.tactical?(p.supply.type?p.supply.open?'拾取 · ':'搜索 · ':p.supply.root?'拾取 · ':'补给 · ')+p.supply.name:'补充备弹'):p.wall>.8?'枪口受阻':p.canVault?(mob?'跳跃翻越':'空格  翻越'):
       !p.ammo[p.mode]&&!availableAmmo()?'备弹耗尽 · 切枪或补给':
       p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)?(mob?'弹量不足':'弹量不足 · R 换弹'):
-      lens&&s.tactical?(p.breath>.5?'屏息中':mob?'按住疾跑屏息':'静止时按住 Shift 屏息'):fieldGuide.hint(mob);
-    if(hint&&!s.marker)text(hint,c,plan?plan.hintY/sc:b+64,plan?min(16,plan.width/sc/hint.length):15,'#ffdb88','center',true,true);
+      lens&&s.tactical?(mob?'按住疾跑屏息':'静止时按住 Shift 屏息'):fieldGuide.hint(mob);
+    if(hint&&!s.marker&&!p.inspect&&(!lens||p.breath<.08))text(hint,c,plan?plan.hintY/sc:lens?b+min(w,h)*.31:b+64,plan?min(16,plan.width/sc/hint.length):15,'#ffdb88','center',true,true);
     if(p.interact){
       ring(c,b,24,'#ffcc55',3,p.interact);
       text(round(100*p.interact)+'%',c,b+38,15,white,'center',true,true)
@@ -404,6 +396,9 @@ function drawHUD(){
   const gap=sightGap(b),sight=wield().cfg.sight;
   const blocked=p.wall>.8||p.sprint>.42||p.swap||p.vault||p.inspect||p.melee||!p.ammo[p.mode]||p.chamber[p.mode];
   a.save();a.translate(c,b);
+  if(p.inspect){
+    a.restore();drawInspection(a,c,b,text,box,mob);return
+  }
   if(!p.reload&&!blocked){
     a.save();a.globalAlpha=1-blend;
     for(let i=0;i<4;i++){
@@ -437,7 +432,7 @@ function drawHUD(){
   a.restore();
   if(s.penTime||s.shatter)text(s.shatter?'破盾':'穿透',c,b-52,15,'#ffe6a7','center',true,true);
   if(p.reload){
-    ring(c,b,22,aqua,2.5,p.reload);text(p.reload<.2?'取下弹匣':p.reload<.62?'装填弹药':p.empty&&p.reload<.87?'上膛':'就绪',c,b+45,15,white,'center',true,true)
+    drawReload(a,c,b,text)
   }
   }
   if(s.marked&&!s.lab)text('已被标记   '+ceil(s.marked)+'s',cx,cy+rad+98,14,'#ffbb85','center',true,true);
@@ -450,7 +445,7 @@ function drawHUD(){
     text('手榴弹    '+(grenade.fuse-grenade.age).toFixed(1)+' s',c,b+77,17,white,'center',true)
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
-  }else if(s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
+  }else if(!p.inspect&&s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
   if((s.clear>0||s.banner>0)&&!(plan&&s.mission?.chapter===6&&boss)){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);

@@ -294,7 +294,12 @@ function battleMixer(engine,reports){
     return {e,pos}
   }
   function fire(shot,at,u,local=false,special){
-    if(events.has(shot)||!witness&&(!engine().ctx||!engine().fxLevel))return;
+    if(events.has(shot))return;
+    if(!witness&&(!engine().ctx||!engine().fxLevel)){
+      // Preserve a single closest-pass event for deaf or muted players.
+      if(!local&&pref.flyby)events.set(shot,{silent:true});
+      return
+    }
     const gun=shot.gun,mode=shot.mode,i=special??(mode===14?16:mode),cfg={...gun?.cfg};
     const ev=event('shot',at,u,{local,weapon:mode,index:i,cfg,ammo:local?p.ammo[mode]:u?.mag??u?.actor?.ammo,
       rapid:local&&mode===13&&p.rapid,rpm:local&&p.cycle?60/p.cycle:gun?.rpm,pellets:gun?.pellets||1,quiet:cfg.muzzle==='suppress'});
@@ -324,7 +329,6 @@ function battleMixer(engine,reports){
         play('metal',54,.21*close,1.24*pitch,.024/pitch,.16);
         if([4,11,12,13].includes(i))play('links',28,close*.117,ev.rapid?1.28:pitch,.058,-.2)
       }
-      if(local)play(i===7?'step':'brass',17,i===7?.16:.092,i===7?1.24:.64+pitch*.32,i===10?.69:.28+.033*take,i===0?.04:.58)
     })
   }
   function spot(kind,source,id,gain,rate=1,u=null,priority=61,local=false){
@@ -337,11 +341,10 @@ function battleMixer(engine,reports){
     const mix=footMix(local);
     if(!mix.volume||!witness&&(!engine().fxLevel||!engine().ctx))return;
     const room=indoors(at),floor=at.y;
-    const type=!room&&s.climate?.wet>.32?'bootWet':
-      floor<-.01||floor>.15&&!room||!s.match&&sectorAt(at)===sectors[8]?'bootMetal':'bootDry';
+    const type=floorSound(at,room);
     const o=at.clone();o.y+=.14;
-    const grass=s.match?.wide&&!room&&!s.match.world.paths.some(([x,z,w,d])=>abs(at.x-x)<w/2&&abs(at.z-z)<d/2);
-    const ev=event(land?'land':'step',o,u,{local,surface:grass?'grass':type,velocity,quiet});
+    const grass=type==='grass';
+    const ev=event(land?'land':'step',o,u,{local,surface:type,velocity,quiet});
     ev.stepCutoff=mix.cutoff;
     const info=start(ev);
     if(!info)return;
@@ -369,7 +372,7 @@ function battleMixer(engine,reports){
     const ev=events.get(f.shot);
     if(!ev)return;
     const at=body||cover?from.clone().addScaledVector(dir,len):null;
-    if(body||cover){
+    if(!ev.silent&&(body||cover)){
       if(witness)log('contact',ev,{at:at.toArray(),kind:body?body.zone:cover.kind,through:f.power<1});
       if(!body&&!ev.strike&&!cover.wall.part){
         ev.strike=true;
@@ -377,12 +380,13 @@ function battleMixer(engine,reports){
         spot('impact',at,sample,.35,cover.kind==='concrete'?.86:1,{id:ev.actor,life:ev.life},57)
       }
     }
-    if(ev.local||ev.pass||!engine().fxLevel||body&&(body.target===s.match?.me.actor||body.target===s.team?.proxy))return;
+    if(ev.local||ev.pass||(!engine().fxLevel&&!pref.flyby)||body&&(body.target===s.match?.me.actor||body.target===s.team?.proxy))return;
     const ear=listener().at,dist=ear.clone().sub(from).dot(dir);
     if(dist<0||dist>len)return;
     const q=from.clone().addScaledVector(dir,dist),gap=q.distanceTo(ear);
     if(gap>=1.38||ray(ear,q))return;
-    ev.pass=true;spot('pass',q,'whiz',.47-.16*gap,1,{id:ev.actor,life:ev.life},102)
+    ev.pass=true;crossfire.pass(q);
+    if(!ev.silent)spot('pass',q,'whiz',.47-.16*gap,1,{id:ev.actor,life:ev.life},102)
   }
   // One dispatch channel. Topic replacement also cancels clips which
   // were scheduled but not started. No catch-up queue after a pause.

@@ -68,7 +68,7 @@ function begin9(mode,opts){
       k.damage+=n;
       if(!u.hp)k.kills++;
       if(!k.id){
-        sortie.hit(e,n,!u.hp,zone==='头部',shot,why);s.damage+=n;Sound.cue(!e.hp?'kill':result.broken?'crack':result.absorbed?'ricochet':'hit')
+        sortie.hit(e,n,!u.hp,zone==='头部',shot,why);s.damage+=n;Sound.cue(!e.hp?'kill':result.broken?'crack':zone==='头部'?'critical':result.absorbed?'ricochet':'hit')
       }
     }
     if(u===me){

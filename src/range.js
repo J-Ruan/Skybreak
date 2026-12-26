@@ -260,7 +260,7 @@ function labHit(f,hit,end,power){
   l.last={...result,zone,loss,distance:shot.muzzle.distanceTo(end),hp:e.hp,
     armor:['head','body','plate'].map(k=>e.gear[k]?.hp||0).join('/')};
   l.marks.push(xy);if(l.marks.length>160)l.marks.shift();
-  acknowledge(shot,e,loss,['头部','核心'].includes(zone),!e.hp,result,f.power<1);
+  acknowledge(shot,e,loss,['头部','核心'].includes(zone),!e.hp,result,f.power<1,zone);
   const number=pointText(end,loss,'#fff');if(!loss)number.text='';
   impacts.hit(end,new V(0,0,1),result.absorbed?'armor':e.type===4?'cloth':'steel',.6,false);
   if(!shot.labCue||!e.hp||result.broken){
@@ -378,7 +378,7 @@ function labHUD({c,b,head,vertical,text,box}){
   const x=touch()?c-133:16,y=touch()?head+50:vertical?head+110:head+68;
   if(pref.simple)return;
   box(x,y,266,q?104:58,'#071724da');
-  text((touch()?'试装 · 暂停看报告　':'B 试装　Tab 报告　')+(l.type===3?'模拟玩家':'对敌目标'),x+10,y+15,14,'#ffcc94','left',true);
+  text((touch()?'试装 · 暂停看报告　':'B 试装  I 检视  Tab 报告  ')+(l.type===3?'模拟玩家':'对敌目标'),x+10,y+15,14,'#ffcc94','left',true);
   text(l.cleanHUD?'已隐藏伤害数字':q?q.zone+'　枪口 '+q.distance.toFixed(2)+' m　剩余 '+q.hp:'待命中　/　'+(l.infinite?'免换弹':'无限备弹'),x+10,y+39,15,'#fff','left',true);
   if(q){
     text('原伤 '+q.raw+'　吸收 '+q.absorbed+'　扣血 '+q.loss,x+10,y+63,15,'#64ffe3','left',true);

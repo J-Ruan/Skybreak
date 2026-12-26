@@ -101,7 +101,7 @@ function teamHit(e,attack,value,zone,shot=null,contact=null){
       if(contact&&(actual||absorbed))bodyEffect(contact,absorbed);
       s.damage+=actual;
       const number=pointText(e.pos,actual,'#fff');if(!actual)number.text='';
-      if(actual||absorbed)Sound.cue(!e.hp?'kill':broken?'crack':absorbed?'ricochet':'hit')
+      if(actual||absorbed)Sound.cue(!e.hp?'kill':broken?'crack':zone==='头部'?'critical':absorbed?'ricochet':'hit')
     }
   }
   if(!u.id){

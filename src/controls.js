@@ -55,7 +55,7 @@ function openScreen(id){
   if(id==='chart'&&s.raid?.lesson){pause();return}
   if(state==='menu')returnTo='menu';
   if(state==='play'){
-    returnTo='pause';state='paused';unlock();resetInput()
+    returnTo='pause';state='paused';crossfire.frame();unlock();resetInput()
   }
   const sub=['guide','settings','chart'].includes(id);
   let words=sub?'<button class="close" aria-label="返回" data-do="back">'+icon('close')+'</button>':'';
@@ -70,6 +70,7 @@ function openScreen(id){
     let reference='<p><b>触控</b>　左侧摇杆移动，空白区拖动转向，按住橙键开火。可在设置的操控组切换左右手、编辑五个常用键并分别保存横竖布局。点「···」打开探头、卧倒、近战等操作。进入设置会暂停本地对局。</p><p>瞄门互动开关，低头对准遗物取物。「切换」改变当前目标，「背包」选择物资。爆破长按互动完成部署或解除，阵亡点切换观战。撤离接应启动后保持在圈内。</p>';
 
     reference+=modeGuide;
+    reference+='<p><b>交火反馈</b>　按 I 或触屏「检视」检查武器。标准桌面靶场还会显示最近 20 个弹着点。开火或瞄准可立即中断。换弹时，青色环表示战术换弹，琥珀色环表示还需上膛，环内为剩余秒数。蓝盾是护甲吸收，橙色裂盾为破甲，上方金色尖角标记头部或核心。三道白色短线表示子弹从身边经过，红色弧线指示受击方位。可在「画面与字幕」调节。</p>';
     reference+='<p><b>黑潮港 · 装备与物资</b>　选择「经典五波」后点「调整」选择起点。M 或暂停查看战区，靠近蓝灯按 G 或触屏提示启闭闸门、升降挡板。橙线封闭，青线放行，蓝点标记楼梯。站立可越过挡板射击，蹲下换弹。挡住行程时机关自动反向。</p>';
     reference+='<p><b>推进</b>　跟随青色箭头和地面光点，进入信标圈坚守 1.65 秒。第三波射击红色中继或断电。第五波前往北部。M 点选区域与设施，按 L 或触屏使用。橙色空圈是残留情报，扩散圈是枪声。敌军不足四人时会定期扫描。主菜单战区图可切换原地驻守。</p>';
     reference+='<p>守住黑潮港，击退五波空地部队。瞄准头部或发光核心。最后一波先打掉为首领供能的紫线护卫。</p>';

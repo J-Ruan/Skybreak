@@ -138,7 +138,11 @@ function raidTick(dt){
   r.beacon=(r.beacon||0)-dt;
   if(r.beacon<=0&&!r.holding){
     const q=r.pads.find(q=>range(p.pos,q.pos)<15&&abs(p.pos.y-q.pos.y)<2);
-    if(q){Sound.cue(q.need&&!town[q.need.id]?'empty':'ping',pan(q.pos));r.beacon=2.8-q.i*.55}
+    if(q&&q!==r.lastBeacon&&!echo.busy()){
+      Sound.cue(q.need&&!town[q.need.id]?'empty':'confirmPad',pan(q.pos));r.lastBeacon=q
+    }
+    if(!q)r.lastBeacon=null;
+    r.beacon=.4
   }
   if(!town.guideAt||town.revision!==navVersion){
     for(const e of enemies)if(radarContact(e))trackContact(e,true);
@@ -164,16 +168,22 @@ function reception(dt){
   if(!q)return false;
   const why=padReason(q);
   if(r.holding&&why){
-    Sound.say('cancel','exit',9);r.holding=null;r.progress=0;input.use=false;notice('接应取消 · '+why,2);Sound.cue('empty');return true
+    Sound.stopRadio('exit');if(!echo.busy(false))Sound.say('cancel','exit',9);r.holding=null;r.progress=0;input.use=false;notice('接应取消 · '+why,2);Sound.cue('empty');return true
   }
   if(!r.holding&&input.use){
     input.use=false;
     if(why){if(q.need&&!town[q.need.id])Sound.say('blocked','exit',6);notice(why+(q.need&&!town[q.need.id]?' · M 改走 '+r.pads[0].name:''));return true}
-    sortie.act('call');r.holding=q;r.progress=0;r.cue=0;movementNoise(38);announce('接应已启动，坚守八秒','wait','exit',8)
+    const quiet=!echo.busy();
+    Sound.stopRadio('echo');Sound.stopRadio('exit');
+    sortie.act('call');r.holding=q;r.progress=0;movementNoise(38);
+    notice('接应已启动 · 坚守八秒',1.6);
+    if(quiet)Sound.say('wait','exit',8)
   }
   if(r.holding){
-    r.progress+=dt;r.cue-=dt;
-    if(r.cue<=0){r.cue=1;Sound.cue('ping',pan(q.pos))}
+    const prev=r.progress;r.progress+=dt;
+    if((prev<6&&r.progress>=6||prev<7&&r.progress>=7)&&
+        !echo.busy(false)&&!Sound.subtitle())
+      Sound.cue('confirmPad',pan(q.pos))
   }
   p.interact=0;G.hold=p.supply=null;return true
 }
@@ -233,11 +243,13 @@ function drawPads(){
       const light=new T.MeshBasicMaterial({side:T.DoubleSide}),ring=new T.Mesh(new T.RingGeometry(2.88,3,64),light);
       ring.rotation.x=-PI/2;ring.position.y=.05;g.add(ring);g.userData.light=light;
       const steelMat=new T.MeshStandardMaterial({color:0x234458,metalness:.65});
+      g.userData.posts=[];
       for(let i=0;i<8;i++){
         const a=i*PI/4;
         for(const j of [0,1]){
           const m=new T.Mesh(new T.CylinderGeometry(.08,.11,j?.33:.44,8),j?light:steelMat);
-          m.position.set(3*sin(a),j?.6:.22,3*cos(a));g.add(m)
+          m.position.set(3*sin(a),j?.6:.22,3*cos(a));g.add(m);
+          if(j){m.material=light.clone();g.userData.posts.push(m.material)}
         }
       }
       const label=canvasMap(512,120,a=>{a.fillStyle='#03161e';a.fillRect(0,0,512,120);a.fillStyle='#e1ffff';a.font='bold 58px sans-serif';a.textAlign='center';a.fillText(q.name,256,82)});
@@ -250,7 +262,12 @@ function drawPads(){
     g.userData.tag.scale.set(size,size*.235,1);
     g.userData.tag.visible=d>1.6;
     const active=s.raid.holding===q,open=!q.need||town[q.need.id],{light,beam}=g.userData;
-    light.color.set(!open?0xff8330:active&&sin(s.time*12)>0?0xffffff:0x17ffbd);
+    light.color.set(!open?0xff8330:active?0x4adcca:0x17ffbd);
+    const step=floor(s.raid.progress);
+    g.userData.posts.forEach((lamp,i)=>{
+      if(active)lamp.color.set(i<step?0x7ffff0:i===step?0xffc070:0x305264);
+      else lamp.color.copy(light.color)
+    });
     beam.material.color.copy(light.color);beam.scale.y=active?2.8:.58;beam.position.y=beam.scale.y/2
   }
 }
@@ -269,8 +286,8 @@ function modeHUD(ui){
     text(d.name+' · '+(town[d.need.id]?'已解锁':d.need.name),c,up+65,14,'#ffe5a6','center',true)
   }else if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
   if(r.near&&range(p.pos,r.near.pos)<=3){
-    const line=r.holding?'接应中  '+max(0,8-r.progress).toFixed(1)+' s  ·  站立或蹲下':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||(ui.mob?'点接应撤离 · 8 秒':'F  /  接应撤离  ·  8 秒');
+    const line=r.holding?'接应中  '+(ceil(max(0,8-r.progress)*10)/10).toFixed(1)+' s  ·  站立或蹲下':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||(ui.mob?'点接应撤离 · 8 秒':'F  /  接应撤离  ·  8 秒');
     box(c-129,b-139,258,37,'#041823ee');text(line,c,b-120,16,'#76ffdc','center',true);
-    box(c-128,b-103,256*r.progress/8,4,'#53efbf')
+    if(r.holding)echo.segments(ui,c-128,b-103,259,r.progress/8,8,r.progress<6?'#53efbf':'#ffcc81')
   }
 }

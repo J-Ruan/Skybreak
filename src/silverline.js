@@ -4,24 +4,24 @@ const silverline=(()=>{
   const files=[null,
     {contact:1,title:'十二秒海风',next:'指挥中心 L2，追查公共频道的改写记录。',
      close:'同一声船钟响了四次。有人把三秒的海风，放了四遍。'},
-    {contact:5,title:'十九，已接收',lead:'幽灵从重复的船钟里分出一条检修频道。去指挥中心，取回两个频道的原始记录。',
-     clue:'公共频道的船钟在循环，检修线上却有四组不同的脉冲。',field:'公共线是海风。看下面那条脉冲。',
+    {contact:5,title:'十九，已接收',lead:'同一声船钟，为什么每三秒就响一次？接入指挥中心 L2 终端，带出数据。',
+     clue:'公共频道的船钟在循环，检修线上却有四组不同的脉冲。',
      close:'我只敢给他们十二秒。再久一点，监听站就能找到发报的位置。',fact:'检修回执的最后一行写着“19，已接收”。那是银线医疗转运名单上的床号。',
      retry:'在终端 4 米内累计下载 12 秒，带着终端数据撤离。',next:'废弃医院 L1，核对十九床的病历。'},
     {contact:2,title:'空床点名',lead:'十九床在失联当晚办过转运，医院却没有出院记录。白鸮请你去西侧病区查一枚信标。',
-     clue:'病床已搬空。倒挂的十九号牌下，信标仍在回应。',field:'我把信标留给了特工。去找救援箱。',
+     clue:'病床已搬空。倒挂的十九号牌下，信标仍在回应。',
      close:'那晚我拿空床的信标点名。每亮一次，就有一个人上了船。',fact:'特工把两份航图塞在救援箱夹层。两图上同一座引航灯，位置却差了一个海湾。',
      retry:'先查病历，再核对西侧信标，最后带出本局银线救援箱。',next:'军事基地，找出是谁改了灯位。'},
     {contact:7,title:'礁石上的灯',lead:'两份航图只有灯位不同。军事基地的指挥官随身携带着更换灯标的调令。',
-     clue:'揭开调令的坐标贴纸，底下还有一对旧坐标。',field:'我守过那座灯塔。那盏灯只照得见礁石。',
+     clue:'揭开调令的坐标贴纸，底下还有一对旧坐标。',
      close:'把船往那盏假灯上引，就是把整支船队送进封锁区。',fact:'调令背面夹着监听站的截报。“机组识别假灯，关闭应答。外湾迫降，全员离机。”',
      retry:'亲自击败指定指挥官，取回他掉落的调令凭证并撤离。',next:'仓运站，把电池送到真正的引航灯。'},
     {contact:6,title:'外湾来电',lead:'真灯已断电。把带有白十字的备用电池送过两处检查点，给外湾一个回港信号。',
-     clue:'车上的蓄电池喷着白十字，批号和 HX-17 的货板一致。',field:'认准白十字。离车别超过九米。',
+     clue:'车上的蓄电池喷着白十字，批号和 HX-17 的货板一致。',
      close:'灯亮了。外湾有人拿手电，朝我们回了三下。',fact:'交接单后附着特工的回执。“已与失联机组汇合。船队在外湾等塔台放行。”',
      retry:'步行跟车，保持 9 米以内。交接完成后，自己也要撤离。',next:'港区电台，用经典战术守住五波，向船队放行。'},
     {contact:2,title:'银线归港',lead:'外湾船队已经看见真灯。接通港区电台，把机组的记录送回塔台，守到最后一盏灯亮起。',
-     clue:'电台接通了。每守过一波，塔台就收到一段航路。',field:'我守着接收机。等最后一盏灯。',
+     clue:'电台接通了。每守过一波，塔台就收到一段航路。',
      close:'十九床，收到。今天交班，有人来接了。',fact:'第五盏灯亮起。失联机组和特工随船队抵港。第一位报到的，是十九床。',
      retry:'在经典战术中接通电台，亲自击败第五波主宰并通关。'}
   ];
@@ -33,17 +33,18 @@ const silverline=(()=>{
     const f=files[n],done=n<=b.story,seen=done||b.fieldNotes?.includes(n);
     const body=done&&!brief?delivered(f,manifest.data.operator):f.lead;
     return '<div class="silverNote"><small>银线　 /　'+(done&&!brief?f.title:'行动缘起')+'</small><p>'+body+'</p>'+
-      (seen&&!brief?'<details><summary>现场速记 · '+operators[f.contact][0]+'</summary><p>'+f.clue+'<br>'+label(f,manifest.data.operator)+'　“'+f.field+'”</p></details>':'')+'</div>'
+      (seen&&!brief?'<details><summary>现场速记 · '+operators[f.contact][0]+'</summary><p>'+f.clue+'<br>'+label(f,manifest.data.operator)+'　“'+Sound.script('echo'+n)+'”</p></details>':'')+'</div>'
   }
   function record(m){
     if(m.observed)return;
     m.observed=true;
-    if(manifest.data.book.story<m.chapter&&!manifest.data.book.fieldNotes?.includes(m.chapter))m.captionUntil=s.time+6
+    if(manifest.data.book.story<m.chapter&&!(m.chapter===1?manifest.data.book.hxSeen:manifest.data.book.fieldNotes?.includes(m.chapter))){
+      if(m.chapter===2)m.firstLook=true;else m.voiceFrom=s.time+1.95
+    }
   }
   function caption(m){
-    if(!(s.time<m.captionUntil)||s.surge||s.msgT||s.raid?.holding||p.pain||s.banner||s.clear||Sound.subtitle()||s.raid?.left<15||devices.some(q=>q.kind==='grenade'&&q.obj.position.distanceTo(p.eye)<8.8))return '';
-    const f=files[m.chapter];
-    return label(f,s.run.operator)+'　'+f.field
+    const text=Sound.subtitle('echo');
+    return text&&!echo.busy()?label(files[m.chapter],s.run.operator)+'　'+text:''
   }
   function report(r,history=false){
     const n=r?.chapter,f=files[n];

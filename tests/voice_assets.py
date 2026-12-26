@@ -1,4 +1,4 @@
-"""Verify the 60 new lines against the built offline browser payload."""
+"""Verify all 66 lines against the built offline browser payload."""
 import base64
 import json
 import math
@@ -10,7 +10,8 @@ root = Path(__file__).resolve().parents[1]
 assets = root / 'assets'
 data = json.loads((assets / 'dispatch/script.json').read_text())
 html = (root / 'dist/Skybreak.html').read_text()
-assert len(data) == 60
+assert len(data) == 66
+assert {f'echo{i}' for i in range(1,7)} <= data.keys()
 assert {f'call{i}' for i in range(17)} | {f'radio{i}' for i in range(7)} <= data.keys()
 assert {p.stem for p in (assets/'dispatch/pcm').glob('*.s16')} == {
     key for key in data if not key.startswith('call')
@@ -31,4 +32,4 @@ for key, (text, speaker, speed) in data.items():
         assert text in html
 for track in ('undertow', 'afterglow'):
     assert base64.b64encode((assets/'harbor'/f'{track}.mp3').read_bytes()).decode() in html
-print('PASS 60 speech assets, captions, peaks, fades and two embedded music tracks')
+print('PASS 66 speech assets, captions, peaks, fades and two embedded music tracks')

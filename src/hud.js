@@ -55,7 +55,7 @@ function drawHUD(){
   // Paint after mode-specific bars. On short screens leave a clear
   // lane between the score/order header and the reticle.
   function dispatchLine(){
-    const line=Sound.subtitle()||(s.mission&&silverline.caption(s.mission));
+    const line=Sound.subtitle('echo')?(s.mission&&silverline.caption(s.mission)):Sound.subtitle();
     if(!line)return;
     const band=mob&&touchPlan.caption();
     const limit=band?band.width/sc-24:w-32;

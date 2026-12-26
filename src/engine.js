@@ -172,7 +172,7 @@ function resetGame(mode='classic',opts={}){
    yaw:0,pitch:.05,turn:0,lift:0,tilt:0,move:0,step:0,ground:true,jumps:2,air:0,
    dash:0,dashCD:0,dashTime:2.1,side:0,aim:0,zoom:false,heat:0,returnPitch:0,rapid:false,cycle:0,mode:primaryGun(),mag:guns.map(g=>g.mag),ammo:[],reload:0,swap:0,
    damage:1,leech:0,rate:1,energy:0,pulse:0,delay:0,kick:0,shot:false,safe:0,heal:0,pain:0,hurtAgo:0});
-  Object.assign(s,{tactical:mode!=='classic'||pref.tactical,time:0,score:0,wave:0,kills:0,combo:0,comboT:0,best:0,bullets:0,hits:0,tags:0,
+  Object.assign(s,{tactical:mode!=='classic'||pref.tactical,time:0,lastDischarge:null,score:0,wave:0,kills:0,combo:0,comboT:0,best:0,bullets:0,hits:0,tags:0,
     marker:0,fatal:false,crit:false,msg:'',msgT:0,surge:0,boosts:[],level:pref.difficulty,
     hurt:[.58,1,1.36][pref.difficulty],pace:[.79,1,1.28][pref.difficulty],bonus:[.75,1,1.6][pref.difficulty]});
   if(expedition(mode))return begin9(mode,opts);

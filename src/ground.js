@@ -53,10 +53,14 @@ const groundAI=(()=>{
 
     b.source=source;e.alert=max(e.alert,source==='sound'?.57:.82)
   }
-  function noise(point,radius){
+  function noise(point,radius,device=false){
     if(radius<=0||s.team||s.lab)return;
     for(const e of enemies){
       if(e.ai?.visible||range(e.pos,point)>radius)continue;
+      // A fixed indoor receiver can attract an idle patrol on its own deck.
+      // Do not displace a recent contact, or retarget aircraft through a roof.
+      if(device&&(e.type!==4||e.hp<=0||e.hidden||abs(e.base-point.y)>1.5||
+        e.alert>.55||e.ai?.memory||!clearLine(e.pos,point)))continue;
       if(e.type<4||e.type>6){
         e.track=point.clone();e.track.x+=sin(e.phase+e.age)*2;e.track.z+=cos(e.phase+e.age)*2;e.seenAt=e.age;continue
       }

@@ -93,9 +93,11 @@ def run(t, js):
     snap('bed')
     hold()
     check('s.mission.stage===1')
+    snap('chart-light')
     arrive('s.mission.objects[1]')
     hold()
     check('s.mission.stage===2')
+    snap('signal-light')
     loot_proof(3)
     depart(3)
     deploy(4)
@@ -118,6 +120,11 @@ def run(t, js):
         tick(.01)
       }}""")
     check("s.mission.passed&&s.mission.stop===3")
+    if '--capture' in sys.argv:
+        js('''()=>{const q=s.mission.cart.pos;
+          p.pos.set(q.x-2,0,q.z-3);p.eye.copy(p.pos);p.eye.y+=1.72;
+          p.pitch=.39;p.yaw=atan2(1,-1.7);p.vel.set(0,0,0);advance8(10)}''')
+        snap('reply')
     depart(5)
     check("state==='menu'&&!manifest.data.active&&!manifest.data.book.track")
     snap('radio-brief')
@@ -130,6 +137,8 @@ def run(t, js):
     # End waves deterministically; the combat balance is outside this test.
     for i in range(1,5):
         js("clearObjects();finishWave()")
+        assert '塔台回执' in t.locator('#modal').inner_text()
+        if i==4:snap('signal-wave')
         click('boost0')
         check(f's.wave==={i+1}&&s.mission.passed&&s.run.waves==={i}')
     arrive('s.mission.objects[0]')

@@ -90,6 +90,10 @@ function openScreen(id){
       const [key,n]=reservePack();
       words+='<p>第 '+s.wave+' 波已清除。可先领取一份物资，再选强化继续。装备和伤势保留。</p><div id="ration">'+btn('ration-ammo',catalog[key].name+' +'+rationSize(n))+btn('ration-aid','急救包')+btn('ration-plate','护甲板')+'</div>'
     }else words+='<p>第 '+s.wave+' 波已清除。选择一项强化，进入下一波。护盾将充满，生命恢复 32 点，弹药补满。</p>';
+    if(s.mission?.chapter===6&&s.mission.passed){
+      const reply=['','船队已收到信号','前船通过外湾','医疗船已跟上','最后一段航道，等待放行'][s.wave];
+      words+='<div class="watchNews">塔台回执　'+s.wave+' / 5　 ·　'+reply+'</div>'
+    }
     words+='<div class="choices">'+s.offers.map((id,i)=>{
       let [pic,name,info]=skills[id];
       if(s.tactical){

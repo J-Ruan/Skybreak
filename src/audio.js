@@ -416,6 +416,16 @@
     foley();
     yield;
 
+    // A distant mooring bell, air through a vent, and a damped relay.
+    // Same buffer on every public-channel loop. No scheduling across pauses.
+    make('mooring',1.38,t=>{
+      const wind=sin(1831*t+2*sin(223*t))*.3+sin(2802*t+sin(913*t))*.21;
+      const u=max(0,t-.15);
+      const bell=.57*sin(tau*366*u)*exp(-3.8*u)+.28*sin(tau*737*u)*exp(-5.1*u)
+        +.13*sin(tau*1109*u)*exp(-8*u)+.07*sin(tau*1783*u)*exp(-10*u);
+      return bell*min(1,180*u)+wind*.13*sin(PI*t/1.38)**2
+    });
+    make('relay',.14,t=>exp(-39*t)*(.68*sin(tau*(196*t+.94*(1-exp(-76*t))))+.19*sin(3268*t)));
     make('air', 1.33, random);
     make('beacon', .57, t => .81*exp(-8.7*t)*sin(tau*660*t+.23*sin(tau*1320*t)*exp(-16*t)));
     make('pulse', .163, t => {
@@ -936,6 +946,7 @@
       case 'impact':
         shot('boot1',.52,.73);shot('metal',.36,.83+.13*random());
         shot('crack',.2,.71,.012);break;
+      case 'confirmPad': if(!talking.size&&t>=stepUntil)shot('relay',.16,1.08);break;
       case 'ping': chime([86,93],.17,.068);shot('snap',.16,1.54);break;
       case 'crack':
         shot('crack',.47,.97+.15*random());shot('brass',.12,1.28,.029);

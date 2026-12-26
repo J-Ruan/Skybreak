@@ -89,7 +89,7 @@ const induction=(()=>{
   }
   function log(b){
     const body=b.story?'记录仪已归档。幽灵发现三秒的海风重复了四次，整整十二秒。':b.hxSeen?'现场速记　红漆下露出半个白色的“医”字。还需带出本局记录仪。':'失联机组　“看货板。HX-17。别按塔台给的灯走。”';
-    return '<p class="hxNote">'+body+'</p>'
+    return '<p class="hxNote">'+body+(b.story?'<br>幽灵　“'+Sound.script('echo1')+'”':'')+'</p>'
   }
   const battery=o=>o?.evidence==='cell';
   const itemName=o=>battery(o)?'备用电池':o.evidence==='black'?'HX-17 记录仪':

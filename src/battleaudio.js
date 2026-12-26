@@ -473,6 +473,9 @@ function battleMixer(engine,reports){
     for(const v of active)if(v.ev.local&&v.ev.weapon===10&&v.at>now&&
        ['metal','slide','brass'].includes(v.name))kill(v,'action-interrupted')
   }
+  function stopSpot(kind){
+    for(const v of active)if(v.ev.kind===kind)kill(v,'stop')
+  }
   function cut(){
     for(const v of active)kill(v,'stop');
     firstEnd=Infinity;anchor=previous=null;recent.clear();walk=new WeakMap()
@@ -522,7 +525,8 @@ function battleMixer(engine,reports){
     return {worklet:!!bus,dispatched:dispatched.size,state:e.ctx?.state,clock:e.ctx?.currentTime,live:active.size,peak,paths:recent.size,
       life:{...life},cache:voices.size,queued:queue.length,radio:playing?.key||null,skipped:{...skipped}}
   }
-  return {prepareBus,warningClip:(key='last')=>clip(key,engine().ctx),releaseBolt,fire,spot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
-    subtitle:()=>caption&&caption.until>s.time?caption.text:'',
+  return {prepareBus,warningClip:(key='last')=>clip(key,engine().ctx),releaseBolt,fire,spot,stopSpot,step,stride,contact,update,say,stopRadio,silenceRadio,cut,reset,stats,audit,
+    subtitle:topic=>caption&&caption.until>s.time&&(!topic||topic===caption.topic)?caption.text:'',
+    script:key=>dispatch[key]?.[0]||'',
     urgent:()=>!!(caption&&caption.until>s.time&&caption.priority>=8)}
 }

@@ -35,6 +35,9 @@ git diff --exit-code -- dist
 | 中文配音 | `python tests/voice_assets.py` | [暗流与中文语音](voice-master.md)、66 个片段、台词、峰值、首尾和音乐内嵌 |
 | 声音 | `python tests/mix.py` | [大厅配乐与脚步](quiet-harbor.md)、静音、试听、动态混音、脚步与播报优先级、字幕、断网本地选曲与损坏文件回退 |
 | 六种玩法 | `python tests/modes.py` | 分别进入、射击、渲染、暂停、返回、检查残留对局。可追加单个模式名 |
+| 雾线 · 实战 | `python tests/veil.py` | 夜港零开火回收、复盘、三种投掷物与存档隔离 |
+| 雾线 · 规则 | `python tests/veil_rules.py` | 反弹预判、声诱与震荡、掩体、评级、波次和模式边界 |
+| 雾线 · 触屏 | `python tests/veil_touch.py` | 投掷、取消、回收、退出与竖屏入口。三项均可加 `--capture` |
 | 猎网 · 实战 | `python tests/hunt.py` | 三场演习开火通关、回放、重试、失败、超时、存档隔离 |
 | 猎网 · 小队 | `python tests/hunt_ai.py` | 无线电、干扰、遗忘、让出枪线、压制、救治、狙击锁定 |
 | 猎网 · 触屏 | `python tests/hunt_touch.py` | 触控进入、暂停、横竖屏复盘和返回。三项可加 `--capture` |
@@ -64,6 +67,7 @@ python tests/revision_ledger.py test-output/ledger-01 test-output/old.html
 
 ## 维护资料
 
+- [第七轮试玩版《雾线》](../design/veil.md) 记录港区战术投掷物、雾线回收与复盘操作。
 - [第六轮试玩版《猎网》](../design/hunt.md) 记录港区小队协作、三场实战演习与战术复盘。
 - [第五轮试玩版《交火》](../design/crossfire.md) 记录操作、测试场景、验证结果和已知限制。
 

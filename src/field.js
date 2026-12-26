@@ -30,6 +30,7 @@ function actorHealth(code){
 const caches=[],devices=[],clouds=[],tossPool=[],cloudPool=[];
 let impacts;
 function fieldReset(){
+  veil.reset();
   impacts.clear();flights.length=0;
   for(const d of devices){scene.remove(d.obj);tossPool.push(d.obj)}
   for(const c of clouds){scene.remove(c.obj);cloudPool.push(c.obj)}
@@ -67,13 +68,7 @@ function fieldTick(dt){
       const d=o.distanceTo(p.eye);
       if(d<5.6&&lineOfFire(o,p.eye))hurt(42*(1-d/6),o,'爆炸')
     }else{
-      Sound.cue('smoke',pan(o));const obj=cloudPool.pop()||new T.Group();
-      if(!obj.children.length)for(let k=0;k<9;k++){
-        const jet=vfx.sprite('steam',0xb3b1a7);
-        jet.material.rotation=random()*tau;obj.add(jet)
-      }
-      obj.position.copy(o);obj.position.y+=.84;scene.add(obj);
-      clouds.push({obj,age:0,r:0})
+      smokeAt(o)
     }
     scene.remove(q.obj);tossPool.push(q.obj);devices.splice(i,1)
   }
@@ -84,11 +79,21 @@ function fieldTick(dt){
     c.r=fade*2.8;
     c.obj.children.forEach((sprite,j)=>{
       const phi=j*2.4+t*.21;
-      sprite.position.set(cos(phi)*1.36, .31+.78*sin(j*3.3)+.17*t,sin(phi)*1.4);
-      sprite.material.opacity=fade*.93;sprite.scale.setScalar(3.2+c.r);
-      sprite.material.rotation+=.065*dt
+      const spread=.22+1.1*clamp(t*1.45);
+      sprite.position.set(cos(phi)*spread,.31+.78*sin(j*3.3)+.12*t,sin(phi)*spread);
+      sprite.material.opacity=fade*.92;sprite.scale.setScalar(1.4+1.39*c.r+.6*sin(j*3.6));
+      sprite.material.rotation+=(j%2?-.1:.13)*dt
     })
   }
+}
+function smokeAt(o){
+  Sound.cue('smoke',pan(o));const obj=cloudPool.pop()||new T.Group();
+  if(!obj.children.length)for(let k=0;k<9;k++){
+    const jet=vfx.sprite('screen',k%3===0?0xaaaeb0:k%3===1?0xdadbd9:0xbcc4c8);
+    jet.material.rotation=random()*tau;obj.add(jet)
+  }
+  obj.position.copy(o);obj.position.y+=.84;scene.add(obj);
+  clouds.push({obj,age:0,r:0})
 }
 function deployEnemyDevice(e,kind,goal){
   const key=kind+'CD';
@@ -124,6 +129,7 @@ function reinforce(e,code){
   Sound.cue('alert',pan(e.pos))
 }
 function specialOrders(e,dt){
+  if(e.age<e.ai?.stunUntil)return;
   const b=e.ai;
   if(e.code==='t'){
     e.ramp=clamp((e.age-2)*1.9)*clamp((5.8-e.age)*1.4);

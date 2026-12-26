@@ -522,6 +522,24 @@ window.createRig = function createRig(){
   }
   const grip=group(unit);
   gloves(hand,true);gloves(grip,false);
+  let throwHand;
+  function toolPose(tool,narrow,time,motion){
+    if(!tool){if(throwHand)throwHand.visible=false;return}
+    if(!throwHand){
+      throwHand=group(carrier);gloves(throwHand,false);
+      throwHand.tools=[0,1,2].map(i=>{
+        const obj=veil.build(i,true);obj.position.set(0,-.152,.093);
+        throwHand.add(obj);return obj
+      })
+    }
+    root.visible=false;
+    const {kind,t,rise=1}=tool;
+    throwHand.visible=true;
+    for(const [i,obj] of throwHand.tools.entries())obj.visible=i===kind&&!t;
+    const sweep=sin(PI*t)*motion;
+    throwHand.position.set(.335*narrow-.21*sweep,-.022+.008*sin(time*3)*motion+.12*sweep-.5*t*t-.32*(1-rise)**2*motion,-.83-.29*sweep);
+    throwHand.rotation.set(-.11-.62*sweep,-.42+.27*sweep,-.15-.4*sweep-.28*(1-rise)*motion)
+  }
   let walk=0;
   // Software devices use the same geometry, finish and wear with the
   // reflection strip evaluated on the mesh. No cubemap convolutions per pixel.
@@ -614,7 +632,7 @@ window.createRig = function createRig(){
       bias=(rnd()-.5)*strength
     }
   }
-  function update({dt=1/60,pose=null,motion=1,time=0,aspect=16/9,viewBob=0,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
+  function update({dt=1/60,tool=null,pose=null,motion=1,time=0,aspect=16/9,viewBob=0,move=0,side=0,kick=0,reload=0,aim=0,dash=0,swap=0,mode=0,ammo=30,air=0,turn=0,lift=0,cycle=1,
     sprint=0,stance='stand',slide=0,vault=0,vaultMax=.49,lean=0,land=0,inspect=0,melee=0,wall=0,empty=false,breath=0,shoulder=1,heat=0,shotCount,discharge,bolt=false}={}){
     if(camera.aspect!==aspect){camera.aspect=aspect;camera.updateProjectionMatrix()}
     const gun=wield(),{g,mag,len,eyeY:sy,action,feed,stack,runner}=customize(mode,gun.cfg);
@@ -838,6 +856,7 @@ window.createRig = function createRig(){
       }
       q.age+=dt
     }
+    toolPose(tool,narrow,time,motion);
     // Align each free elbow to a camera-space anchor while the wrist
     // remains parented to its grip. This keeps forearms below the frame.
     for(const {joint,direction,left} of joints){

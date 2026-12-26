@@ -324,6 +324,11 @@ const groundAI=(()=>{
   }
   function update(e,dt){
     const b=e.ai||init(e),t=dt*s.pace;
+    if(e.age<b.stunUntil){
+      b.visible=false;b.packet=null;b.sense=0;b.mode='stun';
+      e.behavior='震荡';e.lookYaw=0;e.sprint=false;
+      e.crouch=damp(e.crouch,1,12,dt);e.pos.y=e.base+1.22-.46*e.crouch;return
+    }
     if(b.version!==navVersion){
       b.plan=b.sense=0;b.version=navVersion;b.route.length=0
     }
@@ -355,7 +360,7 @@ const groundAI=(()=>{
       (e.role==='sniper'?'锁定':e.role==='heavy'?'压制':'瞄准'):
       e.age<b.laneUntil?'让出射线':b.mode==='attack'&&b.order==='cover'?'掩护':
       b.mode==='retreat'?'撤退':b.mode==='flank'?'包抄':b.mode==='patrol'?'巡逻':
-      b.mode==='investigate'?(b.source==='sound'?'侦听':b.source==='radio'?'支援':'搜索'):
+      b.mode==='investigate'?(b.source==='lure'?'查探诱饵':b.source==='sound'?'侦听':b.source==='radio'?'支援':'搜索'):
       e.crouch>.5?'隐蔽':'警戒'
   }
   return {observe,init,traverse,update,noise,loadouts,graph,alert,invalidate:()=>builds.clear()}

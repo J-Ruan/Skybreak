@@ -20,7 +20,28 @@ function makeVFX(){
       }
     })
   }
+  // Only combat smoke uses this softly eroded density map. Light and
+  // shade are baked once and the layers rotate independently in fieldTick.
+  function smokeMap(a,w,h){
+    const image=a.createImageData(w,h),pixels=image.data;
+    const grid=(x,y)=>portRand(7383,x+y*397);
+    function sample(x,y){
+      const i=floor(x),j=floor(y),u=x-i,v=y-j;
+      const s=u*u*(3-2*u),t=v*v*(3-2*v);
+      return mix(mix(grid(i,j),grid(i+1,j),s),mix(grid(i,j+1),grid(i+1,j+1),s),t)
+    }
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const x=i/w,y=j/h,k=(j*w+i)*4;
+      let n=0;
+      for(let f=4,weight=.48;f<=128;f*=2,weight*=.53)n+=weight*sample(x*f,y*f);
+      const alpha=clamp((.45-hypot(x-.5,y-.5)+(n-.48)*.29)*5);
+      const v=clamp(92+200*n+42*(1-y),90,250);
+      pixels[k]=v;pixels[k+1]=v+4;pixels[k+2]=v+8;pixels[k+3]=alpha*(155+110*n)
+    }
+    a.putImageData(image,0,0)
+  }
   const maps={
+    screen:canvasMap(192,192,smokeMap),
     plasma:glowMap([[0,'#fff'],[.068,'#fffde2'],[.11,'#ffb886'],[.169,'#ff3320'],[.22,'#ff0022d8'],[.36,'#ff002083'],[.61,'#ff00283c'],[1,'#ff020000']]),
     burst:glowMap([[0,'#fff'],[.15,'#fff1a4'],[.25,'#ff9e3add'],[.5,'#ff471261'],[1,'#ff321100']],true),
     lamp:glowMap([[0,'#fff'],[.1,'#fffd'],[.24,'#fff8'],[.58,'#fff2'],[1,'#fff0']]),
@@ -35,7 +56,7 @@ function makeVFX(){
   };
   function sprite(key,color,alpha=1){
     const m=new T.Sprite(new T.SpriteMaterial({map:maps[key],color,opacity:alpha,
-      transparent:true,blending:key==='steam'?T.NormalBlending:T.AdditiveBlending,depthWrite:false}));
+      transparent:true,blending:key==='steam'||key==='screen'?T.NormalBlending:T.AdditiveBlending,depthWrite:false}));
     return m
   }
   function cell(){

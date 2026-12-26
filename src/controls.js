@@ -12,6 +12,7 @@ function sync(){
 }
 const heldPointers=new Map();
 function resetInput(){
+  veil.cancel();
   for(const release of [...heldPointers.values()])release();
   portUI.reset();
   $('#scores').hidden=true;
@@ -79,6 +80,7 @@ function openScreen(id){
     reference+='<p>实体甲不自愈，板可替换，维修包优先修耐久比例最低的头盔或衣。K 快速用药或取消，开火、受击或冲刺会中断。青色十字提供急救包。波间物资自选，装备和消耗延续。16 / 24 / 32 kg 逐档降低移速与举镜速度，增加耗体，最高 40 kg。风暴清弹并攻击 26 米内无遮挡敌人。木板可穿透，混凝土挡弹，烟雾阻挡视野。</p>';
     reference+='<p><b>街机</b>　B 自由切换 14 把枪，无限备弹，过波恢复，脱战回盾，青色十字回血。二段跳，Shift 冲刺，风暴全图打击。</p>';
     reference+=rows([['移动与转向','WASD · 鼠标'],['开火与瞄准','左键或 J · 右键'],['战术 / 背包 · 治疗','Tab 或 B · K'],['侧挂开关','N'],['街机 / 快捷切换','1–0、-、=、[、]'],['射击模式 / MG3 变速','T / Y'],['换弹 / 补给','R / 按住 F'],['疾跑 / 狙击镜内屏息','按住 Shift'],['静步 / 趴下','按住 Alt / Z'],['蹲起 / 疾跑中滑铲','C 或 Ctrl'],['跳跃 / 翻上低掩体','空格'],['左右探头 / 换肩','按住 Q 或 E / H'],['近战 / 检视','V / I'],['释放风暴','能量满时按 X'],['暂停','Esc 或 P']]);
+    reference+='<p>港区战术装备　4 烟幕阻断视线，5 声诱吸引丢失目标的步兵，6 震荡打断附近步兵。左键或 J 投掷，右键取消，滚轮切换。触屏点「···」选择，开火投出，瞄准取消。经典战术每波、黑潮撤离每局各一枚，猎网各两枚。</p>';
     reference+='<p>战术模式下狙击枪需要逐发点击。无法锁定鼠标时，拖动画面或按方向键瞄准。触屏建议横屏，拖动开火键跟枪，点闪电圆环释放风暴，点 ··· 展开战术操作。</p>';
     words+=fieldGuide.render(reference)
   }
@@ -275,6 +277,11 @@ window.onkeydown=e=>{
   if(e.repeat)return;
   if(s.match&&key9(code))return;
   if(code==='KeyO'&&(s.driver||fleet.closest())){fleet.action('ride');return}
+  if(['Digit4','Digit5','Digit6'].includes(code)&&veil.select(+code.at(-1)-4))return;
+  if(code==='KeyJ'&&veil.fire())return;
+  if(veil.holding()&&['Escape','KeyI','KeyU','KeyR','KeyV','KeyK','KeyF','Digit1','Digit2','Digit3'].includes(code)){
+    veil.cancel();if(code==='Escape')return
+  }
   if(s.hunt&&['KeyM','KeyL','KeyX'].includes(code))return;
   if(code==='KeyG'&&hunt.available()){hunt.menu();return}
   if(s.lab?.yard&&code==='KeyB'){portUI.yard();return}
@@ -319,7 +326,7 @@ window.onkeydown=e=>{
 window.onkeyup=e=>{if(e.code==='Space')input.hand=false;if(e.code==='KeyO')input.board=false;if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
 window.onblur=()=>{resetInput();pause()};document.onvisibilitychange=()=>{Sound.visibility();if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
 cv.oncontextmenu=e=>e.preventDefault();
-cv.onwheel=e=>{if(state==='play'&&!s.driver)cycleSlot(e.deltaY<0?-1:1)};
+cv.onwheel=e=>{if(state==='play'&&!s.driver&&!veil.wheel(e.deltaY<0?-1:1))cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){
   const sens=pref.sensitivity*(mobile?2.55/min(H,W):.00228)*(1-(wield().lens?.81:.4)*p.aim);
   if(s.driver)return fleet.look(x*sens,y*sens);
@@ -377,6 +384,8 @@ pointer(cv,e=>{
 },()=>{draggedStorm=false});
 cv.onmousedown=e=>{
   if(state!=='play'||s.driver||s.match&&(!s.match.live||s.match.me.dead||s.match.me.air)||e.sourceCapabilities?.firesTouchEvents)return;
+  if(e.button===0&&veil.fire())return;
+  if(e.button===2&&veil.holding()){veil.cancel();return}
   if(e.button===0){input.fire=true;p.shot=true}
   if(e.button===2)input.aim=true
 };
@@ -400,6 +409,11 @@ $$('[data-touch]').forEach(button=>{
   pointer(button,()=>{
     button.classList.add('pressed');
     if(s.match&&(!s.match.live||s.match.me.dead||s.match.me.air)){if(key==='jump')key9('Space');return}
+    if(key.startsWith('veil')){veil.select(+key.at(-1));$('#extra').hidden=true;return}
+    if(key==='fire'&&veil.fire())return;
+    if(veil.holding()&&['aim','swap','use','reload','medicine','melee','inspect'].includes(key)){
+      veil.cancel();if(key==='aim')return
+    }
     if(key==='fire'){p.shot=true;input.fire=true}
     if(key==='station')activateStation();
     if(key==='storm')storm();

@@ -875,7 +875,7 @@
       }
 
       if(state.ai&&!dead&&!carry){
-        const tuck=clamp(((state.ai.duckUntil||0)-(state.age||0))*4);
+        const tuck=clamp((Math.max(state.ai.duckUntil||0,state.ai.stunUntil||0)-(state.age||0))*4);
         const treat=clamp((state.aid||0)*7)*(1-lower);
         const runBank=state.ai.mode==='flank'?run*.105*(state.ai.wing||1):0;
         spine.rotation.x+=.24*tuck+.33*treat;

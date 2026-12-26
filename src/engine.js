@@ -194,13 +194,14 @@ function resetGame(mode='classic',opts={}){
     if(s.lab){beginLab();if(s.lab.yard)portUI.place()}
     walk(.001)
   }
+  if(mode!=='classic')veil.issue();
   missions.start();
   portDamage.reset();fleet.reset(opts.seed||0);
   climate.reset(opts.seed||0,s.raid?.practice||s.lab||s.hunt?opts.weather:undefined)
 }
 function notice(txt,t=1.65){s.msg=txt;s.msgT=t}
 function nextWave(){
-  fieldReset();clearFeedback();s.callTime=0;s.wave++;s.queue=waves[s.wave-1];s.spawn=0;s.total=s.queue.length;s.gap=0;s.clear=0;s.banner=2.2;s.msgT=0;s.comboT=0;
+  fieldReset();veil.issue();clearFeedback();s.callTime=0;s.wave++;s.queue=waves[s.wave-1];s.spawn=0;s.total=s.queue.length;s.gap=0;s.clear=0;s.banner=2.2;s.msgT=0;s.comboT=0;
   p.cycle=p.heat=p.returnPitch=0;resetAmmo();p.swap=p.delay=p.kick=p.reload=p.pain=0;p.safe=1.5;p.zoom=false;
   if(s.tactical){G.med=null;refreshGear()}else{p.shield=p.limit;p.hp=min(100,p.hp+32)}
   p.dashCD=p.dash=0;
@@ -589,13 +590,14 @@ function tick(dt){
     if(!s.driver&&!s.board){tickMagazine(dt);walk(dt);aimHelp(dt);updateHandling(dt)}
     if(!s.team&&!s.lab)fieldTick(dt)
   }
-  if(pouch.open){if(s.hunt)hunt.tick();if(s.raid)raidEndStep(dt);return}
-  if(!s.team?.me.dead&&!s.driver&&!s.board)trigger(dt,carry);rounds(dt);impacts.tick(dt);
+  veil.tick(dt);
+  if(pouch.open){if(s.hunt)hunt.tick(dt);if(s.raid)raidEndStep(dt);return}
+  if(!s.team?.me.dead&&!s.driver&&!s.board&&!veil.blocked())trigger(dt,carry);rounds(dt);impacts.tick(dt);
   p.shot=false;updateEffects(dt);
   if(s.team)return teamTick(dt);
   if(s.lab)return;
   opponents(dt);
-  if(s.hunt)return hunt.tick();
+  if(s.hunt)return hunt.tick(dt);
   if(s.raid)return raidEndStep(dt);
   if(p.hp<=0)finish(false);
   else if(s.clear>1.38)finishWave()
@@ -734,7 +736,8 @@ function render(dt){
     a.mesh.visible=a.pos.distanceToSquared(p.eye)>.88;
     a.mesh.position.copy(a.pos);a.mesh.lookAt(a.pos.clone().add(a.vel))
   }
-  rig.update({dt,pose:crossfire.pose,motion:v,time:s.time,aspect:W/H,viewBob:(p.viewBob||0)*v,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
+  veil.draw();
+  rig.update({dt,tool:veil.pose(),pose:crossfire.pose,motion:v,time:s.time,aspect:W/H,viewBob:(p.viewBob||0)*v,move:p.move*v,run:0,side:p.side*v,kick:p.kick,reload:p.reload,aim:p.aim,dash:p.dash*6,swap:p.swap,
     sprint:p.sprint,stance:p.stance,slide:p.slide,vault:p.vault,vaultMax:p.vaultMax,lean:mix(p.lean,crossfire.pose.lean,v),land:p.land*v,
     inspect:p.inspect,melee:p.melee,wall:p.wall,empty:p.empty,breath:p.breath,shoulder:p.shoulder,heat:p.heat,
     discharge:s.lastDischarge,shotCount:s.bullets,bolt:p.chamber[p.mode],mode:p.mode,cycle:p.cycle?clamp(1-p.delay/p.cycle):1,ammo:p.ammo[p.mode],maxAmmo:p.mag[p.mode],air:clamp(p.vel.y/13,-1,1)*v,turn:p.turn*v,lift:p.lift*v});

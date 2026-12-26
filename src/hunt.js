@@ -10,9 +10,13 @@ const hunt=(()=>{
       units:[['d',-40,0],['r',-42,-2],['m',-38,-4]]},
     {name:'逆光锁定',place:'中央广场',weather:10,x:0,z:-58,limit:90,bonus:'30 秒内完成',
       tip:'狙击手在瞄准末段锁定地点。看到橙色光线时横移或回掩体，再利用对方的射击间隔反击。',
-      units:[['s',-2,-82],['a',6,-66],['r',-6,-70]]}
+      units:[['s',-2,-82],['a',6,-66],['r',-6,-70]]},
+    {name:'雾线回收',place:'港口码头',weather:7,x:0,z:15,limit:80,bonus:'零开火、零击杀',recover:true,
+      tip:'遮挡视线，用声诱引开守卫。靠近橙色记录器，按住 F 回收，再返回起点守住接应圈。触屏长按回收。',
+      units:[['h',0,-4],['r',-8,0],['a',8,0]]}
   ];
-  const labels={assist:'呼叫救治',heal:'治疗完成',interrupt:'治疗中断',pin:'受压低头',
+  const labels={mist:'烟幕展开',lure:'声诱启动',shock:'震荡释放',drawn:'查探诱饵',
+    stunned:'陷入震荡',recorder:'取回记录器',returning:'接应完成',assist:'呼叫救治',heal:'治疗完成',interrupt:'治疗中断',pin:'受压低头',
     flank:'侧翼推进',cover:'掩护队友',lock:'锁定射线',kill:'被击倒',hurt:'生命受损',shot:'首次开火'};
   const teal='#7ff6df',orange='#ff995e';
   function available(l=s.lab){return l&&!l.training&&!l.trial&&!l.storeReturn&&!l.draft&&!l.yard}
@@ -41,9 +45,10 @@ const hunt=(()=>{
       b.fire=1.52+.34*e.huntIndex;
       b.post=e.pos.clone()
     }
+    if(a.recover)recovery.init(h);
     sample(h);Sound.cue('start')
   }
-  function record(type,e,n=0,origin=null){
+  function record(type,e,n=0,origin=null,at=null){
     const h=s.hunt;
     if(!h||h.ends)return;
     if(type==='heal')h.heal++;
@@ -51,14 +56,14 @@ const hunt=(()=>{
     if(type==='hurt')h.damage+=n;
     if(h.events.length>=180)return;
     h.events.push({type,unit:e?.huntIndex||0,time:s.time,n,
-      ray:origin?[origin.x,origin.z,p.pos.x,p.pos.z]:null})
+      at:at?[at.x,at.z]:null,ray:origin?[origin.x,origin.z,p.pos.x,p.pos.z]:null})
   }
   function sample(h){
     const row=o=>[o.pos.x,o.pos.z,max(0,ceil(o.hp)),o===p?p.yaw:o.facing];
     h.samples.push({t:s.time,positions:[row(p),...h.units.map(row)]});
     h.next=s.time+.15
   }
-  function tick(){
+  function tick(dt){
     const h=s.hunt;
     if(h.ends)return;
     if(s.bullets&&!h.first){record('shot');h.first=true}
@@ -71,26 +76,32 @@ const hunt=(()=>{
       }
       e.act6=act;
     }
+    const done=h.card.recover?recovery.tick(h,dt):!enemies.length;
     if(s.time>=h.next||h.events.at(-1)?.time===s.time)sample(h);
-    if(p.hp<=0||s.time>=h.card.limit||!enemies.length){
-      h.ends=true;h.complete=p.hp>0&&s.time<h.card.limit&&!enemies.length;
-      h.bonus=h.complete&&[h.damage===0,!h.heal,s.time<=30][h.i];
+    if(p.hp<=0||s.time>=h.card.limit||done){
+      h.ends=true;h.complete=p.hp>0&&s.time<h.card.limit&&done;
+      h.bonus=h.complete&&[h.damage===0,!h.heal,s.time<=30,!s.bullets&&!s.kills][h.i];
       sample(h);Sound.quiet(true);crossfire.reset();
       finishPanel('猎网　/　战术复盘',report(h));
       replay(h)
     }
   }
-  function hud({c,b,head,mob,lens,text,box}){
+  function hud(view){
+    const {c,b,head,mob,lens,text,box}=view;
     const h=s.hunt,a=h.card,remaining=ceil(max(0,a.limit-s.time)),kills=a.units.length-enemies.length;
     const width=min(c*1.2,mob?282:336),x=c-width/2;
     box(x,head,width,41,'#061921ed');box(x,head,3,41,teal);
     text(a.name,x+14,head+20,16,'#ecffff','left',true);
-    text('清除  '+kills+' / 3',c+12,head+20,15,teal,'center',true);
+    text(a.recover?(h.take?'接应  2/2':'回收  1/2'):'清除  '+kills+' / 3',c+12,head+20,15,teal,'center',true);
     text(clockText(remaining),x+width-13,head+20,16,remaining>15?'white':orange,'right');
+    if(a.recover){
+      box(x,head+41,width,3,'#496165');box(x,head+41,width*(h.take?1+h.hold:h.hold)*.5,3,teal);
+      recovery.hud(h,view);return
+    }
     for(let i=0;i<3;i++)box(x+i*width/3,head+41,width/3-2,3,i<kills?teal:'#496165');
     if(!lens&&!pref.simple&&b>220){
       const line=h.events.at(-1);
-      const recent=line&&line.unit&&s.time-line.time<1.35&&['interrupt','pin','heal'].includes(line.type);
+      const recent=line&&line.unit&&s.time-line.time<1.35&&['interrupt','pin','heal','drawn','stunned'].includes(line.type);
       const note=recent?roster[h.units[line.unit-1].code][0]+' · '+labels[line.type]:'加分目标  /  '+a.bonus;
       const missed=[h.damage>0,h.heal>0,s.time>30][h.i];
       text(note,c,head+62,14,recent?orange:missed?'#afbdc2':'#f9e0b4','center',true,true)
@@ -109,25 +120,27 @@ const hunt=(()=>{
   }
   function menu(){
     const {id}=data();
-    const items=cards.map((a,i)=>'<button class="hc6" data-do="hunt-'+i+'">'+
+    const items=cards.slice(0,3).map((a,i)=>'<button class="hc6" data-do="hunt-'+i+'">'+
       '<canvas width="448" height="240" aria-hidden="true"></canvas>'+
       '<span>0'+(i+1)+'　/　'+a.place+'　·　'+a.limit+' 秒</span><b>'+a.name+'</b>'+
       '<em>'+a.tip+'</em><strong>进入演习　↗</strong></button>').join('');
-    sheet('hunt','猎网　/　实战演习','<div class="hunt6"><p>带入试装副本 <b>'+guns[id].name+'</b>　·　清除三名敌人　·　不消耗库存，不计成长</p>'+
+    sheet('hunt','猎网　/　实战演习','<div class="hunt6"><p>带入试装副本 <b>'+guns[id].name+'</b>　·　演习不消耗库存，不计成长</p>'+
+      '<button class="veil7" data-do="hunt-3"><span>04　/　雾线回收</span><strong>带回记录器　·　零开火、零击杀得 S</strong>'+
+      '<small>'+(touch()?'点 ··· 选择投掷物，长按回收':'4 烟幕　5 声诱　6 震荡　·　按住 F 回收')+'</small><b>进入　↗</b></button>'+
       '<div class="hCards6">'+items+'</div><footer>'+btn('hunt-lab','返回靶场')+
       btn('menu','返回基地')+'</footer></div>');
     $$('.hc6 canvas').forEach((el,i)=>plot(el,cards[i]))
   }
   function report(h){
-    const grade=h.complete?h.bonus?'S':'A':'—',title=h.complete?'区域肃清':p.hp<=0?'演习阵亡':'演习超时';
-    const tip=h.complete&&h.bonus?'额外目标已达成。试试换一把枪，对比交火路线。':h.card.tip;
+    const grade=h.complete?h.bonus?'S':'A':'—',title=h.complete?(h.card.recover?'回收成功':'区域肃清'):p.hp<=0?'演习阵亡':'演习超时';
+    const tip=h.card.recover&&h.complete?(h.bonus?'记录器已带回。未开火，未击杀。':'记录器已带回。试试只用战术装备通过封锁。'):h.complete&&h.bonus?'额外目标已达成。试试换一把枪，对比交火路线。':h.card.tip;
     return '<div class="hunt6"><header><b>'+grade+'</b><strong>'+h.card.name+'　/　'+title+'</strong><span>'+
       (h.bonus?'已达成':'未达成')+' · '+h.card.bonus+'</span></header>'+
       '<div class="logs6"><div><canvas id="route6" width="720" height="414" aria-label="本场俯视路线回放"></canvas>'+
       '<div class="play6"><button type="button" id="play6">回放</button><output id="time6"></output><input id="seek6" aria-label="回放时间" min="0" max="'+(h.samples.length-1)+'" value="'+(h.samples.length-1)+'" type="range"></div>'+
       '<small>青色为你，橙色为对手，红线为来袭方向　·　点选事件定位</small></div>'+
       '<aside><div id="events6"></div><p>'+tip+'</p></aside></div>'+
-      '<div class="facts6">'+[['用时',s.time.toFixed(1)+' s'],['清除',3-enemies.length+' / 3'],['命中',s.bullets?round(s.hits/s.bullets*100)+'%':'—'],['压制敌人',h.pins],['生命损失',h.damage]].map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>'+
+      '<div class="facts6">'+[['用时',s.time.toFixed(1)+' s'],h.card.recover?['开火',s.bullets]:['清除',3-enemies.length+' / 3'],['命中',s.bullets?round(s.hits/s.bullets*100)+'%':'—'],h.card.recover?['投掷',h.events.filter(e=>['mist','shock','lure'].includes(e.type)).length]:['压制敌人',h.pins],['生命损失',h.damage]].map(([k,v])=>'<span>'+k+'<b>'+v+'</b></span>').join('')+'</div>'+
       '<footer>'+btn('hunt-'+h.i,'再来一次',true)+btn('hunt-menu','换个场景')+btn('hunt-lab','返回靶场')+btn('menu','返回基地')+'</footer></div>'
   }
   function replay(h){
@@ -179,6 +192,7 @@ const hunt=(()=>{
     const a=canvas.getContext('2d'),w=canvas.width,d=canvas.height;
     const starts=[[card.x,card.z,100,0],...card.units.map(([,x,z])=>[x,z,100,PI])];
     const points=h?h.samples.flatMap(row=>row.positions):starts;
+    if(h)for(const e of h.events)if(e.at)points.push(e.at);
     const xs=points.map(r=>r[0]),zs=points.map(r=>r[1]);
     const x0=min(...xs),x1=max(...xs),z0=min(...zs),z1=max(...zs);
     const scale=min(w/(x1-x0+12),d/(z1-z0+12));
@@ -193,6 +207,23 @@ const hunt=(()=>{
       if(x>w||z>d||x+u<0||z+v<0)continue;
       a.fillStyle=b.h>1.7?'#34515e':'#203c47';a.strokeStyle='#7fadb75c';
       a.fillRect(x,z,u,v);a.strokeRect(x,z,u,v)
+    }
+    if(h){
+      const t=h.samples[n].t;
+      for(const [j,event] of h.events.entries()){
+        if(!event.at||event.time>t)continue;
+        const info={mist:[2.8,5.4,teal],shock:[6,.65,'#bac2ff'],lure:[1.7,3.6,'#ffbd61']}[event.type];
+        if(!info||t-event.time>info[1]&&j!==last)continue;
+        const [r,,col]=info,[x,z]=event.at;
+        a.beginPath();a.arc(X(x),Z(z),r*scale,0,tau);
+        a.fillStyle=col+'33';a.fill();a.strokeStyle=col;a.lineWidth=2;a.stroke();
+        a.fillStyle=col;a.fillRect(X(x)-3,Z(z)-3,6,6)
+      }
+      if(card.recover){
+        a.strokeStyle='#ffc26f';a.lineWidth=3;
+        a.strokeRect(X(0)-7,Z(0)-7,14,14);
+        a.strokeStyle=teal;a.beginPath();a.arc(X(0),Z(15),scale*1.94,0,tau);a.stroke()
+      }
     }
     const frame=h?h.samples[n].positions:starts;
     a.font='bold '+(h?18:16)+'px sans-serif';a.textAlign='center';

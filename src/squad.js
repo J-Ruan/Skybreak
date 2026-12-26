@@ -6,7 +6,7 @@ const squad=(()=>{
   const linked=(e,q)=>q!==e&&active(q)&&q.ai&&abs(e.base-q.base)<2&&
     e.pos.distanceToSquared(q.pos)<20*20&&!offline(q);
   function send(e,q,point){
-    if(offline(e)||offline(q)||q.hp<=0||q.hidden)return;
+    if(offline(e)||offline(q)||q.age<q.ai?.stunUntil||q.hp<=0||q.hidden)return;
     const b=q.ai||groundAI.init(q);
     if(b.visible||b.packet)return;
     const delay=(e.code==='a'||e.code==='c'?.27:.52)+.007*range(e.pos,q.pos);
@@ -32,7 +32,7 @@ const squad=(()=>{
     for(const q of enemies){
       if(q!==e&&!linked(e,q))continue;
       const a=q.ai;
-      if(!a?.memory||a.receiving||a.hide>0||q.healing||q.reload||q.age<a.duckUntil||
+      if(!a?.memory||a.receiving||a.hide>0||q.healing||q.reload||q.age<a.duckUntil||q.age<a.stunUntil||
          a.memory.distanceToSquared(b.memory)>49)continue;
       if(a.visible){
         const score=({h:7,s:6,d:5,c:4,r:3,a:2}[q.code]||1)+(a.fire<=.7?.5:0);
@@ -43,7 +43,7 @@ const squad=(()=>{
     for(const q of enemies){
       if(q===cover||q!==e&&!linked(e,q)||!['r','a','c'].includes(q.code))continue;
       const a=q.ai;
-      if(!a?.memory||a.receiving||a.hide>0||q.healing||q.reload||q.age<a.duckUntil||
+      if(!a?.memory||a.receiving||a.hide>0||q.healing||q.reload||q.age<a.duckUntil||q.age<a.stunUntil||
           a.memory.distanceToSquared(b.memory)>49)continue;
       const d=range(q.pos,a.memory);
       if(d>6&&d<26&&d<best){best=d;runner=q}

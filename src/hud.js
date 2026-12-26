@@ -36,6 +36,13 @@ function drawHUD(){
     return [c*(1+q.x),b*(1-q.y),q.z>1||q.z< -1]
   }
   a.clearRect(0,0,W,H);a.save();a.scale(sc,sc);
+  // Billboard particles disappear behind the near plane inside a cloud.
+  // Retain a density veil there so both sides lose their view.
+  if(clouds.length){
+    let opacity=0;
+    for(const q of clouds)opacity=max(opacity,clamp((q.r-p.eye.distanceTo(q.obj.position))*.72));
+    if(opacity){a.globalAlpha=.92*opacity;box(0,0,w,h,s.climate?.night>.5?'#5c6974':'#a4b2b7');a.globalAlpha=1}
+  }
   const blend=aimBlend(),scoped=wield().lens;
   if(scoped&&blend&&!s.match?.me.dead&&!s.team?.me.dead){
     const iris=clamp((p.aim-.55)/.4);
@@ -247,7 +254,7 @@ function drawHUD(){
   const head=plan?plan.top/sc:vertical?17:22;
   const boss=enemies.find(e=>e.type===3);
 
-  if(s.hunt)hunt.hud({c,b,head,mob,lens,text,box});
+  if(s.hunt)hunt.hud({a,c,b,head,mob,lens,text,box,project,ring});
   else if(s.mode!=='classic')modeHUD({c,b,head,w,h,vertical,mob,lens,text,box,ring,project});
   else{
   skew(c-105,head,210,44,dark);
@@ -353,7 +360,7 @@ function drawHUD(){
       !p.ammo[p.mode]&&!availableAmmo()?'备弹耗尽 · 切枪或补给':
       p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)?(mob?'弹量不足':'弹量不足 · R 换弹'):
       lens&&s.tactical?(mob?'按住疾跑屏息':'静止时按住 Shift 屏息'):fieldGuide.hint(mob);
-    if(hint&&!s.marker&&!p.inspect&&(!lens||p.breath<.08))text(hint,c,plan?plan.hintY/sc:lens?b+min(w,h)*.31:b+64,plan?min(16,plan.width/sc/hint.length):15,'#ffdb88','center',true,true);
+    if(hint&&!veil.holding()&&!s.marker&&!p.inspect&&(!lens||p.breath<.08))text(hint,c,plan?plan.hintY/sc:lens?b+min(w,h)*.31:b+64,plan?min(16,plan.width/sc/hint.length):15,'#ffdb88','center',true,true);
     if(p.interact){
       ring(c,b,24,'#ffcc55',3,p.interact);
       text(round(100*p.interact)+'%',c,b+38,15,white,'center',true,true)
@@ -386,14 +393,15 @@ function drawHUD(){
     $('[data-touch=medicine]').hidden=!s.tactical||!!s.team||!!s.lab;
     if(s.team||s.lab||s.hunt)$('[data-touch=station]').hidden=true;
     $('[data-touch=rail]').hidden=!wield().cfg.rail;
-    const use=$('[data-touch=use]');const interact=s.raid?.lesson?.near||s.mission?.near;use.hidden=!interact&&!p.supply&&!s.raid?.near;
-    const label=interact?'互动':s.raid?.near?'接应':p.supply?.type?(p.supply.open?'拾取':'搜索'):'补给';
+    const use=$('[data-touch=use]');const recover=s.hunt?.near&&!s.hunt.take,interact=recover||s.raid?.lesson?.near||s.mission?.near;use.hidden=!interact&&!p.supply&&!s.raid?.near;
+    const label=recover?'回收':interact?'互动':s.raid?.near?'接应':p.supply?.type?(p.supply.open?'拾取':'搜索'):'补给';
     if(use.textContent!==label)use.textContent=label;
     $('#touchRate').hidden=p.mode!==13;
     const button=$('[data-touch=dash]');
     button.classList.toggle("cool",!!(s.tactical?p.exhausted:p.dashCD>0))
   }
-  if(!s.team?.me.dead)reticle();
+  veil.hud({a,text,box,project,c,b,w,h,mob,vertical});
+  if(!s.team?.me.dead&&!veil.blocked())reticle();
   function reticle(){
   const gap=sightGap(b),sight=wield().cfg.sight;
   const blocked=p.wall>.8||p.sprint>.42||p.swap||p.vault||p.inspect||p.melee||!p.ammo[p.mode]||p.chamber[p.mode];
@@ -447,7 +455,7 @@ function drawHUD(){
     text('手榴弹    '+(grenade.fuse-grenade.age).toFixed(1)+' s',c,b+77,17,white,'center',true)
   }else if(s.surge&&range(surge.position,p.pos)-s.surge>-.6&&range(surge.position,p.pos)-s.surge<15){
     skew(c-99,b+59,198,36,'#ce123ce3');text('冲击波 · 跳跃躲避',c,b+77,16,white,'center',true)
-  }else if(!p.inspect&&s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
+  }else if(!veil.holding()&&!p.inspect&&s.msgT&&p.aim<.75&&!s.team?.me.dead&&!(p.supply&&p.interact))text(s.msg,c,plan?(plan.hintY-max(20,22*sc))/sc:b+(p.supply||p.reload?100:77),min(16,floor((plan?plan.width/sc:w-34)/max(1,s.msg.length))),white,'center',true,true);
   if((s.clear>0||s.banner>0)&&!(plan&&s.mission?.chapter===6&&boss)){
     const clear=s.clear>0;
     a.globalAlpha=clamp(clear?min(1,s.clear*5,(1.38-s.clear)*5):s.banner*2);

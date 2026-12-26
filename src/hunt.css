@@ -68,3 +68,35 @@
  #modal .hunt6 footer{position:sticky;bottom:0;background:#0b1d29f7;padding:6px}
  #modal .hc6 canvas{object-fit:contain;background:#091f2a}
 }
+
+#modal .hunt6 .veil7{
+  width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:3px 26px;
+  padding:12px 18px;margin:0 0 14px;white-space:normal;border:1px solid #83eee38c;
+  border-radius:12px;text-align:left;color:#f5fffc;
+  background:linear-gradient(103deg,#144d50 0%,#124348c7 37%,#06222ac4),
+    repeating-linear-gradient(120deg,#458c90 0 2px,transparent 2px 14px)
+}
+#modal .veil7 span{grid-row:1/3;font-weight:900;font-size:20px}
+#modal .veil7 b{grid-column:3;grid-row:1/3;color:#ffbb8a;font-size:16px}
+#modal .veil7 strong{font-size:15px}
+#modal .veil7 small{font-size:13px;color:#c1e0df}
+#modal .hunt6 .veil7:is(:hover,:focus-visible){border-color:#acfff0;background-color:#2c807b}
+#modal:has(.hunt6) #content{min-height:0;height:auto}
+#modal .hc6 em{margin-bottom:10px}
+#extra [data-touch^=veil]{color:#91ffe4;border-color:#81f6d875}
+#extra [data-touch=veil1]{color:#ffcd87}
+#extra [data-touch=veil2]{color:#bbcdff}
+@media(max-width:720px){
+ #modal .hunt6 .veil7{grid-template-columns:1fr auto;padding:12px;gap:5px}
+ #modal .veil7 span{grid-row:1;font-size:18px}
+ #modal .veil7 b{grid-row:1;grid-column:2;font-size:14px}
+ #modal .veil7 strong,#modal .veil7 small{grid-column:1/-1;font-size:13px}
+}
+@media(max-height:700px) and (min-width:721px){
+ #modal .hunt6 .veil7{padding:8px 14px;margin-bottom:9px}
+ #modal .hunt6 .hc6{padding-bottom:10px}
+ #modal .hc6 span{margin-top:6px}
+ #modal .hc6 b{font-size:20px}
+ #modal .hc6 em{margin:4px 0}
+ #modal .hunt6 p{margin-bottom:8px}
+}

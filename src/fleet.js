@@ -207,7 +207,7 @@ const fleet=(()=>{
    return paint9=roadPaint('yard-paint',rows)
  }
  function reset(seed){
-   clear();if(s.raid?.lesson||s.mode==="defuse"||s.team||s.lab&&!s.lab.yard||s.mode==='classic'&&!s.advance)return;
+   clear();if(s.hunt||s.raid?.lesson||s.mode==="defuse"||s.team||s.lab&&!s.lab.yard||s.mode==='classic'&&!s.advance)return;
    group=new T.Group();scene.add(group);
    if(s.lab){
      // A signed 6% raised weighbridge. Small landing steps share the on-foot solver.

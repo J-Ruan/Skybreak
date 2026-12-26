@@ -166,7 +166,8 @@ function clearObjects(){
 function resetGame(mode='classic',opts={}){
   leaveField();clearFeedback();
   Object.assign(s,{mode,raid:mode==='raid'?(savedDrop=drop,raidContext(opts)):null,team:mode==='team'?teamContext(opts):null,
-    lab:mode==='range'?labContext(opts):null,clear:0,queue:'',spawn:0,banner:0,gap:Infinity,callTime:0,front:{done:true,center:new V()}});
+    lab:mode==='range'&&opts.hunt==null?labContext(opts):null,
+    hunt:mode==='range'&&opts.hunt!=null?hunt.create(opts.hunt,opts.id,opts.cfg):null,clear:0,queue:'',spawn:0,banner:0,gap:Infinity,callTime:0,front:{done:true,center:new V()}});
 
   Object.assign(p,{pos:new V(0,0,14),eye:new V(0,1.72,14),vel:new V(),hp:100,shield:50,limit:50,
    yaw:0,pitch:.05,turn:0,lift:0,tilt:0,move:0,step:0,ground:true,jumps:2,air:0,
@@ -180,6 +181,7 @@ function resetGame(mode='classic',opts={}){
   const [,x,y,z,yaw]=deployments[drop];
   p.pos.set(x,y,z);p.eye.set(x,y+1.72,z);p.yaw=yaw;
   s.registered=false;sortie.init(opts);
+  if(s.hunt)p.mode=s.hunt.id;
   initLoadout();movementInit();initGear();
   for(let q of packs)q.cooldown=0;
   if(mode==='classic')nextWave();
@@ -188,12 +190,13 @@ function resetGame(mode='classic',opts={}){
     if(s.raid?.induction)induction.init();
     else if(s.raid){abilityKit.init();beginRaid()}
     if(s.team)beginTeam();
+    if(s.hunt)hunt.deploy(s.hunt);
     if(s.lab){beginLab();if(s.lab.yard)portUI.place()}
     walk(.001)
   }
   missions.start();
   portDamage.reset();fleet.reset(opts.seed||0);
-  climate.reset(opts.seed||0,s.raid?.practice||s.lab?opts.weather:undefined)
+  climate.reset(opts.seed||0,s.raid?.practice||s.lab||s.hunt?opts.weather:undefined)
 }
 function notice(txt,t=1.65){s.msg=txt;s.msgT=t}
 function nextWave(){
@@ -274,11 +277,12 @@ function floorHeight(o,r,foot=o.y,step=false){
   return y
 }
 function charge(f){
+  if(s.hunt)return;
   if(p.energy<100&&p.energy+f*p.rate>=100){notice(touch()?'风暴就绪 · 点击闪电图标':'风暴就绪 · 按 X 释放');Sound.cue('shield')}
   p.energy=min(100,p.energy+f*p.rate)
 }
 function storm(){
-  if(s.lab||s.team)return;
+  if(s.lab||s.team||s.hunt)return;
   if(p.energy<100){notice('风暴蓄能 '+floor(p.energy)+'%',.8);return}
   p.energy=0;p.pulse=.72;p.safe=1.3;Sound.cue('burst');
   for(let a of shots)recycle(a.mesh);shots.length=0;
@@ -343,7 +347,7 @@ function strike(e,base,critical,ultimate=false,bullets=null,source=null){
     Sound.cue(critical?'critical':'hit')
   }
 }
-function hurt(value,source,zone='冲击'){
+function hurt(value,source,zone='冲击',shooter=0){
   if(s.raid?.lesson)return;
   if(s.match)return s.match.hit(s.match.me,null,value,zone,null,'环境',source);
   if(p.safe>0||p.hp<=0)return;
@@ -354,6 +358,7 @@ function hurt(value,source,zone='冲击'){
     if(p.shield&&shield===p.shield)Sound.cue('crack');
     p.shield-=shield;p.hp=max(0,p.hp-(damage-shield))
   }
+  if(s.hunt&&beforeHP>p.hp)hunt.record('hurt',s.hunt.units[shooter-1],beforeHP-p.hp,source);
   sortie.hurtBy(beforeHP-p.hp,!p.hp,'敌方命中 · '+zone);
   p.pain=.43;p.hurtAgo=0;p.safe=.26;
   incoming(zone==='碰撞'?null:source,zone);
@@ -429,7 +434,7 @@ function launch(e,target=p.eye){
     const mesh=take('bolt',0xff1952);mesh.position.copy(pos);
     mesh.scale.setScalar(type===4?.28:type>=5?.63:1);
     const damage=actorDamage(e.code);
-    shots.push({mesh,pos,vel,from:origin.clone(),life:5,damage})
+    shots.push({mesh,pos,vel,from:origin.clone(),life:5,damage,shooter:e.huntIndex})
   }
   gunPing(e);e.reveal=1.7;
   if(type===4||type===5||type===7)Sound.fire({mode:e.code},origin,e,false,type===4?14:15);
@@ -535,13 +540,13 @@ function opponents(dt){
         }
       }
     }
-    if(hit)hurt(a.damage,a.from,regionHit(a.pos));
+    if(hit)hurt(a.damage,a.from,regionHit(a.pos),a.shooter);
     if(blocked||hit||a.life<0||abs(a.pos.x)>edge||a.pos.z<north||a.pos.z>south||a.pos.y< -4.4){
       if(a.life>0)splinters(a.pos,0xff395d,6,3);
       recycle(a.mesh);shots.splice(j,1)
     }
   }
-  if(!s.raid&&!enemies.length&&s.spawn>=s.queue.length&&s.front.done){
+  if(!s.raid&&!s.hunt&&!enemies.length&&s.spawn>=s.queue.length&&s.front.done){
     if(!s.clear){
       Sound.cue('clear');addScore(500*s.wave);
       for(let a of shots)recycle(a.mesh);shots.length=0
@@ -564,7 +569,7 @@ function aimHelp(dt){
   }
 }
 function tick(dt){
-  if(!(dt>0)||s.raid?.ends||s.team?.ends)return;
+  if(!(dt>0)||s.hunt?.ends||s.raid?.ends||s.team?.ends)return;
   if(s.match)return s.match.tick(dt);
   const carry=p.delay>0?max(0,dt-p.delay):0;
   s.time+=dt;sortie.trace();
@@ -584,12 +589,13 @@ function tick(dt){
     if(!s.driver&&!s.board){tickMagazine(dt);walk(dt);aimHelp(dt);updateHandling(dt)}
     if(!s.team&&!s.lab)fieldTick(dt)
   }
-  if(pouch.open){if(s.raid)raidEndStep(dt);return}
+  if(pouch.open){if(s.hunt)hunt.tick();if(s.raid)raidEndStep(dt);return}
   if(!s.team?.me.dead&&!s.driver&&!s.board)trigger(dt,carry);rounds(dt);impacts.tick(dt);
   p.shot=false;updateEffects(dt);
   if(s.team)return teamTick(dt);
   if(s.lab)return;
   opponents(dt);
+  if(s.hunt)return hunt.tick();
   if(s.raid)return raidEndStep(dt);
   if(p.hp<=0)finish(false);
   else if(s.clear>1.38)finishWave()
@@ -681,12 +687,12 @@ function render(dt){
   else if(!s.lab||s.lab.yard){
     fleet.draw();portDamage.draw();
 
-    if(!s.lab){drawLoot();drawFront()}
+    if(!s.lab&&!s.hunt){drawLoot();drawFront()}else beacon.visible=false;
     environment(s.time,camera.position);climate.paint();vfx.atmosphere(s.time);
     if(s.raid&&(!s.raid.lesson||s.raid.lesson.step===5))drawPads();if(s.mission)missions.draw()
   }
   for(let q of packs){
-    q.root.visible=q.base.visible=!s.match&&!s.team&&!s.lab&&!q.cooldown&&range(q.pos,p.pos)<42&&
+    q.root.visible=q.base.visible=!s.match&&!s.team&&!s.lab&&!s.hunt&&!q.cooldown&&range(q.pos,p.pos)<42&&
       (abs(q.y-p.pos.y)<2.8||lineOfFire(p.eye,q.pos));q.pos.y=q.y+1.04+sin(s.time*3+q.pos.z)*.16;q.root.lookAt(p.eye)
   }
   shell.visible=surge.visible=false;

@@ -5,6 +5,7 @@ function hudControl(el,hidden,text){
   if(text!==undefined&&el.textContent!==text)el.textContent=text
 }
 function radarContact(e){
+  if(s.hunt)return clearLine(p.eye,e.pos);
   if(!s.team&&!s.lab&&s.climate?.visibility<.999&&range(p.eye,e.pos)>climate.sight(p.eye,e.pos,62))return false;
   if(s.raid||s.team||s.lab)return !e.hidden&&(e.player?.side===0||s.raid?.scan>0&&range(p.pos,e.pos)<42||clearLine(p.eye,e.pos));
   return town.scan||!s.tactical||e.reveal>0||e.type===3||
@@ -216,7 +217,7 @@ function drawHUD(){
   }
   if(!s.team)drawTracks(a,meters,rad,ring,box);
   text('N',0,-rad+10,13,white);
-  if(s.tactical&&!s.team)for(const q of caches){
+  if(s.tactical&&!s.team&&!s.hunt)for(const q of caches){
     if(abs(q.pos.y-p.pos.y)>2.6)continue;
     const x=(q.pos.x-p.pos.x)*meters,z=(q.pos.z-p.pos.z)*meters;
     box(x-3,z-2,6,4,q.timer?'#b3bbbf80':'#ffd76a')
@@ -226,7 +227,7 @@ function drawHUD(){
     let x=e.pos.x-p.pos.x,z=e.pos.z-p.pos.z,fac=min(meters,(rad-6)/hypot(x,z));
     ring(x*fac,z*fac,e.type===3?4:2.3,e.player?.side===0?aqua:e.charge?red:'#ff7744',4)
   }
-  if(!s.team)for(let q of packs)if(!q.cooldown&&abs(q.y-p.pos.y)<2.4){
+  if(!s.team&&!s.hunt)for(let q of packs)if(!q.cooldown&&abs(q.y-p.pos.y)<2.4){
     let x=(q.pos.x-p.pos.x)*meters,z=(q.pos.z-p.pos.z)*meters;box(x-3,z-1,6,2,aqua);box(x-1,z-3,2,6,aqua)
   }
   a.rotate(p.yaw);triangle(0,0,8,white);a.restore();
@@ -238,7 +239,7 @@ function drawHUD(){
     box(x-width/2,cy+rad+1,width,24,dark);
     text(txt,x,cy+rad+13,min(15,(width-4)/txt.length),aqua,'center',true)
   }else{skew(13,cy+rad+4,151,25,dark);text(txt,87,cy+rad+17,15,aqua,'center',true)}
-  if(!s.team)drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle});
+  if(!s.team&&!s.hunt)drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle});
   }
   const lift=nearestLift();
   const action=lift?(lift.goal!==lift.f?'运行中':lift.door?(lift.goal?'关门':'开门'):(lift.goal?'降挡板':'升挡板')):'';
@@ -246,7 +247,8 @@ function drawHUD(){
   const head=plan?plan.top/sc:vertical?17:22;
   const boss=enemies.find(e=>e.type===3);
 
-  if(s.mode!=='classic')modeHUD({c,b,head,w,h,vertical,mob,lens,text,box,ring,project});
+  if(s.hunt)hunt.hud({c,b,head,mob,lens,text,box});
+  else if(s.mode!=='classic')modeHUD({c,b,head,w,h,vertical,mob,lens,text,box,ring,project});
   else{
   skew(c-105,head,210,44,dark);
   text('波次',c-64,head+22,15,white,'center',true);text('0'+s.wave,c-18,head+22,24,aqua);
@@ -358,7 +360,7 @@ function drawHUD(){
     }
     if(G.emergency)ring(c,b,25,orange,3,G.emergency/3)
   }
-  if(!s.lab&&!s.team){
+  if(!s.lab&&!s.team&&!s.hunt){
   const ey=plan?-32:vertical?y-88:y-38;
   if(plan){a.save();a.translate(plan.right/sc-36-c,y-1);const z=min(1,42/(64*sc));a.translate(c,0);a.scale(z,z);a.translate(-c,0)}
   if(!mob){
@@ -382,7 +384,7 @@ function drawHUD(){
     gate.hidden=!lift;if(gate.textContent!==action)gate.textContent=action;
     hudControl($('#packKey'),!s.tactical,s.team?(s.team.me.dead?'配置':'战绩'):s.lab?'试装':'背包');
     $('[data-touch=medicine]').hidden=!s.tactical||!!s.team||!!s.lab;
-    if(s.team||s.lab)$('[data-touch=station]').hidden=true;
+    if(s.team||s.lab||s.hunt)$('[data-touch=station]').hidden=true;
     $('[data-touch=rail]').hidden=!wield().cfg.rail;
     const use=$('[data-touch=use]');const interact=s.raid?.lesson?.near||s.mission?.near;use.hidden=!interact&&!p.supply&&!s.raid?.near;
     const label=interact?'互动':s.raid?.near?'接应':p.supply?.type?(p.supply.open?'拾取':'搜索'):'补给';

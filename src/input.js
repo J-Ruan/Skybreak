@@ -272,8 +272,8 @@ const touchPlan=(()=>{
       if(previous&&mode!==previous)resetInput();
       overlay.dataset.control=dead?'observe':air?'air':s.driver?'drive':'walk';
       overlay.dataset.game=s.mode;
-      $('#mapTouch').hidden=!!(s.team||s.lab||m);
-      $('#stormTouch').hidden=!!(s.team||s.lab||m);
+      $('#mapTouch').hidden=!!(s.team||s.lab||s.hunt||m);
+      $('#stormTouch').hidden=!!(s.team||s.lab||s.hunt||m);
       previous=mode;lastBar=m?.bar;dirty=true
     }
     if(!dirty)return;

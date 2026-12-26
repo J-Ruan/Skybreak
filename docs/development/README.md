@@ -35,6 +35,9 @@ git diff --exit-code -- dist
 | 中文配音 | `python tests/voice_assets.py` | [暗流与中文语音](voice-master.md)、66 个片段、台词、峰值、首尾和音乐内嵌 |
 | 声音 | `python tests/mix.py` | [大厅配乐与脚步](quiet-harbor.md)、静音、试听、动态混音、脚步与播报优先级、字幕、断网本地选曲与损坏文件回退 |
 | 六种玩法 | `python tests/modes.py` | 分别进入、射击、渲染、暂停、返回、检查残留对局。可追加单个模式名 |
+| 猎网 · 实战 | `python tests/hunt.py` | 三场演习开火通关、回放、重试、失败、超时、存档隔离 |
+| 猎网 · 小队 | `python tests/hunt_ai.py` | 无线电、干扰、遗忘、让出枪线、压制、救治、狙击锁定 |
+| 猎网 · 触屏 | `python tests/hunt_touch.py` | 触控进入、暂停、横竖屏复盘和返回。三项可加 `--capture` |
 | 交火 · 枪械 | `python tests/crossfire.py` | 15 把武器、换弹中断、开镜、动作、擦身、破甲与头部命中 |
 | 交火 · 触屏 | `python tests/crossfire_ui.py` | 触屏输入、偏好保存、贴墙开火、材质和翻越。两项均支持 `--capture` |
 | 原首页旧档 | `python tests/save_upgrade.py` | Beta 2 读取匿名样例，同源切换新版、刷新、新环境导入，核对资产和进度 |
@@ -61,6 +64,7 @@ python tests/revision_ledger.py test-output/ledger-01 test-output/old.html
 
 ## 维护资料
 
+- [第六轮试玩版《猎网》](../design/hunt.md) 记录港区小队协作、三场实战演习与战术复盘。
 - [第五轮试玩版《交火》](../design/crossfire.md) 记录操作、测试场景、验证结果和已知限制。
 
 - [美术优化](../design/afterstorm/README.md) 保留原图、实机对照、精修意见和复核方式。

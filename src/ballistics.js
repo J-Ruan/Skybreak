@@ -306,6 +306,7 @@ function rounds(dt){
     const end=f.pos.clone().addScaledVector(dir,d);
     if(f.tracer&&f.d<45)trail(f.d===0?f.out:f.pos,end,f.power<1?0xffae56:0xffd99f,g.scope?.015:.006,.03);
     Sound.contact(f,f.pos,dir,d,body,cover);
+    squad.pass(f,dir,d);
     f.d+=d;
     if(!body&&cover?.wall.shield){abilityKit.damage(g.damage*f.power);impacts.hit(end,cover.normal,'armor',1);flights.splice(j,1);continue}
     if(!body&&cover?.wall===relayBox){

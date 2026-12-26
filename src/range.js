@@ -313,7 +313,7 @@ function labPanel(edit=false,msg=''){
     (l.samples.length?'<h4>已保留对照</h4>':'')+l.samples.map(sampleCard).join('');
   if(s.lab.yard)return portUI.yard();
   sheet('lab','练习不计成长　/　'+(edit?'自由试装':'射击报告'),
-    '<div class="tabs">'+btn('continue','继续射击',true)+(!l.draft&&!l.trial&&!l.storeReturn?btn('beacon:begin','重温 · 引航灯'):'')+btn('port8demo','风暴港 · 试驾')+btn('labTab',edit?'看报告':'试装')+btn('labRetry','重试 · 清痕')+btn('training',l.training?'标准试枪':'能力演练')+btn('menu',l.draft?'回工坊':l.storeReturn?'返回整备':l.trial?'回清单':'返回菜单')+'</div>'+
+    '<div class="tabs">'+btn('continue','继续射击',true)+hunt.button()+(!l.draft&&!l.trial&&!l.storeReturn?btn('beacon:begin','重温 · 引航灯'):'')+btn('port8demo','风暴港 · 试驾')+btn('labTab',edit?'看报告':'试装')+btn('labRetry','重试 · 清痕')+btn('training',l.training?'标准试枪':'能力演练')+btn('menu',l.draft?'回工坊':l.storeReturn?'返回整备':l.trial?'回清单':'返回菜单')+'</div>'+
     '<p>'+msg+'</p><div class="briefing"><section>'+
     (edit?gunPicker('labGun',l.id,true)+'<h4>试装副本 · 换装后重置靶道</h4>'+
       '<div class="tabs">'+Object.entries(sockets).map(([k,n])=>btn('socket-'+k,n,l.slot===k)).join('')+'</div>'+
@@ -378,7 +378,7 @@ function labHUD({c,b,head,vertical,text,box}){
   const x=touch()?c-133:16,y=touch()?head+50:vertical?head+110:head+68;
   if(pref.simple)return;
   box(x,y,266,q?104:58,'#071724da');
-  text((touch()?'试装 · 暂停看报告　':'B 试装  I 检视  Tab 报告  ')+(l.type===3?'模拟玩家':'对敌目标'),x+10,y+15,14,'#ffcc94','left',true);
+  text((touch()?'试装 · 暂停选猎网　':'B 试装  I 检视  Tab 报告  ')+(l.type===3?'模拟玩家':'对敌目标'),x+10,y+15,14,'#ffcc94','left',true);
   text(l.cleanHUD?'已隐藏伤害数字':q?q.zone+'　枪口 '+q.distance.toFixed(2)+' m　剩余 '+q.hp:'待命中　/　'+(l.infinite?'免换弹':'无限备弹'),x+10,y+39,15,'#fff','left',true);
   if(q){
     text('原伤 '+q.raw+'　吸收 '+q.absorbed+'　扣血 '+q.loss,x+10,y+63,15,'#64ffe3','left',true);

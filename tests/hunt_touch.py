@@ -1,0 +1,36 @@
+"""Offline touch navigation for the live-fire range."""
+from hunt import capture
+from rig9 import rig, enter
+
+with rig((915, 480), touch=True, auto=False) as (t, js, _):
+    enter(t)
+    t.tap('[data-do=warmup]')
+    t.wait_for_function("state==='play'")
+    t.tap('[data-do=pause]')
+    t.tap('#modal [data-do=hunt-menu]')
+    capture(t, 'touch-menu')
+    t.tap('#modal [data-do=hunt-2]')
+    t.wait_for_function("state==='play'")
+    js('advance8(250);render(.016)')
+    assert js("!!s.hunt && touch() && $('#stormTouch').hidden && $('#mapTouch').hidden")
+    capture(t, 'touch')
+    t.tap('[data-do=pause]')
+    t.tap('#modal [data-do=continue]')
+    js('advance8(9100)')
+    assert js("state==='result'")
+    capture(t, 'touch-end')
+    t.tap('#play6')
+    t.wait_for_function("document.querySelector('#play6').textContent==='暂停'")
+    t.tap('#play6')
+    assert js("$('#play6').textContent==='回放'")
+    for w, h in [(390, 844), (844, 390)]:
+        t.set_viewport_size({'width': w, 'height': h})
+        assert js("modal.scrollWidth<=modal.clientWidth+1")
+        capture(t, 'review' + str(w))
+    t.tap('#modal [data-do=hunt-menu]')
+    t.set_viewport_size({'width': 390, 'height': 844})
+    assert js("modal.scrollWidth<=modal.clientWidth+1")
+    capture(t, 'phone')
+    t.tap('#modal [data-do=menu]')
+    t.wait_for_function("state==='menu' && !s.hunt")
+    print('PASS touch, pause, replay and exit')

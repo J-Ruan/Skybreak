@@ -874,6 +874,17 @@
         if(shield.visible){gun.position.x-=.18;gun.position.y+=.056;gun.rotation.y=.058+.042*lower}
       }
 
+      if(state.ai&&!dead&&!carry){
+        const tuck=clamp(((state.ai.duckUntil||0)-(state.age||0))*4);
+        const treat=clamp((state.aid||0)*7)*(1-lower);
+        const runBank=state.ai.mode==='flank'?run*.105*(state.ai.wing||1):0;
+        spine.rotation.x+=.24*tuck+.33*treat;
+        spine.rotation.z+=runBank;
+        head.rotation.x+=.25*tuck+.21*treat;
+        gun.rotation.x+=.36*tuck+.56*treat;
+        gun.rotation.z-=.27*tuck+.48*treat;
+        gun.position.y-=.085*tuck+.12*treat
+      }
       if(carry){
         const a=state.inspect||0,m=state.depart||0;
         const counter=idle*sin(t*.68+operator-.49),lag=idle*sin(phase-.57);

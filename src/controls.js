@@ -135,6 +135,8 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
+  if(panel==='hunt')return s.hunt?.ends?home():proceed();
+  if(s.hunt?.ends)return home();
   if(state==='menu'&&dispatchUI.back())return;
   if(s.match&&panel==='debrief'&&!manifest.data.active)return home();
   if(['shop9','map9','load9'].includes(panel))return proceed();
@@ -171,14 +173,14 @@ async function start(mode='classic',opts={}){
     // Until the first complete frame exists, stock remains the sole owner.
     // The simulation receives a detached preview under the same writer lease.
     resetGame(mode,opts);render(.016);
-    if(s.tactical&&!s.match&&!s.team&&!s.lab)primePack();
+    if(s.tactical&&!s.match&&!s.team&&!s.lab&&!s.hunt)primePack();
     if(mode==='raid'&&!opts.practice&&!manifest.begin(opts.load.map(o=>o.pid),opts.id))throw Error('出发写入失败');
     if(ranked&&!manifest.enter(s.run))throw Error('档案写入失败');
     s.registered=ranked;proceed()
   }catch(err){
     start.issue=/档案|写入|占用/.test(err.message)?err.message+'。请先关闭其他游戏标签，检查存储权限与空间，在仓库刷新后再试。':'';
     console.warn(err);state='menu';unlock();resetInput();
-    if(live&&state==='menu'&&(s.raid||s.lab||s.team||s.match))leaveField();
+    if(live&&state==='menu'&&(s.raid||s.lab||s.hunt||s.team||s.match))leaveField();
     manifest.free()
     openScreen('error')
   }finally{front.inert=false;syncMode()}
@@ -273,6 +275,8 @@ window.onkeydown=e=>{
   if(e.repeat)return;
   if(s.match&&key9(code))return;
   if(code==='KeyO'&&(s.driver||fleet.closest())){fleet.action('ride');return}
+  if(s.hunt&&['KeyM','KeyL','KeyX'].includes(code))return;
+  if(code==='KeyG'&&hunt.available()){hunt.menu();return}
   if(s.lab?.yard&&code==='KeyB'){portUI.yard();return}
   if(s.driver){
     if(['KeyW','KeyS','KeyA','KeyD'].includes(code))input[keys[code]]=true;
@@ -350,7 +354,7 @@ function pointer(el,down,move,up){
   }
 }
 function stormButton(e){
-  if(touch()||s.lab||s.team||s.match||s.driver)return false;
+  if(touch()||s.lab||s.hunt||s.team||s.match||s.driver)return false;
   const v=W<H,sc=clamp(min(W/1370,H/789),v?.75:.63,1.75);
   return hypot(e.clientX-W/2,e.clientY-H+(v?119:69)*sc)<36*sc
 }

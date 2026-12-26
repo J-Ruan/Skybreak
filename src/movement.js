@@ -129,6 +129,7 @@ function playerLanding(impact){
     const loss=round((drop-2.75)*16);
     if(!loss)return;
     if(s.match)return s.match.hit(s.match.me,null,loss,'腿部',null,'坠落');
+    if(s.hunt)hunt.record('hurt',null,min(p.hp,loss));
     cancelUse();G.hit={zone:'坠落',absorbed:0,until:s.time+1.6};p.hp=max(0,p.hp-loss);p.pain=.37;p.hurtAgo=0;
     incoming(null,'坠落',loss);Sound.cue('damage')
   }

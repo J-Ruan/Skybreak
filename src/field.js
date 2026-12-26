@@ -1,10 +1,10 @@
 // Shared by combat and the intelligence viewer. Variants use a base locomotion
 // profile, with visual kit and special tasks layered on the same skeleton.
 const roster={
-  r:['突击兵',4,'rifle','交替推进与短点射。失去视野后，会调查最后听到声音的区域。'],
+  r:['突击兵',4,'rifle','附近有队友掩护时从一侧推进。失去视野后，会调查最后听到声音的区域。'],
   h:['重装机枪手',4,'heavy','护甲厚，持续压制。弹链打空后需要较长时间换弹。'],
   s:['狙击手',4,'sniper','远距离瞄准，橙色瞄准线亮起后将锁定之前的位置。'],
-  m:['医疗兵',4,'medic','靠近受伤的步兵同伴，短暂停留完成治疗。'],
+  m:['医疗兵',4,'medic','靠近受伤的步兵同伴，短暂停留完成治疗。受击会中断救治。'],
   d:['盾牌兵',4,'shield','正面护盾吸收躯干伤害。破盾后防护失效。'],
   e:['工程兵',4,'engineer','在附近装甲车辆受损时提供维修，维修期间暴露位置。'],
   a:['侦察兵',4,'scout','发现你时发起标记，通知较远处的同伴。'],
@@ -46,7 +46,7 @@ function accessible(item,limit=2.54){
 }
 function fieldTick(dt){
   s.marked=max(0,s.marked-dt);s.shatter=max(0,s.shatter-dt);
-  if(s.tactical&&!s.driver&&!s.board)lootTick(dt);
+  if(s.tactical&&!s.hunt&&!s.driver&&!s.board)lootTick(dt);
   for(let i=devices.length-1;i>=0;i--){
     const q=devices[i],o=q.obj.position;q.age+=dt;
     q.velocity.y-=dt*15;
@@ -130,7 +130,7 @@ function specialOrders(e,dt){
     if(e.ramp>.6)e.behavior='部署增援';
     if(e.sent<2&&e.age>2.75+e.sent*1.34)reinforce(e,e.sent?'m':'r')
   }
-  if(e.code==='d'&&e.guardHp>0)e.behavior='举盾';
+  if(e.code==='d'&&e.guardHp>0&&!e.reload&&!e.charge)e.behavior='举盾';
   if(!unpowered()&&!town.jam&&!jammed(e.pos)&&e.code==='a'&&(!hasRole(5)||range(e.pos,p.pos)<23)&&b.visible&&e.alert>.95&&e.age>e.taskCD){
     s.marked=4;e.taskCD=e.age+12;
     groundNoise(b.memory,52);notice('侦察兵标记了你的方位',1.25);Sound.cue('alert')

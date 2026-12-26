@@ -146,7 +146,7 @@ function resetLoot(seed=crypto.getRandomValues(new Uint32Array(1))[0]){
   sites.length=0;lootMap.clear();G.seed=seed>>>0;G.focus=null;G.hold=null;
   for(const t of stations)t.uses=['med','supply'].includes(t.id)?2:null;
   for(const q of caches)q.timer=0;
-  const disabled=!s.tactical||s.team||s.lab;
+  const disabled=!s.tactical||s.team||s.lab||s.hunt;
   for(const {shell} of fixtures)shell.off=!!disabled;
   if(!crates.length&&!s.lab)installCrates();
   for(const b of crates)b.off=!!disabled||b.starter!==-1&&b.starter!==drop;
@@ -195,7 +195,7 @@ function leaveItems(items,at=p.pos,name='丢弃物',point=null){
   indexLoot(b);return b
 }
 function enemyLoot(e){
-  if(e.dropped)return;
+  if(e.dropped||s.hunt)return;
   e.dropped=true;
   const n=e.pos.clone();n.y=e.base??min(8,n.y);
   const roll=lootRoll('kill'+s.kills),flesh=e.type===4;

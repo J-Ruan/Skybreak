@@ -5,7 +5,7 @@ const portUI=(()=>{
  shell.id='road';
  shell.innerHTML='<div id="roadSign"></div><div id="roadControls">'+
    [['left','◀'],['right','▶'],['back','刹 / 倒'],['forward','油门'],['hand','手刹'],['lights','灯'],['cam','视角']].map(([id,v])=>'<button data-car="'+id+'">'+v+'</button>').join('')+
-   '</div><button id="ride8" data-car="ride">上车</button><button id="yard8" data-car="yard">试驾</button>';
+   '</div><button id="hunt6" data-do="hunt-menu" hidden>G　猎网演习</button><button id="ride8" data-car="ride">上车</button><button id="yard8" data-car="yard">试驾</button>';
  $('#overlay').append(shell);
  function plan(){roll=crypto.getRandomValues(new Uint32Array(1))[0]%1000000000;overrideId=-1}
  function outlook(){
@@ -75,9 +75,10 @@ const portUI=(()=>{
    const w=s.climate,v=s.driver,l=s.lab;
    const near=fleet.closest(),ride=$('#ride8'),yard=$('#yard8');
    hudControl(ride,!near&&!v,v?'离车':s.board?round(s.board*100)+'%':'长按上车');
+   hudControl($('#hunt6'),!hunt.available()||touch()||p.aim>.2);
    hudControl(yard,!l||l.training||v,l?.yard?'试驾设置':'港区试驾');
    const sign=$('#roadSign');
-   hudControl(sign,s.raid?.lesson||touch()&&s.mission?.chapter===6||s.team||s.match&&!v&&!near||l&&!l.yard);
+   hudControl(sign,!!s.hunt||s.raid?.lesson||touch()&&s.mission?.chapter===6||s.team||s.match&&!v&&!near||l&&!l.yard);
    if(!w||sign.hidden)return;
    const compact=W<870;
    let line=climate.names[w.id];

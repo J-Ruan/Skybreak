@@ -44,7 +44,7 @@ const sortie=(()=>{
     const b=manifest.data.book,id=s.raid?.id||uniqueId();
     const chapter=b.track===6?s.mode==='classic'&&s.tactical?6:0:s.raid&&!s.raid.practice?b.track:0;
     s.run={id,mode:s.mode,tactical:s.tactical,difficulty:s.level,operator:manifest.data.operator,chapter,
-      challenge:!!s.raid&&b.challenge&&!s.raid.practice,day:max(b.daily.key,career.day()),port:{weather:[],boards:0,metres:0,damage:0,breaks:[0,0,0,0,0],sources:[0,0,0,0],kills:[0,0,0]},practice:!!(s.match?.practice||s.lab||s.raid?.practice),boxes:[],kills:0,damage:0,heads:0,
+      challenge:!!s.raid&&b.challenge&&!s.raid.practice,day:max(b.daily.key,career.day()),port:{weather:[],boards:0,metres:0,damage:0,breaks:[0,0,0,0,0],sources:[0,0,0,0],kills:[0,0,0]},practice:!!(s.match?.practice||s.hunt||s.lab||s.raid?.practice),boxes:[],kills:0,damage:0,heads:0,
       assists:0,deaths:0,shots:0,hits:0,guns:{},chain:0,streak:0,far:0,hurt:0,death:'',waves:0,points:0,route:[],used:0,haul:0};
     field=s.raid&&!s.run.practice?{id,who:s.run.operator}:null;
     s.freeze=null;s.nextTrace=0

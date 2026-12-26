@@ -34,7 +34,8 @@ const groundAI=(()=>{
       patrol:sectors.indexOf(sectorAt(e.pos)),stuck:0,
       // Direct sight and radio messages carry distinct confidence and expiry.
       velocity:new V(),lastPosition:new V(),estimated:new V(),eye:new V(),probe:new V(),
-      version:navVersion}
+      version:navVersion,press:0,pressAt:-10,duckUntil:0,resistUntil:0,review:0,
+      wing:sin(phase)>=0?1:-1,order:'',moveEnd:0,laneUntil:0}
 
   }
 
@@ -96,7 +97,7 @@ const groundAI=(()=>{
     if(!town.jam&&!jammed(e.pos)&&b.signal<=0){
       for(const other of enemies){
         if(other===e||jammed(other.pos)||other.type<4||other.type>6||range(other.pos,e.pos)>27)continue;
-        alert(other,b.memory,'radio')
+        squad.send(e,other,b.memory)
       }
       b.signal=1.27
     }
@@ -113,11 +114,12 @@ const groundAI=(()=>{
       const open=clearLine(watch,point);
       watch.y=v.y+.76;
       const low=!b.tank&&open&&!clearLine(watch,point);
-      const side=clamp((cos(dir)*(v.x-e.pos.x)-sin(dir)*(v.z-e.pos.z))*b.side,-6,6);
+      const moving=b.order==='move'&&mode==='flank';
+      const side=clamp((cos(dir)*(v.x-e.pos.x)-sin(dir)*(v.z-e.pos.z))*(moving?b.wing:b.side),-6,6);
       const crowded=enemies.some(q=>q!==e&&q.ai&&(q.pos.distanceToSquared(v)<5||q.ai.route.at(-1)===v));
       const cost=.71*d+abs(delta-b.kit.range)*.59+(crowded?8:0);
       if(mode==='retreat')return cost+(open&&!low?13:0)-min(9,delta)*.48;
-      return cost+(open?0:9)-(low?4:0)-side*(mode==='flank'?.94:.41)
+      return cost+(open?0:9)-(low?4:0)-side*(moving?1.56:mode==='flank'?.94:.41)
     }
     b.route=nav.search(start,end,attack?score:null);
     if(b.route.length&&range(e.pos,b.route[0])<.55)b.route.shift()
@@ -135,7 +137,7 @@ const groundAI=(()=>{
         const d=range(q.pos,e.pos);
         if(d<distance){distance=d;e.healing=q}
       }
-      if(e.healing){b.aidDeadline=e.age+5;b.plan=0;b.hide=0}
+      if(e.healing){b.aidDeadline=e.age+5;b.plan=0;b.hide=0;hunt.record('assist',e)}
     }
     if(!e.healing)return;
     if(range(e.pos,e.healing.pos)>2.6||!clearLine(e.pos,e.healing.pos)){e.aid=0;return}
@@ -143,7 +145,7 @@ const groundAI=(()=>{
     if(e.aid>=1){
       const q=e.healing;
       q.hp=min(q.max,q.hp+round(q.max*.33));q.repaired=1;
-      e.healing=null;e.aid=0;b.medCooldown=11;b.plan=0
+      hunt.record('heal',e);e.healing=null;e.aid=0;b.medCooldown=11;b.plan=0
     }
   }
   function decide(e,b){
@@ -152,12 +154,19 @@ const groundAI=(()=>{
     const ready=e.reload===0&&b.fire<.57;
     const old=b.mode;
     let mode,goal=target;
+    // A patient who has made contact stays in reach until the medic
+    // finishes or breaks off. Both sides can still be hit during care.
+    b.receiving=e.type===4&&enemies.some(q=>q.healing===e&&q.aid>0);
     if(e.healing){
       mode='support';goal=e.healing.pos
+    }else if(b.receiving){
+      mode='treatment'
     }else if(b.hound&&target){
       mode=d>4.8||!b.visible||!clearLine(e.pos,target)?'pursuit':'attack'
     }else if(b.hide>0&&target){
       mode='retreat'
+    }else if(!target&&b.post){
+      mode='patrol';goal=b.post
     }else if(!target&&e.order){
       mode='patrol';goal=frontPatrol(e,b)
     }else if(!target){
@@ -171,17 +180,23 @@ const groundAI=(()=>{
         b.patrol=choices[floor(random()*choices.length)];b.modeTime=0;b.plan=0
       }
       goal=nodes[b.patrol]
+    }else if(e.age<b.duckUntil){
+      mode='duck'
+    }else if(e.age<b.laneUntil){
+      mode='flank'
     }else if(b.visible&&ready&&e.crouch<.1&&!clearLine(e.pos,target)){
       mode='reposition'
+    }else if(b.order==='move'&&e.age<b.moveEnd&&!e.charge&&!b.burst&&d>6){
+      mode='flank'
     }else if(contact){
       if(d<b.kit.range*.51&&!ready&&!b.tank)mode='retreat';
-      else if(e.role==='rifle'&&d>6&&(!ready||d>15)&&!e.charge)mode='flank';
+      else if(!b.order&&e.role==='rifle'&&d>6&&(!ready||d>15)&&!e.charge)mode='flank';
       else mode='attack'
     }else mode='investigate';
     if(mode!==old){b.plan=0;b.modeTime=0;b.mode=mode}
     // Empty a path when the destination is reached. Hold low cover while
     // reloading, rather than switching between two neighbouring cover points.
-    if(e.aid>0||!goal||(mode==='investigate'&&d<.8&&abs(e.pos.y-goal.y)<2)||(b.hound&&mode==='attack')||
+    if(e.aid>0||b.receiving||!goal||mode==='duck'||(mode==='investigate'&&d<.8&&abs(e.pos.y-goal.y)<2)||(b.hound&&mode==='attack')||
        (mode==='attack'&&contact&&(e.charge>0||b.burst>0))||
        (mode==='retreat'&&!b.visible&&(!b.tank||d>b.kit.range))){
       b.route.length=0;return
@@ -191,7 +206,7 @@ const groundAI=(()=>{
       b.route.length=0;return
     }
     if(b.plan>0)return;
-    if(mode==='patrol'&&e.order&&range(goal,e.pos)<.4){b.route.length=0;b.plan=.5;return}
+    if(mode==='patrol'&&(e.order||b.post)&&range(goal,e.pos)<.4){b.route.length=0;b.plan=.5;return}
     b.plan=mode==='pursuit'?.59:mode==='reposition'?1:mode==='support'?.72:mode==='investigate'?1.31:mode==='patrol'?4.1:2.62;
     plan(e,b,mode,goal)
   }
@@ -199,8 +214,10 @@ const groundAI=(()=>{
     const waypoint=b.route[0],observing=b.memory&&(b.visible||!waypoint||b.mode==='attack');
     const goal=e.aid?e.healing.pos:observing?b.memory:waypoint||b.memory;
     const sweep=sin(e.age*2.31+(e.phase||0));
-    const looking=b.mode==='patrol'||b.mode==='investigate'&&!waypoint;
-    const dir=goal?bearing(e.pos,goal):e.facing;
+    const searching=b.mode==='investigate'&&!waypoint;
+    const looking=b.mode==='patrol'||searching;
+    if(!searching)b.scanYaw=null;
+    const dir=searching?(b.scanYaw??=e.facing):goal?bearing(e.pos,goal):e.facing;
     const turning=(b.tank?2.13:b.hound?7.8:5.45)*t;
     e.facing=wrap(e.facing+clamp(wrap(dir-e.facing+(looking?sweep*.54:0)),-turning,turning));
     const tilt=observing?atan2(b.memory.y-e.pos.y-.29,range(e.pos,b.memory)):0;
@@ -250,7 +267,7 @@ const groundAI=(()=>{
     else if(!b.tank){
       const rest=b.fire>.69||e.reload||b.hide>0;
       const still=!to&&!b.burst&&!e.charge;
-      const low=still&&b.memory&&(e.aid||rest||e.role==='sniper'&&b.visible&&clearLine(b.probe.set(at.x,e.base+.76,at.z),b.memory));
+      const low=e.age<b.duckUntil||still&&b.memory&&(e.aid||b.receiving||rest||e.role==='sniper'&&b.visible&&clearLine(b.probe.set(at.x,e.base+.76,at.z),b.memory));
       e.crouch=damp(e.crouch,low?1:0,10,dt);
       at.y=e.base+1.22-.46*e.crouch;
       e.lean=damp(e.lean,still&&b.visible&&!low&&b.memory&&e.age>(b.pullBack||0)?b.side*.72:0,8,dt)
@@ -263,7 +280,7 @@ const groundAI=(()=>{
       if(e.reload>=1){e.reload=0;e.ammo=kit.mag;b.plan=0}
       return
     }
-    if(!memory||!b.visible||e.healing||b.hide>0||b.fire>0||e.alert<.86||
+    if(!memory||!b.visible||e.age<b.duckUntil||e.age<b.laneUntil||e.healing||b.receiving||b.hide>0||b.fire>0||e.alert<.86||
        b.hound&&range(e.pos,memory)>5||
        abs(wrap(bearing(e.pos,memory)-e.facing))>.34){
       e.charge=max(0,e.charge-t*4);b.burst=0;b.lock=null;return
@@ -271,6 +288,7 @@ const groundAI=(()=>{
     if(!clearLine(e.pos,memory)&&!(s.driver&&fleet.visible(e.pos))){
       e.charge=0;b.burst=0;b.lock=null;return
     }
+    if(e.type===4&&!b.burst&&b.mode==='flank'&&b.order==='move'&&b.route.length&&e.age<b.moveEnd)return;
     if(!b.burst){
       e.charge=min(1,e.charge+t/kit.aim);
       // A sniper's telegraph commits early, giving the player a real dodge window.
@@ -280,6 +298,15 @@ const groundAI=(()=>{
     }
     b.interval-=t;
     if(b.interval>0)return;
+    // Re-check the lane at release. A committed sniper may miss the
+    // target or hit cover, but cannot snap to a different sight line.
+    if(!s.driver&&!clearLine(eyes(e,b),p.eye)){
+      b.visible=false;e.charge=b.burst=0;b.lock=null;b.plan=0;return
+    }
+    if(e.type===4&&squad.obstructed(e,b.lock||memory)){
+      b.laneUntil=e.age+.86;b.plan=0;b.fire=.38;
+      e.charge=b.burst=0;b.lock=null;return
+    }
     const target=(b.lock||memory).clone();
     const dist=range(target,e.pos);
     const offset=dist*kit.spread*(s.level===0?1.65:s.level===2?.75:1);
@@ -287,7 +314,7 @@ const groundAI=(()=>{
     target.z+=(random()-.5)*offset*2;
     target.y-=.24;
     if(!b.lock)target.addScaledVector(b.velocity,min(.29,dist*.011));
-    launch(e,clearLine(e.pos,target)?target:memory.clone());
+    launch(e,b.lock||clearLine(e.pos,target)?target:memory.clone());
     e.charge=0;e.ammo--;b.burst--;
     b.interval=e.role==='heavy'?.142:.173;
     if(!b.burst){
@@ -304,6 +331,7 @@ const groundAI=(()=>{
     b.modeTime+=dt;
     e.repaired=max(0,(e.repaired||0)-dt);
     if((b.sense-=dt)<=0){b.sense=.091+.036*random();observe(e,b)}
+    squad.think(e,b);
     if(!b.hound&&e.hp<b.hp&&e.hp<=.48*e.max&&!b.wounded){
       b.wounded=true;b.hide=b.tank?.97:1.72;b.plan=0;b.burst=0;
       if(b.memory&&!b.tank&&s.tactical&&e.age-b.lastSeen<1&&range(e.pos,b.memory)>5&&typeof deployEnemyDevice==='function'){
@@ -323,8 +351,9 @@ const groundAI=(()=>{
     orient(e,b,t);
     traverse(e,b,dt,t);
     fight(e,b,t);
-    e.behavior=b.hound&&b.mode==='pursuit'?'追击':e.aid?'治疗':e.healing?'救援':e.reload?'换弹':e.charge||b.burst?
+    e.behavior=e.age<b.duckUntil?'受压':b.hound&&b.mode==='pursuit'?'追击':b.receiving?'包扎':e.aid?'治疗':e.healing?'救援':e.reload?'换弹':e.charge||b.burst?
       (e.role==='sniper'?'锁定':e.role==='heavy'?'压制':'瞄准'):
+      e.age<b.laneUntil?'让出射线':b.mode==='attack'&&b.order==='cover'?'掩护':
       b.mode==='retreat'?'撤退':b.mode==='flank'?'包抄':b.mode==='patrol'?'巡逻':
       b.mode==='investigate'?(b.source==='sound'?'侦听':b.source==='radio'?'支援':'搜索'):
       e.crouch>.5?'隐蔽':'警戒'

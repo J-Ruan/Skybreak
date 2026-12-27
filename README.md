@@ -6,6 +6,12 @@
 
 解压后用支持 WebGL 2 的浏览器打开 `Skybreak.html`，点击「进入游戏」。第一次玩可以先去训练靶场试枪。GitHub 的 Source code 是开发源码，游玩只需上面的 ZIP 或 HTML。
 
+## 首屏性能测试版
+
+[**下载性能测试版 ZIP（12.92 MiB）**](https://github.com/J-Ruan/Skybreak/raw/refs/heads/review/dist/Skybreak.zip)　·　[单文件 HTML](https://github.com/J-Ruan/Skybreak/raw/refs/heads/review/dist/Skybreak.html)　·　[测试报告](https://github.com/J-Ruan/Skybreak/blob/review/docs/design/first-light.md)
+
+包含第七轮「雾线」及大厅加载、雨景和人物动画优化。解压后用支持 WebGL 2 的浏览器打开 `Skybreak.html`。如需沿用进度，请先在旧版「仓库 → 账单 / 备份」导出完整档案，并将测试版放在独立文件夹。
+
 ![暗流 · 黑潮港基地实机画面](docs/design/undertow/lobby.jpg)
 
 ## 本版亮点

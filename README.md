@@ -1,16 +1,16 @@
 # SKYBREAK · 破空行动
 
-**首屏性能测试版**　｜　单人战术射击　·　六种玩法　·　离线 HTML
+**第十轮「清晰行动」测试版**　｜　单人战术射击　·　六种玩法　·　离线 HTML
 
-[**下载性能测试版 ZIP（12.92 MiB）**](https://github.com/J-Ruan/Skybreak/raw/refs/heads/review/dist/Skybreak.zip)　·　[单文件 HTML](https://github.com/J-Ruan/Skybreak/raw/refs/heads/review/dist/Skybreak.html)　·　[测试报告](https://github.com/J-Ruan/Skybreak/blob/review/docs/design/first-light.md)
+[**下载游戏 ZIP（12.94 MiB）**](https://github.com/J-Ruan/Skybreak/raw/a23c0e49b404648b67a8cdbba9e35c8ea2c63d4d/dist/Skybreak.zip)　·　[单文件 HTML](https://github.com/J-Ruan/Skybreak/raw/a23c0e49b404648b67a8cdbba9e35c8ea2c63d4d/dist/Skybreak.html)　·　[功能与验证说明](docs/design/clear-action.md)　·　[校验值](dist/SHA256SUMS)
 
-解压后用支持 WebGL 2 的浏览器打开 `Skybreak.html`。如需沿用进度，请先在旧版「仓库 → 账单 / 备份」导出完整档案，并将测试版放在独立文件夹。
+解压后用支持 WebGL 2 的浏览器打开 `Skybreak.html`。本轮基于[第八、九轮重建版](docs/design/harbor-recovery.md)，原第九轮存档兼容性尚未验证。请先导出旧档，在独立文件夹中试用。[正式版 v0.1.1](https://github.com/J-Ruan/Skybreak/releases/tag/v0.1.1) 仍可单独下载。
 
 ## 这次可以试什么
 
-- 首次启动时，观察从封面到基地大厅的加载速度，再看看雨点、干员呼吸、转身和近看动作。
-- 在「训练靶场」按 G 进入「猎网」，选择「04 雾线回收」，体验[第七轮雨夜任务](docs/design/veil.md)。
-- 选定模式后开始预载地图，首次出战可能需要多等片刻。测试版与[正式版 v0.1.1](https://github.com/J-Ruan/Skybreak/releases/tag/v0.1.1)分开提供。
+- 在「游戏设置 → HUD 与辅助」调整仪表大小、配色和透明度，切换沉浸模式。在「操控」中设置快捷键和各倍率灵敏度。
+- 在黑潮撤离的「出发准备」恢复上局配装、保存三套预设或自动补给。需要花费港币时，确认报价后才会扣款。
+- 在仓库拖动两把枪比较参数。战后查看本局收获，选择快速再战或重新整备。
 
 ![暗流 · 黑潮港基地实机画面](docs/design/undertow/lobby.jpg)
 

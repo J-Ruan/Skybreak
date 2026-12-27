@@ -78,7 +78,7 @@ const portUI=(()=>{
    hudControl($('#hunt6'),!hunt.available()||touch()||p.aim>.2);
    hudControl(yard,!l||l.training||v,l?.yard?'试驾设置':'港区试驾');
    const sign=$('#roadSign');
-   hudControl(sign,!!s.hunt||s.raid?.lesson||touch()&&s.mission?.chapter===6||s.team||s.match&&!v&&!near||l&&!l.yard);
+   hudControl(sign,pref.immersion&&!v&&!near||!!s.hunt||s.raid?.lesson||touch()&&s.mission?.chapter===6||s.team||s.match&&!v&&!near||l&&!l.yard);
    if(!w||sign.hidden)return;
    const compact=W<870;
    let line=climate.names[w.id];
@@ -92,6 +92,7 @@ const portUI=(()=>{
        '<i style="width:'+100*v.hp/v.max+'%"></i>'
    }else if(near)line+='　'+near.name+'　'+(s.board?round(s.board*100)+' %':'长按 O 上车');
    else if(l?.yard)line+='　B 设置 · '+round(s.run.port.metres)+' m';
+   if(!touch())line=clarity.hints(line);
    if(sign.dataset.value!==line){sign.dataset.value=line;sign.innerHTML=line}
    if(v)return;
    // A short line-of-sight cue, plus a permanent V on the mini map.

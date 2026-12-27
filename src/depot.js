@@ -33,7 +33,7 @@ function mint(k,n){
 }
 const dealNames={buy:'购买',sell:'出售',trash:'永久丢弃',equip:'调整出战',lock:'保护锁',star:'收藏',claim:'接收入库',move:'移位 / 合堆',
  split:'拆分',fit:'安装',remove:'拆除',load:'装弹',unload:'退弹',repair:'维修',policy:'单局保险',expand:'扩仓',safe:'扩安全箱',sort:'整理',
- save:'保存整备',delete:'清空预设',fill:'补齐并穿戴',basic:'改用免费包',blueprint:'工坊配置补齐',supply:'港区补给组',coat:'港务黄涂装',operator:'更换干员'};
+ replenish:'自动补给',save:'保存整备',delete:'清空预设',fill:'补齐并穿戴',basic:'改用免费包',blueprint:'工坊配置补齐',supply:'港区补给组',coat:'港务黄涂装',operator:'更换干员'};
 function applyDeal(d,c){
   const {op,pid,key,n=1,slot}=c,lines=[],before=d.coins,count=d.stock.length;
   const label=dealNames[op],assert=(ok,msg='物品或数量已失效')=>{if(!ok)throw Error(msg)};
@@ -163,7 +163,39 @@ function applyDeal(d,c){
       units=0;for(const [k,q] of list){purchase(k,q);put(k,q);units+=q}break
     }
     case 'blueprint':usable(o,true);assert(o.mods);refit(o,bench.read(v.gun));break;
-    case 'save':case 'delete':assert([0,1,2].includes(slot));d.plans[slot]=op==='delete'?null:planOf(kitOf(d));lines.push(label+' #'+(slot+1));break;
+    case 'replenish':{
+      const old=d.kit.slice();
+      d.kit=c.ids.map(id=>usable(find(id),true).pid);
+      d.insured=d.insured.filter(id=>d.kit.includes(id));
+      const w=kitOf(d).find(o=>o.mods),id=w?def(w).gun:primaryGun(),ammo=caliber(id);
+      function take(k,n){
+        let missing=n;
+        for(const item of d.stock.slice()){
+          if(!missing)break;
+          if(item.key!==k||item.locked||item.favorite||equipped(item)||old.includes(item.pid))continue;
+          const amount=min(missing,item.n);consume(item,amount);missing-=amount
+        }
+        if(missing<n)lines.push('从仓库调入 '+catalog[k].name+' ×'+(n-missing));
+        if(missing)purchase(k,missing)
+      }
+      function topup(k,goal){
+        const slots=kitOf(d).filter(o=>o.key===k),size=catalog[k].stack;
+        let n=goal-slots.reduce((sum,v)=>sum+v.n,0);if(n<=0)return;
+        take(k,n);
+        for(const item of slots){const q=min(n,size-item.n);item.n+=q;n-=q}
+        while(n>0){
+          const item=mint(k,min(n,size));n-=item.n;
+          d.stock.push(item);d.kit.push(item.pid)
+        }
+      }
+      if(w){
+        const load=derive(id,configOf(w)).mag-w.rounds;
+        if(load>0){take(ammo,load);w.rounds+=load;lines.push('装入弹匣 '+load+' 发')}
+      }
+      topup(ammo,min(weaponSpec[id].reserve,ceil(guns[id].mag*1.5)));
+      topup('aid',1);topup('wrap',2);break
+    }
+    case 'save':case 'delete':assert([0,1,2].includes(slot));d.plans[slot]=op==='delete'?null:planOf(c.ids?c.ids.map(id=>usable(find(id),true)):kitOf(d));lines.push(label+' #'+(slot+1));break;
     case 'fill':{
       const plan=slot===3?d.recent:d.plans[slot];assert(plan?.length,'空预设');
       d.kit=[];d.insured=[];
@@ -181,13 +213,20 @@ function applyDeal(d,c){
         }
         used.add(a.pid);d.kit.push(a.pid)
       }
-      plan.forEach((t,i)=>{if(t.cfg)refit(find(d.kit[i]),t.cfg)});
+      plan.forEach((t,i)=>{
+        if(!t.cfg)return;
+        const w=find(d.kit[i]);
+        for(const [k,v] of Object.entries(w.mods))if(!t.cfg[k]){
+          delete w.mods[k];d.stock.push(v);lines.push('退回 '+itemLabel(v))
+        }
+        refit(w,t.cfg);cap(w)
+      });
       lines.push('仅补缺件，余弹保持实数。可取消后手动选替代品。保险需重选。');break
     }
     default:throw Error('未知操作')
   }
   const carry=carryPlan(kitOf(d));
-  if(['fill','fit','load','blueprint'].includes(op)||op==='equip'&&equipped(o))assert(!carry.error,carry.error);
+  if(['replenish','fill','fit','load','blueprint'].includes(op)||op==='equip'&&equipped(o))assert(!carry.error,carry.error);
   assert(d.coins>=0,'余额不足，还差 '+(-d.coins)+' 币');
   assert(d.stock.length<=d.capacity,'仓库还缺 '+(d.stock.length-d.capacity)+' 格');
   const delta=d.coins-before;

@@ -59,10 +59,10 @@ function finishPanel(title,html){
   if(!retry&&s.mode!=='raid'&&s.mode!=='range'){
     const r=manifest.data.book.reports[0],practice=s.run?.practice;
     const line=practice?'练习结束 · 不计成长，库存不变':r?.id===s.run?.id?'成长 +'+(r.xp||0)+' XP · 不消耗仓库':'本局结束 · 请查阅档案';
-    html='<p>'+line+'</p>'+btn('prepare7','原模式整备',true)+btn('menu','返回基地')+
+    html='<p>'+line+'</p>'+btn('prepare7','原模式整备')+btn('menu','返回基地')+
       '<details class="uxReport"><summary>本局详情与战报</summary>'+html+'</details>'
   }
-  sheet('debrief',title,html)
+  sheet('debrief',title,(retry?'':turnaround.result())+html)
 }
 function pauseMode(){
   if(s.hunt)return '<p>猎网 · '+s.hunt.card.name+'　/　'+clockText(s.time)+'</p><p>'+s.hunt.card.tip+'</p>'+

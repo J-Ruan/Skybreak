@@ -76,3 +76,20 @@ python tests/revision_ledger.py test-output/ledger-01 test-output/old.html
 - [美术优化](../design/afterstorm/README.md) 保留原图、实机对照、精修意见和复核方式。
 - [历史资料](../archive/README.md) 依照当时提交检索。旧版任务书、脚本、全量日志、视频和测量原件均可追溯。
 - 新测试输出暂存 `test-output/`。关键信息包括候选提交、游戏摘要、环境、结果、失败和未测范围。
+
+## 第十轮「清晰行动」测试分支
+
+[功能与限制](../design/clear-action.md) · [重建说明](../design/harbor-recovery.md)
+
+浏览器检查需要 Python Playwright 和 chromium。存档迁移脚本额外依赖 skybreak-beta-2 标签，源码压缩包本身不含 Git 历史。
+
+```sh
+mkdir -p test-output
+python tests/clarity.py
+python tests/clarity_limits.py
+python tests/harbor9.py
+python tests/modes.py
+python tests/mix.py
+python tests/save_upgrade.py
+python tests/zip_launch.py
+```

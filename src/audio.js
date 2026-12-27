@@ -513,8 +513,9 @@
     const clip=note(space[6],id,ctx.currentTime,level,rate);
     clips.add(clip);clip.onended=()=>clips.delete(clip)
   }
-  function quiet(keepText=false){
-    stopPreview();stopScore(!keepText);stopLobby();active=false;
+  function quiet(keepText=false,keepBed=false){
+    stopPreview();stopLobby();
+    if(!keepBed||!pref.pauseBed){stopScore(!keepText);active=false}
     combatUntil=stepUntil=0;
     if(keepText){field.cut();field.silenceRadio()}else field.reset();
     stopNotes();hush();effort=0;exertion();
@@ -546,13 +547,14 @@
     make('rattle',.26,t=>exp(-24*t)*(.64*random()+.4*sin(t*4190)));
     make('wood8',.23,t=>exp(-28*t)*(sin(t*825)+.72*random()))
   }
+  const pauseGain=()=>state==='paused'?pref.pauseBed:1;
   function mixPort(playing){
-    const w=playing&&s.climate,car=playing&&s.driver;
+    const w=playing&&s.climate,car=playing&&state==='play'&&s.driver;
     const duck=talking.size?.32:ctx.currentTime<stepUntil?.54:(s.callTime>0||s.msgT>0||field.subtitle())?.48:1;
     const speed=car?abs(car.speed):0;
     const metal=car?.kind===1||w&&w.indoor>.5;
     glide(rain8.freq,metal?620:w?850+1600*(1-w.indoor):850,.22);
-    glide(rain8.level,w?pref.ambience*duck*w.rain*(.19-.13*w.indoor):0,.09);
+    glide(rain8.level,w?pauseGain()*pref.ambience*duck*w.rain*(.19-.13*w.indoor):0,.09);
     glide(tyre.freq,w?550+1300*w.wet*(1-w.indoor):400);
     glide(tyre.level,car?duck*speed*(.007+.013*w.wet+abs(car.slip)*.009):0);
     glide(rev,car&&car.hp?duck*(.064+.006*speed)*(car.cam?1.17:.88):0,.08);
@@ -816,7 +818,7 @@
     const foreground=testing?1:talking.size?.12:now<stepUntil?.25:health<.28?.38:1;
     // Rebalance existing stems. The original transport, score and tempo stay intact.
     glide(detail.gain,full?1:.14,.12);
-    const level=bed*foreground*musicLevel;
+    const level=bed*foreground*musicLevel*(testing?1:pauseGain());
     if(level!==mixLevel){
       glide(score.gain,level,level>mixLevel?.28:!bed?.22:.027);
       mixLevel=level;
@@ -830,10 +832,13 @@
     return builtin&&!remix
   }
   function tick(dt, playing, wave, move, run, health) {
-    if(document.hidden)return;field.update();if(!usable())return;mixPort(playing);
+    if(document.hidden)return;field.update();if(!usable())return;
+    const paused=state==='paused'&&!!pref.pauseBed;
+    mixPort(playing||paused);
     const now = ctx.currentTime;
     if(audition?.music&&(playing||now>=audition.until))stopPreview();
     const testing=!!audition?.music;
+    if(paused&&!testing)playing=true;
     const w = testing?4:max(1,min(5,floor(wave||1))), v = unit(move || 0);
     if (!testing&&(active !== !!playing || previousWave!==w)) {
       if (playing) {
@@ -867,8 +872,9 @@
     const shelter=1-.81*(s.climate?.indoor||0);
     const exposure=shelter*(.4+.6*(s.climate?.wind??.45));
     const airFocus=talking.size?.38:now<stepUntil?.56:1-.43*hold;
-    glide(wind.level,pref.ambience*exposure*(.07+.024*sin(now*.84))*airFocus,.16);
+    glide(wind.level,pauseGain()*pref.ambience*exposure*(.07+.024*sin(now*.84))*airFocus,.16);
     glide(wind.freq,185+shelter*(225+107*sin(now*.47)),.16);
+    if(paused)return;
     glide(rush.level,v*pref.ownSteps*(run?.078:.034+.041*sprint),.1);
     glide(rush.freq,690+420*v,.105);
     const target=unit(.59*sprint+.83*fatigue);

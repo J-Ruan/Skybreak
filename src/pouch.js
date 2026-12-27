@@ -123,7 +123,7 @@ function renderCell(key,o,title=''){
     const empty=title?itemPicture(mountDefaults[slot])+'<b>'+title+' · 空</b>':'<span aria-hidden="true">+</span>';
     return '<button class="cell empty"'+attr+' aria-label="'+(title||'背包格 '+(+slot+1))+'，空">'+empty+'</button>'
   }
-  const d=def(o),rarity=grades[d.grade],incompatible=!suits(o);
+  const d=def(o),rarity=clarity.rarity(o)||grades[d.grade],incompatible=!suits(o);
   const amount=o.mods?(o.aidAmmo?'临 ':'')+o.rounds+' 发':d.max?o.hp+'/'+d.max:d.stack>1?'×'+o.n:'';
   const label=[title,live?'手持':'',induction.itemName(o),rarity,amount,incompatible?'不适配':''].filter(Boolean).join('，');
   const flags=incompatible?'<em class="mismatch">不适配</em>':
@@ -131,7 +131,7 @@ function renderCell(key,o,title=''){
   const wear=d.max?'<i class="durability" style="width:'+o.hp/d.max*100+'%"></i>':'';
   return '<button class="cell g'+d.grade+(o.evidence==='cell'?' practiceCell':'')+(o.proof||o.evidence==='data'||o.evidence==='black'?' storyProof':'')+(picked?' picked':'')+(live?' live':'')+'"'+attr+
     ' aria-label="'+label+'" aria-pressed="'+picked+'" title="'+label+'">'+
-    induction.picture(o)+'<small>'+(s.raid?(o.task?'任务':sourceName(o))+' '+(title||rarityMarks[d.grade]):title||rarityMarks[d.grade]+' <span>'+rarity+'</span>')+'</small>'+flags+
+    induction.picture(o)+'<small>'+(clarity.rarity(o)?'★ ':'')+(s.raid?(o.task?'任务':sourceName(o))+' '+(title||rarityMarks[d.grade]):title||rarityMarks[d.grade]+' <span>'+rarity+'</span>')+'</small>'+flags+
     '<span class="caption"><b>'+induction.itemName(o)+'</b><strong>'+amount+'</strong></span>'+wear+'</button>'
 }
 function socketButton(slot,label,key){

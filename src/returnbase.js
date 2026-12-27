@@ -22,7 +22,7 @@ const homeport=(()=>{
     r.tide={supply,bounty,secret:secret?2+2*h.levels[2]:0,newFinds:h.finds^old,escaped:t.escaped,done:t.done};
   }
   const art=i=>'<span class="relic9" aria-hidden="true">'+['◷','▣','▤','◉','⚿','◈','✧'][i]+'</span>';
-  const summary=r=>r?.tide?'<p class="tide9">暗流　事件完成 '+r.tide.done+'　竞争者撤离 '+r.tide.escaped+'　建材 +'+(r.tide.supply+r.tide.bounty+r.tide.secret)+'</p>':'';
+  const summary=r=>r?.tide?'<p class="tide9">暗流　事件完成 '+r.tide.done+'　竞争者撤离 '+r.tide.escaped+'</p>':'';
   let room=4,busy=false;
   const button=(k,label)=>'<button data-do="port9-'+k+'">'+label+'</button>';
   function show(note=''){

@@ -53,14 +53,15 @@ const dossier=(()=>{
   }
   function overview(d,b){
     const v=info(b),g=b.gear;
-    return watchroom.overview(b)+nextStep(b)+tile('行动档案　/　'+v.label,'Lv.'+v.level+'　'+(txt(g.title)||operators[d.operator][0]),bar(v.progress,1)+'<p>'+v.next+'</p>'+
+    return nextStep(b)+watchroom.overview(b)+
+      '<details class="records10"><summary>等级、称号与徽章　·　竞技战绩　·　商人和奖励</summary><div>'+tile('行动档案　/　'+v.label,'Lv.'+v.level+'　'+(txt(g.title)||operators[d.operator][0]),bar(v.progress,1)+'<p>'+v.next+'</p>'+
       (v.level>=2?toggle('frame','档案边框',g.frame):'')+(v.level>=3?actionBtn('challenge','挑战航线 · '+(b.challenge?'已开启':'开启'),b.challenge)+'<p>正式撤离 · 180 秒内搜三个不同箱并撤离，解锁「疾风」称号</p>':'')+(b.awards.sprint?toggle('sprint','疾风',g.title==='疾风'):'')+
       '<details><summary>等级表与称号</summary>'+Array.from({length:29},(_,i)=>'<p>Lv.'+(i+2)+' · '+career.threshold(i+2)+' XP　'+career.next(i+2)+
         ([10,20,30].includes(i+2)&&v.level>=i+2?toggle('title:'+(i+2),career.next(i+2).split(' ')[0],g.title===career.next(i+2).split(' ')[0]):'')+'</p>').join('')+'</details>')+
       tile('离线人机　 /　5 V 5',career.tier(b.rating)+'　'+b.rating+' 分','<p>胜 '+b.ranked.wins+'　平 '+b.ranked.draw+'　负 '+b.ranked.loss+'<br>胜 +20　平 +5　负 −5　晋级 100 / 250 / 500</p>'+actionBtn('go:team','参加比赛'))+
       tile('港务商人 · 声望 '+b.story,'商人 Lv.'+career.rank(b)+'　仓库 Lv.'+(d.capacity/30-1),'<p>主线交付 2 / 5 章晋级 · 已用 '+d.stock.length+' / '+d.capacity+' 格 · 安全箱 '+d.safeSize+' 格</p>'+actionBtn('shop','前往市场')+actionBtn('tab:5','成长记录'))+
       tile('本机奖励　/　未领取',career.prizes(b).length+' 项',career.prizes(b).map(o=>'<p>'+o.name+' '+grant(o.id,b,o.xp?o.xp+' XP':o.coins?'100 币':'徽章')+'</p>').join('')||'<p>完成主线、每日或成就即可领取。</p>')+
-      tile('行动标识',txt(g.badge||'未佩戴徽章'),badge(g.badge)+(b.claims.veteran?toggle('veteran','归港老兵',g.badge==='归港老兵'):'')+actionBtn('tab:3','选择徽章')+actionBtn('reset','恢复默认外观'))
+      tile('行动标识',txt(g.badge||'未佩戴徽章'),badge(g.badge)+(b.claims.veteran?toggle('veteran','归港老兵',g.badge==='归港老兵'):'')+actionBtn('tab:3','选择徽章')+actionBtn('reset','恢复默认外观'))+'</div></details>'
   }
   let chapter=0;
   function stories(b){
@@ -166,6 +167,7 @@ const dossier=(()=>{
       tile('偏好设置','基地与播报',actionBtn('notice',b.gear.notify?'关闭行动播报':'开启行动播报')+actionBtn('motion',pref.reduced?'切回标准动态':'使用低动态'))
   }
   function render(keep=false){
+    const expanded=keep&&$('.records10')?.open;
     const d=db(),b=book(),prizes=career.prizes(b).length,prev=keep?$('.paper7')?.scrollTop||0:0;
     const body=[()=>overview(d,b),()=>stories(b),()=>daily(b),()=>feats(b),()=>armory(b),()=>crew(d,b),()=>history(b),()=>storage(d,b),()=>watchroom.render(d)][tab]();
     sheet('archive','', '<section class="files7" data-tab="'+tab+'"><header>'+badge(b.gear.badge)+'<div><small>SKYBREAK　/　0VERSION_NUMBER</small><strong>云港档案</strong></div><span>Lv.'+career.level(b.xp)+'　'+b.xp+' XP　◈ '+money(d.coins)+'</span>'+actionBtn('close','返回基地 ×')+'</header>'+
@@ -173,6 +175,7 @@ const dossier=(()=>{
       (confirm?'<div class="filequote">'+tile('确认购买',confirm.label,'<p>'+txt(confirm.lines.join(' · '))+'</p>'+actionBtn('cancel','取消')+actionBtn('buy','支付 '+(-confirm.delta),true))+'</div>':'')+
       '<footer><span>'+txt(note||(career.day()<b.daily.key?'本地时间回拨 · 已冻结新日刷新':manifest.status()))+'</span>'+actionBtn('claim:all',prizes?'全部领取　'+prizes:'暂无可领奖励',prizes>0)+'</footer></section>');
     $('.files7 [data-do="d7:claim:all"]').disabled=!prizes;
+    if(expanded&&$('.records10'))$('.records10').open=true;
     $('.paper7').scrollTop=prev;
     if(tab===8)watchroom.bind();
     if(confirm){for(const n of $$('.files7>:not(.filequote)'))n.inert=true;$('.filequote button').focus()}

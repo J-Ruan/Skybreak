@@ -228,7 +228,7 @@ const locker=(()=>{
       if(e.code==='Escape'){e.preventDefault();tab(false)}
       return
     }
-    const k=e.code,i=hotkeys.indexOf(k);
+    const k=state==='menu'?e.code:clarity.code(e.code),i=hotkeys.indexOf(k);
     if(k==='KeyB')leave();
     else if(k==='ArrowLeft'||k==='ArrowRight'){
       const n=items.children.length;pick((selected+n+(k==='ArrowLeft'?-1:1))%n)

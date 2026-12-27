@@ -227,6 +227,7 @@ function battleMixer(engine,reports){
   }
   function voice(e,ev,pos,name,priority,level,rate=1,delay=0,offset=0,brightness=1){
     const {ctx,bank,fx}=e;
+    if(ev.kind==='shot')level*=pref.gunSound;
     if(!bank[name]||level<=0)return;
     retire(ctx.currentTime);
     const rank=priority-pos.d*.28;

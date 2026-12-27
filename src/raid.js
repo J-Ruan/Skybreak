@@ -222,14 +222,14 @@ function settleRaid(reason){
   if(reason==='撤离成功')Sound.say('escape','exit',10);
   abilityKit.clear();
   if(r.practice){
-    finishPanel('练习 · '+reason,'<p>库存、余额和成长不变，练习物资不带回。</p>'+btn('outfit','再练一次',true)+btn('menu','返回基地')+'<details class="uxReport"><summary>本局详情</summary>'+dossier.summary(s.freeze)+'<p>航次 '+r.seed+' · '+clockText(s.time)+' · '+stats.exit+' · 击败 '+s.kills+' 人</p><p>本次为训练副本，未扣除保费，物品和结果不写入正式资产。</p>'+cardsOf(items)+'</details>');return
+    finishPanel('练习 · '+reason,'<p>库存、余额和成长不变，练习物资不带回。</p>'+btn('outfit','练习设置')+btn('menu','返回基地')+'<details class="uxReport"><summary>本局详情</summary>'+dossier.summary(s.freeze)+'<p>航次 '+r.seed+' · '+clockText(s.time)+' · '+stats.exit+' · 击败 '+s.kills+' 人</p><p>本次为训练副本，未扣除保费，物品和结果不写入正式资产。</p>'+cardsOf(items)+'</details>');return
   }
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
   finishPanel(reason,homeport.summary(manifest.data.book.reports[0])+silverline.report(manifest.data.book.reports[0])+watchroom.news(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
     '<p>物资 '+signed(last.net)+' · 钱包 '+signed(last.walletChange)+'（保费 '+last.fee+'）'+(last.claims.length?' · 待返还 '+last.claims.length+' 件':'')+'</p>'+
-    btn('outfit','重新整备',!s.run.chapter||s.freeze.excluded)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
+    btn('outfit','重新整备')+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
     '<details class="uxReport"><summary>账单与战报</summary>'+dossier.summary(manifest.data.book.reports[0])+
     rows([['物资变化',signed(last.net)],['钱包变化（含保费）',signed(last.walletChange)],['实扣保费 / 待返还',last.fee+' / '+last.claims.length],['航次种子',r.seed],['起始 → 结算总资产',last.before+' → '+last.after],['旧装备 / 新战利品',last.old+' / '+last.found],['行动奖励 / 箱内已计',last.bonus+' / '+last.safe],
       ['原装消耗、折损或丢弃 / 结局遗失',last.spent+' / '+last.lost],['借用收回（不计入）',last.loan],
@@ -282,11 +282,11 @@ function modeHUD(ui){
   const up=vertical?head+12:head,size=vertical?112:150;
   box(c-size,up,size*2,54,'#061722e6');
   text((r.practice?'练习   ':'撤离   ')+clockText(r.left)+'   '+a.name,c,up+15,17,r.left<60?'#ff8356':'#66ffdb','center',true);
-  if(!ui.mob||!s.mission?.chapter)text(contracts[r.contract][0]+'  '+(hasTask()?'1/1 带出':('0/1 '+deckName(r.goal.pos.y))),c,up+38,14,'#fff','center',true);
+  if(!ui.mob||!s.mission?.chapter)text(clarity.track(r),c,up+38,14,'#fff','center',true);
   if(ui.mob){
     box(c-size,up+54,size*2,23,'#061722e6');
     text(d.name+' · '+(town[d.need.id]?'已解锁':d.need.name),c,up+65,14,'#ffe5a6','center',true)
-  }else if(!vertical)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
+  }else if(!vertical&&!pref.immersion)text(d.name+'  /  '+(town[d.need.id]?'已解锁':d.need.name)+'    M 地图',w-94,head+23,16,'#ffe5a6','right',true,true);
   if(r.near&&range(p.pos,r.near.pos)<=3){
     const line=r.holding?'接应中  '+(ceil(max(0,8-r.progress)*10)/10).toFixed(1)+' s  ·  站立或蹲下':(padReason(r.near)+(r.near.need&&!town[r.near.need.id]?' / 可走 '+a.name:''))||(ui.mob?'点接应撤离 · 8 秒':'F  /  接应撤离  ·  8 秒');
     box(c-129,b-139,258,37,'#041823ee');text(line,c,b-120,16,'#76ffdc','center',true);

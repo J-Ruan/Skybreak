@@ -30,7 +30,17 @@ const depot=(()=>{
   function items(){
     const list=shop()?Object.values(catalog).filter(v=>v.gun!==14&&['gun','mod','ammo head body plate','med'][filter].split(' ').includes(v.kind)).map(v=>({key:v.key,n:1})):
       market?owned():filter===8?db().inbox:db().stock.filter(o=>!filter||filter===7&&o.favorite||['','gun','head body plate','mod','ammo','med','trade',''][filter].split(' ').includes(def(o).kind));
-    let out=list.filter(o=>def(o).name.toLowerCase().includes(search.toLowerCase())||o.pid?.endsWith(search));
+    const terms=search.trim().toLowerCase().split(/\s+/);
+    let out=search?list.filter(o=>{
+      const v=def(o),hay=[v.name,o.pid,o.key,v.kind,grades[v.grade],o.locked?'锁定':'',equip(o)?'出战':'',
+        v.kind==='gun'?catalog[caliber(v.gun)].name:'',...Object.values(o.mods||{}).map(a=>def(a).name),
+        o.pid?clarity.rarity(o):''].join(' ').toLowerCase();
+      return terms.every(q=>hay.includes(q))
+    }):list;
+    if(!market&&sort===5)out=out.filter(clarity.rarity);
+    if(!market&&sort===6)out=out.filter(o=>!o.locked&&!equip(o));
+    if(!market&&sort===7)out=out.filter(equip);
+    if(!market&&sort===8)out=out.filter(o=>o.locked);
     if(sort===1){
       const rank=new Map((db().order||[]).map((id,i)=>[id,i]));
       out.sort((a,b)=>(rank.get(b.pid)??-1)-(rank.get(a.pid)??-1))
@@ -46,7 +56,7 @@ const depot=(()=>{
       const v=def(o),id=o.pid||o.key,price=shop()?listing(db(),o.key):null;
       const protectedItem=o.locked||equip(o);
       const state=price?!match(v)?'不适配':price.left===0?'售罄':'':o.locked?'锁定':equip(o)?'出战':db().inbox.includes(o)?'待领':o.favorite?'★':'';
-      return '<button draggable="'+(!price&&!market&&filter!==8)+'" class="tile grade'+v.grade+(selected===id?' active':'')+'" data-stock="pick:'+id+'">'+
+      return '<button draggable="'+(!price&&!market&&filter!==8)+'" class="tile grade'+v.grade+(!market&&clarity.rarity(o)?' treasure10':'')+(selected===id?' active':'')+'" data-stock="pick:'+id+'">'+
         '<small>'+['•','Ⅱ','◆','✦'][v.grade]+' '+grades[v.grade]+'　'+state+'</small>'+itemPicture(o.key)+'<b>'+v.name+'</b><span>'+
         (price?'◈ '+money(price.cost):market?brief(o)+'　'+(protectedItem?'保护':'+'+cashOut(o)):brief(o))+'</span>'+
         (!price&&!protectedItem?'<em data-mark="'+id+'">'+(batch.has(id)?'✓':'')+'</em>':'')+'</button>'
@@ -150,7 +160,7 @@ const depot=(()=>{
       button('switch',market?'去仓库':'去市场')+button('tools',market?'港务商人':'整备与预设')+button('journal','账单 / 备份')+button('refresh','刷新')+'<b>◈ '+money(d.coins)+'　▦ '+d.stock.length+'/'+d.capacity+'</b>'+button('close','返回 ×')+'</header>'+
       '<nav class="mobileBins">'+['物品',market?'港务商人':'出战','详情'].map((a,i)=>button('tab:'+i,a,page===i)).join('')+'</nav>'+
       '<aside>'+kitPanel()+'</aside><section><nav>'+tabs.map((a,i)=>i===8&&!d.inbox.length&&filter!==8?'':button('filter:'+i,a+(i===8&&d.inbox.length?' '+d.inbox.length:''),filter===i)).join('')+
-      '</nav><nav><input type="search" placeholder="名称 / 编号" id="find" value="'+escapeText(search)+'"><select id="sort">'+['格位','时间 ↓','价值 ↓','耐久 ↑','适配 '+guns[gunId()].name].map((s,i)=>'<option '+(i===sort?'selected':'')+'>'+s+'</option>').join('')+'</select>'+
+      '</nav><nav><input type="search" placeholder="搜索 · 口径或配件" id="find" value="'+escapeText(search)+'"><select id="sort">'+['格位','时间 ↓','价值 ↓','耐久 ↑','适配 '+guns[gunId()].name,...(market?[]:['高价值','可用闲置','已出战','已锁定'])].map((s,i)=>'<option '+(i===sort?'selected':'')+'>'+s+'</option>').join('')+'</select>'+
       (!market?button('sort','整理'):'')+(batch.size?button('batch','批售 '+batch.size,true)+button('clear','取消'):'')+'</nav>'+
       '<p class="statusLine">'+escapeText(message||(readOnly?'只读 · 请刷新或在账单页备份':manifest.memory?'临时存储 · 离开前请导出备份':moving?'请选择目标格 · 再点原物取消':market?'正式撤出、死亡或超时后更新报价。':'总估值 '+money(manifest.value(d))+(d.inbox.length?'　待接收 '+d.inbox.length:'')))+'</p><div id="tiles">'+grid()+'</div></section>'+
       '<aside>'+((readOnly||manifest.memory)?'<p role="alert">'+(readOnly?'只读 · 请刷新或在账单页备份':'临时存储 · 离开前请导出备份')+'</p>':'')+detail()+'</aside>'+review()+'</div>');
@@ -300,9 +310,25 @@ const depot=(()=>{
   });
 
   document.addEventListener('dragstart',e=>{const a=e.target.closest('.tile');if(a){drag=a.dataset.stock.slice(5);e.dataTransfer.setData('text/plain',drag)}});
-  document.addEventListener('dragover',e=>{if(drag&&e.target.closest('.tile'))e.preventDefault()});
-  document.addEventListener('drop',e=>{const a=e.target.closest('.tile');if(drag&&a){e.preventDefault();action('drop:'+a.dataset.stock.slice(5)+':'+drag)}drag=null});
-  document.addEventListener('dragend',()=>drag=null);
+  function hideCompare(){$('#compare10')?.remove()}
+  document.addEventListener('dragover',e=>{
+    if(!drag||panel!=='depot')return;
+    const tile=e.target.closest('.tile');
+    if(!tile){hideCompare();return}
+    e.preventDefault();
+    const id=tile.dataset.stock.slice(5);
+    if(id===drag){hideCompare();return}
+    const find=key=>db().stock.find(o=>o.pid===key);
+    let el=$('#compare10');
+    if(!el){el=document.createElement('div');el.id='compare10';modal.append(el)}
+    if(el.dataset.over!==id){
+      el.dataset.over=id;el.innerHTML=turnaround.compare(find(drag),find(id))
+    }
+    el.style.left=clamp(e.clientX>innerWidth/2?e.clientX-354:e.clientX+18,6,innerWidth-340)+'px';
+    el.style.top=clamp(e.clientY-110,8,innerHeight-275)+'px'
+  });
+  document.addEventListener('drop',e=>{hideCompare();const a=e.target.closest('.tile');if(drag&&a){e.preventDefault();action('drop:'+a.dataset.stock.slice(5)+':'+drag)}drag=null});
+  document.addEventListener('dragend',()=>{drag=null;hideCompare()});
   document.addEventListener('input',e=>{
     if(e.target.id==='find'){search=e.target.value;$('#tiles').innerHTML=grid()}
     if(e.target.id==='quantity'){qty=e.target.valueAsNumber;subtotal()}

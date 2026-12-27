@@ -111,15 +111,16 @@ function openScreen(id){
     }).join('')+'</div>'
   }
   if(id==='victory'||id==='lost'){
+    words+=turnaround.result();
     if(s.run.chapter===6)words+=silverline.report(s.freeze)+watchroom.news(manifest.data.book.reports[0]);
-    words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波',s.run.chapter!==6)+'<details class="uxReport"><summary>成绩与战报</summary>';
+    words+='<p>本局装备不带回 · 仓库无消耗</p>'+btn('prepare7','调整五波')+'<details class="uxReport"><summary>成绩与战报</summary>';
     words+=dossier.summary(manifest.data.book.reports[0]?.id===s.run.id?manifest.data.book.reports[0]:s.freeze)+'<strong class="stat">'+fmt(s.score)+'</strong><p>'+dims[s.level]+'　/　'+(s.record?'刷新最高分':'最高分 '+fmt(bestList()[s.level]))+'</p>';
     words+=rows([['波次',s.wave+' / 5'],['消灭目标',s.kills],['最高连破',s.best],['直接命中率',round(s.hits/max(1,s.bullets)*100)+'%'],['爆头 / 核心命中',s.headshots+' / '+(s.tags-s.headshots)],['有效伤害',s.damage],['穿透命中 / 近战命中',s.pierced+' / '+s.melees]]);
     if(s.tactical){
       const r=G.counts;
       words+=rows([['搜箱数 / 拾取次数 / 丢弃次数',r.search+' / '+r.pick+' / '+r.drop],['治疗 / 维修',r.heal+' / '+r.repair],['护甲吸收',r.absorbed],['携带估值',burden('value')]])
     }
-    words+='</details>'+btn('restart','再来一次')+btn('menu','返回主菜单')
+    words+='</details>'+btn('menu','返回主菜单')
   }
   if(id==='error'){
     words+='<p>'+escapeText(start.issue||'请用支持 WebGL 的浏览器，开启硬件加速后重新载入。')+'</p>'+btn('menu','返回主菜单');
@@ -157,7 +158,7 @@ function back(){
     if(returnTo==='pause')openScreen('pause');else home()
   }else if(panel==='error')home()
 }
-function pause(){if(state==='play'){Sound.quiet(true);resetInput();openScreen('pause')}}
+function pause(){if(state==='play'){Sound.quiet(true,true);resetInput();openScreen('pause')}}
 let preparing,warmQueued=false;
 function warmField(){
   if(state!=='menu'||front.inert||live||preparing||warmQueued)return;
@@ -214,6 +215,7 @@ function fullscreen(){
 }
 function act(key){
   if(state==='loading')return;
+  if(key==='again10')return turnaround.replay();
   if(key.startsWith('port9-')&&panel==='homeport')return homeport.action(key.slice(6));
   if(key==='layout'&&panel!=='settings')return;
   // Start the audio graph on the trusted press below. Keyboard activation
@@ -221,7 +223,7 @@ function act(key){
   Sound.unlock();
   if(key==='diagnose9'){
     const ctx=display?.getContext();
-    const data={release:"Beta 7",render:environment?.lit?.diagnostics,version:VERSION_NUMBER,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
+    const data={release:"清晰行动 · 10 / recovery",render:environment?.lit?.diagnostics,version:VERSION_NUMBER,mode:s.mode,quality:pref.quality,viewport:[innerWidth,innerHeight],
       buffer:ctx&&[ctx.drawingBufferWidth,ctx.drawingBufferHeight],depth:ctx?.getParameter(ctx.DEPTH_BITS),
       msaa:ctx?.getContextAttributes()?.antialias,eye:camera?.position.toArray(),angles:camera?.rotation.toArray(),
       fov:camera?.fov,scale:density,weather:s.climate?.id,wet:s.climate?.wet,time:s.time,seat:s.driver?.cam};
@@ -275,8 +277,8 @@ content.oninput=e=>options7.adjust(e.target);
 const keys={KeyW:'forward',KeyS:'back',KeyA:'left',KeyD:'right',ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyJ:'fire',
  ShiftLeft:'sprint',ShiftRight:'sprint',AltLeft:'silent',AltRight:'silent',KeyQ:'leanL',KeyE:'leanR',KeyF:'use',KeyR:'recover'};
 window.onkeydown=e=>{
-  if(e.metaKey||((e.altKey||e.ctrlKey)&&state!=='play'))return;
-  const code=e.code;
+  if(e.metaKey||((e.altKey||e.ctrlKey)&&state!=='play'&&!pref.bindings[e.code]))return;
+  const code=state==='play'||state==='paused'||pouch.open?clarity.code(e.code):e.code;
   if(pouch.open){
     if(['Tab','Escape','KeyB'].includes(code)){e.preventDefault();if(!e.repeat)closePack()}
     return
@@ -343,12 +345,12 @@ window.onkeydown=e=>{
   if(hotkeys.includes(code))s.tactical?selectSlot(hands[hotkeys.indexOf(code)]):swap(hotkeys.indexOf(code));
   if(code==='KeyP'||code==='Escape')pause()
 };
-window.onkeyup=e=>{if(e.code==='Space')input.hand=false;if(e.code==='KeyO')input.board=false;if(e.code==='Tab')$('#scores').hidden=true;if(keys[e.code])input[keys[e.code]]=false};
+window.onkeyup=e=>{const code=clarity.code(e.code);if(code==='Space')input.hand=false;if(code==='KeyO')input.board=false;if(code==='Tab')$('#scores').hidden=true;if(keys[code])input[keys[code]]=false};
 window.onblur=()=>{resetInput();pause()};document.onvisibilitychange=()=>{Sound.visibility();if(document.hidden){pause();Sound.hush();window.speechSynthesis?.cancel()}};
 cv.oncontextmenu=e=>e.preventDefault();
 cv.onwheel=e=>{if(state==='play'&&!s.driver&&!veil.wheel(e.deltaY<0?-1:1))cycleSlot(e.deltaY<0?-1:1)};
 function look(x,y,mobile){
-  const sens=pref.sensitivity*(mobile?2.55/min(H,W):.00228)*(1-(wield().lens?.81:.4)*p.aim);
+  const sens=clarity.sensitivity(wield())*(mobile?2.55/min(H,W):.00228)*(1-(wield().lens?.81:.4)*p.aim);
   if(s.driver)return fleet.look(x*sens,y*sens);
   p.yaw+=x*sens;p.pitch=clamp(p.pitch-y*sens,-1.35,1.4);
   p.turn=clamp(p.turn+x*sens*4,-1,1);p.lift=clamp(p.lift+y*sens*4,-1,1)

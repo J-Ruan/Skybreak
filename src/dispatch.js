@@ -86,6 +86,7 @@ const dispatchUI=(()=>{
       (problem?'<p class="warn" role="alert">'+escapeText(problem)+'</p>':'')+
       '<details class="uxGear"><summary>'+itemPicture('w'+i)+'<span>'+name+'<small>'+(w?'自有主枪 · 另借备用枪及 K9':'免费借用 · 离场归还')+'</small></span></summary>'+planDetails7(items)+'</details>'+
       part('<span>自带物资<small>'+(items.length?items.map(o=>line(o,d)).join('、'):'只用免费装备')+'</small></span><b>调整 〉</b>','adjustLoad','uxLoad')+
+      (!practice?turnaround.tools(d):'')+
       (practice?field('seed')+portUI.override():'')+
       (!practice?watchroom.briefing(d):'')+
       (!practice&&track&&track<6?silverline.note(track,d.book,true):'')+
@@ -96,6 +97,10 @@ const dispatchUI=(()=>{
       '<details><summary>保险与安全箱 · '+d.safeSize+' 格</summary><p>余额 '+d.coins+'。'+(practice?'练习不扣款。':covered.map(o=>label(o)+' 保费 '+premium(o)).join('、')+' 保险仅按保单返还符合条件的枪身或防具，不含配件和弹药。')+'</p><p>阵亡、超时、刷新或放弃，未带入物和安全箱内物资保留。安全箱仅收单件非任务、非借用的收藏品或配件。</p></details>',
       foot(risk(items,fee),'launchRaid',practice?'开始练习':items.length||fee?'确认带入并出发':'免费出发'));
     content.insertAdjacentHTML('afterbegin','<div class="briefArt"><small>黑潮港　/　'+dims[pref.difficulty]+'</small><strong>黑潮撤离</strong><p>限时 10 分钟　<span class="weatherTag" id="uxWeather">'+portUI.outlook().initial+'</span></p><p>⌖　进绿圈呼叫接应，守住 8 秒</p></div>');
+    if(turnaround.pending&&!practice){
+      for(const el of $$('#modal [data-do=launchRaid],#modal [data-do=adjustLoad]'))el.disabled=true;
+      $('.quote10')?.scrollIntoView({block:'nearest'})
+    }
     if($('#weather8'))$('#weather8').value=forecast
   }
   function edit(note=''){
@@ -142,7 +147,7 @@ const dispatchUI=(()=>{
       remember();
       if(['practice','official'].includes(k)){
         if(practice===(k==='practice'))return true;
-        practice=k==='practice';seedText='';forecast=-1;
+        turnaround.reset();practice=k==='practice';seedText='';forecast=-1;
         if(panel==='brief9')brief();else{portUI.plan();paint()}
         return true
       }
@@ -155,7 +160,8 @@ const dispatchUI=(()=>{
       }
     }
     if(panel==='outfit'){
-      if(k==='launchRaid'){launch();return true}
+      if(k.startsWith('kit10-')&&!practice){turnaround.edit(k.slice(6));paint();return true}
+      if(k==='launchRaid'){if(!turnaround.pending)launch();return true}
       if(k==='adjustLoad'){if(!checkSeed())return true;draft=selection.slice();viewAsset=-1;edit();return true}
       if(/^job[0-2]$/.test(k)){if(!checkSeed())return true;contract=+k.at(-1);paint();$('#modal details:has([data-do=job0])').open=true;return true}
     }
@@ -185,6 +191,7 @@ const dispatchUI=(()=>{
     return false
   }
   function init(data){
+    turnaround.reset();
     practice=!!data?.practice;seedText=practice?data?.seedText||'':'';forecast=data?.forecast??-1;
     if(data?.draft){draft=data.draft;edit()}else paint()
   }

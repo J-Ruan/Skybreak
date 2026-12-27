@@ -127,7 +127,7 @@ function plot9(a,m,left,top,size,full=false){
   a.restore();return {x,z,scale}
 }
 function hud9(m,{a,w,h,c,b,box,ring,text,marker,project,vertical,mob}){
-  const {wide,me,phase,bomb:q,world:map}=m,small=vertical||w<1010,fg='#ebf7fa',blue='#56ebf1',amber='#ffae54',bg='#061825da';
+  const {wide,me,phase,bomb:q,world:map}=m,small=vertical||w<1010,fg='#ebf7fa',blue=clarity.colors()[0],amber=clarity.colors()[2],bg='#061825da';
   const label=(v,x,y,n=16,col=fg,align='center')=>text(v,x,y,n,col,align,true,true);
   const badge=(v,x,y,col=fg,n=16)=>{
     n=min(n,floor((w-32)/max(1,v.length)));
@@ -202,14 +202,16 @@ function hud9(m,{a,w,h,c,b,box,ring,text,marker,project,vertical,mob}){
     badge(hint,c,band?band.hintY/pixelScale:mob&&vertical?h*.58:h*.69,amber,min(small?16:17,limit))
   }
   if(s.msgT&&s.msg!==hint&&!s.driver&&!Sound.urgent())badge(s.msg,c,vertical?h*.31:143);
-  if(!pref.simple&&!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
+  if(!pref.immersion&&!pref.simple&&!small&&!mob)for(const [i,[t,v]] of m.feed.slice(0,4).entries())if(t>s.time-4)label(v,w-25,110+i*22,14,fg,'right');
   if(!me.dead&&!s.driver&&!me.air){
     const y=band?band.bottomY/pixelScale-30:h-(mob?38:56),width=mob?282:402;
+    a.save();a.globalAlpha=me.hp<28?1:pref.hudAlpha;
     box(c-width/2,y-23,width,48,bg);box(c-width/2,y+21,width*me.hp/100,4,me.hp<28?amber:blue);
     label('HP '+ceil(me.hp)+'　▣ '+p.shield,c-width*.31,y,16,fg);
     label(guns[p.mode].name,c+12,y,16,blue);
     label(p.ammo[p.mode]+' / '+p.reserve[p.mode],c+width*.33,y,18);
-    if(!mob)label(wide?'M 战区图　 B 背包　 K 治疗　 F 搜集　 O 载具':'B 装备 / 指令　 4 · 5 集合 A / B　 6 固守　 7 跟随',c,h-14,13);
+    box(c+width*.23,y+13,width*.2*clamp(p.ammo[p.mode]/max(1,p.mag[p.mode])),3,amber);a.restore();
+    if(!mob&&!pref.immersion)label(wide?'M 战区图　 B 背包　 K 治疗　 F 搜集　 O 载具':'B 装备 / 指令　 4 · 5 集合 A / B　 6 固守　 7 跟随',c,h-14,13);
   }
   const buttons=m.bar.children;
   hudControl(buttons[1],undefined,me.dead?'切换':me.air?'离机':wide?'互动':m.armed&&m.attack?'解除':'互动');

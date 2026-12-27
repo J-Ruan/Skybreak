@@ -51,7 +51,7 @@ function drawOrders({a,text,box,project,c,b,cy,rad,vertical,mob,lens,triangle}){
     btn.hidden=!st;
     if(st&&btn.textContent!==stationLabel(st))btn.textContent=stationLabel(st)
   }else if(st)text('L   /   '+stationLabel(st),c,b+129,17,'#ffe594','center',true,true);
-  if(lens)return;
+  if(lens||pref.immersion&&s.raid&&!s.raid.lesson)return;
   if(g){
     const d=round(g.pos.distanceTo(p.pos)),dy=g.pos.y-p.pos.y;
     const height=dy>2.5?' ↑':dy< -1.9?' ↓':'';

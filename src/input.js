@@ -3,7 +3,7 @@
 // CSS pixels, independent of the WebGL scale. Reserve space for the
 // largest caption even when radio is quiet, before any pointer is captured.
 function instrumentScale(width,height){
-  return clamp(min(width/1370,height/789),width<height?.75:.63,1.75)
+  return clamp(min(width/1370,height/789),width<height?.75:.63,1.75)*pref.hudZoom
 }
 const touchPlan=(()=>{
   const keys={fire:'开火',aim:'瞄准',reload:'换弹',use:'互动',skill:'技能'};

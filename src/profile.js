@@ -140,7 +140,7 @@ const archive=(()=>{
       if(r.mode==='raid')ok([r.net,r.total,r.walletChange,r.fee].every(Number.isSafeInteger)&&r.total===r.net+r.walletChange,tag+'.total')
     }
     ok(!d.active||!d.flight&&['team','classic','defuse','royale'].includes(d.active.mode)&&typeof d.active.id==='string','active');
-    ok(p&&(p.flash===undefined||['weak','off','strong'].includes(p.flash))&&['low','auto','high','ultra'].includes(p.quality)&&int(p.difficulty,2)&&Object.hasOwn(career.modes,p.lastMode)&&
+    ok(p&&clarity.check(p)&&(p.flash===undefined||['weak','off','strong'].includes(p.flash))&&['low','auto','high','ultra'].includes(p.quality)&&int(p.difficulty,2)&&Object.hasOwn(career.modes,p.lastMode)&&
        (p.primary==null||int(+p.primary,13))&&[p.fx,p.music,p.sensitivity].every(n=>Number.isFinite(n)&&n>=0&&n<=2.5)&&
        (p.voice==null||Number.isFinite(p.voice)&&p.voice>=0&&p.voice<=1)&&
        mixSliders.every(k=>p[k]===undefined||Number.isFinite(p[k])&&p[k]>=0&&p[k]<=1)&&
@@ -160,7 +160,7 @@ const archive=(()=>{
   }
   function hydrate(d){
     if(!Object.hasOwn(d.settings,'primary'))delete pref.primary;
-    Object.assign(pref,audioDefaults,combatDefaults,{voice:d.settings.fx,killStyle:d.settings.killVoice===true?'english':'streak'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
+    Object.assign(pref,clarity.defaults,audioDefaults,combatDefaults,{voice:d.settings.fx,killStyle:d.settings.killVoice===true?'english':'streak'},structuredClone(d.settings));pref.coach=d.settings.coach!==false;
     pref.captionSize=d.settings.captionSize;pref.opaque=d.settings.opaque;pref.simple=d.settings.simple;
     pref.layout7=structuredClone(d.settings.layout7||{});options7.clean();
     Object.assign(bench.data,structuredClone(d.workshop));

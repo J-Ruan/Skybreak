@@ -70,8 +70,9 @@ const briefing=(()=>{
 const options7=(()=>{
   const groups={
     audio:{name:'声音',defaults:audioDefaults},
-    view:{name:'画面与字幕',defaults:{quality:'auto',flash:'weak',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,shake:true,...combatDefaults,captionSize:1,opaque:false,simple:false}},
-    input:{name:'操控',defaults:{assist:true,sensitivity:1}}
+    clarity:{name:'HUD 与辅助',defaults:clarity.hudDefaults},
+    view:{name:'画面与字幕',defaults:{quality:'auto',flash:'weak',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,shake:true,...combatDefaults,captionSize:1,captionAlpha:.92,opaque:false,simple:false}},
+    input:{name:'操控',defaults:{assist:true,sensitivity:1,...clarity.inputDefaults}}
   };
   let undo=null,timer;
   function clean(){
@@ -89,7 +90,7 @@ const options7=(()=>{
     clean();Sound.stopPreview();
     const actions=Object.entries(groups).map(([k,g])=>btn('pref-'+k,g.name)).join('');
     return '<div class="opt7"><nav>'+actions+'</nav><p role="status" id="optNote"></p>'+
-      wrap('audio',check('mute','全部静音')+bar('fx','音效')+bar('voice','语音与播报')+
+      wrap('audio',check('mute','全部静音')+bar('fx','音效总量')+bar('gunSound','枪声与回响')+bar('pauseBed','暂停时保留的背景音量')+bar('voice','语音与播报')+
         '<div class="scoreBox">'+bar('lobbyMusic','大厅配乐')+bar('hub','大厅环境')+bar('uiClick','按键反馈')+
         '<p>《余晖》 · 原曲舒缓版，仅在大厅播放。</p>'+btn('try-button','试听按键')+'</div>'+
         bar('ownSteps','自己脚步')+bar('nearSteps','他人脚步')+bar('ambience','战场风雨')+
@@ -102,7 +103,10 @@ const options7=(()=>{
         '<p role="status" id="scoreFile"></p><input id="localScore" type="file" accept="audio/*" hidden>'+
         '<div class="samples">'+btn('track-pick','选择本地配乐')+btn('track-clear','恢复内置')+'</div><p>仅在本页使用，不上传，不写入存档。建议 MP3，最大 20 MB。</p></div>'+
         '<div class="samples">'+btn('try-music','试听配乐')+btn('try-stop','停止试听')+'</div>')+
-      wrap('view',select('captionSize','字幕字号',{1:'标准','1.2':'大','1.4':'特大'})+check('opaque','字幕深色实底')+
+      wrap('clarity',clarity.preview()+bar('hudZoom','HUD 大小',.75,1.25)+bar('hudAlpha','仪表不透明度',.25)+
+        check('immersion','低干扰沉浸模式')+select('colorMode','颜色辅助',{standard:'标准',redGreen:'红绿色弱 · 蓝 / 橙',blueYellow:'蓝黄色弱 · 绿 / 粉',high:'高对比度'})+
+        bar('lowLife','低生命边缘警示')+'<p>◆ 当前目标　□ 撤离口　○ 事件　▲ 敌方。沉浸时仍保留危险、互动和生命弹量。</p>')+
+      wrap('view',select('captionSize','字幕字号',{1:'标准','1.2':'大','1.4':'特大'})+bar('captionAlpha','字幕背景不透明度')+check('opaque','强制深色实底')+
         '<div id="radioSample"><b>最后五秒！</b></div>'+check('simple','简洁 HUD')+
         select('quality','画面精度',{auto:'自动',ultra:'超清 · 超采样',high:'高清 · 实时反射',low:'流畅'})+
         select('flash','闪电强度',{weak:'弱闪',off:'关闭',strong:'标准'})+
@@ -110,7 +114,8 @@ const options7=(()=>{
         bar('motion','持枪与镜头晃动')+bar('trauma','受击红晕与震动')+
         check('edgeBlur','疾跑与转身时模糊边缘')+check('flyby','子弹擦身方位提示')+
         '<p>关闭晃动仍保留开火后坐与瞄准。受击方位始终可见。边缘模糊可能增加显卡负担。</p>'+btn('diagnose9','下载画面诊断 · 不含存档'))+
-      wrap('input',btn('layout','触控布局 · 左右手 / 编辑')+bar('sensitivity','灵敏度',.25,2.5)+check('assist','触屏与键盘辅助瞄准'))+
+      wrap('input',btn('layout','触控布局 · 左右手 / 编辑')+clarity.bindings()+bar('sensitivity','基础灵敏度',.25,2.5)+
+        [1,2,3,4,6,8].map(n=>bar('ads'+n,n+' 倍镜灵敏度',.25,2.5)).join('')+check('assist','触屏与键盘辅助瞄准'))+
       '<section>'+select('primary','开局枪械',guns.slice(0,14).map(g=>g.name+' · '+g.kind))+'</section>'+
       btn('rollback7','撤销本次调整')+btn('back','完成',true)+'</div>'
   }
@@ -123,7 +128,7 @@ const options7=(()=>{
     if(!demo)return;
     soundtrack.show();
     demo.style.fontSize=15*pref.captionSize+'px';
-    demo.style.background=pref.opaque?'#06141e':'#06141ee8';
+    demo.style.background=clarity.caption();clarity.sample();
     showStatus()
   }
   function enter(){
@@ -145,12 +150,14 @@ const options7=(()=>{
     Sound.stopPreview();
     pref[k]=el.type==='checkbox'?el.checked:el.type==='range'||k==='captionSize'||k==='primary'?+el.value:el.value;
     const output=$('[data-value="'+k+'"]');if(output)output.textContent=Math.round(pref[k]*100)+'%';
+    if(k==='hudZoom')touchPlan.clear();
     if(k==='quality'){density=1;resize()}
     if(state==='paused'&&live)render(0);
     saveChange()
   }
   function action(k){
     if(panel!=='settings')return false;
+    if(k.startsWith('bind-')){clarity.listen(k.slice(5));return true}
     if(k.startsWith('try-')){
       const key=k.slice(4),label=$('#audition');
       if(key==='stop'){Sound.stopPreview();label.textContent='试听已停止'}
@@ -168,7 +175,7 @@ const options7=(()=>{
     if(k==='rollback7'||k.startsWith('reset-')){
       const group=k.slice(6),snapshot=k==='rollback7'?undo:groups[group].defaults;
       for(const [key,v]of Object.entries(snapshot))if(v===undefined)delete pref[key];else pref[key]=structuredClone(v);
-      saveChange();density=1;resize();if(state==='paused'&&live)render(0);
+      touchPlan.clear();saveChange();density=1;resize();if(state==='paused'&&live)render(0);
       openScreen('settings');if(groups[group])action('pref-'+group);
       return true
     }
@@ -212,7 +219,9 @@ const navigation7=(()=>{
       }
     },true);
     window.addEventListener('keydown',e=>{
+      if(clarity.capture(e))return;
       if($('#introGate')||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(state==='paused'&&pref.bindings[e.code]&&['KeyB','KeyM','KeyP','Tab'].includes(clarity.code(e.code)))return;
       keyboard=true;
       const scope=$('#layout7[open]')||$('#rack[open]')||$('#pouch[open]')||$('#modal[open]')||(!front.hidden&&state==='menu'?front:null);
       if(!scope){

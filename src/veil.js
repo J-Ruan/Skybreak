@@ -244,12 +244,12 @@ const veil=(()=>{
     if(mob)for(let i=0;i<3;i++)hudControl(controls[i],!available(),types[i].title+' '+kit.counts[i]);
     if(!available())return;
     if(!holding()){
-      if(!mob&&!pref.simple&&!vertical&&p.aim<.3&&!p.inspect&&w>955){
+      if(!mob&&!pref.simple&&!pref.immersion&&!vertical&&p.aim<.3&&!p.inspect&&w>955){
         const x=w-269,y=h-142;
         for(let i=0;i<3;i++){
           const u=x+i*84,col=kit.counts[i]?types[i].tint:'#819198';
           box(u,y,80,26,'#081923de');box(u,y,2,26,col);
-          text((i+4)+' '+types[i].title+' '+kit.counts[i],u+41,y+13,13,col,'center',true)
+          text(clarity.key('Digit'+(i+4))+' '+types[i].title+' '+kit.counts[i],u+41,y+13,13,col,'center',true)
         }
       }
       return

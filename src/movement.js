@@ -204,7 +204,7 @@ function leanEye(dt,dir){
 }
 function walk(dt){
   const [x,y]=axis(),gun=wield();
-  const turnSpeed=dt*(p.aim>.5?(gun.lens?.54:.88):1.86)*pref.sensitivity;
+  const turnSpeed=dt*(p.aim>.5?(gun.lens?.54:.88):1.86)*clarity.sensitivity(gun);
   if(input.l)p.yaw-=turnSpeed;if(input.r)p.yaw+=turnSpeed;
   if(input.u)p.pitch+=turnSpeed;if(input.d)p.pitch-=turnSpeed;
   p.pitch=clamp(p.pitch,-1.35,1.4);

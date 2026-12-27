@@ -69,7 +69,7 @@ function beginRaid(){
     if(i<2||range(at,p.pos)>13)postGuard(at,i===1&&r.contract===2?'c':i%3?'r':'a',i===1&&r.contract===2)
   }
   if(range(r.gold.pos,p.pos)>12)postGuard(r.gold.pos.clone().add(new V(3,-.4,1)),'h');
-  raidGuide();announce('行动开始，'+normal.name+'开放','raid');Sound.cue('start')
+  undertow.begin();raidGuide();announce('行动开始，'+normal.name+'开放','raid');Sound.cue('start')
 }
 function padReason(q){
   if(!q||!s.raid.pads.includes(q))return '出口关闭';
@@ -90,6 +90,8 @@ function itinerary5(key){
   const mission=held?[]:[goal];
   const local=!r.local.open&&bin?.id!==r.local.id&&!held?[r.local]:[];
   const gold=r.gold.open?[]:[r.gold];
+  if(key==='extra')return [r.pads[2]||a];
+  if(key.startsWith('tide')){const q=r.tide?.events[+key.slice(4)];return q&&!q.over?[q]:[a]}
   if(key==='story')return [missions.objective()||a];
   return ({normal:[a],alt:[...station,b],goal:[...mission,a],gold:gold.length?gold:[a],
     near:r.local.open?[...mission,a]:[r.local],resupply:[...local,...mission,...station,b],
@@ -113,7 +115,7 @@ function raidPlan5(){
     return round(cost)+' m / '+seconds+' s'+(seconds>r.left?' · 超时风险':'')
   }
   const option=(id,title)=>btn('go-'+id,title+'　'+estimate(id),r.navigate===id);
-  return '<div class="routeList">'+option('goal','直取 → '+a.name)+
+  return '<p>暗流 · 可选行动</p><div class="routeList">'+(r.tide?.events.map((q,i)=>q.over?'':option('tide'+i,q.name)).join('')||'')+(r.pads[2]?option('extra','临时撤离点'):'')+option('goal','直取 → '+a.name)+
     option('resupply',(itinerary5('resupply')[0]===r.local?'补给 → ':'')+'合约 → '+(town[b.need.id]?'':b.need.name+' → ')+b.name)+
     (r.gold.open?'':option('valuable','合约 → 航单 → 常开口'))+btn('go-off','关闭引导')+
     '</div><p>'+G.kg.toFixed(1)+' / 40 kg　移速 '+round(100*G.drag)+'%　空格 '+G.bag.filter(o=>!o).length+
@@ -133,7 +135,7 @@ function raidGuide(){
 function raidTick(dt){
   if(s.raid.lesson)return;
   const r=s.raid;
-  facilityTick(dt);
+  undertow.tick(dt);facilityTick(dt);
   r.scan=max(0,r.scan-dt);
   r.beacon=(r.beacon||0)-dt;
   if(r.beacon<=0&&!r.holding){
@@ -225,7 +227,7 @@ function settleRaid(reason){
   const last=manifest.settle(r.id,items,reason,stats);
   if(!last)return finishPanel('写入失败 · 保留在途记录','<p>请释放浏览器空间，重试前勿刷新。</p>'+btn('retrySave','重试结算',true));
   announce(reason);
-  finishPanel(reason,silverline.report(manifest.data.book.reports[0])+watchroom.news(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
+  finishPanel(reason,homeport.summary(manifest.data.book.reports[0])+silverline.report(manifest.data.book.reports[0])+watchroom.news(manifest.data.book.reports[0])+'<div class="balance">'+signed(last.total)+' <small>净变化</small></div>'+
     '<p>物资 '+signed(last.net)+' · 钱包 '+signed(last.walletChange)+'（保费 '+last.fee+'）'+(last.claims.length?' · 待返还 '+last.claims.length+' 件':'')+'</p>'+
     btn('outfit','重新整备',!s.run.chapter||s.freeze.excluded)+btn('menu','返回基地')+btn('receive','入库 · 去仓库')+
     '<details class="uxReport"><summary>账单与战报</summary>'+dossier.summary(manifest.data.book.reports[0])+

@@ -205,6 +205,7 @@ function enemyLoot(e){
     const key=e.role==='sniper'?'precision':e.role==='heavy'?'belt':e.role==='medic'?'light':'rifle';
     items.push(makeItem(key,key==='precision'?6:24));
     if(!roll(4))items.push(makeItem(caliber(p.mode),6));
+    if(e.raider)items.push(...e.raider.bag.splice(0));
     if(e.elite){const tag=taskItem('chip');if(s.run?.chapter===4){tag.run=s.run.id;tag.proof=4}items.push(tag);s.raid.goal={pos:n,name:'取回精英凭证'};s.raid.eliteDown=true}
   }else{const [k,count]=reservePack();items.push(makeItem(k,ceil(count*.46)))}
   leaveItems(items,n,e.elite&&s.run?.chapter===4?'调令凭证':flesh?'步兵装备':'机械残骸')
@@ -228,7 +229,7 @@ function chooseLoot(){
 function lootTick(dt){
   if(s.raid?.lesson){
     if(induction.interact(dt))return
-  }else if(s.raid&&reception(dt)||s.mission&&missions.interact(dt))return;
+  }else if(s.raid&&reception(dt)||s.mission&&missions.interact(dt)||s.raid&&undertow.interact(dt))return;
   const b=p.supply=chooseLoot();
   if(!b||!input.use||!canEdit()||input.fire||p.shot||p.hp<=0){
     if(G.hold&&p.interact>0&&p.hp>0)notice(!b?'离开目标 · 靠近后重新搜索':!input.use?'已松开 · 按住重新搜索':'操作中断 · 停火后重新搜索',1.3);
@@ -241,6 +242,7 @@ function lootTick(dt){
     if(p.interact>=1&&usable(b)){
       p.interact=0;G.hold=null;input.use=false;
       if(b.type){
+        b.openedByPlayer=true;
         if(!b.open){Sound.spot('open',p.eye,'rattle',.23,.93,null,69,true);b.open=true;G.counts.search++;sortie.search(b);movementNoise(15)}
         openPack(b)
       }else if(b.root){

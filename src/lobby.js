@@ -8,7 +8,7 @@ const lobby=(()=>{
   rail.append($('#tools'),$('.secondary'));
   for(const b of $$('.secondary button')){b.title=b.textContent;b.setAttribute('aria-label',b.textContent)}
   const record=rail.querySelector('#funds');
-  record.insertAdjacentHTML('beforebegin',action('archive','云港档案'));
+  record.insertAdjacentHTML('beforebegin',action('archive','云港档案')+action('harbor9','归港'));
   const pane=document.createElement('section');
   pane.id='dispatch';front.append(pane);
   pane.innerHTML='<header><strong>选择模式</strong><button data-do="warmup"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#focus"/></svg>训练靶场</button></header>';
@@ -127,6 +127,7 @@ const lobby=(()=>{
     else if(k==='portrait'){depth=depth>1.56?(gallery?1.51:0):1.76;target=-.23;inspect=0}
     else if(k==='reset'){target=-.13;depth=gallery?1.51:0;inspect=0}
     else if(k==='motion'){pref.reduced=!pref.reduced;save();update()}
+    else if(k==='harbor9')homeport.show();
     else if(k==='archive')await dossier.open();
     else if(k==='report'){
       const a=manifest.data.last;

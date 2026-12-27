@@ -9,7 +9,7 @@ const manifest=(()=>{
   let blocked=false,dirty=null,timer=0,loaded=false,bytes=0,ms=0,original=null;
   const valid=n=>Number.isSafeInteger(n)&&n>=0;
   function check(record){
-    const old=record?.version===1;
+    const old=record?.version===1;if(record?.version===3)homeport.validate(record);
     if(!old&&![2,3].includes(record?.version)||!valid(record.rev)||!Array.isArray(record.stock))throw Error('版本或修订号异常');
     const last=record.last;
     if(last&&(!['阵亡','超时','放弃','中断放弃','撤离成功'].includes(last.reason)||
@@ -232,7 +232,7 @@ const manifest=(()=>{
     const r=s.raid?.id===id&&s.freeze?.id===id?structuredClone(s.freeze):sortie.interrupted(f);
     if(!s.freeze||r.result==='中断放弃'){r.result=reason;r.success=reason==='撤离成功';r.excluded=!['撤离成功','阵亡','超时'].includes(reason)}
     Object.assign(r,{ledger:stats,used,fee:f.fee,net:last.net,total:last.total,walletChange:last.walletChange});
-    career.apply(d,r);last.report=r.serial;
+    homeport.settle(d,r,items);if(d.harbor)d.harbor.radio=-1;career.apply(d,r);last.report=r.serial;
     d.last=last;return save(d)?last:null
   }
   // This is only called after obtaining a new lock. An old held flight is never auto-closed.

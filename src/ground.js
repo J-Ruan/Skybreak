@@ -309,7 +309,7 @@ const groundAI=(()=>{
     }
     const target=(b.lock||memory).clone();
     const dist=range(target,e.pos);
-    const offset=dist*kit.spread*(s.level===0?1.65:s.level===2?.75:1);
+    const offset=dist*kit.spread*(s.level===0?3.4:s.level===2?.9:1);
     target.x+=(random()-.5)*offset*2;
     target.z+=(random()-.5)*offset*2;
     target.y-=.24;

@@ -22,7 +22,7 @@ if(!['undertow','classic'].includes(pref.scoreMix))pref.scoreMix='undertow';
 if(!['streak','all','english'].includes(pref.killStyle))pref.killStyle='streak';
 function save(){return manifest.preferences()}
 const fmt=n=>String(n).padStart(6,'0');
-const dims=['休闲','标准','极限'];
+const dims=['新兵','老兵','兵王'];
 let shell,surge;const links=[];
 const roles=[
   {hp:56,r:1.02,speed:3.4,period:3.65,damage:12},
@@ -176,7 +176,7 @@ function resetGame(mode='classic',opts={}){
    damage:1,leech:0,rate:1,energy:0,pulse:0,delay:0,kick:0,shot:false,safe:0,heal:0,pain:0,hurtAgo:0});
   Object.assign(s,{tactical:mode!=='classic'||pref.tactical,time:0,lastDischarge:null,score:0,wave:0,kills:0,combo:0,comboT:0,best:0,bullets:0,hits:0,tags:0,
     marker:0,fatal:false,crit:false,msg:'',msgT:0,surge:0,boosts:[],level:pref.difficulty,
-    hurt:[.58,1,1.36][pref.difficulty],pace:[.79,1,1.28][pref.difficulty],bonus:[.75,1,1.6][pref.difficulty]});
+    hurt:[.14,.86,1.08][pref.difficulty],pace:[.64,.96,1.1][pref.difficulty],bonus:[.75,1,1.6][pref.difficulty]});
   if(expedition(mode))return begin9(mode,opts);
   resetPort();resetTown();if(mode!=='classic')s.advance=false;
   const [,x,y,z,yaw]=deployments[drop];

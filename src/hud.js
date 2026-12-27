@@ -176,7 +176,7 @@ function drawHUD(){
       const detail=e.repaired?'修复':e.behavior;
       if((distance<19||p.aim>.42||underFire||e.type===7)&&
          !captions.some(([u,v])=>abs(u-x)<114&&abs(v-top)<29)){
-        const label=(e.elite?'目标 · 精英指挥官':roster[e.code][0])+(detail&&(!mob||p.aim>.3)?'  ·  '+detail:'');
+        const label=(e.elite?'目标 · 精英指挥官':e.raider?.name||roster[e.code][0])+(detail&&(!mob||p.aim>.3)?'  ·  '+detail:'');
         const color=e.repaired||e.aid||e.tool?'#63ffd3':underFire?'#ffca80':'#f6fbff';
         marker(label,x,top-18,mob?15:13,color);
         captions.push([x,top])
@@ -355,7 +355,7 @@ function drawHUD(){
     ring(c,b,24,aqua,3,1-G.med.left/G.med.total);
     text(G.med.name+'   '+G.med.left.toFixed(1)+' s   ·   '+(mob?'再点取消':'K 取消'),c,b+48,16,aqua,'center',true,true)
   }else if(!p.reload&&!p.swap){
-    const hint=s.raid?.lesson?.near?(mob?'长按互动':'按住 F 互动'):s.raid?.near||s.team?.me.dead?'':s.tactical&&G.packedAmmo?'背包有可用枪械 · 换入主槽或取出弹药':s.tactical&&G.dry?(G.rescueCD?'应急冷却 '+ceil(G.rescueCD)+' 秒':'弹尽 · 长按换弹 3 秒获得 K9 临时弹'):
+    const hint=s.raid?.tide?.near?(mob?'长按互动 · ':'按住 F · ')+s.raid.tide.near.action:s.raid?.lesson?.near?(mob?'长按互动':'按住 F 互动'):s.raid?.near||s.team?.me.dead?'':s.tactical&&G.packedAmmo?'背包有可用枪械 · 换入主槽或取出弹药':s.tactical&&G.dry?(G.rescueCD?'应急冷却 '+ceil(G.rescueCD)+' 秒':'弹尽 · 长按换弹 3 秒获得 K9 临时弹'):
       p.supply&&(p.aim<.6||p.interact)?(mob?(p.supply.type&&!p.supply.open?'长按「搜索」 ':'长按 '):'按住 F   ')+(s.tactical?(p.supply.type?p.supply.open?'拾取 · ':'搜索 · ':p.supply.root?'拾取 · ':'补给 · ')+p.supply.name:'补充备弹'):p.wall>.8?'枪口受阻':p.canVault?(mob?'跳跃翻越':'空格  翻越'):
       !p.ammo[p.mode]&&!availableAmmo()?'备弹耗尽 · 切枪或补给':
       p.ammo[p.mode]<=max(1,p.mag[p.mode]*.15)?(mob?'弹量不足':'弹量不足 · R 换弹'):
@@ -393,7 +393,7 @@ function drawHUD(){
     $('[data-touch=medicine]').hidden=!s.tactical||!!s.team||!!s.lab;
     if(s.team||s.lab||s.hunt)$('[data-touch=station]').hidden=true;
     $('[data-touch=rail]').hidden=!wield().cfg.rail;
-    const use=$('[data-touch=use]');const recover=s.hunt?.near&&!s.hunt.take,interact=recover||s.raid?.lesson?.near||s.mission?.near;use.hidden=!interact&&!p.supply&&!s.raid?.near;
+    const use=$('[data-touch=use]');const recover=s.hunt?.near&&!s.hunt.take,interact=recover||s.raid?.tide?.near||s.raid?.lesson?.near||s.mission?.near;use.hidden=!interact&&!p.supply&&!s.raid?.near;
     const label=recover?'回收':interact?'互动':s.raid?.near?'接应':p.supply?.type?(p.supply.open?'拾取':'搜索'):'补给';
     if(use.textContent!==label)use.textContent=label;
     $('#touchRate').hidden=p.mode!==13;

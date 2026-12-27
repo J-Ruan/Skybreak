@@ -1,0 +1,19 @@
+.harbor9{font-size:15px;line-height:1.6;min-width:min(650px,70vw);text-align:left}
+.harbor9 header,.tide9{color:#7ae6da;letter-spacing:.06em;padding:.6em 0}
+.harbor9 nav,.relicGrid,.frequency9{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px}
+.harbor9 button,.harbor9 article{background:linear-gradient(125deg,#204050cc,#0c2333cf);border:1px solid #acdff532;color:#d7e7ef;border-radius:13px;padding:11px 8px}
+.harbor9 button:hover,.harbor9 [aria-pressed=true]{border-color:#69ede1;background:#1b5e64}
+.harbor9 button small{font-size:10px;display:block;color:#a3d6d4}
+.harbor9 article{font-size:13px;text-align:center;color:#9bafba}
+.harbor9 article p{margin:.3em;color:inherit;font-size:12px}
+.harbor9 h3{margin-top:20px;color:#fff}
+.harbor9 article.found,.treasure10,.harbor9 footer button:first-child{border-color:#ffc56b;color:#ffcf8e}
+.relic9{display:grid;place-items:center;color:inherit;height:42px;font:32px serif;background:radial-gradient(ellipse,#ffdbad1f,transparent 70%)}
+.harbor9 footer{display:flex;gap:12px;align-items:center}
+.harbor9 footer button{flex:1}
+@media(max-width:710px){.harbor9 nav,.relicGrid{grid-template-columns:1fr 1fr}}
+#modal[data-screen=homeport]{width:min(94vw,906px);max-width:94vw}
+#modal .harbor9{min-width:0}
+.harbor9 nav,.harbor9 .relicGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){.harbor9 nav,.harbor9 .relicGrid{grid-template-columns:1fr 1fr}}
+#navigation [data-base=harbor9]{color:#82f2e3}

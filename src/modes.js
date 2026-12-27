@@ -27,6 +27,7 @@ function announce(line,key,topic='mission',priority=4){
   if(key)Sound.say(key,topic,priority)
 }
 function leaveField(){
+  undertow.clear();
   recovery.clear();
   crossfire.reset();
   induction.clear();touchPlan.clear();

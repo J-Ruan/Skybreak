@@ -91,6 +91,7 @@ function bodyRegion(hit,end){
 function teamHit(e,attack,value,zone,shot=null,contact=null){
   const t=s.team,u=e.player,k=t.players[attack?.id];
   if(t.ends||u.dead||u.actor!==e||u.shield>0||k?.side===u.side)return;
+  if(!u.id)value*=s.hurt;
   const {damage,absorbed,broken}=armorDamage(u.armor,value,zone);
   const actual=min(e.hp,damage);e.hp-=actual;e.flash=.13;
   if(k){
@@ -140,13 +141,14 @@ function fireBot(e,target){
   const axis=target.pos.clone().sub(origin),d=axis.length();
   axis.y+=6*d*d/weaponSpec[id].speed**2+.075;
   axis.normalize();
-  const spread=g.spread*.45+[.056,.038,.023][s.level];
+  const spread=g.spread*.45+(u.side?[.115,.042,.032][s.level]:.045);
   for(let i=0;i<g.pellets;i++){
     const vel=axis.clone().add(new V(random()-.5,random()-.5,random()-.5).multiplyScalar(spread)).normalize().multiplyScalar(weaponSpec[id].speed);
     flights.push({pos:origin.clone(),out:origin,vel,d:0,power:1,shot,tracer:i===0,assist:false})
   }
   u.shield=0;u.sound=s.time;u.noisyAt=e.pos.clone();e.ammo--;e.delay=60/g.rpm;
   if(!(e.delay>0))e.delay=60/dialRPM(g);
+  if(u.side)e.delay/=s.pace;
   if(e.ammo%5===0)e.delay+=.27;
   Sound.fire(shot,origin,u)
 }
@@ -189,7 +191,7 @@ function teamThink(e,dt){
       if(d>44||d>=dist)continue;
       if((d<6||(q.pos.x-e.pos.x)*sin(e.facing)+(q.pos.z-e.pos.z)*cos(e.facing)>d*.1)&&clearLine(e.pos,q.pos)){chosen=q;dist=d}
     }
-    if(chosen!==e.target)e.delay=max(e.delay,[.6,.39,.26][s.level]);
+    if(chosen!==e.target)e.delay=max(e.delay,(u.side?[1.05,.44,.34][s.level]:.45));
     if(e.target!==chosen)b.plan=0;
     e.target=chosen;b.visible=!!chosen;
     if(chosen){
@@ -227,7 +229,7 @@ function teamThink(e,dt){
   if(look)e.facing=atan2(look.x-e.pos.x,look.z-e.pos.z);
   e.alert=e.target?1:.44;
   if(e.target&&!e.reload&&e.delay<=0&&e.ammo)fireBot(e,e.target);
-  groundAI.traverse(e,b,dt,dt);
+  groundAI.traverse(e,b,dt,u.side?dt*s.pace:dt);
   e.pos.x=clamp(e.pos.x,-38.9,38.9);e.pos.z=clamp(e.pos.z,-21.9,21.9)
 }
 function teamTick(dt){
@@ -294,13 +296,14 @@ function teamSetup(dead=false,editing=false){
     const r=manifest.data.team;
     if(r&&[r.kills,r.assists,r.deaths].every(Number.isFinite))last='上局淘汰 / 阵亡 / 助攻　'+r.kills+' / '+r.deaths+' / '+r.assists
   }catch{}
-  sheet(dead?'respawn':'teamSetup','团队竞技　/　离线人机 5 v 5','<p>六分钟先得 40 分，平局加时 30 秒。无友伤，三秒复活。'+last+'</p>'+
+  sheet(dead?'respawn':'teamSetup','团队竞技　/　离线人机 5 v 5',(dead?'':dims.map((n,i)=>btn('arenaLevel'+i,n,pref.difficulty===i)).join(''))+'<p>六分钟先得 40 分，平局加时 30 秒。无友伤，三秒复活。'+last+'</p>'+
     gunPicker('arenaGun',chosenGun)+'<p>双方使用同一枪库与一级防护，配 K9。配置在下次出生生效。</p>'+
     '<div class="tabs">'+btn('arenaMods',chosenMod?'改装配置':'原厂配置')+btn('fight',dead?'确认 · 等待复活':'使用此配置',true)+btn(dead?'continue':'menu','返回')+'</div>')
 }
 function teamAction(k){
   const dead=panel==='respawn';
   if(k==='roster'){sheet('roster','双方战绩',teamTable()+btn('continue','继续',true));return true}
+  if(panel==='teamSetup'&&k.startsWith('arenaLevel')){pref.difficulty=+k.at(-1);save();teamSetup(false,true);return true}
   if(k.startsWith('arenaGun')){chosenGun=+k.slice(8);teamSetup(dead,true);return true}
   if(k==='arenaMods'){chosenMod=!chosenMod;teamSetup(dead,true);return true}
   if(k==='fight'||s.team&&k==='restart'){

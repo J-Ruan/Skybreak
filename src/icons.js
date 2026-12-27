@@ -11,6 +11,7 @@ const tileKeys=[
 ].join(' ').split(' ');
 const itemTiles=new Map(tileKeys.map((key,i)=>[key,i]));
 function itemPicture(key){
+  if(key.startsWith('relic'))return homeport.art(+key.slice(5));
   const tile=itemTiles.get(key);
   return '<i class="itemPicture'+(catalog[key].kind==='gun'?' gunArt':'')+'" aria-hidden="true" data-item="'+key+'" style="background-position:'+
     tile%8*100/7+'% '+floor(tile/8)*100/7+'%"></i>'

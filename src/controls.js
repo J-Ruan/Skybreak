@@ -140,6 +140,7 @@ function proceed(){
   state='play';resetInput();lock();lastFrame=performance.now()
 }
 function back(){
+  if(panel==='homeport')return home();
   if(panel==='hunt')return s.hunt?.ends?home():proceed();
   if(s.hunt?.ends)return home();
   if(state==='menu'&&dispatchUI.back())return;
@@ -213,6 +214,7 @@ function fullscreen(){
 }
 function act(key){
   if(state==='loading')return;
+  if(key.startsWith('port9-')&&panel==='homeport')return homeport.action(key.slice(6));
   if(key==='layout'&&panel!=='settings')return;
   // Start the audio graph on the trusted press below. Keyboard activation
   // and all non-pointer paths still work without any previous press.

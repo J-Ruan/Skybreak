@@ -88,7 +88,8 @@ const climate=(()=>{
     lit.sun.color.set(0xffd49f).lerp(new T.Color(0xc6e1ff),max(cloud,abs(c.time-1)));
     // c.indoor already follows a 100 Hz damped response. Keep the
     // weather and gameplay exposure independent of the render cadence.
-    const gain=1+c.indoor*(.13+.08*night);
+    const outage=s.raid?.tide?.events.find(e=>e.id===2&&!e.over);
+    const gain=(1+c.indoor*(.13+.08*night))*(outage?1-.54*clamp(1-range(p.pos,outage.pos)/22):1);
     u.exposureB.value=gain;
     lit.hemi.intensity=(1.38+.41*cloud-.64*night+c.flash*.77)*gain;
     lit.hemi.groundColor.set(0x826b55).lerp(new T.Color(0x414e65),night);
